@@ -1,0 +1,19 @@
+{
+  "kind": "oracle",
+  "horizon": 24,
+  "planning_multiplier": 1.0,
+  "tie_break": false,
+  "cash_aud": 28267.227809047323,
+  "report_value_aud_mwh": 67.86115000000001,
+  "terminal_adjustment_aud": -678.6115,
+  "net_value_aud": 27588.616309047324,
+  "final_energy_mwh": 1.5543122344752192e-15,
+  "reserve_revenue_aud": -8.43769498715119e-18,
+  "throughput_mwh": 658.2351741712381,
+  "projected_intervals": 0,
+  "mean_solve_ms": 0.0015968661255245688,
+  "window": "april",
+  "method": "oracle",
+  "test_start": "2026-04-22 00:05:00+10:00",
+  "test_end": "2026-04-29 00:00:00+10:00"
+}

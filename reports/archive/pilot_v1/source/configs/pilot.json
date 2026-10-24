@@ -1,0 +1,11 @@
+{
+  "region": "NSW1",
+  "archive_start": "2026-10-01",
+  "archive_days": 14,
+  "battery": {"power_mw": 10.0, "capacity_mwh": 20.0, "initial_mwh": 10.0, "eta_charge": 0.95, "eta_discharge": 0.95, "degradation_aud_mwh": 1.0, "connection_mw": 15.0, "reserve_duration_h": 0.08333333333333333},
+  "horizon": 24,
+  "train_days": 8,
+  "validation_days": 2,
+  "test_days": 4,
+  "seed": 42
+}

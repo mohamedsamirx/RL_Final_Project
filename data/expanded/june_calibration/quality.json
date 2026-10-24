@@ -1,0 +1,9 @@
+{
+  "rows": 12096,
+  "first": "2026-05-04 00:05:00+10:00",
+  "last": "2026-06-15 00:00:00+10:00",
+  "missing_intervals": 0,
+  "duplicate_intervals": 0,
+  "negative_scada_clipped": 0,
+  "config_sha256": "6fd5dd5aa1de5170d35a2622d883faa8fed22d88cfed05ed8de881b05faf8ac1"
+}

@@ -1,0 +1,76 @@
+{
+  "fingerprints": {
+    "scripts/run_expanded.py": "2e8b1111ae9aeb0f7cfa2979abb2f8591066c9be1a3ad4b954175332a45dcc36",
+    "configs/expanded.json": "6b7fffe3315885e7582e3cac43c672870680dcaab5f3f2746f029eefd43143b3",
+    "src/solar_bidding/__init__.py": "403df3db0ba168b51619f605690074a314cd80d8e5d40d4933098f26528afdd3",
+    "src/solar_bidding/data.py": "19fa3bb777a9149ae01a35bcdb4e5745081b615307e7b90d290edcf7985d7f07",
+    "src/solar_bidding/experiments.py": "1cd615a1c1c252a515d2f482fb109afa4c9356e95ebb89836b06004e9b4a3404",
+    "src/solar_bidding/forecast.py": "ae5ef3bf3c59b12b05555583acea06291aa558ef2a5ced40d767c0906eac53e5",
+    "src/solar_bidding/model.py": "1cc32014d606bc4384a672dfb12635356df304cef4c1e7281d2fe35144d927b0"
+  },
+  "config": {
+    "protocol_version": 1,
+    "frozen_at_utc": "2026-10-24T20:00:16Z",
+    "region": "NSW1",
+    "duid": "NYNGAN1",
+    "windows": [
+      {
+        "name": "january",
+        "start": "2026-01-01",
+        "days": 28
+      },
+      {
+        "name": "april",
+        "start": "2026-04-01",
+        "days": 28
+      },
+      {
+        "name": "july",
+        "start": "2026-07-01",
+        "days": 28
+      }
+    ],
+    "train_days": 14,
+    "validation_days": 7,
+    "test_days": 7,
+    "horizons": [
+      12,
+      24,
+      72
+    ],
+    "planning_terminal_multipliers": [
+      0.5,
+      1.0,
+      1.5
+    ],
+    "alpha_grid": [
+      1.0,
+      100.0,
+      10000.0
+    ],
+    "default_horizon": 24,
+    "spike_threshold_aud_mwh": 1000.0,
+    "selection_window": "january",
+    "selection_metric": "validation net value with common inventory valuation",
+    "selection_scope": "Select ridge horizon/terminal multiplier on January validation only; freeze for all held-out evaluations. Forecast alpha selected on each window's own validation, refit through validation. Never tune on test cash.",
+    "primary_market": "solar",
+    "seed": 42,
+    "battery": {
+      "power_mw": 10.0,
+      "capacity_mwh": 20.0,
+      "initial_mwh": 10.0,
+      "eta_charge": 0.95,
+      "eta_discharge": 0.95,
+      "degradation_aud_mwh": 1.0,
+      "connection_mw": 15.0,
+      "reserve_duration_h": 0.08333333333333333
+    },
+    "caution": "Historical untouched windows, not a prospective experiment. Selection informed by prior exploratory October pilot; all new test data remain excluded from selection. Main benchmark excludes hypothetical reserve revenue."
+  },
+  "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
+  "numpy": "2.4.4",
+  "pandas": "2.3.2",
+  "scipy": "1.16.1",
+  "sklearn": "1.8.0",
+  "platform": "Linux-5.15.0-198-generic-x86_64-with-glibc2.35"
+}

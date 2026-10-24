@@ -1,0 +1,14 @@
+{
+  "status": "complete",
+  "test_days": 28,
+  "controller_runs": 18,
+  "selected": {
+    "calibration_variant": "rolling",
+    "normalized_empirical_crps": 0.17254401162753763,
+    "low_quantile": 0.4,
+    "high_quantile": 0.6,
+    "risk_weight": 0.25,
+    "selection_window": "december_stress",
+    "forecast_selection_uses_revenue": false
+  }
+}

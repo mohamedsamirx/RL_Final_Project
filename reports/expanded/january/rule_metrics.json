@@ -1,0 +1,19 @@
+{
+  "kind": "rule",
+  "horizon": 24,
+  "planning_multiplier": 1.0,
+  "tie_break": false,
+  "cash_aud": 24667.156361510442,
+  "report_value_aud_mwh": 57.06003,
+  "terminal_adjustment_aud": -570.6003,
+  "net_value_aud": 24096.556061510444,
+  "final_energy_mwh": 0.0,
+  "reserve_revenue_aud": 0.0,
+  "throughput_mwh": 225.5821906740535,
+  "projected_intervals": 883,
+  "mean_solve_ms": 0.0006988926716509187,
+  "window": "january",
+  "method": "rule",
+  "test_start": "2026-01-22 00:05:00+10:00",
+  "test_end": "2026-01-29 00:00:00+10:00"
+}

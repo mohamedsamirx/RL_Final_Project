@@ -1,0 +1,13 @@
+{
+  "src/solar_bidding/forecast.py": "26522f2b2ab948774486f58bb2972f2b91c7e2c24a8a40ead77535acbd200478",
+  "src/solar_bidding/data.py": "19fa3bb777a9149ae01a35bcdb4e5745081b615307e7b90d290edcf7985d7f07",
+  "src/solar_bidding/__init__.py": "403df3db0ba168b51619f605690074a314cd80d8e5d40d4933098f26528afdd3",
+  "src/solar_bidding/model.py": "b51699931bdfa64a7bf4bb34ac59cb763b6a58da8d2cd333b65ab7596373cf70",
+  "scripts/download_data.py": "953e2264d9a5a86cfea8f8f549e428245081fe90ddfe06b0d114709d041a2f44",
+  "scripts/verify_results.py": "4ca6657a9c0ada4fd3ed6e74886e5f99bbfc704716eafdd2b43bb8dae42d2f24",
+  "scripts/download_solar.py": "fd525af3d9b0f1526f1d5d845fc87f7d561180b47497e93aaaf8401b16a63baa",
+  "scripts/run_experiment.py": "550c67ebdfd9cc71329b402d388da1cee9336f1dd680f387a32167daae78dfb0",
+  "scripts/summarize_results.py": "7cf85a7adc9955d52fb39253a18c82ea8708a87dd5de78c106dc82309df0b120",
+  "configs/pilot.json": "cc4c4a50788dd8008f74d019f2f3d47deb7bb065ab0aac868972bf0e6ddfff85",
+  "tests/test_model.py": "76f604b844257b96b3c3b775e392e8b6610644a5e62e5e6e6d725a5c68e7e790"
+}

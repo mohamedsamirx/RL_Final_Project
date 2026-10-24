@@ -1,0 +1,40 @@
+# Pilot delivery quality review — 2026-10-24
+
+Overall: 4.0/5. This review covers the completed starting pilot, not a finished
+course submission. It follows the ECC agent-self-evaluation skill.
+
+| Axis | Score | Evidence and improvement |
+|---|---:|---|
+| Accuracy | 4 | Thirteen passing tests; separate optimizer/simulator cross-checks and independent trajectory accounting. Remaining gap: reserve delivery and solar availability have not been operationally validated. |
+| Completeness | 4 | All four work areas have executable pilot artifacts: research/data, baseline, solar/reserve, held-out learned-model comparison. Multi-season experiments, direct RL and risk-aware scenarios remain explicitly next phase. |
+| Clarity | 4 | README routes to formulation, research, results and issue table. Remaining improvement: a glossary of NEM-specific terminology would help a new reader. |
+| Actionability | 4 | Download, run, summarize and audit commands exist; exact archives have SHA256 manifests. Archive retention and a fresh isolated dependency install were not tested. |
+| Conciseness | 4 | Detailed evidence is in project files, with a short results entry point. Some assumptions are repeated across the README and results so each can be understood independently. |
+
+No critical score of 2 or below. The highest-value next improvement is a larger,
+pre-registered chronological evaluation with validated solar/reserve assumptions,
+followed by an explicit learning-method comparison agreed with the course scope.
+
+Self-check: the user should find this useful as an organized, running foundation;
+it should not be presented as completion of the full final-project research.
+
+Verdict: deliver the verified pilot and report its limitations alongside its results.
+
+
+## Expanded-study delivery review
+
+Overall 4.0/5 across five axes; this is an evidence review, not a quality guarantee.
+
+| Axis | Score | Evidence and remaining improvement |
+|---|---:|---|
+| Accuracy | 4 | Separate physics/accounting audit, explicit oracle bounds, causal-feature tests and an equal-objective tie reproduction. Operational bid clearing and solar availability remain unvalidated, so the main expanded benchmark excludes reserve revenue. |
+| Completeness | 4 | Completed spike diagnosis, validation-only horizon/terminal selection, three seasonal weeks and a separately frozen two-full-month extension. The next scientific step needs new blocks and uncertainty-aware or direct-RL control, beyond this milestone. |
+| Clarity | 4 | Latest combined report, preserved pilot, exact protocol and a glossary. The adaptive coverage extension is disclosed rather than presented as initially predeclared. |
+| Actionability | 4 | Reproduction commands, resumable controller checkpoints, raw hashes and source fingerprints. A fresh cross-platform dependency installation was not tested. |
+| Conciseness | 4 | Main interpretation has one entry point with detailed event and phase reports linked underneath. Some assumptions are repeated so each report is understandable on its own. |
+
+Highest-value next improvement: uncertainty/scenario forecasts tested against the
+stronger tie-controlled classical baseline and the rule, on new held-out blocks.
+Self-check: the user should see both what works in these samples and why the
+October failure still matters. Deliver the completed evidence, not a claim of
+universal learning superiority or actual plant profitability.

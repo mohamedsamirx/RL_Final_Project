@@ -1,0 +1,15 @@
+{
+  "kind": "persistence",
+  "horizon": 24,
+  "planning_multiplier": 1.0,
+  "tie_break": true,
+  "cash_aud": 16369.678580733904,
+  "report_value_aud_mwh": 105.62483,
+  "terminal_adjustment_aud": -30.80762082946333,
+  "net_value_aud": 16338.87095990444,
+  "final_energy_mwh": 9.708329747565385,
+  "reserve_revenue_aud": 56.10358890235706,
+  "throughput_mwh": 44.057815756850175,
+  "projected_intervals": 0,
+  "mean_solve_ms": 9.00535294360654
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "rule",
+  "horizon": 24,
+  "planning_multiplier": 1.0,
+  "tie_break": false,
+  "cash_aud": 115954.08543422006,
+  "report_value_aud_mwh": 73.1,
+  "terminal_adjustment_aud": -731.0,
+  "net_value_aud": 115223.08543422006,
+  "final_energy_mwh": 0.0,
+  "reserve_revenue_aud": -9.624245844719326e-18,
+  "throughput_mwh": 758.5281278855033,
+  "projected_intervals": 3938,
+  "mean_solve_ms": 0.0005505963211796099,
+  "window": "august",
+  "method": "rule",
+  "test_start": "2026-08-01 00:05:00+10:00",
+  "test_end": "2026-09-01 00:00:00+10:00",
+  "test_days": 31
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "oracle",
+  "horizon": 24,
+  "planning_multiplier": 1.0,
+  "tie_break": false,
+  "cash_aud": 164762.0160893792,
+  "report_value_aud_mwh": 73.1,
+  "terminal_adjustment_aud": -441.6458333333333,
+  "net_value_aud": 164320.37025604586,
+  "final_energy_mwh": 3.958333333333333,
+  "reserve_revenue_aud": -4.324318680914985e-17,
+  "throughput_mwh": 3379.1336198185404,
+  "projected_intervals": 0,
+  "mean_solve_ms": 0.0016837429906588755,
+  "window": "august",
+  "method": "oracle",
+  "test_start": "2026-08-01 00:05:00+10:00",
+  "test_end": "2026-09-01 00:00:00+10:00",
+  "test_days": 31,
+  "offline_solver_time_limit_seconds": 120.0
+}

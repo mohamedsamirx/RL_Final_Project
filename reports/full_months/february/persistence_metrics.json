@@ -1,0 +1,20 @@
+{
+  "kind": "persistence",
+  "horizon": 24,
+  "planning_multiplier": 1.0,
+  "tie_break": false,
+  "cash_aud": 186933.32321332814,
+  "report_value_aud_mwh": 57.06003,
+  "terminal_adjustment_aud": 338.64794120613357,
+  "net_value_aud": 187271.9711545343,
+  "final_energy_mwh": 15.934941520467717,
+  "reserve_revenue_aud": -1.0547118733938987e-17,
+  "throughput_mwh": 479.79108783992325,
+  "projected_intervals": 0,
+  "mean_solve_ms": 2.5296216932323055,
+  "window": "february",
+  "method": "persistence",
+  "test_start": "2026-02-01 00:05:00+10:00",
+  "test_end": "2026-03-01 00:00:00+10:00",
+  "test_days": 28
+}

@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+data/expanded/*/market.csv
+
+# Local tooling and generated development files
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+build/
+dist/
+.ipynb_checkpoints/
+.DS_Store
+*.swp
+*.swo
+
+# Credentials belong outside version control
+.env
+.env.*
+!.env.example

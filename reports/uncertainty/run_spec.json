@@ -1,0 +1,81 @@
+{
+  "config": {
+    "protocol_version": 1,
+    "frozen_at_utc": "2026-10-24T20:33:51.361984+00:00",
+    "region": "NSW1",
+    "duid": "NYNGAN1",
+    "windows": [
+      {
+        "name": "may_uncertainty",
+        "start": "2026-04-03",
+        "days": 42
+      },
+      {
+        "name": "september_uncertainty",
+        "start": "2026-08-04",
+        "days": 42
+      }
+    ],
+    "train_days": 14,
+    "calibration_days": 7,
+    "validation_days": 7,
+    "test_days": 14,
+    "horizon": 72,
+    "ridge_alpha": 100.0,
+    "scenarios": 8,
+    "cvar_alpha": 0.75,
+    "risk_weights": [
+      0.0,
+      0.25,
+      1.0
+    ],
+    "validation_daily_risk_weight": 0.25,
+    "rule_low_quantiles": [
+      0.1,
+      0.25,
+      0.4
+    ],
+    "rule_high_quantiles": [
+      0.6,
+      0.75,
+      0.9
+    ],
+    "calibration_origin_stride": 12,
+    "clock_match_hours": 2,
+    "selection_window": "may_uncertainty",
+    "seed": 42,
+    "solar_capacity_mw": 20.0,
+    "planning_terminal_multiplier": 1.0,
+    "primary_market": "solar_energy_only",
+    "selection": "Select risk weight and rule quantile levels on May validation only using mean daily incremental net value minus 0.25*CVaR_0.75 of daily incremental loss. Freeze for both test windows. Recompute numerical rule thresholds from local pretest history. Forecast fit uses training only; joint residual library uses disjoint calibration only; no refit invalidates calibration.",
+    "new_control_interface": "Common charge, discharge and solar-curtailment fraction per future interval; all planned controls shared by every scenario. Local physical curtailment enforces connection limit. All compared MPCs use the same fractional actuator; original absolute-MW pilot results are not pooled with this experiment.",
+    "caution": "Open-loop scenario plan with receding-horizon feedback, not a multistage scenario tree. Eight paths and 0.75 CVaR give only two tail paths. Empirical bootstrap intervals have no formal coverage guarantee. No synthetic price spikes or test-date adaptation. New test dates are disjoint from the earlier 80-day study.",
+    "battery": {
+      "power_mw": 10.0,
+      "capacity_mwh": 20.0,
+      "initial_mwh": 10.0,
+      "eta_charge": 0.95,
+      "eta_discharge": 0.95,
+      "degradation_aud_mwh": 1.0,
+      "connection_mw": 15.0,
+      "reserve_duration_h": 0.08333333333333333
+    }
+  },
+  "fingerprints": {
+    "scripts/run_uncertainty.py": "548a89ab4b94192b1fdd538a612afb0251066b7133e16220bdb3a9f30906076f",
+    "configs/uncertainty.json": "525988c4444e5e035622e74e9b73626e70a42f48f981963ff69b7224c493a1a1",
+    "src/solar_bidding/__init__.py": "403df3db0ba168b51619f605690074a314cd80d8e5d40d4933098f26528afdd3",
+    "src/solar_bidding/data.py": "19fa3bb777a9149ae01a35bcdb4e5745081b615307e7b90d290edcf7985d7f07",
+    "src/solar_bidding/experiments.py": "1cd615a1c1c252a515d2f482fb109afa4c9356e95ebb89836b06004e9b4a3404",
+    "src/solar_bidding/forecast.py": "ae5ef3bf3c59b12b05555583acea06291aa558ef2a5ced40d767c0906eac53e5",
+    "src/solar_bidding/model.py": "1cc32014d606bc4384a672dfb12635356df304cef4c1e7281d2fe35144d927b0",
+    "src/solar_bidding/risk_experiment.py": "97ab083007d98b093f2212a168fb3e528e58bafc70dbc22806b17976abfe33ff",
+    "src/solar_bidding/scenario.py": "0b7c34070f5feb7472f30bb74eb3685fbd6d5768a55276a5d8ebed306e530f7f",
+    "src/solar_bidding/uncertainty.py": "5f7f65e20ad90fc2222f41d3873912ba5ab4bec9edbd51cd30e70c24af52aea5"
+  },
+  "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
+  "numpy": "2.4.4",
+  "pandas": "2.3.2",
+  "scipy": "1.16.1",
+  "sklearn": "1.8.0"
+}

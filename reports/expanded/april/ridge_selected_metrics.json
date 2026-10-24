@@ -1,0 +1,19 @@
+{
+  "kind": "ridge",
+  "horizon": 72,
+  "planning_multiplier": 1.0,
+  "tie_break": false,
+  "cash_aud": 24557.127967203407,
+  "report_value_aud_mwh": 67.86115000000001,
+  "terminal_adjustment_aud": -678.6115000000001,
+  "net_value_aud": 23878.516467203408,
+  "final_energy_mwh": 0.0,
+  "reserve_revenue_aud": 0.0,
+  "throughput_mwh": 289.86842105263156,
+  "projected_intervals": 0,
+  "mean_solve_ms": 4.544219618952729,
+  "window": "april",
+  "method": "ridge_selected",
+  "test_start": "2026-04-22 00:05:00+10:00",
+  "test_end": "2026-04-29 00:00:00+10:00"
+}

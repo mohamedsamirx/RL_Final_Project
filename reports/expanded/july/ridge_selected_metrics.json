@@ -1,0 +1,19 @@
+{
+  "kind": "ridge",
+  "horizon": 72,
+  "planning_multiplier": 1.0,
+  "tie_break": false,
+  "cash_aud": 33617.94503912406,
+  "report_value_aud_mwh": 81.0,
+  "terminal_adjustment_aud": 810.0,
+  "net_value_aud": 34427.94503912406,
+  "final_energy_mwh": 20.0,
+  "reserve_revenue_aud": 0.0,
+  "throughput_mwh": 318.25321503887403,
+  "projected_intervals": 0,
+  "mean_solve_ms": 5.8867016994207955,
+  "window": "july",
+  "method": "ridge_selected",
+  "test_start": "2026-07-22 00:05:00+10:00",
+  "test_end": "2026-07-29 00:00:00+10:00"
+}

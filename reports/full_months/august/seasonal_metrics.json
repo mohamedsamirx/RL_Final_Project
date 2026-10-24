@@ -1,0 +1,20 @@
+{
+  "kind": "seasonal",
+  "horizon": 24,
+  "planning_multiplier": 1.0,
+  "tie_break": false,
+  "cash_aud": 108799.68557599203,
+  "report_value_aud_mwh": 73.1,
+  "terminal_adjustment_aud": -731.0,
+  "net_value_aud": 108068.68557599203,
+  "final_energy_mwh": 0.0,
+  "reserve_revenue_aud": -2.4258373088059667e-17,
+  "throughput_mwh": 3307.7559988763505,
+  "projected_intervals": 0,
+  "mean_solve_ms": 2.639038010777614,
+  "window": "august",
+  "method": "seasonal",
+  "test_start": "2026-08-01 00:05:00+10:00",
+  "test_end": "2026-09-01 00:00:00+10:00",
+  "test_days": 31
+}

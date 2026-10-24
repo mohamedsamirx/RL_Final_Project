@@ -1,0 +1,19 @@
+{
+  "kind": "rule",
+  "horizon": 24,
+  "planning_multiplier": 1.0,
+  "tie_break": false,
+  "cash_aud": 31860.74328001618,
+  "report_value_aud_mwh": 81.0,
+  "terminal_adjustment_aud": 170.52631578947364,
+  "net_value_aud": 32031.269595805654,
+  "final_energy_mwh": 12.105263157894736,
+  "reserve_revenue_aud": 0.0,
+  "throughput_mwh": 130.52502308402586,
+  "projected_intervals": 776,
+  "mean_solve_ms": 0.0007051383450050793,
+  "window": "july",
+  "method": "rule",
+  "test_start": "2026-07-22 00:05:00+10:00",
+  "test_end": "2026-07-29 00:00:00+10:00"
+}
