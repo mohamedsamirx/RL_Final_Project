@@ -1,0 +1,26 @@
+{
+  "protocol_version": 1,
+  "frozen_at_utc": "2026-10-24T20:00:16Z",
+  "region": "NSW1",
+  "duid": "NYNGAN1",
+  "windows": [
+    {"name": "january", "start": "2026-01-01", "days": 28},
+    {"name": "april", "start": "2026-04-01", "days": 28},
+    {"name": "july", "start": "2026-07-01", "days": 28}
+  ],
+  "train_days": 14,
+  "validation_days": 7,
+  "test_days": 7,
+  "horizons": [12, 24, 72],
+  "planning_terminal_multipliers": [0.5, 1.0, 1.5],
+  "alpha_grid": [1.0, 100.0, 10000.0],
+  "default_horizon": 24,
+  "spike_threshold_aud_mwh": 1000.0,
+  "selection_window": "january",
+  "selection_metric": "validation net value with common inventory valuation",
+  "selection_scope": "Select ridge horizon/terminal multiplier on January validation only; freeze for all held-out evaluations. Forecast alpha selected on each window's own validation, refit through validation. Never tune on test cash.",
+  "primary_market": "solar",
+  "seed": 42,
+  "battery": {"power_mw": 10.0, "capacity_mwh": 20.0, "initial_mwh": 10.0, "eta_charge": 0.95, "eta_discharge": 0.95, "degradation_aud_mwh": 1.0, "connection_mw": 15.0, "reserve_duration_h": 0.08333333333333333},
+  "caution": "Historical untouched windows, not a prospective experiment. Selection informed by prior exploratory October pilot; all new test data remain excluded from selection. Main benchmark excludes hypothetical reserve revenue."
+}

@@ -1,0 +1,62 @@
+{
+  "protocol_version": 1,
+  "frozen_at_utc": "2026-10-24T20:33:51.361984+00:00",
+  "region": "NSW1",
+  "duid": "NYNGAN1",
+  "windows": [
+    {
+      "name": "may_uncertainty",
+      "start": "2026-04-03",
+      "days": 42
+    },
+    {
+      "name": "september_uncertainty",
+      "start": "2026-08-04",
+      "days": 42
+    }
+  ],
+  "train_days": 14,
+  "calibration_days": 7,
+  "validation_days": 7,
+  "test_days": 14,
+  "horizon": 72,
+  "ridge_alpha": 100.0,
+  "scenarios": 8,
+  "cvar_alpha": 0.75,
+  "risk_weights": [
+    0.0,
+    0.25,
+    1.0
+  ],
+  "validation_daily_risk_weight": 0.25,
+  "rule_low_quantiles": [
+    0.1,
+    0.25,
+    0.4
+  ],
+  "rule_high_quantiles": [
+    0.6,
+    0.75,
+    0.9
+  ],
+  "calibration_origin_stride": 12,
+  "clock_match_hours": 2,
+  "selection_window": "may_uncertainty",
+  "seed": 42,
+  "solar_capacity_mw": 20.0,
+  "planning_terminal_multiplier": 1.0,
+  "primary_market": "solar_energy_only",
+  "selection": "Select risk weight and rule quantile levels on May validation only using mean daily incremental net value minus 0.25*CVaR_0.75 of daily incremental loss. Freeze for both test windows. Recompute numerical rule thresholds from local pretest history. Forecast fit uses training only; joint residual library uses disjoint calibration only; no refit invalidates calibration.",
+  "new_control_interface": "Common charge, discharge and solar-curtailment fraction per future interval; all planned controls shared by every scenario. Local physical curtailment enforces connection limit. All compared MPCs use the same fractional actuator; original absolute-MW pilot results are not pooled with this experiment.",
+  "caution": "Open-loop scenario plan with receding-horizon feedback, not a multistage scenario tree. Eight paths and 0.75 CVaR give only two tail paths. Empirical bootstrap intervals have no formal coverage guarantee. No synthetic price spikes or test-date adaptation. New test dates are disjoint from the earlier 80-day study.",
+  "battery": {
+    "power_mw": 10.0,
+    "capacity_mwh": 20.0,
+    "initial_mwh": 10.0,
+    "eta_charge": 0.95,
+    "eta_discharge": 0.95,
+    "degradation_aud_mwh": 1.0,
+    "connection_mw": 15.0,
+    "reserve_duration_h": 0.08333333333333333
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "protocol_version": 2,
+  "frozen_at_utc": "2026-10-24T21:04:09.498876+00:00",
+  "region": "NSW1",
+  "duid": "NYNGAN1",
+  "windows": [
+    {
+      "name": "december_stress",
+      "start": "2025-11-20",
+      "days": 35,
+      "test_days": 7,
+      "role": "externally selected retrospective event stress; December 18-24, including AEMO Q4 2025 Table 2 events on December 18-19"
+    },
+    {
+      "name": "june_calibration",
+      "start": "2026-05-04",
+      "days": 42,
+      "test_days": 14,
+      "role": "calendar holdout; June 1-14"
+    },
+    {
+      "name": "october_recent",
+      "start": "2026-09-17",
+      "days": 35,
+      "test_days": 7,
+      "role": "calendar holdout; October 15-21, latest complete week selected before outcomes"
+    }
+  ],
+  "train_days": 14,
+  "calibration_days": 7,
+  "validation_days": 7,
+  "horizon": 72,
+  "ridge_alpha": 100.0,
+  "scenarios": 8,
+  "cvar_alpha": 0.75,
+  "risk_weight": 0.25,
+  "rolling_error_days": 14,
+  "calibration_origin_stride": 12,
+  "clock_match_hours": 2,
+  "calibration_candidates": [
+    "fixed",
+    "rolling",
+    "ecc"
+  ],
+  "selection_window": "december_stress",
+  "selection_metric": "mean empirical ensemble CRPS for price and solar normalized by training-only standard deviations at hourly validation origins; not test revenue",
+  "rule_low_quantiles": [
+    0.1,
+    0.25,
+    0.4
+  ],
+  "rule_high_quantiles": [
+    0.6,
+    0.75,
+    0.9
+  ],
+  "validation_daily_risk_weight": 0.25,
+  "interval_methods": [
+    "linear",
+    "weibull"
+  ],
+  "primary_interval_method": "weibull",
+  "ecc_quantile_levels": "i/(S+1), i=1..S, with historical joint path rank template",
+  "seed": 42,
+  "solar_capacity_mw": 20.0,
+  "primary_market": "solar_energy_only",
+  "information_boundary": "All joint residual paths must have origin+72 <= decision index. Point model is trained on the first 14 days and remains frozen. Rolling library can include earlier validation/test realizations only after all 72 targets mature. No event-date warning flag enters observations.",
+  "caution": "The stress week is intentionally selected using an external report of high prices; it is not representative or prospective. New test dates must be disjoint from the prior 80-day and 28-day studies. Method design follows previous experiments, but fitted weights, error banks and earliest December validation selection use only local prior observations. Report quantile measurement correction separately from model changes.",
+  "battery": {
+    "power_mw": 10.0,
+    "capacity_mwh": 20.0,
+    "initial_mwh": 10.0,
+    "eta_charge": 0.95,
+    "eta_discharge": 0.95,
+    "degradation_aud_mwh": 1.0,
+    "connection_mw": 15.0,
+    "reserve_duration_h": 0.08333333333333333
+  },
+  "analysis_frozen_at_utc": "2026-10-24T21:06:18.743156+00:00",
+  "protocol_amendment": "Before any new controller fit or evaluation: use empirical CRPS, not iid-fair correction, because ECC-Q members are stratified and historical templates are sampled without replacement. Dates, methods and assets unchanged. Prior draft retained in configs/archive/calibration_v1_draft.json."
+}

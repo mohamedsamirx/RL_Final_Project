@@ -1,0 +1,492 @@
+[
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251120.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251120.zip",
+    "sha256": "e997d7230dcdb0b02fe5a27d7bc6aad7092c69eef8a7292222cfcbccc174f3e9",
+    "bytes": 5497863,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251121.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251121.zip",
+    "sha256": "5e2ca1fedad0e8a1b0d36efc01bc5b9daa0559e371a1fb105962e2770addbf63",
+    "bytes": 5549822,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251122.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251122.zip",
+    "sha256": "9432a8749b6a1c9a635ac41d0b3bf1668cb81a30f57c29c0bb7e8d68a07c5aef",
+    "bytes": 5491159,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251123.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251123.zip",
+    "sha256": "c0c8dc3917a4d28c2eea2863b42b2402cfd91c8b75b8098847fcf646991bb2a5",
+    "bytes": 5478979,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251124.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251124.zip",
+    "sha256": "e8a3161eeb29bec8e06d145551164e3a0ab05e831873a036d7039590d2da6abd",
+    "bytes": 5504986,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251125.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251125.zip",
+    "sha256": "3ca8f406e3ec0c0a104fc4dd22255bfa7ebbfbffdf4f5358d2cb1c20cdb770d4",
+    "bytes": 5583707,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251126.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251126.zip",
+    "sha256": "32550db7250b6343836b02087a20d70f4ddb82e4e83a452a067fb4603951a512",
+    "bytes": 5544786,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251127.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251127.zip",
+    "sha256": "6cd150551c781e036fcc29b708d2974d97576f96dd0b16c49a84352ef02a677c",
+    "bytes": 5408984,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251128.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251128.zip",
+    "sha256": "edd80f76887ff28513266e0ba8b9dead30d4a67e0809fe539b5d754b156600f3",
+    "bytes": 5444059,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251129.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251129.zip",
+    "sha256": "503e567cb640116b845e0b4276cad13783d7633417367794a8b2ed79deb35681",
+    "bytes": 5321635,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251130.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251130.zip",
+    "sha256": "484d736da9d286609f795bf4d4325054c85221c5272e82acd04ec8b3cbdfb2c2",
+    "bytes": 5328768,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251201.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251201.zip",
+    "sha256": "c97881fb6d7b5efa633f2f355417b73646d2971e4322638336a513670fdb360a",
+    "bytes": 5272205,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251202.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251202.zip",
+    "sha256": "5b134a6f5de07315325b0a12b84abb9a843b82345a4eee8027852dac35a7e134",
+    "bytes": 5205440,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251203.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251203.zip",
+    "sha256": "5570ee9825b6f0f88a9616a15361ed593aa225ab3e1b0f9a26970d41dfe72f7b",
+    "bytes": 5188554,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251204.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251204.zip",
+    "sha256": "5a0e62614b2a5655bfa41e89548e491fcd39a56689c8ede31d9b2417cadb9639",
+    "bytes": 5257115,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251205.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251205.zip",
+    "sha256": "21c450163cb17073c0f798391e5d3d53ad7d623d6caeef28ab6e73248ebfeec7",
+    "bytes": 5199220,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251206.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251206.zip",
+    "sha256": "9fd35e58a553c438bdebe74ad992701fcd369b5c7c2b61f2baf0761e57ca2c19",
+    "bytes": 5219626,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251207.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251207.zip",
+    "sha256": "56a5bfd497c3d8c3e2b58213ad2842ac2e5d1d669ed256dd2010f1353a6a71fe",
+    "bytes": 5218905,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251208.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251208.zip",
+    "sha256": "b35554a3f2149dfb2fcf860c032593015fbf5aa672bf8811ed5c9732c7be653c",
+    "bytes": 5236515,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251209.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251209.zip",
+    "sha256": "f923acd2fe84cfc0b5fed89c88e59df97f52fec9fad0b83046b0c9096950cfc9",
+    "bytes": 5346938,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251210.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251210.zip",
+    "sha256": "02a94e246510a564ece174597b2f4e63e93486fb10512130ed505a4e6ba6e2ad",
+    "bytes": 5394495,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251211.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251211.zip",
+    "sha256": "3d906649522070b0511c06f59a3b0df2a44478051a0b92ed50a8f1b882333dd0",
+    "bytes": 5367611,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251212.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251212.zip",
+    "sha256": "93ee751c4c5af64d3dd89fa65a76952d34f8d6ce215dd2f37973506aa742d5b1",
+    "bytes": 5289433,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251213.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251213.zip",
+    "sha256": "1ba5601deb4e538df1ef639231791ea9ca550727e668d906e44aa128bd9f73df",
+    "bytes": 5185016,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251214.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251214.zip",
+    "sha256": "a0f0cb228f924733d6c02947531bf5a873fe04578dccece625b1bf1771d9f4b8",
+    "bytes": 5292424,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251215.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251215.zip",
+    "sha256": "cdadcdd254a7b1380712d0cb3744ddf1ccf91816152f5a0f5f84b4e1181e6aa6",
+    "bytes": 5342915,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251216.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251216.zip",
+    "sha256": "9b25c97311d523c43b081afc3b0c5dc89637037a0b809c6ca1f083b715fcc5fa",
+    "bytes": 5275679,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251217.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251217.zip",
+    "sha256": "3b8dbad4cadb519c99398afa4fb30a0558aff140bc0f985bd64910a66e50f377",
+    "bytes": 5261045,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251218.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251218.zip",
+    "sha256": "0449af930e6dde5670f0914d4547baaba9214f7a7a2ab8e803e61a939e94fad8",
+    "bytes": 5254974,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251219.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251219.zip",
+    "sha256": "f81a80973f00c539bd8ee1892b5fefcfc139bb04ecfe4d4d9553fff3ed5218e0",
+    "bytes": 5226376,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251220.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251220.zip",
+    "sha256": "00a820ec2b24b3923125110983fc76e046123510a483d690b9517ea6a7be932e",
+    "bytes": 5204901,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251221.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251221.zip",
+    "sha256": "3bb31cee45c4efef07fe525ac18b90338102ca8951134e4975d3b33df02880a2",
+    "bytes": 5257401,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251222.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251222.zip",
+    "sha256": "c312baeac048e81a69d11cac16e1680a8e85a6c767f76950fecde5d5dda6d965",
+    "bytes": 5321544,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251223.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251223.zip",
+    "sha256": "a9da624f05f00f6eb7e4e323e866f48cf33166f035b6068e52b2958c070aa1e2",
+    "bytes": 5291820,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20251224.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20251224.zip",
+    "sha256": "c4ac4bdaac99c82c35f28388502db4449a55ae0401f356a1ed2e70cf98a56f5e",
+    "bytes": 5234864,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251120.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251120.zip",
+    "sha256": "26890f11769cc6af2cb59f71c4503920ba20972ab3a8a396f33cde5c46aa30e1",
+    "bytes": 1139615,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251121.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251121.zip",
+    "sha256": "906383ce1038cef1a8a7243181c488ea023c1922d2b3b45b896204877ed65b56",
+    "bytes": 1137086,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251122.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251122.zip",
+    "sha256": "2595933a4b8b60880816140bbabdfd123991896df522a9aab496501dab2a13fa",
+    "bytes": 1152827,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251123.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251123.zip",
+    "sha256": "b5d737eadc1d215ed9a27c1fd775352cc7b1a22285596bf155b2568b737fec76",
+    "bytes": 1137596,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251124.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251124.zip",
+    "sha256": "bb3fc63deb224e436d4552e118083c32c6f635806fb1404f2cd2656e9a1257ba",
+    "bytes": 1149438,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251125.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251125.zip",
+    "sha256": "3fd67fc82787b6e4434b0e411e891789c0be70f65511a2437e8e24bc45c5aff3",
+    "bytes": 1142195,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251126.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251126.zip",
+    "sha256": "5615da2fe24bd746046f66bf15ff3714e1384d34f0f01b420d39cf54f748639c",
+    "bytes": 1140642,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251127.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251127.zip",
+    "sha256": "fe0d91c5e42aff71af5e4a2b15eb72c45774220a084b33c3d05271a0c3d9b285",
+    "bytes": 1144747,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251128.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251128.zip",
+    "sha256": "654e0abd41bb9e22a42d937dae319bde553dafc65b4d78f8207eade51090256f",
+    "bytes": 1156484,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251129.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251129.zip",
+    "sha256": "69f6030a798f571ede8d409003604e96179b276133b442cf5b2651e6de7cbeb6",
+    "bytes": 1148364,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251130.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251130.zip",
+    "sha256": "8028374cfe5da4b4dd4e3ccd2cfe197a43f72b82469d94c30f9f25114a64c9a3",
+    "bytes": 1136892,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251201.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251201.zip",
+    "sha256": "28158ab37cf4923f7f0d39f2a4502b3faaa0ea11091c6e07976022596b59e744",
+    "bytes": 1144773,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251202.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251202.zip",
+    "sha256": "f5af83b9742d5d07c5993ccfd44f76fd28abd2e37cc16e98a4bfde83da084e09",
+    "bytes": 1132932,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251203.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251203.zip",
+    "sha256": "f0ae8150cd25bf057483570f8ed40f6c3346a14c31641092b76742f345af1768",
+    "bytes": 1126315,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251204.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251204.zip",
+    "sha256": "42c82e255dda18e4db4c411ed2868ca7798d996800c2024c23ca3f0350227342",
+    "bytes": 1147590,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251205.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251205.zip",
+    "sha256": "135584978d1c7a655c6efeb822153eb4838ccbbbed0df0467117e466521fcf4c",
+    "bytes": 1151108,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251206.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251206.zip",
+    "sha256": "fac8f7c6eb9f2461b16deaeb5509b9d76b7f2c925273cb15a38093028f2015dc",
+    "bytes": 1145059,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251207.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251207.zip",
+    "sha256": "143198140a4a0fcf447204f57d3196a89fb44c822c44192db50dc6bca3ebbe71",
+    "bytes": 1134850,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251208.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251208.zip",
+    "sha256": "7766524571e1cf3132c6417af3fe0f741649235b93d2fb7759284dda532b1f99",
+    "bytes": 1147086,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251209.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251209.zip",
+    "sha256": "4ba4098fc62cbf5b4e65b6f43c7159150d2f7e617861a3a39b7a6d3f311d1750",
+    "bytes": 1158447,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251210.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251210.zip",
+    "sha256": "38e60677ac0fe37d7160999e909126b68612d9e6ece84b25f587c2760ce4e54a",
+    "bytes": 1160664,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251211.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251211.zip",
+    "sha256": "873ad98cf0af390cd3d874f3c9930f7d74eb6892f87e408c07dbf0538e21b988",
+    "bytes": 1152464,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251212.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251212.zip",
+    "sha256": "b97e02733a3c913391b765ea6ed5414043876a969a55b24fdba3e86078e09813",
+    "bytes": 1162972,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251213.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251213.zip",
+    "sha256": "1f9217c41789675a2dcbc70207d47977d5f42fbb4a16ed92251be91e17250201",
+    "bytes": 1151112,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251214.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251214.zip",
+    "sha256": "1fcfa44e64b136249886c76caea4564049b7c38b81973ea6d5d903c258966291",
+    "bytes": 1137048,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251215.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251215.zip",
+    "sha256": "e1798a4a0e021390980b01b740a357ed70b264d366fcf56bbcfda2260f547ff0",
+    "bytes": 1142087,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251216.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251216.zip",
+    "sha256": "fba625a5ae27ed8acd4a26c74d6a1354d6f2a86a4f2dbe171760bc265cdba858",
+    "bytes": 1148465,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251217.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251217.zip",
+    "sha256": "c77f4cbe3024a941de74dc0a9311001411e604442ba5d475fdc1d854a7704ccb",
+    "bytes": 1157031,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251218.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251218.zip",
+    "sha256": "0204f8b7133fa730133b95342b62868302f86dc501dacc5bc9b0cea5979756d8",
+    "bytes": 1175652,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251219.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251219.zip",
+    "sha256": "ea07499c73dfb0c2437342cad7f7de6244e4a866b8b7d46e2341d489ab8d0d61",
+    "bytes": 1179044,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251220.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251220.zip",
+    "sha256": "b95af03e8df4c3e97d295868f2f36feb14846e1091c7b8e09eff6f354a8010b1",
+    "bytes": 1164642,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251221.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251221.zip",
+    "sha256": "4e415daa618bc517020ca9130eec0752201e0e77e9b27ddab8e30bd13a459281",
+    "bytes": 1165874,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251222.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251222.zip",
+    "sha256": "97a5f015baeeddc7a5a107db61311fdf0eb1b5009bd0318e8180f241567724b4",
+    "bytes": 1165647,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251223.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251223.zip",
+    "sha256": "65fb6ab17220014a09fde3424edb26d8f7e6982b0f6a6be2ec94f558074b3f9f",
+    "bytes": 1151659,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20251224.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20251224.zip",
+    "sha256": "f29948fe764a4b9c07e2ac970c1b01b59966e880ee05fab15b52316541f5f96c",
+    "bytes": 1151435,
+    "selected_rows": 288
+  }
+]

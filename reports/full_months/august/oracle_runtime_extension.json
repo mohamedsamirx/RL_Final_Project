@@ -1,0 +1,14 @@
+{
+  "reason": "Original offline hindsight solve reached 10-second deadline; no controller results or physical/economic constraints changed.",
+  "scope": "August full-window offline oracle only",
+  "time_limit_seconds": 120.0,
+  "mip_rel_gap": 1e-06,
+  "source": "scripts/finish_offline_oracle.py",
+  "source_sha256": "097e0755a6e7ca18b3466e43c57e91578324ded6d57eae8b76be768d788119ff",
+  "status": "complete",
+  "solver_status": 0,
+  "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+  "success": true,
+  "mip_gap": 0.0,
+  "mip_dual_bound": -165051.3702560459
+}

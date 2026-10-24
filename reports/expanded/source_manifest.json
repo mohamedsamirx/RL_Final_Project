@@ -1,0 +1,20 @@
+{
+  "src/solar_bidding/forecast.py": "ae5ef3bf3c59b12b05555583acea06291aa558ef2a5ced40d767c0906eac53e5",
+  "src/solar_bidding/data.py": "19fa3bb777a9149ae01a35bcdb4e5745081b615307e7b90d290edcf7985d7f07",
+  "src/solar_bidding/experiments.py": "1cd615a1c1c252a515d2f482fb109afa4c9356e95ebb89836b06004e9b4a3404",
+  "src/solar_bidding/__init__.py": "403df3db0ba168b51619f605690074a314cd80d8e5d40d4933098f26528afdd3",
+  "src/solar_bidding/model.py": "1cc32014d606bc4384a672dfb12635356df304cef4c1e7281d2fe35144d927b0",
+  "scripts/report_expanded.py": "168821d155b76bda98e87a3175a622c510b3871fc9531154ad2c43e1e154bf19",
+  "scripts/run_expanded.py": "2e8b1111ae9aeb0f7cfa2979abb2f8591066c9be1a3ad4b954175332a45dcc36",
+  "scripts/download_data.py": "953e2264d9a5a86cfea8f8f549e428245081fe90ddfe06b0d114709d041a2f44",
+  "scripts/verify_results.py": "4ca6657a9c0ada4fd3ed6e74886e5f99bbfc704716eafdd2b43bb8dae42d2f24",
+  "scripts/download_expanded.py": "4f90ec63d61b19ad406e731b91f1e6c514bab087c979821af67ccab432c10c8d",
+  "scripts/download_solar.py": "fd525af3d9b0f1526f1d5d845fc87f7d561180b47497e93aaaf8401b16a63baa",
+  "scripts/verify_expanded.py": "0cc284cccf06725b8ffb4e5e3b8d55fb97445dc64a6008ad5ecd4f21ec533df7",
+  "scripts/diagnose_spike.py": "656c4e1e5abe89d1bb323fd57352c2a6d800ed14fcfd35e15c416a42c5a61ac7",
+  "scripts/run_experiment.py": "550c67ebdfd9cc71329b402d388da1cee9336f1dd680f387a32167daae78dfb0",
+  "scripts/summarize_results.py": "7cf85a7adc9955d52fb39253a18c82ea8708a87dd5de78c106dc82309df0b120",
+  "configs/pilot.json": "cc4c4a50788dd8008f74d019f2f3d47deb7bb065ab0aac868972bf0e6ddfff85",
+  "configs/expanded.json": "6b7fffe3315885e7582e3cac43c672870680dcaab5f3f2746f029eefd43143b3",
+  "tests/test_model.py": "4941b53d5a9cef90a0625eab1b1bd99231117dd0ae31615d9f681d3f2d2d9fe5"
+}

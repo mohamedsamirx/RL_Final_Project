@@ -1,0 +1,42 @@
+{
+  "protocol_version": 1,
+  "extension_frozen_at_utc": "2026-10-24T20:10:57.501397+00:00",
+  "region": "NSW1",
+  "duid": "NYNGAN1",
+  "windows": [
+    {
+      "name": "february",
+      "start": "2026-01-11",
+      "days": 49,
+      "test_days": 28
+    },
+    {
+      "name": "august",
+      "start": "2026-07-11",
+      "days": 52,
+      "test_days": 31
+    }
+  ],
+  "train_days": 14,
+  "validation_days": 7,
+  "alpha_grid": [
+    1.0,
+    100.0,
+    10000.0
+  ],
+  "frozen_controller_selection": "reports/expanded/selected.json",
+  "default_horizon": 24,
+  "primary_market": "solar",
+  "reason": "Calendar summer and winter full months added after the first three holdout weeks were found to contain no prices above AUD 1000/MWh. Dates fixed before reading these new test prices or profits. No controller retuning based on the extension tests.",
+  "caution": "Transparent coverage-driven extension, not part of the initial predeclared three-window study. January/July local pretest dates overlap prior study windows; the February/August TEST dates are new and disjoint. Still not prospective or multi-year evidence.",
+  "battery": {
+    "power_mw": 10.0,
+    "capacity_mwh": 20.0,
+    "initial_mwh": 10.0,
+    "eta_charge": 0.95,
+    "eta_discharge": 0.95,
+    "degradation_aud_mwh": 1.0,
+    "connection_mw": 15.0,
+    "reserve_duration_h": 0.08333333333333333
+  }
+}

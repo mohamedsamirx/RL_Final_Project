@@ -1,0 +1,33 @@
+{
+  "rows": 4032,
+  "region": "NSW1",
+  "first": "2026-10-01 00:05:00+10:00",
+  "last": "2026-10-15 00:00:00+10:00",
+  "interval_minutes": 5,
+  "missing_intervals": 0,
+  "duplicates": 0,
+  "raw_rows": 4032,
+  "intervention_rows_removed": 0,
+  "negative_scada_clipped": 0,
+  "units": {
+    "RRP": "AUD/MWh",
+    "RAISE6SECRRP": "AUD/MWh of enabled capacity per hour",
+    "SCADAVALUE": "MW instantaneous telemetry",
+    "solar_mw": "MW scaled telemetry proxy"
+  },
+  "ranges": {
+    "RRP": {
+      "min": -9.58559,
+      "max": 23200.0
+    },
+    "RAISE6SECRRP": {
+      "min": 0.0,
+      "max": 0.29
+    },
+    "solar_mw": {
+      "min": 0.0,
+      "max": 19.80392156862745
+    }
+  },
+  "solar_assumption": "NYNGAN1 measured SCADA / 102 * 20; clipped at zero; NOT unconstrained availability, NOT settlement interval-average generation."
+}

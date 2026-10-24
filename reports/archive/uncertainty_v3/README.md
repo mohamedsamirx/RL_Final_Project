@@ -1,0 +1,137 @@
+# Solar and Battery Market Bidding
+
+Reinforcement-learning final project: learn market dynamics and evaluate constrained
+solar–battery control using real Australian NEM data. This repository contains a reproducible pilot, a spike-event diagnosis, and a
+chronological seasonal benchmark. It is a research simulator, not a production
+bidding system or a reproduction of the supplied papers.
+
+## Start here
+
+- [Latest: uncertainty-aware research and new 28-day experiment](reports/uncertainty/README.md)
+- [Uncertainty research review](docs/research/uncertainty_review.md)
+- [Frozen uncertainty protocol](docs/uncertainty_protocol.md)
+
+- [Previous study: diagnosis and 80 held-out days](reports/study_results.md)
+- [Detailed spike diagnosis](reports/diagnostics/README.md)
+- [Frozen expanded-evaluation protocol](docs/expanded_protocol.md)
+- [Glossary](docs/glossary.md)
+- [Research and paper summaries](docs/research/literature_review.md)
+- [Mathematical model, information timing and limitations](docs/formulation.md)
+- [Work log, issue table and next phases](docs/roadmap.md)
+- [Original pilot results](reports/pilot_results.md) — preserved under reports/archive/pilot_v1 with matching source snapshots
+- [Original GPT notes, preserved](GPT_Notes/v1.md)
+
+## Reproduce
+
+Python 3.11+; CPU-only, SciPy HiGHS MILP, no commercial solver required.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[dev]'
+python scripts/download_data.py --days 2
+# Inspect the small extract before expanding:
+python scripts/download_data.py --days 14
+python scripts/download_solar.py
+python -m pytest -q
+python scripts/run_experiment.py
+python scripts/summarize_results.py
+python scripts/verify_results.py
+```
+
+If running without editable installation, prepend `PYTHONPATH=src` to the final
+commands. The checked-in configuration fixes dates, asset, split, horizon and seed.
+Raw archives are cached and hash manifests are saved. Archive retention can change;
+preserve raw ZIPs locally for exact replay. Data downloads use the public AEMO
+endpoints and do not require credentials. Review source reuse terms before
+redistributing data; raw ZIPs and processed data are excluded from Git.
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `configs/` | Explicit pilot configuration |
+| `scripts/` | Download and experiment entry points |
+| `src/solar_bidding/` | Data validation, forecasting, physics, optimizer |
+| `tests/` | Accounting, feasibility, data-integrity and leakage checks |
+| `docs/` | Research, assumptions, decisions and phase plan |
+| `data/` | Cached raw/processed data and provenance manifests |
+| `reports/` | Metrics, trajectories, run metadata and figures |
+
+The final solar/reserve scope uses scaled measured solar telemetry and an assumed
+enabled reserve capacity model. It does not simulate offer clearing or activation.
+Interpret all revenue as simulated value under the documented assumptions.
+
+## Reproduce the expanded study
+
+These commands preserve the original pilot outputs. Local raw ZIPs are reused.
+The downloaders keep at most four requests active. No credentials or GPU are used.
+
+```bash
+PYTHONPATH=src python scripts/diagnose_spike.py
+PYTHONPATH=src python scripts/download_expanded.py
+PYTHONPATH=src python scripts/run_expanded.py
+PYTHONPATH=src python scripts/verify_expanded.py
+PYTHONPATH=src python scripts/report_expanded.py
+PYTHONPATH=src python scripts/download_full_months.py
+# The recorded August offline hindsight solve needed a longer deadline:
+mkdir -p reports/full_months/august
+PYTHONPATH=src python scripts/finish_offline_oracle.py
+PYTHONPATH=src python scripts/run_full_months.py
+PYTHONPATH=src python scripts/verify_full_months.py
+PYTHONPATH=src python scripts/report_study.py
+```
+
+The first phase uses 14 training + 7 validation + 7 test days per seasonal window.
+The separate extension uses 14 training + 7 validation days before each full
+February/August test month. Six-hour planning and terminal multiplier 1 were
+selected on January validation and frozen. The extension was added after the
+initial three test weeks showed no spikes; that adaptive coverage decision is
+explicit in the protocol and combined report.
+
+Runs checkpoint each completed controller and record source/config fingerprints.
+An interrupted run can resume from completed controllers. If core source changes,
+start a new output folder or preserve the old run first; do not silently mix code
+versions. Model fitting uses only local pretest history. Test battery energy is
+continuous across days, and all candidates share a common reporting inventory value.
+
+The old root-level pilot source_manifest describes its original source version;
+use the preserved matching source under reports/archive/pilot_v1/source to replay
+that version exactly. New run specifications identify the expanded study's code.
+The currently installed runtime's observed package versions are recorded in
+requirements-observed.txt; this is an environment snapshot rather than a complete
+cross-platform dependency lock.
+
+The offline oracle helper records a separate 120-second solver deadline and source
+fingerprint for the full August hindsight problem. The original ten-second offline
+attempt timed out on this host; all online-controller solves retained their original
+settings. If a run was interrupted at that oracle, complete the helper and resume
+run_full_months.py; completed controllers are read from checkpoints.
+
+## Reproduce the uncertainty experiment
+
+Research and protocol are frozen separately in docs/uncertainty_protocol.md and
+configs/uncertainty.json. This study uses 14 training, 7 calibration, 7 validation
+and 14 test days per window. Forecasts are not refit after collecting calibration
+errors. It compares tuned rules, a point forecast, bootstrap-mean and joint
+scenario controls using the same fractional solar-curtailment actuator.
+
+```bash
+PYTHONPATH=src python scripts/download_uncertainty.py
+PYTHONPATH=src python scripts/run_uncertainty.py
+PYTHONPATH=src python scripts/verify_uncertainty.py
+PYTHONPATH=src python scripts/report_uncertainty.py
+```
+
+Core source fingerprints and each completed controller's trajectory, daily values,
+metrics and residual library are retained under reports/uncertainty. Completed
+controllers are reused on resume. The validation grid is small, uses May validation
+only, and is frozen before either test. A zero selected risk penalty is allowed.
+The independent verifier reconstructs the calibration errors, checks chronology
+and disjoint test timestamps, and recomputes daily CVaR independently.
+
+This open-loop scenario planner shares all future controls across paths, which
+prevents anticipatory scenario-specific actions but is conservative. Eight paths
+provide only two effective CVaR tail paths at alpha 0.75. Its empirical forecast
+intervals have no formal coverage guarantee. The results are not pooled with the
+older 80-day study because actuator and calibration protocols differ.

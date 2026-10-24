@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "controller_runs": 18,
+  "executed_intervals": 48384,
+  "unique_test_intervals": 8064,
+  "test_days": 28,
+  "archive_hashes": 224,
+  "audited_maturity_records": 34776,
+  "latest_target_minus_decision_max": -1,
+  "validation_selection": "forecast empirical CRPS, not test revenue",
+  "stress_sampling": "externally documented retrospective event, separately reported",
+  "heldout_disjointness": "passed",
+  "physical_cash_inventory_cvar": "passed",
+  "groups": [
+    {
+      "window": "december_stress",
+      "method": "rule",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "december_stress",
+      "method": "point",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "december_stress",
+      "method": "fixed",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "december_stress",
+      "method": "rolling",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "december_stress",
+      "method": "ecc",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "december_stress",
+      "method": "oracle",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "june_calibration",
+      "method": "rule",
+      "intervals": 4032,
+      "passed": true
+    },
+    {
+      "window": "june_calibration",
+      "method": "point",
+      "intervals": 4032,
+      "passed": true
+    },
+    {
+      "window": "june_calibration",
+      "method": "fixed",
+      "intervals": 4032,
+      "passed": true
+    },
+    {
+      "window": "june_calibration",
+      "method": "rolling",
+      "intervals": 4032,
+      "passed": true
+    },
+    {
+      "window": "june_calibration",
+      "method": "ecc",
+      "intervals": 4032,
+      "passed": true
+    },
+    {
+      "window": "june_calibration",
+      "method": "oracle",
+      "intervals": 4032,
+      "passed": true
+    },
+    {
+      "window": "october_recent",
+      "method": "rule",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "october_recent",
+      "method": "point",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "october_recent",
+      "method": "fixed",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "october_recent",
+      "method": "rolling",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "october_recent",
+      "method": "ecc",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "october_recent",
+      "method": "oracle",
+      "intervals": 2016,
+      "passed": true
+    }
+  ]
+}

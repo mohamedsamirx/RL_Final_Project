@@ -1,0 +1,10 @@
+window,split,intervals,negative_price_intervals,spike_intervals,min_price,max_price
+january,train,4032,258,12,-999.97582,11938.04854
+january,validation,2016,309,0,-31.42867,149.99
+january,test,2016,203,0,-38.16,237.84214
+april,train,4032,287,0,-25.5,237.8617
+april,validation,2016,221,0,-8.80162,177.06183
+april,test,2016,64,0,-3.6441,124.5383
+july,train,4032,73,0,-8.5,234.94
+july,validation,2016,0,0,1.25719,207.92578
+july,test,2016,37,0,-8.76806,311.91

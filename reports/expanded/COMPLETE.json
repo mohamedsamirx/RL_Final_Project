@@ -1,0 +1,14 @@
+{
+  "status": "complete",
+  "windows": 3,
+  "test_days": 21,
+  "controller_runs": 21,
+  "selected": {
+    "horizon": 72,
+    "planning_multiplier": 1.0,
+    "selection_window": "january",
+    "selection_metric": "validation net value at common train-median inventory mark",
+    "validation_value_aud": 13949.617709598966,
+    "config_sha256": "6b7fffe3315885e7582e3cac43c672870680dcaab5f3f2746f029eefd43143b3"
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "method": "linear",
+    "expected_uniform_coverage": 0.5833333333333334,
+    "measured_uniform_coverage": 0.58263
+  },
+  {
+    "method": "weibull",
+    "expected_uniform_coverage": 0.75,
+    "measured_uniform_coverage": 0.7502
+  }
+]

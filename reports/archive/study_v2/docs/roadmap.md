@@ -1,0 +1,92 @@
+# Work log and phase plan
+
+## Current phase: reproducible pilot
+
+- Read both supplied papers' formulations and evaluations; screen newer literature.
+- Validate two days before expanding to fourteen.
+- Preserve raw archives and hash manifests; plot every modeled signal.
+- Implement independent physics/accounting and rolling MILP.
+- Compare fixed classical forecasts and learned ridge forecasts on held-out days.
+- Add solar telemetry replay and explicitly hypothetical reserve capacity allocation.
+
+See reports for actual execution status; implementation is not a scientific result.
+
+## Next phase: research-quality evaluation
+
+1. Obtain multiple seasons and at least two years with frozen chronological splits.
+   Choose dates before examining controller results; archive the extraction manifests.
+2. Distinguish solar availability from dispatched SCADA; acquire availability or
+   state explicitly that curtailment-recovery claims are unavailable.
+3. Validate reserve enablement/activation/trapezium assumptions against AEMO guides;
+   run activation and reserve-price-collapse stress tests.
+4. Add a solar-only counterfactual and calculate incremental battery value.
+5. Implement calibrated joint residual scenarios and non-anticipative risk-aware MPC.
+   Tune risk only on validation; evaluate daily/weekly downside across enough blocks.
+6. Check course expectations for a direct RL contribution; implement compact SAC
+   against frozen shared environment if needed, with multiple seeds and equal budgets.
+7. Analyze forecast accuracy versus downstream value, including ablations and failures.
+
+## Later
+
+SDP baseline, decision-focused learning, realistic dispatch replay (e.g. Nempy),
+additional FCAS services, an interactive research demo, customer interviews.
+
+## Not now
+
+Live market bidding, production compliance claims, guaranteed financial returns,
+emissions-reduction claims without marginal-emissions data, large transformer training,
+or an LLM agent layer before the small model and market assumptions are validated.
+
+## Issues and priorities
+
+| ID | Priority | Status | Evidence / impact |
+|---|---|---|---|
+| 1 | P1 | Next phase | SCADA is realized dispatched power, not unconstrained available solar; curtailment recovery cannot be inferred. |
+| 2 | P1 | Next phase | Reserve enablement and zero activation are explicit simplifying assumptions; capacity revenue is hypothetical. |
+| 3 | P1 | Next phase | Four test days cannot establish generalization across seasons or market shifts. |
+| 4 | P2 | Current phase | Independent simulator tests cover physics, negative prices, reserve feasibility and leakage. |
+| 5 | P2 | Next phase | Fixed terminal valuation and two-hour horizon need sensitivity analysis. |
+| 6 | P2 | Next phase | Learned forecast MPC is not direct RL; final method must match course expectations. |
+
+## Executed milestone — 2026-10-24
+
+- Downloaded 14 days of prices and solar telemetry after validating the two-day sample.
+- Executed 15 controller/configuration comparisons over the same four held-out days.
+- Repeated the full pilot after feasibility fixes; reported financial results agreed.
+- Thirteen tests and Ruff lint/format checks passed; source compilation passed.
+- Independent audit checked 17,280 executed intervals and 28 raw archive hashes.
+- The simple price-threshold rule beat all forecast MPC methods in this window.
+  Ridge beat the two classical forecast MPC baselines. A few spike intervals dominate
+  value, so this is evidence for further event-aware analysis, not learning superiority.
+
+## Second milestone: diagnosis and expanded evaluation
+
+- Preserved the first pilot's reports and matching source under reports/archive/pilot_v1.
+- Reconstructed the October event with issued forecasts, pre-action inventory,
+  charging/discharging and cash. The learned battery was empty for 10/12 spike
+  intervals; persistence had energy but deferred equally valued actions.
+- Added an economic-optimum-preserving early-export tie comparator. The original
+  baseline remains available; its financial results are not silently replaced.
+- Tested a 3x3 horizon/terminal grid on October validation for diagnosis and a
+  separate 3x3 January validation grid for frozen new-study controller selection.
+- Ran the original predeclared January/April/July held-out weeks. The absence of
+  spikes in those three weeks motivated a separately frozen February/August
+  full-month coverage extension. See configs/full_months.json for the disclosure.
+- Primary expanded comparisons exclude hypothetical reserve earnings. The joint
+  reserve model remains a clearly labelled pilot, not a compliant market simulator.
+- See reports/study_results.md for completed-run figures, metrics, provenance,
+  the combined independent audit and the interpretation of all blocks.
+
+The next learning experiment is scenario-based uncertainty modeling under the
+same physical and evaluation contract, with new holdouts. Direct SAC can be added
+against this frozen benchmark if required by the final course method selection.
+
+Final second-milestone verification: 19 unit/regression tests passed; Ruff
+lint/format and source compilation passed. The expanded-study audits cover
+35 controller/block replays, 161,280 executed intervals, and 298 unique raw
+archive hashes. August's offline hindsight MILP required an explicitly recorded
+120-second deadline after the ten-second attempt timed out; it finished optimal
+with zero reported MIP gap. No online-controller settings were changed.
+
+Keep a validation-tuned threshold-rule check in the next-phase baseline work:
+the present rule's 25th/75th quantile levels were predefined, not optimized.

@@ -1,0 +1,6 @@
+Change,Net difference AUD
+Sign-aware minus original rule,-111.61859758986975
+Tuned minus sign-aware rule,1043.0028103772493
+Bootstrap mean minus point,1203.14353533939
+Scenario neutral minus bootstrap mean,333.52456498879474
+Scenario risk minus scenario neutral,444.0726042013848

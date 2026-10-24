@@ -1,0 +1,9 @@
+{
+  "rows": 10080,
+  "first": "2025-11-20 00:05:00+10:00",
+  "last": "2025-12-25 00:00:00+10:00",
+  "missing_intervals": 0,
+  "duplicate_intervals": 0,
+  "negative_scada_clipped": 0,
+  "config_sha256": "e4a278ac5035af08c9644b1dba5a5b296b86907ed92340113134f1ce78cf47eb"
+}

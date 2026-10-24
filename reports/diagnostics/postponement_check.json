@@ -1,0 +1,17 @@
+{
+  "original": {
+    "first_discharge_mw": -0.0,
+    "first_charge_mw": 0.0,
+    "economic_plan_value_aud": 7030.757095588231
+  },
+  "forced_first_discharge": {
+    "first_discharge_mw": 10.0,
+    "first_charge_mw": 0.0,
+    "economic_plan_value_aud": 7030.757095588231
+  },
+  "lexicographic": {
+    "first_discharge_mw": 10.0,
+    "first_charge_mw": 0.0,
+    "economic_plan_value_aud": 7030.757094588237
+  }
+}

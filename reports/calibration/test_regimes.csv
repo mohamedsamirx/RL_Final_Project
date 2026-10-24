@@ -1,0 +1,4 @@
+Window,Role,Days,Negative intervals,Spikes >1000,Min price,Max price
+december_stress,event stress,7,206,12,-999.98522,14001.01
+june_calibration,calendar,14,29,0,-5.01,199.6703
+october_recent,calendar,7,16,0,-10.5,230.59

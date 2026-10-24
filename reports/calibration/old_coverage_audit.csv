@@ -1,0 +1,5 @@
+window,signal,original_linear_coverage,weibull_coverage,forecast_target_count
+may_uncertainty,price,0.5874979177078128,0.7608695652173914,24012
+may_uncertainty,solar,0.8443694819257038,0.8888055972013993,24012
+september_uncertainty,price,0.5356488422455439,0.6990671331001166,24012
+september_uncertainty,solar,0.6665417291354323,0.7186406796601699,24012

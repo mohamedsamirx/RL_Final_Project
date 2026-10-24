@@ -1,0 +1,38 @@
+[
+  {
+    "horizon": 24,
+    "alpha": 1.0,
+    "validation_scores": [
+      {
+        "alpha": 1.0,
+        "standardized_mse": 0.9904218769940133
+      },
+      {
+        "alpha": 100.0,
+        "standardized_mse": 1.0011429479356413
+      },
+      {
+        "alpha": 10000.0,
+        "standardized_mse": 1.2551758587501416
+      }
+    ]
+  },
+  {
+    "horizon": 72,
+    "alpha": 1.0,
+    "validation_scores": [
+      {
+        "alpha": 1.0,
+        "standardized_mse": 1.0949752712331202
+      },
+      {
+        "alpha": 100.0,
+        "standardized_mse": 1.09499806610746
+      },
+      {
+        "alpha": 10000.0,
+        "standardized_mse": 1.3596846623380265
+      }
+    ]
+  }
+]

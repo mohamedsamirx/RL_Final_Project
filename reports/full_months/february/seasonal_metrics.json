@@ -1,0 +1,20 @@
+{
+  "kind": "seasonal",
+  "horizon": 24,
+  "planning_multiplier": 1.0,
+  "tie_break": false,
+  "cash_aud": 194715.9784380778,
+  "report_value_aud_mwh": 57.06003,
+  "terminal_adjustment_aud": -570.6003,
+  "net_value_aud": 194145.3781380778,
+  "final_energy_mwh": 0.0,
+  "reserve_revenue_aud": -2.68292332794573e-17,
+  "throughput_mwh": 3129.834678006128,
+  "projected_intervals": 0,
+  "mean_solve_ms": 3.260206265153217,
+  "window": "february",
+  "method": "seasonal",
+  "test_start": "2026-02-01 00:05:00+10:00",
+  "test_end": "2026-03-01 00:00:00+10:00",
+  "test_days": 28
+}

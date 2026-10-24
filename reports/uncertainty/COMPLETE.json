@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "test_days": 28,
+  "test_market_intervals": 8064,
+  "controller_runs": 16,
+  "selected": {
+    "selection_window": "may_uncertainty",
+    "low_quantile": 0.25,
+    "high_quantile": 0.6,
+    "risk_weight": 0.25,
+    "risk_utility": 1039.355487150399,
+    "rule_utility": 1508.9631170586663,
+    "metric": "mean daily incremental value - 0.25 * CVaR_0.75(daily incremental loss)",
+    "horizon": 72,
+    "scenario_count": 8
+  }
+}

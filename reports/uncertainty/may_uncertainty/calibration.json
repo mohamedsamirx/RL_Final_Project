@@ -1,0 +1,10 @@
+{
+  "train_end": 4032,
+  "calibration_end": 6048,
+  "validation_end": 8064,
+  "test_end": 12096,
+  "calibration_paths": 163,
+  "origin_stride": 12,
+  "last_calibration_target_index": 6047,
+  "forecast_refit_after_calibration": false
+}

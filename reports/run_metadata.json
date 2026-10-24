@@ -1,0 +1,60 @@
+{
+  "config": {
+    "region": "NSW1",
+    "archive_start": "2026-10-01",
+    "archive_days": 14,
+    "battery": {
+      "power_mw": 10.0,
+      "capacity_mwh": 20.0,
+      "initial_mwh": 10.0,
+      "eta_charge": 0.95,
+      "eta_discharge": 0.95,
+      "degradation_aud_mwh": 1.0,
+      "connection_mw": 15.0,
+      "reserve_duration_h": 0.08333333333333333
+    },
+    "horizon": 24,
+    "train_days": 8,
+    "validation_days": 2,
+    "test_days": 4,
+    "seed": 42
+  },
+  "config_sha256": "cc4c4a50788dd8008f74d019f2f3d47deb7bb065ab0aac868972bf0e6ddfff85",
+  "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
+  "platform": "Linux-5.15.0-198-generic-x86_64-with-glibc2.35",
+  "numpy": "2.4.4",
+  "pandas": "2.3.2",
+  "scipy": "1.16.1",
+  "sklearn": "1.8.0",
+  "selected_alpha": 100.0,
+  "tuning": [
+    {
+      "alpha": 1.0,
+      "validation_standardized_mse": 175.93730877018115
+    },
+    {
+      "alpha": 100.0,
+      "validation_standardized_mse": 175.8447074888805
+    },
+    {
+      "alpha": 10000.0,
+      "validation_standardized_mse": 176.0360643321785
+    }
+  ],
+  "terminal_aud_mwh": 105.62483,
+  "train_intervals": [
+    0,
+    2304
+  ],
+  "validation_intervals": [
+    2304,
+    2880
+  ],
+  "test_intervals": [
+    2880,
+    4032
+  ],
+  "test_start": "2026-10-11 00:05:00+10:00",
+  "test_end": "2026-10-15 00:00:00+10:00",
+  "caution": "14-day pilot. No seasonal robustness claim; solar is scaled telemetry, reserve assumes enablement and zero activation."
+}

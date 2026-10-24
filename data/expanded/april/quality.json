@@ -1,0 +1,9 @@
+{
+  "rows": 8064,
+  "start": "2026-04-01 00:05:00+10:00",
+  "end": "2026-04-29 00:00:00+10:00",
+  "missing_intervals": 0,
+  "duplicates": 0,
+  "negative_scada_clipped": 0,
+  "config_sha256": "6b7fffe3315885e7582e3cac43c672870680dcaab5f3f2746f029eefd43143b3"
+}

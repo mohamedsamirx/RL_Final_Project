@@ -1,0 +1,140 @@
+{
+  "status": "passed",
+  "controller_runs": 21,
+  "executed_intervals": 42336,
+  "raw_archive_hashes": 168,
+  "source_fingerprints_verified": 7,
+  "daily_inventory_attribution": "telescopes to total net value",
+  "hypothetical_reserve_revenue": "excluded",
+  "oracle_bounds": "passed",
+  "selection_check": "validation grid argmax passed",
+  "groups": [
+    {
+      "window": "january",
+      "method": "rule",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "january",
+      "method": "persistence",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "january",
+      "method": "persistence_lex",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "january",
+      "method": "seasonal",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "january",
+      "method": "ridge_default",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "january",
+      "method": "ridge_selected",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "january",
+      "method": "oracle",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "april",
+      "method": "rule",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "april",
+      "method": "persistence",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "april",
+      "method": "persistence_lex",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "april",
+      "method": "seasonal",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "april",
+      "method": "ridge_default",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "april",
+      "method": "ridge_selected",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "april",
+      "method": "oracle",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "july",
+      "method": "rule",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "july",
+      "method": "persistence",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "july",
+      "method": "persistence_lex",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "july",
+      "method": "seasonal",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "july",
+      "method": "ridge_default",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "july",
+      "method": "ridge_selected",
+      "intervals": 2016,
+      "passed": true
+    },
+    {
+      "window": "july",
+      "method": "oracle",
+      "intervals": 2016,
+      "passed": true
+    }
+  ],
+  "offline_runtime_extensions": []
+}

@@ -1,0 +1,19 @@
+{
+  "kind": "persistence",
+  "horizon": 24,
+  "planning_multiplier": 1.0,
+  "tie_break": true,
+  "cash_aud": 19362.221147584325,
+  "report_value_aud_mwh": 67.86115000000001,
+  "terminal_adjustment_aud": -678.6115000000001,
+  "net_value_aud": 18683.609647584326,
+  "final_energy_mwh": 0.0,
+  "reserve_revenue_aud": -2.900457651833221e-17,
+  "throughput_mwh": 149.08846260160573,
+  "projected_intervals": 0,
+  "mean_solve_ms": 4.7527869661309285,
+  "window": "april",
+  "method": "persistence_lex",
+  "test_start": "2026-04-22 00:05:00+10:00",
+  "test_end": "2026-04-29 00:00:00+10:00"
+}

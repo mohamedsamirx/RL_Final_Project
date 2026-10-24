@@ -1,0 +1,26 @@
+[
+  {
+    "method": "rule",
+    "spike_intervals": 12,
+    "spike_cash_aud": 127031.02593153593,
+    "other_cash_aud": 13695.098463478353
+  },
+  {
+    "method": "ridge_mpc",
+    "spike_intervals": 12,
+    "spike_cash_aud": 20166.202961577612,
+    "other_cash_aud": 3728.7351436629724
+  },
+  {
+    "method": "seasonal_mpc",
+    "spike_intervals": 12,
+    "spike_cash_aud": 8800.394253594775,
+    "other_cash_aud": 8792.80371270608
+  },
+  {
+    "method": "perfect_foresight",
+    "spike_intervals": 12,
+    "spike_cash_aud": 127031.02593153593,
+    "other_cash_aud": 27787.37092241898
+  }
+]

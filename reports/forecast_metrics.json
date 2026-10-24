@@ -1,0 +1,20 @@
+[
+  {
+    "method": "persistence",
+    "RRP_mae": 164.42585635416665,
+    "RAISE6SECRRP_mae": 0.022454947916666666,
+    "solar_mw_mae": 0.4295172930283224
+  },
+  {
+    "method": "seasonal",
+    "RRP_mae": 365.17136469618055,
+    "RAISE6SECRRP_mae": 0.029847552083333333,
+    "solar_mw_mae": 0.6527011846405228
+  },
+  {
+    "method": "ridge",
+    "RRP_mae": 207.86575430986687,
+    "RAISE6SECRRP_mae": 0.02208106930582852,
+    "solar_mw_mae": 0.42690636722071246
+  }
+]

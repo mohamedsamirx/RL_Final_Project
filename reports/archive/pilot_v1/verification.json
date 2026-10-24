@@ -1,0 +1,97 @@
+{
+  "trajectory_groups": [
+    {
+      "market": "energy",
+      "method": "rule",
+      "intervals": 1152,
+      "passed": true
+    },
+    {
+      "market": "energy",
+      "method": "persistence_mpc",
+      "intervals": 1152,
+      "passed": true
+    },
+    {
+      "market": "energy",
+      "method": "seasonal_mpc",
+      "intervals": 1152,
+      "passed": true
+    },
+    {
+      "market": "energy",
+      "method": "ridge_mpc",
+      "intervals": 1152,
+      "passed": true
+    },
+    {
+      "market": "energy",
+      "method": "perfect_foresight",
+      "intervals": 1152,
+      "passed": true
+    },
+    {
+      "market": "solar",
+      "method": "rule",
+      "intervals": 1152,
+      "passed": true
+    },
+    {
+      "market": "solar",
+      "method": "persistence_mpc",
+      "intervals": 1152,
+      "passed": true
+    },
+    {
+      "market": "solar",
+      "method": "seasonal_mpc",
+      "intervals": 1152,
+      "passed": true
+    },
+    {
+      "market": "solar",
+      "method": "ridge_mpc",
+      "intervals": 1152,
+      "passed": true
+    },
+    {
+      "market": "solar",
+      "method": "perfect_foresight",
+      "intervals": 1152,
+      "passed": true
+    },
+    {
+      "market": "solar_reserve",
+      "method": "rule",
+      "intervals": 1152,
+      "passed": true
+    },
+    {
+      "market": "solar_reserve",
+      "method": "persistence_mpc",
+      "intervals": 1152,
+      "passed": true
+    },
+    {
+      "market": "solar_reserve",
+      "method": "seasonal_mpc",
+      "intervals": 1152,
+      "passed": true
+    },
+    {
+      "market": "solar_reserve",
+      "method": "ridge_mpc",
+      "intervals": 1152,
+      "passed": true
+    },
+    {
+      "market": "solar_reserve",
+      "method": "perfect_foresight",
+      "intervals": 1152,
+      "passed": true
+    }
+  ],
+  "audited_intervals": 17280,
+  "archive_hashes_verified": 28,
+  "status": "passed"
+}

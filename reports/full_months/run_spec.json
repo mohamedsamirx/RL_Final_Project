@@ -1,0 +1,68 @@
+{
+  "config": {
+    "protocol_version": 1,
+    "extension_frozen_at_utc": "2026-10-24T20:10:57.501397+00:00",
+    "region": "NSW1",
+    "duid": "NYNGAN1",
+    "windows": [
+      {
+        "name": "february",
+        "start": "2026-01-11",
+        "days": 49,
+        "test_days": 28
+      },
+      {
+        "name": "august",
+        "start": "2026-07-11",
+        "days": 52,
+        "test_days": 31
+      }
+    ],
+    "train_days": 14,
+    "validation_days": 7,
+    "alpha_grid": [
+      1.0,
+      100.0,
+      10000.0
+    ],
+    "frozen_controller_selection": "reports/expanded/selected.json",
+    "default_horizon": 24,
+    "primary_market": "solar",
+    "reason": "Calendar summer and winter full months added after the first three holdout weeks were found to contain no prices above AUD 1000/MWh. Dates fixed before reading these new test prices or profits. No controller retuning based on the extension tests.",
+    "caution": "Transparent coverage-driven extension, not part of the initial predeclared three-window study. January/July local pretest dates overlap prior study windows; the February/August TEST dates are new and disjoint. Still not prospective or multi-year evidence.",
+    "battery": {
+      "power_mw": 10.0,
+      "capacity_mwh": 20.0,
+      "initial_mwh": 10.0,
+      "eta_charge": 0.95,
+      "eta_discharge": 0.95,
+      "degradation_aud_mwh": 1.0,
+      "connection_mw": 15.0,
+      "reserve_duration_h": 0.08333333333333333
+    }
+  },
+  "selected": {
+    "horizon": 72,
+    "planning_multiplier": 1.0,
+    "selection_window": "january",
+    "selection_metric": "validation net value at common train-median inventory mark",
+    "validation_value_aud": 13949.617709598966,
+    "config_sha256": "6b7fffe3315885e7582e3cac43c672870680dcaab5f3f2746f029eefd43143b3"
+  },
+  "fingerprints": {
+    "scripts/run_full_months.py": "10a6aaf2001c13bd6e9188cad63fc2000e83afb0daaba7201928fe8d19abcf25",
+    "scripts/run_expanded.py": "2e8b1111ae9aeb0f7cfa2979abb2f8591066c9be1a3ad4b954175332a45dcc36",
+    "configs/full_months.json": "a51911f9643de54a7c91d3da89e88e31df3b6547dd0ef793380ffac241fc0a13",
+    "reports/expanded/selected.json": "6d79325f6dd87eca227807ca4c88c245e0133c0aa050cb50c3351390930a1dc8",
+    "src/solar_bidding/__init__.py": "403df3db0ba168b51619f605690074a314cd80d8e5d40d4933098f26528afdd3",
+    "src/solar_bidding/data.py": "19fa3bb777a9149ae01a35bcdb4e5745081b615307e7b90d290edcf7985d7f07",
+    "src/solar_bidding/experiments.py": "1cd615a1c1c252a515d2f482fb109afa4c9356e95ebb89836b06004e9b4a3404",
+    "src/solar_bidding/forecast.py": "ae5ef3bf3c59b12b05555583acea06291aa558ef2a5ced40d767c0906eac53e5",
+    "src/solar_bidding/model.py": "1cc32014d606bc4384a672dfb12635356df304cef4c1e7281d2fe35144d927b0"
+  },
+  "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
+  "numpy": "2.4.4",
+  "pandas": "2.3.2",
+  "scipy": "1.16.1",
+  "sklearn": "1.8.0"
+}

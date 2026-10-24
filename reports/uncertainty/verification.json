@@ -1,0 +1,111 @@
+{
+  "status": "passed",
+  "controller_runs": 16,
+  "executed_intervals": 64512,
+  "unique_test_intervals": 8064,
+  "test_days": 28,
+  "archive_hashes": 168,
+  "calibration_paths_reconstructed": true,
+  "chronology_and_holdout_disjointness": "passed",
+  "validation_only_selection": "passed",
+  "independent_cash_inventory_and_daily_cvar": "passed",
+  "oracle_bounds": "passed",
+  "groups": [
+    {
+      "window": "may_uncertainty",
+      "method": "rule_original",
+      "intervals": 4032,
+      "passed": true
+    },
+    {
+      "window": "may_uncertainty",
+      "method": "rule_sign",
+      "intervals": 4032,
+      "passed": true
+    },
+    {
+      "window": "may_uncertainty",
+      "method": "rule_tuned",
+      "intervals": 4032,
+      "passed": true
+    },
+    {
+      "window": "may_uncertainty",
+      "method": "point",
+      "intervals": 4032,
+      "passed": true
+    },
+    {
+      "window": "may_uncertainty",
+      "method": "scenario_mean",
+      "intervals": 4032,
+      "passed": true
+    },
+    {
+      "window": "may_uncertainty",
+      "method": "scenario_neutral",
+      "intervals": 4032,
+      "passed": true
+    },
+    {
+      "window": "may_uncertainty",
+      "method": "scenario_risk",
+      "intervals": 4032,
+      "passed": true
+    },
+    {
+      "window": "may_uncertainty",
+      "method": "oracle",
+      "intervals": 4032,
+      "passed": true
+    },
+    {
+      "window": "september_uncertainty",
+      "method": "rule_original",
+      "intervals": 4032,
+      "passed": true
+    },
+    {
+      "window": "september_uncertainty",
+      "method": "rule_sign",
+      "intervals": 4032,
+      "passed": true
+    },
+    {
+      "window": "september_uncertainty",
+      "method": "rule_tuned",
+      "intervals": 4032,
+      "passed": true
+    },
+    {
+      "window": "september_uncertainty",
+      "method": "point",
+      "intervals": 4032,
+      "passed": true
+    },
+    {
+      "window": "september_uncertainty",
+      "method": "scenario_mean",
+      "intervals": 4032,
+      "passed": true
+    },
+    {
+      "window": "september_uncertainty",
+      "method": "scenario_neutral",
+      "intervals": 4032,
+      "passed": true
+    },
+    {
+      "window": "september_uncertainty",
+      "method": "scenario_risk",
+      "intervals": 4032,
+      "passed": true
+    },
+    {
+      "window": "september_uncertainty",
+      "method": "oracle",
+      "intervals": 4032,
+      "passed": true
+    }
+  ]
+}

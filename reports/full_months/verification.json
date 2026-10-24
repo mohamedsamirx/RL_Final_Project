@@ -1,0 +1,104 @@
+{
+  "status": "passed",
+  "controller_runs": 14,
+  "executed_intervals": 118944,
+  "raw_archive_hashes": 202,
+  "source_fingerprints_verified": 9,
+  "daily_inventory_attribution": "telescopes to total net value",
+  "hypothetical_reserve_revenue": "excluded",
+  "oracle_bounds": "passed",
+  "selection_check": "prior frozen selection unchanged",
+  "groups": [
+    {
+      "window": "february",
+      "method": "rule",
+      "intervals": 8064,
+      "passed": true
+    },
+    {
+      "window": "february",
+      "method": "persistence",
+      "intervals": 8064,
+      "passed": true
+    },
+    {
+      "window": "february",
+      "method": "persistence_lex",
+      "intervals": 8064,
+      "passed": true
+    },
+    {
+      "window": "february",
+      "method": "seasonal",
+      "intervals": 8064,
+      "passed": true
+    },
+    {
+      "window": "february",
+      "method": "ridge_default",
+      "intervals": 8064,
+      "passed": true
+    },
+    {
+      "window": "february",
+      "method": "ridge_selected",
+      "intervals": 8064,
+      "passed": true
+    },
+    {
+      "window": "february",
+      "method": "oracle",
+      "intervals": 8064,
+      "passed": true
+    },
+    {
+      "window": "august",
+      "method": "rule",
+      "intervals": 8928,
+      "passed": true
+    },
+    {
+      "window": "august",
+      "method": "persistence",
+      "intervals": 8928,
+      "passed": true
+    },
+    {
+      "window": "august",
+      "method": "persistence_lex",
+      "intervals": 8928,
+      "passed": true
+    },
+    {
+      "window": "august",
+      "method": "seasonal",
+      "intervals": 8928,
+      "passed": true
+    },
+    {
+      "window": "august",
+      "method": "ridge_default",
+      "intervals": 8928,
+      "passed": true
+    },
+    {
+      "window": "august",
+      "method": "ridge_selected",
+      "intervals": 8928,
+      "passed": true
+    },
+    {
+      "window": "august",
+      "method": "oracle",
+      "intervals": 8928,
+      "passed": true
+    }
+  ],
+  "offline_runtime_extensions": [
+    {
+      "file": "reports/full_months/august/oracle_runtime_extension.json",
+      "time_limit_seconds": 120.0,
+      "success": true
+    }
+  ]
+}
