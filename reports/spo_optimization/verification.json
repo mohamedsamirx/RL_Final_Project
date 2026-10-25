@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "input_market_sha256": "941dcde53c41b1e4f07db26e353b2a2af17352245ab9602b65b56cc777f6bdd5",
+  "candidate_seed_pairs": 21,
+  "selected_checkpoint": "init",
+  "test_evaluations": 0,
+  "scope": "Source hashes; training labels, validation-only data boundary, candidate completeness, all seeds/budgets retained, median selection. Does not establish global convergence or generalization."
+}

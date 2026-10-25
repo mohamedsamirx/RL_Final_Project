@@ -1,0 +1,60 @@
+[
+  {
+    "primal_objective": 7.31162754452795e-17,
+    "dual_bound": 0.0,
+    "relative_gap": 1.0,
+    "success": true,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "absolute_primal_dual_gap_aud": 7.31162754452795e-17,
+    "window": "october_fcas_fresh",
+    "trajectory_file": "B_scenario_none_trajectory.csv",
+    "interval_offset": 3719,
+    "timestamp": "2025-10-13 22:00:00+10:00",
+    "saved_relative_gap": 1.0,
+    "reproduced_first_control": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "recorded_first_action": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "note": "Diagnostic replay, not retroactively recorded original primal/dual objectives. Replays same forecaster chronology and state; source dispatch/results are unchanged."
+  },
+  {
+    "primal_objective": 7.31162754452795e-17,
+    "dual_bound": 0.0,
+    "relative_gap": 1.0,
+    "success": true,
+    "status": 0,
+    "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+    "absolute_primal_dual_gap_aud": 7.31162754452795e-17,
+    "window": "october_fcas_fresh",
+    "trajectory_file": "B_scenario_synthetic_stress_trajectory.csv",
+    "interval_offset": 3719,
+    "timestamp": "2025-10-13 22:00:00+10:00",
+    "saved_relative_gap": 1.0,
+    "reproduced_first_control": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "recorded_first_action": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "note": "Diagnostic replay, not retroactively recorded original primal/dual objectives. Replays same forecaster chronology and state; source dispatch/results are unchanged."
+  }
+]

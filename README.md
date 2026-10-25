@@ -7,8 +7,10 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
+- [Latest: V3 reproduction, matched FCAS value and optimization checks](reports/v3_results.md)
+
 - [One-page research narrative](docs/research_narrative.md)
-- [Latest: conditional energy + R6 reserve experiment](reports/fcas/README.md)
+- [Previous: conditional energy + R6 reserve experiment](reports/fcas/README.md)
 - [Paper research agenda and novelty limits](docs/paper/research_agenda.md)
 - [FCAS rules, related work and frozen protocol](docs/fcas_protocol.md)
 

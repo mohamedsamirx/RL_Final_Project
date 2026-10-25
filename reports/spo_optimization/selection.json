@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "selected_checkpoint": "init",
+  "selection_criterion": "median validation value over fixed three seeds",
+  "test_evaluations": 0,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "test_rows_removed": true
+}

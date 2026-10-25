@@ -45,7 +45,7 @@ that equivalent controller. The other three methods require six new block runs,
 The core point/scenario × off/on × none/stress factorial is accompanied by rule,
 C and D comparisons. Report scenario-versus-point differences in the incremental
 reserve effect under each activation case, plus the change in that difference
-under stress. These are deterministic paired effects on two known blocks, not
+under stress. The point/scenario factor bundles forecast distribution/centering and CVaR settings; it compares configured pipelines rather than isolating probabilistic information alone. These are deterministic paired effects on two known blocks, not
 significance tests or an estimate of actual contingency probabilities.
 
 ## P1 — optimization diagnostic, confined to validation

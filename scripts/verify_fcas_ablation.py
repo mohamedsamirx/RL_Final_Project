@@ -21,6 +21,9 @@ def main():
     spec = json.loads((OUT / "run_spec.json").read_text())
     for path, digest in spec["fingerprints"].items():
         assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
+    original_spec = json.loads((ROOT / "reports/fcas/run_spec.json").read_text())
+    for path, digest in original_spec["fingerprints"].items():
+        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest, path
     c = json.loads((ROOT / "configs/fcas.json").read_text())
     b = c["battery"]
     table = pd.read_csv(OUT / "matched_comparison.csv")
@@ -29,6 +32,11 @@ def main():
     intervals = 0
     for w in c["windows"]:
         original = ROOT / "reports/fcas" / w["name"]
+        source_frame = pd.read_csv(ROOT / "data/expanded" / w["name"] / "market.csv")
+        first = (c["train_days"] + c["calibration_days"] + c["validation_days"]) * 288
+        expected = source_frame.iloc[first : first + w["test_days"] * 288].reset_index(
+            drop=True
+        )
         for method in ["rule", "A_point", "B_scenario", "C_joint_spo", "D_value_ridge"]:
             if method in ["A_point", "C_joint_spo"]:
                 tr_path = original / "energy_only_none_trajectory.csv"
@@ -41,6 +49,15 @@ def main():
             tr = pd.read_csv(tr_path)
             m = json.loads(m_path.read_text())
             assert len(tr) == w["test_days"] * 288
+            assert np.isfinite(tr.select_dtypes(include="number")).all().all()
+            assert tr.mip_gap.max() <= 1e-6 + 1e-9
+            assert np.array_equal(
+                pd.to_datetime(tr.timestamp), pd.to_datetime(expected.timestamp)
+            )
+            near(tr.price, expected.RRP)
+            near(tr.solar_mw, expected.solar_mw)
+            assert tr.curtailed_mw.min() >= -1e-6
+            assert (tr.curtailed_mw - tr.solar_mw).max() < 1e-6
             near(tr.enabled_reserve_mw, 0)
             near(tr.capacity_cash_aud, 0)
             near(tr.activation_energy_mwh, 0)
@@ -89,6 +106,13 @@ def main():
             if method == "B_scenario":
                 trace = pd.read_csv(OUT / w["name"] / "B_scenario_off_maturity.csv")
                 assert (trace.latest_target_index < trace.decision_index).all()
+                reference = pd.read_csv(original / "B_scenario_none_maturity.csv")
+                assert list(trace.columns) == list(reference.columns)
+                for column in trace.columns:
+                    if pd.api.types.is_numeric_dtype(trace[column]):
+                        near(trace[column], reference[column])
+                    else:
+                        assert trace[column].equals(reference[column])
     effects = []
     for w in c["windows"]:
         group = table[table.window == w["name"]].set_index(

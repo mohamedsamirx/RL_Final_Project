@@ -1,0 +1,11 @@
+{
+  "selection_window": "october_fcas_fresh",
+  "spo_checkpoint": "init",
+  "ridge_alpha": 10000.0,
+  "scenario_variant": "ecc",
+  "test_outcomes_used": false,
+  "activation_cases_for_value_selection": [
+    "none",
+    "synthetic_stress"
+  ]
+}

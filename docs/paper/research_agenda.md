@@ -144,3 +144,16 @@ context avoids that discharge. This does not contradict the surrogate bound,
 which holds for a common feasible set; it shows why that bound alone does not
 establish full-system optimality. Sensitivity to other uncertain inputs is also
 not new to the literature (see the 2026 PV–battery DFL paper in the review).
+
+## V3 evidence update
+
+The latest milestone now has a successful isolated-environment replay from the
+frozen source, including retraining and reselection, with identical physical and
+financial trajectories. A matched FCAS intervention shows that the October
+scenario controller's higher total value is not a positive reserve contribution:
+its own enabled-minus-disabled value is negative under synthetic stress. A
+three-seed, 1/3/12-epoch validation-only optimization probe still selects the ridge
+initialization. These strengthen computational credibility and interpretation;
+they do not fulfill the broader confirmatory, market-realism or novelty requirements
+above. See [V3 synthesis](../../reports/v3_results.md). The next December/March
+test periods are locked and remain unevaluated at this milestone.

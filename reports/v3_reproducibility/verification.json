@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "source_commit": "15ae127fa46e6ed786830b6586022b4350002c20",
+  "saved_outputs_reused": false,
+  "processed_observations_copied": true,
+  "raw_archives_redownloaded": false,
+  "checkpoints_retrained": true,
+  "selection_recomputed": true,
+  "controller_runs": 24,
+  "controller_intervals": 72576,
+  "max_trajectory_absolute_difference": 0.0,
+  "tolerance_atol": 2e-05,
+  "excluded_comparison_fields": [
+    "solve_seconds",
+    "mip_gap"
+  ],
+  "scope": "Isolated venv and source snapshot; same cached historical observations, not independent reacquisition or independent scientific replication"
+}

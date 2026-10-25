@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "controller_runs": 24,
+  "controller_intervals": 72576,
+  "unique_raw_archives_hashed": 74,
+  "mature_error_access_records": 12096,
+  "relative_gap_records_diagnosed": 2,
+  "gap_diagnostic_note": "Two relative-gap flags replay with near-zero primal/dual objectives; original absolute bounds were not recorded. See diagnostic JSON.",
+  "new_calendar_test_days": 14,
+  "regression_test_days": 7,
+  "capacity_assumed_enabled": true,
+  "activation_historical": false,
+  "scope": "Source/data hashes; train boundaries; selection; actual data alignment; full-interval delivery, grid/SOC/operating mode; cash, activation and inventory; independent daily CVaR; initialization ablation; prior-test overlap. Not registration, dynamics or NEMDE verification."
+}

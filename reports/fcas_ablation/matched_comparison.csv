@@ -1,0 +1,21 @@
+window,method,activation_case,off_source,off_value_aud,on_value_aud,incremental_fcas_value_aud,capacity_cash_aud,activation_energy_mwh
+october_fcas_fresh,rule,none,new reserve-disabled run,44391.727051389236,46490.841062753636,2099.1140113643996,135.3017933333333,0.0
+october_fcas_fresh,rule,synthetic_stress,new reserve-disabled run,44391.727051389236,46275.56154257681,1883.8344911875756,134.56512666666666,7.729999999999999
+october_fcas_fresh,A_point,none,original matched A energy-only run,53304.901118700975,53651.02222164206,346.12110294108425,284.69522426408037,0.0
+october_fcas_fresh,A_point,synthetic_stress,original matched A energy-only run,53304.901118700975,53692.81121060373,387.9100919027551,278.1844780974137,4.813749999999998
+october_fcas_fresh,B_scenario,none,new reserve-disabled run,57150.88416079879,57286.6193203932,135.73515959440556,244.246576272242,0.0
+october_fcas_fresh,B_scenario,synthetic_stress,new reserve-disabled run,57150.88416079879,56988.977691714645,-161.90646908414783,243.60013100041635,2.7871024265690068
+october_fcas_fresh,C_joint_spo,none,A off equivalence: selected C weights equal ridge initialization,53304.901118700975,53651.02222164206,346.12110294108425,284.69522426408037,0.0
+october_fcas_fresh,C_joint_spo,synthetic_stress,A off equivalence: selected C weights equal ridge initialization,53304.901118700975,53692.81121060373,387.9100919027551,278.1844780974137,4.813749999999998
+october_fcas_fresh,D_value_ridge,none,new reserve-disabled run,54962.06597460208,54713.552880498086,-248.513094103997,323.09609690138507,0.0
+october_fcas_fresh,D_value_ridge,synthetic_stress,new reserve-disabled run,54962.06597460208,54691.280164657976,-270.7858099441073,321.66943023471845,9.126666666666665
+november_dfl_stress,rule,none,new reserve-disabled run,142450.05405340515,143152.17444836427,702.1203949591145,54.28956999999999,0.0
+november_dfl_stress,rule,synthetic_stress,new reserve-disabled run,142450.05405340515,137763.08034859877,-4686.9737048063835,53.979569999999995,4.523333333333333
+november_dfl_stress,A_point,none,original matched A energy-only run,96123.2285958647,96207.48783092939,84.25923506468826,75.33636149152025,0.0
+november_dfl_stress,A_point,synthetic_stress,original matched A energy-only run,96123.2285958647,90690.07066338636,-5433.157932478338,74.81302815818691,4.253333333333334
+november_dfl_stress,B_scenario,none,new reserve-disabled run,100502.82390669957,100564.44353170901,61.61962500943628,64.47301429736183,0.0
+november_dfl_stress,B_scenario,synthetic_stress,new reserve-disabled run,100502.82390669957,94365.06801294678,-6137.755893752794,64.37311429736184,2.3782684861318506
+november_dfl_stress,C_joint_spo,none,A off equivalence: selected C weights equal ridge initialization,96123.2285958647,96207.48783092939,84.25923506468826,75.33636149152025,0.0
+november_dfl_stress,C_joint_spo,synthetic_stress,A off equivalence: selected C weights equal ridge initialization,96123.2285958647,90690.07066338636,-5433.157932478338,74.81302815818691,4.253333333333334
+november_dfl_stress,D_value_ridge,none,new reserve-disabled run,87649.90668060345,87728.80857695255,78.9018963490962,53.23457538995724,0.0
+november_dfl_stress,D_value_ridge,synthetic_stress,new reserve-disabled run,87649.90668060345,82215.51469352756,-5434.391987075898,52.837196223290576,3.487811204438075
