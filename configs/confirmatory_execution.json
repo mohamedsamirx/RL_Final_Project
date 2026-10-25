@@ -1,0 +1,110 @@
+{
+  "region": "NSW1",
+  "duid": "NYNGAN1",
+  "train_days": 14,
+  "calibration_days": 7,
+  "validation_days": 7,
+  "horizon": 72,
+  "ridge_alpha": 100.0,
+  "price_floor": -1000.0,
+  "price_cap": 20300.0,
+  "solar_capacity_mw": 20.0,
+  "scenarios": 8,
+  "cvar_alpha": 0.75,
+  "risk_weight": 0.25,
+  "seed": 42,
+  "battery": {
+    "power_mw": 10.0,
+    "capacity_mwh": 20.0,
+    "initial_mwh": 10.0,
+    "eta_charge": 0.95,
+    "eta_discharge": 0.95,
+    "degradation_aud_mwh": 1.0,
+    "connection_mw": 15.0,
+    "reserve_duration_h": 0.08333333333333333
+  },
+  "protocol_version": 1,
+  "frozen_at_utc": "2026-10-25T04:16:45.629707+00:00",
+  "selection_window": "original September 2025 validation only; no new selection",
+  "reserve_limit_mw": 4.0,
+  "training_origin_stride": 72,
+  "training_energy_contexts_mwh": [
+    2.0,
+    10.0,
+    18.0
+  ],
+  "learning_rates": [
+    0.1,
+    1.0
+  ],
+  "training_epochs": 3,
+  "checkpoint_epochs": [
+    0,
+    1,
+    3
+  ],
+  "anchor_gradient_weight": 0.001,
+  "gradient_clip_norm": 10.0,
+  "ridge_alpha_candidates": [
+    1.0,
+    100.0,
+    10000.0
+  ],
+  "calibration_candidates": [
+    "fixed",
+    "rolling",
+    "ecc"
+  ],
+  "rolling_error_days": 14,
+  "calibration_origin_stride": 12,
+  "clock_match_hours": 2,
+  "activation_cases": [
+    "none",
+    "synthetic_stress"
+  ],
+  "activation_contract": "Synthetic requests: ramp to full over 6 s, then hold to 60 s at 18:00 daily; full-interval consecutive requests at 12:00,12:05,12:10 daily. No historical-event claim. Same requests for every method. Full 300 s physical deliverability guard; no claim this is a mandatory R6 duration.",
+  "selection_contract": "September 24-30 2025 validation on new October block; select SPO+ checkpoint by mean closed-loop value across both activation cases. Select ridge alpha the same way. Select scenario family by normalized CRPS across energy, R6 price, solar. Freeze all choices before any new controller test. Local models train on their own first 14 days only.",
+  "claim_scope": "Conditional accepted/enabled R6 MW, ideal response and constant interval energy targets; no NEMDE clearing, physical site registration, measured FCAS compliance, PFR/FPP recovery, marginal losses or network constraints. All legacy test windows are regression replay; only October test dates are newly evaluated. One training seed; not direct RL.",
+  "frequency_probe": "Public FPP_REGION_FREQ_MEASURE investigated separately; any curated four-second proxy requires complete coverage and explicit revision/quality assumptions before use. Synthetic traces are primary engineering stress cases, not historical frequency.",
+  "windows": [
+    {
+      "name": "december_confirmatory",
+      "start": "2025-11-27",
+      "days": 35,
+      "test_days": 7,
+      "test_start": "2025-12-25 00:05:00+10:00",
+      "test_end": "2026-01-01 00:00:00+10:00",
+      "existing_processed_window_overlaps": []
+    },
+    {
+      "name": "march_confirmatory",
+      "start": "2026-02-15",
+      "days": 42,
+      "test_days": 14,
+      "test_start": "2026-03-15 00:05:00+10:00",
+      "test_end": "2026-03-29 00:00:00+10:00",
+      "existing_processed_window_overlaps": []
+    }
+  ],
+  "scope_note": "Bounded milestone: one newly evaluated 14-day October calendar block plus seven November regression days. Other V2 calendar blocks remain preserved, not rerun here. Confirmatory paper evaluation requires additional locked months.",
+  "rule_quantiles": [
+    0.4,
+    0.6
+  ],
+  "activation_stress_clock": "End-of-interval timestamps 12:00,12:05,12:10 request full reserve for 300 seconds each. Timestamp 18:00 requests ramp-to-full in 6 seconds, then hold through 60 seconds (57 full-power-equivalent seconds). Daily in NEM UTC+10 time; artificial stress frequency, not an empirical event rate.",
+  "fixed_selection": {
+    "ridge_alpha": 10000.0,
+    "scenario_variant": "ecc",
+    "spo_checkpoint": "init",
+    "spo_seeds": [
+      42,
+      43,
+      44
+    ]
+  },
+  "confirmatory_lock_sha256": "e270d17e2b755c07c3576ebed6b807084c64951679f6470dac71a723f28f8c54",
+  "execution_frozen_at_utc": "2026-10-25T16:26:42.476352+00:00",
+  "data_month_convention": "Select archive months by interval start (end timestamp minus 5 minutes), then require exact full interval-end coverage.",
+  "equivalence_policy": "If C selects init, verify local seed initialization equals A and reuse those cells explicitly. Reserve-disabled outcomes reuse the none case for stress because r=0. Counts refer to actually executed cases only.",
+  "solver_diagnostics": "Capture original primal/dual bounds and absolute/relative gaps for every numerical solve without modifying its objective or constraints."
+}
