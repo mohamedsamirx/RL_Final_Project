@@ -1,0 +1,30 @@
+[
+  {
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202511010000.zip",
+    "file": "data/raw/PUBLIC_ARCHIVE_DISPATCHPRICE_202511.zip",
+    "bytes": 2243484,
+    "sha256": "5a9cbf8839daa21592c76b1e1d66b1746918ac3088e06276da660bab10de5471",
+    "source_kind": "consolidated_monthly"
+  },
+  {
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202511010000.zip",
+    "file": "data/raw/PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202511.zip",
+    "bytes": 31342528,
+    "sha256": "423734d0c7f96bbadaa3bbd8fe9a59dffe87ea5573912abdd8bfc69561cc1142",
+    "source_kind": "consolidated_monthly"
+  },
+  {
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202512010000.zip",
+    "file": "data/raw/PUBLIC_ARCHIVE_DISPATCHPRICE_202512.zip",
+    "bytes": 1967770,
+    "sha256": "a049719c97e504f1027d3c97fd393fbf997bf36a421c8683c4c1f4828400ccbb",
+    "source_kind": "consolidated_monthly"
+  },
+  {
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202512010000.zip",
+    "file": "data/raw/PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202512.zip",
+    "bytes": 32744632,
+    "sha256": "292ad23d294830441a7979283cdc5ba56ff5cfc55def087af9f2c9d67a6df3e4",
+    "source_kind": "consolidated_monthly"
+  }
+]

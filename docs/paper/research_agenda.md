@@ -157,3 +157,21 @@ initialization. These strengthen computational credibility and interpretation;
 they do not fulfill the broader confirmatory, market-realism or novelty requirements
 above. See [V3 synthesis](../../reports/v3_results.md). The next December/March
 test periods are locked and remain unevaluated at this milestone.
+
+## Locked December/March evidence update
+
+The V3-locked periods have now been executed without reselection. Controller
+rankings reverse: A exceeds B in December, B exceeds A in March. Matched reserve
+effects are negative for all four frozen pipelines on both blocks, even without
+activation. D improves December price MSE over A yet has lower value under the
+same point planner; March's B improves scores and value together. This supports
+bounded context dependence, not a universal ranking or a causal claim that better
+forecasts cause losses.
+
+Both blocks have zero energy-price intervals at or above AUD 1,000/MWh, so they
+do not provide fresh extreme-spike evidence. C remains an initialization fallback
+with verified seed equivalence, not a new trained-SPO+ win. The full-cycle/region,
+market-fidelity and novelty gaps above remain. See the
+[locked evaluation report](../../reports/confirmatory/README.md). The course
+presentation can now use these complete audited results while broader paper work
+remains a separate objective.

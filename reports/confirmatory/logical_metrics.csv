@@ -1,0 +1,57 @@
+window,method,seed,reserve_mode,activation_case,canonical_case,net_value_aud,equivalence_reason
+december_confirmatory,rule,,off,none,rule_off_none,6476.670453118606,
+december_confirmatory,rule,,on,none,rule_on_none,6432.40804139475,
+december_confirmatory,rule,,off,synthetic_stress,rule_off_none,6476.670453118606,r=0: activation has no physical/economic effect
+december_confirmatory,rule,,on,synthetic_stress,rule_on_synthetic_stress,6419.101162627253,
+december_confirmatory,A_point,,off,none,A_point_off_none,11884.089533940449,
+december_confirmatory,A_point,,on,none,A_point_on_none,11862.51413621268,
+december_confirmatory,A_point,,off,synthetic_stress,A_point_off_none,11884.089533940449,r=0: activation has no physical/economic effect
+december_confirmatory,A_point,,on,synthetic_stress,A_point_on_synthetic_stress,11850.560555612312,
+december_confirmatory,B_scenario,,off,none,B_scenario_off_none,10668.817149567309,
+december_confirmatory,B_scenario,,on,none,B_scenario_on_none,10633.533313668708,
+december_confirmatory,B_scenario,,off,synthetic_stress,B_scenario_off_none,10668.817149567309,r=0: activation has no physical/economic effect
+december_confirmatory,B_scenario,,on,synthetic_stress,B_scenario_on_synthetic_stress,10627.885325003395,
+december_confirmatory,D_value_ridge,,off,none,D_value_ridge_off_none,10922.35131400412,
+december_confirmatory,D_value_ridge,,on,none,D_value_ridge_on_none,10825.118304241529,
+december_confirmatory,D_value_ridge,,off,synthetic_stress,D_value_ridge_off_none,10922.35131400412,r=0: activation has no physical/economic effect
+december_confirmatory,D_value_ridge,,on,synthetic_stress,D_value_ridge_on_synthetic_stress,10815.65524314827,
+december_confirmatory,C_joint_spo,42.0,off,none,A_point_off_none,11884.089533940449,selected init is seed invariant and equals A; locally checked
+december_confirmatory,C_joint_spo,42.0,on,none,A_point_on_none,11862.51413621268,selected init is seed invariant and equals A; locally checked
+december_confirmatory,C_joint_spo,42.0,off,synthetic_stress,A_point_off_none,11884.089533940449,r=0: activation has no physical/economic effect; selected init is seed invariant and equals A; locally checked
+december_confirmatory,C_joint_spo,42.0,on,synthetic_stress,A_point_on_synthetic_stress,11850.560555612312,selected init is seed invariant and equals A; locally checked
+december_confirmatory,C_joint_spo,43.0,off,none,A_point_off_none,11884.089533940449,selected init is seed invariant and equals A; locally checked
+december_confirmatory,C_joint_spo,43.0,on,none,A_point_on_none,11862.51413621268,selected init is seed invariant and equals A; locally checked
+december_confirmatory,C_joint_spo,43.0,off,synthetic_stress,A_point_off_none,11884.089533940449,r=0: activation has no physical/economic effect; selected init is seed invariant and equals A; locally checked
+december_confirmatory,C_joint_spo,43.0,on,synthetic_stress,A_point_on_synthetic_stress,11850.560555612312,selected init is seed invariant and equals A; locally checked
+december_confirmatory,C_joint_spo,44.0,off,none,A_point_off_none,11884.089533940449,selected init is seed invariant and equals A; locally checked
+december_confirmatory,C_joint_spo,44.0,on,none,A_point_on_none,11862.51413621268,selected init is seed invariant and equals A; locally checked
+december_confirmatory,C_joint_spo,44.0,off,synthetic_stress,A_point_off_none,11884.089533940449,r=0: activation has no physical/economic effect; selected init is seed invariant and equals A; locally checked
+december_confirmatory,C_joint_spo,44.0,on,synthetic_stress,A_point_on_synthetic_stress,11850.560555612312,selected init is seed invariant and equals A; locally checked
+march_confirmatory,rule,,off,none,rule_off_none,66317.33725724433,
+march_confirmatory,rule,,on,none,rule_on_none,63607.022085528646,
+march_confirmatory,rule,,off,synthetic_stress,rule_off_none,66317.33725724433,r=0: activation has no physical/economic effect
+march_confirmatory,rule,,on,synthetic_stress,rule_on_synthetic_stress,63719.15189029302,
+march_confirmatory,A_point,,off,none,A_point_off_none,72965.81543948781,
+march_confirmatory,A_point,,on,none,A_point_on_none,72448.81966307813,
+march_confirmatory,A_point,,off,synthetic_stress,A_point_off_none,72965.81543948781,r=0: activation has no physical/economic effect
+march_confirmatory,A_point,,on,synthetic_stress,A_point_on_synthetic_stress,72337.11364024623,
+march_confirmatory,B_scenario,,off,none,B_scenario_off_none,77578.4619520545,
+march_confirmatory,B_scenario,,on,none,B_scenario_on_none,77373.97937057186,
+march_confirmatory,B_scenario,,off,synthetic_stress,B_scenario_off_none,77578.4619520545,r=0: activation has no physical/economic effect
+march_confirmatory,B_scenario,,on,synthetic_stress,B_scenario_on_synthetic_stress,77346.3425854382,
+march_confirmatory,D_value_ridge,,off,none,D_value_ridge_off_none,73941.62385036639,
+march_confirmatory,D_value_ridge,,on,none,D_value_ridge_on_none,73350.38132198811,
+march_confirmatory,D_value_ridge,,off,synthetic_stress,D_value_ridge_off_none,73941.62385036639,r=0: activation has no physical/economic effect
+march_confirmatory,D_value_ridge,,on,synthetic_stress,D_value_ridge_on_synthetic_stress,73353.54383833996,
+march_confirmatory,C_joint_spo,42.0,off,none,A_point_off_none,72965.81543948781,selected init is seed invariant and equals A; locally checked
+march_confirmatory,C_joint_spo,42.0,on,none,A_point_on_none,72448.81966307813,selected init is seed invariant and equals A; locally checked
+march_confirmatory,C_joint_spo,42.0,off,synthetic_stress,A_point_off_none,72965.81543948781,r=0: activation has no physical/economic effect; selected init is seed invariant and equals A; locally checked
+march_confirmatory,C_joint_spo,42.0,on,synthetic_stress,A_point_on_synthetic_stress,72337.11364024623,selected init is seed invariant and equals A; locally checked
+march_confirmatory,C_joint_spo,43.0,off,none,A_point_off_none,72965.81543948781,selected init is seed invariant and equals A; locally checked
+march_confirmatory,C_joint_spo,43.0,on,none,A_point_on_none,72448.81966307813,selected init is seed invariant and equals A; locally checked
+march_confirmatory,C_joint_spo,43.0,off,synthetic_stress,A_point_off_none,72965.81543948781,r=0: activation has no physical/economic effect; selected init is seed invariant and equals A; locally checked
+march_confirmatory,C_joint_spo,43.0,on,synthetic_stress,A_point_on_synthetic_stress,72337.11364024623,selected init is seed invariant and equals A; locally checked
+march_confirmatory,C_joint_spo,44.0,off,none,A_point_off_none,72965.81543948781,selected init is seed invariant and equals A; locally checked
+march_confirmatory,C_joint_spo,44.0,on,none,A_point_on_none,72448.81966307813,selected init is seed invariant and equals A; locally checked
+march_confirmatory,C_joint_spo,44.0,off,synthetic_stress,A_point_off_none,72965.81543948781,r=0: activation has no physical/economic effect; selected init is seed invariant and equals A; locally checked
+march_confirmatory,C_joint_spo,44.0,on,synthetic_stress,A_point_on_synthetic_stress,72337.11364024623,selected init is seed invariant and equals A; locally checked

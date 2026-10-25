@@ -1,0 +1,16 @@
+{
+  "frozen_execution_snapshot_unmodified": true,
+  "issue": "Three non-operative narrative fields were inherited from configs/fcas.json and describe the earlier October/November study. They do not define dates or selectors in this execution.",
+  "authoritative_fields": [
+    "windows",
+    "fixed_selection",
+    "confirmatory_lock_sha256",
+    "equivalence_policy"
+  ],
+  "descriptive_overrides": {
+    "selection_contract": "A/B/D use the original September-selected settings. C uses the completed V3 three-seed median-validation selector, which chose initialization. No selector is recomputed on these periods.",
+    "claim_scope": "Two controller-untouched locked blocks, December 25-31 2025 and March 15-28 2026. Conditional accepted/enabled capacity and synthetic activation; all three C seed initializations are equivalent to A; no new SPO+ gradient updates or direct RL.",
+    "scope_note": "Execute the 21 locked test days with matched reserve off/on, preserving all previous outputs. This is a local predeclared evaluation, not a public preregistration or a claim of independent data acquisition."
+  },
+  "effect_on_numerical_execution": "None: run_confirmatory reads the structured windows and fixed_selection and does not use the inherited selection_contract, claim_scope or scope_note strings to choose actions or models."
+}

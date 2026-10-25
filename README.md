@@ -7,7 +7,9 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
-- [Latest: V3 reproduction, matched FCAS value and optimization checks](reports/v3_results.md)
+- [Latest: locked December/March evaluation](reports/confirmatory/README.md)
+
+- [Previous: V3 reproduction, matched FCAS value and optimization checks](reports/v3_results.md)
 
 - [One-page research narrative](docs/research_narrative.md)
 - [Previous: conditional energy + R6 reserve experiment](reports/fcas/README.md)

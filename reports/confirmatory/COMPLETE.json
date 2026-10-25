@@ -1,0 +1,14 @@
+{
+  "status": "complete",
+  "actual_controller_runs": 24,
+  "actual_controller_intervals": 72576,
+  "logical_cells": 56,
+  "matched_method_seed_activation_pairs": 28,
+  "selected_checkpoint": "init",
+  "seeds_evaluated_via_proved_equivalence": [
+    42,
+    43,
+    44
+  ],
+  "selection_recomputed": false
+}

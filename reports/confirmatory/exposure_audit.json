@@ -1,0 +1,14 @@
+[
+  {
+    "window": "december_confirmatory",
+    "test_start": "2025-12-25 00:05:00+10:00",
+    "test_end": "2026-01-01 00:00:00+10:00",
+    "previous_processed_window_overlap": false
+  },
+  {
+    "window": "march_confirmatory",
+    "test_start": "2026-03-15 00:05:00+10:00",
+    "test_end": "2026-03-29 00:00:00+10:00",
+    "previous_processed_window_overlap": false
+  }
+]

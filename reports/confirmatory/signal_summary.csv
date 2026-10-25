@@ -1,0 +1,3 @@
+window,intervals,sampling_minutes,energy_min_aud_mwh,energy_max_aud_mwh,negative_price_intervals,spike_intervals_ge1000,r6_min_aud_mw_h,r6_max_aud_mw_h,solar_max_mw
+december_confirmatory,2016,5,-39.36984,133.28569,668,0,0.0,1.54,18.725490196078432
+march_confirmatory,4032,5,-12.99,189.58983,174,0,0.0,13.37,19.95098039215686

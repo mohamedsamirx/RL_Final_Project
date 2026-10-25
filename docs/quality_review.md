@@ -158,3 +158,21 @@ suite passes 57. Equivalent initialization and reserve-disabled activation cells
 are explicitly reused rather than counted as independent new policies or solves.
 No saved financial result was overwritten. The optimization diagnostic contains
 zero controller test evaluations and does not identify a unique cause of failure.
+
+## Locked-evaluation review — 2026-10-25
+
+ECC agent-self-evaluation, overall 4.0/5 for this completed execution stage:
+
+| Axis | Score | Evidence and remaining improvement |
+|---|---:|---|
+| Accuracy | 4 | Independent physical/financial/chronology/selection audit passes 24 runs, 72,576 intervals and 54,432 original solver records; 59 tests pass. Real market acceptance/response remains assumed. |
+| Completeness | 4 | Exact locked dates, fixed selectors, paired reserve conditions, all outcomes, forecast scores and original bounds delivered. No claim to trained C superiority or extreme-event coverage. |
+| Clarity | 4 | Latest report and narrative show ranking reversal, matched contributions and fallback equivalence. Three inherited config descriptions needed explicit non-operative metadata notes. |
+| Actionability | 4 | Acquisition, resumable execution, independent verification and reporting scripts exist. Source/raw-data hashes are provided; publication vintages and actual plant delivery remain unverified. |
+| Conciseness | 4 | Main tables and figures summarize the outcomes; complete traces, solver certificates and qualifications remain in supporting artifacts. |
+
+The useful next step is the course website and poster, not test-guided tuning of
+these now-used periods. A broader paper study still requires additional evidence.
+The frozen config and prior reports were preserved; metadata clarification did
+not change any executed numerical setting or outcome. Equivalent cells are not
+counted as independent policies or extra runs.
