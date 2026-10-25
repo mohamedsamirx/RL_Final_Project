@@ -1,0 +1,20 @@
+[
+  {
+    "window": "november_dfl_stress",
+    "test_intervals": 2016,
+    "overlap_with_prior_controller_test_intervals": 0,
+    "prior_training_exposure": true
+  },
+  {
+    "window": "march_dfl_calendar",
+    "test_intervals": 4032,
+    "overlap_with_prior_controller_test_intervals": 0,
+    "prior_training_exposure": false
+  },
+  {
+    "window": "june_dfl_calendar",
+    "test_intervals": 4032,
+    "overlap_with_prior_controller_test_intervals": 0,
+    "prior_training_exposure": false
+  }
+]

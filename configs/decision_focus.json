@@ -1,0 +1,101 @@
+{
+  "protocol_version": 1,
+  "frozen_at_utc": "2026-10-24T22:31:02.265277+00:00",
+  "v1_git_tag": "v1-research-baseline",
+  "region": "NSW1",
+  "duid": "NYNGAN1",
+  "windows": [
+    {
+      "name": "november_dfl_stress",
+      "start": "2025-10-28",
+      "days": 35,
+      "test_days": 7,
+      "role": "external AER/AEMO November 25-26 stress regression; prices appeared in previous December study's training history, so not pristine unseen market data; excluded from new model fitting and selection"
+    },
+    {
+      "name": "march_dfl_calendar",
+      "start": "2026-02-01",
+      "days": 42,
+      "test_days": 14,
+      "role": "new calendar controller holdout March 1-14"
+    },
+    {
+      "name": "june_dfl_calendar",
+      "start": "2026-05-18",
+      "days": 42,
+      "test_days": 14,
+      "role": "new calendar controller holdout June 15-28"
+    }
+  ],
+  "train_days": 14,
+  "calibration_days": 7,
+  "validation_days": 7,
+  "horizon": 72,
+  "ridge_alpha": 100.0,
+  "ridge_alpha_candidates": [
+    1.0,
+    100.0,
+    10000.0
+  ],
+  "price_floor": -1000.0,
+  "price_cap": 20300.0,
+  "price_support_period": "1 July 2025 through 30 June 2026; global NEM limits, not a reconstruction of administered-price periods",
+  "learning_rates": [
+    0.1,
+    1.0
+  ],
+  "training_epochs": 6,
+  "checkpoint_epochs": [
+    0,
+    1,
+    3,
+    6
+  ],
+  "training_origin_stride": 24,
+  "training_energy_contexts_mwh": [
+    2.0,
+    10.0,
+    18.0
+  ],
+  "anchor_gradient_weight": 0.001,
+  "gradient_clip_norm": 10.0,
+  "optimizer": "Adam beta1=0.9 beta2=0.999 epsilon=1e-8, NumPy CPU implementation",
+  "scenarios": 8,
+  "cvar_alpha": 0.75,
+  "risk_weight": 0.25,
+  "calibration_candidates": [
+    "fixed",
+    "rolling",
+    "ecc"
+  ],
+  "rolling_error_days": 14,
+  "calibration_origin_stride": 12,
+  "clock_match_hours": 2,
+  "selection_window": "november_dfl_stress",
+  "rule_low_quantiles": [
+    0.1,
+    0.25,
+    0.4
+  ],
+  "rule_high_quantiles": [
+    0.6,
+    0.75,
+    0.9
+  ],
+  "seed": 42,
+  "solar_capacity_mw": 20.0,
+  "terminal_value": "median of the local 14 training days, fixed for training oracles, validation and test, common to all methods",
+  "selection": "A uses ridge price prediction training; B selects calibration variant by November validation normalized empirical CRPS; C selects SPO+ checkpoint by November validation closed-loop inventory-adjusted value. An ablation selects the SAME SPO+ candidates by validation price MSE. Another selects ridge alpha by validation decision value. All choices freeze before any test replay.",
+  "training_contract": "Only complete training horizons origin+72<=train_end. Feasible set uses a sampled fixed energy context and the common frozen ridge solar forecast. Actual future training prices are offline labels. Auxiliary reflected costs 2*prediction-truth are NOT price forecasts and remain unbounded as required by the SPO+ oracle. Actual online forecasts are clipped to verified market support. Shared solar forecaster and physical optimizer for A and C.",
+  "caution": "Horizonwise SPO+ surrogate, not exact gradient of full closed-loop profit. Clipping makes the model parameter problem nonconvex; no consistency or global optimum claim. One training seed; limited dates; retrospective stress regression disclosed. No direct RL policy, validated FCAS clearing or website is claimed in this milestone.",
+  "battery": {
+    "power_mw": 10.0,
+    "capacity_mwh": 20.0,
+    "initial_mwh": 10.0,
+    "eta_charge": 0.95,
+    "eta_discharge": 0.95,
+    "degradation_aud_mwh": 1.0,
+    "connection_mw": 15.0,
+    "reserve_duration_h": 0.08333333333333333
+  }
+}

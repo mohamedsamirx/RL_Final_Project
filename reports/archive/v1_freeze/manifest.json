@@ -1,0 +1,10 @@
+{
+  "git_commit": "09b670cd978854209661fe3aed46b7f9d6c2e28d",
+  "tag": "v1-research-baseline",
+  "files": {
+    "README.md": "7df6c7bc11f5c07740e0217b250d4eccb7367381c61bb6868a8d91145df5b2b7",
+    "docs/roadmap.md": "70bd9b146fa852e40c41323739f68dc9c674532f058892570a4559d0aaa37968",
+    "docs/quality_review.md": "573003cac001fdd1d1c41f6d2e1408f95e113a43feef47dcf086978a37c5d47a",
+    "GPT_Notes/v2.md": "1f48d2607633ab2566c981e2780fc69169702ce1ada54b313b555ca67e0dce7d"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "train_end": 4032,
+  "max_training_target_index": 4031,
+  "training_origins": 154,
+  "teacher_context_oracles": 462,
+  "terminal_aud_mwh": 92.6,
+  "feature_count_with_bias": 19,
+  "price_horizon": 72,
+  "price_forecasts_bounded": true,
+  "auxiliary_reflected_costs_clipped": false,
+  "optimizer": "NumPy Adam; one sample per update",
+  "global_optimum_claim": false
+}
