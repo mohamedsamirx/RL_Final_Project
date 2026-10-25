@@ -1,5 +1,12 @@
 # Project narrative
 
+## Central message
+
+**Better predictions do not necessarily produce better energy-market decisions.**
+Evaluate closed-loop solar–battery control with matched baselines, uncertainty
+and explicit reserve obligations. The [V3 synthesis](../reports/v3_results.md)
+is the current entry point; older studies provide supporting evidence.
+
 ## Problem
 
 A hypothetical solar-plus-battery plant must decide how much energy to buy/sell
@@ -32,6 +39,19 @@ calendar test is separate from seven November regression days. The selected join
 SPO+ checkpoint is its unchanged initialization; trained candidates did not improve
 validation. Full values and their activation assumptions belong in the linked
 report, not in an unqualified profitability claim.
+
+## Latest matched inference and optimization checks
+
+V3 reproduces the latest FCAS milestone from scratch in an isolated environment,
+with identical physical/financial trajectories. On the known October synthetic
+stress replay, scenario MPC's reserve-enabled value is AUD 161.91 below its own
+energy-only value, while point MPC gains AUD 387.91. Scenario MPC's higher total
+value is therefore not evidence that FCAS caused the cross-controller advantage.
+
+Three training seeds and checkpoints through twelve epochs still select the ridge
+initialization by median validation value. This is a finite optimization diagnostic,
+not a universal claim about DFL. Confirmatory December/March dates are locked but
+not yet evaluated. See the V3 synthesis for full evidence and limitations.
 
 ## Mechanisms to test
 

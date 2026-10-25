@@ -1,0 +1,298 @@
+october_fcas_fresh TRAIN 0.1 1 2807.65
+october_fcas_fresh TRAIN 0.1 2 2587.69
+october_fcas_fresh TRAIN 0.1 3 2464.86
+october_fcas_fresh TRAIN 1.0 1 3522.1
+october_fcas_fresh TRAIN 1.0 2 2897.62
+october_fcas_fresh TRAIN 1.0 3 2859.1
+VALIDATE SPO {'checkpoint': 'init', 'mean_validation_value_aud': 21656.044923766633, 'price_mse_sum': 2443.0175804582204}
+VALIDATE SPO {'checkpoint': 'lr0.1_epoch1', 'mean_validation_value_aud': 19023.03748110083, 'price_mse_sum': 2550.4140319969783}
+VALIDATE SPO {'checkpoint': 'lr0.1_epoch3', 'mean_validation_value_aud': 18609.304166463073, 'price_mse_sum': 2662.503451686355}
+VALIDATE SPO {'checkpoint': 'lr1_epoch1', 'mean_validation_value_aud': 7775.780261504816, 'price_mse_sum': 3978.910915548854}
+VALIDATE SPO {'checkpoint': 'lr1_epoch3', 'mean_validation_value_aud': 12242.798390403595, 'price_mse_sum': 4311.2312988109115}
+VALIDATE RIDGE {'alpha': 1.0, 'mean_validation_value_aud': 21294.215257139735}
+VALIDATE RIDGE {'alpha': 100.0, 'mean_validation_value_aud': 21656.044923766633}
+VALIDATE RIDGE {'alpha': 10000.0, 'mean_validation_value_aud': 22127.761775956416}
+SELECTION FROZEN {'selection_window': 'october_fcas_fresh', 'spo_checkpoint': 'init', 'ridge_alpha': 10000.0, 'scenario_variant': 'ecc', 'test_outcomes_used': False, 'activation_cases_for_value_selection': ['none', 'synthetic_stress']}
+energy_only none 288 4032
+energy_only none 576 4032
+energy_only none 864 4032
+energy_only none 1152 4032
+energy_only none 1440 4032
+energy_only none 1728 4032
+energy_only none 2016 4032
+energy_only none 2304 4032
+energy_only none 2592 4032
+energy_only none 2880 4032
+energy_only none 3168 4032
+energy_only none 3456 4032
+energy_only none 3744 4032
+energy_only none 4032 4032
+TEST COMPLETE october_fcas_fresh energy_only_none 53304.9
+energy_only synthetic_stress 288 4032
+energy_only synthetic_stress 576 4032
+energy_only synthetic_stress 864 4032
+energy_only synthetic_stress 1152 4032
+energy_only synthetic_stress 1440 4032
+energy_only synthetic_stress 1728 4032
+energy_only synthetic_stress 2016 4032
+energy_only synthetic_stress 2304 4032
+energy_only synthetic_stress 2592 4032
+energy_only synthetic_stress 2880 4032
+energy_only synthetic_stress 3168 4032
+energy_only synthetic_stress 3456 4032
+energy_only synthetic_stress 3744 4032
+energy_only synthetic_stress 4032 4032
+TEST COMPLETE october_fcas_fresh energy_only_synthetic_stress 53304.9
+rule none 288 4032
+rule none 576 4032
+rule none 864 4032
+rule none 1152 4032
+rule none 1440 4032
+rule none 1728 4032
+rule none 2016 4032
+rule none 2304 4032
+rule none 2592 4032
+rule none 2880 4032
+rule none 3168 4032
+rule none 3456 4032
+rule none 3744 4032
+rule none 4032 4032
+TEST COMPLETE october_fcas_fresh rule_none 46490.84
+rule synthetic_stress 288 4032
+rule synthetic_stress 576 4032
+rule synthetic_stress 864 4032
+rule synthetic_stress 1152 4032
+rule synthetic_stress 1440 4032
+rule synthetic_stress 1728 4032
+rule synthetic_stress 2016 4032
+rule synthetic_stress 2304 4032
+rule synthetic_stress 2592 4032
+rule synthetic_stress 2880 4032
+rule synthetic_stress 3168 4032
+rule synthetic_stress 3456 4032
+rule synthetic_stress 3744 4032
+rule synthetic_stress 4032 4032
+TEST COMPLETE october_fcas_fresh rule_synthetic_stress 46275.56
+A_point none 288 4032
+A_point none 576 4032
+A_point none 864 4032
+A_point none 1152 4032
+A_point none 1440 4032
+A_point none 1728 4032
+A_point none 2016 4032
+A_point none 2304 4032
+A_point none 2592 4032
+A_point none 2880 4032
+A_point none 3168 4032
+A_point none 3456 4032
+A_point none 3744 4032
+A_point none 4032 4032
+TEST COMPLETE october_fcas_fresh A_point_none 53651.02
+A_point synthetic_stress 288 4032
+A_point synthetic_stress 576 4032
+A_point synthetic_stress 864 4032
+A_point synthetic_stress 1152 4032
+A_point synthetic_stress 1440 4032
+A_point synthetic_stress 1728 4032
+A_point synthetic_stress 2016 4032
+A_point synthetic_stress 2304 4032
+A_point synthetic_stress 2592 4032
+A_point synthetic_stress 2880 4032
+A_point synthetic_stress 3168 4032
+A_point synthetic_stress 3456 4032
+A_point synthetic_stress 3744 4032
+A_point synthetic_stress 4032 4032
+TEST COMPLETE october_fcas_fresh A_point_synthetic_stress 53692.81
+B_scenario none 288 4032
+B_scenario none 576 4032
+B_scenario none 864 4032
+B_scenario none 1152 4032
+B_scenario none 1440 4032
+B_scenario none 1728 4032
+B_scenario none 2016 4032
+B_scenario none 2304 4032
+B_scenario none 2592 4032
+B_scenario none 2880 4032
+B_scenario none 3168 4032
+B_scenario none 3456 4032
+B_scenario none 3744 4032
+B_scenario none 4032 4032
+TEST COMPLETE october_fcas_fresh B_scenario_none 57286.62
+B_scenario synthetic_stress 288 4032
+B_scenario synthetic_stress 576 4032
+B_scenario synthetic_stress 864 4032
+B_scenario synthetic_stress 1152 4032
+B_scenario synthetic_stress 1440 4032
+B_scenario synthetic_stress 1728 4032
+B_scenario synthetic_stress 2016 4032
+B_scenario synthetic_stress 2304 4032
+B_scenario synthetic_stress 2592 4032
+B_scenario synthetic_stress 2880 4032
+B_scenario synthetic_stress 3168 4032
+B_scenario synthetic_stress 3456 4032
+B_scenario synthetic_stress 3744 4032
+B_scenario synthetic_stress 4032 4032
+TEST COMPLETE october_fcas_fresh B_scenario_synthetic_stress 56988.98
+C_joint_spo none 288 4032
+C_joint_spo none 576 4032
+C_joint_spo none 864 4032
+C_joint_spo none 1152 4032
+C_joint_spo none 1440 4032
+C_joint_spo none 1728 4032
+C_joint_spo none 2016 4032
+C_joint_spo none 2304 4032
+C_joint_spo none 2592 4032
+C_joint_spo none 2880 4032
+C_joint_spo none 3168 4032
+C_joint_spo none 3456 4032
+C_joint_spo none 3744 4032
+C_joint_spo none 4032 4032
+TEST COMPLETE october_fcas_fresh C_joint_spo_none 53651.02
+C_joint_spo synthetic_stress 288 4032
+C_joint_spo synthetic_stress 576 4032
+C_joint_spo synthetic_stress 864 4032
+C_joint_spo synthetic_stress 1152 4032
+C_joint_spo synthetic_stress 1440 4032
+C_joint_spo synthetic_stress 1728 4032
+C_joint_spo synthetic_stress 2016 4032
+C_joint_spo synthetic_stress 2304 4032
+C_joint_spo synthetic_stress 2592 4032
+C_joint_spo synthetic_stress 2880 4032
+C_joint_spo synthetic_stress 3168 4032
+C_joint_spo synthetic_stress 3456 4032
+C_joint_spo synthetic_stress 3744 4032
+C_joint_spo synthetic_stress 4032 4032
+TEST COMPLETE october_fcas_fresh C_joint_spo_synthetic_stress 53692.81
+D_value_ridge none 288 4032
+D_value_ridge none 576 4032
+D_value_ridge none 864 4032
+D_value_ridge none 1152 4032
+D_value_ridge none 1440 4032
+D_value_ridge none 1728 4032
+D_value_ridge none 2016 4032
+D_value_ridge none 2304 4032
+D_value_ridge none 2592 4032
+D_value_ridge none 2880 4032
+D_value_ridge none 3168 4032
+D_value_ridge none 3456 4032
+D_value_ridge none 3744 4032
+D_value_ridge none 4032 4032
+TEST COMPLETE october_fcas_fresh D_value_ridge_none 54713.55
+D_value_ridge synthetic_stress 288 4032
+D_value_ridge synthetic_stress 576 4032
+D_value_ridge synthetic_stress 864 4032
+D_value_ridge synthetic_stress 1152 4032
+D_value_ridge synthetic_stress 1440 4032
+D_value_ridge synthetic_stress 1728 4032
+D_value_ridge synthetic_stress 2016 4032
+D_value_ridge synthetic_stress 2304 4032
+D_value_ridge synthetic_stress 2592 4032
+D_value_ridge synthetic_stress 2880 4032
+D_value_ridge synthetic_stress 3168 4032
+D_value_ridge synthetic_stress 3456 4032
+D_value_ridge synthetic_stress 3744 4032
+D_value_ridge synthetic_stress 4032 4032
+TEST COMPLETE october_fcas_fresh D_value_ridge_synthetic_stress 54691.28
+november_dfl_stress TRAIN 0.1 1 3053.56
+november_dfl_stress TRAIN 0.1 2 2867.05
+november_dfl_stress TRAIN 0.1 3 2764.88
+november_dfl_stress TRAIN 1.0 1 3748.85
+november_dfl_stress TRAIN 1.0 2 3161.55
+november_dfl_stress TRAIN 1.0 3 3026.5
+energy_only none 288 2016
+energy_only none 576 2016
+energy_only none 864 2016
+energy_only none 1152 2016
+energy_only none 1440 2016
+energy_only none 1728 2016
+energy_only none 2016 2016
+TEST COMPLETE november_dfl_stress energy_only_none 96123.23
+energy_only synthetic_stress 288 2016
+energy_only synthetic_stress 576 2016
+energy_only synthetic_stress 864 2016
+energy_only synthetic_stress 1152 2016
+energy_only synthetic_stress 1440 2016
+energy_only synthetic_stress 1728 2016
+energy_only synthetic_stress 2016 2016
+TEST COMPLETE november_dfl_stress energy_only_synthetic_stress 96123.23
+rule none 288 2016
+rule none 576 2016
+rule none 864 2016
+rule none 1152 2016
+rule none 1440 2016
+rule none 1728 2016
+rule none 2016 2016
+TEST COMPLETE november_dfl_stress rule_none 143152.17
+rule synthetic_stress 288 2016
+rule synthetic_stress 576 2016
+rule synthetic_stress 864 2016
+rule synthetic_stress 1152 2016
+rule synthetic_stress 1440 2016
+rule synthetic_stress 1728 2016
+rule synthetic_stress 2016 2016
+TEST COMPLETE november_dfl_stress rule_synthetic_stress 137763.08
+A_point none 288 2016
+A_point none 576 2016
+A_point none 864 2016
+A_point none 1152 2016
+A_point none 1440 2016
+A_point none 1728 2016
+A_point none 2016 2016
+TEST COMPLETE november_dfl_stress A_point_none 96207.49
+A_point synthetic_stress 288 2016
+A_point synthetic_stress 576 2016
+A_point synthetic_stress 864 2016
+A_point synthetic_stress 1152 2016
+A_point synthetic_stress 1440 2016
+A_point synthetic_stress 1728 2016
+A_point synthetic_stress 2016 2016
+TEST COMPLETE november_dfl_stress A_point_synthetic_stress 90690.07
+B_scenario none 288 2016
+B_scenario none 576 2016
+B_scenario none 864 2016
+B_scenario none 1152 2016
+B_scenario none 1440 2016
+B_scenario none 1728 2016
+B_scenario none 2016 2016
+TEST COMPLETE november_dfl_stress B_scenario_none 100564.44
+B_scenario synthetic_stress 288 2016
+B_scenario synthetic_stress 576 2016
+B_scenario synthetic_stress 864 2016
+B_scenario synthetic_stress 1152 2016
+B_scenario synthetic_stress 1440 2016
+B_scenario synthetic_stress 1728 2016
+B_scenario synthetic_stress 2016 2016
+TEST COMPLETE november_dfl_stress B_scenario_synthetic_stress 94365.07
+C_joint_spo none 288 2016
+C_joint_spo none 576 2016
+C_joint_spo none 864 2016
+C_joint_spo none 1152 2016
+C_joint_spo none 1440 2016
+C_joint_spo none 1728 2016
+C_joint_spo none 2016 2016
+TEST COMPLETE november_dfl_stress C_joint_spo_none 96207.49
+C_joint_spo synthetic_stress 288 2016
+C_joint_spo synthetic_stress 576 2016
+C_joint_spo synthetic_stress 864 2016
+C_joint_spo synthetic_stress 1152 2016
+C_joint_spo synthetic_stress 1440 2016
+C_joint_spo synthetic_stress 1728 2016
+C_joint_spo synthetic_stress 2016 2016
+TEST COMPLETE november_dfl_stress C_joint_spo_synthetic_stress 90690.07
+D_value_ridge none 288 2016
+D_value_ridge none 576 2016
+D_value_ridge none 864 2016
+D_value_ridge none 1152 2016
+D_value_ridge none 1440 2016
+D_value_ridge none 1728 2016
+D_value_ridge none 2016 2016
+TEST COMPLETE november_dfl_stress D_value_ridge_none 87728.81
+D_value_ridge synthetic_stress 288 2016
+D_value_ridge synthetic_stress 576 2016
+D_value_ridge synthetic_stress 864 2016
+D_value_ridge synthetic_stress 1152 2016
+D_value_ridge synthetic_stress 1440 2016
+D_value_ridge synthetic_stress 1728 2016
+D_value_ridge synthetic_stress 2016 2016
+TEST COMPLETE november_dfl_stress D_value_ridge_synthetic_stress 82215.51
+FCAS EXPERIMENT COMPLETE

@@ -136,3 +136,25 @@ Self-check: this is a verified research extension and a concrete path toward a
 potential paper; it is not a finished manuscript, an external peer review, a new
 DFL theorem, a real FCAS bidder or a validated commercial-profit model. The user
 should receive both the useful empirical results and these practical boundaries.
+
+## V3 controlled-verification review — 2026-10-25
+
+ECC agent-self-evaluation, overall 4.0/5 for the requested research-check phase:
+
+| Axis | Score | Evidence and remaining improvement |
+|---|---:|---|
+| Accuracy | 4 | Clean replay reproduces 24 runs/72,576 physical/financial intervals exactly; matched intervention and three-seed diagnostic independently audited. Market realism and broad generalization remain unvalidated. |
+| Completeness | 4 | P0 replay, method-matched reserve ablation, 1/3/12-epoch three-seed diagnostic and confirmatory date lock completed. Locked test execution, website and poster are subsequent stages. |
+| Clarity | 4 | One V3 synthesis links all supporting reports; reserve contribution is separated from cross-controller total value. Historical studies still require careful navigation. |
+| Actionability | 4 | Actual isolated installation/retraining/reselection/replay logs and package versions exist. This is the same cached dataset and base interpreter, not a fresh OS or independent data acquisition. |
+| Conciseness | 4 | Main findings are consolidated; detailed protocols, logs and CSVs remain separate so the summary is readable. |
+
+Highest-impact next work: execute the locked chronological evaluation, preserve
+all outcomes without tuning, and then deliver the interactive course website and
+poster. Do not add a larger algorithm simply to pursue a favorable result.
+
+The original frozen suite passes 55 tests in the isolated environment; the current
+suite passes 57. Equivalent initialization and reserve-disabled activation cells
+are explicitly reused rather than counted as independent new policies or solves.
+No saved financial result was overwritten. The optimization diagnostic contains
+zero controller test evaluations and does not identify a unique cause of failure.

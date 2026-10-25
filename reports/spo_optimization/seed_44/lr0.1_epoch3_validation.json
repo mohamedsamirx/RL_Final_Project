@@ -1,0 +1,10 @@
+{
+  "seed": 44,
+  "checkpoint": "lr0.1_epoch3",
+  "mean_validation_value_aud": 19680.428893233802,
+  "values": {
+    "none": 19740.918224525445,
+    "synthetic_stress": 19619.939561942163
+  },
+  "test_rows_available": false
+}

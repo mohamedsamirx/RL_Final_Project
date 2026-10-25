@@ -1,0 +1,146 @@
+[
+  {
+    "window": "october_fcas_fresh",
+    "file": "D_value_ridge_synthetic_stress_trajectory.csv",
+    "rows": 4032,
+    "max_absolute_difference": 0.0
+  },
+  {
+    "window": "october_fcas_fresh",
+    "file": "energy_only_synthetic_stress_trajectory.csv",
+    "rows": 4032,
+    "max_absolute_difference": 0.0
+  },
+  {
+    "window": "october_fcas_fresh",
+    "file": "B_scenario_none_trajectory.csv",
+    "rows": 4032,
+    "max_absolute_difference": 0.0
+  },
+  {
+    "window": "october_fcas_fresh",
+    "file": "B_scenario_synthetic_stress_trajectory.csv",
+    "rows": 4032,
+    "max_absolute_difference": 0.0
+  },
+  {
+    "window": "october_fcas_fresh",
+    "file": "A_point_none_trajectory.csv",
+    "rows": 4032,
+    "max_absolute_difference": 0.0
+  },
+  {
+    "window": "october_fcas_fresh",
+    "file": "C_joint_spo_synthetic_stress_trajectory.csv",
+    "rows": 4032,
+    "max_absolute_difference": 0.0
+  },
+  {
+    "window": "october_fcas_fresh",
+    "file": "rule_none_trajectory.csv",
+    "rows": 4032,
+    "max_absolute_difference": 0.0
+  },
+  {
+    "window": "october_fcas_fresh",
+    "file": "rule_synthetic_stress_trajectory.csv",
+    "rows": 4032,
+    "max_absolute_difference": 0.0
+  },
+  {
+    "window": "october_fcas_fresh",
+    "file": "D_value_ridge_none_trajectory.csv",
+    "rows": 4032,
+    "max_absolute_difference": 0.0
+  },
+  {
+    "window": "october_fcas_fresh",
+    "file": "A_point_synthetic_stress_trajectory.csv",
+    "rows": 4032,
+    "max_absolute_difference": 0.0
+  },
+  {
+    "window": "october_fcas_fresh",
+    "file": "energy_only_none_trajectory.csv",
+    "rows": 4032,
+    "max_absolute_difference": 0.0
+  },
+  {
+    "window": "october_fcas_fresh",
+    "file": "C_joint_spo_none_trajectory.csv",
+    "rows": 4032,
+    "max_absolute_difference": 0.0
+  },
+  {
+    "window": "november_dfl_stress",
+    "file": "D_value_ridge_synthetic_stress_trajectory.csv",
+    "rows": 2016,
+    "max_absolute_difference": 0.0
+  },
+  {
+    "window": "november_dfl_stress",
+    "file": "energy_only_synthetic_stress_trajectory.csv",
+    "rows": 2016,
+    "max_absolute_difference": 0.0
+  },
+  {
+    "window": "november_dfl_stress",
+    "file": "B_scenario_none_trajectory.csv",
+    "rows": 2016,
+    "max_absolute_difference": 0.0
+  },
+  {
+    "window": "november_dfl_stress",
+    "file": "B_scenario_synthetic_stress_trajectory.csv",
+    "rows": 2016,
+    "max_absolute_difference": 0.0
+  },
+  {
+    "window": "november_dfl_stress",
+    "file": "A_point_none_trajectory.csv",
+    "rows": 2016,
+    "max_absolute_difference": 0.0
+  },
+  {
+    "window": "november_dfl_stress",
+    "file": "C_joint_spo_synthetic_stress_trajectory.csv",
+    "rows": 2016,
+    "max_absolute_difference": 0.0
+  },
+  {
+    "window": "november_dfl_stress",
+    "file": "rule_none_trajectory.csv",
+    "rows": 2016,
+    "max_absolute_difference": 0.0
+  },
+  {
+    "window": "november_dfl_stress",
+    "file": "rule_synthetic_stress_trajectory.csv",
+    "rows": 2016,
+    "max_absolute_difference": 0.0
+  },
+  {
+    "window": "november_dfl_stress",
+    "file": "D_value_ridge_none_trajectory.csv",
+    "rows": 2016,
+    "max_absolute_difference": 0.0
+  },
+  {
+    "window": "november_dfl_stress",
+    "file": "A_point_synthetic_stress_trajectory.csv",
+    "rows": 2016,
+    "max_absolute_difference": 0.0
+  },
+  {
+    "window": "november_dfl_stress",
+    "file": "energy_only_none_trajectory.csv",
+    "rows": 2016,
+    "max_absolute_difference": 0.0
+  },
+  {
+    "window": "november_dfl_stress",
+    "file": "C_joint_spo_none_trajectory.csv",
+    "rows": 2016,
+    "max_absolute_difference": 0.0
+  }
+]

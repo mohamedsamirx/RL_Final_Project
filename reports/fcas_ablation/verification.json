@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "new_controller_runs": 6,
+  "new_controller_intervals": 18144,
+  "matched_method_activation_pairs": 20,
+  "baseline_files_unchanged": true,
+  "meaning": "Reserve limit intervention with controller training and selection fixed; original C and activation-disabled equivalent cells reused explicitly; known test periods, not new generalization"
+}

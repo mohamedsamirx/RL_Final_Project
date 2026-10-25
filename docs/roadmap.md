@@ -228,3 +228,46 @@ not a first-application claim.
 | 18 | P2 | Current phase: characterized | Relative solver gaps can be misleading at effectively zero objective. Preserve flags and replay diagnostics; log primal/dual absolute bounds directly in a future numerical version. |
 | 14 | P2 | Later: proposed learning direction | A learned terminal value inside MPC or direct-RL comparison needs a separate frozen protocol and equal data/compute budgets. Neither is implemented here. |
 | 15 | P2 | Later | Build the interactive project website around the settled narrative and actual replay artifacts; no website deployment occurred in this milestone. |
+
+## Seventh milestone: V3 reproduction, matched FCAS and optimization diagnosis
+
+Preserved reviewed commit `15ae127` under tag `v3-reviewed-baseline` and a full
+FCAS source/result hash manifest in `reports/archive/v3_freeze`. V3 protocols and
+confirmatory dates were committed separately from the final results.
+
+The frozen milestone was retrained and replayed in an isolated environment with
+no copied checkpoints, selections or controller outputs. All 24 runs / 72,576
+physical and financial intervals match exactly (maximum observed field difference
+0). The original 55 tests and independent audit pass there. The current suite has
+57 tests, including a guard against accidentally disabling CVaR when disabling
+reserve. Raw archives were reused for checksum auditing; this is not independent
+data reacquisition or independent scientific replication.
+
+Matched reserve off/on intervention adds six new runs / 18,144 intervals and audits
+20 method/activation pairs. Under October synthetic stress, point MPC gains AUD
+387.91 from allowing FCAS while scenario MPC loses AUD 161.91 and value-selected
+ridge loses AUD 270.79. Scenario MPC's higher total value is not attributable to
+positive incremental FCAS value. Forecast traces match, original training and
+selection stay fixed, and exact cash-component differences explain every pair.
+Both blocks are known regression periods at this stage.
+
+Three seeds and budgets through twelve epochs do not rescue the joint SPO+
+pipeline under the predeclared median validation-value selector: initialization
+wins all aggregate comparisons. Median low-rate validation value falls from AUD
+19,775.75 at epoch 1 to AUD 13,580.13 at epoch 12, versus AUD 21,656.04 at init.
+This diagnoses finite optimization sensitivity, not global convergence, universal
+DFL failure or a single proven cause. No test rows are supplied to this probe.
+
+December 25–31, 2025 and March 15–28, 2026 controller test dates are locked with an
+exposure inventory and selection rule. They are not evaluated in this milestone.
+The [V3 synthesis](../reports/v3_results.md) now provides the central narrative and
+links the full reproducibility, matched-ablation and optimization reports.
+
+| ID | Priority | Phase/status | Evidence and next action |
+|---|---|---|---|
+| 19 | P0 | Current phase: complete | Clean-source/venv replay reproduces the frozen latest experiment; cached data reuse and excluded timing/gap comparisons are explicit. |
+| 20 | P1 | Current phase: complete | Matched reserve interventions isolate method-specific incremental FCAS value. Scenario-versus-point interaction compares bundled pipelines, not probabilistic information alone. |
+| 21 | P1 | Current phase: diagnosed, not universally resolved | Three seeds and 1/3/12-epoch checkpoints retain init. Other rates, channel scaling/clipping, capacity/data and surrogate mismatch remain alternatives. |
+| 22 | P1 | Next phase: locked | Execute the untouched-controller December/March periods with fixed selection rules and no test tuning. Raw monthly archives may already contain some observations. |
+| 15 | P2 | Next presentation phase | Build the interactive project website and poster around the consolidated narrative, after the locked evaluation. |
+| 13 | Later | Market validation remains open | Actual acceptance, registration and historical activation/delivery have not been established by these synthetic conditional replays. |
