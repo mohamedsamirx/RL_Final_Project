@@ -307,6 +307,6 @@ the actual frozen snapshot. No numerical settings or test dates were changed.
 | 22 | P1 | Current phase: complete | Both locked blocks executed, all outcomes retained, no test-driven reselection. |
 | 23 | P1 | Current phase: verified | Original primal/dual bounds captured for every numerical solve; future diagnostics need not infer them from replays. |
 | 24 | P1 | Current phase: bounded conclusion | Ordinary-regime ranking reversal and negative matched reserve effects; no new extreme-event, actual-activation or commercial claim. |
-| 15 | P2 | Next deliverable | Interactive project website and poster driven by audited artifacts and a single narrative. |
+| 15 | P2 | Complete: presentation draft | Interactive website with 24 audited dispatch replays, exact comparisons, provenance downloads and a vector A1 poster; see `website/README.md`. Private sharing and course-template review remain explicit. |
 | 16 | Paper stage | Broader confirmation remains open | More seasons/regions, stronger models and targeted mechanism ablations are required for a general paper claim. |
 | 13 | Later | Market validation remains open | Acceptance, registration, hardware and historical activation remain unvalidated. |

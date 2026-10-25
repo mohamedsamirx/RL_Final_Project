@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "runs": 24,
+  "intervals": 72576,
+  "checks": [
+    "All exported float values and timestamps equal source CSVs",
+    "All source SHA256 hashes match",
+    "Finite numeric values",
+    "Correct 288-interval day boundaries",
+    "Published poster bytes equal local poster"
+  ]
+}

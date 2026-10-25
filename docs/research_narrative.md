@@ -94,3 +94,10 @@ A credible paper would combine these transparent failures with broader seasons/r
 [research agenda](paper/research_agenda.md) for hypotheses and the remaining
 confirmation work. The working contribution is reproducible evidence about where
 prediction and decision quality diverge, with market assumptions visible.
+
+## Presentation artifacts
+
+The [interactive website and A1 poster](../website/README.md) present the locked
+December/March results, matched reserve effects and saved five-minute dispatch.
+They retain the initialization alias and conditional activation/enablement scope.
+No additional fitting or controller evaluation was performed to create them.

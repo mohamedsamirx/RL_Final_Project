@@ -20,6 +20,7 @@ dist/
 .DS_Store
 *.swp
 *.swo
+.playwright-mcp/
 
 # Credentials belong outside version control
 .env
