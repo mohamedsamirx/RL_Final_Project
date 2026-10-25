@@ -1,0 +1,105 @@
+{
+  "status": "locked_pending_execution",
+  "frozen_at_utc": "2026-10-25T05:12:43.508749+00:00",
+  "windows": [
+    {
+      "name": "december_confirmatory",
+      "start": "2025-11-27",
+      "days": 35,
+      "test_days": 7,
+      "test_start": "2025-12-25 00:05:00+10:00",
+      "test_end": "2026-01-01 00:00:00+10:00",
+      "existing_processed_window_overlaps": []
+    },
+    {
+      "name": "march_confirmatory",
+      "start": "2026-02-15",
+      "days": 42,
+      "test_days": 14,
+      "test_start": "2026-03-15 00:05:00+10:00",
+      "test_end": "2026-03-29 00:00:00+10:00",
+      "existing_processed_window_overlaps": []
+    }
+  ],
+  "selection": "Use original September-selected A/B/D settings; C checkpoint selected by median validation value in the predeclared three-seed budget study; evaluate all fixed C seeds, never select seed by test value.",
+  "claim": "Controller/processed-window untouched dates verified by inventory; monthly raw archives may already contain their observations. Not a public preregistration or a claim no raw bytes were previously downloaded.",
+  "primary_outcome": "Paired inventory-adjusted value differences per chronological block, with method-specific reserve off/on and common activation cases. No pooled annual-profit or independent-five-minute-sample claim.",
+  "execution_gate": "Run only after clean reproduction and matched-ablation audits and optimization diagnostic complete; no test-driven retuning.",
+  "processed_exposure_inventory": [
+    {
+      "path": "data/expanded/january/market.csv",
+      "first": "2026-01-01 00:05:00+10:00",
+      "last": "2026-01-29 00:00:00+10:00"
+    },
+    {
+      "path": "data/expanded/october_recent/market.csv",
+      "first": "2026-09-17 00:05:00+10:00",
+      "last": "2026-10-22 00:00:00+10:00"
+    },
+    {
+      "path": "data/expanded/february/market.csv",
+      "first": "2026-01-11 00:05:00+10:00",
+      "last": "2026-03-01 00:00:00+10:00"
+    },
+    {
+      "path": "data/expanded/november_dfl_stress/market.csv",
+      "first": "2025-10-28 00:05:00+10:00",
+      "last": "2025-12-02 00:00:00+10:00"
+    },
+    {
+      "path": "data/expanded/march_dfl_calendar/market.csv",
+      "first": "2026-02-01 00:05:00+10:00",
+      "last": "2026-03-15 00:00:00+10:00"
+    },
+    {
+      "path": "data/expanded/august/market.csv",
+      "first": "2026-07-11 00:05:00+10:00",
+      "last": "2026-09-01 00:00:00+10:00"
+    },
+    {
+      "path": "data/expanded/september_uncertainty/market.csv",
+      "first": "2026-08-04 00:05:00+10:00",
+      "last": "2026-09-15 00:00:00+10:00"
+    },
+    {
+      "path": "data/expanded/april/market.csv",
+      "first": "2026-04-01 00:05:00+10:00",
+      "last": "2026-04-29 00:00:00+10:00"
+    },
+    {
+      "path": "data/expanded/june_calibration/market.csv",
+      "first": "2026-05-04 00:05:00+10:00",
+      "last": "2026-06-15 00:00:00+10:00"
+    },
+    {
+      "path": "data/expanded/june_dfl_calendar/market.csv",
+      "first": "2026-05-18 00:05:00+10:00",
+      "last": "2026-06-29 00:00:00+10:00"
+    },
+    {
+      "path": "data/expanded/july/market.csv",
+      "first": "2026-07-01 00:05:00+10:00",
+      "last": "2026-07-29 00:00:00+10:00"
+    },
+    {
+      "path": "data/expanded/december_stress/market.csv",
+      "first": "2025-11-20 00:05:00+10:00",
+      "last": "2025-12-25 00:00:00+10:00"
+    },
+    {
+      "path": "data/expanded/may_uncertainty/market.csv",
+      "first": "2026-04-03 00:05:00+10:00",
+      "last": "2026-05-15 00:00:00+10:00"
+    },
+    {
+      "path": "data/expanded/october_fcas_fresh/market.csv",
+      "first": "2025-09-03 00:05:00+10:00",
+      "last": "2025-10-15 00:00:00+10:00"
+    },
+    {
+      "path": "data/processed/market.csv",
+      "first": "2026-10-01 00:05:00+10:00",
+      "last": "2026-10-15 00:00:00+10:00"
+    }
+  ]
+}

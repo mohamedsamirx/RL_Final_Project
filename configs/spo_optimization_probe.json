@@ -1,0 +1,14 @@
+{
+  "protocol_version": 1,
+  "role": "post-review optimization diagnostic using existing training/validation only; no test evaluation or universal DFL claim",
+  "base_config": "configs/fcas.json",
+  "window": "october_fcas_fresh",
+  "seeds": [42, 43, 44],
+  "learning_rates": [0.1, 1.0],
+  "training_epochs": 12,
+  "checkpoint_epochs": [0, 1, 3, 12],
+  "activation_cases": ["none", "synthetic_stress"],
+  "selection_rule": "Choose learning-rate/epoch pair by median validation value across all three training seeds, with init as a candidate; never choose the best seed. Report all candidates and initialization. If init wins, retain that finding.",
+  "test_policy": "No old or new controller test labels used in this diagnostic. Confirmatory evaluation must use locked dates and this predeclared selection rule.",
+  "causal_scope": "Holding training data, linear class, solar forecasts, surrogate and optimizer family fixed isolates sensitivity to optimization order and training budget; does not isolate data volume, function class or surrogate mismatch."
+}
