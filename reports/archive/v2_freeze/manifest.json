@@ -1,0 +1,10 @@
+{
+  "git_commit": "1c962ba57fdaff31ad7059be12eda8a8c4a14b35",
+  "tag": "v2-decision-focus-baseline",
+  "files": {
+    "README.md": "b6d9eef9a25393807fb2271cb7084ea38fd59ea34e7d7960d5dce3bbe00b1d47",
+    "docs/roadmap.md": "a1732a224e20fec2d1071b97ca52ab02e6588668d48db15c41fc8af72f4a83bb",
+    "docs/quality_review.md": "11420cd91742b1fa7388fa6a242573d0429e3956d892150374a125b2aa334883",
+    "docs/fcas_next_milestone.md": "ba0382c651c189fc709b1cc82918b78106fdf7ad6ba022bd90020b634e497320"
+  }
+}

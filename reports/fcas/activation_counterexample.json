@@ -1,0 +1,42 @@
+{
+  "description": "Two feasible actions at the same initial context; illustrative assumptions, not historical market outcomes.",
+  "initial_mwh": 20.0,
+  "terminal_aud_mwh": 80.0,
+  "price_aud_mwh": 0.0,
+  "reserve_price_aud_mw_h": 12.0,
+  "rows": [
+    {
+      "action": "idle",
+      "activation_case": "none",
+      "cash_aud": 0.0,
+      "activation_mwh": 0.0,
+      "terminal_adjustment_aud": 0.0,
+      "marked_value_aud": 0.0
+    },
+    {
+      "action": "idle",
+      "activation_case": "57_second_equivalent",
+      "cash_aud": 0.0,
+      "activation_mwh": 0.0,
+      "terminal_adjustment_aud": 0.0,
+      "marked_value_aud": 0.0
+    },
+    {
+      "action": "reserve_4mw",
+      "activation_case": "none",
+      "cash_aud": 4.0,
+      "activation_mwh": 0.0,
+      "terminal_adjustment_aud": 0.0,
+      "marked_value_aud": 4.0
+    },
+    {
+      "action": "reserve_4mw",
+      "activation_case": "57_second_equivalent",
+      "cash_aud": 3.9366666666666665,
+      "activation_mwh": 0.06333333333333332,
+      "terminal_adjustment_aud": -5.333333333333314,
+      "marked_value_aud": -1.3966666666666478
+    }
+  ],
+  "identity": "delta_V = (p-wear-terminal/eta_discharge)*activation_MWh"
+}

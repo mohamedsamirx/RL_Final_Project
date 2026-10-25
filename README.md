@@ -1,13 +1,18 @@
 # Solar and Battery Market Bidding
 
 Reinforcement-learning final project: learn market dynamics and evaluate constrained
-solar–battery control using real Australian NEM data. This repository contains a reproducible pilot, a spike-event diagnosis, and a
-chronological seasonal benchmark. It is a research simulator, not a production
+solar–battery control using real Australian NEM data. This repository contains reproducible forecast/MPC and decision-focused learning studies,
+a chronological seasonal benchmark, and a conditional energy-plus-R6 delivery model. It is a research simulator, not a production
 bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
-- [Latest: decision-focused learning comparison](reports/decision_focus/README.md)
+- [One-page research narrative](docs/research_narrative.md)
+- [Latest: conditional energy + R6 reserve experiment](reports/fcas/README.md)
+- [Paper research agenda and novelty limits](docs/paper/research_agenda.md)
+- [FCAS rules, related work and frozen protocol](docs/fcas_protocol.md)
+
+- [Previous: decision-focused learning comparison](reports/decision_focus/README.md)
 - [Decision-focused frozen protocol](docs/decision_focus_protocol.md)
 - [FCAS next milestone contract](docs/fcas_next_milestone.md)
 - [Previous: causal calibration and externally documented spike stress](reports/calibration/README.md)

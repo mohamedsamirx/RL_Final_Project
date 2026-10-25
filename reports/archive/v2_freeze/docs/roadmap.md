@@ -1,0 +1,184 @@
+# Work log and phase plan
+
+## Current phase: reproducible pilot
+
+- Read both supplied papers' formulations and evaluations; screen newer literature.
+- Validate two days before expanding to fourteen.
+- Preserve raw archives and hash manifests; plot every modeled signal.
+- Implement independent physics/accounting and rolling MILP.
+- Compare fixed classical forecasts and learned ridge forecasts on held-out days.
+- Add solar telemetry replay and explicitly hypothetical reserve capacity allocation.
+
+See reports for actual execution status; implementation is not a scientific result.
+
+## Next phase: research-quality evaluation
+
+1. Obtain multiple seasons and at least two years with frozen chronological splits.
+   Choose dates before examining controller results; archive the extraction manifests.
+2. Distinguish solar availability from dispatched SCADA; acquire availability or
+   state explicitly that curtailment-recovery claims are unavailable.
+3. Validate reserve enablement/activation/trapezium assumptions against AEMO guides;
+   run activation and reserve-price-collapse stress tests.
+4. Add a solar-only counterfactual and calculate incremental battery value.
+5. Implement calibrated joint residual scenarios and non-anticipative risk-aware MPC.
+   Tune risk only on validation; evaluate daily/weekly downside across enough blocks.
+6. Check course expectations for a direct RL contribution; implement compact SAC
+   against frozen shared environment if needed, with multiple seeds and equal budgets.
+7. Analyze forecast accuracy versus downstream value, including ablations and failures.
+
+## Later
+
+SDP baseline, decision-focused learning, realistic dispatch replay (e.g. Nempy),
+additional FCAS services, an interactive research demo, customer interviews.
+
+## Not now
+
+Live market bidding, production compliance claims, guaranteed financial returns,
+emissions-reduction claims without marginal-emissions data, large transformer training,
+or an LLM agent layer before the small model and market assumptions are validated.
+
+## Issues and priorities
+
+| ID | Priority | Status | Evidence / impact |
+|---|---|---|---|
+| 1 | P1 | Next phase | SCADA is realized dispatched power, not unconstrained available solar; curtailment recovery cannot be inferred. |
+| 2 | P1 | Next phase | Reserve enablement and zero activation are explicit simplifying assumptions; capacity revenue is hypothetical. |
+| 3 | P1 | Next phase | Four test days cannot establish generalization across seasons or market shifts. |
+| 4 | P2 | Current phase | Independent simulator tests cover physics, negative prices, reserve feasibility and leakage. |
+| 5 | P2 | Next phase | Fixed terminal valuation and two-hour horizon need sensitivity analysis. |
+| 6 | P2 | Next phase | Learned forecast MPC is not direct RL; final method must match course expectations. |
+
+## Executed milestone — 2026-10-24
+
+- Downloaded 14 days of prices and solar telemetry after validating the two-day sample.
+- Executed 15 controller/configuration comparisons over the same four held-out days.
+- Repeated the full pilot after feasibility fixes; reported financial results agreed.
+- Thirteen tests and Ruff lint/format checks passed; source compilation passed.
+- Independent audit checked 17,280 executed intervals and 28 raw archive hashes.
+- The simple price-threshold rule beat all forecast MPC methods in this window.
+  Ridge beat the two classical forecast MPC baselines. A few spike intervals dominate
+  value, so this is evidence for further event-aware analysis, not learning superiority.
+
+## Second milestone: diagnosis and expanded evaluation
+
+- Preserved the first pilot's reports and matching source under reports/archive/pilot_v1.
+- Reconstructed the October event with issued forecasts, pre-action inventory,
+  charging/discharging and cash. The learned battery was empty for 10/12 spike
+  intervals; persistence had energy but deferred equally valued actions.
+- Added an economic-optimum-preserving early-export tie comparator. The original
+  baseline remains available; its financial results are not silently replaced.
+- Tested a 3x3 horizon/terminal grid on October validation for diagnosis and a
+  separate 3x3 January validation grid for frozen new-study controller selection.
+- Ran the original predeclared January/April/July held-out weeks. The absence of
+  spikes in those three weeks motivated a separately frozen February/August
+  full-month coverage extension. See configs/full_months.json for the disclosure.
+- Primary expanded comparisons exclude hypothetical reserve earnings. The joint
+  reserve model remains a clearly labelled pilot, not a compliant market simulator.
+- See reports/study_results.md for completed-run figures, metrics, provenance,
+  the combined independent audit and the interpretation of all blocks.
+
+The next learning experiment is scenario-based uncertainty modeling under the
+same physical and evaluation contract, with new holdouts. Direct SAC can be added
+against this frozen benchmark if required by the final course method selection.
+
+Final second-milestone verification: 19 unit/regression tests passed; Ruff
+lint/format and source compilation passed. The expanded-study audits cover
+35 controller/block replays, 161,280 executed intervals, and 298 unique raw
+archive hashes. August's offline hindsight MILP required an explicitly recorded
+120-second deadline after the ten-second attempt timed out; it finished optimal
+with zero reported MIP gap. No online-controller settings were changed.
+
+Keep a validation-tuned threshold-rule check in the next-phase baseline work:
+the present rule's 25th/75th quantile levels were predefined, not optimized.
+
+## Third milestone: uncertainty-aware research and control
+
+Research-first review: docs/research/uncertainty_review.md. Frozen experiment:
+docs/uncertainty_protocol.md and configs/uncertainty.json. New May 1–14 and
+September 1–14 holdouts are disjoint from the earlier study.
+
+Implemented a joint held-out residual-path bootstrap and an incremental-value
+CVaR MILP with one shared future control sequence across all paths. A fractional
+solar-curtailment actuator is matched across the new MPC comparisons. The original
+rule, a sign-aware rule and a validation-tuned sign-aware rule are retained as
+separate ablations. Scenario-mean, risk-neutral and risk-selected controls isolate
+changes rather than crediting every difference to CVaR.
+
+All dates, risk candidates, rule grids and selection scores were fixed before new
+test evaluation. The forecast/calibration split is deliberately strict; the
+forecast is not refit after error calibration. Results and final verification are
+in reports/uncertainty/README.md. Prior study documents remain preserved under
+reports/archive/study_v2 and are not overwritten with the new financial results.
+
+Third-milestone completion: 28 tests, Ruff lint/format and compilation passed.
+Independent audit passed 16 controller/block runs, 64,512 executed intervals and
+168 raw archive hashes; calibration errors were reconstructed independently.
+Scenario risk MPC totals AUD 92,215.27 versus point MPC AUD 90,234.53 on the new
+28 days. The CVaR penalty contributes AUD 444.07 over risk-neutral scenarios.
+No test spikes above AUD 1,000/MWh occurred. Weak price-interval coverage and a
+worse single worst day prevent a general risk-protection claim. Next phase:
+calibration and new spike-regime evaluation, followed by richer feedback recourse
+or direct RL only when the evidence and final course scope justify it.
+
+
+## Fourth milestone: coverage audit, causal calibration and fresh stress
+
+The earlier numerical 54–59% price coverage was reproduced but its interpretation
+as severe miscalibration was overstated. Default linear quantiles on eight members
+have only 58.33% expected coverage in a perfectly calibrated uniform example.
+On unchanged old paths, Weibull endpoints give 76.09%/69.91%. This measurement
+correction is separate from model improvements; original financial results stand.
+
+Implemented a rolling 14-day bank of fully matured six-hour errors and ECC-Q
+marginal quantiles with historical joint ranks. All new methods use matched
+coverage conventions and empirical CRPS. Validation selected rolling calibration;
+its stress-week trading result was substantially worse than point MPC. Preserve
+this counterexample to assuming forecast calibration or CVaR guarantees profit.
+
+Completed 18 controller/block results over 28 new test days, including 12 spike
+intervals in an externally documented December event week. Independent audit
+passed 48,384 executed intervals, 224 archive hashes and 34,776 mature-error
+access records. All 36 tests, lint/format and compilation passed. See
+reports/calibration/README.md and coverage_correction.md for full evidence.
+
+| ID | Priority | Phase/status | Evidence and implication |
+|---|---|---|---|
+| 7 | P1 | Current phase: corrected | Earlier small-ensemble interval interpretation overstated undercoverage; unchanged paths and uniform analytic check reproduce the effect. |
+| 8 | P1 | Current phase: verified | Rolling errors are admitted only after origin+72<=decision; every recorded latest target is in the past, including replayed caches. |
+| 9 | P1 | Next phase | Forecast-score winner loses substantial stress-week value; decision quality and market-consistent support need controlled follow-up. |
+| 10 | P2 | Next phase: hypothesis | Shared open-loop all-path solar feasibility is conservative; its contribution to losses is not isolated by this experiment. |
+| 11 | P2 | Next phase: observed limitation | Stress snapshots contain statistical price forecasts below the observed market floor; forecasts are not truncated to market support. Accounting still uses actual historical prices. |
+
+## Fifth milestone: actual decision-focused training and matched comparison
+
+Read and preserved `GPT_Notes/v2.md`. V1 is frozen at Git tag
+`v1-research-baseline` (09b670c), with copies and hashes of its entry documents
+under `reports/archive/v1_freeze`. New work is additive.
+
+Implemented horizonwise SPO+ training of the price predictor through MILP-derived
+subgradients, with a shared frozen solar predictor. All new controllers use the
+same market price support. November validation freezes the checkpoint, ridge
+regularization, scenario family and rule quantiles before test evaluation.
+This is supervised decision-focused learning, not direct policy RL.
+
+Completed 35 test days: seven known-price November stress regression days and
+28 March/June calendar days. SPO+ earns AUD 107,704.33 over the calendar days,
+below point MPC's AUD 123,592.65; decision-selected ridge earns AUD 132,228.25.
+The SPO+ validation winner fails especially badly on November stress. Preserve
+this negative result: optimizing the horizonwise surrogate and selecting by
+validation profit did not produce a robust controller. All monetary results and
+ablations are in `reports/decision_focus/README.md`.
+
+Independent audit passes 21 controller/block runs, 70,560 executed intervals and
+240 unique archive hashes. Forty-one tests pass. March archive gaps were filled
+only with matching exact consolidated observations (21 prices, 20 solar values),
+with no interpolation; real-time publication vintages remain unverified.
+
+| ID | Priority | Phase/status | Evidence and implication |
+|---|---|---|---|
+| 9 | P1 | Current phase: evaluated | Actual SPO+ plus value selection loses on the calendar total and November stress; no claimed DFL gain. |
+| 11 | P2 | Current phase: corrected for new comparison | Complete online scenario/point price forecasts share FY2025–26 support; old V1 outputs remain unchanged. |
+| 12 | P1 | Current phase: verified | Training labels end before calibration, matured errors precede decisions, dispatch and inventory accounting independently checked. |
+| 13 | P1 | Next phase | Implement a period-appropriate, sourced FCAS activation/enablement/settlement contract before claiming joint-market bidding. See `docs/fcas_next_milestone.md`. |
+| 14 | P2 | Later | Direct RL requires an explicit policy/environment study and matched budgets; current SPO+ is not direct RL. |
+| 15 | P2 | Later | Website/presentation should follow a settled joint-market scope and scientific narrative. |

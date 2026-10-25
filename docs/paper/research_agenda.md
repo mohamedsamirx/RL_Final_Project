@@ -1,0 +1,146 @@
+# A credible path from course project to paper
+
+Status: research agenda, not a finished manuscript or a publication claim.
+Updated 25 October 2026. The existing project supplies code, real market data,
+multiple chronological studies and preserved negative results. Those are useful
+assets; they do not remove the need for novelty and independent confirmation.
+
+Working title: **Forecast Quality, Decision Loss, and Reserve Delivery in
+Solar–Battery Control: A Reproducible NEM Study**.
+
+## Candidate contribution
+
+A defensible paper could establish a carefully delimited empirical fact about
+when forecast-score and decision-loss improvements fail to transfer to closed-loop
+merchant value. Its strength would be causal ablations, transparent settlement
+and delivery assumptions, and a reproducible benchmark rather than another
+unverified revenue-gain claim.
+
+The current narrower question asks whether reserve activation changes relative
+controller value under the same conditional allocation contract. DFL for batteries,
+DFL for reserves, and activation-aware joint-market RL all already exist. See the
+[primary-source comparison](../research/fcas_review.md). We cannot claim those
+ideas as new, and a paper on this specific combination still needs a wider novelty
+check. Source code, model weights and commercial data rights are separate from
+the right to read/cite a paper.
+
+## Three linked, falsifiable hypotheses
+
+| Hypothesis | Controlled comparison | What would count against it? |
+|---|---|---|
+| H1: selecting a better forecast does not reliably select a better merchant controller | Fixed forecasting family × fixed controller, selecting by proper forecast score versus validation operating value, same data/budget | Value rankings consistently track forecasting scores on locked future blocks, with no relevant adverse regimes. |
+| H2: the closed-loop value gap is partly explained by recourse/energy-value modeling rather than forecast error alone | Same scenario paths and risk penalty, common open-loop plan versus a nonanticipative feedback/recourse approximation | Recourse changes neither the relative gap nor the SOC behavior around extreme events. |
+| H3: activation and acceptance assumptions can materially change apparent joint-market advantage | Same controller/market/seed under zero activation, measured-frequency-derived requests, and predeclared stress; explicit acceptance sensitivity | Rank and effect sizes remain stable across plausible activation/acceptance assumptions. |
+
+The new FCAS prototype tests only the conditional, synthetic-sensitivity part of
+H3. It does not establish historical activation rates, NEMDE acceptance or the
+recourse explanation in H2. Current evidence does not identify a single cause for
+all earlier losses. All three hypotheses can be wrong or only hold in limited
+regimes; that outcome must remain publishable in the project's records.
+
+## Mechanistic result worth keeping
+
+Under idle/discharging-only raise, let a be the interval-average activation
+fraction, r enabled MW, dt interval hours, p energy price, w throughput wear and
+v a linear terminal energy mark. Holding the initial state and base action fixed,
+activation changes one-step marked value by
+
+    delta V = (p - w - v/eta_discharge) * r * a * dt.
+
+Capacity income q*r*dt is unchanged by activation. This exact accounting identity
+explains why a positive capacity payment can still reduce marked value. It does
+not prove how a replanning controller will behave over a whole trajectory, and
+it is not presented as a novel theorem. The executable counterexample uses two
+feasible actions and a 57-second-equivalent request; reserve can rank above idle
+under the zero-activation objective and below idle when delivered. Tests and a
+saved numeric example make the argument independently checkable.
+
+## What a serious confirmatory experiment requires
+
+1. **Lock the remaining evaluation set before analysis.** Inventory every date
+   used for training, selection, diagnosis and controller testing. Use at least a
+   full annual cycle across several regions or multiple independent years if data
+   permits. Exclude known development stress episodes from confirmatory estimates.
+   Register the exact manifest and selection script locally before computing
+   outcomes. A Git hash is an audit trail, not public preregistration by itself.
+2. **Strengthen the baseline and training budget.** Keep the quantile rule,
+   value-selected ridge and properly tuned MPC. Add a capable nonlinear forecaster
+   with matched model capacity and tune all methods on validation only. Compare
+   zero initialization, forecast-selected and decision-selected checkpoints under
+   matched compute. Run multiple fixed training seeds; current one-seed results
+   cannot establish stability of DFL training.
+3. **Separate model error from planner conservatism.** Cross fixed forecasts with
+   point, open-loop scenario and a feedback/recourse planner. Future actions must
+   not see each scenario's entire future when only a first-stage decision is shared.
+   A scenario tree or state-conditioned recourse must respect observation timing.
+4. **Use delivery evidence before operational claims.** Curated regional frequency
+   can support a disclosed response proxy after quality/revision checks, but fast
+   FCAS compliance needs appropriate plant measurements and reference trajectories.
+   Keep ideal acceptance, partial acceptance and an actual market-simulator study
+   separate. Registration parameters cannot be inferred from nameplate alone.
+5. **Quantify uncertainty at the right level.** Report paired differences by
+   chronological week/month and region; use block bootstrap or another method
+   justified by dependence. Five-minute dispatches are not independent samples.
+   Predeclare the primary comparison and multiple-comparison handling. Report
+   distributions, effect sizes and intervals, not only the best spike week.
+6. **Retain failure and sensitivity evidence.** Include terminal marks/horizons,
+   degradation, solar availability proxy, ensemble size, reserve energy envelope,
+   activation timing and compute cost. No emissions-reduction claim follows from
+   trading revenue alone; carbon impact needs an additional justified model.
+
+## Promising method directions, not implemented claims
+
+A small activation-aware planner may be more useful than a larger sequence model:
+price reserve by both capacity income and the marginal value of consumed energy.
+A next controlled experiment could train an activation/energy-value component on
+past observations, then compare it with the current zero-activation nominal
+planner. The accounting identity gives a testable target for such an adaptation.
+It does not justify replacing future marginal value by a constant without an
+ablation.
+
+For a stronger RL contribution, learn a constrained terminal value function from
+training-only transitions and use it inside MPC. A piecewise-linear concave value
+in stored energy could retain a tractable optimization layer. Compare it against
+the common fixed training-median terminal value and an explicit direct-RL baseline
+under matched data and compute. Learning terminal value and MPC are established
+ideas; novelty would need to be in a justified method or the empirical insight,
+not the name of the combination. This direction is a proposed next study, not
+code or results already present.
+
+## Paper structure when the evidence is ready
+
+Problem and market contract → known approaches and narrow gap → information and
+physics model → frozen methodology → main confirmatory result → factorial failure
+analysis → limitations and reproducibility. The course report can present the
+current evidence sooner, but the paper's abstract must wait for the confirmatory
+results. No venue or acceptance probability is promised. A supervisor should
+review the eventual contribution, authorship and submission plan.
+
+## Internal critical review
+
+- **Novelty challenge:** the application is crowded. A model-fidelity audit and
+  negative result alone may be insufficient without broader confirmation or an
+  actionable mechanism. This remains unresolved.
+- **Methodology challenge:** two short blocks, one seed, synthetic activation and
+  a small linear model support a bounded prototype, not an industry-wide claim.
+  This blocks a general superiority conclusion, not further implementation.
+- **Alternative explanation:** the initial predictor may be stronger than a short
+  SPO+ run; selection may correctly reject trained checkpoints. Report this
+  outcome rather than relabeling the selected initialization as a DFL gain.
+- **Integrity challenge:** every sentence must distinguish primary-source claims,
+  executed evidence and proposed work. No full-text read, human reading, independent
+  replication, market acceptance or missing historical artifact is fabricated.
+
+Decision: continue the bounded FCAS implementation and report all outcomes;
+consider a manuscript only after the listed evidence gaps are addressed. This is
+an internal assessment, not an external peer-review verdict.
+
+A complementary scope check makes the limitation concrete: with exact energy
+prices but the wrong solar feasible set, fixed-context price SPO+ loss can be
+zero while realized marked value is suboptimal. A one-interval test with a full
+battery, a 15 MW connection and unexpectedly high solar forces a forecast-based
+discharge to displace solar rather than increase export. The proper hindsight
+context avoids that discharge. This does not contradict the surrogate bound,
+which holds for a common feasible set; it shows why that bound alone does not
+establish full-system optimality. Sensitivity to other uncertain inputs is also
+not new to the literature (see the 2026 PV–battery DFL paper in the review).

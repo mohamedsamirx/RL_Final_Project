@@ -1,0 +1,13 @@
+{
+  "train_end": 4032,
+  "max_training_target_index": 4031,
+  "training_origins": 52,
+  "teacher_contexts": 156,
+  "features": 19,
+  "price_channels": 2,
+  "horizon": 72,
+  "terminal_aud_mwh": 81.94147000000001,
+  "reflected_costs_clipped": false,
+  "activation_prediction": "zero nominal; robust full-interval physical guard",
+  "direct_rl": false
+}
