@@ -83,3 +83,29 @@ calibration method selected by validation CRPS loses to point MPC on the stress
 week and the calendar aggregate. No claim of safer or superior bidding follows
 from improved interval coverage alone. Next priority: decision-focused forecasts,
 market-consistent support and bounded feedback recourse on new holdouts.
+
+## V2 decision-focused milestone review — 2026-10-24
+
+Overall 4/5 for this bounded milestone, following the previously used ECC
+agent-self-evaluation skill. Accuracy: 4/5, with 41 passing tests, finite-difference
+SPO+ gradient checks, future-target mutation tests and independent audit of 21
+runs/70,560 intervals/240 archive hashes. Completeness: 4/5, with actual weight
+training, matched A/B/C comparisons and two selection ablations completed; FCAS
+and direct RL remain separate future work. Clarity: 4/5, with a single latest
+report, a frozen protocol and preserved V1 entry documents. Actionability: 4/5,
+with resumable training, download/repair provenance and executable audit/report
+scripts. Conciseness: 4/5, with the result table separate from detailed evidence.
+
+The main finding is negative: decision-selected SPO+ underperforms point MPC on
+the 28 calendar days and November stress. Its forecast-selected checkpoint is
+exactly the ridge initialization, so that ablation is not an independent model.
+No annual profitability, statistical significance, real-time data vintage,
+commercial bid-clearing, FCAS delivery or direct RL claim is supported.
+The next useful improvement is the limited FCAS model described in the readiness
+contract, not additional test-guided tuning of these same holdouts.
+
+Delivery checks: repository Ruff lint, formatting of the six new Python files and
+Python compilation pass. Staged whitespace checks pass excluding the preserved
+user note `GPT_Notes/v2.md`, whose existing two-space Markdown line break is
+intentional and whose original SHA256 remains unchanged. Raw/processed market
+data and credentials are excluded from the commit.

@@ -148,3 +148,37 @@ reports/calibration/README.md and coverage_correction.md for full evidence.
 | 9 | P1 | Next phase | Forecast-score winner loses substantial stress-week value; decision quality and market-consistent support need controlled follow-up. |
 | 10 | P2 | Next phase: hypothesis | Shared open-loop all-path solar feasibility is conservative; its contribution to losses is not isolated by this experiment. |
 | 11 | P2 | Next phase: observed limitation | Stress snapshots contain statistical price forecasts below the observed market floor; forecasts are not truncated to market support. Accounting still uses actual historical prices. |
+
+## Fifth milestone: actual decision-focused training and matched comparison
+
+Read and preserved `GPT_Notes/v2.md`. V1 is frozen at Git tag
+`v1-research-baseline` (09b670c), with copies and hashes of its entry documents
+under `reports/archive/v1_freeze`. New work is additive.
+
+Implemented horizonwise SPO+ training of the price predictor through MILP-derived
+subgradients, with a shared frozen solar predictor. All new controllers use the
+same market price support. November validation freezes the checkpoint, ridge
+regularization, scenario family and rule quantiles before test evaluation.
+This is supervised decision-focused learning, not direct policy RL.
+
+Completed 35 test days: seven known-price November stress regression days and
+28 March/June calendar days. SPO+ earns AUD 107,704.33 over the calendar days,
+below point MPC's AUD 123,592.65; decision-selected ridge earns AUD 132,228.25.
+The SPO+ validation winner fails especially badly on November stress. Preserve
+this negative result: optimizing the horizonwise surrogate and selecting by
+validation profit did not produce a robust controller. All monetary results and
+ablations are in `reports/decision_focus/README.md`.
+
+Independent audit passes 21 controller/block runs, 70,560 executed intervals and
+240 unique archive hashes. Forty-one tests pass. March archive gaps were filled
+only with matching exact consolidated observations (21 prices, 20 solar values),
+with no interpolation; real-time publication vintages remain unverified.
+
+| ID | Priority | Phase/status | Evidence and implication |
+|---|---|---|---|
+| 9 | P1 | Current phase: evaluated | Actual SPO+ plus value selection loses on the calendar total and November stress; no claimed DFL gain. |
+| 11 | P2 | Current phase: corrected for new comparison | Complete online scenario/point price forecasts share FY2025–26 support; old V1 outputs remain unchanged. |
+| 12 | P1 | Current phase: verified | Training labels end before calibration, matured errors precede decisions, dispatch and inventory accounting independently checked. |
+| 13 | P1 | Next phase | Implement a period-appropriate, sourced FCAS activation/enablement/settlement contract before claiming joint-market bidding. See `docs/fcas_next_milestone.md`. |
+| 14 | P2 | Later | Direct RL requires an explicit policy/environment study and matched budgets; current SPO+ is not direct RL. |
+| 15 | P2 | Later | Website/presentation should follow a settled joint-market scope and scientific narrative. |

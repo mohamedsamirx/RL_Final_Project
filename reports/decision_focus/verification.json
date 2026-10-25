@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "controller_runs": 21,
+  "controller_intervals": 70560,
+  "unique_raw_archives_hashed": 240,
+  "scope": "source hashes, training boundaries, SPO/ridge selection, dispatch physics, continuous inventory, cash and terminal accounting, oracle bound, equivalent initialization ablation; publication vintages not reconstructed"
+}

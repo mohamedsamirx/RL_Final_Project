@@ -1,0 +1,15 @@
+{
+  "rows": 12096,
+  "first": "2026-05-18 00:05:00+10:00",
+  "last": "2026-06-29 00:00:00+10:00",
+  "missing_intervals": 0,
+  "daily_archive_missing_before_repair": 0,
+  "consolidated_price_rows_recovered": 0,
+  "consolidated_solar_rows_recovered": 0,
+  "solar_interpolation_used": false,
+  "price_interpolation_used": false,
+  "vintage_note": "Daily-archive gaps use exact consolidated MMSDM values after overlap concordance. Event-time causality assumes prior interval prices observable; publication vintage is not reconstructed.",
+  "duplicate_intervals": 0,
+  "negative_scada_clipped": 0,
+  "config_sha256": "10efdb719b93863c2b2f5a9dc290880359f2e75cd05287198e3ab03c640a8374"
+}

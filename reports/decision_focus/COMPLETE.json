@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "controller_runs": 21,
+  "test_days": 35,
+  "selected": {
+    "selection_window": "november_dfl_stress",
+    "spo_value_checkpoint": "lr1_epoch1",
+    "spo_forecast_checkpoint": "init",
+    "ridge_value_alpha": 10000.0,
+    "scenario_variant": "ecc",
+    "rule_low_quantile": 0.4,
+    "rule_high_quantile": 0.6,
+    "risk_weight": 0.25,
+    "test_outcomes_used": false
+  }
+}

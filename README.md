@@ -7,7 +7,10 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
-- [Latest: causal calibration and externally documented spike stress](reports/calibration/README.md)
+- [Latest: decision-focused learning comparison](reports/decision_focus/README.md)
+- [Decision-focused frozen protocol](docs/decision_focus_protocol.md)
+- [FCAS next milestone contract](docs/fcas_next_milestone.md)
+- [Previous: causal calibration and externally documented spike stress](reports/calibration/README.md)
 - [Correction to the earlier interval-coverage interpretation](reports/calibration/coverage_correction.md)
 - [Calibration research and frozen protocol](docs/calibration_protocol.md)
 

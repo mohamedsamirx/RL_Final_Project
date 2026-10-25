@@ -1,0 +1,23 @@
+{
+  "kind": "point",
+  "risk_weight": 0.0,
+  "low_quantile": 0.25,
+  "high_quantile": 0.75,
+  "report_value_aud_mwh": 81.94147000000001,
+  "cash_aud": 32338.51945129822,
+  "net_value_aud": 31519.10475129822,
+  "passive_solar_aud": 37815.40446427777,
+  "incremental_value_aud": -6296.299712979557,
+  "mean_daily_incremental_aud": -899.4713875685081,
+  "daily_cvar_loss_75_aud": 11475.883729657582,
+  "worst_daily_incremental_aud": -21193.348128340403,
+  "final_energy_mwh": 0.0,
+  "projected_intervals": 0,
+  "throughput_mwh": 456.68330130476,
+  "mean_solve_ms": 5.894917111100363,
+  "p95_solve_ms": 10.356294500070362,
+  "forecast_fit_end": 4032,
+  "calibration_end": 6048,
+  "checkpoint": "lr0.1_epoch1",
+  "price_mse": 203436.08680907812
+}
