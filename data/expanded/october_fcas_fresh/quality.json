@@ -1,0 +1,12 @@
+{
+  "rows": 12096,
+  "first": "2025-09-03 00:05:00+10:00",
+  "last": "2025-10-15 00:00:00+10:00",
+  "missing_intervals": 0,
+  "negative_scada_clipped": 0,
+  "price_interpolation_used": false,
+  "solar_interpolation_used": false,
+  "config_sha256": "39acaec5722a284ea998dd9886af29bf1b93129e5423ea3a6a6e81f560efe2f1",
+  "source_kind": "consolidated_monthly",
+  "vintage_note": "event-time observations; contemporaneous publication vintages not reconstructed; daily archive retention excluded these dates"
+}

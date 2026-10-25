@@ -32,3 +32,14 @@ must be sourced and tested rather than inferred from that older code.
 The deliverable is a limited, physically checked joint-market simulation and a
 clear list of unresolved market mechanisms. It is not a production bidder or a
 claim that the current project already meets actual FCAS participation requirements.
+
+## Implementation status after this milestone
+
+The [conditional energy + R6 study](../reports/fcas/README.md) now implements the
+bounded physics/accounting part of this contract: locked enabled MW, reserve
+power/grid/energy headroom, explicit activation energy and wear, causal A/B/C
+comparison and independent verification. It uses an illustrative eligible-capacity
+ceiling, idealized response and explicitly synthetic requests. This does not
+complete the registration, measured-delivery or actual-enablement requirements
+above. See the [protocol](fcas_protocol.md) and [paper agenda](paper/research_agenda.md)
+for the remaining market-validation and research questions.

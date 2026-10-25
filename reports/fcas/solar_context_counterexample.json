@@ -1,0 +1,18 @@
+{
+  "description": "One interval, exact prices, wrong solar context; illustrates the scope of the surrogate guarantee, not historical performance.",
+  "fixed_context_price_spo_loss_aud": 0.0,
+  "rows": [
+    {
+      "action": "forecast_solar_0",
+      "discharge_mw": 10.0,
+      "curtailed_mw": 15.0,
+      "marked_value_aud": 53.99122807017544
+    },
+    {
+      "action": "actual_solar_20_hindsight",
+      "discharge_mw": 0.0,
+      "curtailed_mw": 5.0,
+      "marked_value_aud": 125.0
+    }
+  ]
+}

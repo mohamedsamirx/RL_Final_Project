@@ -1,0 +1,14 @@
+[
+  {
+    "window": "october_fcas_fresh",
+    "test_intervals": 4032,
+    "previously_tested_intervals": 0,
+    "interpretation": "new controller calendar test October 1-14; no previous controller evaluation on these dates"
+  },
+  {
+    "window": "november_dfl_stress",
+    "test_intervals": 2016,
+    "previously_tested_intervals": 2016,
+    "interpretation": "regression replay of previously evaluated november_dfl_stress"
+  }
+]

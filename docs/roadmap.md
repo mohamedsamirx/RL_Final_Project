@@ -182,3 +182,49 @@ with no interpolation; real-time publication vintages remain unverified.
 | 13 | P1 | Next phase | Implement a period-appropriate, sourced FCAS activation/enablement/settlement contract before claiming joint-market bidding. See `docs/fcas_next_milestone.md`. |
 | 14 | P2 | Later | Direct RL requires an explicit policy/environment study and matched budgets; current SPO+ is not direct RL. |
 | 15 | P2 | Later | Website/presentation should follow a settled joint-market scope and scientific narrative. |
+
+## Sixth milestone: conditional joint energy/R6 delivery and paper scoping
+
+Completed a bounded joint-market extension after reviewing period-appropriate
+AEMO MASS/registration documents and close DFL/reserve literature. Previous V2 is
+frozen under `v2-decision-focus-baseline` (1c962ba), with entry-document copies and
+hashes in `reports/archive/v2_freeze`. All old financial results remain unchanged.
+
+The new model jointly allocates energy and assumed enabled R6 MW, reserves
+inverter/grid headroom and full-interval deliverable energy, and explicitly
+accounts for activation energy, efficiency and wear. It rejects undeliverable
+commitments rather than clipping paid reserve. Capacity acceptance, an illustrative
+4 MW eligibility ceiling and ideal response remain assumptions; no NEMDE,
+registration or metered FCAS-compliance claim is made.
+
+A new October 1–14, 2025 calendar test and a seven-day November regression replay
+compare six labeled controllers under no activation and identical synthetic daily
+requests. September validation freezes all global choices before test evaluation.
+Actual joint price SPO+ training ran, but validation chose its unchanged ridge
+initialization; C therefore equals A. On the new calendar block with synthetic
+activation, scenario MPC earns AUD 56,988.98, point joint MPC AUD 53,692.81,
+value-selected ridge AUD 54,691.28 and energy-only point MPC AUD 53,304.90.
+The November quantile rule still beats learned controllers. No general winner is
+established.
+
+Independent audit passes 24 controller/block/case runs, 72,576 executed intervals,
+74 archive hashes and 12,096 mature-error access records. Fifty-five tests pass,
+including joint SPO+ finite differences, chronology mutation, repeated activation,
+and two mechanistic counterexamples. Two relative MIP-gap flags of 1.0 replay
+with the same idle action and an absolute gap of 7.31e-17 AUD; original absolute
+bounds were not logged, and that distinction is preserved in diagnostics.
+
+The [latest report](../reports/fcas/README.md), [one-page narrative](research_narrative.md),
+[protocol](fcas_protocol.md) and [paper agenda](paper/research_agenda.md) separate
+executed evidence from proposed research. Reserve DFL and joint-market RL already
+exist, so a credible paper needs stronger confirmation or a justified mechanism,
+not a first-application claim.
+
+| ID | Priority | Phase/status | Evidence and next action |
+|---|---|---|---|
+| 13 | P1 | Current phase: bounded physics/accounting complete | Synthetic conditional-delivery model verified. Actual registration, frequency-derived response and acceptance remain unvalidated. |
+| 16 | P1 | Next phase: confirmatory research | Lock broader months/regions, train multiple seeds and stronger matched-capacity baselines. Current one-seed short blocks cannot support general superiority. |
+| 17 | P1 | Next phase: mechanism isolation | Compare matched forecasts under nonanticipative feedback recourse and activation-aware energy valuation. Toy identities demonstrate possibilities, not historical causal attribution. |
+| 18 | P2 | Current phase: characterized | Relative solver gaps can be misleading at effectively zero objective. Preserve flags and replay diagnostics; log primal/dual absolute bounds directly in a future numerical version. |
+| 14 | P2 | Later: proposed learning direction | A learned terminal value inside MPC or direct-RL comparison needs a separate frozen protocol and equal data/compute budgets. Neither is implemented here. |
+| 15 | P2 | Later | Build the interactive project website around the settled narrative and actual replay artifacts; no website deployment occurred in this milestone. |

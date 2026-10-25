@@ -1,0 +1,5 @@
+{
+  "checkpoint": "lr0.1_epoch3",
+  "mean_validation_value_aud": 18609.304166463073,
+  "price_mse_sum": 2662.503451686355
+}

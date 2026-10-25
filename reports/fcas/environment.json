@@ -1,0 +1,23 @@
+{
+  "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
+  "numpy": "2.4.4",
+  "pandas": "2.3.2",
+  "scipy": "1.16.1",
+  "scikit_learn": "1.8.0",
+  "matplotlib": "3.10.6",
+  "solver": "SciPy milp bundled HiGHS",
+  "highs_version_components": {
+    "HIGHS_VERSION_MAJOR": 1,
+    "HIGHS_VERSION_MINOR": 8,
+    "HIGHS_VERSION_PATCH": 0
+  },
+  "machine": "x86_64",
+  "logical_cpus": 20,
+  "gpu_used": false,
+  "thread_environment": {
+    "OMP_NUM_THREADS": null,
+    "OPENBLAS_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null
+  },
+  "capture_note": "Captured during the active experiment from the same Python environment; no package changes were made during the run."
+}

@@ -1,0 +1,110 @@
+[
+  {
+    "key": "mass_v82",
+    "error": "403 Client Error: Forbidden for url: https://www.aemo.com.au/-/media/files/electricity/nem/security_and_reliability/ancillary_services/2024/market-ancillary-services-specification---v82-effective-3-june-2024.pdf",
+    "direct_download_status": "http_403",
+    "read_status": "relevant sections successfully read using web PDF reader",
+    "read_sections": [
+      "5.2",
+      "6.3",
+      "Table 8",
+      "6.4"
+    ],
+    "accessed_date": "2026-10-25",
+    "url": "https://www.aemo.com.au/-/media/files/electricity/nem/security_and_reliability/ancillary_services/2024/market-ancillary-services-specification---v82-effective-3-june-2024.pdf"
+  },
+  {
+    "key": "bess_guide_v4",
+    "error": "403 Client Error: Forbidden for url: https://www.aemo.com.au/-/media/Files/Electricity/NEM/Security_and_Reliability/Ancillary_Services/Battery-Energy-Storage-System-requirements-for-contingency-FCAS-registration.pdf",
+    "direct_download_status": "http_403",
+    "read_status": "relevant sections successfully read using web PDF reader",
+    "read_sections": [
+      "2",
+      "version date"
+    ],
+    "accessed_date": "2026-10-25",
+    "url": "https://www.aemo.com.au/-/media/Files/Electricity/NEM/Security_and_Reliability/Ancillary_Services/Battery-Energy-Storage-System-requirements-for-contingency-FCAS-registration.pdf"
+  },
+  {
+    "key": "settlement_v72",
+    "error": "403 Client Error: Forbidden for url: https://www.aemo.com.au/-/media/files/electricity/nem/data/ancillary_services/2025/settlements-guide-to-ancillary-services-and-frequency-performance-payments.pdf",
+    "direct_download_status": "http_403",
+    "read_status": "relevant sections successfully read using web PDF reader",
+    "read_sections": [
+      "2.3",
+      "version release history"
+    ],
+    "accessed_date": "2026-10-25",
+    "url": "https://www.aemo.com.au/-/media/files/electricity/nem/data/ancillary_services/2025/settlements-guide-to-ancillary-services-and-frequency-performance-payments.pdf"
+  },
+  {
+    "key": "paredes_2025",
+    "url": "https://orbi.umons.ac.be/bitstream/20.500.12907/52795/1/1-s2.0-S2352467725000591-main.pdf",
+    "file": "data/raw/fcas_sources/paredes_2025.pdf",
+    "sha256": "c0a2c209b14a79fa9bb87174d297e2d3933d52d0a1b29c4d064fd15e9dec7c0b",
+    "bytes": 2819679,
+    "read_status": "PDF retrieved and relevant model/results sections inspected; not an independent replication",
+    "accessed_date": "2026-10-25"
+  },
+  {
+    "key": "li_2024",
+    "url": "https://arxiv.org/pdf/2402.19110",
+    "file": "data/raw/fcas_sources/li_2024.pdf",
+    "sha256": "94ac36f13c7fd9835c42c6c8810f2573ccfaa16bef3bfb71a86b8cb66e712ab9",
+    "bytes": 14609487,
+    "read_status": "PDF retrieved and relevant model/results sections inspected; not an independent replication",
+    "accessed_date": "2026-10-25"
+  },
+  {
+    "key": "smets_eem_2025",
+    "title": "Forecasting Electricity Prices With Decision-Focused Learning for Storage Optimization",
+    "url": "https://doi.org/10.1109/EEM64765.2025.11050194",
+    "year": 2025,
+    "read_status": "Primary DOI metadata and abstract screened via search; direct DOI tool retrieval unavailable; full algorithm not audited",
+    "accessed_date": "2026-10-25"
+  },
+  {
+    "key": "depoortere_2026",
+    "title": "Decision-focused learning for optimal PV-battery scheduling",
+    "url": "https://doi.org/10.1016/j.est.2026.121152",
+    "year": 2026,
+    "read_status": "Publisher abstract, discussion and limitations excerpt screened; full methods not audited",
+    "accessed_date": "2026-10-25"
+  },
+  {
+    "key": "hendrickx_2026",
+    "title": "Multi-market value-stacking: Battery control for combined imbalance participation and non-uniform FCR bidding",
+    "url": "https://doi.org/10.1145/3765611.3815430",
+    "year": 2026,
+    "read_status": "Publisher abstract and results excerpt screened; full methods not audited",
+    "accessed_date": "2026-10-25"
+  },
+  {
+    "key": "cardo_miota_2025",
+    "title": "Deep reinforcement learning-based strategy for maximizing returns from renewable energy and energy storage systems in multi-electricity markets",
+    "url": "https://doi.org/10.1016/j.apenergy.2025.125561",
+    "year": 2025,
+    "read_status": "Publisher abstract screened",
+    "accessed_date": "2026-10-25"
+  },
+  {
+    "key": "li_solar_2024",
+    "title": "Attentive Convolutional Deep Reinforcement Learning for Optimizing Solar-Storage Systems in Real-Time Electricity Markets",
+    "url": "https://arxiv.org/abs/2401.15853",
+    "year": 2024,
+    "read_status": "Primary abstract screened; prior project literature review consulted",
+    "accessed_date": "2026-10-25"
+  },
+  {
+    "key": "fpp_schema",
+    "url": "https://nemweb.com.au/Reports/Current/MMSDataModelReport/Electricity/Electricity%20Data%20Model%20Report_files/Elec78.htm",
+    "read_status": "Primary schema description screened; ZIP header independently range-probed; no historical activation reconstruction",
+    "accessed_date": "2026-10-25"
+  },
+  {
+    "key": "ner_ancillary_formula",
+    "url": "https://energy-rules.aemc.gov.au/ner/743/756468",
+    "read_status": "Official search extract triangulates capacity formula; exact historical rule version not established; not a full historical rule audit",
+    "accessed_date": "2026-10-25"
+  }
+]

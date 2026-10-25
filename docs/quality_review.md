@@ -109,3 +109,30 @@ Python compilation pass. Staged whitespace checks pass excluding the preserved
 user note `GPT_Notes/v2.md`, whose existing two-space Markdown line break is
 intentional and whose original SHA256 remains unchanged. Raw/processed market
 data and credentials are excluded from the commit.
+
+## Conditional FCAS and paper-scoping review — 2026-10-25
+
+ECC agent-self-evaluation, overall 4.0/5 for this bounded milestone:
+
+| Axis | Score | Evidence and remaining improvement |
+|---|---:|---|
+| Accuracy | 4 | Fifty-five tests; independent audit of 24 runs/72,576 intervals/74 archive hashes. Actual registration, enablement and response dynamics remain unvalidated. |
+| Completeness | 4 | New calendar test, November regression, A/B/C plus rule/value-ridge/energy baselines, explicit delivery and research agenda completed. A confirmatory paper study and direct RL remain future work. |
+| Clarity | 4 | Latest report, one-page narrative, frozen protocol and primary-source review distinguish assumptions, results and proposals. The repository still contains several historical studies to navigate. |
+| Actionability | 4 | Executable acquisition, resumable runner, solver diagnosis, independent verifier and report scripts exist. Raw data are excluded; a fresh isolated dependency installation was not tested. |
+| Conciseness | 4 | Summary tables route to trajectories and detailed evidence. Longer rule/research documents remain necessary for assumptions and novelty boundaries. |
+
+Highest-impact remaining improvements: measured/quality-checked frequency response
+and acceptance assumptions; broader locked calendar evaluation with multiple
+seeds/stronger forecasters; a controlled planner/activation/terminal-value ablation.
+These require a new study rather than test-guided tuning of the completed blocks.
+
+Two relative MIP-gap flags were investigated, not suppressed: exact diagnostic
+replays match saved actions and show near-zero primal/dual objectives. The source
+run did not log original absolute bounds. Diagnostic replays and original records
+are labeled separately. No financial output was changed to resolve this flag.
+
+Self-check: this is a verified research extension and a concrete path toward a
+potential paper; it is not a finished manuscript, an external peer review, a new
+DFL theorem, a real FCAS bidder or a validated commercial-profit model. The user
+should receive both the useful empirical results and these practical boundaries.

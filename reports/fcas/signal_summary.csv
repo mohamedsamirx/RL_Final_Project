@@ -1,0 +1,3 @@
+window,intervals,sampling_minutes,price_min_aud_mwh,price_max_aud_mwh,price_spike_intervals_ge1000,negative_price_intervals,r6_min_aud_mw_h,r6_max_aud_mw_h,solar_max_mw
+october_fcas_fresh,4032,5,-698.95,20300.0,2,1263,0.0,31.9,20.0
+november_dfl_stress,2016,5,-999.99093,20300.0,6,723,0.0,2.3,19.80392156862745
