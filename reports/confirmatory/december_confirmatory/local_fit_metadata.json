@@ -1,0 +1,13 @@
+{
+  "train_end": 4032,
+  "last_training_target": 4031,
+  "calibration_end": 6048,
+  "selected_spo_checkpoint": "init",
+  "spo_gradient_updates": 0,
+  "seed_initializations_verified_equal": [
+    42,
+    43,
+    44
+  ],
+  "test_selection_performed": false
+}

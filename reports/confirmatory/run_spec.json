@@ -1,0 +1,148 @@
+{
+  "config": {
+    "region": "NSW1",
+    "duid": "NYNGAN1",
+    "train_days": 14,
+    "calibration_days": 7,
+    "validation_days": 7,
+    "horizon": 72,
+    "ridge_alpha": 100.0,
+    "price_floor": -1000.0,
+    "price_cap": 20300.0,
+    "solar_capacity_mw": 20.0,
+    "scenarios": 8,
+    "cvar_alpha": 0.75,
+    "risk_weight": 0.25,
+    "seed": 42,
+    "battery": {
+      "power_mw": 10.0,
+      "capacity_mwh": 20.0,
+      "initial_mwh": 10.0,
+      "eta_charge": 0.95,
+      "eta_discharge": 0.95,
+      "degradation_aud_mwh": 1.0,
+      "connection_mw": 15.0,
+      "reserve_duration_h": 0.08333333333333333
+    },
+    "protocol_version": 1,
+    "frozen_at_utc": "2026-10-25T04:16:45.629707+00:00",
+    "selection_window": "original September 2025 validation only; no new selection",
+    "reserve_limit_mw": 4.0,
+    "training_origin_stride": 72,
+    "training_energy_contexts_mwh": [
+      2.0,
+      10.0,
+      18.0
+    ],
+    "learning_rates": [
+      0.1,
+      1.0
+    ],
+    "training_epochs": 3,
+    "checkpoint_epochs": [
+      0,
+      1,
+      3
+    ],
+    "anchor_gradient_weight": 0.001,
+    "gradient_clip_norm": 10.0,
+    "ridge_alpha_candidates": [
+      1.0,
+      100.0,
+      10000.0
+    ],
+    "calibration_candidates": [
+      "fixed",
+      "rolling",
+      "ecc"
+    ],
+    "rolling_error_days": 14,
+    "calibration_origin_stride": 12,
+    "clock_match_hours": 2,
+    "activation_cases": [
+      "none",
+      "synthetic_stress"
+    ],
+    "activation_contract": "Synthetic requests: ramp to full over 6 s, then hold to 60 s at 18:00 daily; full-interval consecutive requests at 12:00,12:05,12:10 daily. No historical-event claim. Same requests for every method. Full 300 s physical deliverability guard; no claim this is a mandatory R6 duration.",
+    "selection_contract": "September 24-30 2025 validation on new October block; select SPO+ checkpoint by mean closed-loop value across both activation cases. Select ridge alpha the same way. Select scenario family by normalized CRPS across energy, R6 price, solar. Freeze all choices before any new controller test. Local models train on their own first 14 days only.",
+    "claim_scope": "Conditional accepted/enabled R6 MW, ideal response and constant interval energy targets; no NEMDE clearing, physical site registration, measured FCAS compliance, PFR/FPP recovery, marginal losses or network constraints. All legacy test windows are regression replay; only October test dates are newly evaluated. One training seed; not direct RL.",
+    "frequency_probe": "Public FPP_REGION_FREQ_MEASURE investigated separately; any curated four-second proxy requires complete coverage and explicit revision/quality assumptions before use. Synthetic traces are primary engineering stress cases, not historical frequency.",
+    "windows": [
+      {
+        "name": "december_confirmatory",
+        "start": "2025-11-27",
+        "days": 35,
+        "test_days": 7,
+        "test_start": "2025-12-25 00:05:00+10:00",
+        "test_end": "2026-01-01 00:00:00+10:00",
+        "existing_processed_window_overlaps": []
+      },
+      {
+        "name": "march_confirmatory",
+        "start": "2026-02-15",
+        "days": 42,
+        "test_days": 14,
+        "test_start": "2026-03-15 00:05:00+10:00",
+        "test_end": "2026-03-29 00:00:00+10:00",
+        "existing_processed_window_overlaps": []
+      }
+    ],
+    "scope_note": "Bounded milestone: one newly evaluated 14-day October calendar block plus seven November regression days. Other V2 calendar blocks remain preserved, not rerun here. Confirmatory paper evaluation requires additional locked months.",
+    "rule_quantiles": [
+      0.4,
+      0.6
+    ],
+    "activation_stress_clock": "End-of-interval timestamps 12:00,12:05,12:10 request full reserve for 300 seconds each. Timestamp 18:00 requests ramp-to-full in 6 seconds, then hold through 60 seconds (57 full-power-equivalent seconds). Daily in NEM UTC+10 time; artificial stress frequency, not an empirical event rate.",
+    "fixed_selection": {
+      "ridge_alpha": 10000.0,
+      "scenario_variant": "ecc",
+      "spo_checkpoint": "init",
+      "spo_seeds": [
+        42,
+        43,
+        44
+      ]
+    },
+    "confirmatory_lock_sha256": "e270d17e2b755c07c3576ebed6b807084c64951679f6470dac71a723f28f8c54",
+    "execution_frozen_at_utc": "2026-10-25T16:26:42.476352+00:00",
+    "data_month_convention": "Select archive months by interval start (end timestamp minus 5 minutes), then require exact full interval-end coverage.",
+    "equivalence_policy": "If C selects init, verify local seed initialization equals A and reuse those cells explicitly. Reserve-disabled outcomes reuse the none case for stress because r=0. Counts refer to actually executed cases only.",
+    "solver_diagnostics": "Capture original primal/dual bounds and absolute/relative gaps for every numerical solve without modifying its objective or constraints."
+  },
+  "fingerprints": {
+    "scripts/run_confirmatory.py": "c2dcdefc2d41bbbf8c4ecf02e0a7ea4f58e9c40d4d5206aef3efd7cd9ad430af",
+    "configs/confirmatory_execution.json": "57b2de730fdef99a0541c229e70d2ddaa9306b03ffb1168d1b818459b4e7e863",
+    "configs/confirmatory_lock.json": "e270d17e2b755c07c3576ebed6b807084c64951679f6470dac71a723f28f8c54",
+    "configs/fcas.json": "c23d03932858afa732f4fd43e0d48fc76c0f6fc7b54eee4f74feb1d330e7cb39",
+    "scripts/run_fcas.py": "126608ca37215f6fcc330bfd43cf045ad483d8aa7167342a76a6313e63d1fe77",
+    "scripts/download_confirmatory.py": "a0fc401e4c1c862001bf111a7dc4531ee5a4adfa742aa0cc9a9d8e83618a75fb",
+    "scripts/download_fcas.py": "7c230e87f3a34141a1b30d0346e2c7ecabdf0fdfc412942bbf19a324e57283c2",
+    "scripts/download_data.py": "953e2264d9a5a86cfea8f8f549e428245081fe90ddfe06b0d114709d041a2f44",
+    "reports/fcas/selected.json": "837f68a0f7670cbe1d3f5c52bea1ccc2eb2b64f1608f46f0887bd45fea0b7646",
+    "reports/spo_optimization/selection.json": "17ee3bd1cde90eaa12b6403e9cbbc9eba1ea149ff7be80d4de0ccc6175bf04c5",
+    "src/solar_bidding/__init__.py": "403df3db0ba168b51619f605690074a314cd80d8e5d40d4933098f26528afdd3",
+    "src/solar_bidding/calibration.py": "4a77ca149af23292ab241978e71d276751b66cfa6323cbe8c866f3a7f7204d69",
+    "src/solar_bidding/data.py": "19fa3bb777a9149ae01a35bcdb4e5745081b615307e7b90d290edcf7985d7f07",
+    "src/solar_bidding/decision_learning.py": "d20900f30e85a50da10985c6c6cdb6e74395a1f47d0886c1369b5cac4a311078",
+    "src/solar_bidding/experiments.py": "1cd615a1c1c252a515d2f482fb109afa4c9356e95ebb89836b06004e9b4a3404",
+    "src/solar_bidding/fcas.py": "58f9da66247ce149adcf52951e2c89ea0a95c6ece0a76329db91a369b0c5ed95",
+    "src/solar_bidding/fcas_learning.py": "eb119586fc3c355a112c62b2e65f8024a201a7c0c9bbeeacb2f738011b6bc5e3",
+    "src/solar_bidding/forecast.py": "ae5ef3bf3c59b12b05555583acea06291aa558ef2a5ced40d767c0906eac53e5",
+    "src/solar_bidding/model.py": "1cc32014d606bc4384a672dfb12635356df304cef4c1e7281d2fe35144d927b0",
+    "src/solar_bidding/risk_experiment.py": "97ab083007d98b093f2212a168fb3e528e58bafc70dbc22806b17976abfe33ff",
+    "src/solar_bidding/scenario.py": "0b7c34070f5feb7472f30bb74eb3685fbd6d5768a55276a5d8ebed306e530f7f",
+    "src/solar_bidding/uncertainty.py": "5f7f65e20ad90fc2222f41d3873912ba5ab4bec9edbd51cd30e70c24af52aea5",
+    "data/expanded/december_confirmatory/market.csv": "fe8cd1e0026d81bea1a027310368ba3cd1019b5537aa90b401e3e4deeb633f97",
+    "data/expanded/march_confirmatory/market.csv": "60c85519030097a5e15bb63601ea36ccf45d14ed7b542eeea311c9aebdf5e7ae"
+  },
+  "environment": {
+    "python": "3.13.2",
+    "numpy": "2.4.4",
+    "pandas": "2.3.2",
+    "scipy": "1.16.1",
+    "scikit_learn": "1.8.0"
+  },
+  "selection_recomputed": false,
+  "activation_historical": false,
+  "capacity_assumed_enabled": true
+}

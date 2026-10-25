@@ -72,3 +72,13 @@ comparisons. Do not tune candidates after seeing these outcomes. No annualized
 commercial profit, significance from independent five-minute samples, real
 activation-rate, emissions, market-clearing or registration claim follows. The
 website and poster should use these audited outputs after this stage completes.
+
+## Frozen-snapshot metadata clarification
+
+The execution config inherits `selection_contract`, `claim_scope` and `scope_note`
+text from the earlier FCAS config. Those non-operative descriptions refer to
+October/November and do not describe this execution. Dates and models are defined
+by the structured `windows`, `fixed_selection` and locked-selector inputs above.
+The immutable snapshot is preserved, with explicit descriptive overrides in
+`reports/confirmatory/metadata_notes.json`; no numerical parameter, date or model
+was changed to resolve this documentation issue.

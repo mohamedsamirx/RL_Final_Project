@@ -271,3 +271,42 @@ links the full reproducibility, matched-ablation and optimization reports.
 | 22 | P1 | Next phase: locked | Execute the untouched-controller December/March periods with fixed selection rules and no test tuning. Raw monthly archives may already contain some observations. |
 | 15 | P2 | Next presentation phase | Build the interactive project website and poster around the consolidated narrative, after the locked evaluation. |
 | 13 | Later | Market validation remains open | Actual acceptance, registration and historical activation/delivery have not been established by these synthetic conditional replays. |
+
+## Eighth milestone: execute the locked December/March periods
+
+Completed the exact V3 lock: December 25–31, 2025 and March 15–28, 2026, with
+unchanged September A/B/D settings and the V3 median-seed C selector. No new
+selector was fitted. C selected initialization, so local seed equality was checked
+and equivalent A cells reused; there are zero new SPO+ gradient updates.
+
+| Enabled / synthetic-stress value | December, 7 days | March, 14 days |
+|---|---:|---:|
+| Point MPC | AUD 11,850.56 | AUD 72,337.11 |
+| Scenario MPC | AUD 10,627.89 | AUD 77,346.34 |
+| Value-selected ridge | AUD 10,815.66 | AUD 73,353.54 |
+
+Point/scenario rankings reverse by period. Matched reserve effects are negative
+for all four tested pipelines in both blocks, with and without activation. In
+December, D has lower price MSE than A but lower value under the same point MPC;
+March's B improves both scores and value. Neither new period contains an energy
+price at or above AUD 1,000/MWh, so no new spike-protection claim follows.
+
+Independent audit passes 24 executed cases / 72,576 intervals, 8 unique archive
+hashes, 54,432 original solver records and 18,144 mature-error accesses. All solves
+satisfy the relative/absolute tolerance criteria; no high-relative-gap flags occur.
+The 56 logical cells / 28 pairs explicitly include equivalent seeds and disabled
+activation cases rather than independent executions. Fifty-nine tests pass.
+
+The frozen execution config inherited three stale descriptive strings from the
+older October study. They did not affect structured dates, selectors or actions;
+`reports/confirmatory/metadata_notes.json` documents the overrides while preserving
+the actual frozen snapshot. No numerical settings or test dates were changed.
+
+| ID | Priority | Phase/status | Evidence and next action |
+|---|---|---|---|
+| 22 | P1 | Current phase: complete | Both locked blocks executed, all outcomes retained, no test-driven reselection. |
+| 23 | P1 | Current phase: verified | Original primal/dual bounds captured for every numerical solve; future diagnostics need not infer them from replays. |
+| 24 | P1 | Current phase: bounded conclusion | Ordinary-regime ranking reversal and negative matched reserve effects; no new extreme-event, actual-activation or commercial claim. |
+| 15 | P2 | Next deliverable | Interactive project website and poster driven by audited artifacts and a single narrative. |
+| 16 | Paper stage | Broader confirmation remains open | More seasons/regions, stronger models and targeted mechanism ablations are required for a general paper claim. |
+| 13 | Later | Market validation remains open | Acceptance, registration, hardware and historical activation remain unvalidated. |

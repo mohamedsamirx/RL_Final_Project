@@ -1,0 +1,8 @@
+{
+  "status": "complete",
+  "original_lock_sha256": "e270d17e2b755c07c3576ebed6b807084c64951679f6470dac71a723f28f8c54",
+  "lock_file_preserved": true,
+  "execution_protocol_commit": "2fbe304",
+  "parent_research_commit": "e7cd65eea83a802ef0b083ca0234ab78b7baf26d",
+  "note": "The original lock retains its historical pending-execution status; completed outcomes are recorded in COMPLETE.json and verification.json."
+}

@@ -1,0 +1,12 @@
+{
+  "rows": 12096,
+  "first": "2026-02-15 00:05:00+10:00",
+  "last": "2026-03-29 00:00:00+10:00",
+  "missing_intervals": 0,
+  "duplicate_intervals": 0,
+  "price_interpolation_used": false,
+  "solar_interpolation_used": false,
+  "negative_scada_clipped": 0,
+  "config_sha256": "57b2de730fdef99a0541c229e70d2ddaa9306b03ffb1168d1b818459b4e7e863",
+  "vintage_note": "Consolidated event-time observations; publication vintages not reconstructed. Test dates fixed before evaluation."
+}

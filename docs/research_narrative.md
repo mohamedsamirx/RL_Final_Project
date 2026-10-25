@@ -4,8 +4,8 @@
 
 **Better predictions do not necessarily produce better energy-market decisions.**
 Evaluate closed-loop solar–battery control with matched baselines, uncertainty
-and explicit reserve obligations. The [V3 synthesis](../reports/v3_results.md)
-is the current entry point; older studies provide supporting evidence.
+and explicit reserve obligations. The [locked December/March report](../reports/confirmatory/README.md)
+is the current entry point; the V3 synthesis and older studies provide supporting evidence.
 
 ## Problem
 
@@ -33,7 +33,7 @@ that decision-focused learning is generally inferior. Earlier calibration-select
 scenario MPC also lost badly on an externally documented December stress week.
 Those counterexamples are preserved, not replaced by newer experiments.
 
-The [latest conditional FCAS experiment](../reports/fcas/README.md) extends the
+The [earlier conditional FCAS experiment](../reports/fcas/README.md) extends the
 comparison with joint energy/R6 learning and explicit delivery. Its 14-day October
 calendar test is separate from seven November regression days. The selected joint
 SPO+ checkpoint is its unchanged initialization; trained candidates did not improve
@@ -50,8 +50,26 @@ value is therefore not evidence that FCAS caused the cross-controller advantage.
 
 Three training seeds and checkpoints through twelve epochs still select the ridge
 initialization by median validation value. This is a finite optimization diagnostic,
-not a universal claim about DFL. Confirmatory December/March dates are locked but
-not yet evaluated. See the V3 synthesis for full evidence and limitations.
+not a universal claim about DFL. See the V3 synthesis for full evidence and limitations.
+
+## Locked chronological transfer
+
+The predeclared December 25–31 and March 15–28 periods are now evaluated without
+reselection. Point MPC beats scenario MPC in December; scenario MPC beats point
+MPC in March. Reserve access reduces all four frozen pipelines' marked value
+relative to their own energy-only counterparts in these blocks, despite positive
+capacity payments. These are conditional policy effects, not proof that reserve
+markets have negative attainable value.
+
+In December, D has lower price forecast MSE than A but lower operating value with
+the same point planner; in March, B improves both scores and value. Neither locked
+block has energy prices above AUD 1,000/MWh, so this adds ordinary-regime transfer
+evidence, not new spike protection. C is the selected initialization fallback and
+equals A for every verified seed; there is no new trained-SPO+ advantage.
+
+The independent audit passes 24 executed cases / 72,576 intervals, with 54,432
+original solver certificates and 18,144 mature-error access records. See the
+latest report for all pairs, forecasts, data quality and qualifications.
 
 ## Mechanisms to test
 
@@ -69,12 +87,10 @@ nonanticipative recourse comparison using the same forecasts and risk objective.
 
 The latest reserve model is conditional on accepted/enabled capacity and idealized
 response; synthetic stress requests do not establish historical FCAS delivery,
-market clearing or registration compliance. The current price forecaster is small,
-training is short, and the new study has one seed and limited dates. No direct RL
+market clearing or registration compliance. The current price forecaster is small and the optimization diagnostic covers three training seeds on one validation week. The selected confirmatory C is a seed-invariant initialization, and its new controller test spans only two short blocks. No direct RL
 policy, annual commercial profit or emissions reduction is established.
 
-A credible paper would combine these transparent failures with broader locked
-chronological evaluation, stronger baselines and mechanistic ablations. See the
+A credible paper would combine these transparent failures with broader seasons/regions, stronger baselines and mechanistic ablations. The course website and poster can now present the audited evidence without adding another algorithm. See the
 [research agenda](paper/research_agenda.md) for hypotheses and the remaining
 confirmation work. The working contribution is reproducible evidence about where
 prediction and decision quality diverge, with market assumptions visible.
