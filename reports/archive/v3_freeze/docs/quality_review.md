@@ -1,0 +1,138 @@
+> **Later correction:** the previous 54–59% coverage interpretation below is superseded by the [finite-ensemble measurement audit](../reports/calibration/coverage_correction.md). Old trading values are unchanged.
+
+# Pilot delivery quality review — 2026-10-24
+
+Overall: 4.0/5. This review covers the completed starting pilot, not a finished
+course submission. It follows the ECC agent-self-evaluation skill.
+
+| Axis | Score | Evidence and improvement |
+|---|---:|---|
+| Accuracy | 4 | Thirteen passing tests; separate optimizer/simulator cross-checks and independent trajectory accounting. Remaining gap: reserve delivery and solar availability have not been operationally validated. |
+| Completeness | 4 | All four work areas have executable pilot artifacts: research/data, baseline, solar/reserve, held-out learned-model comparison. Multi-season experiments, direct RL and risk-aware scenarios remain explicitly next phase. |
+| Clarity | 4 | README routes to formulation, research, results and issue table. Remaining improvement: a glossary of NEM-specific terminology would help a new reader. |
+| Actionability | 4 | Download, run, summarize and audit commands exist; exact archives have SHA256 manifests. Archive retention and a fresh isolated dependency install were not tested. |
+| Conciseness | 4 | Detailed evidence is in project files, with a short results entry point. Some assumptions are repeated across the README and results so each can be understood independently. |
+
+No critical score of 2 or below. The highest-value next improvement is a larger,
+pre-registered chronological evaluation with validated solar/reserve assumptions,
+followed by an explicit learning-method comparison agreed with the course scope.
+
+Self-check: the user should find this useful as an organized, running foundation;
+it should not be presented as completion of the full final-project research.
+
+Verdict: deliver the verified pilot and report its limitations alongside its results.
+
+
+## Expanded-study delivery review
+
+Overall 4.0/5 across five axes; this is an evidence review, not a quality guarantee.
+
+| Axis | Score | Evidence and remaining improvement |
+|---|---:|---|
+| Accuracy | 4 | Separate physics/accounting audit, explicit oracle bounds, causal-feature tests and an equal-objective tie reproduction. Operational bid clearing and solar availability remain unvalidated, so the main expanded benchmark excludes reserve revenue. |
+| Completeness | 4 | Completed spike diagnosis, validation-only horizon/terminal selection, three seasonal weeks and a separately frozen two-full-month extension. The next scientific step needs new blocks and uncertainty-aware or direct-RL control, beyond this milestone. |
+| Clarity | 4 | Latest combined report, preserved pilot, exact protocol and a glossary. The adaptive coverage extension is disclosed rather than presented as initially predeclared. |
+| Actionability | 4 | Reproduction commands, resumable controller checkpoints, raw hashes and source fingerprints. A fresh cross-platform dependency installation was not tested. |
+| Conciseness | 4 | Main interpretation has one entry point with detailed event and phase reports linked underneath. Some assumptions are repeated so each report is understandable on its own. |
+
+Highest-value next improvement: uncertainty/scenario forecasts tested against the
+stronger tie-controlled classical baseline and the rule, on new held-out blocks.
+Self-check: the user should see both what works in these samples and why the
+October failure still matters. Deliver the completed evidence, not a claim of
+universal learning superiority or actual plant profitability.
+
+
+## Research-first uncertainty milestone
+
+Overall 4.0/5. Accuracy 4: 28 passing tests plus separate calibration, cash,
+continuity, daily CVaR and hindsight audits; no claim of population risk protection.
+Completeness 4: primary-source review, matched ablations, validation-tuned baseline,
+frozen risk selection and 28 new held-out days completed; these new days contain
+no major price spike. Clarity 4: the report separates mean correction, joint
+scenarios and the risk penalty, with pooled and per-window downside tables.
+Actionability 4: exact download/run/audit/report commands, source fingerprints and
+residual libraries are retained; a fresh cross-platform install is untested.
+Conciseness 4: one latest report links the research/protocol/evidence; technical
+limitations are repeated where needed to interpret results independently.
+
+The observed aggregate improvement is modest and does not make the eight-path
+bootstrap well calibrated: nominal 75% price coverage is only about 59%/54%.
+The CVaR penalty contributes much less than the full scenario-versus-point gap,
+and the worst single day worsens despite better pooled worst-quarter average.
+Highest-value next improvement: calibrate joint forecasts using only causally
+available errors and evaluate new spike periods before stronger risk claims.
+Self-check: the user should see a completed research-backed experiment and its
+limits, not a claim that risk-aware planning now solves market spikes.
+
+
+## Causal-calibration and stress milestone
+
+Overall 4.0/5. Accuracy 4: the finite-ensemble quantile effect is analytically and
+numerically reproduced; original diagnostics and new physical/accounting results
+are independently audited. Completeness 4: rolling/ECC calibration, validation-only
+selection, two calendar holdouts and an externally selected fresh spike week are
+complete; a negative financial result is preserved. Clarity 4: measurement changes,
+forecast gains and financial losses are separated with explicit stress sampling.
+Actionability 4: scripts, raw hashes, source specs and access traces reproduce the
+study; cross-platform installation is untested. Conciseness 4: one latest report
+links the detailed correction, research and logs.
+
+All 36 tests pass. Independent audit checks 48,384 executed intervals and 34,776
+mature-error records. Latest target index always precedes decision index. The
+calibration method selected by validation CRPS loses to point MPC on the stress
+week and the calendar aggregate. No claim of safer or superior bidding follows
+from improved interval coverage alone. Next priority: decision-focused forecasts,
+market-consistent support and bounded feedback recourse on new holdouts.
+
+## V2 decision-focused milestone review — 2026-10-24
+
+Overall 4/5 for this bounded milestone, following the previously used ECC
+agent-self-evaluation skill. Accuracy: 4/5, with 41 passing tests, finite-difference
+SPO+ gradient checks, future-target mutation tests and independent audit of 21
+runs/70,560 intervals/240 archive hashes. Completeness: 4/5, with actual weight
+training, matched A/B/C comparisons and two selection ablations completed; FCAS
+and direct RL remain separate future work. Clarity: 4/5, with a single latest
+report, a frozen protocol and preserved V1 entry documents. Actionability: 4/5,
+with resumable training, download/repair provenance and executable audit/report
+scripts. Conciseness: 4/5, with the result table separate from detailed evidence.
+
+The main finding is negative: decision-selected SPO+ underperforms point MPC on
+the 28 calendar days and November stress. Its forecast-selected checkpoint is
+exactly the ridge initialization, so that ablation is not an independent model.
+No annual profitability, statistical significance, real-time data vintage,
+commercial bid-clearing, FCAS delivery or direct RL claim is supported.
+The next useful improvement is the limited FCAS model described in the readiness
+contract, not additional test-guided tuning of these same holdouts.
+
+Delivery checks: repository Ruff lint, formatting of the six new Python files and
+Python compilation pass. Staged whitespace checks pass excluding the preserved
+user note `GPT_Notes/v2.md`, whose existing two-space Markdown line break is
+intentional and whose original SHA256 remains unchanged. Raw/processed market
+data and credentials are excluded from the commit.
+
+## Conditional FCAS and paper-scoping review — 2026-10-25
+
+ECC agent-self-evaluation, overall 4.0/5 for this bounded milestone:
+
+| Axis | Score | Evidence and remaining improvement |
+|---|---:|---|
+| Accuracy | 4 | Fifty-five tests; independent audit of 24 runs/72,576 intervals/74 archive hashes. Actual registration, enablement and response dynamics remain unvalidated. |
+| Completeness | 4 | New calendar test, November regression, A/B/C plus rule/value-ridge/energy baselines, explicit delivery and research agenda completed. A confirmatory paper study and direct RL remain future work. |
+| Clarity | 4 | Latest report, one-page narrative, frozen protocol and primary-source review distinguish assumptions, results and proposals. The repository still contains several historical studies to navigate. |
+| Actionability | 4 | Executable acquisition, resumable runner, solver diagnosis, independent verifier and report scripts exist. Raw data are excluded; a fresh isolated dependency installation was not tested. |
+| Conciseness | 4 | Summary tables route to trajectories and detailed evidence. Longer rule/research documents remain necessary for assumptions and novelty boundaries. |
+
+Highest-impact remaining improvements: measured/quality-checked frequency response
+and acceptance assumptions; broader locked calendar evaluation with multiple
+seeds/stronger forecasters; a controlled planner/activation/terminal-value ablation.
+These require a new study rather than test-guided tuning of the completed blocks.
+
+Two relative MIP-gap flags were investigated, not suppressed: exact diagnostic
+replays match saved actions and show near-zero primal/dual objectives. The source
+run did not log original absolute bounds. Diagnostic replays and original records
+are labeled separately. No financial output was changed to resolve this flag.
+
+Self-check: this is a verified research extension and a concrete path toward a
+potential paper; it is not a finished manuscript, an external peer review, a new
+DFL theorem, a real FCAS bidder or a validated commercial-profit model. The user
+should receive both the useful empirical results and these practical boundaries.
