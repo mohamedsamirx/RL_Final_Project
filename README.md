@@ -7,6 +7,10 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
+- [Interactive project website](https://solar-battery-research-samir.starrymacaw7.chatgpt.site) (private, owner sign-in required)
+- [A1 research poster](output/pdf/solar-storage-poster.pdf)
+- [Website/poster build instructions and checks](website/README.md)
+
 - [Latest: locked December/March evaluation](reports/confirmatory/README.md)
 
 - [Previous: V3 reproduction, matched FCAS value and optimization checks](reports/v3_results.md)

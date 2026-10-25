@@ -1,0 +1,2 @@
+# PDF authoring only; the static website has no package dependencies.
+reportlab==5.0.0

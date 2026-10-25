@@ -1,0 +1,27 @@
+{
+  "browser": "Firefox",
+  "date": "2026-10-25",
+  "status": "passed",
+  "replay_selections": 24,
+  "comparison_combinations": 12,
+  "replay_failures": [],
+  "comparison_failures": [],
+  "download_failures": [],
+  "viewports": [
+    [
+      1440,
+      1000
+    ],
+    [
+      390,
+      844
+    ]
+  ],
+  "document_overflow": false,
+  "mobile_chart_horizontal_scroll": true,
+  "keyboard_step_after_arrow_right": 1,
+  "step_after_playback": 3,
+  "paused": true,
+  "console_errors": 0,
+  "console_warnings": 0
+}

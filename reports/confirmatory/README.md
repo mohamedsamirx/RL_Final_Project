@@ -79,7 +79,7 @@ The preserved frozen config contains three inherited narrative strings referring
 
 The 4 MW eligibility ceiling, ideal response, accepted capacity, constant interval base schedule and full-interval energy guard are model assumptions. NEMDE clearing, registration, measured fast-service compliance, hardware response, PFR/FPP, recovery charges, network constraints, loss factors, capex and detailed degradation remain outside the model. Newly evaluated periods strengthen a bounded chronological comparison, not a commercial or universal-learning claim.
 
-Next: use these audited outputs for the interactive project website and poster, with one central message about forecasting/decision objectives and matched reserve obligations. Preserve this study rather than tune models to make these test periods favorable.
+Presentation milestone: these audited outputs now drive the [interactive website and A1 poster](../../website/README.md), with one central message about forecasting/decision objectives and matched reserve obligations. No new tuning or scientific experiment was performed for the presentation. Preserve this study rather than tune models to make these test periods favorable.
 
 ## Reproduce
 
