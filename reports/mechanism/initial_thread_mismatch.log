@@ -1,0 +1,36 @@
+Traceback (most recent call last):
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/run_mechanism.py", line 153, in <module>
+    main()
+    ~~~~^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/run_mechanism.py", line 118, in main
+    paths = shared_bank(frame, c, window, start, end)
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/run_mechanism.py", line 58, in shared_bank
+    np.testing.assert_array_equal(model.initial_weights, saved["A_initial"])
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/anovate/miniconda3/lib/python3.13/site-packages/numpy/testing/_private/utils.py", line 1121, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         verbose=verbose, header='Arrays are not equal',
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                         strict=strict)
+                         ^^^^^^^^^^^^^^
+  File "/home/anovate/miniconda3/lib/python3.13/site-packages/numpy/testing/_private/utils.py", line 983, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError: 
+Arrays are not equal
+
+Mismatched elements: 141 / 2736 (5.15%)
+First 5 mismatches are at indices:
+ [0, 7, 0]: 21.007227370523903 (ACTUAL), 21.00722737052391 (DESIRED)
+ [0, 14, 1]: 0.03702286008680684 (ACTUAL), 0.03702286008680685 (DESIRED)
+ [0, 18, 0]: 10.317015986004112 (ACTUAL), 10.317015986004108 (DESIRED)
+ [0, 25, 1]: 0.045003729558416465 (ACTUAL), 0.04500372955841645 (DESIRED)
+ [0, 29, 0]: 6.299024004836838 (ACTUAL), 6.29902400483684 (DESIRED)
+Max absolute difference among violations: 2.57571742e-14
+Max relative difference among violations: 5.80575704e-14
+ ACTUAL: array([[[ 3.798426e+01,  1.402374e-02],
+        [ 3.272030e+01,  1.874156e-02],
+        [ 2.691318e+01,  1.964643e-02],...
+ DESIRED: array([[[ 3.798426e+01,  1.402374e-02],
+        [ 3.272030e+01,  1.874156e-02],
+        [ 2.691318e+01,  1.964643e-02],...

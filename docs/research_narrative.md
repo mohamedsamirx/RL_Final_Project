@@ -101,3 +101,28 @@ The [interactive website and A1 poster](../website/README.md) present the locked
 December/March results, matched reserve effects and saved five-minute dispatch.
 They retain the initialization alias and conditional activation/enablement scope.
 No additional fitting or controller evaluation was performed to create them.
+
+## V4: explanation by controlled mechanism interventions
+
+The [new mechanism study](../reports/mechanism/README.md) uses identical issued
+ECC paths and all 24 prescribed cells on the already observed December/March
+periods. This is exploratory analysis; the original confirmatory results remain
+unchanged. Under enabled/synthetic stress, ensemble-mean replacement explains
+most of the A/B difference: −AUD 1,212.25 in December and +AUD 4,850.82 in March.
+The remaining cross-moment, solar-envelope, interaction and CVaR terms telescope
+exactly to the original total gaps.
+
+CVaR gives up AUD 47.11 / 196.28 relative to the neutral scenario planner, while
+improving observed worst daily incremental value by AUD 14.55 / 40.96 and reducing
+empirical daily CVaR loss in the same two stress blocks. This is a finite
+value/downside tradeoff, not a general risk-protection guarantee. Full none/off
+conditions remain in the report.
+
+The [methods note](paper/method_decomposition.md) proves that this shared-plan
+zero-risk model uses only mean prices, within-lead price–solar cross-moments and
+solar extrema (up to action-independent constants). It does not optimize a
+scenario-dependent future policy. Forty-eight original-solver comparisons agree
+within AUD 4.6e-13. The [SPO+ training-only diagnostic](../reports/spo_conditioning/README.md)
+confirms lower-bound masking at saved later checkpoints, without identifying a
+causal repair. These results motivate decision-relevant moment learning and a
+controlled output-parameterization intervention before adding model complexity.

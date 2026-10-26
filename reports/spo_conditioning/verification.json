@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "gradient_oracle_contexts": 216,
+  "channel_rows": 432,
+  "max_target": 4031,
+  "training_end_exclusive": 4032,
+  "gradient_updates": 0,
+  "validation_rows_available": false,
+  "test_rows_available": false,
+  "source_hashes_unchanged": true
+}

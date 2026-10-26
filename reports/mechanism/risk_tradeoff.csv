@@ -1,0 +1,7 @@
+window,reserve_mode,activation_case,value_change_aud,worst_daily_incremental_change_aud,daily_cvar_loss_change_aud
+december_confirmatory,off,none,-22.816374038407957,29.958832413053813,-18.13762866633175
+december_confirmatory,on,none,-47.642840750148025,14.68678861665228,-6.945525812126107
+december_confirmatory,on,synthetic_stress,-47.114699980504156,14.554062562146271,-6.593133100528632
+march_confirmatory,off,none,-231.8035472828342,23.357544168314234,-4.551136187448037
+march_confirmatory,on,none,-175.53536675799114,40.94099627904143,-13.140349484740568
+march_confirmatory,on,synthetic_stress,-196.28328419644095,40.95766294570694,-9.76310773047203

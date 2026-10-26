@@ -1,0 +1,26 @@
+[
+  {
+    "window": "december_confirmatory",
+    "path": "data/mechanism/december_confirmatory_paths.npz",
+    "sha256": "3b4007f6535ce95ffed83c4599d775fefb2a88cd3a74f689b0dee24f0cdb84d7",
+    "array_sha256": "a90220945e9a9aa8462f088ce6828c7b41b48310f40a5bd12e48874840ead94d",
+    "shape": [
+      2016,
+      8,
+      72,
+      3
+    ]
+  },
+  {
+    "window": "march_confirmatory",
+    "path": "data/mechanism/march_confirmatory_paths.npz",
+    "sha256": "81b620fe5cddff83310e736d4908542842580263444d9c40a92bd16a6e518bc1",
+    "array_sha256": "9f17fab2bf9d97970aced632943e74bd267505726f033f6c82f379f8d7d75e77",
+    "shape": [
+      4032,
+      8,
+      72,
+      3
+    ]
+  }
+]

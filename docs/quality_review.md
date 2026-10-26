@@ -176,3 +176,14 @@ these now-used periods. A broader paper study still requires additional evidence
 The frozen config and prior reports were preserved; metadata clarification did
 not change any executed numerical setting or outcome. Equivalent cells are not
 counted as independent policies or extra runs.
+
+## V4 mechanism and paper-foundation milestone
+
+Overall 4.0/5 across accuracy, completeness, clarity, actionability and conciseness,
+with evidence and specific limitations in
+`reports/mechanism/interpretation_review.md`. Seventy-four tests pass; every new
+trajectory and original primal/dual record is checked; the original confirmatory
+audit still passes unchanged. The 48 objective-equivalence probes are numerical
+comparisons, not a new independently replicated whole study. All cells are retained.
+The paper scope remains exploratory mechanisms and a proposed next learning study,
+not established superiority, real market acceptance or a repaired trained policy.
