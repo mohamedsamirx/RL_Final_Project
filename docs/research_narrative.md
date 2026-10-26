@@ -151,3 +151,30 @@ confirmation or a meaningful general revenue gain. The [research review](researc
 credits existing clipping, normalization and STE work and proposes separating
 market-price beliefs from inventory-dependent reserve opportunity-cost corrections.
 That further valuation method is not implemented or validated here.
+
+## Held-out inventory-value study: prediction gains, limited decision gains
+
+The [first reserve-value curve experiment](../reports/inventory_value/README.md)
+uses previously unprocessed February/June 2025 historical windows. Global design
+is retrospective, while all local fitting targets precede local tests. A common
+price/solar forecaster and conditional energy MPC support nine fixed methods,
+three synthetic activation paths and a no-call placebo. No test selection occurs.
+
+Context improves the held-out value-curve target error in both weeks but changes
+operating value versus the mean curve by +AUD 0.76 / −AUD 27.59. Additional inventory
+shape beyond a contextual scalar contributes only +AUD 1.23 / 0.06. The tested
+ridge filter does not demonstrate a consistent financial learning advantage.
+
+A large June gain versus joint nominal MPC is mainly a policy-class change:
+energy-only already outperforms that joint baseline. With no activation at all,
+joint minus energy-only loses AUD 6,502.56, including AUD 7,208.85 of battery-
+scheduling cash loss partly offset by reserve cash. The energy-export difference
+is concentrated on the 62 high-price intervals. This rules out activation
+consumption as the cause of that zero-call loss; it does not identify one unique
+forecast/scheduling mechanism or a proven repair.
+
+All 66 actual trajectories / 133,056 intervals, 112,896 exact reserve decisions,
+12,518 original solver records and exact-state cache references pass the separate
+audit. Ninety-six tests pass. The implemented learned value affects a reserve
+filter; the energy MPC still has its fixed mark. Next, investigate reserve-induced
+energy-scheduling tradeoffs before selecting a more elaborate learning method.

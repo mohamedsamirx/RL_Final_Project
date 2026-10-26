@@ -1,0 +1,76 @@
+inventory_february_2025 TEACHERS 10 51
+inventory_february_2025 TEACHERS 20 51
+inventory_february_2025 TEACHERS 30 51
+inventory_february_2025 TEACHERS 40 51
+inventory_february_2025 TEACHERS 50 51
+RUN 1 66 inventory_february_2025 energy_only_none SOLVES 2016
+RUN 2 66 inventory_february_2025 joint_nominal_none SOLVES 4032
+RUN 3 66 inventory_february_2025 joint_nominal_iid_1701 SOLVES 4311
+RUN 4 66 inventory_february_2025 joint_nominal_iid_1702 SOLVES 4419
+RUN 5 66 inventory_february_2025 joint_nominal_iid_1703 SOLVES 4465
+RUN 6 66 inventory_february_2025 capacity_only_none SOLVES 4465
+RUN 7 66 inventory_february_2025 capacity_only_iid_1701 SOLVES 4701
+RUN 8 66 inventory_february_2025 capacity_only_iid_1702 SOLVES 4780
+RUN 9 66 inventory_february_2025 capacity_only_iid_1703 SOLVES 4805
+RUN 10 66 inventory_february_2025 delivery_cash_none SOLVES 4805
+RUN 11 66 inventory_february_2025 delivery_cash_iid_1701 SOLVES 4805
+RUN 12 66 inventory_february_2025 delivery_cash_iid_1702 SOLVES 4810
+RUN 13 66 inventory_february_2025 delivery_cash_iid_1703 SOLVES 4810
+RUN 14 66 inventory_february_2025 fixed_mark_none SOLVES 4810
+RUN 15 66 inventory_february_2025 fixed_mark_iid_1701 SOLVES 4810
+RUN 16 66 inventory_february_2025 fixed_mark_iid_1702 SOLVES 4810
+RUN 17 66 inventory_february_2025 fixed_mark_iid_1703 SOLVES 4810
+RUN 18 66 inventory_february_2025 mean_linear_none SOLVES 4810
+RUN 19 66 inventory_february_2025 mean_linear_iid_1701 SOLVES 4810
+RUN 20 66 inventory_february_2025 mean_linear_iid_1702 SOLVES 4810
+RUN 21 66 inventory_february_2025 mean_linear_iid_1703 SOLVES 4810
+RUN 22 66 inventory_february_2025 mean_curve_none SOLVES 4810
+RUN 23 66 inventory_february_2025 mean_curve_iid_1701 SOLVES 4810
+RUN 24 66 inventory_february_2025 mean_curve_iid_1702 SOLVES 4810
+RUN 25 66 inventory_february_2025 mean_curve_iid_1703 SOLVES 4810
+RUN 26 66 inventory_february_2025 context_linear_none SOLVES 4810
+RUN 27 66 inventory_february_2025 context_linear_iid_1701 SOLVES 4810
+RUN 28 66 inventory_february_2025 context_linear_iid_1702 SOLVES 4842
+RUN 29 66 inventory_february_2025 context_linear_iid_1703 SOLVES 4842
+RUN 30 66 inventory_february_2025 context_curve_none SOLVES 4842
+RUN 31 66 inventory_february_2025 context_curve_iid_1701 SOLVES 4842
+RUN 32 66 inventory_february_2025 context_curve_iid_1702 SOLVES 4842
+RUN 33 66 inventory_february_2025 context_curve_iid_1703 SOLVES 4842
+inventory_june_2025 TEACHERS 10 51
+inventory_june_2025 TEACHERS 20 51
+inventory_june_2025 TEACHERS 30 51
+inventory_june_2025 TEACHERS 40 51
+inventory_june_2025 TEACHERS 50 51
+RUN 34 66 inventory_june_2025 energy_only_none SOLVES 2016
+RUN 35 66 inventory_june_2025 joint_nominal_none SOLVES 4032
+RUN 36 66 inventory_june_2025 joint_nominal_iid_1701 SOLVES 4064
+RUN 37 66 inventory_june_2025 joint_nominal_iid_1702 SOLVES 4102
+RUN 38 66 inventory_june_2025 joint_nominal_iid_1703 SOLVES 4209
+RUN 39 66 inventory_june_2025 capacity_only_none SOLVES 4209
+RUN 40 66 inventory_june_2025 capacity_only_iid_1701 SOLVES 4241
+RUN 41 66 inventory_june_2025 capacity_only_iid_1702 SOLVES 4364
+RUN 42 66 inventory_june_2025 capacity_only_iid_1703 SOLVES 4512
+RUN 43 66 inventory_june_2025 delivery_cash_none SOLVES 4512
+RUN 44 66 inventory_june_2025 delivery_cash_iid_1701 SOLVES 4512
+RUN 45 66 inventory_june_2025 delivery_cash_iid_1702 SOLVES 4526
+RUN 46 66 inventory_june_2025 delivery_cash_iid_1703 SOLVES 4526
+RUN 47 66 inventory_june_2025 fixed_mark_none SOLVES 4526
+RUN 48 66 inventory_june_2025 fixed_mark_iid_1701 SOLVES 4526
+RUN 49 66 inventory_june_2025 fixed_mark_iid_1702 SOLVES 4526
+RUN 50 66 inventory_june_2025 fixed_mark_iid_1703 SOLVES 4526
+RUN 51 66 inventory_june_2025 mean_linear_none SOLVES 4526
+RUN 52 66 inventory_june_2025 mean_linear_iid_1701 SOLVES 4526
+RUN 53 66 inventory_june_2025 mean_linear_iid_1702 SOLVES 4526
+RUN 54 66 inventory_june_2025 mean_linear_iid_1703 SOLVES 4526
+RUN 55 66 inventory_june_2025 mean_curve_none SOLVES 4526
+RUN 56 66 inventory_june_2025 mean_curve_iid_1701 SOLVES 4526
+RUN 57 66 inventory_june_2025 mean_curve_iid_1702 SOLVES 4526
+RUN 58 66 inventory_june_2025 mean_curve_iid_1703 SOLVES 4526
+RUN 59 66 inventory_june_2025 context_linear_none SOLVES 4526
+RUN 60 66 inventory_june_2025 context_linear_iid_1701 SOLVES 4526
+RUN 61 66 inventory_june_2025 context_linear_iid_1702 SOLVES 4526
+RUN 62 66 inventory_june_2025 context_linear_iid_1703 SOLVES 4526
+RUN 63 66 inventory_june_2025 context_curve_none SOLVES 4526
+RUN 64 66 inventory_june_2025 context_curve_iid_1701 SOLVES 4526
+RUN 65 66 inventory_june_2025 context_curve_iid_1702 SOLVES 4526
+RUN 66 66 inventory_june_2025 context_curve_iid_1703 SOLVES 4526

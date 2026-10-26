@@ -1,0 +1,3 @@
+window,case,comparison,battery_schedule_cash_change_aud,curtailment_cash_change_aud,reserve_capacity_cash_change_aud,negative_wear_change_aud,terminal_inventory_change_aud,total_value_change_aud,base_energy_change_on_spike_intervals_aud,base_energy_change_other_intervals_aud
+inventory_february_2025,none,joint_nominal-minus-energy_only,28.358675362908155,27.398583743241062,61.550572787256684,3.284232883568048,0.0,120.59206477697396,0.0,55.75725910614918
+inventory_june_2025,none,joint_nominal-minus-energy_only,-7208.849465237844,-65.28101786412023,836.0022580920096,3.3017676483888976,-67.73333333333359,-6502.5597906949,-7386.99506666667,112.86458356470638

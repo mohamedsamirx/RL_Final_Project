@@ -1,7 +1,7 @@
 # A credible path from course project to paper
 
 Status: research agenda, not a finished manuscript or a publication claim.
-Updated 25 October 2026. The existing project supplies code, real market data,
+Updated 26 October 2026. The existing project supplies code, real market data,
 multiple chronological studies and preserved negative results. Those are useful
 assets; they do not remove the need for novelty and independent confirmation.
 
@@ -10,6 +10,15 @@ Solar–Battery Model Predictive Control**. See the [paper outline](outline.md),
 [methods note](method_decomposition.md) and [completed V4 mechanism study](../../reports/mechanism/README.md).
 
 ## Candidate contribution
+
+The first [inventory-dependent reserve-filter study](../../reports/inventory_value/README.md)
+is now complete on unprocessed historical holdouts. Better continuation-value
+prediction does not yield a consistent advantage over its matched mean-curve
+control. A large gain versus joint nominal MPC is mostly attributable to the
+energy-first policy class. Its zero-activation June loss is concentrated in
+energy scheduling during high-price intervals, so delivery depletion cannot be
+the sole explanation. A reserve filter is implemented; a learned terminal value
+inside full joint MPC is still a proposed, different method.
 
 A defensible paper could establish a carefully delimited empirical fact about
 when forecast-score and decision-loss improvements fail to transfer to closed-loop

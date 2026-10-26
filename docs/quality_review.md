@@ -198,3 +198,15 @@ records. All grid cells and three seeds remain visible, with common-init aliases
 explicit. The 0.174% selected validation gain is marginal and mostly available
 with the exact-gradient small-step control. No independent generalization,
 substantive new controller or dominant clipping-failure cause is claimed.
+
+## Inventory-value held-out study
+
+Overall internal score 4.0/5 across the five axes, with evidence in
+`reports/inventory_value/interpretation_review.md`. Ninety-six tests pass; all
+66 trajectories and 133,056 intervals, 112,896 scalar reserve optima and 12,518
+original solver records are checked. Previously processed inputs remain unchanged.
+The source/target restoration and exact cache audit preserve physical and financial
+meaning. Contextual value prediction improves without a consistent matched value
+gain. A large joint-baseline gap is explicitly separated from learning, including
+its zero-call energy-scheduling loss. No breakthrough, prospective deployment,
+real activation or publication-readiness claim follows.

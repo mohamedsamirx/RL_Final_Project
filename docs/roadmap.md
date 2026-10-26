@@ -357,3 +357,27 @@ failure cause, a generally harmful normalization, or a new successful controller
 | 31 | Next science | Proposed, not implemented | Separate price forecasts from inventory-dependent reserve opportunity cost / terminal value; maintain delivered-energy accounting and compare under fixed forecasts. |
 | 16 | Paper stage | Independent confirmation remains open | Do not promote the selected validation model as a new holdout success; lock regions/dates before any future confirmation. |
 | 29 | Not now | Customer/product work still deferred | No site, audience, market submission or customer feature changes. |
+
+## Inventory-dependent reserve value — 26 October 2026
+
+The [held-out study](../reports/inventory_value/README.md) completes all 66 actual
+runs / 133,056 intervals. Nine fixed methods isolate context conditioning and
+inventory shape, with fixed/mean/cash controls and a joint-MPC baseline. Dates
+were unprocessed before acquisition; global design is retrospective and local
+fitting chronological. Six raw archives, every exact-state cache query, 112,896
+reserve optima and 12,518 original solver records are checked. Ninety-six tests pass.
+
+No consistent economic learning gain appears: contextual curve minus mean curve
+is +AUD 0.76 in February and −AUD 27.59 in June despite improved value-target MSE.
+The large June gap versus joint nominal MPC is mostly captured by energy-only.
+A zero-call ledger shows a −AUD 6,502.56 joint-versus-energy-only loss dominated
+by battery-scheduling cash on spike intervals. Activation depletion cannot
+explain that no-call effect. All negative outcomes remain retained.
+
+| ID | Priority | Phase/status | Evidence and next action |
+|---|---|---|---|
+| 31 | P1 | Complete: first inventory-value filter test | Context/shape controls and untouched forecasts show no consistent learning advantage. A learned terminal inside full joint MPC is still a different, unimplemented method. |
+| 32 | P1 | Complete: held-out historical regimes | New ordinary and spike-containing weeks with locked methods/dates; retrospective limits explicit, no test-driven selector. |
+| 33 | Next science | Diagnose reserve-induced energy scheduling | Explain which energy decisions and forecast tradeoffs create zero-call losses during spikes; compare targeted corrections against both energy-only and joint baselines. |
+| 34 | Paper stage | Strengthen planning/information controls | A joint activation-aware or learned-continuation planner remains a proposal. Do not claim a reserve-filter gain over a weaker policy class is a learning gain. |
+| 28 | Deferred by user | Course deliverables ignored | A poster can follow the eventual chosen solution; no current course checklist, site-sharing or customer work was performed. |

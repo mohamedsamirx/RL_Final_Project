@@ -1,0 +1,12 @@
+{
+  "train_end_exclusive": 4032,
+  "teacher_origins": 51,
+  "teacher_solves": 1071,
+  "max_teacher_target": 3960,
+  "feature_max_index": 3887,
+  "value_alpha": 100.0,
+  "selector_fitted": false,
+  "terminal_mark_aud_mwh": 80.839515,
+  "targets_restore_initial_mark": true,
+  "public_preregistration": false
+}
