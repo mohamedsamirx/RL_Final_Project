@@ -1,0 +1,28 @@
+{
+  "protocol_version": 1,
+  "study_kind": "exploratory mechanism analysis on already observed periods",
+  "base_config": "configs/confirmatory_execution.json",
+  "windows": ["december_confirmatory", "march_confirmatory"],
+  "variants": {
+    "M_mean": {"covariance": false, "envelope": false},
+    "C_cross_moment": {"covariance": true, "envelope": false},
+    "E_solar_envelope": {"covariance": false, "envelope": true},
+    "S_risk_neutral": {"covariance": true, "envelope": true}
+  },
+  "cases": [
+    {"mode": "off", "activation": "none"},
+    {"mode": "on", "activation": "none"},
+    {"mode": "on", "activation": "synthetic_stress"}
+  ],
+  "reuse": {
+    "A_point": "preserved confirmatory reference",
+    "B_scenario": "preserved full-scenario CVaR reference, lambda 0.25",
+    "M_mean_cvar": "same mathematical argmax as M_mean, canonical policy reused rather than an extra run"
+  },
+  "selection": "none; all cells reported; no new hyperparameters or test selection",
+  "forecast_contract": "One causal ECC bank per block shared by every intervention, seed 42, S=8. All within-lead moments and solar extrema are empirical quantities from that same bank.",
+  "primary_contrasts": ["C-M", "E-M", "S-C-E+M", "B-S", "M-A"],
+  "statistics": "Descriptive within-block contrasts and daily values. No interval-independent p-values, significance or generalization claim.",
+  "physical_contract": "Untouched execute_joint and physical assumptions; only planned curtailment coefficient and solar-envelope constraints vary.",
+  "stop_rule": "All 24 specified runs, followed by independent physics/accounting, shared-bank, equivalence and solver audits. Never stop or reselect based on favorable value."
+}

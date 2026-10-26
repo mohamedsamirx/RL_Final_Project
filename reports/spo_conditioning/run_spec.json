@@ -1,0 +1,41 @@
+{
+  "role": "Descriptive checkpoint diagnosis; no gradient updates, no selection or validation/test labels",
+  "checkpoints": [
+    "init",
+    "lr0.1_epoch1",
+    "lr0.1_epoch12"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "origins": [
+    288,
+    792,
+    1296,
+    1800,
+    2376,
+    2880,
+    3384,
+    3960
+  ],
+  "energy_contexts_mwh": [
+    2,
+    10,
+    18
+  ],
+  "max_available_row": 4031,
+  "max_probe_target": 4031,
+  "hashes": {
+    "scripts/diagnose_spo_conditioning.py": "b3ce9f6357adcf1574208d51601949d33d98ebe99bcc92266a2d4def5d0a538b",
+    "configs/fcas.json": "c23d03932858afa732f4fd43e0d48fc76c0f6fc7b54eee4f74feb1d330e7cb39",
+    "configs/spo_optimization_probe.json": "d2f2f30ac5a1e63ecbc3bbb66d226d162eb269610fcdcd7495fcb4a60d22262f",
+    "src/solar_bidding/fcas.py": "58f9da66247ce149adcf52951e2c89ea0a95c6ece0a76329db91a369b0c5ed95",
+    "src/solar_bidding/fcas_learning.py": "eb119586fc3c355a112c62b2e65f8024a201a7c0c9bbeeacb2f738011b6bc5e3",
+    "data/expanded/october_fcas_fresh/market.csv": "941dcde53c41b1e4f07db26e353b2a2af17352245ab9602b65b56cc777f6bdd5",
+    "reports/spo_optimization/seed_42/checkpoints.npz": "9d14265fc22a84559577857695da0fd3a1723f18dc3ae7afb91101900a2a428f",
+    "reports/spo_optimization/seed_43/checkpoints.npz": "67414046fa9a70773d449b47e293907b3f7d7472894aab3ab464792bfed1fbd5",
+    "reports/spo_optimization/seed_44/checkpoints.npz": "278416b9f0e632b0d40a2f3a1520d627dfca57dd79af529adf78b1649d4fd60f"
+  }
+}

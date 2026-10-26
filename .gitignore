@@ -8,6 +8,7 @@ data/processed/*
 !data/processed/.gitkeep
 
 data/expanded/*/market.csv
+data/mechanism/
 
 # Local tooling and generated development files
 .ruff_cache/

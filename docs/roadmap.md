@@ -310,3 +310,28 @@ the actual frozen snapshot. No numerical settings or test dates were changed.
 | 15 | P2 | Complete: presentation draft | Interactive website with 24 audited dispatch replays, exact comparisons, provenance downloads and a vector A1 poster; see `website/README.md`. Private sharing and course-template review remain explicit. |
 | 16 | Paper stage | Broader confirmation remains open | More seasons/regions, stronger models and targeted mechanism ablations are required for a general paper claim. |
 | 13 | Later | Market validation remains open | Acceptance, registration, hardware and historical activation remain unvalidated. |
+
+## V4: scientific mechanism milestone — 25 October 2026
+
+The [controlled mechanism study](../reports/mechanism/README.md) completes all
+24 prescribed runs / 72,576 intervals on already observed December/March periods.
+It shares the exact causal ECC bank and separates mean replacement, cross-moment,
+solar envelope, interaction and CVaR. No prior controller result or presentation
+artifact was changed. All new original solver bounds and separate physics/cash
+checks pass; 48 original neutral-solver probes differ by at most AUD 4.6e-13.
+Seventy-four tests pass. This is exploratory, not a new holdout claim.
+
+The main enabled/stress A/B gap is mostly explained by ensemble-mean replacement.
+CVaR lowers total value versus neutral S but improves the observed worst daily
+incremental value and empirical daily CVaR loss in both blocks. The new
+training-only SPO+ probe confirms clipping masks some informative reserve gradients;
+it does not establish saturation as the sole cause or demonstrate a repair.
+
+| ID | Priority | Phase/status | Evidence and next action |
+|---|---|---|---|
+| 25 | P1 | Complete: mechanism isolation | Identical-bank coefficient/envelope factorial plus separate CVaR contrast; all signs and cases retained. |
+| 26 | P1 | Diagnosed; intervention next | Fixed training-only checkpoint probe identifies lower-bound masking. Next: equal-budget output-scaling/parameterization ablation with correct chain rule and validation-only selection. |
+| 27 | P1 | Complete: paper foundation | Primary-source review, model-specific proposition/proof, paper outline and defense notes. No full submission-ready manuscript or new algorithm claim. |
+| 28 | P0 for submission | Later than current science phase | Official brief checked: poster still needs system diagram and QR; reviewer access remains private. No prescribed physical poster size found. See `course_requirements_check.md`. |
+| 16 | Paper stage | Independent confirmation next | Lock additional regions/seasons before outcomes and compare a stronger recourse baseline with justified information timing. |
+| 29 | Not now | Customer/product work deferred | User explicitly prioritized science, method and paper; no customer validation or product features added. |

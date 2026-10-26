@@ -1,0 +1,10 @@
+                             lower_clipped_fraction  ...  gradient_norm_after_mask
+checkpoint    channel                                ...                          
+init          energy_price                 0.000000  ...                 18.718884
+              reserve_price                0.000000  ...                  3.255982
+lr0.1_epoch1  energy_price                 0.000000  ...                 17.303519
+              reserve_price                0.521991  ...                  2.439576
+lr0.1_epoch12 energy_price                 0.000000  ...                 16.678144
+              reserve_price                0.638310  ...                  2.069334
+
+[6 rows x 3 columns]

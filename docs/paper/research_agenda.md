@@ -5,18 +5,22 @@ Updated 25 October 2026. The existing project supplies code, real market data,
 multiple chronological studies and preserved negative results. Those are useful
 assets; they do not remove the need for novelty and independent confirmation.
 
-Working title: **Forecast Quality, Decision Loss, and Reserve Delivery in
-Solar–Battery Control: A Reproducible NEM Study**.
+Current working title: **Separating Forecast, Constraint and Risk Effects in
+Solar–Battery Model Predictive Control**. See the [paper outline](outline.md),
+[methods note](method_decomposition.md) and [completed V4 mechanism study](../../reports/mechanism/README.md).
 
 ## Candidate contribution
 
 A defensible paper could establish a carefully delimited empirical fact about
 when forecast-score and decision-loss improvements fail to transfer to closed-loop
-merchant value. Its strength would be causal ablations, transparent settlement
+merchant value. Its strength would be controlled mechanism ablations, transparent settlement
 and delivery assumptions, and a reproducible benchmark rather than another
 unverified revenue-gain claim.
 
-The current narrower question asks whether reserve activation changes relative
+The completed mechanism experiment further separates ensemble means, price–solar
+cross-moments, solar-envelope constraints and CVaR on the same issued bank. It
+explains previously observed outcomes; it is not a new confirmation sample.
+The narrower reserve question also asks whether activation changes relative
 controller value under the same conditional allocation contract. DFL for batteries,
 DFL for reserves, and activation-aware joint-market RL all already exist. See the
 [primary-source comparison](../research/fcas_review.md). We cannot claim those
@@ -67,8 +71,10 @@ saved numeric example make the argument independently checkable.
    value-selected ridge and properly tuned MPC. Add a capable nonlinear forecaster
    with matched model capacity and tune all methods on validation only. Compare
    zero initialization, forecast-selected and decision-selected checkpoints under
-   matched compute. Run multiple fixed training seeds; current one-seed results
-   cannot establish stability of DFL training.
+   matched compute. The completed three-seed/rate/budget probe still selects init;
+   it does not establish stability across learning procedures, data regimes or
+   parameterizations. The training-only clipping diagnostic now motivates a
+   controlled output-parameterization/scaling intervention, not a larger network.
 3. **Separate model error from planner conservatism.** Cross fixed forecasts with
    point, open-loop scenario and a feedback/recourse planner. Future actions must
    not see each scenario's entire future when only a first-stage decision is shared.
@@ -112,8 +118,9 @@ code or results already present.
 Problem and market contract → known approaches and narrow gap → information and
 physics model → frozen methodology → main confirmatory result → factorial failure
 analysis → limitations and reproducibility. The course report can present the
-current evidence sooner, but the paper's abstract must wait for the confirmatory
-results. No venue or acceptance probability is promised. A supervisor should
+current evidence sooner, and a draft can state the bounded chronological and
+exploratory findings now. Broader claims require independent confirmation.
+No venue or acceptance probability is promised. A supervisor should
 review the eventual contribution, authorship and submission plan.
 
 ## Internal critical review

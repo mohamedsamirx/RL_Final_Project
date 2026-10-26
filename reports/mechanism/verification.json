@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "new_runs": 24,
+  "new_intervals": 72576,
+  "original_solver_records": 72576,
+  "relative_gap_flags_with_absolute_certificates": 0,
+  "reused_reference_cells": 12,
+  "deterministic_cvar_mean_alias": "No new run; same mathematical argmax as M_mean",
+  "source_hashes_unchanged": true,
+  "shared_banks": 2,
+  "original_trace_maturity_rows": 6048,
+  "objective_equivalence_probes": 48,
+  "max_equivalence_difference_aud": 4.547473508864641e-13,
+  "scope": "Exploratory mechanisms on observed periods; no significance or new holdout claim"
+}

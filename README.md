@@ -7,11 +7,16 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
+- [Latest science: V4 controlled mechanism decomposition](reports/mechanism/README.md) (exploratory, previously observed periods)
+- [SPO+ clipping and conditioning diagnosis](reports/spo_conditioning/README.md)
+- [Paper methods and proposition](docs/paper/method_decomposition.md), [working outline](docs/paper/outline.md), and [defense notes](docs/defense_notes.md)
+- [V4 primary-source research review](docs/research/v4_mechanism_review.md)
+
 - [Interactive project website](https://solar-battery-research-samir.starrymacaw7.chatgpt.site) (private, owner sign-in required)
 - [A1 research poster](output/pdf/solar-storage-poster.pdf)
 - [Website/poster build instructions and checks](website/README.md)
 
-- [Latest: locked December/March evaluation](reports/confirmatory/README.md)
+- [Preserved: locked December/March evaluation](reports/confirmatory/README.md)
 
 - [Previous: V3 reproduction, matched FCAS value and optimization checks](reports/v3_results.md)
 
