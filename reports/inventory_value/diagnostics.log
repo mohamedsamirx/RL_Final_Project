@@ -1,5 +1,5 @@
                                         full_curve_mse  ...  one_step_hindsight_continuation_regret_aud
-window                  method                          ...                                            
+window                  method                          ...
 inventory_february_2025 context_curve     9.841279e+04  ...                                    0.003068
                         context_linear    9.133741e+04  ...                                    0.003068
                         fixed_mark        1.476827e+05  ...                                    0.002492

@@ -14,7 +14,7 @@ Traceback (most recent call last):
                          ^^^^^^^^^^^^^^
   File "/home/anovate/miniconda3/lib/python3.13/site-packages/numpy/testing/_private/utils.py", line 983, in assert_array_compare
     raise AssertionError(msg)
-AssertionError: 
+AssertionError:
 Arrays are not equal
 
 Mismatched elements: 2334 / 2736 (85.3%)
