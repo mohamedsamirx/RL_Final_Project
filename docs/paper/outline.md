@@ -52,11 +52,13 @@ results by block/condition; source/verification and claim-scope map in appendix.
 
 ## What remains before a submission-ready paper
 
-The mechanism and matched coordinate/gradient audits are complete. Next, lock
-independent regions/seasons before confirmation, compare a stronger explicit-recourse
-baseline with a justified information-revelation schedule, and investigate the
-declared inventory-valuation or smooth-head interventions. Assess novelty against a broader literature
-set. The present work can support a clear course defense and a research draft;
+The mechanism, matched coordinate/gradient and first inventory-filter audits are
+complete. The latter adds previously unprocessed February/June 2025 historical
+holdouts, with explicit retrospective/global-design limitations. Next, investigate
+reserve-induced energy scheduling on spike intervals, compare stronger planning
+baselines with a justified information structure, and lock further independent
+regions/dates before any new method confirmation. Assess novelty against a broader literature
+set. The present work supports a research draft;
 it does not yet establish a publication claim or justify inventing a new algorithm.
 
 ## Training intervention evidence now available
@@ -75,3 +77,27 @@ failure cause. It should credit established STE/scaling ideas and identify the
 coordinate intervention as output-wise Adam preconditioning. Further method work
 can separate price forecasting from inventory-dependent reserve opportunity-cost
 valuation, as proposed in the [new primary-source review](../research/spo_intervention_review.md).
+
+## First inventory-value hypothesis evaluated
+
+The [inventory-value study](../../reports/inventory_value/README.md) completes
+66 actual trajectories on two previously unprocessed historical weeks, with
+matched context x curve-shape controls and three engineering activation paths.
+Context improves held-out curve MSE but changes value versus the mean curve by
+only +AUD 0.76 in February and −AUD 27.59 in June. Nonlinear shape adds little
+beyond a contextual scalar in this family. This is not a successful general
+inventory-value controller claim.
+
+The large June contextual-curve versus nominal-joint gap is mostly a planner-class
+change: energy-only already captures most of it. A zero-call ledger isolates a
+−AUD 6,502.56 joint-versus-energy-only loss, dominated by battery schedule cash
+on spike intervals. Activation consumption cannot cause that zero-call loss.
+These are stronger controlled diagnostic findings for Section 5; they shift the
+next question toward energy-scheduling/forecast coupling rather than assuming a
+better reserve-value predictor alone solves the problem.
+
+The implemented learner affects a first-action reserve filter, while the energy
+MPC retains its fixed terminal mark. Learned continuation inside a joint planner,
+real market clearing and a stronger activation-aware baseline remain distinct
+unimplemented studies. The [primary-source review](../research/inventory_value_review.md)
+credits existing opportunity-value learning and SOC-bid methods.

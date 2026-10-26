@@ -1,0 +1,2802 @@
+{
+  "frozen_at_utc": "2026-10-26T03:55:27.729611+00:00",
+  "config_sha256": "cc36a10666b7354c208aacd73a3abafcb2e047ab4a335515907a6ada33518cb4",
+  "protocol_sha256": "de56785c297139d2b3bd154bf9a5db67cbb28bc3bcd6bb3f3e6c7ea094059f5a",
+  "processed_exposure": [
+    {
+      "path": "data/expanded/april/market.csv",
+      "first": "2026-04-01 00:05:00+10:00",
+      "last": "2026-04-29 00:00:00+10:00",
+      "sha256": "82c17ff92f7db2a49b5ec994717dc0f990027f5b11cd84edf3d3973ec32d6412"
+    },
+    {
+      "path": "data/expanded/august/market.csv",
+      "first": "2026-07-11 00:05:00+10:00",
+      "last": "2026-09-01 00:00:00+10:00",
+      "sha256": "82a99e23d70a2dadce9581554a21d96b5fff3036dba176df9c9fdac62213e2e0"
+    },
+    {
+      "path": "data/expanded/december_confirmatory/market.csv",
+      "first": "2025-11-27 00:05:00+10:00",
+      "last": "2026-01-01 00:00:00+10:00",
+      "sha256": "fe8cd1e0026d81bea1a027310368ba3cd1019b5537aa90b401e3e4deeb633f97"
+    },
+    {
+      "path": "data/expanded/december_stress/market.csv",
+      "first": "2025-11-20 00:05:00+10:00",
+      "last": "2025-12-25 00:00:00+10:00",
+      "sha256": "170df03e3f04a0f670bead028decfc1af08faa6a98cb8c42b0c1d797b7b52a51"
+    },
+    {
+      "path": "data/expanded/february/market.csv",
+      "first": "2026-01-11 00:05:00+10:00",
+      "last": "2026-03-01 00:00:00+10:00",
+      "sha256": "fb4ba9585af00cb50ccbaa527da55a3151a776a23034c0cbe6248e63c33b3811"
+    },
+    {
+      "path": "data/expanded/january/market.csv",
+      "first": "2026-01-01 00:05:00+10:00",
+      "last": "2026-01-29 00:00:00+10:00",
+      "sha256": "fb78c597da8a1e0e3c46082ae5b68ed2460c7cd9f405ca43304a51af93a1457a"
+    },
+    {
+      "path": "data/expanded/july/market.csv",
+      "first": "2026-07-01 00:05:00+10:00",
+      "last": "2026-07-29 00:00:00+10:00",
+      "sha256": "6317588405f65ebc73c2c2e15954611a65b25ba8944e668284004f20ef87535c"
+    },
+    {
+      "path": "data/expanded/june_calibration/market.csv",
+      "first": "2026-05-04 00:05:00+10:00",
+      "last": "2026-06-15 00:00:00+10:00",
+      "sha256": "7e14bcd2ecd49dc774a58bc6e56114dfb0c0f3813b7228980cb66300c541a8e7"
+    },
+    {
+      "path": "data/expanded/june_dfl_calendar/market.csv",
+      "first": "2026-05-18 00:05:00+10:00",
+      "last": "2026-06-29 00:00:00+10:00",
+      "sha256": "0f34f5289de8f122c07d92ece90538eaac1c3057270ee5abdbbf5f2780b55641"
+    },
+    {
+      "path": "data/expanded/march_confirmatory/market.csv",
+      "first": "2026-02-15 00:05:00+10:00",
+      "last": "2026-03-29 00:00:00+10:00",
+      "sha256": "60c85519030097a5e15bb63601ea36ccf45d14ed7b542eeea311c9aebdf5e7ae"
+    },
+    {
+      "path": "data/expanded/march_dfl_calendar/market.csv",
+      "first": "2026-02-01 00:05:00+10:00",
+      "last": "2026-03-15 00:00:00+10:00",
+      "sha256": "d72a54f7a57dd7fee1a48d417acb44d09657e90a0810a7b5335a987e54b25336"
+    },
+    {
+      "path": "data/expanded/may_uncertainty/market.csv",
+      "first": "2026-04-03 00:05:00+10:00",
+      "last": "2026-05-15 00:00:00+10:00",
+      "sha256": "6b77d490757b9f841efb534d19222fe10ca72ca00ea910cd7599062d8a1be7ef"
+    },
+    {
+      "path": "data/expanded/november_dfl_stress/market.csv",
+      "first": "2025-10-28 00:05:00+10:00",
+      "last": "2025-12-02 00:00:00+10:00",
+      "sha256": "6107eaddab217c2521c8090c43b415f0779be49d9144377ce1d0b606a76cb981"
+    },
+    {
+      "path": "data/expanded/october_fcas_fresh/market.csv",
+      "first": "2025-09-03 00:05:00+10:00",
+      "last": "2025-10-15 00:00:00+10:00",
+      "sha256": "941dcde53c41b1e4f07db26e353b2a2af17352245ab9602b65b56cc777f6bdd5"
+    },
+    {
+      "path": "data/expanded/october_recent/market.csv",
+      "first": "2026-09-17 00:05:00+10:00",
+      "last": "2026-10-22 00:00:00+10:00",
+      "sha256": "7bb9bd40f1014e76e43b7adc7255cbda44776290818cf10c093c993000905e0a"
+    },
+    {
+      "path": "data/expanded/september_uncertainty/market.csv",
+      "first": "2026-08-04 00:05:00+10:00",
+      "last": "2026-09-15 00:00:00+10:00",
+      "sha256": "44918f79eb7d0ed310b3ef8113a2968bd9954bb8d09cbf00f7e5dde324162b05"
+    }
+  ],
+  "raw_archive_inventory": [
+    {
+      "file": "data/raw/PUBLIC_ARCHIVE_DISPATCHPRICE_202509.zip",
+      "bytes": 2367457
+    },
+    {
+      "file": "data/raw/PUBLIC_ARCHIVE_DISPATCHPRICE_202510.zip",
+      "bytes": 2451199
+    },
+    {
+      "file": "data/raw/PUBLIC_ARCHIVE_DISPATCHPRICE_202511.zip",
+      "bytes": 2243484
+    },
+    {
+      "file": "data/raw/PUBLIC_ARCHIVE_DISPATCHPRICE_202512.zip",
+      "bytes": 1967770
+    },
+    {
+      "file": "data/raw/PUBLIC_ARCHIVE_DISPATCHPRICE_202602.zip",
+      "bytes": 1763960
+    },
+    {
+      "file": "data/raw/PUBLIC_ARCHIVE_DISPATCHPRICE_202603.zip",
+      "bytes": 2068774
+    },
+    {
+      "file": "data/raw/PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202509.zip",
+      "bytes": 30516525
+    },
+    {
+      "file": "data/raw/PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202510.zip",
+      "bytes": 31911161
+    },
+    {
+      "file": "data/raw/PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202511.zip",
+      "bytes": 31342528
+    },
+    {
+      "file": "data/raw/PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202512.zip",
+      "bytes": 32744632
+    },
+    {
+      "file": "data/raw/PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202602.zip",
+      "bytes": 30318389
+    },
+    {
+      "file": "data/raw/PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202603.zip",
+      "bytes": 33439200
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251028.zip",
+      "bytes": 5503835
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251029.zip",
+      "bytes": 5584302
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251030.zip",
+      "bytes": 5602006
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251031.zip",
+      "bytes": 5573420
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251101.zip",
+      "bytes": 5642611
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251102.zip",
+      "bytes": 5525597
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251103.zip",
+      "bytes": 5515748
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251104.zip",
+      "bytes": 5589291
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251105.zip",
+      "bytes": 5696944
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251106.zip",
+      "bytes": 5636307
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251107.zip",
+      "bytes": 5675472
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251108.zip",
+      "bytes": 5579229
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251109.zip",
+      "bytes": 5401102
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251110.zip",
+      "bytes": 5540508
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251111.zip",
+      "bytes": 5506634
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251112.zip",
+      "bytes": 5542611
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251113.zip",
+      "bytes": 5446081
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251114.zip",
+      "bytes": 5447471
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251115.zip",
+      "bytes": 5400052
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251116.zip",
+      "bytes": 5449960
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251117.zip",
+      "bytes": 5433995
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251118.zip",
+      "bytes": 5524801
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251119.zip",
+      "bytes": 5491026
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251120.zip",
+      "bytes": 5497863
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251121.zip",
+      "bytes": 5549822
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251122.zip",
+      "bytes": 5491159
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251123.zip",
+      "bytes": 5478979
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251124.zip",
+      "bytes": 5504986
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251125.zip",
+      "bytes": 5583707
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251126.zip",
+      "bytes": 5544786
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251127.zip",
+      "bytes": 5408984
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251128.zip",
+      "bytes": 5444059
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251129.zip",
+      "bytes": 5321635
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251130.zip",
+      "bytes": 5328768
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251201.zip",
+      "bytes": 5272205
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251202.zip",
+      "bytes": 5205440
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251203.zip",
+      "bytes": 5188554
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251204.zip",
+      "bytes": 5257115
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251205.zip",
+      "bytes": 5199220
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251206.zip",
+      "bytes": 5219626
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251207.zip",
+      "bytes": 5218905
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251208.zip",
+      "bytes": 5236515
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251209.zip",
+      "bytes": 5346938
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251210.zip",
+      "bytes": 5394495
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251211.zip",
+      "bytes": 5367611
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251212.zip",
+      "bytes": 5289433
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251213.zip",
+      "bytes": 5185016
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251214.zip",
+      "bytes": 5292424
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251215.zip",
+      "bytes": 5342915
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251216.zip",
+      "bytes": 5275679
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251217.zip",
+      "bytes": 5261045
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251218.zip",
+      "bytes": 5254974
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251219.zip",
+      "bytes": 5226376
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251220.zip",
+      "bytes": 5204901
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251221.zip",
+      "bytes": 5257401
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251222.zip",
+      "bytes": 5321544
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251223.zip",
+      "bytes": 5291820
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20251224.zip",
+      "bytes": 5234864
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260101.zip",
+      "bytes": 5214182
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260102.zip",
+      "bytes": 5174025
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260103.zip",
+      "bytes": 5173414
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260104.zip",
+      "bytes": 5206785
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260105.zip",
+      "bytes": 5198207
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260106.zip",
+      "bytes": 5190321
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260107.zip",
+      "bytes": 5322065
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260108.zip",
+      "bytes": 5234990
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260109.zip",
+      "bytes": 5405605
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260110.zip",
+      "bytes": 5489648
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260111.zip",
+      "bytes": 5343159
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260112.zip",
+      "bytes": 5256229
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260113.zip",
+      "bytes": 5277159
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260114.zip",
+      "bytes": 5287481
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260115.zip",
+      "bytes": 5357194
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260116.zip",
+      "bytes": 5395561
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260117.zip",
+      "bytes": 5320789
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260118.zip",
+      "bytes": 5308882
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260119.zip",
+      "bytes": 5372252
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260120.zip",
+      "bytes": 5373215
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260121.zip",
+      "bytes": 5422844
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260122.zip",
+      "bytes": 5574168
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260123.zip",
+      "bytes": 5458688
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260124.zip",
+      "bytes": 5381757
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260125.zip",
+      "bytes": 5361107
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260126.zip",
+      "bytes": 5416978
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260127.zip",
+      "bytes": 5545476
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260128.zip",
+      "bytes": 5471165
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260129.zip",
+      "bytes": 5466455
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260130.zip",
+      "bytes": 5369371
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260131.zip",
+      "bytes": 5459850
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260201.zip",
+      "bytes": 5518634
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260202.zip",
+      "bytes": 5502912
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260203.zip",
+      "bytes": 5349956
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260204.zip",
+      "bytes": 5313594
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260205.zip",
+      "bytes": 5388415
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260206.zip",
+      "bytes": 5379649
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260207.zip",
+      "bytes": 5285312
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260208.zip",
+      "bytes": 5286521
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260209.zip",
+      "bytes": 5275555
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260210.zip",
+      "bytes": 5388123
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260211.zip",
+      "bytes": 5574541
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260212.zip",
+      "bytes": 5600678
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260213.zip",
+      "bytes": 5581256
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260214.zip",
+      "bytes": 5494057
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260215.zip",
+      "bytes": 5435512
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260216.zip",
+      "bytes": 5468650
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260217.zip",
+      "bytes": 5501983
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260218.zip",
+      "bytes": 5481415
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260219.zip",
+      "bytes": 5371817
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260220.zip",
+      "bytes": 5308617
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260221.zip",
+      "bytes": 5296107
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260222.zip",
+      "bytes": 5330156
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260223.zip",
+      "bytes": 5272090
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260224.zip",
+      "bytes": 5324343
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260225.zip",
+      "bytes": 5433731
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260226.zip",
+      "bytes": 5347207
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260227.zip",
+      "bytes": 5355562
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260228.zip",
+      "bytes": 5297971
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260301.zip",
+      "bytes": 5247409
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260302.zip",
+      "bytes": 5159816
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260303.zip",
+      "bytes": 5391567
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260304.zip",
+      "bytes": 5475883
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260305.zip",
+      "bytes": 5533457
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260306.zip",
+      "bytes": 5301867
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260307.zip",
+      "bytes": 5261752
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260308.zip",
+      "bytes": 5297890
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260309.zip",
+      "bytes": 5318449
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260310.zip",
+      "bytes": 4949825
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260311.zip",
+      "bytes": 5491008
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260312.zip",
+      "bytes": 5588480
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260313.zip",
+      "bytes": 5528191
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260314.zip",
+      "bytes": 5401021
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260401.zip",
+      "bytes": 5580926
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260402.zip",
+      "bytes": 5509360
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260403.zip",
+      "bytes": 5586958
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260404.zip",
+      "bytes": 5481542
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260405.zip",
+      "bytes": 5384245
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260406.zip",
+      "bytes": 5338490
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260407.zip",
+      "bytes": 5477744
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260408.zip",
+      "bytes": 5567791
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260409.zip",
+      "bytes": 5771577
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260410.zip",
+      "bytes": 5742129
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260411.zip",
+      "bytes": 5729322
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260412.zip",
+      "bytes": 5629978
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260413.zip",
+      "bytes": 5609901
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260414.zip",
+      "bytes": 5687757
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260415.zip",
+      "bytes": 5729559
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260416.zip",
+      "bytes": 5776006
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260417.zip",
+      "bytes": 5660736
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260418.zip",
+      "bytes": 5543564
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260419.zip",
+      "bytes": 5446943
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260420.zip",
+      "bytes": 5643921
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260421.zip",
+      "bytes": 5800930
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260422.zip",
+      "bytes": 5969503
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260423.zip",
+      "bytes": 5903183
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260424.zip",
+      "bytes": 5797122
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260425.zip",
+      "bytes": 5534029
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260426.zip",
+      "bytes": 5587326
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260427.zip",
+      "bytes": 5550355
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260428.zip",
+      "bytes": 5825692
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260429.zip",
+      "bytes": 5827564
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260430.zip",
+      "bytes": 5745282
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260501.zip",
+      "bytes": 5736187
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260502.zip",
+      "bytes": 5963995
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260503.zip",
+      "bytes": 5981139
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260504.zip",
+      "bytes": 5987872
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260505.zip",
+      "bytes": 5935063
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260506.zip",
+      "bytes": 6036901
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260507.zip",
+      "bytes": 6257791
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260508.zip",
+      "bytes": 6081844
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260509.zip",
+      "bytes": 5917980
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260510.zip",
+      "bytes": 6018745
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260511.zip",
+      "bytes": 6101847
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260512.zip",
+      "bytes": 6348542
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260513.zip",
+      "bytes": 6294616
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260514.zip",
+      "bytes": 6080509
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260515.zip",
+      "bytes": 5707525
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260516.zip",
+      "bytes": 5667321
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260517.zip",
+      "bytes": 5462879
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260518.zip",
+      "bytes": 5649125
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260519.zip",
+      "bytes": 5832380
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260520.zip",
+      "bytes": 5828506
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260521.zip",
+      "bytes": 5814704
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260522.zip",
+      "bytes": 5925649
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260523.zip",
+      "bytes": 5769471
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260524.zip",
+      "bytes": 5479507
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260525.zip",
+      "bytes": 5648619
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260526.zip",
+      "bytes": 5898789
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260527.zip",
+      "bytes": 5856924
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260528.zip",
+      "bytes": 5707882
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260529.zip",
+      "bytes": 5676354
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260530.zip",
+      "bytes": 5711292
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260531.zip",
+      "bytes": 5695891
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260601.zip",
+      "bytes": 5802719
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260602.zip",
+      "bytes": 5821982
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260603.zip",
+      "bytes": 6047368
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260604.zip",
+      "bytes": 5985138
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260605.zip",
+      "bytes": 5618280
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260606.zip",
+      "bytes": 5616709
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260607.zip",
+      "bytes": 5528536
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260608.zip",
+      "bytes": 5566160
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260609.zip",
+      "bytes": 5929554
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260610.zip",
+      "bytes": 5966430
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260611.zip",
+      "bytes": 5939493
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260612.zip",
+      "bytes": 5871892
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260613.zip",
+      "bytes": 5632624
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260614.zip",
+      "bytes": 5536468
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260615.zip",
+      "bytes": 5455114
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260616.zip",
+      "bytes": 5723894
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260617.zip",
+      "bytes": 5919057
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260618.zip",
+      "bytes": 5927875
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260619.zip",
+      "bytes": 5658318
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260620.zip",
+      "bytes": 5599001
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260621.zip",
+      "bytes": 5547608
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260622.zip",
+      "bytes": 5769168
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260623.zip",
+      "bytes": 5946756
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260624.zip",
+      "bytes": 5846374
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260625.zip",
+      "bytes": 5777073
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260626.zip",
+      "bytes": 5722299
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260627.zip",
+      "bytes": 5610447
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260628.zip",
+      "bytes": 5545915
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260701.zip",
+      "bytes": 5662305
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260702.zip",
+      "bytes": 5937579
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260703.zip",
+      "bytes": 6038618
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260704.zip",
+      "bytes": 5749896
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260705.zip",
+      "bytes": 5763782
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260706.zip",
+      "bytes": 5805607
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260707.zip",
+      "bytes": 5916318
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260708.zip",
+      "bytes": 5884107
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260709.zip",
+      "bytes": 5817575
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260710.zip",
+      "bytes": 5543938
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260711.zip",
+      "bytes": 5736846
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260712.zip",
+      "bytes": 5618893
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260713.zip",
+      "bytes": 5769057
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260714.zip",
+      "bytes": 5736054
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260715.zip",
+      "bytes": 5732004
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260716.zip",
+      "bytes": 5671412
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260717.zip",
+      "bytes": 5554470
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260718.zip",
+      "bytes": 5505445
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260719.zip",
+      "bytes": 5626847
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260720.zip",
+      "bytes": 5501452
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260721.zip",
+      "bytes": 5471708
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260722.zip",
+      "bytes": 5533548
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260723.zip",
+      "bytes": 5465781
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260724.zip",
+      "bytes": 5478828
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260725.zip",
+      "bytes": 5445168
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260726.zip",
+      "bytes": 5385397
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260727.zip",
+      "bytes": 5704222
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260728.zip",
+      "bytes": 5608780
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260729.zip",
+      "bytes": 5850492
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260730.zip",
+      "bytes": 5573213
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260731.zip",
+      "bytes": 5666184
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260801.zip",
+      "bytes": 5644723
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260802.zip",
+      "bytes": 5659024
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260803.zip",
+      "bytes": 5686207
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260804.zip",
+      "bytes": 5596209
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260805.zip",
+      "bytes": 5707820
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260806.zip",
+      "bytes": 5617649
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260807.zip",
+      "bytes": 5716067
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260808.zip",
+      "bytes": 5832301
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260809.zip",
+      "bytes": 5872473
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260810.zip",
+      "bytes": 5962818
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260811.zip",
+      "bytes": 5958019
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260812.zip",
+      "bytes": 5905581
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260813.zip",
+      "bytes": 5778273
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260814.zip",
+      "bytes": 5818728
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260815.zip",
+      "bytes": 5706304
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260816.zip",
+      "bytes": 5576500
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260817.zip",
+      "bytes": 5742617
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260818.zip",
+      "bytes": 5697971
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260819.zip",
+      "bytes": 5906831
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260820.zip",
+      "bytes": 5697092
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260821.zip",
+      "bytes": 5709983
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260822.zip",
+      "bytes": 5616072
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260823.zip",
+      "bytes": 5479336
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260824.zip",
+      "bytes": 5530640
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260825.zip",
+      "bytes": 5695971
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260826.zip",
+      "bytes": 5757810
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260827.zip",
+      "bytes": 5689861
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260828.zip",
+      "bytes": 5630485
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260829.zip",
+      "bytes": 5615420
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260830.zip",
+      "bytes": 5573433
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260831.zip",
+      "bytes": 5595708
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260901.zip",
+      "bytes": 5779787
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260902.zip",
+      "bytes": 5732846
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260903.zip",
+      "bytes": 5806247
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260904.zip",
+      "bytes": 5699268
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260905.zip",
+      "bytes": 5839758
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260906.zip",
+      "bytes": 5654068
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260907.zip",
+      "bytes": 5652365
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260908.zip",
+      "bytes": 5695735
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260909.zip",
+      "bytes": 5796759
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260910.zip",
+      "bytes": 5723154
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260911.zip",
+      "bytes": 5659438
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260912.zip",
+      "bytes": 5627934
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260913.zip",
+      "bytes": 5762073
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260914.zip",
+      "bytes": 5853509
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260917.zip",
+      "bytes": 5642356
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260918.zip",
+      "bytes": 5722826
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260919.zip",
+      "bytes": 5584985
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260920.zip",
+      "bytes": 5624340
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260921.zip",
+      "bytes": 5825887
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260922.zip",
+      "bytes": 5862351
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260923.zip",
+      "bytes": 5842042
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260924.zip",
+      "bytes": 5703947
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260925.zip",
+      "bytes": 5580372
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260926.zip",
+      "bytes": 5663504
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260927.zip",
+      "bytes": 5668225
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260928.zip",
+      "bytes": 5767841
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260929.zip",
+      "bytes": 5904902
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20260930.zip",
+      "bytes": 6270859
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20261001.zip",
+      "bytes": 6021142
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20261002.zip",
+      "bytes": 6040028
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20261003.zip",
+      "bytes": 6033071
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20261004.zip",
+      "bytes": 5989209
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20261005.zip",
+      "bytes": 6015165
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20261006.zip",
+      "bytes": 6175847
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20261007.zip",
+      "bytes": 6224874
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20261008.zip",
+      "bytes": 6369558
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20261009.zip",
+      "bytes": 6139648
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20261010.zip",
+      "bytes": 6068933
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20261011.zip",
+      "bytes": 6046410
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20261012.zip",
+      "bytes": 6351813
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20261013.zip",
+      "bytes": 6349755
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20261014.zip",
+      "bytes": 6435799
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20261015.zip",
+      "bytes": 6351887
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20261016.zip",
+      "bytes": 6342736
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20261017.zip",
+      "bytes": 6116276
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20261018.zip",
+      "bytes": 6128352
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20261019.zip",
+      "bytes": 6212629
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20261020.zip",
+      "bytes": 6301738
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHIS_20261021.zip",
+      "bytes": 6268571
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251028.zip",
+      "bytes": 1132842
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251029.zip",
+      "bytes": 1125528
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251030.zip",
+      "bytes": 1126981
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251031.zip",
+      "bytes": 1133557
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251101.zip",
+      "bytes": 1112145
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251102.zip",
+      "bytes": 1120639
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251103.zip",
+      "bytes": 1149754
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251104.zip",
+      "bytes": 1140055
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251105.zip",
+      "bytes": 1115910
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251106.zip",
+      "bytes": 1132172
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251107.zip",
+      "bytes": 1147605
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251108.zip",
+      "bytes": 1134198
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251109.zip",
+      "bytes": 1140707
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251110.zip",
+      "bytes": 1139470
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251111.zip",
+      "bytes": 1138110
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251112.zip",
+      "bytes": 1127259
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251113.zip",
+      "bytes": 1135058
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251114.zip",
+      "bytes": 1134641
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251115.zip",
+      "bytes": 1135391
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251116.zip",
+      "bytes": 1127895
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251117.zip",
+      "bytes": 1136839
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251118.zip",
+      "bytes": 1137770
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251119.zip",
+      "bytes": 1138081
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251120.zip",
+      "bytes": 1139615
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251121.zip",
+      "bytes": 1137086
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251122.zip",
+      "bytes": 1152827
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251123.zip",
+      "bytes": 1137596
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251124.zip",
+      "bytes": 1149438
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251125.zip",
+      "bytes": 1142195
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251126.zip",
+      "bytes": 1140642
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251127.zip",
+      "bytes": 1144747
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251128.zip",
+      "bytes": 1156484
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251129.zip",
+      "bytes": 1148364
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251130.zip",
+      "bytes": 1136892
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251201.zip",
+      "bytes": 1144773
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251202.zip",
+      "bytes": 1132932
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251203.zip",
+      "bytes": 1126315
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251204.zip",
+      "bytes": 1147590
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251205.zip",
+      "bytes": 1151108
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251206.zip",
+      "bytes": 1145059
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251207.zip",
+      "bytes": 1134850
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251208.zip",
+      "bytes": 1147086
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251209.zip",
+      "bytes": 1158447
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251210.zip",
+      "bytes": 1160664
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251211.zip",
+      "bytes": 1152464
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251212.zip",
+      "bytes": 1162972
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251213.zip",
+      "bytes": 1151112
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251214.zip",
+      "bytes": 1137048
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251215.zip",
+      "bytes": 1142087
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251216.zip",
+      "bytes": 1148465
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251217.zip",
+      "bytes": 1157031
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251218.zip",
+      "bytes": 1175652
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251219.zip",
+      "bytes": 1179044
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251220.zip",
+      "bytes": 1164642
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251221.zip",
+      "bytes": 1165874
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251222.zip",
+      "bytes": 1165647
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251223.zip",
+      "bytes": 1151659
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20251224.zip",
+      "bytes": 1151435
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260101.zip",
+      "bytes": 1140950
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260102.zip",
+      "bytes": 1153213
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260103.zip",
+      "bytes": 1155031
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260104.zip",
+      "bytes": 1143762
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260105.zip",
+      "bytes": 1143407
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260106.zip",
+      "bytes": 1152735
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260107.zip",
+      "bytes": 1180704
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260108.zip",
+      "bytes": 1179977
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260109.zip",
+      "bytes": 1182337
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260110.zip",
+      "bytes": 1147819
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260111.zip",
+      "bytes": 1141094
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260112.zip",
+      "bytes": 1154606
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260113.zip",
+      "bytes": 1155916
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260114.zip",
+      "bytes": 1165173
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260115.zip",
+      "bytes": 1165038
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260116.zip",
+      "bytes": 1156570
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260117.zip",
+      "bytes": 1151086
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260118.zip",
+      "bytes": 1160081
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260119.zip",
+      "bytes": 1168110
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260120.zip",
+      "bytes": 1169771
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260121.zip",
+      "bytes": 1155494
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260122.zip",
+      "bytes": 1158768
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260123.zip",
+      "bytes": 1157165
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260124.zip",
+      "bytes": 1167426
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260125.zip",
+      "bytes": 1173921
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260126.zip",
+      "bytes": 1178434
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260127.zip",
+      "bytes": 1186335
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260128.zip",
+      "bytes": 1172296
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260129.zip",
+      "bytes": 1177722
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260130.zip",
+      "bytes": 1172675
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260131.zip",
+      "bytes": 1162443
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260201.zip",
+      "bytes": 1153182
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260202.zip",
+      "bytes": 1157706
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260203.zip",
+      "bytes": 1164089
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260204.zip",
+      "bytes": 1169853
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260205.zip",
+      "bytes": 1177720
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260206.zip",
+      "bytes": 1171403
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260207.zip",
+      "bytes": 1177081
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260208.zip",
+      "bytes": 1176872
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260209.zip",
+      "bytes": 1169714
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260210.zip",
+      "bytes": 1167730
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260211.zip",
+      "bytes": 1185078
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260212.zip",
+      "bytes": 1168235
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260213.zip",
+      "bytes": 1160207
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260214.zip",
+      "bytes": 1156960
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260215.zip",
+      "bytes": 1167817
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260216.zip",
+      "bytes": 1182444
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260217.zip",
+      "bytes": 1179881
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260218.zip",
+      "bytes": 1170090
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260219.zip",
+      "bytes": 1168879
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260220.zip",
+      "bytes": 1174389
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260221.zip",
+      "bytes": 1170659
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260222.zip",
+      "bytes": 1179996
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260223.zip",
+      "bytes": 1167668
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260224.zip",
+      "bytes": 1180291
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260225.zip",
+      "bytes": 1176564
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260226.zip",
+      "bytes": 1180478
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260227.zip",
+      "bytes": 1189245
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260228.zip",
+      "bytes": 1183128
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260301.zip",
+      "bytes": 1181201
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260302.zip",
+      "bytes": 1179574
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260303.zip",
+      "bytes": 1173684
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260304.zip",
+      "bytes": 1167568
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260305.zip",
+      "bytes": 1158069
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260306.zip",
+      "bytes": 1158291
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260307.zip",
+      "bytes": 1156473
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260308.zip",
+      "bytes": 1157868
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260309.zip",
+      "bytes": 1163637
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260310.zip",
+      "bytes": 1081281
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260311.zip",
+      "bytes": 1169436
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260312.zip",
+      "bytes": 1174189
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260313.zip",
+      "bytes": 1165156
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260314.zip",
+      "bytes": 1160342
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260401.zip",
+      "bytes": 1167879
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260402.zip",
+      "bytes": 1154910
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260403.zip",
+      "bytes": 1164452
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260404.zip",
+      "bytes": 1163189
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260405.zip",
+      "bytes": 1163559
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260406.zip",
+      "bytes": 1165278
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260407.zip",
+      "bytes": 1171544
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260408.zip",
+      "bytes": 1171349
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260409.zip",
+      "bytes": 1177907
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260410.zip",
+      "bytes": 1173592
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260411.zip",
+      "bytes": 1167324
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260412.zip",
+      "bytes": 1165168
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260413.zip",
+      "bytes": 1178148
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260414.zip",
+      "bytes": 1168864
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260415.zip",
+      "bytes": 1170529
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260416.zip",
+      "bytes": 1171281
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260417.zip",
+      "bytes": 1179873
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260418.zip",
+      "bytes": 1160714
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260419.zip",
+      "bytes": 1156480
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260420.zip",
+      "bytes": 1163872
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260421.zip",
+      "bytes": 1185276
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260422.zip",
+      "bytes": 1188609
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260423.zip",
+      "bytes": 1187135
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260424.zip",
+      "bytes": 1178800
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260425.zip",
+      "bytes": 1159788
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260426.zip",
+      "bytes": 1163694
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260427.zip",
+      "bytes": 1151033
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260428.zip",
+      "bytes": 1163552
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260429.zip",
+      "bytes": 1175049
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260430.zip",
+      "bytes": 1183863
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260501.zip",
+      "bytes": 1178221
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260502.zip",
+      "bytes": 1176013
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260503.zip",
+      "bytes": 1175898
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260504.zip",
+      "bytes": 1176292
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260505.zip",
+      "bytes": 1177169
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260506.zip",
+      "bytes": 1174030
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260507.zip",
+      "bytes": 1193100
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260508.zip",
+      "bytes": 1194313
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260509.zip",
+      "bytes": 1165409
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260510.zip",
+      "bytes": 1166757
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260511.zip",
+      "bytes": 1175508
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260512.zip",
+      "bytes": 1188146
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260513.zip",
+      "bytes": 1184405
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260514.zip",
+      "bytes": 1183853
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260515.zip",
+      "bytes": 1185959
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260516.zip",
+      "bytes": 1170075
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260517.zip",
+      "bytes": 1138496
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260518.zip",
+      "bytes": 1152679
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260519.zip",
+      "bytes": 1179662
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260520.zip",
+      "bytes": 1178401
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260521.zip",
+      "bytes": 1156221
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260522.zip",
+      "bytes": 1185527
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260523.zip",
+      "bytes": 1181298
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260524.zip",
+      "bytes": 1171920
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260525.zip",
+      "bytes": 1174340
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260526.zip",
+      "bytes": 1180059
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260527.zip",
+      "bytes": 1174381
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260528.zip",
+      "bytes": 1159247
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260529.zip",
+      "bytes": 1175101
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260530.zip",
+      "bytes": 1176846
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260531.zip",
+      "bytes": 1176532
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260601.zip",
+      "bytes": 1183750
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260602.zip",
+      "bytes": 1190276
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260603.zip",
+      "bytes": 1187530
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260604.zip",
+      "bytes": 1198301
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260605.zip",
+      "bytes": 1194838
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260606.zip",
+      "bytes": 1183143
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260607.zip",
+      "bytes": 1165380
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260608.zip",
+      "bytes": 1187068
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260609.zip",
+      "bytes": 1187585
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260610.zip",
+      "bytes": 1185701
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260611.zip",
+      "bytes": 1177962
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260612.zip",
+      "bytes": 1178594
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260613.zip",
+      "bytes": 1183730
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260614.zip",
+      "bytes": 1178904
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260615.zip",
+      "bytes": 1202700
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260616.zip",
+      "bytes": 1200484
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260617.zip",
+      "bytes": 1199410
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260618.zip",
+      "bytes": 1199407
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260619.zip",
+      "bytes": 1200849
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260620.zip",
+      "bytes": 1193798
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260621.zip",
+      "bytes": 1164822
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260622.zip",
+      "bytes": 1167923
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260623.zip",
+      "bytes": 1192354
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260624.zip",
+      "bytes": 1191904
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260625.zip",
+      "bytes": 1192475
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260626.zip",
+      "bytes": 1185692
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260627.zip",
+      "bytes": 1186221
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260628.zip",
+      "bytes": 1189871
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260701.zip",
+      "bytes": 1204217
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260702.zip",
+      "bytes": 1200339
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260703.zip",
+      "bytes": 1208241
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260704.zip",
+      "bytes": 1201780
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260705.zip",
+      "bytes": 1206484
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260706.zip",
+      "bytes": 1201589
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260707.zip",
+      "bytes": 1196238
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260708.zip",
+      "bytes": 1197620
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260709.zip",
+      "bytes": 1198190
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260710.zip",
+      "bytes": 1203898
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260711.zip",
+      "bytes": 1203667
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260712.zip",
+      "bytes": 1202391
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260713.zip",
+      "bytes": 1207899
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260714.zip",
+      "bytes": 1214389
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260715.zip",
+      "bytes": 1198908
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260716.zip",
+      "bytes": 1194318
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260717.zip",
+      "bytes": 1190707
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260718.zip",
+      "bytes": 1185866
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260719.zip",
+      "bytes": 1191394
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260720.zip",
+      "bytes": 1206185
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260721.zip",
+      "bytes": 1206993
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260722.zip",
+      "bytes": 1216724
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260723.zip",
+      "bytes": 1223535
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260724.zip",
+      "bytes": 1222155
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260725.zip",
+      "bytes": 1211980
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260726.zip",
+      "bytes": 1194347
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260727.zip",
+      "bytes": 1198755
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260728.zip",
+      "bytes": 1201394
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260729.zip",
+      "bytes": 1215928
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260730.zip",
+      "bytes": 1200327
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260731.zip",
+      "bytes": 1191368
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260801.zip",
+      "bytes": 1208221
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260802.zip",
+      "bytes": 1197530
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260803.zip",
+      "bytes": 1218921
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260804.zip",
+      "bytes": 1209600
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260805.zip",
+      "bytes": 1214853
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260806.zip",
+      "bytes": 1208969
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260807.zip",
+      "bytes": 1198891
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260808.zip",
+      "bytes": 1184451
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260809.zip",
+      "bytes": 1194989
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260810.zip",
+      "bytes": 1207460
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260811.zip",
+      "bytes": 1203924
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260812.zip",
+      "bytes": 1202970
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260813.zip",
+      "bytes": 1204156
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260814.zip",
+      "bytes": 1186537
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260815.zip",
+      "bytes": 1183436
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260816.zip",
+      "bytes": 1198953
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260817.zip",
+      "bytes": 1206744
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260818.zip",
+      "bytes": 1210696
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260819.zip",
+      "bytes": 1203781
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260820.zip",
+      "bytes": 1211398
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260821.zip",
+      "bytes": 1212008
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260822.zip",
+      "bytes": 1196473
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260823.zip",
+      "bytes": 1186790
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260824.zip",
+      "bytes": 1212205
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260825.zip",
+      "bytes": 1203303
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260826.zip",
+      "bytes": 1200144
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260827.zip",
+      "bytes": 1188434
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260828.zip",
+      "bytes": 1198420
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260829.zip",
+      "bytes": 1182604
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260830.zip",
+      "bytes": 1176515
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260831.zip",
+      "bytes": 1166764
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260901.zip",
+      "bytes": 1191120
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260902.zip",
+      "bytes": 1203444
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260903.zip",
+      "bytes": 1194527
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260904.zip",
+      "bytes": 1207545
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260905.zip",
+      "bytes": 1177647
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260906.zip",
+      "bytes": 1184679
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260907.zip",
+      "bytes": 1199746
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260908.zip",
+      "bytes": 1185993
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260909.zip",
+      "bytes": 1183726
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260910.zip",
+      "bytes": 1197313
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260911.zip",
+      "bytes": 1185695
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260912.zip",
+      "bytes": 1182123
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260913.zip",
+      "bytes": 1174290
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260914.zip",
+      "bytes": 1199402
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260917.zip",
+      "bytes": 1183083
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260918.zip",
+      "bytes": 1192673
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260919.zip",
+      "bytes": 1180884
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260920.zip",
+      "bytes": 1166347
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260921.zip",
+      "bytes": 1196495
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260922.zip",
+      "bytes": 1197270
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260923.zip",
+      "bytes": 1185318
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260924.zip",
+      "bytes": 1194619
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260925.zip",
+      "bytes": 1193744
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260926.zip",
+      "bytes": 1204294
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260927.zip",
+      "bytes": 1184959
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260928.zip",
+      "bytes": 1199718
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260929.zip",
+      "bytes": 1177790
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20260930.zip",
+      "bytes": 1205021
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20261001.zip",
+      "bytes": 1206815
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20261002.zip",
+      "bytes": 1214825
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20261003.zip",
+      "bytes": 1200002
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20261004.zip",
+      "bytes": 1198332
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20261005.zip",
+      "bytes": 1183009
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20261006.zip",
+      "bytes": 1201308
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20261007.zip",
+      "bytes": 1194912
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20261008.zip",
+      "bytes": 1179012
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20261009.zip",
+      "bytes": 1191047
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20261010.zip",
+      "bytes": 1187178
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20261011.zip",
+      "bytes": 1176014
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20261012.zip",
+      "bytes": 1209078
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20261013.zip",
+      "bytes": 1201307
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20261014.zip",
+      "bytes": 1205434
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20261015.zip",
+      "bytes": 1198813
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20261016.zip",
+      "bytes": 1205316
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20261017.zip",
+      "bytes": 1194837
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20261018.zip",
+      "bytes": 1180553
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20261019.zip",
+      "bytes": 1188191
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20261020.zip",
+      "bytes": 1196944
+    },
+    {
+      "file": "data/raw/PUBLIC_DISPATCHSCADA_20261021.zip",
+      "bytes": 1184070
+    }
+  ],
+  "scope": "Dates/methods fixed before acquiring new window signals; retrospective locally chronological evaluation"
+}

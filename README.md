@@ -7,7 +7,10 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
-- [Latest science: matched SPO+ coordinate / clipping-gradient intervention](reports/spo_intervention/README.md) (reused validation only)
+- [Latest science: held-out inventory-value / reserve-filter experiment](reports/inventory_value/README.md)
+- [Inventory-value method review and assumptions](docs/research/inventory_value_review.md)
+
+- [Matched SPO+ coordinate / clipping-gradient intervention](reports/spo_intervention/README.md) (reused validation only)
 - [Research behind the intervention and next method ideas](docs/research/spo_intervention_review.md)
 
 - [V4 controlled mechanism decomposition](reports/mechanism/README.md) (exploratory, previously observed periods)

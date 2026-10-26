@@ -1,0 +1,7 @@
+{
+  "role": "Post-outcome exploratory diagnostic; no learner refit or selector",
+  "origins_per_block": 24,
+  "reference": "Energy-only policy state/action at the predeclared teacher probe origins",
+  "oracle": "Perfect-information six-hour energy-only continuation, with issued current price/solar forecasts held fixed",
+  "scope": "One-step proxy regret, not hindsight realized episode regret or deployable control; inactive-reserve origins included and flagged"
+}

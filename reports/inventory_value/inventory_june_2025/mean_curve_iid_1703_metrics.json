@@ -1,0 +1,23 @@
+{
+  "method": "mean_curve",
+  "case": "iid_1703",
+  "days": 7,
+  "net_value_aud": 221392.35591664503,
+  "cash_aud": 222120.4892499784,
+  "inventory_mark_aud": -728.1333333333334,
+  "capacity_cash_aud": 392.99182088766577,
+  "activation_cash_aud": 935.4816716666662,
+  "activation_mwh": 4.081249999999999,
+  "enabled_capacity_mw_h": 189.87649342271888,
+  "degradation_aud": 525.8442691039986,
+  "final_energy_mwh": 2.4561403508771917,
+  "worst_daily_incremental_aud": -1214.0753470057227,
+  "daily_cvar_loss_75_aud": 1122.874346440078,
+  "terminal_aud_mwh": 96.52,
+  "controller_intervals": 2016,
+  "planning_queries": 2016,
+  "unique_new_solves": 0,
+  "activation_historical": false,
+  "capacity_assumed_enabled": true,
+  "window": "inventory_june_2025"
+}
