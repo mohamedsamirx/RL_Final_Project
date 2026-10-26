@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "fits": 24,
+  "optimizer_updates_replayed": 3744,
+  "common_teacher_calls": 156,
+  "adversary_calls": 3744,
+  "validation_runs": 50,
+  "validation_intervals": 100800,
+  "solver_records": 104700,
+  "oracle_direction_replay_probes": 72,
+  "high_relative_gap_records_with_absolute_certificates": 0,
+  "initialization_matches_preserved_values": true,
+  "test_evaluations": 0,
+  "selected_candidate": "physical__straight_through__lr0.001",
+  "no_best_seed_selection": true,
+  "scope": "Separate optimizer/accounting audit on reused validation only; no independent holdout claim"
+}

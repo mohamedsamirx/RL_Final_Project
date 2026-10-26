@@ -7,7 +7,10 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
-- [Latest science: V4 controlled mechanism decomposition](reports/mechanism/README.md) (exploratory, previously observed periods)
+- [Latest science: matched SPO+ coordinate / clipping-gradient intervention](reports/spo_intervention/README.md) (reused validation only)
+- [Research behind the intervention and next method ideas](docs/research/spo_intervention_review.md)
+
+- [V4 controlled mechanism decomposition](reports/mechanism/README.md) (exploratory, previously observed periods)
 - [SPO+ clipping and conditioning diagnosis](reports/spo_conditioning/README.md)
 - [Paper methods and proposition](docs/paper/method_decomposition.md), [working outline](docs/paper/outline.md), and [defense notes](docs/defense_notes.md)
 - [V4 primary-source research review](docs/research/v4_mechanism_review.md)

@@ -1,0 +1,6 @@
+{
+  "stage": "validation",
+  "complete": 50,
+  "total": 50,
+  "latest": "training_scaled__straight_through__lr0.01__seed44"
+}

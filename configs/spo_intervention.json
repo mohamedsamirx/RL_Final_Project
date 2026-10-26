@@ -1,0 +1,21 @@
+{
+  "protocol_version": 1,
+  "base_config": "configs/fcas.json",
+  "window": "october_fcas_fresh",
+  "role": "Training/validation-only exploratory optimization intervention; no controller test evaluation",
+  "coordinate_modes": ["physical", "training_scaled"],
+  "gradient_rules": ["exact_clip", "straight_through"],
+  "learning_rates": [0.001, 0.01],
+  "seeds": [42, 43, 44],
+  "epochs": 3,
+  "activation_cases": ["none", "synthetic_stress"],
+  "checkpoint_selection": "Final epoch 3 only, plus common initialization. No intermediate validation selection.",
+  "scale": "Sample standard deviation of RRP and RAISE6SECRRP over first 14 training days only; floor 1e-6; shared across leads.",
+  "forward": "Identical physical-unit linear model and clip limits in all cells; initial physical weights exactly common.",
+  "anchor": "Same physical coefficient displacement penalty, weight 0.001; apply its chain rule under coordinate scaling.",
+  "gradient_clip": "Compute physical weight gradient including anchor, clip its global L2 to 10, then apply coordinate chain rule and Adam.",
+  "oracle_budget": "Same 52 training origins, three epochs, state curriculum and seed order per cell; 156 adversary calls per fitted model. A common cache of 156 true-cost teacher contexts is precomputed once.",
+  "selection": "Median over all three seeds of mean validation value across none/stress, with initialization candidate. Do not choose best seed; ties prefer init then lexicographic candidate.",
+  "stop_rule": "Complete all 24 fits and 48 trained validation trajectories plus two canonical initialization trajectories. Retain every outcome, optimizer state and log.",
+  "scope": "Already reused validation week; selection improvement is not independent generalization, a repaired deployment or a new algorithm claim. STE is biased and is not the exact composed SPO+ gradient."
+}

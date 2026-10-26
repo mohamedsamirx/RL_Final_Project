@@ -1,0 +1,8 @@
+{
+  "status": "complete",
+  "fits": 24,
+  "validation_runs": 50,
+  "intervals": 100800,
+  "adversary_calls": 3744,
+  "teacher_calls": 156
+}

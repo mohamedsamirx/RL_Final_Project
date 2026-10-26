@@ -73,8 +73,10 @@ saved numeric example make the argument independently checkable.
    zero initialization, forecast-selected and decision-selected checkpoints under
    matched compute. The completed three-seed/rate/budget probe still selects init;
    it does not establish stability across learning procedures, data regimes or
-   parameterizations. The training-only clipping diagnostic now motivates a
-   controlled output-parameterization/scaling intervention, not a larger network.
+   parameterizations. The completed [matched coordinate/gradient intervention](../../reports/spo_intervention/README.md)
+   finds only a 0.174% reused-validation gain; a smaller-step exact-gradient control
+   achieves almost all of it. Mask bypass is not established as the primary repair.
+   A smooth-head comparison remains a separate future parameterization study.
 3. **Separate model error from planner conservatism.** Cross fixed forecasts with
    point, open-loop scenario and a feedback/recourse planner. Future actions must
    not see each scenario's entire future when only a first-stage decision is shared.

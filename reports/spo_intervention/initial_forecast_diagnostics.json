@@ -1,0 +1,7 @@
+{
+  "energy_mse": 2438.332839283322,
+  "reserve_mse": 4.684741174898551,
+  "reserve_lower_clipped_fraction": 0.06850715746421268,
+  "energy_clipped_fraction": 0.0,
+  "scope": "Common initialization, complete six-hour validation horizons at hourly origins; not independent test"
+}

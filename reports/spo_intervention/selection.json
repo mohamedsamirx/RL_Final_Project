@@ -1,0 +1,11 @@
+{
+  "status": "complete",
+  "selected_candidate": "physical__straight_through__lr0.001",
+  "criterion": "Median over all three seeds of mean validation value across none/stress, with initialization candidate. Do not choose best seed; ties prefer init then lexicographic candidate.",
+  "median_validation_value_aud": 21693.72114380563,
+  "initialization_value_aud": 21656.044923766633,
+  "test_evaluations": 0,
+  "selected_seed": null,
+  "validation_reused": true,
+  "independent_generalization": false
+}

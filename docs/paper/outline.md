@@ -52,9 +52,26 @@ results by block/condition; source/verification and claim-scope map in appendix.
 
 ## What remains before a submission-ready paper
 
-Complete the mechanism audit and report all outcomes. Then lock independent
-regions/seasons before confirmation, compare a stronger explicit-recourse
-baseline with a justified information-revelation schedule, and run the fixed-budget
-SPO+ parameterization intervention. Assess novelty against a broader literature
+The mechanism and matched coordinate/gradient audits are complete. Next, lock
+independent regions/seasons before confirmation, compare a stronger explicit-recourse
+baseline with a justified information-revelation schedule, and investigate the
+declared inventory-valuation or smooth-head interventions. Assess novelty against a broader literature
 set. The present work can support a clear course defense and a research draft;
 it does not yet establish a publication claim or justify inventing a new algorithm.
+
+## Training intervention evidence now available
+
+The [completed matched intervention](../../reports/spo_intervention/README.md)
+adds a tightly controlled optimization result to Section 5. Twenty-four fits share
+the same forward predictor/initialization and oracle budget. The selected
+physical-coordinate straight-through candidate at .001 gains AUD 37.68 (0.174%)
+over init on reused validation, while physical/exact clip at .001 gains AUD 33.96.
+Paired mask effects change sign across seeds; all training-scaled candidates
+underperform init in this grid. These facts do not establish a substantive new
+controller or independent generalization.
+
+The paper can now explain the clipping diagnosis without equating it to a proven
+failure cause. It should credit established STE/scaling ideas and identify the
+coordinate intervention as output-wise Adam preconditioning. Further method work
+can separate price forecasting from inventory-dependent reserve opportunity-cost
+valuation, as proposed in the [new primary-source review](../research/spo_intervention_review.md).

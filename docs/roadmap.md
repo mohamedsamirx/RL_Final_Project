@@ -335,3 +335,25 @@ it does not establish saturation as the sole cause or demonstrate a repair.
 | 28 | P0 for submission | Later than current science phase | Official brief checked: poster still needs system diagram and QR; reviewer access remains private. No prescribed physical poster size found. See `course_requirements_check.md`. |
 | 16 | Paper stage | Independent confirmation next | Lock additional regions/seasons before outcomes and compare a stronger recourse baseline with justified information timing. |
 | 29 | Not now | Customer/product work deferred | User explicitly prioritized science, method and paper; no customer validation or product features added. |
+
+## Matched SPO+ intervention — 25 October 2026
+
+All four coordinate/derivative cells, two fixed rates, three seeds and equal
+three-epoch budgets completed. [Full report](../reports/spo_intervention/README.md):
+24 fits, 3,744 adversary updates, 156 common teacher contexts, 50 canonical
+validation runs / 100,800 intervals. The audit checks 104,700 original solver
+records and replays every update; 82 tests pass. No test evaluations occurred.
+
+Selected physical/STE/.001 gains AUD 37.68 (0.174%) over initialization on reused
+validation. Physical/exact/.001 already gains AUD 33.96. The paired STE effect
+has mixed seed signs, and training-scaled candidates underperform at both rates.
+This narrows the explanation; it does not demonstrate clipping as the primary
+failure cause, a generally harmful normalization, or a new successful controller.
+
+| ID | Priority | Phase/status | Evidence and next action |
+|---|---|---|---|
+| 26 | P1 | Complete: matched coordinate/gradient intervention | Full grid retained; only marginal validation gain, most available without STE. Smooth-head substitution was deliberately deferred to preserve the forward model. |
+| 30 | P1 | Complete: mathematical explanation | Correct physical-anchor chain rule; coordinate Adam equals output-wise rate/epsilon preconditioning; changing only prices inside the MILP is not neutral normalization. |
+| 31 | Next science | Proposed, not implemented | Separate price forecasts from inventory-dependent reserve opportunity cost / terminal value; maintain delivered-energy accounting and compare under fixed forecasts. |
+| 16 | Paper stage | Independent confirmation remains open | Do not promote the selected validation model as a new holdout success; lock regions/dates before any future confirmation. |
+| 29 | Not now | Customer/product work still deferred | No site, audience, market submission or customer feature changes. |

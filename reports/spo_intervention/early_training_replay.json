@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "fits": 24,
+  "updates_replayed": 3744,
+  "scope": "Optimizer replay completed while validation continued; final audit will additionally check oracle directions, budgets and trajectories"
+}
