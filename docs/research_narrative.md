@@ -126,3 +126,28 @@ within AUD 4.6e-13. The [SPO+ training-only diagnostic](../reports/spo_condition
 confirms lower-bound masking at saved later checkpoints, without identifying a
 causal repair. These results motivate decision-relevant moment learning and a
 controlled output-parameterization intervention before adding model complexity.
+
+## Matched training intervention: conditioning helps only marginally
+
+The [new SPO+ study](../reports/spo_intervention/README.md) holds the forward model,
+physical units, initialization, data and oracle budget fixed while varying output
+coordinates and the clipping derivative. Twenty-four fits and 50 canonical
+validation runs are complete, with no test evaluation. A physical-coordinate
+straight-through rule at .001 is selected: median AUD 21,693.72 versus init
+AUD 21,656.04, a gain of AUD 37.68 / 0.174%. The smaller-step exact-gradient control
+already reaches AUD 21,690.01. Paired STE effects at .001 range from −AUD 11.21 to
++AUD 8.41; the mask bypass is not a consistent or primary repair in this grid.
+All training-scaled candidates underperform init at the tested rates.
+
+Scaling changes Adam's physical output-wise step sizes; an algebraic identity
+and multi-step test make that interpretation explicit. It does not change the
+MILP's cash units or create a new surrogate. All 3,744 updates are independently
+replayed, 72 oracle directions re-solved, and 100,800 validation intervals plus
+104,700 solver records checked. Eighty-two tests pass. The original .1/1 grid
+still legitimately selects init; the new smaller-rate grid does not rewrite it.
+
+This is an optimization result on heavily reused validation, not independent
+confirmation or a meaningful general revenue gain. The [research review](research/spo_intervention_review.md)
+credits existing clipping, normalization and STE work and proposes separating
+market-price beliefs from inventory-dependent reserve opportunity-cost corrections.
+That further valuation method is not implemented or validated here.

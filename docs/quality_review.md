@@ -187,3 +187,14 @@ audit still passes unchanged. The 48 objective-equivalence probes are numerical
 comparisons, not a new independently replicated whole study. All cells are retained.
 The paper scope remains exploratory mechanisms and a proposed next learning study,
 not established superiority, real market acceptance or a repaired trained policy.
+
+## Matched SPO+ coordinate/gradient intervention
+
+Overall 4.0/5 with the five-axis evidence in
+`reports/spo_intervention/interpretation_review.md`. Eighty-two tests pass; the
+separate audit replays every one of 3,744 updates, checks 72 original-oracle
+re-solves and 100,800 validation intervals, and verifies all 104,700 solver
+records. All grid cells and three seeds remain visible, with common-init aliases
+explicit. The 0.174% selected validation gain is marginal and mostly available
+with the exact-gradient small-step control. No independent generalization,
+substantive new controller or dominant clipping-failure cause is claimed.

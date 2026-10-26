@@ -1,0 +1,15 @@
+{
+  "coordinate": "training_scaled",
+  "gradient_rule": "straight_through",
+  "learning_rate": 0.001,
+  "seed": 42,
+  "epochs": 3,
+  "updates": 156,
+  "adversary_calls": 156,
+  "teacher_queries_shared": 156,
+  "max_training_target": 4031,
+  "train_rows_available": 4032,
+  "gradient_rule_is_exact": false,
+  "validation_used_for_updates": false,
+  "test_rows_available": false
+}
