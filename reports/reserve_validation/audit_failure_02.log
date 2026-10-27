@@ -1,0 +1,3 @@
+Manually written audit note; no raw traceback was retained.
+
+The second verifier process was interrupted manually during fixed-mark breakpoint replay because the first implementation called the shared executor three times for every candidate reserve on every interval. This was a performance issue, not a study-data or source failure. Replaced that replay with vectorized evaluation of the same piecewise-linear breakpoints and explicit idle/full-activation reward and continuation equations; the per-interval independent physics audit still cross-checks `execute_joint` against standalone equations.

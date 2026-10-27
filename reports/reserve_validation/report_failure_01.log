@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/report_reserve_validation.py", line 340, in <module>
+    main()
+    ~~~~^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/report_reserve_validation.py", line 96, in main
+    for window in windows:
+                  ^^^^^^^
+UnboundLocalError: cannot access local variable 'windows' where it is not associated with a value

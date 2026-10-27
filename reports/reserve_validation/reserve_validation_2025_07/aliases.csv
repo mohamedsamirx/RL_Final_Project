@@ -1,0 +1,4 @@
+window,method,case,source_case,source_queries,equivalence
+reserve_validation_2025_07,energy_only,iid_1701,energy_only_none,energy_only_none_queries.csv,Physical/cash/queries only; request fractions reconstructed from activation_paths
+reserve_validation_2025_07,energy_only,iid_1702,energy_only_none,energy_only_none_queries.csv,Physical/cash/queries only; request fractions reconstructed from activation_paths
+reserve_validation_2025_07,energy_only,iid_1703,energy_only_none,energy_only_none_queries.csv,Physical/cash/queries only; request fractions reconstructed from activation_paths

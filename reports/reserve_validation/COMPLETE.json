@@ -1,0 +1,12 @@
+{
+  "status": "complete_with_data_failure",
+  "planned_windows": 4,
+  "completed_windows": 3,
+  "unavailable_windows": 1,
+  "planned_logical_cells": 64,
+  "unavailable_logical_cells": 16,
+  "actual_runs": 39,
+  "aliases": 9,
+  "logical_cells": 48,
+  "actual_intervals": 78624
+}

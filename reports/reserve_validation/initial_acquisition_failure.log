@@ -1,0 +1,10 @@
+reserve_validation_2024_09 data/raw/PUBLIC_ARCHIVE_DISPATCHPRICE_202409.zip 8640
+reserve_validation_2024_09 data/raw/PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202409.zip 8631
+Traceback (most recent call last):
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/download_reserve_validation.py", line 57, in <module>
+    main()
+    ~~~~^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/download_reserve_validation.py", line 44, in main
+    assert np.isfinite(frame[["RRP", "RAISE6SECRRP", "SCADAVALUE"]]).all().all()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+AssertionError

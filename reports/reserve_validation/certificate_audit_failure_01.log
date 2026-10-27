@@ -1,0 +1,15 @@
+FAILED: 'DataFrame' object has no attribute 'reserve_limit_mw'
+Traceback (most recent call last):
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_reserve_validation_certificates.py", line 151, in <module>
+    main()
+    ~~~~^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_reserve_validation_certificates.py", line 138, in main
+    inspect_window(config, window_id, window, counts)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_reserve_validation_certificates.py", line 74, in inspect_window
+    limit = records.reserve_limit_mw.to_numpy(dtype=float)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/anovate/miniconda3/lib/python3.13/site-packages/pandas/core/generic.py", line 6318, in __getattr__
+    return object.__getattribute__(self, name)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AttributeError: 'DataFrame' object has no attribute 'reserve_limit_mw'. Did you mean: 'reserve_limit'?

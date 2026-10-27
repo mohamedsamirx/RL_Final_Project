@@ -1,0 +1,124 @@
+{
+  "config": {
+    "region": "NSW1",
+    "duid": "NYNGAN1",
+    "solar_capacity_mw": 20.0,
+    "train_days": 14,
+    "calibration_days": 7,
+    "context_days": 7,
+    "test_days": 7,
+    "horizon": 72,
+    "ridge_alpha": 100.0,
+    "price_floor": -1000.0,
+    "price_cap": 20300.0,
+    "reserve_limit_mw": 4.0,
+    "activation_probability": 0.010416666666666666,
+    "activation_seeds": [
+      1701,
+      1702,
+      1703
+    ],
+    "battery": {
+      "power_mw": 10.0,
+      "capacity_mwh": 20.0,
+      "initial_mwh": 10.0,
+      "eta_charge": 0.95,
+      "eta_discharge": 0.95,
+      "degradation_aud_mwh": 1.0,
+      "connection_mw": 15.0,
+      "reserve_duration_h": 0.08333333333333333
+    },
+    "protocol_version": 1,
+    "activation_seed_salt": 20261026,
+    "methods": [
+      "energy_only",
+      "joint_nominal",
+      "q_persistence",
+      "fixed_mark"
+    ],
+    "primary_contrast": "q_persistence-minus-joint_nominal; equal-weight mean of three IID path values within each window, then equal-weight window mean",
+    "secondary_contrasts": [
+      "q_persistence-minus-energy_only",
+      "q_persistence-minus-fixed_mark"
+    ],
+    "selection": "No tuning, candidate selection or model refit after training; all specified cells retained",
+    "date_rule": "First Monday on/after day20 in September2024,January2025,April2025,July2025; 21 prior training/context days",
+    "scope": "Retrospective disjoint historical windows, source archival exposure disclosed. Synthetic activation, conditional accepted R6 capacity. Not prospective or publicly preregistered.",
+    "windows": [
+      {
+        "name": "reserve_validation_2024_09",
+        "start": "2024-09-02",
+        "days": 28,
+        "test_start": "2024-09-23 00:05:00+10:00",
+        "test_end": "2024-09-30 00:00:00+10:00"
+      },
+      {
+        "name": "reserve_validation_2025_01",
+        "start": "2024-12-30",
+        "days": 28,
+        "test_start": "2025-01-20 00:05:00+10:00",
+        "test_end": "2025-01-27 00:00:00+10:00"
+      },
+      {
+        "name": "reserve_validation_2025_04",
+        "start": "2025-03-31",
+        "days": 28,
+        "test_start": "2025-04-21 00:05:00+10:00",
+        "test_end": "2025-04-28 00:00:00+10:00"
+      },
+      {
+        "name": "reserve_validation_2025_07",
+        "start": "2025-06-30",
+        "days": 28,
+        "test_start": "2025-07-21 00:05:00+10:00",
+        "test_end": "2025-07-28 00:00:00+10:00"
+      }
+    ]
+  },
+  "source_hashes": {
+    "scripts/run_reserve_validation.py": "0c3835c0d324263adcc6e10da0ecf5657391cbb7fa9ac3265825f31513432391",
+    "scripts/reserve_validation_core.py": "5fe1dde9ed6ceee22b4c2212e70760865a469946b3a76d48ba3edf8b42b011fc",
+    "scripts/download_reserve_validation.py": "d6eb3efc62d04774587f6b471a604f4e9b5f0c0182e7761b654929003eea4514",
+    "scripts/inventory_value_core.py": "de03256442e4253755fbb8b066f1afe036989070e1b9f49fecd1bf4ef8d1dca3",
+    "scripts/run_confirmatory.py": "c2dcdefc2d41bbbf8c4ecf02e0a7ea4f58e9c40d4d5206aef3efd7cd9ad430af",
+    "scripts/download_fcas.py": "7c230e87f3a34141a1b30d0346e2c7ecabdf0fdfc412942bbf19a324e57283c2",
+    "scripts/download_data.py": "953e2264d9a5a86cfea8f8f549e428245081fe90ddfe06b0d114709d041a2f44",
+    "configs/reserve_validation.json": "3fe13c52c142fa42296e90045cdd77347fe5e9d8ace49be52ed7a446bb88e169",
+    "docs/reserve_validation_protocol.md": "a01cb7168f4f3c1c3a018e048e0c2e30c93e364c18705cbc1d9fe51c594cf4a6",
+    "reports/reserve_validation/design_lock.json": "7e2ea3a93a78c327951dc540e8f146695743384fe5132964a80396105b905bcf",
+    "reports/reserve_validation/eligibility.json": "677ac7f7086b8ef41b4e8cd7cc5234e9772ae9ca28a4af21f7ddbc6ed3c8395e",
+    "docs/reserve_validation_data_addendum.md": "dad56f76896702a89b4817304d5279408a55ce9d16de2606db2b434187ad9ba1",
+    "src/solar_bidding/__init__.py": "403df3db0ba168b51619f605690074a314cd80d8e5d40d4933098f26528afdd3",
+    "src/solar_bidding/calibration.py": "4a77ca149af23292ab241978e71d276751b66cfa6323cbe8c866f3a7f7204d69",
+    "src/solar_bidding/data.py": "19fa3bb777a9149ae01a35bcdb4e5745081b615307e7b90d290edcf7985d7f07",
+    "src/solar_bidding/decision_learning.py": "d20900f30e85a50da10985c6c6cdb6e74395a1f47d0886c1369b5cac4a311078",
+    "src/solar_bidding/experiments.py": "1cd615a1c1c252a515d2f482fb109afa4c9356e95ebb89836b06004e9b4a3404",
+    "src/solar_bidding/fcas.py": "58f9da66247ce149adcf52951e2c89ea0a95c6ece0a76329db91a369b0c5ed95",
+    "src/solar_bidding/fcas_learning.py": "eb119586fc3c355a112c62b2e65f8024a201a7c0c9bbeeacb2f738011b6bc5e3",
+    "src/solar_bidding/forecast.py": "ae5ef3bf3c59b12b05555583acea06291aa558ef2a5ced40d767c0906eac53e5",
+    "src/solar_bidding/model.py": "1cc32014d606bc4384a672dfb12635356df304cef4c1e7281d2fe35144d927b0",
+    "src/solar_bidding/risk_experiment.py": "97ab083007d98b093f2212a168fb3e528e58bafc70dbc22806b17976abfe33ff",
+    "src/solar_bidding/scenario.py": "0b7c34070f5feb7472f30bb74eb3685fbd6d5768a55276a5d8ebed306e530f7f",
+    "src/solar_bidding/uncertainty.py": "5f7f65e20ad90fc2222f41d3873912ba5ab4bec9edbd51cd30e70c24af52aea5",
+    "data/expanded/reserve_validation_2025_01/market.csv": "1c9b586b686705bc33b1effb70177e0bf01a07b26307bc4f4f7c29eb54576463",
+    "data/expanded/reserve_validation_2025_01/manifest.json": "e804546ff2c3d6ba71765afb44d3034faf5f668dce24ce52de43a6fcf6073595",
+    "data/expanded/reserve_validation_2025_01/quality.json": "ea37aecd8023e66595510893c7955a313de05d093314e17f44322dbaea89a706",
+    "data/expanded/reserve_validation_2025_04/market.csv": "30242be19db5aea8a5e673d36e6fcc4b8e50327c61fc1d753234747a50c0a1cd",
+    "data/expanded/reserve_validation_2025_04/manifest.json": "62887ae1a055823137f13a39034d99e4f8e5a30b8a7bba8f9afc08c751372472",
+    "data/expanded/reserve_validation_2025_04/quality.json": "604d0676803f6a0d5ebe4f473bd0f079debca673ac4274cc7622d5600fcc42b0",
+    "data/expanded/reserve_validation_2025_07/market.csv": "6a9f39105378772278c2bec7a7952ae2e8d1cd20ce81130f0caa830f4875cfda",
+    "data/expanded/reserve_validation_2025_07/manifest.json": "8a65ab724790e3b53d814337f5dc74f61f7a165f0d0583f5301c9ede7bff7550",
+    "data/expanded/reserve_validation_2025_07/quality.json": "9d223be9e3009201ad03039f4509d57abd572dc599f2754c460cd7fd475c2a21",
+    "reports/reserve_validation/data_failure_2024_09.json": "0e4e07c6030710cc14772f095a397aefa6ad971ebd47dfcb02904c7395ef24b3",
+    "data/expanded/reserve_validation_2024_09/manifest.json": "149f54183d371c46e19478243e5953c7ca11a4f8745e91ffaeff0bfd412fe740",
+    "data/expanded/reserve_validation_2024_09/quality.json": "fbf5fca5b226079db6bed9a7b6e5f0b8bafdb42dfc12274f955140890271ca16"
+  },
+  "environment": {
+    "python": "3.13.2",
+    "numpy": "2.4.4",
+    "pandas": "2.3.2",
+    "scipy": "1.16.1"
+  },
+  "parallel_workers": 2,
+  "interpretation": "Retrospective disjoint historical outcome holdouts; no tuning or winner selection"
+}
