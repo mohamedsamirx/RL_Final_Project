@@ -378,6 +378,30 @@ explain that no-call effect. All negative outcomes remain retained.
 |---|---|---|---|
 | 31 | P1 | Complete: first inventory-value filter test | Context/shape controls and untouched forecasts show no consistent learning advantage. A learned terminal inside full joint MPC is still a different, unimplemented method. |
 | 32 | P1 | Complete: held-out historical regimes | New ordinary and spike-containing weeks with locked methods/dates; retrospective limits explicit, no test-driven selector. |
-| 33 | Next science | Diagnose reserve-induced energy scheduling | Explain which energy decisions and forecast tradeoffs create zero-call losses during spikes; compare targeted corrections against both energy-only and joint baselines. |
+| 33 | P1 | Complete: exploratory spike diagnosis | Matched-state and feedback interventions separate local reserve forecast effects from energy timing and SOC feedback. A single causal reserve-price persistence control improves both reused zero-call weeks; independent confirmation remains required. |
 | 34 | Paper stage | Strengthen planning/information controls | A joint activation-aware or learned-continuation planner remains a proposal. Do not claim a reserve-filter gain over a weaker policy class is a learning gain. |
 | 28 | Deferred by user | Course deliverables ignored | A poster can follow the eventual chosen solution; no current course checklist, site-sharing or customer work was performed. |
+
+
+## Spike-channel diagnosis — 2026-10-26
+
+See [forensics](../reports/spike_forensics/README.md) and
+[causal persistence control](../reports/reserve_persistence_control/README.md).
+The original full June zero-call joint loss is AUD 6,502.56. On the common
+1,945-interval oracle horizon-safe prefix, actual reserve prices alone worsen
+the joint-minus-energy gap from -6,615.23 to -6,844.54; actual energy prices
+change it to +227.22, both actual price channels to +301.04. Local reserve
+action repair therefore does not establish feedback improvement.
+
+One post-hoc causal control (last observed reserve price, original energy/solar
+forecasts and joint planner) gains +84.96 / +7,249.12 versus original joint
+on the full February / June weeks, and +205.56 / +746.56 versus energy-only.
+No activation is modeled in this control test. All these dates were already
+observed, so the result cannot justify a final winner or a new method claim.
+
+| ID | Priority | Status | Next evidence |
+|---|---|---|---|
+| 35 | Next science | Proposed independent confirmation | Lock new disjoint market blocks and compare reserve persistence, original joint, energy-only and the existing energy-first filter under identical zero/IID activation paths; no test-based tuning. |
+| 36 | Research method | Proposed after simple controls | A learned cross-market allocation/regret rule must outperform the persistence baseline; generic value-MSE gains alone have not earned selection. |
+
+Course deliverables and customers remain deferred by user direction.

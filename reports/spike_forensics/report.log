@@ -1,0 +1,7 @@
+method      energy_only  joint_nominal  joint_minus_energy_aud
+variant
+forecast  219293.340076  212678.108974            -6615.231102
+p_truth   377896.673103  378123.893711              227.220608
+q_truth   219293.340076  212448.798783            -6844.541293
+pq_truth  377896.673103  378197.713385              301.040282
+{'forecast_gap_aud': np.float64(-6615.231102299236), 'energy_truth_change_aud': np.float64(6842.45170992444), 'reserve_truth_change_aud': np.float64(-229.31019095281954), 'interaction_aud': np.float64(303.1298653445847), 'both_truth_gap_aud': np.float64(301.0402820169693)}

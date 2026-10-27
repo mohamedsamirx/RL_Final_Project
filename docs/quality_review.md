@@ -210,3 +210,14 @@ meaning. Contextual value prediction improves without a consistent matched value
 gain. A large joint-baseline gap is explicitly separated from learning, including
 its zero-call energy-scheduling loss. No breakthrough, prospective deployment,
 real activation or publication-readiness claim follows.
+
+## Spike forecast-channel milestone — 2026-10-26
+
+Independent audits passed 12,874 forensic solver records, 1,204 matched-state plans,
+11,670 new oracle feedback intervals and 4,032 causal persistence-control intervals.
+101 unit/regression tests pass. Source preservation rechecked against the inventory
+study. The local reserve-price fix did not improve closed-loop value; all outcomes
+are retained. The simple causal correction improves two reused zero-call weeks but
+has no independent or activation confirmation. Full interpretation, the 11-item
+fallacy scan and scoped 4/5 internal review are in
+[the forensic review](../reports/spike_forensics/interpretation_review.md).

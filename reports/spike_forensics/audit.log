@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "source_hashes_checked": 18,
+  "replay_intervals_per_cell": 1945,
+  "replay_cells": 8,
+  "independently_replayed_intervals": 11670,
+  "probe_rows": 1204,
+  "probe_plan_rows": 86688,
+  "solver_rows_checked": 12874,
+  "matched_objective_pairs": 602,
+  "scope": "Independent replay and accounting audit; no scientific winner or deployment claim"
+}
