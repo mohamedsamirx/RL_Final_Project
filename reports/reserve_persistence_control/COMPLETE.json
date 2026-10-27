@@ -1,0 +1,8 @@
+{
+  "status": "complete",
+  "blocks": 2,
+  "intervals_per_block": 2016,
+  "total_intervals": 4032,
+  "solves": 4032,
+  "source_hashes": 13
+}

@@ -1,0 +1,75 @@
+REPLAY forecast energy_only 400 1945
+REPLAY forecast energy_only 800 1945
+REPLAY forecast energy_only 1200 1945
+REPLAY forecast energy_only 1600 1945
+REPLAY forecast joint_nominal 400 1945
+REPLAY forecast joint_nominal 800 1945
+REPLAY forecast joint_nominal 1200 1945
+REPLAY forecast joint_nominal 1600 1945
+REPLAY p_truth energy_only 400 1945
+REPLAY p_truth energy_only 800 1945
+REPLAY p_truth energy_only 1200 1945
+REPLAY p_truth energy_only 1600 1945
+REPLAY p_truth joint_nominal 400 1945
+REPLAY p_truth joint_nominal 800 1945
+REPLAY p_truth joint_nominal 1200 1945
+REPLAY p_truth joint_nominal 1600 1945
+REPLAY q_truth energy_only 400 1945
+REPLAY q_truth energy_only 800 1945
+REPLAY q_truth energy_only 1200 1945
+REPLAY q_truth energy_only 1600 1945
+REPLAY q_truth joint_nominal 400 1945
+REPLAY q_truth joint_nominal 800 1945
+REPLAY q_truth joint_nominal 1200 1945
+REPLAY q_truth joint_nominal 1600 1945
+REPLAY pq_truth energy_only 400 1945
+REPLAY pq_truth energy_only 800 1945
+REPLAY pq_truth energy_only 1200 1945
+REPLAY pq_truth energy_only 1600 1945
+REPLAY pq_truth joint_nominal 400 1945
+REPLAY pq_truth joint_nominal 800 1945
+REPLAY pq_truth joint_nominal 1200 1945
+REPLAY pq_truth joint_nominal 1600 1945
+PROBE 0
+PROBE 84
+PROBE 169
+PROBE 253
+PROBE 338
+PROBE 422
+PROBE 507
+PROBE 591
+PROBE 676
+PROBE 760
+PROBE 845
+PROBE 929
+PROBE 937
+PROBE 1014
+PROBE 1062
+PROBE 1063
+PROBE 1064
+PROBE 1065
+PROBE 1066
+PROBE 1083
+PROBE 1084
+PROBE 1085
+PROBE 1086
+PROBE 1088
+PROBE 1098
+PROBE 1136
+PROBE 1183
+PROBE 1224
+PROBE 1249
+PROBE 1252
+PROBE 1267
+PROBE 1352
+PROBE 1364
+PROBE 1372
+PROBE 1391
+PROBE 1436
+PROBE 1521
+PROBE 1605
+PROBE 1690
+PROBE 1774
+PROBE 1859
+PROBE 1908
+PROBE 1944

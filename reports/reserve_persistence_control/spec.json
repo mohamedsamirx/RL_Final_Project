@@ -1,0 +1,47 @@
+{
+  "scope": "Exploratory post-hoc single-control comparison; no fresh holdout or deployment claim",
+  "run_utc": "2026-10-27T02:43:56Z",
+  "method": "Replace all 72 reserve-price forecasts by the last observed RAISE6SECRRP at t-1; retain cached p and solar forecasts",
+  "source_hashes": {
+    "scripts/run_reserve_persistence_control.py": "e97e1ba03c74f0aa33856e4c9ff1c361ff7f8890d78b3a2140b8bbeba5e87801",
+    "configs/inventory_value.json": "cc36a10666b7354c208aacd73a3abafcb2e047ab4a335515907a6ada33518cb4",
+    "scripts/run_confirmatory.py": "c2dcdefc2d41bbbf8c4ecf02e0a7ea4f58e9c40d4d5206aef3efd7cd9ad430af",
+    "src/solar_bidding/fcas.py": "58f9da66247ce149adcf52951e2c89ea0a95c6ece0a76329db91a369b0c5ed95",
+    "src/solar_bidding/model.py": "1cc32014d606bc4384a672dfb12635356df304cef4c1e7281d2fe35144d927b0",
+    "data/expanded/inventory_february_2025/market.csv": "9ed1bf52f35af2b8867cba7b51167f2c5f60855fd675d711671ac792b223fafc",
+    "reports/inventory_value/inventory_february_2025/value_model.npz": "af853408354d01dfa4e43f1568e0872753a4dc7aec136b5657864a0aff066a00",
+    "data/expanded/inventory_june_2025/market.csv": "2ff604de6fa5eb1a127ac7bcaa9a57df6a19342dfd2025e8800a3c0ebee01745",
+    "reports/inventory_value/inventory_june_2025/value_model.npz": "f659d9f72e6cb74242e09f5ad4cfc47655c70217347fd6587466ee16bc5d0f78",
+    "reports/inventory_value/inventory_february_2025/energy_only_none_trajectory.csv": "7bab6e42035f235a6ebeb3e7294c3e02b2bfc3c155ad01bfb69b1a844b0ef91c",
+    "reports/inventory_value/inventory_february_2025/joint_nominal_none_trajectory.csv": "3e5355162b0b51711c16e93d7800e7bbe746ca38a0108027ba3086c0b49e6e0e",
+    "reports/inventory_value/inventory_june_2025/energy_only_none_trajectory.csv": "62f9e696f18cabd40283d883829028dec07816af20dcdc6deec640ac8cc248a2",
+    "reports/inventory_value/inventory_june_2025/joint_nominal_none_trajectory.csv": "b5da6ba324f68c60969e9720aef8ee447b8d3d42a843bb13cfd34a792bc9a0f6"
+  },
+  "start_index": 6048,
+  "horizon": 72,
+  "intervals_per_window": 2016,
+  "battery": {
+    "power_mw": 10.0,
+    "capacity_mwh": 20.0,
+    "initial_mwh": 10.0,
+    "eta_charge": 0.95,
+    "eta_discharge": 0.95,
+    "degradation_aud_mwh": 1.0,
+    "connection_mw": 15.0,
+    "reserve_duration_h": 0.08333333333333333
+  },
+  "reserve_limit_mw": 4.0,
+  "terminal": "median of first 4032 RRP observations per block",
+  "initial_energy_mwh": 10.0,
+  "activation": "zero for all intervals",
+  "forecast_sources": "Existing cached causal point-cube energy and solar forecasts; no refit",
+  "windows": [
+    "inventory_february_2025",
+    "inventory_june_2025"
+  ],
+  "baseline_files": [
+    "energy_only_none",
+    "joint_nominal_none"
+  ],
+  "inference": "Post-hoc exploratory reuse of two historical blocks; no selection, significance, or generalization claim"
+}

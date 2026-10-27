@@ -193,3 +193,24 @@ market-fidelity and novelty gaps above remain. See the
 [locked evaluation report](../../reports/confirmatory/README.md). The course
 presentation can now use these complete audited results while broader paper work
 remains a separate objective.
+
+
+## Latest evidence: June forecast-channel diagnosis (2026-10-26)
+
+The [post-outcome forensics](../../reports/spike_forensics/README.md) show that
+reserve-price inflation can flip specific joint actions, but correcting reserve
+prices alone worsens the feedback replay. Correct energy prices remove the
+negative joint-versus-energy comparison on the common horizon-safe prefix.
+These conditional oracle interventions identify interacting energy timing,
+reserve allocation and SOC feedback; they do not provide a deployable oracle
+or a unique real-market causal attribution.
+
+A simple causal reserve-price persistence control, with energy/solar forecasts
+and planner fixed, improves full-week zero-call value in both reused weeks
+(+84.96 / +7,249.12 versus original joint, +205.56 / +746.56 versus energy-only).
+It is a stronger baseline, not a novel learning contribution or independent
+confirmation. A recent 2026 Nordic workshop paper already examines cross-market
+forecast errors and allocation thresholds; see the new primary-source research
+note. The next question is whether the simple control survives independent dates
+and activation, and whether a learner can then improve it. No final solution or
+breakthrough is selected from this exploratory evidence.

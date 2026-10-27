@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "source_hashes_checked": 13,
+  "blocks": 2,
+  "replay_intervals": 4032,
+  "solver_rows": 4032,
+  "scope": "Independent input, telemetry, physical, cash, and summary audit; exploratory post-hoc comparison"
+}
