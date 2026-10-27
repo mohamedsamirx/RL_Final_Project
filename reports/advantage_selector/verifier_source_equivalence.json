@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "change": "Trailing whitespace cleanup of audit script after execution; numerical sources/models/results unchanged",
+  "executed_source_sha256": "e1e33cac170863c130974ded2607316454557a0bc4d476ebd9ec2bac1f390b9b",
+  "release_script_sha256": "66ccd25b451ab635fbe73e99c25085c54b3f3e039eccd6976b5004a0b4781d14",
+  "executed_snapshot": "reports/advantage_selector/audit_source/verify_advantage_selector_executed.py.gz",
+  "identical_ast": true,
+  "identical_compiled_code": true,
+  "compiled_code_sha256": "036e7f12189f36ca407cf5857869f7f4bad20a6d4984078aeb53d82a316d2e9e",
+  "scope": "Executed audit retains its original source digest; release script has identical Python code. Snapshot is provenance, not an in-place entrypoint.",
+  "snapshot_format": "gzip; executed_source_sha256 is the decompressed Python source digest",
+  "snapshot_sha256": "3477829103c6473fac42d07d49de07b94b6b0dd0d968c2d014bce66d6d2a9f77"
+}

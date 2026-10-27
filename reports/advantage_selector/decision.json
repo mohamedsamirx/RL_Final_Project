@@ -1,0 +1,38 @@
+{
+  "criteria": {
+    "median_adv_exceeds_every_fixed": false,
+    "median_paired_minus_old_fqi_positive": false,
+    "median_paired_minus_absolute_split_positive": true,
+    "median_paired_minus_adv_myopic_positive": true,
+    "median_paired_minus_adv_no_soc_positive": true,
+    "at_least_two_seeds_exceed_train_constant": true,
+    "median_daily_cvar_no_worse_than_constant": true
+  },
+  "promote": false,
+  "paired_iid_deltas_aud": {
+    "old_fqi": {
+      "42": 48.92776937921735,
+      "43": -46.246698593284236,
+      "44": -41.944894426364044
+    },
+    "absolute_split": {
+      "42": -86.65795671023079,
+      "43": 174.15146208704027,
+      "44": 258.1200733892547
+    },
+    "adv_myopic": {
+      "42": -24.86773172471294,
+      "43": 16.403252874421014,
+      "44": 59.023763141871314
+    },
+    "adv_no_soc": {
+      "42": -79.18013828629046,
+      "43": 89.40984998843487,
+      "44": 265.33921859801194
+    }
+  },
+  "median_adv_iid_value_aud": 25431.04055645906,
+  "best_training_constant": "q_persistence",
+  "conditional_test_acquired": false,
+  "validation_role": "Second development use of observed July; not a fresh test"
+}

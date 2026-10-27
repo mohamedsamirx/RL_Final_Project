@@ -1,0 +1,17 @@
+FAILED: adv_fqi seed 42 iteration 2: centered target has nonzero action mean
+Traceback (most recent call last):
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_advantage_selector.py", line 422, in <module>
+    main()
+    ~~~~^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_advantage_selector.py", line 394, in main
+    data, _first_predictions = verify_refits(config, counters)
+                               ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_advantage_selector.py", line 118, in verify_refits
+    close(advantage_target.mean(axis=1), np.zeros(n), f"{variant} seed {seed} iteration {iteration+1}: centered target has nonzero action mean", atol=2e-14, rtol=0)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_advantage_selector.py", line 29, in close
+    previous_audit.close(actual, expected, message, atol=atol, rtol=rtol)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_expert_selector.py", line 36, in close
+    raise AssertionError(message)
+AssertionError: adv_fqi seed 42 iteration 2: centered target has nonzero action mean
