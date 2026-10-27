@@ -401,7 +401,29 @@ observed, so the result cannot justify a final winner or a new method claim.
 
 | ID | Priority | Status | Next evidence |
 |---|---|---|---|
-| 35 | Next science | Proposed independent confirmation | Lock new disjoint market blocks and compare reserve persistence, original joint, energy-only and the existing energy-first filter under identical zero/IID activation paths; no test-based tuning. |
+| 35 | P1 | Completed for 3 eligible blocks; 1 unavailable | Locked January/April/July tests and matched activation reject an average persistence improvement over original joint (−38.89/week); September 2024 failed source completeness before outcomes, with no replacement. |
 | 36 | Research method | Proposed after simple controls | A learned cross-market allocation/regret rule must outperform the persistence baseline; generic value-MSE gains alone have not earned selection. |
 
 Course deliverables and customers remain deferred by user direction.
+
+
+## Disjoint reserve validation — 2026-10-26
+
+[Full report](../reports/reserve_validation/README.md). Of four planned seasonal
+blocks, September 2024 is unavailable because nine SCADA observations are absent.
+The source-failure addendum and eligibility classification precede model fits;
+no dates, method or missing observations were replaced. The three eligible weeks
+complete 39 actual trajectories / 78,624 intervals, nine explicit aliases and
+21,380 original solver certificates. The four-season target remains incomplete.
+
+Primary persistence-minus-original-joint IID seed means: January +19.10, April
++77.19, July −212.97 AUD; equal-week mean −38.89. Zero-request mean is also
+negative (−33.52). Empirical within-week daily CVaR loss is worse for persistence
+in all three blocks. The exploratory June gain did not establish a general
+replacement. Retain persistence as a baseline, not the chosen final method.
+
+| ID | Priority | Status | Next question |
+|---|---|---|---|
+| 37 | Next science | Proposed, not implemented | Can a state-aware causal allocation rule select among the competing energy/reserve forecasts or policy actions without paying excessive energy opportunity cost? Develop on observed weeks, lock training/validation choices, and evaluate on a new untouched block. |
+
+Course/poster and customers remain deferred. No learning breakthrough is claimed.

@@ -122,3 +122,26 @@ forecast errors and allocation thresholds; see the new primary-source research
 note. The next question is whether the simple control survives independent dates
 and activation, and whether a learner can then improve it. No final solution or
 breakthrough is selected from this exploratory evidence.
+
+
+## Disjoint-date evidence update (2026-10-26)
+
+The [locked reserve validation](../../reports/reserve_validation/README.md) now
+checks the exploratory causal persistence correction on January, April and July
+2025 with matched zero/IID requests. A fourth planned September 2024 block is
+retained as unavailable after nine missing SCADA rows; a pre-outcome addendum
+permits the other fixed blocks to proceed without substitution. Four-season
+coverage was not achieved.
+
+Persistence minus original joint averages +19.10 / +77.19 / −212.97 AUD across
+the three weeks, or −38.89 per week overall under the primary IID comparison.
+Its empirical daily CVaR loss score is worse in all three. The first-action
+energy-first filter, energy-only and original joint respectively lead in January,
+April and July, so no universal controller ranking emerges. The prior exploratory
+June recovery is preserved but is not confirmation of a general solution.
+
+The next candidate is a state-aware allocation/forecast-selection rule, a proposal
+that must beat these simple controls after separate development and locked testing.
+No adaptive selector, final winning method or novel algorithm was implemented in
+this milestone. The useful contribution remains a transparent mechanism/validation
+study with explicit market-fidelity and sample-size limits.

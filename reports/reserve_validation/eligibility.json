@@ -1,0 +1,30 @@
+{
+  "created_at_utc": "2026-10-27T03:14:34.352622+00:00",
+  "config_sha256": "3fe13c52c142fa42296e90045cdd77347fe5e9d8ace49be52ed7a446bb88e169",
+  "design_lock_sha256": "7e2ea3a93a78c327951dc540e8f146695743384fe5132964a80396105b905bcf",
+  "addendum_sha256": "dad56f76896702a89b4817304d5279408a55ce9d16de2606db2b434187ad9ba1",
+  "classified_before_model_fits": true,
+  "windows": [
+    {
+      "window": "reserve_validation_2024_09",
+      "window_id": 0,
+      "status": "data_unavailable",
+      "failure_path": "reports/reserve_validation/data_failure_2024_09.json"
+    },
+    {
+      "window": "reserve_validation_2025_01",
+      "window_id": 1,
+      "status": "eligible"
+    },
+    {
+      "window": "reserve_validation_2025_04",
+      "window_id": 2,
+      "status": "eligible"
+    },
+    {
+      "window": "reserve_validation_2025_07",
+      "window_id": 3,
+      "status": "eligible"
+    }
+  ]
+}

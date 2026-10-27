@@ -221,3 +221,15 @@ are retained. The simple causal correction improves two reused zero-call weeks b
 has no independent or activation confirmation. Full interpretation, the 11-item
 fallacy scan and scoped 4/5 internal review are in
 [the forensic review](../reports/spike_forensics/interpretation_review.md).
+
+## Locked reserve validation — 2026-10-26
+
+39 actual trajectories / 78,624 intervals, nine aliases, 21,380 original planning
+certificates and 24,192 reserve-filter choices passed the independent audit.
+105 tests pass. One of four planned seasonal blocks failed source completeness
+before outcomes; no replacement or imputation was used, so the four-season target
+remains incomplete. Primary persistence-minus-joint mean is −38.89 AUD/week;
+all three weekly empirical downside scores are worse for persistence. This is
+retained as a failure to confirm a general replacement. See the
+[interpretation review](../reports/reserve_validation/interpretation_review.md)
+for the 11-item fallacy scan, audit-development notes and scoped self-review.

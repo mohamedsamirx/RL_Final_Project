@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "actual_controller_runs": 66,
+  "actual_intervals": 133056,
+  "logical_cells": 72,
+  "zero_reserve_aliases": 6,
+  "unique_planning_solves": 9368,
+  "cache_hits": 123688,
+  "exact_reserve_filter_checks": 112896,
+  "teacher_solves": 2142,
+  "heldout_value_probe_solves": 1008,
+  "original_solver_records": 12518,
+  "high_relative_gap_records_with_absolute_certificates": 0,
+  "hashed_raw_archives": 6,
+  "old_processed_inputs_unchanged": true,
+  "model_selection_performed": false,
+  "learned_value_added_to_realized_revenue": false,
+  "scope": "Retrospective held-out local chronology; three synthetic paths per market week, not independent market replications"
+}

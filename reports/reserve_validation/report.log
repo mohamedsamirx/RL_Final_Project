@@ -1,0 +1,51 @@
+{
+  "primary_baseline": "joint_nominal",
+  "case": "mean over 3 matched IID paths within each week",
+  "planned_windows": 4,
+  "evaluated_windows": 3,
+  "source_unavailable_windows": 1,
+  "aggregation": "Equal weight to each eligible week; seeds do not add independent market weeks",
+  "comparisons": [
+    {
+      "baseline": "joint_nominal",
+      "window_count": 3,
+      "mean_weekly_delta_aud": -38.89266023313555,
+      "median_weekly_delta_aud": 19.09697512544032,
+      "minimum_weekly_delta_aud": -212.9699109040448,
+      "maximum_weekly_delta_aud": 77.19495507919783,
+      "positive_windows": 2,
+      "total_weekly_mean_delta_aud": -116.67798069940666
+    },
+    {
+      "baseline": "energy_only",
+      "window_count": 3,
+      "mean_weekly_delta_aud": 78.62357605208713,
+      "median_weekly_delta_aud": -9.255533237462563,
+      "minimum_weekly_delta_aud": -27.240073461362044,
+      "maximum_weekly_delta_aud": 272.366334855086,
+      "positive_windows": 1,
+      "total_weekly_mean_delta_aud": 235.87072815626138
+    },
+    {
+      "baseline": "fixed_mark",
+      "window_count": 3,
+      "mean_weekly_delta_aud": 108.40084513717659,
+      "median_weekly_delta_aud": 183.83023411523027,
+      "minimum_weekly_delta_aud": -61.715302726312075,
+      "maximum_weekly_delta_aud": 203.08760402261154,
+      "positive_windows": 2,
+      "total_weekly_mean_delta_aud": 325.20253541152977
+    }
+  ],
+  "conclusion_scope": "Descriptive disjoint historical validation; no universal winner or learned improvement"
+}
+                    window      baseline  delta_value_aud  delta_worst_daily_incremental_aud  delta_daily_cvar_loss_75_aud
+reserve_validation_2025_01 joint_nominal        19.096975                         -13.908662                     15.231983
+reserve_validation_2025_01   energy_only       -27.240073                          -2.987598                     12.002156
+reserve_validation_2025_01    fixed_mark       -61.715303                         -10.616934                     19.541823
+reserve_validation_2025_04 joint_nominal        77.194955                           0.039171                     13.423057
+reserve_validation_2025_04   energy_only        -9.255533                          30.870845                     -2.141332
+reserve_validation_2025_04    fixed_mark       183.830234                          14.021869                    -15.626422
+reserve_validation_2025_07 joint_nominal      -212.969911                          -3.268744                      7.653120
+reserve_validation_2025_07   energy_only       272.366335                          17.974378                    -17.173809
+reserve_validation_2025_07    fixed_mark       203.087604                           4.701013                     -3.437585

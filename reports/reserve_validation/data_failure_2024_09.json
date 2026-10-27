@@ -1,0 +1,48 @@
+{
+  "window": "reserve_validation_2024_09",
+  "status": "data_unavailable",
+  "expected_rows": 8064,
+  "missing_solar_timestamps": [
+    "2024-09-05 13:30:00+10:00",
+    "2024-09-05 13:35:00+10:00",
+    "2024-09-05 13:40:00+10:00",
+    "2024-09-05 13:45:00+10:00",
+    "2024-09-05 13:50:00+10:00",
+    "2024-09-05 13:55:00+10:00",
+    "2024-09-05 14:00:00+10:00",
+    "2024-09-05 14:05:00+10:00",
+    "2024-09-05 14:10:00+10:00"
+  ],
+  "source": {
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202409010000.zip",
+    "file": "data/raw/PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202409.zip",
+    "bytes": 21241428,
+    "sha256": "0beda530d6fb6afef33cf905fc320217898d4975df4a3ea4b8ca6dbafc9e6eaa",
+    "source_kind": "consolidated_monthly"
+  },
+  "reason": "Missing SCADA observations; no interpolation or replacement dates",
+  "alternative_official_source_attempts": [
+    {
+      "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20240905.zip",
+      "status_code": 404,
+      "bytes": 321,
+      "usable_archive": false
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202409010000.zip",
+      "file": "data/raw/PUBLIC_ARCHIVE_DISPATCHPRICE_202409.zip",
+      "bytes": 2200223,
+      "sha256": "3ad101a82181c4394a08cecd532003423129b6bb3a182c2a9e32b3356cafb313",
+      "source_kind": "consolidated_monthly"
+    },
+    {
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202409010000.zip",
+      "file": "data/raw/PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202409.zip",
+      "bytes": 21241428,
+      "sha256": "0beda530d6fb6afef33cf905fc320217898d4975df4a3ea4b8ca6dbafc9e6eaa",
+      "source_kind": "consolidated_monthly"
+    }
+  ]
+}

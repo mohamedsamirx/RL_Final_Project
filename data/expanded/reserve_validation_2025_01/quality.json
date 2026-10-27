@@ -1,0 +1,11 @@
+{
+  "rows": 8064,
+  "first": "2024-12-30 00:05:00+10:00",
+  "last": "2025-01-27 00:00:00+10:00",
+  "missing_intervals": 0,
+  "duplicate_intervals": 0,
+  "interpolation": false,
+  "negative_scada_clipped": 0,
+  "config_sha256": "3fe13c52c142fa42296e90045cdd77347fe5e9d8ace49be52ed7a446bb88e169",
+  "source": "Consolidated monthly observations; no publication-vintage reconstruction"
+}

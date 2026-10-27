@@ -1,0 +1,3 @@
+Manually written audit note (not a raw traceback capture).
+
+The initial verifier run failed during market coverage validation. It found the same 8,064 UTC instants, but pandas represented the parsed CSV timezone as `UTC+10:00` and the generated expected range as `Etc/GMT-10`; `DatetimeIndex.equals` rejected the timezone-object difference. Corrected coverage validation to compare the UTC nanosecond instants with `numpy.array_equal(actual.asi8, expected.asi8)` while still checking uniqueness and exact length. The observed exception was `AssertionError: Coverage/ordering invalid: reserve_validation_2025_01`.

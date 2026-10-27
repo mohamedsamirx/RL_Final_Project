@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "logical_cells": 48,
+  "planned_cells": 64,
+  "paired_contrasts": 36,
+  "iid_window_contrasts": 9,
+  "activation_effects": 36,
+  "forecast_diagnostic_rows": 6,
+  "primary_mean_delta_aud": -38.89266023313555
+}

@@ -1,0 +1,4 @@
+window,rows,test_first,test_last,minimum_energy_price,maximum_energy_price,spike_intervals_ge1000,negative_energy_price_intervals,maximum_reserve_price,maximum_scaled_solar_mw
+reserve_validation_2025_01,8064,2025-01-20 00:05:00+10:00,2025-01-27 00:00:00+10:00,-999.99406,15592.52869,5,457,16.41002,19.951960784313723
+reserve_validation_2025_04,8064,2025-04-21 00:05:00+10:00,2025-04-28 00:00:00+10:00,-28.15766,479.7726,0,144,19.9,19.852941176470587
+reserve_validation_2025_07,8064,2025-07-21 00:05:00+10:00,2025-07-28 00:00:00+10:00,-20.9,300.99,0,77,55.5,19.705882352941178

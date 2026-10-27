@@ -1,0 +1,41 @@
+{
+  "primary_baseline": "joint_nominal",
+  "case": "mean over 3 matched IID paths within each week",
+  "planned_windows": 4,
+  "evaluated_windows": 3,
+  "source_unavailable_windows": 1,
+  "aggregation": "Equal weight to each eligible week; seeds do not add independent market weeks",
+  "comparisons": [
+    {
+      "baseline": "joint_nominal",
+      "window_count": 3,
+      "mean_weekly_delta_aud": -38.89266023313555,
+      "median_weekly_delta_aud": 19.09697512544032,
+      "minimum_weekly_delta_aud": -212.9699109040448,
+      "maximum_weekly_delta_aud": 77.19495507919783,
+      "positive_windows": 2,
+      "total_weekly_mean_delta_aud": -116.67798069940666
+    },
+    {
+      "baseline": "energy_only",
+      "window_count": 3,
+      "mean_weekly_delta_aud": 78.62357605208713,
+      "median_weekly_delta_aud": -9.255533237462563,
+      "minimum_weekly_delta_aud": -27.240073461362044,
+      "maximum_weekly_delta_aud": 272.366334855086,
+      "positive_windows": 1,
+      "total_weekly_mean_delta_aud": 235.87072815626138
+    },
+    {
+      "baseline": "fixed_mark",
+      "window_count": 3,
+      "mean_weekly_delta_aud": 108.40084513717659,
+      "median_weekly_delta_aud": 183.83023411523027,
+      "minimum_weekly_delta_aud": -61.715302726312075,
+      "maximum_weekly_delta_aud": 203.08760402261154,
+      "positive_windows": 2,
+      "total_weekly_mean_delta_aud": 325.20253541152977
+    }
+  ],
+  "conclusion_scope": "Descriptive disjoint historical validation; no universal winner or learned improvement"
+}

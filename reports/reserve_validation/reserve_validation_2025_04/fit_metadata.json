@@ -1,0 +1,9 @@
+{
+  "train_end_exclusive": 4032,
+  "feature_last_training_origin": 3960,
+  "last_training_target": 4031,
+  "test_start": 6048,
+  "terminal_aud_mwh": 97.410595,
+  "ridge_alpha": 100.0,
+  "refit_on_context_or_test": false
+}

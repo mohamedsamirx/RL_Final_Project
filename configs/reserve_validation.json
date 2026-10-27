@@ -1,0 +1,76 @@
+{
+  "region": "NSW1",
+  "duid": "NYNGAN1",
+  "solar_capacity_mw": 20.0,
+  "train_days": 14,
+  "calibration_days": 7,
+  "context_days": 7,
+  "test_days": 7,
+  "horizon": 72,
+  "ridge_alpha": 100.0,
+  "price_floor": -1000.0,
+  "price_cap": 20300.0,
+  "reserve_limit_mw": 4.0,
+  "activation_probability": 0.010416666666666666,
+  "activation_seeds": [
+    1701,
+    1702,
+    1703
+  ],
+  "battery": {
+    "power_mw": 10.0,
+    "capacity_mwh": 20.0,
+    "initial_mwh": 10.0,
+    "eta_charge": 0.95,
+    "eta_discharge": 0.95,
+    "degradation_aud_mwh": 1.0,
+    "connection_mw": 15.0,
+    "reserve_duration_h": 0.08333333333333333
+  },
+  "protocol_version": 1,
+  "activation_seed_salt": 20261026,
+  "methods": [
+    "energy_only",
+    "joint_nominal",
+    "q_persistence",
+    "fixed_mark"
+  ],
+  "primary_contrast": "q_persistence-minus-joint_nominal; equal-weight mean of three IID path values within each window, then equal-weight window mean",
+  "secondary_contrasts": [
+    "q_persistence-minus-energy_only",
+    "q_persistence-minus-fixed_mark"
+  ],
+  "selection": "No tuning, candidate selection or model refit after training; all specified cells retained",
+  "date_rule": "First Monday on/after day20 in September2024,January2025,April2025,July2025; 21 prior training/context days",
+  "scope": "Retrospective disjoint historical windows, source archival exposure disclosed. Synthetic activation, conditional accepted R6 capacity. Not prospective or publicly preregistered.",
+  "windows": [
+    {
+      "name": "reserve_validation_2024_09",
+      "start": "2024-09-02",
+      "days": 28,
+      "test_start": "2024-09-23 00:05:00+10:00",
+      "test_end": "2024-09-30 00:00:00+10:00"
+    },
+    {
+      "name": "reserve_validation_2025_01",
+      "start": "2024-12-30",
+      "days": 28,
+      "test_start": "2025-01-20 00:05:00+10:00",
+      "test_end": "2025-01-27 00:00:00+10:00"
+    },
+    {
+      "name": "reserve_validation_2025_04",
+      "start": "2025-03-31",
+      "days": 28,
+      "test_start": "2025-04-21 00:05:00+10:00",
+      "test_end": "2025-04-28 00:00:00+10:00"
+    },
+    {
+      "name": "reserve_validation_2025_07",
+      "start": "2025-06-30",
+      "days": 28,
+      "test_start": "2025-07-21 00:05:00+10:00",
+      "test_end": "2025-07-28 00:00:00+10:00"
+    }
+  ]
+}
