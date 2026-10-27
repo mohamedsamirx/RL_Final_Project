@@ -1,0 +1,9 @@
+FAILED: name 'verify_fqi' is not defined
+Traceback (most recent call last):
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_expert_selector.py", line 626, in <module>
+    main()
+    ~~~~^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_expert_selector.py", line 583, in main
+    verify_fqi(config, block_data, counters)
+    ^^^^^^^^^^
+NameError: name 'verify_fqi' is not defined. Did you mean: 'verify_gate'?

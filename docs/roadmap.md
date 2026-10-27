@@ -424,6 +424,30 @@ replacement. Retain persistence as a baseline, not the chosen final method.
 
 | ID | Priority | Status | Next question |
 |---|---|---|---|
-| 37 | Next science | Proposed, not implemented | Can a state-aware causal allocation rule select among the competing energy/reserve forecasts or policy actions without paying excessive energy opportunity cost? Develop on observed weeks, lock training/validation choices, and evaluate on a new untouched block. |
+| 37 | P1 | Complete: first fitted-Q selector development | 24-update SOC-aware FQI improves on the training-selected constant and paired no-SOC controls, but median value is 19.55 AUD below original joint on reused July validation; the prespecified gate fails and August remains unacquired. |
 
 Course/poster and customers remain deferred. No learning breakthrough is claimed.
+
+
+## State-aware RL prototype — 2026-10-27
+
+[Full development report](../reports/expert_selector/README.md). Meta-training
+uses the observed January/February/April/June 2025 weeks; July is explicitly
+reused development validation. Nine fixed models compare FQI24, myopic1 and
+no-SOC FQI24 across three forest seeds. All use the same four feasible experts
+and matched activation paths. This is model-based batch RL, not a new price
+forecast or a model-free live-market agent.
+
+Median FQI value 25,477.29 AUD versus 25,283.86 for the training-selected
+persistence constant and 25,496.83 for original joint. Median paired advantages:
++27.93 over no-SOC, +4.46 over myopic, the latter with strong seed variation.
+Empirical daily CVaR loss is lower for FQI than original joint in this week,
+but the fixed return gate fails. No best seed was promoted and no August test
+signals were acquired. Known component ideas are acknowledged in the review.
+
+| ID | Priority | Status | Next scientific question |
+|---|---|---|---|
+| 38 | Next science | Proposed, not implemented | Does learning centered expert advantages separately from shared continuation improve choice stability? Inspect prediction versus action-gap error, acknowledge dueling/advantage-learning prior art, and use a separate frozen experiment before any test acquisition. |
+
+Original numerical sources/selectors and prior results are preserved. Course
+poster and customer work remain deferred.

@@ -1,0 +1,38 @@
+{
+  "validation_role": "Previously observed July reused for development; not a fresh test",
+  "best_training_constant": "q_persistence",
+  "criteria": {
+    "median_fqi_exceeds_every_fixed": false,
+    "median_paired_minus_myopic_positive": true,
+    "median_paired_minus_no_soc_positive": true,
+    "at_least_two_seeds_exceed_train_constant": true,
+    "median_daily_cvar_no_worse_than_train_constant": true
+  },
+  "promote": false,
+  "median_fqi_iid_value_aud": 25477.287255052343,
+  "fixed_expert_iid_values_aud": {
+    "energy_only": 25011.497164345452,
+    "fixed_mark": 25080.77589517792,
+    "joint_nominal": 25496.833410104577,
+    "q_persistence": 25283.863499200535
+  },
+  "paired_fqi_minus_myopic_aud": {
+    "42": -120.61528278680998,
+    "43": 4.4579800299216,
+    "44": 161.10594438013504
+  },
+  "paired_fqi_minus_no_soc_aud": {
+    "42": 27.92661284095084,
+    "43": 6.8129565233357425,
+    "44": 100.4709106033115
+  },
+  "fresh_test_acquired": false,
+  "fresh_window": {
+    "name": "expert_selector_august_2025",
+    "start": "2025-08-04",
+    "days": 28,
+    "test_start": "2025-08-25 00:05:00+10:00",
+    "test_end": "2025-09-01 00:00:00+10:00",
+    "acquisition": "Only after validation promotion criteria pass"
+  }
+}

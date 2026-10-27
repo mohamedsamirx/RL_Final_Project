@@ -1,0 +1,10 @@
+{
+  "status": "development_failed_gate_fresh_unacquired",
+  "new_validation_runs": 36,
+  "new_validation_intervals": 72576,
+  "existing_fixed_logical_cells": 16,
+  "new_training_baseline_runs": 6,
+  "new_training_baseline_intervals": 12096,
+  "conditional_test_acquired": false,
+  "validation_unique_solves": 5515
+}

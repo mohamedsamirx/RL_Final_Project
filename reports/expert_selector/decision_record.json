@@ -1,0 +1,8 @@
+{
+  "recorded_at_utc": "2026-10-27T23:19:54.946671+00:00",
+  "role": "Post-run audit/decision record; not an original validation timestamp",
+  "decision_sha256": "c320f627fb5c11e48cf4c60648e7176e74a393bde9d71ebefc485116c1371d13",
+  "model_lock_sha256": "1720328e132bd16cfc831fff492743afdc6f7568a9c8162a76c50659be16ba6e",
+  "promotion": false,
+  "conditional_market_file_present": false
+}

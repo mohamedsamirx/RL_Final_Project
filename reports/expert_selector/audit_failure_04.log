@@ -1,0 +1,11 @@
+FAILED: Aggregate training baseline numeric values differ from block records
+Traceback (most recent call last):
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_expert_selector.py", line 626, in <module>
+    main()
+    ~~~~^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_expert_selector.py", line 581, in main
+    close(aggregate_scores[numeric_columns].to_numpy(), recorded_scores[numeric_columns].to_numpy(), "Aggregate training baseline numeric values differ from block records", atol=5e-7, rtol=1e-10)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_expert_selector.py", line 36, in close
+    raise AssertionError(message)
+AssertionError: Aggregate training baseline numeric values differ from block records

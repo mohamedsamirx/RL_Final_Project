@@ -237,3 +237,28 @@ that must beat these simple controls after separate development and locked testi
 No adaptive selector, final winning method or novel algorithm was implemented in
 this milestone. The useful contribution remains a transparent mechanism/validation
 study with explicit market-fidelity and sample-size limits.
+
+
+## State-aware fitted-Q development (2026-10-27)
+
+A [model-based batch RL selector](../../reports/expert_selector/README.md) is now
+implemented over the four fixed energy/reserve controllers. Counterfactual
+training has 6,957 SOC states and distinct call/no-call successor branches.
+The 24-update learner, identical one-update myopic control and no-SOC ablation
+use three forest seeds, with all labels preceding reused July development
+validation. This is an executed RL contribution, not evidence of a new algorithm
+or independent test superiority.
+
+FQI's median IID value is 25,477.29 AUD, +193.42 over the training-selected
+constant but −19.55 versus original joint. The median paired state contribution
+is +27.93; the median continuation contribution is only +4.46 and seed-sensitive.
+Observed daily downside improves versus original joint, but the return criterion
+was not changed after outcomes: promotion fails, and the conditional August
+holdout remains unacquired. The entire development result and all seeds are
+retained.
+
+A post-outcome score diagnostic motivates examining centered expert advantages,
+with established dueling/advantage-function prior art explicitly acknowledged.
+No such refinement was trained here. The next paper-method question is whether
+that controlled refinement can stabilize useful action rankings, followed by
+a new fixed evaluation if development supports it.

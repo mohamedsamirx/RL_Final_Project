@@ -7,7 +7,8 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
-- [Latest science: locked disjoint-date reserve validation](reports/reserve_validation/README.md)
+- [Latest science: state-aware fitted-Q expert selector](reports/expert_selector/README.md)
+- [Previous: locked disjoint-date reserve validation](reports/reserve_validation/README.md)
 - [Previous: spike forecast-channel forensics and simple correction](reports/spike_forensics/README.md)
 - [Causal reserve-price persistence control](reports/reserve_persistence_control/README.md)
 - [Previous: held-out inventory-value / reserve-filter experiment](reports/inventory_value/README.md)
