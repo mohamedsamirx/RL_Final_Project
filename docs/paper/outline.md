@@ -170,3 +170,22 @@ with established dueling/advantage-function prior art explicitly acknowledged.
 No such refinement was trained here. The next paper-method question is whether
 that controlled refinement can stabilize useful action rankings, followed by
 a new fixed evaluation if development supports it.
+
+
+## Value/advantage refinement result (2026-10-27)
+
+The [controlled refinement](../../reports/advantage_selector/README.md) is complete
+with unchanged data and 64 total trees per model: 32 common/32 advantage versus
+two 32-tree absolute regressors, plus sequential and SOC ablations. It improves
+common-state seed agreement and narrows the observed return seed range, but
+median value 25,431.04 is below old FQI 25,477.29 and original joint 25,496.83.
+The paired median versus old FQI is −41.94 AUD. The same-target first-update
+action-gap fit error also worsens, and old FQI retains the better observed
+downside score. Stability alone does not establish a better bidding policy.
+
+The prespecified gate fails on both primary value conditions; no winning seed or
+new utility objective was selected, and August remains unacquired. This is
+repeated July development evidence, not independent validation. The next
+scientific step is to measure the action library's distinct, valuable choices
+and common forecast constraints. No new library, diagnostic oracle or additional
+learner was executed here. Established value/advantage prior art is acknowledged.

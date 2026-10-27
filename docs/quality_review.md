@@ -246,3 +246,14 @@ in all three paired development seeds, while continuation gains are seed-sensiti
 Downside improvement is descriptive and does not change selection after outcomes.
 See [the interpretation review](../reports/expert_selector/interpretation_review.md)
 for all 11 fallacy checks, exact audit-development failure notes and scope limits.
+
+## Value/advantage refinement — 2026-10-27
+
+A fixed-budget test reuses prior data and compares 32+32 value/advantage trees,
+an absolute-split control and myopic/no-SOC ablations. Separate audit independently
+refits 216 update models and checks 96,768 replay intervals and 5,974 planning bounds.
+118 tests pass. Seed agreement improves but primary value falls (paired median
+−41.94 AUD versus old FQI), so the seven-condition gate fails and August remains
+unacquired. All outcomes, controls and actual audit failure are retained. See the
+[interpretation review](../reports/advantage_selector/interpretation_review.md)
+for 11 fallacy checks and the numerical roundoff bound.

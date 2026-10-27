@@ -1,0 +1,9 @@
+{
+  "role": "Training-only descriptive diagnostics, not independent value or episode regret",
+  "target": "Identical first Bellman update for all compared first-step models",
+  "weights": "Original inverse origin probabilities; conditional normalization within each state subset",
+  "control_equality_tolerance": 1e-07,
+  "states": 6957,
+  "distinct_control_states": 1237,
+  "boundary": "Later methods use different bootstrapped targets. Common-state agreement does not establish better closed-loop performance."
+}

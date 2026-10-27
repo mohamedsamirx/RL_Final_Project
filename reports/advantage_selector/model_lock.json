@@ -1,0 +1,29 @@
+{
+  "frozen_at_utc": "2026-10-27T23:33:04Z",
+  "model_hashes": {
+    "reports/advantage_selector/models/absolute_split_42.joblib": "97aa005e08963c3e668cba66a9c77134802c2c333151f3e7d66c60e1504e4c01",
+    "reports/advantage_selector/models/absolute_split_42_trace.csv": "5ade7ff1582026c840fe9aee5704054d7c136ff0e25daefd73f331bdb9da04b1",
+    "reports/advantage_selector/models/absolute_split_43.joblib": "6a19361d84c0ccbd7c54e9c9614fb636dc5bc907dac8f3e4b2c58d839fec1920",
+    "reports/advantage_selector/models/absolute_split_43_trace.csv": "f543321c735dfabd859d100d3e950b189d2818890787e7e44b45d8f1b37c5079",
+    "reports/advantage_selector/models/absolute_split_44.joblib": "37e54f6577a04ba7ecc5a364138abff712c47e0802f338efe160a70607a30f9b",
+    "reports/advantage_selector/models/absolute_split_44_trace.csv": "4a3b677cb848edf551ad35074545dfd86601db6d3d585bde8c26ce9d24de6e07",
+    "reports/advantage_selector/models/absolute_split_first_42.joblib": "e83b528606cd2492c26fe53f720dfe72ae251bcc677bd638938a9c9adfd36e82",
+    "reports/advantage_selector/models/absolute_split_first_43.joblib": "9d348716fa5f9d4e8de297601ca48935ad1e401846ca77c72fb85700aa7aa383",
+    "reports/advantage_selector/models/absolute_split_first_44.joblib": "75aa9de81fc3709fb39bf05717a2b79f04b749e20d14daca79ec1c5067121dfd",
+    "reports/advantage_selector/models/adv_fqi_42.joblib": "e9f1e03f844f443e6d7ef9158ca2a718156f93d2db9ebfa8da8cd516ddffd2e8",
+    "reports/advantage_selector/models/adv_fqi_42_trace.csv": "9f310934473e4ebe49f869052c5c37ce6bb4ba1b9cc82e8aa789aea6c9a9c7df",
+    "reports/advantage_selector/models/adv_fqi_43.joblib": "7c5357a0bc679682147307889bfa625c00843441336e5bc1998da3db000ec49c",
+    "reports/advantage_selector/models/adv_fqi_43_trace.csv": "32fecdee1f1891c24ea3ff2ce4e76743cda5124358ebd31e03321d886b3c48df",
+    "reports/advantage_selector/models/adv_fqi_44.joblib": "07026fdd1252cdb296462cecea3483143e17ebdd54cb6e93e3daddc61bbaa698",
+    "reports/advantage_selector/models/adv_fqi_44_trace.csv": "7322f43107c58f7fe94040f2148abb3e7917c9addb734b62a562ca9391cca332",
+    "reports/advantage_selector/models/adv_myopic_42.joblib": "678ab39dc29bba9f9665993d7b6de7ea4b381aa1f009a8f93f6011bddd23fea0",
+    "reports/advantage_selector/models/adv_myopic_43.joblib": "521787e7724de6982172f9dbaa8d1e0bd78a2e093422eafc464b4c9c91137aa0",
+    "reports/advantage_selector/models/adv_myopic_44.joblib": "f3172a7676e838c60c88f4b4c6ca9ce02693e5f590c4d729284a658df1871fd2",
+    "reports/advantage_selector/models/adv_no_soc_42.joblib": "6c9fde006801e7220988d5066dfb606df3ced6b067bffa3c169a03e2ff20b7ea",
+    "reports/advantage_selector/models/adv_no_soc_42_trace.csv": "79882b2bc9c4eb6f033f22805c08cce5c4db299c76331a42ed963854bca8b2c2",
+    "reports/advantage_selector/models/adv_no_soc_43.joblib": "34694e35f418e48a423884b68d9829636e450676eaaf44dd7d87e8474dd4d5f2",
+    "reports/advantage_selector/models/adv_no_soc_43_trace.csv": "844abda7bd1f10bc599241932c76e4b04fea390302e0751cc715e4c16eb68d5c",
+    "reports/advantage_selector/models/adv_no_soc_44.joblib": "89d2cd1851fc2e470317b68d5434459b07b91c1108eaf5278f50fc7be9417536",
+    "reports/advantage_selector/models/adv_no_soc_44_trace.csv": "d2b5b04110703666452338b636609bdc7d647f68472bc0b6212fd7c8ae2cf796"
+  }
+}

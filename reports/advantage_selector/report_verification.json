@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "case_contrasts": 96,
+  "paired_seed_contrasts": 24,
+  "median_contrasts": 8,
+  "family_summaries": 5,
+  "shared_target_rows": 18,
+  "agreement_rows": 30,
+  "promotion": false
+}

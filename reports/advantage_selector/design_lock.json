@@ -1,0 +1,144 @@
+{
+  "frozen_at_utc": "2026-10-27T23:30:27.327983+00:00",
+  "config_sha256": "5c7df6fd6b2e94d38574dce1709802312fec539965c7aef82f591797d8e5ca21",
+  "protocol_sha256": "5953c02414e5c9aeeaa2458ca213f3bd674ff57bd5acc69bdf4fbdf389c8a540",
+  "source_dataset_sha256": "a14c0a7d38b691c44a878752237d5a0411f4fde8151df83cae4f894a718f5923",
+  "source_model_lock_sha256": "1720328e132bd16cfc831fff492743afdc6f7568a9c8162a76c50659be16ba6e",
+  "processed_exposure": [
+    {
+      "path": "data/expanded/april/market.csv",
+      "first": "2026-04-01 00:05:00+10:00",
+      "last": "2026-04-29 00:00:00+10:00",
+      "sha256": "82c17ff92f7db2a49b5ec994717dc0f990027f5b11cd84edf3d3973ec32d6412"
+    },
+    {
+      "path": "data/expanded/august/market.csv",
+      "first": "2026-07-11 00:05:00+10:00",
+      "last": "2026-09-01 00:00:00+10:00",
+      "sha256": "82a99e23d70a2dadce9581554a21d96b5fff3036dba176df9c9fdac62213e2e0"
+    },
+    {
+      "path": "data/expanded/december_confirmatory/market.csv",
+      "first": "2025-11-27 00:05:00+10:00",
+      "last": "2026-01-01 00:00:00+10:00",
+      "sha256": "fe8cd1e0026d81bea1a027310368ba3cd1019b5537aa90b401e3e4deeb633f97"
+    },
+    {
+      "path": "data/expanded/december_stress/market.csv",
+      "first": "2025-11-20 00:05:00+10:00",
+      "last": "2025-12-25 00:00:00+10:00",
+      "sha256": "170df03e3f04a0f670bead028decfc1af08faa6a98cb8c42b0c1d797b7b52a51"
+    },
+    {
+      "path": "data/expanded/february/market.csv",
+      "first": "2026-01-11 00:05:00+10:00",
+      "last": "2026-03-01 00:00:00+10:00",
+      "sha256": "fb4ba9585af00cb50ccbaa527da55a3151a776a23034c0cbe6248e63c33b3811"
+    },
+    {
+      "path": "data/expanded/inventory_february_2025/market.csv",
+      "first": "2025-01-27 00:05:00+10:00",
+      "last": "2025-02-24 00:00:00+10:00",
+      "sha256": "9ed1bf52f35af2b8867cba7b51167f2c5f60855fd675d711671ac792b223fafc"
+    },
+    {
+      "path": "data/expanded/inventory_june_2025/market.csv",
+      "first": "2025-06-02 00:05:00+10:00",
+      "last": "2025-06-30 00:00:00+10:00",
+      "sha256": "2ff604de6fa5eb1a127ac7bcaa9a57df6a19342dfd2025e8800a3c0ebee01745"
+    },
+    {
+      "path": "data/expanded/january/market.csv",
+      "first": "2026-01-01 00:05:00+10:00",
+      "last": "2026-01-29 00:00:00+10:00",
+      "sha256": "fb78c597da8a1e0e3c46082ae5b68ed2460c7cd9f405ca43304a51af93a1457a"
+    },
+    {
+      "path": "data/expanded/july/market.csv",
+      "first": "2026-07-01 00:05:00+10:00",
+      "last": "2026-07-29 00:00:00+10:00",
+      "sha256": "6317588405f65ebc73c2c2e15954611a65b25ba8944e668284004f20ef87535c"
+    },
+    {
+      "path": "data/expanded/june_calibration/market.csv",
+      "first": "2026-05-04 00:05:00+10:00",
+      "last": "2026-06-15 00:00:00+10:00",
+      "sha256": "7e14bcd2ecd49dc774a58bc6e56114dfb0c0f3813b7228980cb66300c541a8e7"
+    },
+    {
+      "path": "data/expanded/june_dfl_calendar/market.csv",
+      "first": "2026-05-18 00:05:00+10:00",
+      "last": "2026-06-29 00:00:00+10:00",
+      "sha256": "0f34f5289de8f122c07d92ece90538eaac1c3057270ee5abdbbf5f2780b55641"
+    },
+    {
+      "path": "data/expanded/march_confirmatory/market.csv",
+      "first": "2026-02-15 00:05:00+10:00",
+      "last": "2026-03-29 00:00:00+10:00",
+      "sha256": "60c85519030097a5e15bb63601ea36ccf45d14ed7b542eeea311c9aebdf5e7ae"
+    },
+    {
+      "path": "data/expanded/march_dfl_calendar/market.csv",
+      "first": "2026-02-01 00:05:00+10:00",
+      "last": "2026-03-15 00:00:00+10:00",
+      "sha256": "d72a54f7a57dd7fee1a48d417acb44d09657e90a0810a7b5335a987e54b25336"
+    },
+    {
+      "path": "data/expanded/may_uncertainty/market.csv",
+      "first": "2026-04-03 00:05:00+10:00",
+      "last": "2026-05-15 00:00:00+10:00",
+      "sha256": "6b77d490757b9f841efb534d19222fe10ca72ca00ea910cd7599062d8a1be7ef"
+    },
+    {
+      "path": "data/expanded/november_dfl_stress/market.csv",
+      "first": "2025-10-28 00:05:00+10:00",
+      "last": "2025-12-02 00:00:00+10:00",
+      "sha256": "6107eaddab217c2521c8090c43b415f0779be49d9144377ce1d0b606a76cb981"
+    },
+    {
+      "path": "data/expanded/october_fcas_fresh/market.csv",
+      "first": "2025-09-03 00:05:00+10:00",
+      "last": "2025-10-15 00:00:00+10:00",
+      "sha256": "941dcde53c41b1e4f07db26e353b2a2af17352245ab9602b65b56cc777f6bdd5"
+    },
+    {
+      "path": "data/expanded/october_recent/market.csv",
+      "first": "2026-09-17 00:05:00+10:00",
+      "last": "2026-10-22 00:00:00+10:00",
+      "sha256": "7bb9bd40f1014e76e43b7adc7255cbda44776290818cf10c093c993000905e0a"
+    },
+    {
+      "path": "data/expanded/reserve_validation_2025_01/market.csv",
+      "first": "2024-12-30 00:05:00+10:00",
+      "last": "2025-01-27 00:00:00+10:00",
+      "sha256": "1c9b586b686705bc33b1effb70177e0bf01a07b26307bc4f4f7c29eb54576463"
+    },
+    {
+      "path": "data/expanded/reserve_validation_2025_04/market.csv",
+      "first": "2025-03-31 00:05:00+10:00",
+      "last": "2025-04-28 00:00:00+10:00",
+      "sha256": "30242be19db5aea8a5e673d36e6fcc4b8e50327c61fc1d753234747a50c0a1cd"
+    },
+    {
+      "path": "data/expanded/reserve_validation_2025_07/market.csv",
+      "first": "2025-06-30 00:05:00+10:00",
+      "last": "2025-07-28 00:00:00+10:00",
+      "sha256": "6a9f39105378772278c2bec7a7952ae2e8d1cd20ce81130f0caa830f4875cfda"
+    },
+    {
+      "path": "data/expanded/september_uncertainty/market.csv",
+      "first": "2026-08-04 00:05:00+10:00",
+      "last": "2026-09-15 00:00:00+10:00",
+      "sha256": "44918f79eb7d0ed310b3ef8113a2968bd9954bb8d09cbf00f7e5dde324162b05"
+    },
+    {
+      "path": "data/processed/market.csv",
+      "first": "2026-10-01 00:05:00+10:00",
+      "last": "2026-10-15 00:00:00+10:00",
+      "sha256": "8dbc1d0f2e7ff6e763e1ae90499f36eda1d4003086ef92427f54263b82bdb89c"
+    }
+  ],
+  "conditional_test_acquired": false,
+  "conditional_test_timestamp_exclusion": "Inherited and verified from expert_selector design lock; all22source market hashes unchanged",
+  "scope": "Second July development use; no independent heldout claim"
+}

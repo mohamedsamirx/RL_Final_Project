@@ -447,7 +447,26 @@ signals were acquired. Known component ideas are acknowledged in the review.
 
 | ID | Priority | Status | Next scientific question |
 |---|---|---|---|
-| 38 | Next science | Proposed, not implemented | Does learning centered expert advantages separately from shared continuation improve choice stability? Inspect prediction versus action-gap error, acknowledge dueling/advantage-learning prior art, and use a separate frozen experiment before any test acquisition. |
+| 38 | P1 | Complete: controlled value/advantage refinement | Same data, 32+32-tree streams and absolute-split budget control. Seed agreement improves, but paired median value is −41.94 AUD versus old FQI; both primary value conditions fail and August remains unopened. |
 
 Original numerical sources/selectors and prior results are preserved. Course
 poster and customer work remain deferred.
+
+
+## Controlled value/advantage refinement — 2026-10-27
+
+[Full report](../reports/advantage_selector/README.md). No new teacher data or
+market signals: all existing transitions, observations, requests and experts are
+fixed. A 32-tree common-value forest plus a 32-tree advantage forest is compared
+with a two-by-32 absolute-Q average, its own myopic/no-SOC controls and old FQI.
+All 48 new replays and all seeds are retained.
+
+Advantage FQI median value 25,431.04 versus old FQI 25,477.29 and original
+joint 25,496.83 AUD. The paired median versus old FQI is −41.94; subtracting
+marginal medians gives −46.25. Return seed range narrows 249.85→158.98, but
+shared first-update gap fit error and observed downside are worse than old FQI.
+The seven-condition gate fails; the conditional August test remains unacquired.
+
+| ID | Priority | Status | Next question |
+|---|---|---|---|
+| 39 | Next science | Proposed, not implemented | Quantify decision/action-library coverage and the value of distinct alternatives at important states, including common energy-forecast limitations, before another learner change. Any oracle is a diagnostic, not a deployable controller or an automatic upper bound. |

@@ -1,0 +1,7 @@
+model                 scope
+absolute_split_first  all                  1705.421979
+                      distinct_controls    8383.787518
+adv_myopic            all                  2130.533338
+                      distinct_controls    9244.931839
+old_myopic            all                  1762.527318
+                      distinct_controls    8686.205645
