@@ -1,0 +1,8 @@
+{
+  "role": "Post-outcome description of saved model predictions, not target error or a new selector",
+  "weights": "Original inverse origin inclusion probabilities; variances centered across states",
+  "distinct_first_control_threshold": 1e-07,
+  "distinct_state_count": 1237,
+  "total_states": 6957,
+  "boundary": "Common predicted variation is not evidence of the unique cause of policy error; no new method fitted"
+}

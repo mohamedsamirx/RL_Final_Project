@@ -1,0 +1,5 @@
+window,rare_origins,sampled_rare_origins,states,sampled_origins,teacher_queries,teacher_transitions,unique_solves,new_training_baseline_runs
+reserve_validation_2025_01,5,5,1530,170,6120,12240,4590,0
+inventory_february_2025,0,0,1710,190,6840,13680,7444,3
+reserve_validation_2025_04,0,0,1449,161,5796,11592,4347,0
+inventory_june_2025,64,64,2268,252,9072,18144,8913,3

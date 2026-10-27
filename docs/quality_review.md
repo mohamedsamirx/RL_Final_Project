@@ -233,3 +233,16 @@ all three weekly empirical downside scores are worse for persistence. This is
 retained as a failure to confirm a general replacement. See the
 [interpretation review](../reports/reserve_validation/interpretation_review.md)
 for the 11-item fallacy scan, audit-development notes and scoped self-review.
+
+## Fitted-Q expert selection — 2026-10-27
+
+The first state-aware RL prototype is executed. Separate audit checks 6,957 training
+states / 55,656 branch outcomes, 144 independently refitted Bellman updates,
+72,576 new development replay intervals and 30,809 original solver certificates.
+The full suite has 112 passing tests. A separate report audit verifies paired
+contrasts and medians. All seeds are retained; the median is 19.55 AUD below
+original joint, so the fixed gate fails and August remains unacquired. SOC helps
+in all three paired development seeds, while continuation gains are seed-sensitive.
+Downside improvement is descriptive and does not change selection after outcomes.
+See [the interpretation review](../reports/expert_selector/interpretation_review.md)
+for all 11 fallacy checks, exact audit-development failure notes and scope limits.

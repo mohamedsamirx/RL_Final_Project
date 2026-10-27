@@ -1,0 +1,11 @@
+FAILED: Aggregate training baseline table differs from block records
+Traceback (most recent call last):
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_expert_selector.py", line 622, in <module>
+    main()
+    ~~~~^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_expert_selector.py", line 577, in main
+    require(aggregate_scores.equals(recorded_scores), "Aggregate training baseline table differs from block records")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_expert_selector.py", line 31, in require
+    raise AssertionError(message)
+AssertionError: Aggregate training baseline table differs from block records

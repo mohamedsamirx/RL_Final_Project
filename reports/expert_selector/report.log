@@ -1,0 +1,65 @@
+{
+  "role": "Previously observed July development validation; not independent generalization",
+  "best_training_constant": "q_persistence",
+  "promotion": false,
+  "median_iid_values_aud": {
+    "fqi": 25477.287255052343,
+    "myopic": 25472.82927502242,
+    "no_soc": 25470.474298529007
+  },
+  "fixed_iid_values_aud": {
+    "energy_only": 25011.49716434545,
+    "joint_nominal": 25496.833410104577,
+    "q_persistence": 25283.863499200535,
+    "fixed_mark": 25080.77589517792
+  },
+  "paired_contrasts": [
+    {
+      "reference": "energy_only",
+      "median_paired_delta_aud": 465.79009070689307,
+      "minimum_paired_delta_aud": 366.26543341842626,
+      "maximum_paired_delta_aud": 616.1170293631536,
+      "positive_seeds": 3
+    },
+    {
+      "reference": "joint_nominal",
+      "median_paired_delta_aud": -19.546155052236525,
+      "minimum_paired_delta_aud": -119.07081234070331,
+      "maximum_paired_delta_aud": 130.7807836040241,
+      "positive_seeds": 1
+    },
+    {
+      "reference": "q_persistence",
+      "median_paired_delta_aud": 193.42375585180585,
+      "minimum_paired_delta_aud": 93.89909856333907,
+      "maximum_paired_delta_aud": 343.7506945080665,
+      "positive_seeds": 3
+    },
+    {
+      "reference": "fixed_mark",
+      "median_paired_delta_aud": 396.5113598744186,
+      "minimum_paired_delta_aud": 296.98670258595183,
+      "maximum_paired_delta_aud": 546.8382985306793,
+      "positive_seeds": 3
+    },
+    {
+      "reference": "myopic",
+      "median_paired_delta_aud": 4.457980029920388,
+      "minimum_paired_delta_aud": -120.61528278680998,
+      "maximum_paired_delta_aud": 161.10594438013382,
+      "positive_seeds": 2
+    },
+    {
+      "reference": "no_soc",
+      "median_paired_delta_aud": 27.926612840948412,
+      "minimum_paired_delta_aud": 6.812956523333317,
+      "maximum_paired_delta_aud": 100.4709106033115,
+      "positive_seeds": 3
+    }
+  ],
+  "training_states": 6957,
+  "training_branch_transitions": 55656,
+  "training_solves": 25294,
+  "validation_solves": 5515,
+  "fresh_test_acquired": false
+}

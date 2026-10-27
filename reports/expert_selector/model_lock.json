@@ -1,0 +1,25 @@
+{
+  "frozen_at_utc": "2026-10-27T11:22:34Z",
+  "dataset_sha256": "a14c0a7d38b691c44a878752237d5a0411f4fde8151df83cae4f894a718f5923",
+  "best_constant_sha256": "71f96772e1aba243151138d83ca11554f344f55ab99266d8f3786cd9cc0b7361",
+  "model_hashes": {
+    "reports/expert_selector/models/fqi_42.joblib": "f3abdc9ddbaedcdafb9ac87742ec7f4ebd0d83ad21adbe2b9e8a2e73ea4e329d",
+    "reports/expert_selector/models/fqi_42_trace.csv": "c9207115b46baf480d3bf32bf917fb5c2b051ea09fadef20d8d997a356d4b765",
+    "reports/expert_selector/models/fqi_43.joblib": "3656264a8ef642bbe22d5877826a82470c0125d885f43ad9501a02cea987762a",
+    "reports/expert_selector/models/fqi_43_trace.csv": "14fe42660b3390fb861fb99491c1de8ad29a9ff63c7d54cf16b45f38f8f1cd63",
+    "reports/expert_selector/models/fqi_44.joblib": "63c49c78bf54c28ba8f4d135f913f94b183fd90d3fff7855b1e40cb72ec41f34",
+    "reports/expert_selector/models/fqi_44_trace.csv": "67fb54992a1473d129e9892096f6cfbb56aa265a80fc50359f0f1e57d8d49f67",
+    "reports/expert_selector/models/myopic_42.joblib": "bc70f509675ced0d78d0e6ad340370e67491f18afae9d320680c052800f5054b",
+    "reports/expert_selector/models/myopic_43.joblib": "538660a4c91c6aac97cc27eb769b015cfd37a3287819d9146713303bba3f3655",
+    "reports/expert_selector/models/myopic_44.joblib": "7e18485ef31201b52e75ea063d9148defd8bd093e248edbc03fd8546348d68cb",
+    "reports/expert_selector/models/no_soc_42.joblib": "1c4944c00ce7820dee4bf9264e360644fecaff44cb56926c28aed23a25ad1ea9",
+    "reports/expert_selector/models/no_soc_42_trace.csv": "2a28c27e9d1bf5e77ab5a32bb81be62e9e92823576e91a216d0054224fbbd43a",
+    "reports/expert_selector/models/no_soc_43.joblib": "4ee11ee8b368d710935443c1397bbc7a7e3ccdbbd7b7768ff4ca0599c65c6084",
+    "reports/expert_selector/models/no_soc_43_trace.csv": "83e569626b687fc01cd10a8f40e24bc8887823c582a2cb9a15ccf64628998c0c",
+    "reports/expert_selector/models/no_soc_44.joblib": "20cb43bbc4227e47ab4c302cd48793d129f626ff314ce83410bd4c889d86a04d",
+    "reports/expert_selector/models/no_soc_44_trace.csv": "c4a12afef527ea1712d6a2e387b2e849d21ebc41f2e73ebc4be5e36dcf1f3118",
+    "reports/expert_selector/models/probes_42.npz": "40cf72b39e574853a037797093e0a7647e111b8bdcff7ffb82f6b50cf6cb6cc9",
+    "reports/expert_selector/models/probes_43.npz": "bdf9b017845fd9d5e67859c582eedae5f7bf811b04c99196dd1b51bda60cb36c",
+    "reports/expert_selector/models/probes_44.npz": "bdd4dd30aa83e9ebbb08e1c77d4329ef79487cf39dc4a4210b59573030cfe614"
+  }
+}

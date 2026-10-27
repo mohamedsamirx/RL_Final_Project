@@ -1,0 +1,8 @@
+{
+  "states": 1530,
+  "sampled_origins": 170,
+  "teacher_queries": 6120,
+  "teacher_transitions": 12240,
+  "unique_solves": 4590,
+  "new_training_baseline_runs": 0
+}

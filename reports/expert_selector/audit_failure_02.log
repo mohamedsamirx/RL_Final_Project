@@ -1,0 +1,14 @@
+FAILED: Generated baseline cache-hit mismatch: inventory_february_2025 iid_1701
+Traceback (most recent call last):
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_expert_selector.py", line 644, in <module>
+    main()
+    ~~~~^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_expert_selector.py", line 594, in main
+    verify_training_baselines(config, block, frame, points, terminal, paths, counters, cache_state)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_expert_selector.py", line 396, in verify_training_baselines
+    require(bool(qr.cache_hit) == hit, f"Generated baseline cache-hit mismatch: {block['name']} {case}")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_expert_selector.py", line 31, in require
+    raise AssertionError(message)
+AssertionError: Generated baseline cache-hit mismatch: inventory_february_2025 iid_1701

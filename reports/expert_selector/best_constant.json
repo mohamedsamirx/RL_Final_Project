@@ -1,0 +1,10 @@
+{
+  "selected": "q_persistence",
+  "training_iid_mean_values_aud": {
+    "energy_only": 87127.4298883844,
+    "joint_nominal": 85482.10748466685,
+    "q_persistence": 87355.25123690648,
+    "fixed_mark": 87190.26933371402
+  },
+  "validation_used": false
+}
