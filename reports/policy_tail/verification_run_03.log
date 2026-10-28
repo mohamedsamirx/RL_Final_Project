@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "verifier_sha256": "6321a15ceda1ad6738398095206a47605645d68492e8680947468adcc803675a",
+  "checks": [
+    "attempt01_exact_source_snapshot_and_no_scores",
+    "frozen_input_hashes_and_scope",
+    "V5_sample_eligibility_and_all_first_proposals",
+    "complete_solver_certificates_and_V5_bank_prefix",
+    "exact_solver_cache_identity_and_first_use_sequence",
+    "all_tail_step_cash_physics_and_suffix_recursion",
+    "all_12024_current_branches_and_marked_Q24_Q12",
+    "candidate_expected_scores_and_M1_corrections",
+    "winner_sets_rank_reversals_and_state_gaps",
+    "concentration_strata_path_and_summary_tables"
+  ],
+  "counts": {
+    "states": 1503,
+    "candidate_rows": 6012,
+    "branch_rows": 12024,
+    "suffix_nodes": 16545,
+    "solver_rows": 11923,
+    "v5_solver_prefix_rows": 9088,
+    "new_tail_solver_rows": 2835,
+    "origin_offsets": 167,
+    "origin_occurrences_per_seed_path": 167
+  },
+  "solver_certificate": {
+    "rows": 11923,
+    "max_absolute_gap_aud": 0.0025744268341441057,
+    "max_relative_gap": 9.976068869079441e-07,
+    "rows_at_gap_limit": 0
+  },
+  "cache_accounting": {
+    "unique_suffixes": 16545,
+    "branch_root_memo_hits": 11039,
+    "recursive_child_memo_hits": 345,
+    "total_memo_hits": 11384,
+    "planner_cache_keys": 11923,
+    "new_solver_first_uses": 2835
+  },
+  "attempt01": {
+    "spec_sha256": "2f25223e9f203931225cdbeda1e2a3c9b85b14bf2b6e0c3f028db1c058e22133",
+    "snapshot_sources": 3,
+    "no_score_outputs": true,
+    "interrupted_during_first_solve": true
+  },
+  "key_results": {
+    "mark_tail_disjoint_states": 415,
+    "material_mark_rank_miss_states": 18,
+    "unique_offsets_with_material_miss": 2,
+    "q24_gap_old_fqi_mean_aud": 0.14948572993150408,
+    "q24_gap_advantage_mean_aud": 0.1811916305016665,
+    "q24_gap_joint_mean_aud": 0.2705061596411359,
+    "q12_q24_winner_set_disjoint_states": 21
+  },
+  "source_hashes_verified": 47,
+  "limitations": [
+    "reused July development week; hourly origins and same paths overlap",
+    "only current activation is probability-weighted; future requests follow realized historical paths",
+    "tail scores are conditional fixed-policy sensitivities, not true expected Q or a sequential upper bound",
+    "no August data, learner training, tuning, or statistical market inference"
+  ],
+  "numerical_output_sha256": {
+    "sampling.csv": "6346e4502e86e51f3bd13087c6818fffebbe221e5c1a02a985d2497c4dd97443",
+    "branch_outcomes.csv": "78bdd286bf54b98780337be702095f24d6afe1c289d8f198cd7ff06c856f3e95",
+    "candidate_comparison.csv": "d71c6865d904a8cb3facac1fa4e7cfcfaee8b572237ad32ca8450584f93a23de",
+    "state_tail_scores.csv": "a6b5d093fa7d0687abc3bd17a08ff09a08e25b5cd5570571f4ac39ba44148858",
+    "rank_reversals.csv": "547e9f8fd54c98a11a71f271d0ec16d178ae3d7eb85cffc606e5d63fe62277de",
+    "tail_steps.csv": "097f10c336d31079f59c4cfad8dcc1506826f80bd6b732fe290e14cc8d608310",
+    "solver.csv": "e67aba8f3245d2eb5a5e67f182a845d2c88b74eee23330d2030665c1ea27777b",
+    "summary.json": "ca03484857ccb42b04a2a59ebba58f118d0f99bdb96fdd4e37d9f6a174e53346",
+    "COMPLETE.json": "80b98a6d1874619ffbf426d4712545a0d4efcdc9bd6b58b9a81b9ca3cbb1c1f9",
+    "gap_concentration.csv": "6f32328b4c12ac2b1481335d95ad6c43aafbfe446cb5a0475a04ee41590400a9",
+    "strata_summary.csv": "c5b3d49681369013d88bba4a8ee1da8f5a2ca095d7f624c2a1d63ce79a3998b1",
+    "path_summary.csv": "3fe9035bb9084ebfa451f638451335168e0c63b6edc5238df7c5e037dba0ca5f"
+  }
+}

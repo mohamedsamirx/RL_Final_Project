@@ -1,0 +1,17 @@
+{
+  "status": "complete",
+  "states": 1503,
+  "candidate_first_actions": 6012,
+  "current_branch_outcomes": 12024,
+  "tail_suffix_steps": 16545,
+  "suffix_cache_entries": 16545,
+  "suffix_cache_hits": 11384,
+  "horizon24_intervals": 24,
+  "horizon12_prefix_intervals": 12,
+  "solver_rows": 11923,
+  "source_v5_solver_bank_rows": 9088,
+  "new_tail_solvers": 2835,
+  "source_hashes": 47,
+  "August_accessed": false,
+  "learner_fit": false
+}

@@ -287,3 +287,40 @@ No threshold-level spikes occur in July, so actual sampling is stride-only and
 empty extreme-price strata supply no spike evidence. SOC flatness is a measured
 residual-continuation limitation, not causal proof of the return gap. No learner
 is promoted, and the conditional August 2025 data remains unacquired.
+
+
+## Fixed-joint-MPC continuation — 2026-10-28
+
+[Report](../reports/policy_tail/README.md). The full audit independently checks
+all 1,503 retained state occurrences, 6,012 first proposals, 12,024 current
+activation branches, 16,545 suffix nodes and 11,923 solver records. Exact suffix
+reuse includes time, SOC hex, path and endpoint; 11,039 root plus 345 child
+cache hits reconcile with 11,384 producer hits. The two-hour scores contain
+24 intervals and the one-hour scores are exact prefixes of the same traces.
+All 47 input hashes and the prior 9,088-row solver prefix are preserved.
+Maximum relative solver gap is 9.97607e−7.
+
+The full suite passes 136 tests (nine new), all new scripts pass Ruff, and four
+PNG/vector-PDF pairs are visually inspected. The separate report audit
+reconstructs all 3,006 horizon/state rank comparisons and case endpoints. The
+post-outcome canonical case probe uses two origins, eight expert/origin pairs,
+384 branch-prefix rows and 192 branch-averaged prefix rows; intervals 1, 12,
+24 match the main candidate scores. It adds no optimizer queries.
+
+An initial producer attempt was interrupted during its first solve after a
+summary field mismatch was noticed; no score tables existed. Its exact
+compressed source snapshot/spec/sampling are preserved. Column names and empty
+strata handling were fixed and smoke-tested before the completed locked run.
+The verifier's initial zero-versus-missing expectation for empty strata is
+preserved as an audit-development traceback; fixing that expectation did not
+modify producer inputs, cash, or ranking outputs. Final verifier source SHA and
+output hashes are saved in verification.json. These checks are within-project
+reconstruction, not external replication.
+
+Interpretation review: current branches alone are probability-weighted; future
+requests follow saved historical paths. Scores are conditional fixed-policy
+references, not true expected Q or a weekly bound. Best sets account for ties;
+material means the prespecified AUD1 threshold. The 18 material occurrences
+are two origins. One-hour/two-hour results are reported together without
+horizon selection. No new policy is trained or promoted; no August 2025 data
+is acquired. Root documentation changes do not alter earlier numerical locks.

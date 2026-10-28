@@ -1,0 +1,17 @@
+{
+  "attempt_spec_sha256": "2f25223e9f203931225cdbeda1e2a3c9b85b14bf2b6e0c3f028db1c058e22133",
+  "sources": {
+    "scripts/run_policy_tail.py": {
+      "sha256": "b64c123a44149740ed98a09ca9c4b5dac0167e073d22881c875eb1d710116ced",
+      "snapshot_gzip": "scripts__run_policy_tail.py.gz"
+    },
+    "scripts/policy_tail_core.py": {
+      "sha256": "0f1454e37df03890bb0f21ab0da830371a609267bd09998ece46838210a7647e",
+      "snapshot_gzip": "scripts__policy_tail_core.py.gz"
+    },
+    "docs/policy_tail_protocol.md": {
+      "sha256": "1bc67724ddde517b490b8d72bc166e125dd4ac7ad4ddaf36dff4e8d20e0bc156",
+      "snapshot_gzip": "docs__policy_tail_protocol.md.gz"
+    }
+  }
+}

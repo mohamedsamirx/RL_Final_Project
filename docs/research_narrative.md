@@ -289,3 +289,22 @@ Next: evaluate first expert actions with one common short fixed-policy
 continuation to test whether inventory-sensitive values change their ranking.
 No new learning objective is justified yet. This remains one observed market
 week without threshold-level spikes; August stays unacquired.
+
+
+## Independent continuation changes the diagnostic (2026-10-28)
+
+The [fixed-policy tail study](../reports/policy_tail/README.md) follows each
+expert first action with the same joint MPC for 23 intervals. Its historical
+path-conditioned continuation distinguishes expert successor opportunities in
+875/1,503 sampled occurrences; one-step and two-hour winner sets differ in
+415. However, more-than-AUD1 ranking losses appear in only 18 occurrences at
+two unique origins. Flat frozen continuation is therefore a concrete measured
+limitation, not proof of pervasive economically important mistakes.
+
+Changing the reference also reverses the old-FQI/advantage comparison: advantage
+has smaller one-step shortfall, while old FQI has smaller one-hour and two-hour
+shortfalls. This aligns with their old weekly ordering but is not independent
+evidence. Candidate scores condition on saved future requests and share July
+origins; neither is true Q or recoverable weekly profit. Before a new ranking
+objective, repeat the label analysis on observed training blocks to measure
+recurrence and build any future labels without using July as training data.

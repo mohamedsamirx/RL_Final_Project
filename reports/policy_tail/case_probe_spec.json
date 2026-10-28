@@ -1,0 +1,13 @@
+{
+  "role": "Post-outcome descriptive trace explanation, no new simulations or model fitting",
+  "selection": "All distinct offsets with mark-best-set tail shortfall > AUD1; minimum forest seed and activation seed per offset",
+  "source_hashes": {
+    "data/expanded/reserve_validation_2025_07/market.csv": "6a9f39105378772278c2bec7a7952ae2e8d1cd20ce81130f0caa830f4875cfda",
+    "scripts/diagnose_policy_tail_cases.py": "9d37e06d440ea284da6ef8095f15e111e2d7e6b91535d3760b9fc748b10449d8",
+    "reports/policy_tail/state_tail_scores.csv": "a6b5d093fa7d0687abc3bd17a08ff09a08e25b5cd5570571f4ac39ba44148858",
+    "reports/policy_tail/branch_outcomes.csv": "78bdd286bf54b98780337be702095f24d6afe1c289d8f198cd7ff06c856f3e95",
+    "reports/policy_tail/tail_steps.csv": "097f10c336d31079f59c4cfad8dcc1506826f80bd6b732fe290e14cc8d608310",
+    "reports/policy_tail/candidate_comparison.csv": "d71c6865d904a8cb3facac1fa4e7cfcfaee8b572237ad32ca8450584f93a23de",
+    "configs/expert_selector.json": "7674d48bb3d1e0167e5233706879d477a6820af861f913c51c4fcf65b3b1e884"
+  }
+}

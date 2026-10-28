@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "role": "Post-outcome descriptive trace explanation, no new simulations or model fitting",
+  "representative_origins": 2,
+  "material_occurrences": 18,
+  "branch_prefix_rows": 384,
+  "expected_prefix_rows": 192,
+  "endpoint_scores_checked": "All four experts at intervals1,12,24",
+  "terminal_mark_aud_mwh": 96.92
+}

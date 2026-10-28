@@ -1,0 +1,32 @@
+{
+  "status": "tail_outputs_written_not_yet_independently_verified",
+  "states": 1503,
+  "sample_occurrences": 1503,
+  "first_proposals": 6012,
+  "current_branches": 12024,
+  "unique_tail_steps": 16545,
+  "suffix_cache_entries": 16545,
+  "suffix_memo_hits": 11384,
+  "planner_bank_rows": 11923,
+  "newly_solved_tail_plans": 2835,
+  "expected24_gap_mean_aud": 0.14948572993150408,
+  "expected24_gap_median_aud": 0.0,
+  "mark_best_set_shortfall24_mean_aud": 0.08005725523755725,
+  "material_rank_miss_count": 18,
+  "mark_vs_tail_winner_set_disjoint_fraction": 0.2761144377910845,
+  "tail12_vs_tail24_winner_set_disjoint_fraction": 0.013972055888223553,
+  "expected_tail_correction_span_mean_aud": 0.7520732697838106,
+  "expected12_gap_mean_aud": 0.13114393006499786,
+  "limitations": [
+    "reused July development week, overlapping hourly origins and paths",
+    "future request path is realized/conditioned, not integrated over its distribution",
+    "fixed joint_nominal continuation only; not the optimal sequential expert policy",
+    "current branch weighted by pi only; tail score is not true expected Q",
+    "no August evaluation, policy training, or statistical market inference"
+  ],
+  "source_v5_solver_bank_rows": 9088,
+  "planning_solver_rows": 11923,
+  "new_solver_rows": 2835,
+  "eligible_offsets_per_path": 167,
+  "hourly_window_overlap_intervals": 12
+}
