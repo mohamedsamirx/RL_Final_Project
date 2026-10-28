@@ -1,0 +1,22 @@
+stratum,reference,states,mean_gap_aud
+All,Old FQI,1512,0.4579771676666744
+All,Advantage on old FQI states,1512,0.35267518430956224
+All,Original joint on old FQI states,1512,0.7354357535098467
+Distinct physical,Old FQI,1033,0.6703402492855873
+Distinct physical,Advantage on old FQI states,1033,0.5162099503156417
+Distinct physical,Original joint on old FQI states,1033,1.0764558173348382
+SOC <= 1 MWh,Old FQI,144,2.3394573623955615
+SOC <= 1 MWh,Advantage on old FQI states,144,0.9027896077759503
+SOC <= 1 MWh,Original joint on old FQI states,144,5.707621786907992
+SOC >= 19 MWh,Old FQI,826,0.26272803470178374
+SOC >= 19 MWh,Advantage on old FQI states,826,0.2534661002779251
+SOC >= 19 MWh,Original joint on old FQI states,826,0.3465050173060154
+Selected reserve,Old FQI,712,0.4437325785177039
+Selected reserve,Advantage on old FQI states,712,0.3357529071416691
+Selected reserve,Original joint on old FQI states,712,0.34151552094113424
+Energy spike,Old FQI,0,
+Energy spike,Advantage on old FQI states,0,
+Energy spike,Original joint on old FQI states,0,
+Reserve spike,Old FQI,0,
+Reserve spike,Advantage on old FQI states,0,
+Reserve spike,Original joint on old FQI states,0,

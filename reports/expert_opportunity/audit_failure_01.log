@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_expert_opportunity.py", line 233, in <module>
+    main()
+    ~~~~^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_expert_opportunity.py", line 186, in main
+    frame, points, terminal, context, _ = load_block(config["validation"])
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: too many values to unpack (expected 5)

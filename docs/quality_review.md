@@ -257,3 +257,33 @@ refits 216 update models and checks 96,768 replay intervals and 5,974 planning b
 unacquired. All outcomes, controls and actual audit failure are retained. See the
 [interpretation review](../reports/advantage_selector/interpretation_review.md)
 for 11 fallacy checks and the numerical roundoff bound.
+
+
+## V5 expert opportunity and continuation diagnostics — 2026-10-28
+
+The locked producer uses only observed July and frozen selectors. Audit tracks
+verify all 6,048 proposal rows and branch physics/cash/model scores; 18,144
+pairwise records; local-score, strata, concentration and aggregate identities;
+24,192 greedy candidate actions, 6,048 selected transitions and 15 replay-summary
+rows. Solver certificate maximum relative gap is 9.97607e−7. All 84 original
+source hashes remain unchanged. The separately declared post-outcome SOC probe
+replays all 9,072 frozen-model predictions at 504 seed/context combinations.
+These are within-project independent reconstructions, not external replication.
+
+Both numerical audit files and the report-table audit pass; all four PNG/vector
+PDF pairs are visually checked. The full suite passes 127 tests, nine new. The
+frozen runner retains exactly three unused import/local Ruff warnings; no
+numerical source was silently cleaned after its lock. Other new report/probe
+scripts pass lint; the exact executed accounting verifier retains six
+style/unused-local findings in its separate source-lint log. Actual verifier
+implementation interruptions are retained in
+audit-failure logs and are not experiment/model failures. Original outputs and
+model artifacts remain preserved.
+
+Interpretation checks: no current-request hindsight policy is called deployable,
+no greedy selector is called a weekly upper bound, no local-gap sum is called
+recoverable profit, and no independent-market claim is made from seeds/paths.
+No threshold-level spikes occur in July, so actual sampling is stride-only and
+empty extreme-price strata supply no spike evidence. SOC flatness is a measured
+residual-continuation limitation, not causal proof of the return gap. No learner
+is promoted, and the conditional August 2025 data remains unacquired.

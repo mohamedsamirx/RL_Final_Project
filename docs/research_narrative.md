@@ -266,3 +266,26 @@ repeated July development evidence, not independent validation. The next
 scientific step is to measure the action library's distinct, valuable choices
 and common forecast constraints. No new library, diagnostic oracle or additional
 learner was executed here. Established value/advantage prior art is acknowledged.
+
+
+## V5: useful actions versus useful continuation (2026-10-28)
+
+The [expert opportunity diagnostic](../reports/expert_opportunity/README.md)
+compares all four experts at identical July times and old-FQI inventories.
+68.32% of 1,512 sampled occurrences have distinct dispatches, but the median
+marked one-step library spread is just 0.0364 AUD. The advantage model has a
+smaller average local shortfall (0.3527 versus old FQI 0.4580 AUD), despite its
+worse prior full-trajectory performance. Local ranking quality alone is an
+inadequate performance proxy.
+
+Even request-revealing greedy hindsight switching loses to joint MPC on each
+reused request path (mean −102.83 AUD). It is not an optimal sequential oracle
+or an upper bound. Frozen old-FQI successor maxima are identical across all
+candidate SOCs in the sample; a separately declared post-outcome SOC-grid probe
+confirms broad, though not universal, flatness. The linear inventory potential
+is still present: it is the learned residual correction that is locally flat.
+
+Next: evaluate first expert actions with one common short fixed-policy
+continuation to test whether inventory-sensitive values change their ranking.
+No new learning objective is justified yet. This remains one observed market
+week without threshold-level spikes; August stays unacquired.

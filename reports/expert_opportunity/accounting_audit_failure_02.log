@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_expert_opportunity_accounting.py", line 395, in <module>
+    main()
+    ~~~~^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_expert_opportunity_accounting.py", line 371, in main
+    cand_count=audit_replays(c,battery,terminal,market,choices,planning,replay_summary)
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_expert_opportunity_accounting.py", line 302, in audit_replays
+    require(row.selected_expert==EXPERTS[chosen],f"Greedy action not selected by saved score {stem}:{i}")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_expert_opportunity_accounting.py", line 21, in require
+    raise AssertionError(message)
+AssertionError: Greedy action not selected by saved score hindsight_greedy_iid_1701:873

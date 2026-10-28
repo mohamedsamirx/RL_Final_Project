@@ -470,3 +470,30 @@ The seven-condition gate fails; the conditional August test remains unacquired.
 | ID | Priority | Status | Next question |
 |---|---|---|---|
 | 39 | Next science | Proposed, not implemented | Quantify decision/action-library coverage and the value of distinct alternatives at important states, including common energy-forecast limitations, before another learner change. Any oracle is a diagnostic, not a deployable controller or an automatic upper bound. |
+
+
+## V5 expert opportunity diagnostic — 2026-10-28
+
+[Full report](../reports/expert_opportunity/README.md). Same-state July comparisons
+complete without another learner: 1,512 state occurrences, 6,048 expert proposals
+and three full hindsight greedy replays. Physical alternatives exist at 68.32%
+of states, but median marked one-step library span is only 0.0364 AUD. Top 5%
+of sampled old-FQI shortfalls account for 95.47% of their summed local gaps;
+these are not recoverable weekly profit. The realized sample is hourly stride
+only because July contains no configured extreme-price events.
+
+Hindsight greedy loses to joint MPC on all three request paths, mean −102.83 AUD.
+Old FQI's maximum successor residual continuation is flat across every sampled
+candidate SOC; a separate post-outcome grid probe is flat across all nine SOC
+values in 386/504 old-FQI seed/context combinations. This is a measured
+limitation of these frozen predictions, not causal proof of a tree defect or
+that the library cannot support a better weekly selector.
+
+| ID | Priority | Status | Next question |
+|---|---|---|---|
+| 39 | Science | Complete: V5 opportunity diagnostic | Same-state alternatives, local gaps, hindsight replay and inventory sensitivity are recorded; no learner promoted and August untouched. |
+| 40 | Next science | Proposed, not implemented | Does a short fixed-joint-policy continuation rollout change valuable expert rankings, relative to the linear mark and frozen FQI continuation? Freeze the diagnostic states, horizon and comparisons before new labels. |
+
+V5's proposed weighted ranking remains conditional on this continuation question.
+Course/poster and customer work remain deferred; venue dates are not adopted
+without a separate official-source check.

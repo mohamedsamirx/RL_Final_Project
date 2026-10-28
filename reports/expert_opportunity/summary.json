@@ -1,0 +1,195 @@
+{
+  "status": "diagnostic_outputs_written_not_yet_independently_verified",
+  "diagnostic_states": 1512,
+  "expert_proposals": 6048,
+  "iid_paths": [
+    1701,
+    1702,
+    1703
+  ],
+  "trajectory_seeds": [
+    42,
+    43,
+    44
+  ],
+  "sample_weight": "unit; no inverse-probability weighting",
+  "proposal_disagreement_fraction": 0.6832010582010583,
+  "executed_physical_disagreement_fraction": 0.6832010582010583,
+  "primary_expected_pi_gap_mean_aud": 0.4579771676666744,
+  "primary_expected_pi_gap_median_aud": 0.0,
+  "primary_expected_pi_gap_p90_aud": 0.10653747441520398,
+  "primary_expected_pi_gap_to_advantage_mean_aud": 0.35267518430956224,
+  "realized_request_gap_mean_aud": 0.5548365717072103,
+  "realized_request_gap_median_aud": 0.0,
+  "expected_pi_best_minus_joint_mean_aud": 0.7354357535098467,
+  "q_expected_continuation_gap_mean_aud": 0.45797716766667274,
+  "adv_expected_continuation_gap_mean_aud": 0.352613491955731,
+  "top_gap_concentration": [
+    {
+      "metric": "expected_gap_to_old_fqi_selected_aud",
+      "fraction": 0.01,
+      "top_state_count": 16,
+      "sample_state_count": 1512,
+      "gap_sum_aud": 692.4614775120117,
+      "top_gap_sum_aud": 350.30710160693695,
+      "share_of_sample_gap_sum": 0.5058867720202679,
+      "interpretation": "descriptive share in rare-enriched sample; not recoverable profit"
+    },
+    {
+      "metric": "expected_gap_to_old_fqi_selected_aud",
+      "fraction": 0.05,
+      "top_state_count": 76,
+      "sample_state_count": 1512,
+      "gap_sum_aud": 692.4614775120117,
+      "top_gap_sum_aud": 661.0798121300674,
+      "share_of_sample_gap_sum": 0.9546809946819027,
+      "interpretation": "descriptive share in rare-enriched sample; not recoverable profit"
+    },
+    {
+      "metric": "expected_gap_to_old_fqi_selected_aud",
+      "fraction": 0.1,
+      "top_state_count": 152,
+      "sample_state_count": 1512,
+      "gap_sum_aud": 692.4614775120117,
+      "top_gap_sum_aud": 671.6730640397897,
+      "share_of_sample_gap_sum": 0.9699789603503808,
+      "interpretation": "descriptive share in rare-enriched sample; not recoverable profit"
+    },
+    {
+      "metric": "expected_gap_to_adv_selected_aud",
+      "fraction": 0.01,
+      "top_state_count": 16,
+      "sample_state_count": 1512,
+      "gap_sum_aud": 533.2448786760581,
+      "top_gap_sum_aud": 264.67617770833374,
+      "share_of_sample_gap_sum": 0.49635015410831984,
+      "interpretation": "descriptive share in rare-enriched sample; not recoverable profit"
+    },
+    {
+      "metric": "expected_gap_to_adv_selected_aud",
+      "fraction": 0.05,
+      "top_state_count": 76,
+      "sample_state_count": 1512,
+      "gap_sum_aud": 533.2448786760581,
+      "top_gap_sum_aud": 515.0752073310287,
+      "share_of_sample_gap_sum": 0.9659262150062441,
+      "interpretation": "descriptive share in rare-enriched sample; not recoverable profit"
+    },
+    {
+      "metric": "expected_gap_to_adv_selected_aud",
+      "fraction": 0.1,
+      "top_state_count": 152,
+      "sample_state_count": 1512,
+      "gap_sum_aud": 533.2448786760581,
+      "top_gap_sum_aud": 525.9144571921398,
+      "share_of_sample_gap_sum": 0.9862531797733937,
+      "interpretation": "descriptive share in rare-enriched sample; not recoverable profit"
+    },
+    {
+      "metric": "expected_best_minus_joint_aud",
+      "fraction": 0.01,
+      "top_state_count": 16,
+      "sample_state_count": 1512,
+      "gap_sum_aud": 1111.9788593068881,
+      "top_gap_sum_aud": 451.49290489381355,
+      "share_of_sample_gap_sum": 0.4060265185034501,
+      "interpretation": "descriptive share in rare-enriched sample; not recoverable profit"
+    },
+    {
+      "metric": "expected_best_minus_joint_aud",
+      "fraction": 0.05,
+      "top_state_count": 76,
+      "sample_state_count": 1512,
+      "gap_sum_aud": 1111.9788593068881,
+      "top_gap_sum_aud": 1083.2369874210663,
+      "share_of_sample_gap_sum": 0.9741525015109217,
+      "interpretation": "descriptive share in rare-enriched sample; not recoverable profit"
+    },
+    {
+      "metric": "expected_best_minus_joint_aud",
+      "fraction": 0.1,
+      "top_state_count": 152,
+      "sample_state_count": 1512,
+      "gap_sum_aud": 1111.9788593068881,
+      "top_gap_sum_aud": 1096.9377246432884,
+      "share_of_sample_gap_sum": 0.9864735426058594,
+      "interpretation": "descriptive share in rare-enriched sample; not recoverable profit"
+    },
+    {
+      "metric": "realized_gap_to_old_fqi_selected_aud",
+      "fraction": 0.01,
+      "top_state_count": 16,
+      "sample_state_count": 1512,
+      "gap_sum_aud": 838.9128964213021,
+      "top_gap_sum_aud": 372.2193740904893,
+      "share_of_sample_gap_sum": 0.4436925164439965,
+      "interpretation": "descriptive share in rare-enriched sample; not recoverable profit"
+    },
+    {
+      "metric": "realized_gap_to_old_fqi_selected_aud",
+      "fraction": 0.05,
+      "top_state_count": 76,
+      "sample_state_count": 1512,
+      "gap_sum_aud": 838.9128964213021,
+      "top_gap_sum_aud": 823.3797678793358,
+      "share_of_sample_gap_sum": 0.9814842177200652,
+      "interpretation": "descriptive share in rare-enriched sample; not recoverable profit"
+    },
+    {
+      "metric": "realized_gap_to_old_fqi_selected_aud",
+      "fraction": 0.1,
+      "top_state_count": 152,
+      "sample_state_count": 1512,
+      "gap_sum_aud": 838.9128964213021,
+      "top_gap_sum_aud": 832.8197678793358,
+      "share_of_sample_gap_sum": 0.9927368758211266,
+      "interpretation": "descriptive share in rare-enriched sample; not recoverable profit"
+    },
+    {
+      "metric": "q_expected_gap_to_old_fqi_selected_aud",
+      "fraction": 0.01,
+      "top_state_count": 16,
+      "sample_state_count": 1512,
+      "gap_sum_aud": 692.4614775120092,
+      "top_gap_sum_aud": 350.30710160693775,
+      "share_of_sample_gap_sum": 0.5058867720202709,
+      "interpretation": "descriptive share in rare-enriched sample; not recoverable profit"
+    },
+    {
+      "metric": "q_expected_gap_to_old_fqi_selected_aud",
+      "fraction": 0.05,
+      "top_state_count": 76,
+      "sample_state_count": 1512,
+      "gap_sum_aud": 692.4614775120092,
+      "top_gap_sum_aud": 661.0798121300675,
+      "share_of_sample_gap_sum": 0.9546809946819064,
+      "interpretation": "descriptive share in rare-enriched sample; not recoverable profit"
+    },
+    {
+      "metric": "q_expected_gap_to_old_fqi_selected_aud",
+      "fraction": 0.1,
+      "top_state_count": 152,
+      "sample_state_count": 1512,
+      "gap_sum_aud": 692.4614775120092,
+      "top_gap_sum_aud": 671.6730640397885,
+      "share_of_sample_gap_sum": 0.9699789603503826,
+      "interpretation": "descriptive share in rare-enriched sample; not recoverable profit"
+    }
+  ],
+  "boundaries": [
+    "one-step marked gaps are not sequential regret or recoverable weekly value",
+    "frozen value continuation is an approximate extra backup, not true Q",
+    "greedy replay uses realized current request and prices; not deployable or a weekly upper bound",
+    "no August evaluation, learner fitting, IPW, or statistical generalization claim"
+  ],
+  "states_with_proposal_control_disagreement_count": 1033,
+  "states_with_proposal_control_disagreement_expected_gap_mean_aud": 0.6703402492855873,
+  "states_with_proposal_control_disagreement_best_minus_joint_mean_aud": 1.0764558173348382,
+  "states_with_executed_physical_disagreement_count": 1033,
+  "states_with_executed_physical_disagreement_expected_gap_mean_aud": 0.6703402492855873,
+  "states_with_executed_physical_disagreement_best_minus_joint_mean_aud": 1.0764558173348382,
+  "sampled_offsets_per_trajectory": 168,
+  "old_solver_bank_rows_reused": 5515,
+  "new_solver_rows": 3573,
+  "replay_rows": 15
+}

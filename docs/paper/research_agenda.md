@@ -281,3 +281,28 @@ repeated July development evidence, not independent validation. The next
 scientific step is to measure the action library's distinct, valuable choices
 and common forecast constraints. No new library, diagnostic oracle or additional
 learner was executed here. Established value/advantage prior art is acknowledged.
+
+
+## V5 diagnostic result and method decision (2026-10-28)
+
+[Evidence](../../reports/expert_opportunity/README.md) now separates physical
+choice diversity, marked local score gaps, and one executed hindsight selector.
+The library supplies distinct dispatches in 68.32% of sampled July occurrences,
+but local shortfalls concentrate heavily and a lower average local shortfall
+does not translate to better observed closed-loop value. Greedy hindsight loses
+to original joint MPC on all three request paths. This comparator is not an
+expert-class ceiling.
+
+A planned extra-backup check finds that the old model's successor maximum adds
+no candidate-dependent inventory correction at all 1,512 sampled states. A
+post-outcome grid probe confirms many SOC-flat contexts, not universal SOC
+independence. This motivates a fixed-policy tail-rollout diagnostic before
+V5's proposed cost-sensitive ranker. We have not shown that this flatness
+causes the weekly gap, that all experts miss the right action, or that a new
+ranking objective will improve performance.
+
+The actual July sample has no configured major-spike observations. Multiple
+seeds/request paths remain one market block. Broader chronological evidence and
+a contribution beyond established hybrid/cost-sensitive learning are still
+required for a paper. [Targeted source checks](../research/v5_assessment.md)
+qualify the notes' SPO+ and Chile comparisons; venue planning stays separate.

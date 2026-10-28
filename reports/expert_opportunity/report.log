@@ -1,0 +1,20 @@
+            scope                        reference                               metric  count  mean_aud  median_aud  p90_aud   p99_aud  maximum_aud  positive_fraction
+              all                          Old FQI expected_gap_to_old_fqi_selected_aud   1512  0.457977    0.000000 0.106537 14.439264    30.655793           0.357143
+              all      Advantage on old FQI states     expected_gap_to_adv_selected_aud   1512  0.352675    0.000000 0.099066 14.439264    18.328681           0.236111
+              all Original joint on old FQI states        expected_best_minus_joint_aud   1512  0.735436    0.000000 0.110040 25.084395    30.655793           0.279762
+distinct_physical                          Old FQI expected_gap_to_old_fqi_selected_aud   1033  0.670340    0.014379 0.156427 16.157839    30.655793           0.522749
+distinct_physical      Advantage on old FQI states     expected_gap_to_adv_selected_aud   1033  0.516210    0.000000 0.159760 16.157839    18.328681           0.345595
+distinct_physical Original joint on old FQI states        expected_best_minus_joint_aud   1033  1.076456    0.000000 0.182886 25.084395    30.655793           0.409487
+ activation_seed     reference  greedy_minus_reference_aud
+            1701   energy_only                  369.544703
+            1701 joint_nominal                 -144.065124
+            1701 q_persistence                   53.068059
+            1701    fixed_mark                  280.456228
+            1702   energy_only                  398.483202
+            1702 joint_nominal                 -130.584067
+            1702 q_persistence                   98.299811
+            1702    fixed_mark                  313.235937
+            1703   energy_only                  379.476695
+            1703 joint_nominal                  -33.854947
+            1703 q_persistence                  179.037725
+            1703    fixed_mark                  345.976242

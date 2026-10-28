@@ -1,0 +1,144 @@
+{
+  "sampled_state_occurrences": 1512,
+  "unique_offsets": 168,
+  "distinct_physical_fraction": 0.6832010582010583,
+  "distinct_proposal_fraction": 0.6832010582010583,
+  "expected_mark_best_vs_frozen_q_best_disagreement": 0.0,
+  "scope": "Descriptive systematic/rare-rule July state occurrences, no independent market inference or recoverable-profit sum",
+  "gap_summary": [
+    {
+      "scope": "all",
+      "reference": "Old FQI",
+      "metric": "expected_gap_to_old_fqi_selected_aud",
+      "count": 1512,
+      "mean_aud": 0.4579771676666744,
+      "median_aud": 0.0,
+      "p90_aud": 0.10653747441520398,
+      "p99_aud": 14.439264479166669,
+      "maximum_aud": 30.65579316712835,
+      "positive_fraction": 0.35714285714285715
+    },
+    {
+      "scope": "all",
+      "reference": "Advantage on old FQI states",
+      "metric": "expected_gap_to_adv_selected_aud",
+      "count": 1512,
+      "mean_aud": 0.35267518430956224,
+      "median_aud": 0.0,
+      "p90_aud": 0.09906615497075677,
+      "p99_aud": 14.439264479166669,
+      "maximum_aud": 18.32868055555563,
+      "positive_fraction": 0.2361111111111111
+    },
+    {
+      "scope": "all",
+      "reference": "Original joint on old FQI states",
+      "metric": "expected_best_minus_joint_aud",
+      "count": 1512,
+      "mean_aud": 0.7354357535098467,
+      "median_aud": 0.0,
+      "p90_aud": 0.11004032163742394,
+      "p99_aud": 25.08439519852263,
+      "maximum_aud": 30.65579316712835,
+      "positive_fraction": 0.27976190476190477
+    },
+    {
+      "scope": "distinct_physical",
+      "reference": "Old FQI",
+      "metric": "expected_gap_to_old_fqi_selected_aud",
+      "count": 1033,
+      "mean_aud": 0.6703402492855873,
+      "median_aud": 0.014378585526315976,
+      "p90_aud": 0.15642740497075955,
+      "p99_aud": 16.157839409722214,
+      "maximum_aud": 30.65579316712835,
+      "positive_fraction": 0.5227492739593417
+    },
+    {
+      "scope": "distinct_physical",
+      "reference": "Advantage on old FQI states",
+      "metric": "expected_gap_to_adv_selected_aud",
+      "count": 1033,
+      "mean_aud": 0.5162099503156417,
+      "median_aud": 0.0,
+      "p90_aud": 0.15976011330409284,
+      "p99_aud": 16.157839409722214,
+      "maximum_aud": 18.32868055555563,
+      "positive_fraction": 0.345595353339787
+    },
+    {
+      "scope": "distinct_physical",
+      "reference": "Original joint on old FQI states",
+      "metric": "expected_best_minus_joint_aud",
+      "count": 1033,
+      "mean_aud": 1.0764558173348382,
+      "median_aud": 0.0,
+      "p90_aud": 0.182885599415204,
+      "p99_aud": 25.08439519852263,
+      "maximum_aud": 30.65579316712835,
+      "positive_fraction": 0.409486931268151
+    }
+  ],
+  "replay_contrasts": [
+    {
+      "activation_seed": 1701,
+      "reference": "energy_only",
+      "greedy_minus_reference_aud": 369.5447028238268
+    },
+    {
+      "activation_seed": 1701,
+      "reference": "joint_nominal",
+      "greedy_minus_reference_aud": -144.06512389972704
+    },
+    {
+      "activation_seed": 1701,
+      "reference": "q_persistence",
+      "greedy_minus_reference_aud": 53.0680592387107
+    },
+    {
+      "activation_seed": 1701,
+      "reference": "fixed_mark",
+      "greedy_minus_reference_aud": 280.45622826139515
+    },
+    {
+      "activation_seed": 1702,
+      "reference": "energy_only",
+      "greedy_minus_reference_aud": 398.48320212207545
+    },
+    {
+      "activation_seed": 1702,
+      "reference": "joint_nominal",
+      "greedy_minus_reference_aud": -130.5840668468045
+    },
+    {
+      "activation_seed": 1702,
+      "reference": "q_persistence",
+      "greedy_minus_reference_aud": 98.29981106757987
+    },
+    {
+      "activation_seed": 1702,
+      "reference": "fixed_mark",
+      "greedy_minus_reference_aud": 313.2359373268773
+    },
+    {
+      "activation_seed": 1703,
+      "reference": "energy_only",
+      "greedy_minus_reference_aud": 379.4766949772056
+    },
+    {
+      "activation_seed": 1703,
+      "reference": "joint_nominal",
+      "greedy_minus_reference_aud": -33.85494660773111
+    },
+    {
+      "activation_seed": 1703,
+      "reference": "q_persistence",
+      "greedy_minus_reference_aud": 179.03772505157394
+    },
+    {
+      "activation_seed": 1703,
+      "reference": "fixed_mark",
+      "greedy_minus_reference_aud": 345.9762418374303
+    }
+  ]
+}

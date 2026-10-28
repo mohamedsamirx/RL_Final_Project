@@ -1,0 +1,63 @@
+scripts/verify_expert_opportunity_accounting.py:218:54: E702 Multiple statements on one line (semicolon)
+    |
+216 |                    "expected_best_minus_joint_aud", "realized_gap_to_old_fqi_selected_aud",
+217 |                    "q_expected_gap_to_old_fqi_selected_aud"):
+218 |         v=np.maximum(state[metric].to_numpy(float),0); order=np.sort(v)[::-1]; total=float(v.sum())
+    |                                                      ^ E702
+219 |         for frac in (.01,.05,.1):
+220 |             count=max(1,int(math.ceil(len(v)*frac))); top=float(order[:count].sum())
+    |
+
+scripts/verify_expert_opportunity_accounting.py:218:78: E702 Multiple statements on one line (semicolon)
+    |
+216 |                    "expected_best_minus_joint_aud", "realized_gap_to_old_fqi_selected_aud",
+217 |                    "q_expected_gap_to_old_fqi_selected_aud"):
+218 |         v=np.maximum(state[metric].to_numpy(float),0); order=np.sort(v)[::-1]; total=float(v.sum())
+    |                                                                              ^ E702
+219 |         for frac in (.01,.05,.1):
+220 |             count=max(1,int(math.ceil(len(v)*frac))); top=float(order[:count].sum())
+    |
+
+scripts/verify_expert_opportunity_accounting.py:220:53: E702 Multiple statements on one line (semicolon)
+    |
+218 |         v=np.maximum(state[metric].to_numpy(float),0); order=np.sort(v)[::-1]; total=float(v.sum())
+219 |         for frac in (.01,.05,.1):
+220 |             count=max(1,int(math.ceil(len(v)*frac))); top=float(order[:count].sum())
+    |                                                     ^ E702
+221 |             expected_conc.append(dict(metric=metric,fraction=frac,top_state_count=count,
+222 |                 sample_state_count=len(v),gap_sum_aud=total,top_gap_sum_aud=top,
+    |
+
+scripts/verify_expert_opportunity_accounting.py:335:33: E702 Multiple statements on one line (semicolon)
+    |
+333 |             replay_rows.append(actual)
+334 |         values=traj.reward_aud.to_numpy(float)
+335 |         cash=float(values.sum()); mark=float(terminal*(energy-b["initial_mwh"]))
+    |                                 ^ E702
+336 |         passive=float((traj.price*np.minimum(traj.solar_mw,b["connection_mw"])/12).sum())
+337 |         row=replay_summary[(replay_summary.activation_seed==seed)&(replay_summary.policy=="hindsight_greedy")].iloc[0]
+    |
+
+scripts/verify_expert_opportunity_accounting.py:358:5: F841 Local variable `spec` is assigned to but never used
+    |
+357 | def main():
+358 |     spec=json.loads((OUT/"spec.json").read_text())
+    |     ^^^^ F841
+359 |     c=json.loads((REF/"run_spec.json").read_text())["config"]
+360 |     battery=c["battery"]
+    |
+    = help: Remove assignment to unused variable `spec`
+
+scripts/verify_expert_opportunity_accounting.py:372:5: F841 Local variable `recomputed` is assigned to but never used
+    |
+370 |     offset_summary=read(OUT/"offset_summary.csv")
+371 |     summary=json.loads((OUT/"summary.json").read_text())
+372 |     recomputed=check_gap_and_action_tables(state,proposals,pairwise,sampling)
+    |     ^^^^^^^^^^ F841
+373 |     check_aggregate_tables(state,strata,concentration,path_summary,offset_summary,summary)
+374 |     planning=read(OUT/"planning_solver.csv")
+    |
+    = help: Remove assignment to unused variable `recomputed`
+
+Found 6 errors.
+No fixes available (2 hidden fixes can be enabled with the `--unsafe-fixes` option).
