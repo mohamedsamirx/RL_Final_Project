@@ -1,0 +1,28 @@
+{
+  "role": "Post-outcome exploratory read-only probe motivated by flat candidate continuation in the completed V5 output",
+  "selection": "All sampled successor contexts, deduplicated by forest seed and offset; original nine SOC grid values",
+  "scope": "No policy fitting, chronological test, or claim that flatness explains the whole return difference",
+  "source_hashes": {
+    "scripts/diagnose_expert_opportunity.py": "4b48fd819041e0d49bf2cd9c58e9d2d973cf9cd495c18214253593b187bf2bcc",
+    "reports/expert_opportunity/proposals.csv": "885b35726a64bf10e9a73112548a252a685074acc009cdb2966f25f7b7dddc0c",
+    "reports/expert_opportunity/state_gaps.csv": "e2f3efdfc31139a55683aecfe0350e57b95e52f5aaae571a21fededed7bfc006",
+    "configs/expert_selector.json": "7674d48bb3d1e0167e5233706879d477a6820af861f913c51c4fcf65b3b1e884",
+    "reports/expert_selector/models/fqi_42.joblib": "f3abdc9ddbaedcdafb9ac87742ec7f4ebd0d83ad21adbe2b9e8a2e73ea4e329d",
+    "reports/advantage_selector/models/adv_fqi_42.joblib": "e9f1e03f844f443e6d7ef9158ca2a718156f93d2db9ebfa8da8cd516ddffd2e8",
+    "reports/expert_selector/models/fqi_43.joblib": "3656264a8ef642bbe22d5877826a82470c0125d885f43ad9501a02cea987762a",
+    "reports/advantage_selector/models/adv_fqi_43.joblib": "7c5357a0bc679682147307889bfa625c00843441336e5bc1998da3db000ec49c",
+    "reports/expert_selector/models/fqi_44.joblib": "63c49c78bf54c28ba8f4d135f913f94b183fd90d3fff7855b1e40cb72ec41f34",
+    "reports/advantage_selector/models/adv_fqi_44.joblib": "07026fdd1252cdb296462cecea3483143e17ebdd54cb6e93e3daddc61bbaa698"
+  },
+  "energy_grid_mwh": [
+    0,
+    0.5,
+    1,
+    5,
+    10,
+    15,
+    19,
+    19.5,
+    20
+  ]
+}

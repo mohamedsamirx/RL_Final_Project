@@ -1,0 +1,16 @@
+metric,fraction,top_state_count,sample_state_count,gap_sum_aud,top_gap_sum_aud,share_of_sample_gap_sum,interpretation
+expected_gap_to_old_fqi_selected_aud,0.01,16,1512,692.4614775120117,350.30710160693695,0.5058867720202679,descriptive share in rare-enriched sample; not recoverable profit
+expected_gap_to_old_fqi_selected_aud,0.05,76,1512,692.4614775120117,661.0798121300674,0.9546809946819027,descriptive share in rare-enriched sample; not recoverable profit
+expected_gap_to_old_fqi_selected_aud,0.1,152,1512,692.4614775120117,671.6730640397897,0.9699789603503808,descriptive share in rare-enriched sample; not recoverable profit
+expected_gap_to_adv_selected_aud,0.01,16,1512,533.2448786760581,264.67617770833374,0.49635015410831984,descriptive share in rare-enriched sample; not recoverable profit
+expected_gap_to_adv_selected_aud,0.05,76,1512,533.2448786760581,515.0752073310287,0.9659262150062441,descriptive share in rare-enriched sample; not recoverable profit
+expected_gap_to_adv_selected_aud,0.1,152,1512,533.2448786760581,525.9144571921398,0.9862531797733937,descriptive share in rare-enriched sample; not recoverable profit
+expected_best_minus_joint_aud,0.01,16,1512,1111.9788593068881,451.49290489381355,0.4060265185034501,descriptive share in rare-enriched sample; not recoverable profit
+expected_best_minus_joint_aud,0.05,76,1512,1111.9788593068881,1083.2369874210663,0.9741525015109217,descriptive share in rare-enriched sample; not recoverable profit
+expected_best_minus_joint_aud,0.1,152,1512,1111.9788593068881,1096.9377246432884,0.9864735426058594,descriptive share in rare-enriched sample; not recoverable profit
+realized_gap_to_old_fqi_selected_aud,0.01,16,1512,838.9128964213021,372.2193740904893,0.4436925164439965,descriptive share in rare-enriched sample; not recoverable profit
+realized_gap_to_old_fqi_selected_aud,0.05,76,1512,838.9128964213021,823.3797678793358,0.9814842177200652,descriptive share in rare-enriched sample; not recoverable profit
+realized_gap_to_old_fqi_selected_aud,0.1,152,1512,838.9128964213021,832.8197678793358,0.9927368758211266,descriptive share in rare-enriched sample; not recoverable profit
+q_expected_gap_to_old_fqi_selected_aud,0.01,16,1512,692.4614775120092,350.30710160693775,0.5058867720202709,descriptive share in rare-enriched sample; not recoverable profit
+q_expected_gap_to_old_fqi_selected_aud,0.05,76,1512,692.4614775120092,661.0798121300675,0.9546809946819064,descriptive share in rare-enriched sample; not recoverable profit
+q_expected_gap_to_old_fqi_selected_aud,0.1,152,1512,692.4614775120092,671.6730640397885,0.9699789603503826,descriptive share in rare-enriched sample; not recoverable profit

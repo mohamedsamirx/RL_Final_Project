@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "states": 1512,
+  "proposals": 6048,
+  "pairwise_equivalence_rows": 18144,
+  "sample_records": 1512,
+  "closed_loop_replays": 3,
+  "replay_intervals": 6048,
+  "saved_planner_bank_rows": 5515,
+  "planner_rows": 9088,
+  "new_solver_rows": 3573,
+  "source_hashes": 84,
+  "August_accessed": false,
+  "learner_fit": false
+}

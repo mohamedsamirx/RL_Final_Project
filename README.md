@@ -7,7 +7,9 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
-- [Latest science: controlled value/advantage refinement](reports/advantage_selector/README.md)
+- [Latest science: V5 expert opportunity and inventory-continuation diagnosis](reports/expert_opportunity/README.md)
+- [V5 assessment and targeted primary-source checks](docs/research/v5_assessment.md)
+- [Previous: controlled value/advantage refinement](reports/advantage_selector/README.md)
 - [Previous: state-aware fitted-Q expert selector](reports/expert_selector/README.md)
 - [Previous: locked disjoint-date reserve validation](reports/reserve_validation/README.md)
 - [Previous: spike forecast-channel forensics and simple correction](reports/spike_forensics/README.md)

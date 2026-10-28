@@ -1,0 +1,22 @@
+{
+  "role": "Post-outcome exploratory read-only probe motivated by flat candidate continuation in the completed V5 output",
+  "local_states": 1512,
+  "unique_seed_contexts": 504,
+  "grid_predictions": 9072,
+  "grid_families": {
+    "adv": {
+      "contexts": 504,
+      "exactly_flat_maximum_contexts": 405,
+      "exactly_flat_all_heads_contexts": 405,
+      "maximum_q_span_aud": 2.206116793380488,
+      "median_q_span_aud": 0.0
+    },
+    "fqi": {
+      "contexts": 504,
+      "exactly_flat_maximum_contexts": 386,
+      "exactly_flat_all_heads_contexts": 386,
+      "maximum_q_span_aud": 3.6050606437391934,
+      "median_q_span_aud": 0.0
+    }
+  }
+}

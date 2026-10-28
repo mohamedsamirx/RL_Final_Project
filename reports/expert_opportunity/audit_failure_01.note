@@ -1,0 +1,1 @@
+This file is the literal traceback captured during verifier development, not a producer or experiment failure. The verifier initially unpacked five values from run_expert_selector.load_block, which returns seven. The unpacking was corrected before the numerical audit; no source outputs or experiment results were changed.

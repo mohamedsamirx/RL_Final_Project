@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "gap_summary_rows": 6,
+  "replay_contrasts": 12,
+  "locked_input_sources": 84,
+  "probe_sources": 10,
+  "figure_pairs": 4,
+  "checks": [
+    "source_table_descriptive_statistics",
+    "paired_replay_deltas",
+    "sample_scope_and_no_spikes",
+    "locked_inputs_preserved",
+    "largest_local_gap_order",
+    "exported_figure_presence"
+  ],
+  "visual_check": "All four PNGs inspected by primary agent; PDF exported from same figures",
+  "verifier_sha256": "20c17805be1431f9c49c176cdf16de98e304804b96cf0833e2f324187e2a927a"
+}

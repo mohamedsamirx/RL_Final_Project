@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "checks": [
+    "locked_source_hashes",
+    "upstream_audits",
+    "sampling_and_no_rare_hits",
+    "solver_certificates_and_frozen_prefix",
+    "proposal_physics_cash_and_model_scores",
+    "saved_model_SOC_grid_probe_replay",
+    "local_continuation_flatness"
+  ],
+  "states": 1512,
+  "proposals": 6048,
+  "sampled_offsets_per_path": 168,
+  "rare_energy_rows": 0,
+  "rare_reserve_rows": 0,
+  "solver_rows": 9088,
+  "frozen_solver_rows": 5515,
+  "new_solver_rows": 3573,
+  "solver_certificate": {
+    "rows": 9088,
+    "max_absolute_gap_aud": 0.0025744268341441057,
+    "max_relative_gap": 9.976068869079441e-07,
+    "rows_at_gap_limit": 0
+  },
+  "probe_grid_predictions": 9072,
+  "probe_seed_contexts": 504,
+  "probe_soc_grid": [
+    0,
+    0.5,
+    1,
+    5,
+    10,
+    15,
+    19,
+    19.5,
+    20
+  ],
+  "fqi_grid_flat_max_contexts": 386,
+  "adv_grid_flat_max_contexts": 405,
+  "limitations": [
+    "July is reused development validation",
+    "sample is descriptive and unweighted; no rare intervals occurred",
+    "continuation is same-seed frozen-model approximation, not ground-truth Q",
+    "greedy hindsight replay is not a sequential upper bound",
+    "SOC-grid probe is post hoc and exploratory, with no policy fitting"
+  ],
+  "accounting_audit_status": "passed",
+  "accounting_audit_checks": [
+    "pairwise_control_and_physical_equivalence",
+    "state_score_ranking_and_gap_identities",
+    "overlapping_strata_and_concentration_summaries",
+    "path_and_offset_aggregate_identities",
+    "raw_cash_physics_for_all_greedy_candidates",
+    "greedy_action_selection_and_trajectory_replay",
+    "fixed_baseline_replay_summary_identity"
+  ]
+}

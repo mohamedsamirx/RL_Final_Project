@@ -1,0 +1,34 @@
+scripts/run_expert_opportunity.py:13:72: F401 [*] `expert_selector_core.shaped_reward` imported but unused
+   |
+11 | import sklearn
+12 |
+13 | from expert_selector_core import EXPERTS, observations, expert_action, shaped_reward, greedy_choice
+   |                                                                        ^^^^^^^^^^^^^ F401
+14 | from run_expert_selector import load_block
+15 | from reserve_validation_core import Planner
+   |
+   = help: Remove unused import: `expert_selector_core.shaped_reward`
+
+scripts/run_expert_opportunity.py:234:5: F841 Local variable `all_q` is assigned to but never used
+    |
+232 |     sampling_rows = []
+233 |     sample_paths = []
+234 |     all_q = []
+    |     ^^^^^ F841
+235 |     state_id = 0
+236 |     offsets, reasons = deterministic_sample_offsets(
+    |
+    = help: Remove assignment to unused variable `all_q`
+
+scripts/run_expert_opportunity.py:404:5: F841 Local variable `rows` is assigned to but never used
+    |
+403 | def hindsight_replays(frame, points, previous_q, context, paths, terminal, c, battery, planner, output):
+404 |     rows, summaries = [], []
+    |     ^^^^ F841
+405 |     for activation_seed in c["activation_seeds"]:
+406 |         activation = paths[f"iid_{activation_seed}"].to_numpy(float)
+    |
+    = help: Remove assignment to unused variable `rows`
+
+Found 3 errors.
+[*] 1 fixable with the `--fix` option (2 hidden fixes can be enabled with the `--unsafe-fixes` option).

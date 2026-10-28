@@ -189,3 +189,16 @@ repeated July development evidence, not independent validation. The next
 scientific step is to measure the action library's distinct, valuable choices
 and common forecast constraints. No new library, diagnostic oracle or additional
 learner was executed here. Established value/advantage prior art is acknowledged.
+
+
+## V5 evidence to include (2026-10-28)
+
+Add a diagnostic section distinguishing same-state action diversity, local
+marked opportunity, and feasible hindsight-greedy trajectory value. Include
+[the V5 tables and figures](../../reports/expert_opportunity/README.md), especially
+the counterexample that a smaller local shortfall can accompany worse weekly
+control, and the frozen successor-value flatness check. Label the SOC-grid
+probe post-outcome exploratory. Do not label greedy switching an oracle ceiling
+or local gap sums recoverable profit. Do not infer spike behavior from empty
+July extreme-price strata. The next fixed-policy-continuation experiment is
+proposed, not a result or a new algorithm.
