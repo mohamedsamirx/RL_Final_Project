@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "ranking_rows": 3006,
+  "horizon_rows": 2,
+  "case_origins": 2,
+  "case_endpoint_checks": 24,
+  "source_counts": {
+    "spec.json": 47,
+    "case_probe_spec.json": 7
+  },
+  "figure_pairs": 4,
+  "checks": [
+    "direct_winner_set_and_cost_reconstruction",
+    "conditional_score_gaps",
+    "horizon_aggregates",
+    "case_endpoints",
+    "locked_sources",
+    "figure_exports"
+  ],
+  "verifier_sha256": "9a3ef44ff08bc775b6aa62bf2e25cc7850dcae293226b6ccc5f15d56aa0de44d"
+}

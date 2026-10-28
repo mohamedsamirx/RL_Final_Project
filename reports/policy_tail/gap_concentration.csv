@@ -1,0 +1,5 @@
+metric,top_fraction,top_count,sample_count,total_local_gap_aud,top_local_gap_aud,top_share,interpretation
+tail24_gap_to_old_fqi_selected_aud,0.05,76,1503,224.67705208705064,208.20716052997687,0.9266952659202038,descriptive reused-sample concentration; not weekly recoverable value
+tail24_gap_to_joint_aud,0.05,76,1503,406.57075794062723,387.7040792506627,0.9535955837416136,descriptive reused-sample concentration; not weekly recoverable value
+mark_best_set_tail_shortfall24_aud,0.05,76,1503,120.32605462204855,102.1440284505685,0.8488936894956716,descriptive reused-sample concentration; not weekly recoverable value
+expected_tail_correction_span_aud,0.05,76,1503,1130.3661244850673,1012.1096339999681,0.8953821351122228,descriptive reused-sample concentration; not weekly recoverable value

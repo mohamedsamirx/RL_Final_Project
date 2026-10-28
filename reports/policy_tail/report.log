@@ -1,0 +1,48 @@
+{
+  "role": "Descriptive fixed-policy continuation diagnostic; no learner/horizon selection",
+  "primary_horizon": 24,
+  "prefix_horizon": 12,
+  "state_occurrences": 1503,
+  "unique_offsets": 167,
+  "horizon_summary": [
+    {
+      "horizon_intervals": 12,
+      "state_occurrences": 1503,
+      "disjoint_winner_sets": 394,
+      "material_shortfalls_over_1aud": 18,
+      "mean_mark_best_set_shortfall_aud": 0.0766803993093156,
+      "maximum_mark_best_set_shortfall_aud": 7.223007085160827,
+      "mean_tail_correction_span_aud": 0.7249239279760582,
+      "median_tail_correction_span_aud": 0.03933002222004234,
+      "nonflat_tail_corrections": 797,
+      "material_unique_origins": 2,
+      "disjoint_unique_origins": 46,
+      "mean_one_step_old_fqi_gap_aud": 0.4605943670706501,
+      "mean_one_step_advantage_gap_aud": 0.3547870117605177,
+      "mean_one_step_joint_gap_aud": 0.7398395604170912,
+      "mean_old_fqi_gap_aud": 0.13114393006499786,
+      "mean_advantage_gap_aud": 0.17428774877915346,
+      "mean_joint_gap_aud": 0.27410980213473857
+    },
+    {
+      "horizon_intervals": 24,
+      "state_occurrences": 1503,
+      "disjoint_winner_sets": 415,
+      "material_shortfalls_over_1aud": 18,
+      "mean_mark_best_set_shortfall_aud": 0.08005725523755725,
+      "maximum_mark_best_set_shortfall_aud": 7.223007085160829,
+      "mean_tail_correction_span_aud": 0.7520732697838106,
+      "median_tail_correction_span_aud": 0.05491689750692075,
+      "nonflat_tail_corrections": 875,
+      "material_unique_origins": 2,
+      "disjoint_unique_origins": 48,
+      "mean_one_step_old_fqi_gap_aud": 0.4605943670706501,
+      "mean_one_step_advantage_gap_aud": 0.3547870117605177,
+      "mean_one_step_joint_gap_aud": 0.7398395604170912,
+      "mean_old_fqi_gap_aud": 0.14948572993150408,
+      "mean_advantage_gap_aud": 0.1811916305016665,
+      "mean_joint_gap_aud": 0.2705061596411359
+    }
+  ],
+  "prefix_primary_disjoint_winner_sets": 21
+}

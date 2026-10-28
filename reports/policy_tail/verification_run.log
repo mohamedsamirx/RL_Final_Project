@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_policy_tail.py", line 627, in <module>
+    main()
+    ~~~~^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_policy_tail.py", line 587, in main
+    check_aggregates(states,summary,concentration,strata,path_summary)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_policy_tail.py", line 521, in check_aggregates
+    compare_table(strata,expected_strata,"Strata summary")
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_policy_tail.py", line 499, in compare_table
+    require(np.array_equal(np.isnan(av),np.isnan(bv)),f"{label} missing-value mask mismatch {col}")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_policy_tail.py", line 33, in require
+    raise AssertionError(message)
+AssertionError: Strata summary missing-value mask mismatch mean

@@ -306,3 +306,25 @@ seeds/request paths remain one market block. Broader chronological evidence and
 a contribution beyond established hybrid/cost-sensitive learning are still
 required for a paper. [Targeted source checks](../research/v5_assessment.md)
 qualify the notes' SPO+ and Chile comparisons; venue planning stays separate.
+
+
+## Fixed-policy rollout reference (2026-10-28)
+
+The [two-hour rollout diagnostic](../../reports/policy_tail/README.md) answers
+the next narrow mechanism question. Applying a common joint-MPC continuation
+changes one-step winner sets at 27.61% of sampled occurrences, but only 1.20%
+have more than AUD1 shortfall, all at two market origins. One-hour and two-hour
+winner sets differ in only 1.40%. Both horizons were fixed before outcomes;
+no horizon or learner was selected.
+
+The reference changes the relative local evaluation of frozen models: old FQI
+now has smaller mean shortfall than advantage, consistent with their observed
+weekly ordering. This illustrates reference-dependent diagnostic conclusions,
+not a general theorem or ground-truth learned-Q error. The tail follows a
+different policy and conditions on historical future inputs. There is still
+no expert-class upper bound, independent-market success, or new algorithm.
+
+Next: test whether material continuation-sensitive opportunities recur across
+the previously observed training blocks, before constructing training-only
+rollout targets or cost-sensitive ranking. Do not turn these July labels into
+training data or relax the reserved August 2025 gate.

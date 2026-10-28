@@ -497,3 +497,27 @@ that the library cannot support a better weekly selector.
 V5's proposed weighted ranking remains conditional on this continuation question.
 Course/poster and customer work remain deferred; venue dates are not adopted
 without a separate official-source check.
+
+
+## Fixed-policy continuation diagnostic — 2026-10-28
+
+[Full report](../reports/policy_tail/README.md). At 1,503 eligible existing July
+state occurrences, each first expert action is followed by the same 23-step
+joint-MPC policy. Only current activation branches are probability weighted;
+future requests follow each saved path. One-hour scores reuse the two-hour
+trace prefixes. No learner or full-week switching policy was added.
+
+One-step/two-hour winner sets are disjoint in 415 occurrences (27.61%), but
+material shortfalls above AUD 1 occur in only 18 occurrences at two unique
+origins. Candidate-dependent tail corrections exist in 875 occurrences. The
+continuation reference reverses the model comparison: mean local old-FQI
+shortfall 0.1495 versus advantage 0.1812 AUD, whereas the one-step reference
+favors advantage. These conditional scores are not true Q or weekly profit.
+
+| ID | Priority | Status | Next question |
+|---|---|---|---|
+| 40 | Science | Complete: independent fixed-joint-policy continuation | Continuation changes rankings and supplies inventory sensitivity, but costly reversals are concentrated at two July origins. |
+| 41 | Next science | Proposed, not implemented | Do material continuation-sensitive expert opportunities recur across the already-observed training weeks, including volatile periods, sufficiently to justify training-only rollout labels? |
+
+Do not infer independent generalization, spike behavior, or learner superiority
+from this reused July sample. August 2025 remains unacquired.

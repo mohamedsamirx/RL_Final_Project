@@ -1,0 +1,1 @@
+The first frozen tail-run attempt was interrupted during the first MILP solve by KeyboardInterrupt after a parent review found a summary-column mismatch before substantial evaluation. It did not produce any tail score tables or COMPLETE.json. Its exact spec/execution lock and deterministic sampling file are preserved in this attempt directory.

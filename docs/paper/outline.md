@@ -202,3 +202,15 @@ probe post-outcome exploratory. Do not label greedy switching an oracle ceiling
 or local gap sums recoverable profit. Do not infer spike behavior from empty
 July extreme-price strata. The next fixed-policy-continuation experiment is
 proposed, not a result or a new algorithm.
+
+
+## Fixed-policy continuation evidence (2026-10-28)
+
+Use [the continuation report](../../reports/policy_tail/README.md) to show that
+local model comparisons depend on the continuation reference. Keep the primary
+24-interval result and prespecified 12-interval prefix together; report winner
+sets with numerical ties and the economically material AUD1 threshold. The
+18 material occurrences represent two origins, not 18 market events. The
+post-outcome representative examples reconstruct saved traces and add no new
+simulations. This remains a diagnostic contribution without a new policy,
+causal attribution of weekly loss, or independent generalization evidence.

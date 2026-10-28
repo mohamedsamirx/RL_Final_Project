@@ -7,7 +7,8 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
-- [Latest science: V5 expert opportunity and inventory-continuation diagnosis](reports/expert_opportunity/README.md)
+- [Latest science: fixed-policy continuation and expert rankings](reports/policy_tail/README.md)
+- [Previous: V5 expert opportunity and inventory-continuation diagnosis](reports/expert_opportunity/README.md)
 - [V5 assessment and targeted primary-source checks](docs/research/v5_assessment.md)
 - [Previous: controlled value/advantage refinement](reports/advantage_selector/README.md)
 - [Previous: state-aware fitted-Q expert selector](reports/expert_selector/README.md)
