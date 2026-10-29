@@ -1,0 +1,9 @@
+{
+  "rows": 8064,
+  "first": "2026-10-01 00:05:00+10:00",
+  "last": "2026-10-29 00:00:00+10:00",
+  "missing_intervals": 0,
+  "duplicate_intervals": 0,
+  "negative_scada_clipped": 0,
+  "interpolation": false
+}

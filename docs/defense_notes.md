@@ -125,3 +125,32 @@ profit, that the fixed joint tail is optimal Q, that the June 26 cluster is 50
 independent events, or that a value-gap-weighted ranker will generalize. We also
 cannot claim actual FCAS acceptance, NEMDE clearing, commercial profit, or a
 superior RL algorithm.
+
+**What did the first fresh calendar block show?** Block 1 of the locked
+eight-week panel (October 22–28, 2026) completed after the October 28 archives
+were retried successfully. On equal seed/path means, old FQI, advantage FQI and
+the Q24 gap ranker trail fixed joint MPC by AUD 20.67, 29.67 and 68.86. The Q24
+ranker had a small July development advantage (+AUD 3.05 marginal median) but
+is the worst learned family here. This is the first development-to-replication
+reversal of the selector ordering.
+
+**Is that confirmation that joint MPC is better?** No. It is one market week,
+three synthetic activation paths and one block of eight. The result is
+descriptive and the block is not independent of the policy-development history.
+We do not promote joint MPC, train another selector on it, or claim statistical
+significance. The planned equal-block panel and preserved failures are the
+evidence.
+
+**What happened to the short-horizon proxies?** H=1 signed sums are around
+−AUD 300 and H=12 around −AUD 100 for every family, while the full-week
+differences are −AUD 20 to −69. H=24 is closer but still overstates old FQI by
+AUD 22.64 and advantage FQI by AUD 17.21. The short proxies are directionally
+negative but not reliable magnitudes; local gross contributions nearly cancel
+and are not recoverable profit.
+
+**Why was the failed acquisition preserved?** The October 28 price archive
+returned HTTP 404 on the first attempt. The runner stopped before forecasting or
+policy evaluation; the exact dates, raw hashes and failure were retained under
+`attempts/`. The retry on October 29 used the same dates and archives once they
+returned HTTP 200. No date substitution, monthly fallback or partial-week result
+was used.

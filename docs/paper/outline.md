@@ -60,21 +60,26 @@ results by block/condition; source/verification and claim-scope map in appendix.
   recur and become large in June's rare-price training episode. The nine SOC
   values are a design grid, not a policy visitation distribution; the June count
   is clustered on June 26 and is not 50 independent events.
+- **A fresh calendar block reverses the development ordering:** on October
+  22–28, 2026, old FQI, advantage FQI and the Q24 ranker all trail joint MPC by
+  −AUD 20.67, −29.67 and −68.86; the ranker with a small July advantage is worst.
+  This is 1/8 blocks and one week, not panel-level confirmation.
 
 ## What remains before a submission-ready paper
 
-The mechanism, matched coordinate/gradient, inventory-filter, expert-opportunity
-and fixed-continuation audits are complete. The latter adds previously
-unprocessed February/June 2025 historical holdouts, with explicit
-retrospective/global-design limitations, and shows that continuation-sensitive
-labels recur in the training blocks but are concentrated in June's rare-price
-episode. Next, decide whether a predeclared value-gap-weighted ranking
-experiment is justified; if attempted, train on corrected training labels, keep
-July as development evaluation, and leave August untouched until the gate
-passes. Also lock further independent regions/dates, strengthen the planning
-baselines, and assess novelty against a broader literature set. The present
-work supports a research draft; it does not yet establish a publication claim or
-justify inventing a new algorithm.
+The mechanism, matched coordinate/gradient, inventory-filter, expert-opportunity,
+fixed-continuation and signed-advantage audits are complete. The continuation
+study adds previously unprocessed February/June 2025 historical holdouts and
+shows that continuation-sensitive labels recur in the training blocks but are
+concentrated in June's rare-price episode. A predeclared Q24 gap-weighted
+ranking experiment was then executed: it passed six of seven gate conditions but
+failed the paired old-FQI comparison, so it was not promoted. The first fresh
+calendar replica (1/8 blocks) is now complete: all three selectors underperform
+joint MPC, with the Q24 ranker worst. Next, complete the eight-block panel as
+data close, without early acquisition or outcome-dependent replacement; keep
+August sealed; strengthen the planning baselines; and assess novelty against a
+broader literature set. The present work supports a research draft; it does not
+yet establish a publication claim or justify inventing a new algorithm.
 
 ## Training intervention evidence now available
 
@@ -272,3 +277,25 @@ The [implementation re-audit](../../reports/training_tail_reaudit_2026_10_29/REA
 resolves a provenance omission and misleading range/stratum terminology. It
 strengthens reproducibility, not algorithmic novelty. Retain empirical diagnostic
 framing; the new classifier is supervised rollout-policy improvement.
+
+
+## First calendar replication evidence (2026-10-29)
+
+The [locked eight-block replication](../../reports/mechanism_replication/README.md)
+has completed **1/8** blocks: October 22–28, 2026, a fresh market week acquired
+after an initial archive failure was retried without date substitution. All
+three frozen selectors underperform joint MPC by equal seed/path mean:
+
+| Family | Mean difference vs joint (AUD) | Seed-mean range |
+|---|---:|---:|
+| Old FQI | −20.67 | [−20.88, −20.42] |
+| Advantage FQI | −29.67 | [−29.67, −29.66] |
+| Q24 gap ranker | −68.86 | [−95.21, −30.77] |
+
+Joint net value is AUD 37,879.86. The Q24 ranker's small July development
+advantage (+AUD 3.05 marginal median) did not transfer; it is the worst family
+on this fresh week. The H=1 signed proxy is about −AUD 300, H=12 about −AUD 100,
+and H=24 −AUD 43 to −74, while the full-week differences are −AUD 20 to −69.
+This is one block, not panel confirmation; do not promote a selector or infer
+a stable ranking. The failed first acquisition is preserved and the block count
+is 1/8; August remains sealed.

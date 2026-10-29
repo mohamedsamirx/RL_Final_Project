@@ -1,0 +1,9 @@
+{
+  "train_end_exclusive": 4032,
+  "last_training_target": 4031,
+  "test_start": 6048,
+  "training_last_timestamp": "2026-10-15 00:00:00+10:00",
+  "terminal_aud_mwh": 112.433255,
+  "selector_refit": false,
+  "forecast_refit_on_context_or_test": false
+}

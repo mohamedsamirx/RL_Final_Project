@@ -410,3 +410,22 @@ archive (HTTP404), before forecast fitting or policy evaluation. This is a
 data-availability record, not a new empirical result. Retry exactly the same
 dates when the required archives are available; do not replace or shorten the
 week, and do not claim multi-block confirmation from this readiness milestone.
+
+
+## First fresh calendar replication block (2026-10-29)
+
+The [locked eight-block panel](../../reports/mechanism_replication/README.md)
+completed its first block, October 22–28, 2026, after the exact October 28
+archives were retried successfully. The failed first attempt is preserved; no
+date was substituted and no model was fitted before the retry.
+
+All three frozen selectors underperform joint MPC on equal seed/path means: old
+FQI −AUD 20.67, advantage FQI −AUD 29.67, Q24 gap ranker −AUD 68.86. Joint net
+value is AUD 37,879.86. The Q24 ranker's small July development advantage
+(+AUD 3.05 marginal median) did not transfer; it is the worst learned family
+on this fresh week. H=1 and H=12 signed proxies are far more negative than the
+full-week result, while H=24 remains closer but not a reliable magnitude.
+
+This is 1/8 blocks and one market week, not panel-level confirmation. Complete
+the remaining blocks as they close, report all seed/path results and dependence
+caveats, do not promote a selector from this block, and keep August 2025 sealed.

@@ -1,0 +1,17 @@
+{
+  "checked_utc": "2026-10-29T23:29:08.002551+00:00",
+  "method": "HEAD",
+  "outcome_content_read": false,
+  "results": [
+    {
+      "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20261028.zip",
+      "http_status": 200,
+      "content_length": "6409430"
+    },
+    {
+      "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20261028.zip",
+      "http_status": 200,
+      "content_length": "1202789"
+    }
+  ]
+}

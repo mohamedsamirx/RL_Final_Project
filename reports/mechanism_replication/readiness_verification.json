@@ -1,13 +1,22 @@
 {
-  "status": "readiness_and_failure_verified",
+  "status": "readiness_and_block1_verified",
   "tests_passed": 157,
   "synthetic_full_pipeline_smoke_passed": true,
   "real_optimizer_or_forecaster_validated_by_new_fixture": false,
-  "real_blocks_evaluated": 0,
+  "real_blocks_evaluated": 1,
   "source_hashes_unchanged": true,
   "resume_guards_tested": [
     "HTTP404 preserves original evidence",
-    "existing forecast blocks automatic retry"
+    "existing forecast blocks automatic retry",
+    "successful retry preserves failed attempt"
   ],
-  "boundary": "The current real attempt failed before fitting. Numerical components retain prior studies; this milestone does not verify real fresh-block performance."
+  "block1": {
+    "verification": "passed",
+    "trajectories": 30,
+    "learned_intervals": 54432,
+    "graph_nodes": 10277,
+    "solver_rows": 6985,
+    "max_weekly_identity_error_aud": 1.737987531669205e-11
+  },
+  "boundary": "Block 1 is one fresh market week with synthetic activation paths; it is not panel-level confirmation and does not reopen the failed promotion gate."
 }

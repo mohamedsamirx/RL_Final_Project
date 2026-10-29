@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "trajectories": 30,
+  "learned_intervals": 54432,
+  "graph_nodes": 10277,
+  "solver_rows": 6985,
+  "max_weekly_identity_error_aud": 1.737987531669205e-11,
+  "frozen_model_predictions_recomputed": true,
+  "causal_forecasts_refit_and_compared": true,
+  "source_hashes_checked": 144,
+  "panel_complete": false
+}
