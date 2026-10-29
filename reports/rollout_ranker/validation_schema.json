@@ -1,0 +1,5 @@
+{
+  "legacy_columns": "q_0,q_1,q_2,q_3",
+  "semantics": "Dimensionless soft Borda scores (sum of three pair win probabilities), not Q values or calibrated probabilities",
+  "score_gap": "Dimensionless difference of largest two soft Borda scores"
+}

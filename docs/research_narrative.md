@@ -337,3 +337,28 @@ flat learned continuation, but it is not out-of-sample validation. The result
 justifies a **bounded** continuation-aware ranking experiment trained on the
 existing counterfactual states with corrected labels, not a promotion decision.
 July remains development evaluation and August remains unacquired.
+
+
+## Revised rollout labels: improved training fit, mixed control (2026-10-29)
+
+The [pairwise study](../reports/rollout_ranker/README.md) trains one gap-weighted
+classifier on existing Q24 comparisons, with IPW-only, myopic-label and June26
+origin-date controls. All twelve models and forty-eight replays are preserved.
+The primary improves in-sample Q24 ranking fit markedly and beats both matched
+controls, but its ordinary-July median only exceeds fixed joint MPC by 3.05 AUD.
+Median seed-ID-paired difference versus old FQI is −8.13, so the fixed gate fails.
+Its lower observed downside and narrower seed return range are descriptive, not
+a replacement selection objective.
+
+June26 supplies 76.25% of primary pair weight. On common old-FQI-visited July
+states, the new models have larger conditional local gaps than old FQI despite
+the primary's higher marginal weekly median. Training fit, local diagnostic
+quality and trajectory value remain distinct quantities. Soft Borda also admits
+cycles and is not a calibrated value or market probability. This is established
+supervised cost-sensitive learning, not new sequential RL.
+
+The preceding implementation review reconstructed the full training-tail traces
+and resolved provenance/reporting caveats without changing numerical scores.
+The next paper work should organize these controlled measurement findings and
+predeclare independent confirmation; it should not silently add architectures
+or open the reserved August 2025 test after a failed gate.

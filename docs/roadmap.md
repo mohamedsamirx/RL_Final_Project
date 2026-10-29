@@ -541,3 +541,30 @@ the diagnostic-paper framing rather than adding another architecture.
 See the [training-tail report](../reports/training_tail/README.md),
 [project review](research/project_review_2026-10-28.md), and updated
 [paper outline](paper/outline.md).
+
+
+## Rollout-label selector and implementation re-audit — 2026-10-29
+
+[Implementation review](../reports/training_tail_reaudit_2026_10_29/README.md)
+completes the requested code/provenance check: all 134,201 previous suffix nodes
+and 135,737 solver records replay correctly. The omitted dynamic-code dependency
+was anchored to its prior lock/Git content, range wording corrected, and SOC
+stratum origin semantics clarified with a separate within-stratum statistic.
+No previous numerical score or model needed correction.
+
+[New controlled experiment](../reports/rollout_ranker/README.md): four pairwise
+classifier families × three seeds, 48 actual-SOC July replays. Primary median
+25,499.89 AUD is 3.05 above joint MPC, but the frozen seed-ID-paired comparison
+with old FQI has median −8.13. Six of seven conditions pass; promotion fails.
+Neither the better marginal median nor observed CVaR loss 6.36 replaces that
+failed condition. August remains unacquired.
+
+| ID | Priority | Status | Next question |
+|---|---|---|---|
+| 41 | Science | Complete: training-week tail labels | Material opportunities recur, heavily clustered around June26; in-sample labels justify one bounded learner trial. |
+| 42 | Science | Complete: gap-weighted pairwise selector | Revised labels/weighting improve in-sample fit and matched controls, but do not clear every development condition. |
+| 43 | Next science | Proposed, not executed | Consolidate empirical diagnostic claims and freeze an independent multi-block confirmation design before another model is attempted. No fresh data acquisition or failed-selector promotion is authorized by this result. |
+
+Keep empirical-diagnostics paper framing; pairwise cost-sensitive classification
+is established prior art. The new method is supervised rollout-policy improvement,
+not a new FQI/RL algorithm or proof of market superiority.

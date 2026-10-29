@@ -324,3 +324,39 @@ material means the prespecified AUD1 threshold. The 18 material occurrences
 are two origins. One-hour/two-hour results are reported together without
 horizon selection. No new policy is trained or promoted; no August 2025 data
 is acquired. Root documentation changes do not alter earlier numerical locks.
+
+
+## Full implementation review and rollout-label selector — 2026-10-29
+
+The preceding training-tail work was rechecked beyond reported numbers. All
+62 original locks, explicit dynamic advantage predictions, 134,201 suffix nodes,
+55,368 activation branches and 135,737 solver records reconcile. A missing
+dynamic-code dependency in the original lock is retrospectively anchored to
+its prior lock and Git content, without pretending it was originally covered.
+Range wording is corrected; a separate within-stratum origin statistic prevents
+a low/high-SOC interpretation error. A meaningful regression test covers that
+distinction and cross-week index collisions. Original numerical outputs/models
+and historical records are preserved. The audit shadow-write metadata incident
+is documented with exact restoration; no computational data or model changed.
+
+The new selector freezes 210 sources, row/pair data and twelve models before
+48 July replays. Its independent audit passes first attempt: all 6,921 joins,
+3,868/3,868/3,892/3,281 pair rows, twelve exact forest refits (every tree node
+and value), full parameter metadata, 96,768 choices and physical/cash intervals,
+9,675 solver records, and all seven conditions. Maximum relative gap is
+9.93468e−7. The final source hashes match. No fitted model or numerical result
+was changed to satisfy the audit.
+
+The report checker independently re-predicts 176,904 diagnostic rows on the
+training grid and common July reference states, checks action gaps/weights,
+reconstructs pair cycles with a separate matrix test, and verifies matched
+comparisons, support concentration and gate arithmetic. Four PNG/vector-PDF
+pairs are visually inspected. Full suite:150 tests pass; new sources pass Ruff.
+
+Interpretation: conditional historical labels are not optimal expected Q;
+classifier scores are dimensionless and uncalibrated; equal tree counts are not
+equal capacity. Seeds/paths are not independent markets, June-date exclusion is
+not information purging, and corrected target fit does not establish a weekly
+policy improvement. The paired old-FQI condition fails despite a favorable
+marginal median; no aggregation/seed/control is selected after outcomes.
+The primary is not promoted and August remains unacquired.

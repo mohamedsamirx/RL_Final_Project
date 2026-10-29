@@ -1,0 +1,22 @@
+{
+  "status": "reported",
+  "primary_median_value_aud": 25499.887202201087,
+  "primary_minus_joint_marginal_aud": 3.0537920965107332,
+  "primary_minus_old_fqi_marginal_median_aud": 22.599947148744832,
+  "median_paired_old_fqi_aud": -8.128933130246878,
+  "passed_gate_conditions": 6,
+  "gate_conditions": 7,
+  "promote": false,
+  "source": "Reused July development; all seeds and paths retained; no independent-market inference"
+}
+           family  median_iid_value_aud  median_daily_cvar_loss_aud  seed_return_range_aud
+          q24_gap          25499.887202                    6.359550              52.698280
+          q24_ipw          25435.544802                    9.078015               3.012927
+           m1_gap          25329.169620                   20.855534               5.281915
+q24_gap_no_june26          25493.654970                   23.412722              27.245967
+          old_fqi          25477.287255                   11.428141             249.851596
+          adv_fqi          25431.040556                   27.076960             158.978932
+      energy_only          25011.497164                   44.678845                    NaN
+       fixed_mark          25080.775895                   30.942622                    NaN
+    joint_nominal          25496.833410                   19.851916                    NaN
+    q_persistence          25283.863499                   27.505036                    NaN

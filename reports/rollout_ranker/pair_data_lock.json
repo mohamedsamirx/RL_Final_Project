@@ -1,0 +1,36 @@
+{
+  "source_hashes": {
+    "reports/rollout_ranker/training_states.npz": "8aa35386a8996ee351a60a923ef42bf7146a24b68241bb4d305ee4aa8f203283",
+    "reports/rollout_ranker/training_states.csv": "4100722dc6bb5c0c284b6dd0057f768c02e367826a329527587b95481c285f06",
+    "reports/rollout_ranker/pairs/q24_gap.npz": "a5e31f5810b30374ddd63f056018ccf8386da768cddc3ec242e17dd5b3b25e8b",
+    "reports/rollout_ranker/pairs/q24_ipw.npz": "6f4b3c5d213a9190ba6d70e19a0cd0e58b1e85ca68f4420432b9ccbc3e1974b5",
+    "reports/rollout_ranker/pairs/m1_gap.npz": "f1ffad71199af6a22529cda27f215319df0006b64b872ea24f4d5a6585248496",
+    "reports/rollout_ranker/pairs/q24_gap_no_june26.npz": "1ba56dc9768ff8033a9a7c28df9a8be6f316d773331d3aea12d30592c77925c5"
+  },
+  "pair_ids": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      3
+    ]
+  ]
+}

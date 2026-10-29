@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "scope": "Independent source and row joins, causal observation perturbations, pair targets and weights, exact deterministic forest refits, seeded planning cache, solver certificates and physical replay accounting",
+  "verifier_sha256": "1443ce8fd6b4c57e8e2d40d411bf0e6815ff72f0398ef602ae402b1c538f0fe2",
+  "run_spec_sha256": "cf1a572b40cf73094367c3a8d5ca195a15747dd8d5a4274fad6a7f7dc6688a0b",
+  "model_lock_sha256": "17845ab672b48f22114993b98ec46e459abf695394517a203dbbe66afda5a47f",
+  "criteria": {
+    "median_primary_exceeds_every_fixed": true,
+    "at_least_two_seeds_exceed_train_constant": true,
+    "median_daily_cvar_no_worse_than_constant": true,
+    "median_paired_minus_old_fqi_positive": false,
+    "median_paired_minus_adv_positive": true,
+    "median_paired_minus_q24_ipw_positive": true,
+    "median_paired_minus_m1_gap_positive": true
+  },
+  "counters": {
+    "refit_models": 12,
+    "pair_rows": {
+      "q24_gap": 3868,
+      "q24_ipw": 3868,
+      "m1_gap": 3892,
+      "q24_gap_no_june26": 3281
+    },
+    "validation_trajectories": 48,
+    "validation_intervals": 96768,
+    "validation_choices": 96768,
+    "validation_solver_rows": 9675,
+    "training_states": 6921,
+    "max_validation_relative_gap": 9.934680003837231e-07
+  },
+  "conditional_test_acquired": false
+}

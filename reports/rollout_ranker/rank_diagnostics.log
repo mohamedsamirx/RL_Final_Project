@@ -1,0 +1,27 @@
+            model  pair_rows  informative_states  june26_pair_rows  june26_fraction_total_pair_weight
+          q24_gap       3868                1211               587                           0.762549
+          q24_ipw       3868                1211               587                           0.044627
+           m1_gap       3892                1218               590                           0.799279
+q24_gap_no_june26       3281                1027                 0                           0.000000
+               scope stratum             model  seed  states  raw_mean_gap_aud  weighted_mean_gap_aud  maximum_gap_aud  gap_over_1_count  strict_pair_cycle_fraction
+old_fqi_visited_july     all           q24_gap    42    1503          0.264677               0.264677        23.535449                36                    0.089820
+old_fqi_visited_july     all           q24_gap    43    1503          0.274131               0.274131        23.535449                45                    0.077844
+old_fqi_visited_july     all           q24_gap    44    1503          0.265297               0.265297        23.535449                36                    0.065868
+old_fqi_visited_july     all           q24_ipw    42    1503          0.244358               0.244358        23.535449                27                    0.035928
+old_fqi_visited_july     all           q24_ipw    43    1503          0.245396               0.245396        23.535449                27                    0.053892
+old_fqi_visited_july     all           q24_ipw    44    1503          0.245698               0.245698        23.535449                27                    0.029940
+old_fqi_visited_july     all            m1_gap    42    1503          0.103182               0.103182         7.223007                18                    0.333999
+old_fqi_visited_july     all            m1_gap    43    1503          0.102421               0.102421         7.223007                18                    0.264804
+old_fqi_visited_july     all            m1_gap    44    1503          0.104270               0.104270         7.223007                18                    0.341317
+old_fqi_visited_july     all q24_gap_no_june26    42    1503          0.271852               0.271852        23.535449                45                    0.037259
+old_fqi_visited_july     all q24_gap_no_june26    43    1503          0.332129               0.332129        23.535449                54                    0.035928
+old_fqi_visited_july     all q24_gap_no_june26    44    1503          0.332129               0.332129        23.535449                54                    0.053892
+old_fqi_visited_july     all               fqi    42    1503          0.053098               0.053098         4.495486                 9                         NaN
+old_fqi_visited_july     all               fqi    43    1503          0.143534               0.143534        14.660801                27                         NaN
+old_fqi_visited_july     all               fqi    44    1503          0.251825               0.251825        18.328681                36                         NaN
+old_fqi_visited_july     all           adv_fqi    42    1503          0.211976               0.211976        30.775564                18                         NaN
+old_fqi_visited_july     all           adv_fqi    43    1503          0.254153               0.254153        30.775564                36                         NaN
+old_fqi_visited_july     all           adv_fqi    44    1503          0.063320               0.063320         5.747547                 9                         NaN
+old_fqi_visited_july     all            myopic    42    1503          0.064431               0.064431         5.747547                 9                         NaN
+old_fqi_visited_july     all            myopic    43    1503          0.172213               0.172213        18.328681                18                         NaN
+old_fqi_visited_july     all            myopic    44    1503          0.230886               0.230886        18.328681                27                         NaN
