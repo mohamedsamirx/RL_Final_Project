@@ -1,0 +1,7 @@
+{
+  "original_sha256": "a63cfacf4e4ba0cc29ce38a85fe93e351a77842e7569e82466500d634d298ac6",
+  "revised_sha256": "29ee6987c521b799b4e2e652c30e0d0dcd02c80ec4f04b6c429ed218108b87d0",
+  "reason": "The first separate audit rejected saved solar versus raw market at 3.55e-15 MW from existing serialization/computation precision. Relax only market-signal equality from exact zero to 1e-12; no experiment, output or financial tolerance changed. Preserve original frozen verifier and manifest. Added explicit dual-version hash checking.",
+  "date": "2026-10-29",
+  "clean_run_compatibility": "When no amendment exists, a fresh run verifies every frozen source hash directly. This existing run verifies the preserved original and revised verifier hashes."
+}

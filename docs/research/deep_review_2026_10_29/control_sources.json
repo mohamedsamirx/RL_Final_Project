@@ -1,0 +1,89 @@
+{
+  "scope": "Targeted primary full-text section review; not exhaustive proof verification",
+  "papers": [
+    {
+      "id": "aggrevate",
+      "authors": "Ross and Bagnell",
+      "year": 2014,
+      "title": "Reinforcement and Imitation Learning via Interactive No-Regret Learning",
+      "url": "https://arxiv.org/pdf/1406.5979",
+      "read_scope": "Sections 2\u20133 algorithms and distribution assumptions; appendix Lemma 4.3 and telescoping proof",
+      "full_text_counted": true,
+      "accessed": "2026-10-29",
+      "pdf_sha256": "8039a4d7d59529069668f592c37c47eac058cdbad9dfdae5a28ad8f63ff91a65",
+      "evidence_boundary": "Cost-to-go supervision and collection under the learner distribution are coupled design choices. Appendix Lemma 4.3 expresses total performance difference through reference-policy advantages on the evaluated policy\u2019s occupancy. This directly motivates our full-week accounting. Our deterministic sample-path telescope is an arithmetic specialization, not implementation of AGGREVATE or a no-regret theorem for our forests."
+    },
+    {
+      "id": "cbpi",
+      "authors": "Lagoudakis and Parr",
+      "year": 2003,
+      "title": "Approximate Policy Iteration using Large-Margin Classifiers",
+      "url": "https://www.ijcai.org/Proceedings/03/Papers/228.pdf",
+      "read_scope": "Sections 3\u20135: rollout classification, representative-state distribution, experiments",
+      "full_text_counted": true,
+      "accessed": "2026-10-29",
+      "pdf_sha256": "4ca951e3beb40e8c5f8af66e07672e320cb67af5b4a3c6452ac6410c64c62c35",
+      "evidence_boundary": "Rollouts can supply action labels for a classifier without fitting a global value function. The paper explicitly discusses representative-state selection and withholding labels when action values are indistinguishable. Our pairwise ranker is therefore connected to established classification-based policy iteration; changing the classifier alone is not a novelty claim. Neither imperfect labels nor incomplete state coverage yields automatic policy improvement."
+    },
+    {
+      "id": "csapi",
+      "authors": "Lazaric, Ghavamzadeh and Munos",
+      "year": 2016,
+      "title": "Analysis of Classification-based Policy Iteration Algorithms",
+      "url": "https://www.jmlr.org/papers/volume17/10-364/10-364.pdf",
+      "read_scope": "Introduction, algorithm and finite-sample error decomposition; proof statements inspected, not all appendix derivations verified",
+      "full_text_counted": true,
+      "accessed": "2026-10-29",
+      "pdf_sha256": "801ccf98fbf3d3368b08ad1837214b35ae3d528820bb9f526b0d22f797a83518",
+      "evidence_boundary": "Action-regret-weighted classification is an established reduction. Analysis separates estimation, policy-class approximation and sampling-distribution coverage. A lower error on our old grid does not establish improvement under a new policy\u2019s visitation. The finite-sample discounted setting and concentrability conditions cannot be imported as guarantees for one reused finite battery week."
+    },
+    {
+      "id": "rollout",
+      "authors": "Bertsekas, Tsitsiklis and Wu",
+      "year": 1997,
+      "title": "Rollout Algorithms for Combinatorial Optimization",
+      "url": "https://web.mit.edu/dimitrib/www/rollout.pdf",
+      "read_scope": "Sections 2\u20134: sequential improvement conditions and alternative/fortified rollout constructions",
+      "full_text_counted": true,
+      "accessed": "2026-10-29",
+      "pdf_sha256": "144c09914c0a11ca8b93c0224e1507443e6f3040a244a9fec259f45c080c624a",
+      "evidence_boundary": "One-step improvement uses continuation of the same base heuristic under stated consistency/termination conditions. Comparing truncated returns closed with a linear inventory mark is not the same comparison as full base-policy continuation. The combinatorial setting differs from battery MPC, but the distinction between a base-policy value and a convenient terminal proxy transfers directly."
+    },
+    {
+      "id": "spi",
+      "authors": "Pirotta, Restelli, Pecorino and Calandriello",
+      "year": 2013,
+      "title": "Safe Policy Iteration",
+      "url": "https://proceedings.mlr.press/v28/pirotta13.pdf",
+      "read_scope": "Sections 3\u20135: distribution-distance bounds, exact/approximate conservative improvement and stopping",
+      "full_text_counted": true,
+      "accessed": "2026-10-29",
+      "pdf_sha256": "4c187f977e874cb421e85bb1428e7f11a35f1063f1ef7cf1db2c8cf240088772",
+      "evidence_boundary": "Approximate evaluation or restricted policy classes can defeat monotone greedy improvement. Conservative updates trade estimated advantage against distribution movement and stop when the bound cannot certify improvement. Our economic replay gates are not this theorem, and hard physical feasibility is a separate property from a revenue-improvement certificate. Consider conservative learning only after diagnosing value and occupancy errors."
+    },
+    {
+      "id": "cpi",
+      "authors": "Kakade and Langford",
+      "year": 2002,
+      "title": "Approximately Optimal Approximate Reinforcement Learning",
+      "url": "https://homes.cs.washington.edu/~sham/papers/rl/aoarl.pdf",
+      "read_scope": "Section 4 through Theorem 4.1/Corollary 4.2 and algorithm description, inspected via OCR pages 4\u20138 because text encoding is damaged",
+      "full_text_counted": true,
+      "accessed": "2026-10-29",
+      "pdf_sha256": "2b7285ffa961696f9a37f2c10d921a3fcf9bd8b33f7ce78c69f0813676422db2",
+      "evidence_boundary": "Exploratory restart distributions and conservative policy mixtures address the interaction of advantage estimation and state visitation. Improvement requires the stated advantage/error assumptions; ordinary finite forests and our selected state grid do not satisfy a demonstrated certificate. OCR is imperfect: no constants or detailed proof reconstruction are claimed here."
+    },
+    {
+      "id": "nmpc",
+      "authors": "Gros and Zanon",
+      "year": 2019,
+      "title": "Data-driven Economic NMPC using Reinforcement Learning",
+      "url": "https://arxiv.org/pdf/1904.04152",
+      "read_scope": "Section III Theorem 1, Corollary 1 and conditions; parameterized NMPC and RL tuning sections",
+      "full_text_counted": true,
+      "accessed": "2026-10-29",
+      "pdf_sha256": "6ec8764942d9c9afbada4f76600411789a9f3abd2a588c7f956e48a91bf993f3",
+      "evidence_boundary": "Theory shows how suitable stage/terminal costs can recover an optimal policy even with an incorrect prediction model under explicit conditions. It does not say that our fixed median-price inventory mark is adequate. Learning costs or terminal values inside a feasible MPC is a credible later direction, but is premature until the current terminal-proxy mismatch is measured."
+    }
+  ]
+}

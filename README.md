@@ -7,7 +7,9 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
-- [Latest science: rollout-label pairwise selector and failed promotion gate](reports/rollout_ranker/README.md)
+- [Latest science: signed full-week advantages versus short continuation](reports/signed_advantage/README.md)
+- [20-paper method/evaluation review and next research design](docs/research/deep_review_2026_10_29/README.md)
+- [Previous: rollout-label pairwise selector and failed promotion gate](reports/rollout_ranker/README.md)
 - [Implementation re-audit and corrected training-tail interpretations](reports/training_tail_reaudit_2026_10_29/README.md)
 - [Previous: fixed-policy continuation across training weeks](reports/training_tail/README.md)
 - [Internal V1–V5 project review and paper assessment](docs/research/project_review_2026-10-28.md)
