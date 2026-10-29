@@ -374,3 +374,14 @@ Original verifier preserved after a documented equality-tolerance amendment
 for a 3.55e−15 MW saved solar difference. No experimental result was changed.
 This is computational verification, not independent scientific replication or
 proof of generalization; no old gate or August restriction was changed.
+
+
+## Calendar-panel readiness and unavailable-data audit (2026-10-29)
+
+[Evidence](../reports/mechanism_replication/README.md). Exposure inventory reads
+only archive names, quality metadata and CSV timestamp columns. The execution
+lock covers 144 files and precedes acquisition. All source hashes and 54 processed
+archive hashes still match after the recorded HTTP404 failure. No forecaster
+fit, selector fit or policy evaluation occurred.157 tests pass; the new full
+pipeline smoke uses synthetic signals/stubs and is not optimizer or market
+validation. No partial-week results, alternate dates or automatic monitor.

@@ -1,0 +1,12 @@
+{
+  "error": "HTTPError('404 Client Error: The requested content does not exist. for url: https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20261028.zip')",
+  "status": "unavailable",
+  "dates": {
+    "index": 0,
+    "name": "calendar_01",
+    "test_start": "2026-10-22",
+    "warmup_start": "2026-10-01",
+    "test_end_exclusive": "2026-10-29"
+  },
+  "replacement": null
+}

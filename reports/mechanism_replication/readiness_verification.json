@@ -1,0 +1,13 @@
+{
+  "status": "readiness_and_failure_verified",
+  "tests_passed": 157,
+  "synthetic_full_pipeline_smoke_passed": true,
+  "real_optimizer_or_forecaster_validated_by_new_fixture": false,
+  "real_blocks_evaluated": 0,
+  "source_hashes_unchanged": true,
+  "resume_guards_tested": [
+    "HTTP404 preserves original evidence",
+    "existing forecast blocks automatic retry"
+  ],
+  "boundary": "The current real attempt failed before fitting. Numerical components retain prior studies; this milestone does not verify real fresh-block performance."
+}
