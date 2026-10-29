@@ -1,0 +1,6 @@
+{
+  "issue": "The report verifier writes analysis_manifest.json; initial shadow setup mistakenly symlinked that output path. Caught via git status; original restored byte-for-byte from pre-task clean HEAD. No raw numerical table or model was changed.",
+  "original_sha256": "a408789eaee6a97147ce5f0def5645a7f0c160acdf43c99c48b3d7878f4a5485",
+  "temporary_manifest_sha256": "4079dde2fa22cb66b8960f16f91c15c9821f49983542dea31acc5d31a7d5c7a4",
+  "resolution": "Restored original; future shadow construction excludes all output basenames, including analysis_manifest.json."
+}

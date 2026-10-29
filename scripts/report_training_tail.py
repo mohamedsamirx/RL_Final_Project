@@ -366,7 +366,7 @@ joint-MPC tail is a different target from the learned FQI continuation.
 - The mean shortfall is **AUD {summary['raw_mean_shortfall_aud']:.4f}** raw and
   **AUD {summary['weighted_mean_shortfall_aud']:.4f}** weighted; the maximum is
   **AUD {summary['max_shortfall_aud']:.4f}**.
-- The across-expert continuation correction `Q24 - M1` has mean
+- The across-expert **range** of the continuation correction `Q24 - M1` has mean
   **AUD {summary['raw_mean_correction_span_aud']:.4f}** raw and
   **AUD {summary['weighted_mean_correction_span_aud']:.4f}** weighted. Thus the
   selected action's successor opportunity is not uniformly identical across

@@ -28,7 +28,7 @@ joint-MPC tail is a different target from the learned FQI continuation.
 - The mean shortfall is **AUD 9.3425** raw and
   **AUD 0.9569** weighted; the maximum is
   **AUD 3732.5892**.
-- The across-expert continuation correction `Q24 - M1` has mean
+- The across-expert **range** of the continuation correction `Q24 - M1` has mean
   **AUD 44.0120** raw and
   **AUD 4.8265** weighted. Thus the
   selected action's successor opportunity is not uniformly identical across
@@ -215,3 +215,20 @@ A next experiment would be justified only with a new predeclared design:
 
 This study does not promote a learner, select a horizon, or establish a
 recoverable weekly improvement.
+
+
+## Additional implementation review — 2026-10-29
+
+The [implementation audit](../../docs/research/training_tail_implementation_audit_2026_10_29.md)
+checks code and provenance beyond headline results. A missing dynamic model-code
+dependency in the original lock is retrospectively anchored to its prior lock
+and Git commit; no actual drift was found. The range-versus-mean wording above
+is corrected in this README and its generator, with numerical tables unchanged.
+The historical report verification is retained in the dated re-audit folder.
+
+The generic origin-materiality field for a state-specific stratum describes
+materiality anywhere on the origin's full SOC grid. It must not be interpreted
+as materiality within a low/high-SOC subset. Separate explicit within-stratum
+fractions are provided in the dated re-audit CSV; original rare/nonrare headline
+fractions are unaffected. These corrections do not retroactively extend the
+original pre-execution lock.

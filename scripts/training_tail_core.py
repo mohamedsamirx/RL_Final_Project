@@ -144,7 +144,13 @@ def summarize_origins(origins, weight_column="weight"):
 
 
 def stratified_summary(states, origins, strata, weight_column="weight"):
-    """Raw and weighted summaries for a named origin/state stratum."""
+    """Raw and weighted summaries for a named origin/state stratum.
+
+    The legacy ``weighted_material_origin_fraction`` means materiality anywhere
+    on an origin's full nine-SOC grid, conditional on that origin having a state
+    represented in this stratum. For SOC/control strata this differs from
+    materiality within the restricted stratum. State metrics use only its rows.
+    """
     records = []
     for name, state_mask in strata.items():
         state_part = states.loc[state_mask]

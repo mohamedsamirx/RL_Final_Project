@@ -1,0 +1,205 @@
+{
+  "status": "passed",
+  "verifier_sha256": "356a638c553bea1b47ea35135c6adda1d31cdc6d89296ce356705b5660bdefea",
+  "checks": [
+    "frozen_sources_and_upstream_audit_scope",
+    "original_stratified_origin_sample_and_nine_soc_grid",
+    "complete_solver_certificates_and_bank_prefix",
+    "exact_planner_cache_first_use_sequences",
+    "all_branch_cash_physics_and_suffix_recursion",
+    "candidate_expectation_and_marked_Q24_Q12",
+    "winner_sets_rank_gaps_and_in_sample_learner_gaps",
+    "origin_inverse_probability_weighted_aggregates"
+  ],
+  "eligibility": {
+    "eligible_origins": 769,
+    "states": 6921,
+    "rare_origins": 69,
+    "energy_spike_origins": 67,
+    "reserve_high_origins": 3,
+    "states_per_origin": 9
+  },
+  "counts": {
+    "states": 6921,
+    "origins": 769,
+    "weeks": 4,
+    "candidate_rows": 27684,
+    "branch_rows": 55368,
+    "suffix_nodes": 134201,
+    "solver_rows": 135737,
+    "original_solver_prefix_rows": 25294,
+    "new_tail_solver_rows": 110443
+  },
+  "solver_certificates": {
+    "reserve_validation_2025_01": {
+      "rows": 27832,
+      "max_absolute_gap_aud": 0.010909669266766286,
+      "max_relative_gap": 9.996016861926023e-07,
+      "rows_at_gap_limit": 0
+    },
+    "inventory_february_2025": {
+      "rows": 36990,
+      "max_absolute_gap_aud": 0.004321530617744429,
+      "max_relative_gap": 9.999168618411567e-07,
+      "rows_at_gap_limit": 0
+    },
+    "reserve_validation_2025_04": {
+      "rows": 26254,
+      "max_absolute_gap_aud": 0.011976828091064817,
+      "max_relative_gap": 9.997055013030573e-07,
+      "rows_at_gap_limit": 0
+    },
+    "inventory_june_2025": {
+      "rows": 44661,
+      "max_absolute_gap_aud": 0.10093787971709389,
+      "max_relative_gap": 9.996469102981588e-07,
+      "rows_at_gap_limit": 0
+    }
+  },
+  "cache_accounting": {
+    "reserve_validation_2025_01": {
+      "unique_suffixes": 28591,
+      "branch_root_memo_hits": 10392,
+      "recursive_child_memo_hits": 946,
+      "total_memo_hits": 11338,
+      "planner_cache_keys": 27832,
+      "new_solver_first_uses": 23242
+    },
+    "inventory_february_2025": {
+      "unique_suffixes": 36440,
+      "branch_root_memo_hits": 11480,
+      "recursive_child_memo_hits": 977,
+      "total_memo_hits": 12457,
+      "planner_cache_keys": 36990,
+      "new_solver_first_uses": 29546
+    },
+    "reserve_validation_2025_04": {
+      "unique_suffixes": 25191,
+      "branch_root_memo_hits": 9785,
+      "recursive_child_memo_hits": 973,
+      "total_memo_hits": 10758,
+      "planner_cache_keys": 26254,
+      "new_solver_first_uses": 21907
+    },
+    "inventory_june_2025": {
+      "unique_suffixes": 43979,
+      "branch_root_memo_hits": 15345,
+      "recursive_child_memo_hits": 1579,
+      "total_memo_hits": 16924,
+      "planner_cache_keys": 44661,
+      "new_solver_first_uses": 35748
+    }
+  },
+  "key_results": {
+    "states": 6921,
+    "origins": 769,
+    "week_count": 4,
+    "rare_origins": 69,
+    "energy_spike_origins": 67,
+    "material_origins": 95,
+    "material_origin_fraction_raw": 0.1235370611183355,
+    "material_origin_fraction_weighted": 0.07356240406187271,
+    "material_state_occurrences": 146,
+    "disjoint_origins": 221,
+    "disjoint_origin_fraction_raw": 0.28738621586475943,
+    "disjoint_origin_fraction_weighted": 0.25209587908844017,
+    "disjoint_state_occurrences": 349,
+    "raw_mean_shortfall_aud": 9.342490966158536,
+    "weighted_mean_shortfall_aud": 0.9569347130656389,
+    "raw_median_shortfall_aud": 0.0,
+    "max_shortfall_aud": 3732.589227475821,
+    "raw_mean_correction_span_aud": 44.01202065544153,
+    "weighted_mean_correction_span_aud": 4.826517196961748,
+    "nonflat_correction_states": 1053,
+    "by_week": [
+      {
+        "week": "reserve_validation_2025_01",
+        "origins": 169,
+        "states": 1521,
+        "rare_origins": 5,
+        "energy_spike_origins": 5,
+        "material_origins": 7,
+        "disjoint_origins": 41,
+        "material_states": 9,
+        "raw_mean_shortfall_aud": 0.02578107550586574,
+        "weighted_mean_shortfall_aud": 0.026499757286313087
+      },
+      {
+        "week": "inventory_february_2025",
+        "origins": 189,
+        "states": 1701,
+        "rare_origins": 0,
+        "energy_spike_origins": 0,
+        "material_origins": 19,
+        "disjoint_origins": 58,
+        "material_states": 24,
+        "raw_mean_shortfall_aud": 0.1000402670890863,
+        "weighted_mean_shortfall_aud": 0.1000402670890863
+      },
+      {
+        "week": "reserve_validation_2025_04",
+        "origins": 159,
+        "states": 1431,
+        "rare_origins": 0,
+        "energy_spike_origins": 0,
+        "material_origins": 6,
+        "disjoint_origins": 32,
+        "material_states": 8,
+        "raw_mean_shortfall_aud": 0.03318071392765383,
+        "weighted_mean_shortfall_aud": 0.03318071392765383
+      },
+      {
+        "week": "inventory_june_2025",
+        "origins": 252,
+        "states": 2268,
+        "rare_origins": 64,
+        "energy_spike_origins": 62,
+        "material_origins": 63,
+        "disjoint_origins": 90,
+        "material_states": 105,
+        "raw_mean_shortfall_aud": 28.396171457226544,
+        "weighted_mean_shortfall_aud": 3.345601696506461
+      }
+    ]
+  },
+  "source_hashes_verified": 62,
+  "limitations": [
+    "reused training-grid origins, not states visited by any policy",
+    "nine fixed SOC values per origin are not nine independent events",
+    "future requests follow saved IID path 1701, not its distribution",
+    "fixed joint_nominal continuation is not an optimal Q or upper bound",
+    "learner gaps are in-sample at the training states used to fit the models",
+    "no August data, learner fitting, promotion, or statistical market inference"
+  ],
+  "numerical_output_sha256": {
+    "COMPLETE.json": "70768553649df37d339c24a9ca7feaa879a8db6dd82edf8afe45eb5b6af66895",
+    "analysis_manifest.json": "a408789eaee6a97147ce5f0def5645a7f0c160acdf43c99c48b3d7878f4a5485",
+    "execution_lock.json": "f3ead5d5d9835c0cf1561361969a8b8eb60eb1437c342ff2ed8d6cd351dab2ef",
+    "inventory_february_2025/COMPLETE.json": "02ee461a8911c2a0848679b3765e98ae8a684a3bf18058af325486f810afde07",
+    "inventory_february_2025/branches.csv": "3417d205b646b8e00512e6da4360bea8336aef615d35e0957455dc53ce2a58fb",
+    "inventory_february_2025/candidates.csv": "0c8274ce66aeaf306fee0b22867d062d20a19b5ea038b9fee0e8da41464f8b41",
+    "inventory_february_2025/solver.csv": "45d90f4b217704c0880294be41c31b9e9f3260eeaca32e9290e65475b366b715",
+    "inventory_february_2025/state_scores.csv": "93f7842af7a65ec3d12a669f55e818ed00e42e80769b7bd228e889a26fba378b",
+    "inventory_february_2025/tail_steps.csv": "de07d350319baf718bc71bb3257ea8487501bd3727f81d10156c13b2005a94ad",
+    "inventory_june_2025/COMPLETE.json": "cdf13ac7ce89fd2ffcca8dd10a43585e7858ba85a2cff6e9523b23d4517faa0a",
+    "inventory_june_2025/branches.csv": "47c29cf890dcd202f4ed3cc4ec5b362168a1902014462f448112e0a6d43883ec",
+    "inventory_june_2025/candidates.csv": "086f74c63c078df41a180cbd5ae979259e6a9ca0c5cdeb0d976d27b54a214a7b",
+    "inventory_june_2025/solver.csv": "033f5dbadc425d6c01af94b4dc099dc3e8970b4b1d1e1afdae0644c385e514ee",
+    "inventory_june_2025/state_scores.csv": "0a160e6cc1570591618e51fdb2daa6f3b5e66f1bdec9a493d7877dbcb323d7f4",
+    "inventory_june_2025/tail_steps.csv": "69230d6d89f9c796f703751c2cb099a43d26f9e1f0d08ff978017d0082a9cb01",
+    "report_summary.json": "4c9fa123bbc380e6ee5a4c47c645199d1f50128380fbfeacf35f88667b902212",
+    "reserve_validation_2025_01/COMPLETE.json": "1ee14c79e31fa95202ab27098c83f2d61d4a55dfd28cf83deef861b23902cf30",
+    "reserve_validation_2025_01/branches.csv": "bc928647f0aa9d9748316c04f1bfc6250c8caeee42c42e174857bb71d8ae8eb8",
+    "reserve_validation_2025_01/candidates.csv": "6563030c70c1243e3fee47e77d7c32648c223e48875b8327eab91807ce94726e",
+    "reserve_validation_2025_01/solver.csv": "f064803652f9e234bbbb088d16a4b522a4d01333c5fa149cbc4e426b65555403",
+    "reserve_validation_2025_01/state_scores.csv": "6c1a1ecd8954a08e013f26c7b4a86c04444b9932ded497eaa2cba9f9e1c6c229",
+    "reserve_validation_2025_01/tail_steps.csv": "0fe959fa06e00c0ded9b522da0abda4be66770dc703a6548640fcdc3cbcf33c6",
+    "reserve_validation_2025_04/COMPLETE.json": "4aef7101a006d5299e5d31e0f27df3171921ff256ec5ad47b4debf2deccb2284",
+    "reserve_validation_2025_04/branches.csv": "64480c51a26685e20a4e0f3116572fb840695ac90e3134c25e8f359413e921bf",
+    "reserve_validation_2025_04/candidates.csv": "cefeb861d0a781a2c0c22e130048953aae066aa73372ffb449116a2941161e52",
+    "reserve_validation_2025_04/solver.csv": "144a04b6fdfecd197d3056051e3f2c31446f58bba3572be408488c3f7a58cfef",
+    "reserve_validation_2025_04/state_scores.csv": "7ba09a04a36e836e1f451ecd21cf0ba2bc0483c9d941cb7b09be7302b7528f53",
+    "reserve_validation_2025_04/tail_steps.csv": "47cf094e9c3adf02841140adad7be8ab43286ff2a4be378a4d782e458f8df38b",
+    "spec.json": "4da0ac140651b398bfc1ed802a90d22ff5a5a840d4b9134dc7684425d7562db4"
+  }
+}

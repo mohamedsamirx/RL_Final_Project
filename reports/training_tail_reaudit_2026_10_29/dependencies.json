@@ -1,0 +1,69 @@
+{
+  "status": "passed",
+  "date": "2026-10-29",
+  "scope": "Retrospective additional audit, not a new pre-execution lock or a replacement for full trace verification",
+  "historical_commit": "1fad47934b9f964e3a58b00529136929f0140c0e",
+  "original_source_locks_verified": 62,
+  "omitted_dependency": "scripts/advantage_selector_core.py",
+  "omitted_from_original_lock": true,
+  "dependency_sha256": "80eec947f8fbd802da563fca66a07dbe4aca865d15f0356450e95023ba44db51",
+  "historical_dependency_sha256": "80eec947f8fbd802da563fca66a07dbe4aca865d15f0356450e95023ba44db51",
+  "prior_advantage_spec_sha256": "84f63214029f5ed332ab390551fc326126fcdff0412a8f3231a19975895255d6",
+  "prior_advantage_spec_matches_historical_commit": true,
+  "explicit_two_stream_prediction_checks": 12,
+  "suffix_nodes": 134201,
+  "weeks": [
+    {
+      "week": "reserve_validation_2025_01",
+      "feature_shape": [
+        1530,
+        33
+      ],
+      "nodes": 28591,
+      "minimum_full_call_inventory": -7.771561172376096e-16,
+      "maximum_nominal_inventory": 20.000000000000007,
+      "minimum_connection_headroom": -1.0835776720341528e-13,
+      "minimum_discharge_reserve_headroom": -3.552713678800501e-15
+    },
+    {
+      "week": "inventory_february_2025",
+      "feature_shape": [
+        1710,
+        33
+      ],
+      "nodes": 36440,
+      "minimum_full_call_inventory": -1.6653345369377348e-15,
+      "maximum_nominal_inventory": 20.000000000000004,
+      "minimum_connection_headroom": -1.7763568394002505e-15,
+      "minimum_discharge_reserve_headroom": -3.197442310920451e-14
+    },
+    {
+      "week": "reserve_validation_2025_04",
+      "feature_shape": [
+        1449,
+        33
+      ],
+      "nodes": 25191,
+      "minimum_full_call_inventory": -2.4980018054066022e-15,
+      "maximum_nominal_inventory": 20.000000000000007,
+      "minimum_connection_headroom": -1.7763568394002505e-15,
+      "minimum_discharge_reserve_headroom": -1.687538997430238e-14
+    },
+    {
+      "week": "inventory_june_2025",
+      "feature_shape": [
+        2268,
+        33
+      ],
+      "nodes": 43979,
+      "minimum_full_call_inventory": -1.8318679906315083e-15,
+      "maximum_nominal_inventory": 20.000000000000007,
+      "minimum_connection_headroom": -1.7763568394002505e-15,
+      "minimum_discharge_reserve_headroom": -7.105427357601002e-14
+    }
+  ],
+  "origin_weight_denominator": 8469.0,
+  "material_origin_weight_numerator": 623.0,
+  "material_origin_weighted_fraction": 0.07356240406187271,
+  "retrospective_stratum_semantics": "stratum_origin_semantics.csv"
+}
