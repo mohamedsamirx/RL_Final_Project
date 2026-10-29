@@ -1,8 +1,56 @@
 {
-  "completed_blocks": [],
+  "completed_blocks": [
+    "calendar_01"
+  ],
   "planned_blocks": 8,
   "panel_complete": false,
   "interpretation": "Descriptive per-block estimates; seeds/path intervals are not independent market blocks; no superiority or promotion claim",
   "reporting_source_sha256": "e30a23529227f32333838cc1f11dd8b359c86c8dfed404d719dd93b47b5092a5",
-  "rows": []
+  "rows": [
+    {
+      "block": "calendar_01",
+      "family": "fqi",
+      "mean_delta_aud": -20.667865051563744,
+      "median_seed_mean_delta_aud": -20.699009413161548,
+      "seed_mean_min_aud": -20.88153024649485,
+      "seed_mean_max_aud": -20.423055495034834,
+      "h24_signed_sum_aud": -43.31160858388076,
+      "h24_minus_full_aud": -22.64374353231702,
+      "h24_material_n": 268,
+      "h24_opposite_n": 0,
+      "h24_opposite_fraction": 0.0,
+      "positive_aud": 318.57770840198026,
+      "negative_aud": -339.2455734535661
+    },
+    {
+      "block": "calendar_01",
+      "family": "adv_fqi",
+      "mean_delta_aud": -29.666777741054425,
+      "median_seed_mean_delta_aud": -29.671222185498966,
+      "seed_mean_min_aud": -29.671222185498966,
+      "seed_mean_max_aud": -29.657888852165343,
+      "h24_signed_sum_aud": -46.87195492797998,
+      "h24_minus_full_aud": -17.205177186925553,
+      "h24_material_n": 291,
+      "h24_opposite_n": 3,
+      "h24_opposite_fraction": 0.010309278350515464,
+      "positive_aud": 318.64101326368683,
+      "negative_aud": -348.3077910047471
+    },
+    {
+      "block": "calendar_01",
+      "family": "q24_gap",
+      "mean_delta_aud": -68.86333762173996,
+      "median_seed_mean_delta_aud": -80.6140360940796,
+      "seed_mean_min_aud": -95.2071927385138,
+      "seed_mean_max_aud": -30.768784032626474,
+      "h24_signed_sum_aud": -73.95228529821897,
+      "h24_minus_full_aud": -5.0889476764790205,
+      "h24_material_n": 189,
+      "h24_opposite_n": 0,
+      "h24_opposite_fraction": 0.0,
+      "positive_aud": 199.23798834204675,
+      "negative_aud": -268.1013259638028
+    }
+  ]
 }

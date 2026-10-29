@@ -183,3 +183,19 @@ not promise a winning trading strategy.
    conditional historical value as commercial profit or actual FCAS delivery.
 5. Resolve the course-delivery checklist (poster diagram/QR, reviewer access)
    before the December defense.
+
+
+## Post-review update — first fresh calendar block (2026-10-29)
+
+The locked eight-block replication completed block 1 (October 22–28, 2026)
+after retrying the exact October 28 archives. On equal seed/path means, all
+three frozen selectors underperform fixed joint MPC: old FQI −AUD 20.67,
+advantage FQI −AUD 29.67, Q24 gap ranker −AUD 68.86; joint net value is
+AUD 37,879.86. The Q24 ranker's small July development advantage did not
+transfer.
+
+This is 1/8 blocks and one market week, not panel-level confirmation. It does,
+however, strengthen the recommendation to treat the project as a diagnostics
+paper unless the remaining blocks show a stable selector advantage. The failed
+first acquisition is preserved; no date was substituted and August remains
+sealed. The full suite at this update passes **157 tests**.

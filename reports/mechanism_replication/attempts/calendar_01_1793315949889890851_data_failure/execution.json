@@ -1,0 +1,11 @@
+{
+  "block": {
+    "index": 0,
+    "name": "calendar_01",
+    "test_start": "2026-10-22",
+    "warmup_start": "2026-10-01",
+    "test_end_exclusive": "2026-10-29"
+  },
+  "closed_through": "2026-10-28",
+  "lock_sha256": "9497bfb0481ccb5099f32594a2b5944145d708921cccf5f18f2b62bd182b35b9"
+}

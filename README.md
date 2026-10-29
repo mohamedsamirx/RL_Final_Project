@@ -7,9 +7,9 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
-- [Next study: locked eight-week replication; first acquisition blocked by AEMO archive](reports/mechanism_replication/README.md)
+- [Latest: locked eight-week replication — block 1 complete (1/8), learned selectors underperform joint MPC](reports/mechanism_replication/README.md)
 
-- [Latest science: signed full-week advantages versus short continuation](reports/signed_advantage/README.md)
+- [Signed full-week advantages versus short continuation](reports/signed_advantage/README.md)
 - [20-paper method/evaluation review and next research design](docs/research/deep_review_2026_10_29/README.md)
 - [Previous: rollout-label pairwise selector and failed promotion gate](reports/rollout_ranker/README.md)
 - [Implementation re-audit and corrected training-tail interpretations](reports/training_tail_reaudit_2026_10_29/README.md)

@@ -591,3 +591,21 @@ HTTP404; no policy or forecast fitting ran. Keep the dates and failed attempt.
 Resume only when the same required archives are available. Remaining blocks
 are future periods, not completed confirmation.157 tests pass, including a
 clearly synthetic complete-pipeline fixture; August 2025 remains untouched.
+
+## Calendar replication block 1 — 2026-10-29
+
+The locked eight-block panel completed block 1 (October 22–28, 2026) after the
+exact October 28 archives were retried successfully. The failed first attempt
+remains preserved under `reports/mechanism_replication/attempts/`; no date was
+replaced.
+
+All three frozen selectors underperform fixed joint MPC: old FQI −AUD 20.67,
+advantage FQI −AUD 29.67, Q24 gap ranker −AUD 68.86; joint net value is
+AUD 37,879.86. The Q24 ranker's small July development advantage did not
+transfer. H=1/H=12 signed proxies are much more negative than the full-week
+differences; H=24 is closer but still not a reliable magnitude.
+
+This is 1/8 blocks, one market week with synthetic activation paths. Keep the
+panel descriptive, complete blocks 2–8 only as their activity days close, do not
+promote a selector from this block, and keep August 2025 sealed. See the
+[replication report](../reports/mechanism_replication/README.md).

@@ -362,3 +362,28 @@ and resolved provenance/reporting caveats without changing numerical scores.
 The next paper work should organize these controlled measurement findings and
 predeclare independent confirmation; it should not silently add architectures
 or open the reserved August 2025 test after a failed gate.
+
+
+## First fresh calendar replication: selectors lose to joint MPC (2026-10-29)
+
+The [locked calendar replication](../reports/mechanism_replication/README.md)
+now has its first completed block: October 22–28, 2026, acquired after the
+original October 28 archives returned HTTP 404 and then succeeded on retry. The
+failed attempt is preserved; no date was replaced and no model was fitted during
+the failed attempt.
+
+On this fresh week, all three frozen selectors underperform the fixed joint-MPC
+baseline. Equal seed/path mean differences versus joint are **−AUD 20.67** for
+old FQI, **−AUD 29.67** for advantage FQI, and **−AUD 68.86** for the Q24 gap
+ranker. Joint net value is **AUD 37,879.86**. The Q24 ranker had a small July
+development advantage (+AUD 3.05 marginal median) but failed its paired gate;
+on this fresh week it is the worst learned family. This is the first
+development-to-replication reversal of the selector ordering.
+
+The signed H=1 proxy is about −AUD 300 for all families, while the full-week
+difference is only −AUD 20 to −69. H=24 is closer but still overstates the old
+FQI and advantage gaps by AUD 22.64 and 17.21, and the Q24 gap by AUD 5.09.
+Gross positive and negative contributions nearly cancel; local sums are not
+recoverable profit. The first block is **1/8**, one market week with three
+synthetic paths, not panel-level confirmation or a new promotion decision.
+August 2025 remains untouched.

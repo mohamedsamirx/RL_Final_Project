@@ -376,5 +376,19 @@
     "sha256": "be070a50b17e08bec192e10a31e7c0b2a32d63d67c7e0eea2ec982af1089a5a4",
     "bytes": 1202369,
     "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20261028.zip",
+    "file": "data/raw/PUBLIC_DISPATCHIS_20261028.zip",
+    "sha256": "e00db9e46217f5394b3622ccf9fd37d10216967c790610a1d6c91ff84192a870",
+    "bytes": 6409430,
+    "selected_rows": 288
+  },
+  {
+    "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20261028.zip",
+    "file": "data/raw/PUBLIC_DISPATCHSCADA_20261028.zip",
+    "sha256": "fc0f74e4dd85e2c3784c8270817473d59aa0749f5f7c9366e5a097bc5310d9e1",
+    "bytes": 1202789,
+    "selected_rows": 288
   }
 ]
