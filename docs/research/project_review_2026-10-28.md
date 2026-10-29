@@ -2,8 +2,8 @@
 
 ## Material Passport
 
-Review date: 2026-10-28. Reviewed repository state: `09f71de`, plus the
-uncommitted training-tail protocol and producer. This is an internal scientific
+Review date: 2026-10-28. Reviewed repository state: `09f71de`, with the
+training-tail milestone completed as `1fad479`. This is an internal scientific
 and engineering review, not external peer review. No numerical result was
 changed and no August 2025 data were accessed.
 
