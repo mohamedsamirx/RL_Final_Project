@@ -355,3 +355,22 @@ Any experiment must train on corrected training labels, keep July as development
 evaluation, compare against old FQI, the advantage refinement, the myopic rule
 and every fixed expert, and leave August untouched until a frozen gate passes.
 Do not train on July or treat the June 26 cluster as a broad independent sample.
+
+
+## Bounded ranking experiment result (2026-10-29)
+
+[Report](../../reports/rollout_ranker/README.md). A Q24-gap-weighted pairwise
+classifier is evaluated against matched weighting/label controls, the prior
+selectors and every fixed expert. Four families and all seeds are frozen before
+fitting; July is reused development only. Six gate conditions pass, but median
+seed-ID-paired difference versus old FQI is −8.13 AUD. Primary marginal median
+is 25,499.89 versus fixed joint 25,496.83 and old FQI 25,477.29; those marginal
+comparisons do not override the failed paired condition. August stays untouched.
+
+The experiment adds evidence of proxy/trajectory separation: in-sample ranking
+fit improves, common visited-state diagnostic gaps can worsen, and observed
+weekly value/downside shift modestly. It does not establish a superior trading
+algorithm. Record established pairwise cost-sensitive prior art and soft-Borda
+limitations. The noJune26 control excludes origin dates, not all historical
+information about the episode. Next, consolidate the empirical paper argument
+and design independent multi-block confirmation before more model changes.

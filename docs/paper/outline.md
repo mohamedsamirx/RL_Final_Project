@@ -256,3 +256,19 @@ Use the regime contrast, not only the pooled mean:
 The nine SOC values are a fixed design grid, not policy-visited states. The
 study supports a bounded continuation-aware ranking experiment; it does not
 promote a selector, establish a recoverable weekly improvement, or open August.
+
+
+## Rollout-label learner evidence (2026-10-29)
+
+Use [the paired-ranking study](../../reports/rollout_ranker/README.md) as the
+final bounded learner intervention in the current narrative. Include same-class
+IPW and myopic controls, June-origin-date sensitivity, all model seeds, weekly
+value and descriptive downside. State six-of-seven gate result, the distinction
+between marginal medians and paired seed-ID differences, and the lack of an
+independent market test. Show the training-weight concentration and common
+visited-state local diagnostics together with actual closed-loop values.
+
+The [implementation re-audit](../../reports/training_tail_reaudit_2026_10_29/README.md)
+resolves a provenance omission and misleading range/stratum terminology. It
+strengthens reproducibility, not algorithmic novelty. Retain empirical diagnostic
+framing; the new classifier is supervised rollout-policy improvement.

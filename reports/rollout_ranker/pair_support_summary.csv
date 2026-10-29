@@ -1,0 +1,5 @@
+model,pair_rows,informative_states,june26_pair_rows,june26_fraction_total_pair_weight
+q24_gap,3868,1211,587,0.762548993422325
+q24_ipw,3868,1211,587,0.04462711401395684
+m1_gap,3892,1218,590,0.7992791562716248
+q24_gap_no_june26,3281,1027,0,0.0

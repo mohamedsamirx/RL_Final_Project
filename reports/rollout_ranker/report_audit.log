@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "family_rows": 10,
+  "case_contrasts": 108,
+  "paired_rows": 27,
+  "diagnostic_prediction_rows": 176904,
+  "pair_support_rows": 4,
+  "figure_pairs": 4,
+  "checks": [
+    "all210_final_source_hashes",
+    "family_statistics",
+    "direct_paired_deltas",
+    "frozen_model_reprediction_on_both_state_scopes",
+    "independent_matrix_cycle_check",
+    "stratum_weighted_summaries",
+    "training_pair_support",
+    "six_of_seven_gate_preserved"
+  ],
+  "verifier_sha256": "2b8a9e490342a3e5ceb2faad6a5f1f6648b3dd405d0dbd23264310709587ab0e"
+}

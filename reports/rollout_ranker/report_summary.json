@@ -1,0 +1,11 @@
+{
+  "status": "reported",
+  "primary_median_value_aud": 25499.887202201087,
+  "primary_minus_joint_marginal_aud": 3.0537920965107332,
+  "primary_minus_old_fqi_marginal_median_aud": 22.599947148744832,
+  "median_paired_old_fqi_aud": -8.128933130246878,
+  "passed_gate_conditions": 6,
+  "gate_conditions": 7,
+  "promote": false,
+  "source": "Reused July development; all seeds and paths retained; no independent-market inference"
+}
