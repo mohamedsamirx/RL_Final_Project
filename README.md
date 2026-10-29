@@ -7,7 +7,9 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
-- [Latest science: fixed-policy continuation and expert rankings](reports/policy_tail/README.md)
+- [Latest science: fixed-policy continuation across training weeks](reports/training_tail/README.md)
+- [Internal V1–V5 project review and paper assessment](docs/research/project_review_2026-10-28.md)
+- [Previous: fixed-policy continuation and July expert rankings](reports/policy_tail/README.md)
 - [Previous: V5 expert opportunity and inventory-continuation diagnosis](reports/expert_opportunity/README.md)
 - [V5 assessment and targeted primary-source checks](docs/research/v5_assessment.md)
 - [Previous: controlled value/advantage refinement](reports/advantage_selector/README.md)
@@ -100,6 +102,21 @@ redistributing data; raw ZIPs and processed data are excluded from Git.
 The final solar/reserve scope uses scaled measured solar telemetry and an assumed
 enabled reserve capacity model. It does not simulate offer clearing or activation.
 Interpret all revenue as simulated value under the documented assumptions.
+
+## Reproduce the latest continuation diagnostic
+
+```bash
+PYTHONPATH=src:scripts python scripts/run_training_tail.py
+PYTHONPATH=src:scripts python scripts/verify_training_tail.py
+PYTHONPATH=src:scripts python scripts/analyze_training_tail.py
+PYTHONPATH=src:scripts python scripts/report_training_tail.py
+PYTHONPATH=src:scripts python scripts/verify_training_tail_report.py
+```
+
+The producer, analysis and report writers refuse overwrite. Use an isolated copy
+with an empty `reports/training_tail` directory. The training-tail study reuses
+the observed January/February/April/June 2025 grids and the frozen models; no
+download or new market data are required.
 
 ## Reproduce the expanded study
 

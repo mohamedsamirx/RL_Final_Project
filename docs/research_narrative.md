@@ -308,3 +308,32 @@ evidence. Candidate scores condition on saved future requests and share July
 origins; neither is true Q or recoverable weekly profit. Before a new ranking
 objective, repeat the label analysis on observed training blocks to measure
 recurrence and build any future labels without using July as training data.
+
+
+## Training-grid continuation: recurrence is real but clustered (2026-10-28)
+
+The [training-tail diagnostic](../reports/training_tail/README.md) repeats the
+same fixed joint-MPC continuation on **769 eligible origins × nine fixed SOC
+values = 6,921 states** from the observed January, February, April and June 2025
+training grids. The nine SOC values are a design grid, not states visited by a
+policy.
+
+**95 / 769 origins (12.35% raw, 7.36% inverse-probability weighted) contain a
+material one-step-winner-set loss above AUD 1.** Material states occur in all
+four blocks. The one-step and two-hour winner sets are disjoint at 349 / 6,921
+state occurrences (5.04%), covering 221 / 769 origins. The weighted mean
+shortfall is AUD 0.96; the maximum is AUD 3,732.59.
+
+The opportunity is strongly regime-dependent. January, February and April have
+7, 19 and 6 material origins, with maximum local gaps of AUD 9.65, 23.92 and
+14.36. June 2025 has **63 / 252** material origins and **47 / 64** rare origins;
+its largest gaps occur at the June 26 evening spike. However, **50 of June's 63
+material origins are on June 26**; that block is one extreme episode at adjacent
+five-minute origins, not 50 independent events.
+
+At the largest June state, both frozen learners choose a one-step winner
+in-sample and have a AUD 3,732.59 two-hour gap. This is consistent with V5's
+flat learned continuation, but it is not out-of-sample validation. The result
+justifies a **bounded** continuation-aware ranking experiment trained on the
+existing counterfactual states with corrected labels, not a promotion decision.
+July remains development evaluation and August remains unacquired.

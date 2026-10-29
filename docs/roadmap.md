@@ -521,3 +521,23 @@ favors advantage. These conditional scores are not true Q or weekly profit.
 
 Do not infer independent generalization, spike behavior, or learner superiority
 from this reused July sample. August 2025 remains unacquired.
+
+## Latest milestone — training-grid continuation (2026-10-28)
+
+Repeated the fixed joint-MPC continuation on 769 eligible training origins ×
+nine SOC values (6,921 states). Material one-step winner-set losses occur at
+95 origins (12.35% raw, 7.36% inverse-probability weighted) in all four blocks;
+June 2025 supplies 63, including 47/64 rare origins and a maximum local
+shortfall of AUD 3,732.59. The June count is clustered: 50 of the 63 origins are
+on June 26. The nine SOC values are a design grid, not policy-visited states.
+
+Decision: a **bounded** continuation-aware ranking experiment is now justified,
+not a selector promotion. Train on corrected training labels, keep July as
+development evaluation, compare against old FQI, the advantage refinement, the
+myopic rule and every fixed expert, and leave August 2025 untouched until a
+frozen gate passes. If the experiment fails or overfits the June cluster, keep
+the diagnostic-paper framing rather than adding another architecture.
+
+See the [training-tail report](../reports/training_tail/README.md),
+[project review](research/project_review_2026-10-28.md), and updated
+[paper outline](paper/outline.md).

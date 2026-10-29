@@ -89,3 +89,39 @@ evaluation, stronger recourse with a justified revelation schedule, an actual
 training intervention that retains negative outcomes, and realistic activation
 and clearing. A profitable short window or improved surrogate loss is insufficient.
 Do not treat five-minute observations as independent experimental replications.
+
+**What did the expert-opportunity diagnostic show?** The four experts often
+propose distinct physical actions (68.32% of the July sample), but their
+one-step marked values are usually close: the median best-minus-worst span was
+AUD 0.0364. A request-revealing greedy hindsight selector still lost to joint
+MPC on all three reused paths. Physical disagreement is therefore not the same
+thing as economic opportunity, and a lower average local shortfall is not a
+weekly-performance guarantee. These are conditional historical comparisons, not
+an expert-class upper bound.
+
+**Why did the continuation study change the story?** In July, only 18 of 1,503
+occurrences (two origins) had a one-step winner set that lost more than AUD 1
+under a common two-hour joint-MPC tail. July had no configured >AUD 1,000/MWh
+intervals. Repeating the same diagnostic on the training grids added June 2025,
+which contains a spike episode: 47 of 64 rare origins and 63 of 252 origins
+overall have a material state, with a maximum local shortfall of AUD 3,732.59.
+So the opportunity is regime-dependent, not universally absent.
+
+**Does that justify training a new selector?** It justifies a *bounded,
+predeclared* experiment, not a promotion. The training grid is a fixed nine-SOC
+design, not the states a policy visits. The June count is clustered on June 26;
+50 of the 63 material origins are in that one episode. Both frozen learners
+choose a one-step winner at the largest June state in-sample, which is
+consistent with V5's flat learned continuation, but it is not out-of-sample
+validation. A next experiment should train on corrected continuation labels,
+keep July as development evaluation, compare against every fixed expert and both
+previous learners, report downside and seed/path variation, and leave August
+untouched until a frozen gate passes. If that fails or overfits the June cluster,
+the defensible paper is the diagnostic/measurement study, not a method claim.
+
+**What can we not say?** We cannot say the training-grid material origins are
+visited by the policy, that the local shortfall sums are recoverable weekly
+profit, that the fixed joint tail is optimal Q, that the June 26 cluster is 50
+independent events, or that a value-gap-weighted ranker will generalize. We also
+cannot claim actual FCAS acceptance, NEMDE clearing, commercial profit, or a
+superior RL algorithm.

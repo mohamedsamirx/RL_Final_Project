@@ -328,3 +328,30 @@ Next: test whether material continuation-sensitive opportunities recur across
 the previously observed training blocks, before constructing training-only
 rollout targets or cost-sensitive ranking. Do not turn these July labels into
 training data or relax the reserved August 2025 gate.
+
+
+## Training-grid recurrence result and selector decision (2026-10-28)
+
+The [training-tail diagnostic](../../reports/training_tail/README.md) repeats
+the fixed joint-MPC continuation on 769 eligible origins × nine fixed SOC values
+(6,921 states) from the four observed training weeks. It finds 95 material
+origins (12.35% raw, 7.36% inverse-probability weighted), 146 material state
+occurrences, and 349 state occurrences / 221 origins with disjoint one-step and
+two-hour winner sets. The weighted mean shortfall is AUD 0.96; the maximum is
+AUD 3,732.59.
+
+The result is strongly regime-dependent. January, February and April have 7,
+19 and 6 material origins, with maximum local gaps of AUD 9.65, 23.92 and
+14.36. June 2025 has 63 / 252 material origins and 47 / 64 rare origins; 50 of
+its 63 material origins are on June 26, so the June count is one clustered
+episode at adjacent five-minute origins, not 50 independent events. At the
+largest June state, both frozen learners choose a one-step winner in-sample and
+have a AUD 3,732.59 two-hour gap.
+
+This is the missing volatile-regime evidence that July could not supply. It
+justifies a **bounded** continuation-aware ranking experiment, not a selector
+promotion. The nine SOC values are a design grid, not policy-visited states.
+Any experiment must train on corrected training labels, keep July as development
+evaluation, compare against old FQI, the advantage refinement, the myopic rule
+and every fixed expert, and leave August untouched until a frozen gate passes.
+Do not train on July or treat the June 26 cluster as a broad independent sample.
