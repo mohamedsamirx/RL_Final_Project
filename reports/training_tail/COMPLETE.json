@@ -1,0 +1,12 @@
+{
+  "status": "complete",
+  "source_spec_sha256": "4da0ac140651b398bfc1ed802a90d22ff5a5a840d4b9134dc7684425d7562db4",
+  "weeks": [
+    "reserve_validation_2025_01",
+    "inventory_february_2025",
+    "reserve_validation_2025_04",
+    "inventory_june_2025"
+  ],
+  "August_accessed": false,
+  "learner_fit": false
+}

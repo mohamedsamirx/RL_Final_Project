@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_training_tail.py", line 768, in <module>
+    main()
+    ~~~~^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_training_tail.py", line 667, in main
+    spec, complete = check_sources(config)
+                     ~~~~~~~~~~~~~^^^^^^^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_training_tail.py", line 115, in check_sources
+    require(tuple(spec["experts"]) == EXPERTS, "Expert library changed")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/scripts/verify_training_tail.py", line 43, in require
+    raise AssertionError(message)
+AssertionError: Expert library changed

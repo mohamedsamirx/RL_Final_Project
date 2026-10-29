@@ -12,6 +12,9 @@ new independent holdout. Mathematical detail is in `method_decomposition.md`.
 Working title: **Separating Forecast, Constraint and Risk Effects in
 Solar–Battery Model Predictive Control**.
 
+Alternate diagnostic framing: **When Local Action Values Are Flat: Forecast,
+Reserve and Expert-Selection Diagnostics for Solar–Battery Bidding**.
+
 ## Proposed structure and evidence
 
 | Section | Approx. words | Purpose and evidence |
@@ -33,6 +36,9 @@ Solar–Battery Model Predictive Control**.
 3. V4 mechanism contrasts with all signed components and interaction.
 4. Training-only reserve clipping and masked-gradient norms, with diagnostic
    sampling scope and initialization alias disclosed.
+5. Expert opportunity and continuation: action diversity, local marked
+   shortfall, and the training-grid regime contrast (ordinary weeks vs the
+   clustered June 26 episode). Label the nine-SOC grid as non-policy-visited.
 
 Tables: system/assumptions; full method and forecast-information matrix; complete
 results by block/condition; source/verification and claim-scope map in appendix.
@@ -49,17 +55,26 @@ results by block/condition; source/verification and claim-scope map in appendix.
   conditional on observed windows; no independent five-minute significance test.
 - **SPO+ remains negative and clipping suppresses some gradients:** prior
   validation selection plus the new training-only probe; no causal repair claim.
+- **Local expert rankings are continuation-dependent:** fixed-tail winner sets
+  differ from one-step sets, and material losses are sparse in ordinary July but
+  recur and become large in June's rare-price training episode. The nine SOC
+  values are a design grid, not a policy visitation distribution; the June count
+  is clustered on June 26 and is not 50 independent events.
 
 ## What remains before a submission-ready paper
 
-The mechanism, matched coordinate/gradient and first inventory-filter audits are
-complete. The latter adds previously unprocessed February/June 2025 historical
-holdouts, with explicit retrospective/global-design limitations. Next, investigate
-reserve-induced energy scheduling on spike intervals, compare stronger planning
-baselines with a justified information structure, and lock further independent
-regions/dates before any new method confirmation. Assess novelty against a broader literature
-set. The present work supports a research draft;
-it does not yet establish a publication claim or justify inventing a new algorithm.
+The mechanism, matched coordinate/gradient, inventory-filter, expert-opportunity
+and fixed-continuation audits are complete. The latter adds previously
+unprocessed February/June 2025 historical holdouts, with explicit
+retrospective/global-design limitations, and shows that continuation-sensitive
+labels recur in the training blocks but are concentrated in June's rare-price
+episode. Next, decide whether a predeclared value-gap-weighted ranking
+experiment is justified; if attempted, train on corrected training labels, keep
+July as development evaluation, and leave August untouched until the gate
+passes. Also lock further independent regions/dates, strengthen the planning
+baselines, and assess novelty against a broader literature set. The present
+work supports a research draft; it does not yet establish a publication claim or
+justify inventing a new algorithm.
 
 ## Training intervention evidence now available
 
@@ -200,8 +215,8 @@ the counterexample that a smaller local shortfall can accompany worse weekly
 control, and the frozen successor-value flatness check. Label the SOC-grid
 probe post-outcome exploratory. Do not label greedy switching an oracle ceiling
 or local gap sums recoverable profit. Do not infer spike behavior from empty
-July extreme-price strata. The next fixed-policy-continuation experiment is
-proposed, not a result or a new algorithm.
+July extreme-price strata. The fixed-policy-continuation experiment is reported
+in the next section; it remains a diagnostic, not a new algorithm.
 
 
 ## Fixed-policy continuation evidence (2026-10-28)
@@ -214,3 +229,30 @@ sets with numerical ties and the economically material AUD1 threshold. The
 post-outcome representative examples reconstruct saved traces and add no new
 simulations. This remains a diagnostic contribution without a new policy,
 causal attribution of weekly loss, or independent generalization evidence.
+
+
+## Training-grid continuation evidence (2026-10-28)
+
+The [training-tail study](../../reports/training_tail/README.md) repeats the
+fixed joint-MPC continuation on 769 eligible origins × nine fixed SOC values
+(6,921 states) from January, February, April and June 2025. It finds 95 material
+origins (12.35% raw, 7.36% inverse-probability weighted), 146 material state
+occurrences, and 349 state occurrences / 221 origins with disjoint one-step and
+two-hour winner sets. The weighted mean shortfall is AUD 0.96; the maximum is
+AUD 3,732.59.
+
+Use the regime contrast, not only the pooled mean:
+
+- January, February and April have 7, 19 and 6 material origins, with maximum
+  local gaps of AUD 9.65, 23.92 and 14.36.
+- June 2025 has 63 / 252 material origins and 47 / 64 rare origins. The largest
+  gaps are at the June 26 evening spike.
+- 50 of June's 63 material origins are on June 26, so the June count is one
+  clustered episode at adjacent five-minute origins, not 50 independent events.
+- At the largest June state, both frozen learners choose a one-step winner
+  in-sample and have a AUD 3,732.59 two-hour gap. This is consistent with V5's
+  flat learned continuation, but it is not a validation result.
+
+The nine SOC values are a fixed design grid, not policy-visited states. The
+study supports a bounded continuation-aware ranking experiment; it does not
+promote a selector, establish a recoverable weekly improvement, or open August.
