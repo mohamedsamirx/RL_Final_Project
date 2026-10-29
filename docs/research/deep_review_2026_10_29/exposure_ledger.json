@@ -1,0 +1,159 @@
+{
+  "scope": "Conservative acquisition ledger from quality metadata only; not a complete proof of historical non-exposure",
+  "date": "2026-10-29",
+  "reserved_august_2025": "unacquired; do not open",
+  "blocks": [
+    {
+      "window": "august",
+      "first": "2026-07-11 00:05:00+10:00",
+      "last": "2026-09-01 00:00:00+10:00",
+      "status": "exposed or acquired; ineligible for independent confirmation",
+      "metadata": "data/expanded/august/quality.json",
+      "sha256": "1386c49cdb7d5cbb3193b73fa2346a76ae0f84b1c7f5250bdde935df3f9c736f"
+    },
+    {
+      "window": "december_confirmatory",
+      "first": "2025-11-27 00:05:00+10:00",
+      "last": "2026-01-01 00:00:00+10:00",
+      "status": "exposed or acquired; ineligible for independent confirmation",
+      "metadata": "data/expanded/december_confirmatory/quality.json",
+      "sha256": "49ee541c2f521d03460e8371a2969e57a80df79127c9f8d8214762e2162dd397"
+    },
+    {
+      "window": "december_stress",
+      "first": "2025-11-20 00:05:00+10:00",
+      "last": "2025-12-25 00:00:00+10:00",
+      "status": "exposed or acquired; ineligible for independent confirmation",
+      "metadata": "data/expanded/december_stress/quality.json",
+      "sha256": "ca1719e77b4a6ea7479f612cf2d6d2f7fd8413ba0f4d47e7cc4e96cfdd0097aa"
+    },
+    {
+      "window": "february",
+      "first": "2026-01-11 00:05:00+10:00",
+      "last": "2026-03-01 00:00:00+10:00",
+      "status": "exposed or acquired; ineligible for independent confirmation",
+      "metadata": "data/expanded/february/quality.json",
+      "sha256": "8db5aeebb9c54679f08ee696b250716429db9547fbd60a12fb9a26d9e9f2d9b4"
+    },
+    {
+      "window": "inventory_february_2025",
+      "first": "2025-01-27 00:05:00+10:00",
+      "last": "2025-02-24 00:00:00+10:00",
+      "status": "exposed or acquired; ineligible for independent confirmation",
+      "metadata": "data/expanded/inventory_february_2025/quality.json",
+      "sha256": "db9afb6be902b04f92e70f99c166d0d82550ee444cb2b6ed7441d559353b1e4b"
+    },
+    {
+      "window": "inventory_june_2025",
+      "first": "2025-06-02 00:05:00+10:00",
+      "last": "2025-06-30 00:00:00+10:00",
+      "status": "exposed or acquired; ineligible for independent confirmation",
+      "metadata": "data/expanded/inventory_june_2025/quality.json",
+      "sha256": "6587c7d6ff0aacc3448a3029653950d6f5e0c4cc685bb3f3f85718874ede1297"
+    },
+    {
+      "window": "june_calibration",
+      "first": "2026-05-04 00:05:00+10:00",
+      "last": "2026-06-15 00:00:00+10:00",
+      "status": "exposed or acquired; ineligible for independent confirmation",
+      "metadata": "data/expanded/june_calibration/quality.json",
+      "sha256": "002b72609877d210891aaeb557a4ac5cb99de809f98f684b31918e46be6395a4"
+    },
+    {
+      "window": "june_dfl_calendar",
+      "first": "2026-05-18 00:05:00+10:00",
+      "last": "2026-06-29 00:00:00+10:00",
+      "status": "exposed or acquired; ineligible for independent confirmation",
+      "metadata": "data/expanded/june_dfl_calendar/quality.json",
+      "sha256": "33b10730a794b07973ba3ea5d70353e3a7a60e92d2f29157a8878c08546956be"
+    },
+    {
+      "window": "march_confirmatory",
+      "first": "2026-02-15 00:05:00+10:00",
+      "last": "2026-03-29 00:00:00+10:00",
+      "status": "exposed or acquired; ineligible for independent confirmation",
+      "metadata": "data/expanded/march_confirmatory/quality.json",
+      "sha256": "b67390ce93bbdff8b507d1f028a0060e46a7d57a5c84a77ae0f9a3456372acb7"
+    },
+    {
+      "window": "march_dfl_calendar",
+      "first": "2026-02-01 00:05:00+10:00",
+      "last": "2026-03-15 00:00:00+10:00",
+      "status": "exposed or acquired; ineligible for independent confirmation",
+      "metadata": "data/expanded/march_dfl_calendar/quality.json",
+      "sha256": "81c66fe874edd49b16425f67537e8a57a1dff19fb591722dea0dcf0e5d6900bc"
+    },
+    {
+      "window": "may_uncertainty",
+      "first": "2026-04-03 00:05:00+10:00",
+      "last": "2026-05-15 00:00:00+10:00",
+      "status": "exposed or acquired; ineligible for independent confirmation",
+      "metadata": "data/expanded/may_uncertainty/quality.json",
+      "sha256": "89eaa719195aee7d2d92247ffb47b874bb2bf745fc2244852362e963eb362c1c"
+    },
+    {
+      "window": "november_dfl_stress",
+      "first": "2025-10-28 00:05:00+10:00",
+      "last": "2025-12-02 00:00:00+10:00",
+      "status": "exposed or acquired; ineligible for independent confirmation",
+      "metadata": "data/expanded/november_dfl_stress/quality.json",
+      "sha256": "e7a056e9c1a79a85bbe9c554c7cac03a262f33eb63db7b53607e4b8bb2fa5b91"
+    },
+    {
+      "window": "october_fcas_fresh",
+      "first": "2025-09-03 00:05:00+10:00",
+      "last": "2025-10-15 00:00:00+10:00",
+      "status": "exposed or acquired; ineligible for independent confirmation",
+      "metadata": "data/expanded/october_fcas_fresh/quality.json",
+      "sha256": "4c09bd2eabd64da1ffa07e0e77ea09f3c1f90692079b2167348a62acdfd0445c"
+    },
+    {
+      "window": "october_recent",
+      "first": "2026-09-17 00:05:00+10:00",
+      "last": "2026-10-22 00:00:00+10:00",
+      "status": "exposed or acquired; ineligible for independent confirmation",
+      "metadata": "data/expanded/october_recent/quality.json",
+      "sha256": "5e21622bfb7ac2659b79cbc52a948991686e5e569ca4508ab47da99babdb3821"
+    },
+    {
+      "window": "reserve_validation_2024_09",
+      "first": "2024-09-02 00:05:00+10:00",
+      "last": "2024-09-30 00:00:00+10:00",
+      "status": "exposed or acquired; ineligible for independent confirmation",
+      "metadata": "data/expanded/reserve_validation_2024_09/quality.json",
+      "sha256": "fbf5fca5b226079db6bed9a7b6e5f0b8bafdb42dfc12274f955140890271ca16"
+    },
+    {
+      "window": "reserve_validation_2025_01",
+      "first": "2024-12-30 00:05:00+10:00",
+      "last": "2025-01-27 00:00:00+10:00",
+      "status": "exposed or acquired; ineligible for independent confirmation",
+      "metadata": "data/expanded/reserve_validation_2025_01/quality.json",
+      "sha256": "ea37aecd8023e66595510893c7955a313de05d093314e17f44322dbaea89a706"
+    },
+    {
+      "window": "reserve_validation_2025_04",
+      "first": "2025-03-31 00:05:00+10:00",
+      "last": "2025-04-28 00:00:00+10:00",
+      "status": "exposed or acquired; ineligible for independent confirmation",
+      "metadata": "data/expanded/reserve_validation_2025_04/quality.json",
+      "sha256": "604d0676803f6a0d5ebe4f473bd0f079debca673ac4274cc7622d5600fcc42b0"
+    },
+    {
+      "window": "reserve_validation_2025_07",
+      "first": "2025-06-30 00:05:00+10:00",
+      "last": "2025-07-28 00:00:00+10:00",
+      "status": "exposed or acquired; ineligible for independent confirmation",
+      "metadata": "data/expanded/reserve_validation_2025_07/quality.json",
+      "sha256": "9d223be9e3009201ad03039f4509d57abd572dc599f2754c460cd7fd475c2a21"
+    },
+    {
+      "window": "september_uncertainty",
+      "first": "2026-08-04 00:05:00+10:00",
+      "last": "2026-09-15 00:00:00+10:00",
+      "status": "exposed or acquired; ineligible for independent confirmation",
+      "metadata": "data/expanded/september_uncertainty/quality.json",
+      "sha256": "b5d3446f1f89909a7decad18b1de561fe499fd30603cf1fcfb4ed39dc572196a"
+    }
+  ]
+}

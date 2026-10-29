@@ -1,0 +1,196 @@
+{
+  "scope": "Targeted primary-source full-text section review; includes re-reads, not an exhaustive systematic review or proof reproduction",
+  "full_text_method_evaluation_examinations": 20,
+  "partial_sources": 1,
+  "sources": [
+    {
+      "id": "li_temporal_2024",
+      "title": "Temporal-Aware Deep Reinforcement Learning for Energy Storage Bidding in Energy and Contingency Reserve Markets",
+      "year": 2024,
+      "url": "https://arxiv.org/html/2402.19110",
+      "full_text_counted": true,
+      "read_scope": "III system model and activation; IV MDP/SAC and reward; V settings, benchmarks, revenue and interpretation; VI",
+      "track": "energy"
+    },
+    {
+      "id": "li_solar_2024",
+      "title": "Attentive Convolutional Deep Reinforcement Learning for Optimizing Solar-Storage Systems in Real-Time Electricity Markets",
+      "year": 2024,
+      "url": "https://arxiv.org/html/2401.15853",
+      "full_text_counted": true,
+      "read_scope": "II solar availability, settlement, curtailment and battery constraints; III two MDPs and AC-DDPG; IV setup and all comparisons; V",
+      "track": "energy"
+    },
+    {
+      "id": "paredes_2025",
+      "title": "On the participation of energy storage systems in reserve markets using Decision Focused Learning",
+      "year": 2025,
+      "url": "https://orbi.umons.ac.be/bitstream/20.500.12907/52795/1/1-s2.0-S2352467725000591-main.pdf",
+      "full_text_counted": true,
+      "read_scope": "1 PTO and real-time correction; 2 DFL/KKT/loss; 3 datasets, hyperparameters, benchmarking and sensitivity; 4 conclusion",
+      "track": "energy"
+    },
+    {
+      "id": "hendrickx_2026",
+      "title": "Multi-market value-stacking: Battery control for combined imbalance participation and non-uniform FCR bidding",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2605.23964",
+      "full_text_counted": true,
+      "read_scope": "2 physical/FCR/settlement model; 3 ex-post Monte Carlo bids, terminal adjustment, DDQN masking/override; 4 data/split/results; 5 limitations",
+      "track": "energy"
+    },
+    {
+      "id": "seifert_2025",
+      "title": "Coordinated Trading Strategies for Battery Storage in Reserve and Spot Markets",
+      "year": 2025,
+      "url": "https://arxiv.org/html/2406.08390",
+      "full_text_counted": true,
+      "read_scope": "3 Markov price scenarios, monotone bid clearing, SDDP and constraints; 4 implementation; 5 in-sample evaluation/modified prices; 6 limitations; 7",
+      "track": "energy"
+    },
+    {
+      "id": "sage_2024",
+      "title": "Enhancing Battery Storage Energy Arbitrage With Deep Reinforcement Learning and Time-Series Forecasting",
+      "year": 2024,
+      "url": "https://arxiv.org/html/2410.20005",
+      "full_text_counted": true,
+      "read_scope": "2 battery/MDP/reward; 3 DQN/PPO and forecasting; 4 chronology; 5 five-run results, forecast ablations and oracle limitation; 6",
+      "track": "energy"
+    },
+    {
+      "id": "mantani_2026",
+      "title": "Sizing of Battery Considering Renewable Energy Bidding Strategy with Reinforcement Learning",
+      "year": 2026,
+      "url": "https://arxiv.org/html/2602.19428",
+      "full_text_counted": true,
+      "read_scope": "II bidding/imbalance/degradation; III DRQN/design-gradient algorithm; IV weekly and annual experiments/failures; V",
+      "track": "energy"
+    },
+    {
+      "id": "prakash_2025",
+      "title": "The scheduling role of future pricing information in electricity markets with rising deployments of energy storage: An Australian National Electricity Market case study",
+      "year": 2025,
+      "url": "https://doi.org/10.1016/j.eneco.2025.108191",
+      "full_text_counted": false,
+      "read_scope": "Publisher-indexed excerpts: introduction, 2.2.1.3, 3.2.1.5, discussion and Appendix B; full page blocked",
+      "track": "energy"
+    },
+    {
+      "id": "aggrevate",
+      "title": "Reinforcement and Imitation Learning via Interactive No-Regret Learning",
+      "year": 2014,
+      "url": "https://arxiv.org/pdf/1406.5979",
+      "full_text_counted": true,
+      "read_scope": "Sections 2\u20133 algorithms and distribution assumptions; appendix Lemma 4.3 and telescoping proof",
+      "track": "control"
+    },
+    {
+      "id": "cbpi",
+      "title": "Approximate Policy Iteration using Large-Margin Classifiers",
+      "year": 2003,
+      "url": "https://www.ijcai.org/Proceedings/03/Papers/228.pdf",
+      "full_text_counted": true,
+      "read_scope": "Sections 3\u20135: rollout classification, representative-state distribution, experiments",
+      "track": "control"
+    },
+    {
+      "id": "csapi",
+      "title": "Analysis of Classification-based Policy Iteration Algorithms",
+      "year": 2016,
+      "url": "https://www.jmlr.org/papers/volume17/10-364/10-364.pdf",
+      "full_text_counted": true,
+      "read_scope": "Introduction, algorithm and finite-sample error decomposition; proof statements inspected, not all appendix derivations verified",
+      "track": "control"
+    },
+    {
+      "id": "rollout",
+      "title": "Rollout Algorithms for Combinatorial Optimization",
+      "year": 1997,
+      "url": "https://web.mit.edu/dimitrib/www/rollout.pdf",
+      "full_text_counted": true,
+      "read_scope": "Sections 2\u20134: sequential improvement conditions and alternative/fortified rollout constructions",
+      "track": "control"
+    },
+    {
+      "id": "spi",
+      "title": "Safe Policy Iteration",
+      "year": 2013,
+      "url": "https://proceedings.mlr.press/v28/pirotta13.pdf",
+      "full_text_counted": true,
+      "read_scope": "Sections 3\u20135: distribution-distance bounds, exact/approximate conservative improvement and stopping",
+      "track": "control"
+    },
+    {
+      "id": "cpi",
+      "title": "Approximately Optimal Approximate Reinforcement Learning",
+      "year": 2002,
+      "url": "https://homes.cs.washington.edu/~sham/papers/rl/aoarl.pdf",
+      "full_text_counted": true,
+      "read_scope": "Section 4 through Theorem 4.1/Corollary 4.2 and algorithm description, inspected via OCR pages 4\u20138 because text encoding is damaged",
+      "track": "control"
+    },
+    {
+      "id": "nmpc",
+      "title": "Data-driven Economic NMPC using Reinforcement Learning",
+      "year": 2019,
+      "url": "https://arxiv.org/pdf/1904.04152",
+      "full_text_counted": true,
+      "read_scope": "Section III Theorem 1, Corollary 1 and conditions; parameterized NMPC and RL tuning sections",
+      "track": "control"
+    },
+    {
+      "id": "agarwal",
+      "title": "Deep Reinforcement Learning at the Edge of the Statistical Precipice",
+      "year": 2021,
+      "url": "https://papers.nips.cc/paper/2021/file/f514cec81cb148559cf475e7426eed5e-Paper.pdf",
+      "full_text_counted": true,
+      "read_scope": "17-page publisher PDF, main Sections 3\u20135, Section 4.1 uncertainty, 4.2 profiles, 4.3 IQM and probability of improvement; appendix not exhaustively proof-checked",
+      "track": "evaluation"
+    },
+    {
+      "id": "henderson",
+      "title": "Deep Reinforcement Learning That Matters",
+      "year": 2018,
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/download/11694/11553",
+      "full_text_counted": true,
+      "read_scope": "8-page publisher PDF; Experimental Analysis, Hyperparameters, Random Seeds and Trials, statistical recommendations and conclusions",
+      "track": "evaluation"
+    },
+    {
+      "id": "dwork",
+      "title": "Generalization in Adaptive Data Analysis and Holdout Reuse",
+      "year": 2015,
+      "url": "https://proceedings.neurips.cc/paper/5993-generalization-in-adaptive-data-analysis-and-holdout-reuse.pdf",
+      "full_text_counted": true,
+      "read_scope": "9-page proceedings paper; Sections 1\u20132 information/generalization setup and Section 3 Thresholdout/SparseValidate, Theorem 9 assumptions and synthetic experiment; proofs not independently reproduced",
+      "track": "evaluation"
+    },
+    {
+      "id": "spo",
+      "title": "Smart \u201cPredict, then Optimize\u201d",
+      "year": 2022,
+      "url": "https://optimization-online.org/wp-content/uploads/2018/12/6398.pdf",
+      "full_text_counted": true,
+      "read_scope": "38-page author manuscript; Sections 2\u20134 SPO/SPO+ construction and consistency assumptions; Section 6 shortest-path and portfolio experiments; no full independent proof reproduction",
+      "track": "evaluation"
+    },
+    {
+      "id": "bailey",
+      "title": "The Probability of Backtest Overfitting",
+      "year": 2017,
+      "url": "https://www.davidhbailey.com/dhbpapers/backtest-prob.pdf",
+      "full_text_counted": true,
+      "read_scope": "34-page author manuscript; Sections 2\u20134 CSCV/rank construction and limitations, Section 6 synthetic seasonal example, Section 7 conclusions",
+      "track": "evaluation"
+    },
+    {
+      "id": "sun",
+      "title": "Maximum Optimality Margin: A Unified Approach for Contextual Linear Programming and Inverse Linear Programming",
+      "year": 2023,
+      "url": "https://proceedings.mlr.press/v202/sun23e/sun23e.pdf",
+      "full_text_counted": true,
+      "read_scope": "27-page proceedings PDF; Sections 2\u20134 optimality-margin construction, boundedness/separability assumptions and numerical experiments; Appendix A scale-noise and misspecification experiments; proofs inspected at statement level only",
+      "track": "evaluation"
+    }
+  ]
+}

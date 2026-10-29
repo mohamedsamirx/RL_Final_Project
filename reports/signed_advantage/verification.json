@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "trajectories": 27,
+  "policy_intervals": 54432,
+  "graph_nodes": 16749,
+  "source_hashes_checked": 56,
+  "errors_aud_or_mwh": {
+    "graph_soc": 1.7763568394002505e-15,
+    "graph_reward": 1.7053025658242404e-13,
+    "bellman": 0.0
+  },
+  "boundary": "Separate arithmetic implementation; not independent data or scientific replication"
+}

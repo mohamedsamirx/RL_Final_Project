@@ -374,3 +374,27 @@ algorithm. Record established pairwise cost-sensitive prior art and soft-Borda
 limitations. The noJune26 control excludes origin dates, not all historical
 information about the episode. Next, consolidate the empirical paper argument
 and design independent multi-block confirmation before more model changes.
+
+
+## Full-episode accounting after broad primary-source review (2026-10-29)
+
+[Twenty-paper section review](../research/deep_review_2026_10_29/README.md)
+connects the selector to established rollout/API, cost-sensitive classification,
+NMPC terminal costs and adaptive evaluation. The method itself is established
+prior art; the empirical research question is when locally improved decision
+proxies fail to transfer to constrained weekly control.
+
+[Completed diagnostic](../../reports/signed_advantage/README.md): on each
+policy's own saved July occupancy, full remaining-week joint-MPC advantages
+reconcile all 27 weekly differences. Averaged across every seed/path, H24 signed
+sums versus actual weekly differences are +70.67 versus −2.61 AUD for old FQI,
++60.69 versus −15.70 for advantage FQI, and +10.82 versus +0.13 for the ranker.
+These are descriptive means, not the earlier median promotion criterion.
+Large signed contributions nearly cancel; local negative terms are not
+recoverable oracle revenue. The new result strengthens continuation/objective
+mismatch on reused data, without isolating a unique causal learning failure.
+
+Next: eligible calendar-only multi-block mechanism replication, with chronological
+training cutoffs and a complete exposure audit before acquisition. Most seasonal
+ranges are already exposed; do not promise twelve fresh historical weeks.
+The failed ranker gate and sealed August 2025 window remain unchanged.

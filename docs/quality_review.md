@@ -360,3 +360,17 @@ not information purging, and corrected target fit does not establish a weekly
 policy improvement. The paired old-FQI condition fails despite a favorable
 marginal median; no aggregation/seed/control is selected after outcomes.
 The primary is not promoted and August remains unacquired.
+
+
+## Signed-advantage accounting audit (2026-10-29)
+
+[Evidence](../reports/signed_advantage/README.md). Frozen retrospective protocol,
+56 source hashes, all 27 trajectories / 54,432 intervals; independent arithmetic
+implementation replays physics/cash, checks graph edges/Bellman values, prefix
+advantages and weekly identities. Maximum identity error 4.94e−11 AUD.
+All 4,813 new MPC solves succeeded and match frozen issued forecasts; solver
+optimality gaps remain explicitly recorded. Full suite: 152 tests passed.
+Original verifier preserved after a documented equality-tolerance amendment
+for a 3.55e−15 MW saved solar difference. No experimental result was changed.
+This is computational verification, not independent scientific replication or
+proof of generalization; no old gate or August restriction was changed.

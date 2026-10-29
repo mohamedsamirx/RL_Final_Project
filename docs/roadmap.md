@@ -1,5 +1,16 @@
 # Work log and phase plan
 
+## Latest research status (2026-10-29)
+
+The chronological sections below are retained as the work log. The current next
+action is eligible multi-block mechanism confirmation preparation, before more
+selector training. A targeted review examined method/evaluation sections in
+20 primary full texts and led to [full-week signed advantage accounting](../reports/signed_advantage/README.md)
+on all 27 saved July learned-policy trajectories. Short proxies differ in sign
+and magnitude from weekly value; the full identity reconciles all 54,432 intervals.
+No learner promotion or August acquisition occurred. See the
+[research synthesis and confirmation requirements](research/deep_review_2026_10_29/README.md).
+
 ## Current phase: reproducible pilot
 
 - Read both supplied papers' formulations and evaluations; screen newer literature.

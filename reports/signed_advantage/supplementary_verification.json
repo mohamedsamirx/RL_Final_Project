@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "new_solver_rows": 4813,
+  "max_relative_solver_gap": 9.976068869079441e-07,
+  "max_absolute_solver_gap_aud": 0.0024995587273224373,
+  "reference_value_errors_aud": [
+    3.8198777474462986e-11,
+    3.456079866737127e-11,
+    3.092281986027956e-11
+  ],
+  "all_new_forecasts_match_frozen_issued_points": true,
+  "exact_policy_value_not_optimal_value": true,
+  "audit_source_sha256": "2322222b660335824cee6fcf6799758bb6f53843347c0550f5b84a5afa623ebc"
+}
