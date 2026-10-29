@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-29",
+  "status": "passed",
+  "scope": "Retrospective audit and reporting correction; original numerical study/lock retained",
+  "files": {
+    "docs/research/training_tail_implementation_audit_2026_10_29.md": "11a08adfa865cb977ec8675bcac070df17456a5aeec26277ffced23b96a51ae3",
+    "reports/training_tail/README.md": "f84d6e9774dbc76dad37f9c92599229fe1b44dc61b227275af08eea6891fab59",
+    "reports/training_tail_reaudit_2026_10_29/README.md": "7c444f1384e9dceabbdb3dadabf4129a4d186b76641b2cf6b014e81df96f98a1",
+    "reports/training_tail_reaudit_2026_10_29/audit_setup_manifest_incident.json": "ed0fd501c70c32d0c287018f159c812bc2ac7cc60f3226f49fc641e44bf7500b",
+    "reports/training_tail_reaudit_2026_10_29/corrected_report_audit.log": "d6077084a213a742ca051d494acfae38779cf93cf62d3794e991249f0401fa30",
+    "reports/training_tail_reaudit_2026_10_29/corrected_report_verification.json": "d6077084a213a742ca051d494acfae38779cf93cf62d3794e991249f0401fa30",
+    "reports/training_tail_reaudit_2026_10_29/dependencies.json": "f3234b5992ad995da32adb76c9171b0496f6603519508065e41dea3c44a6a0e7",
+    "reports/training_tail_reaudit_2026_10_29/full_audit.json": "b842d3ab1b75c34a88a5222bd58bac827d1fd78d80dbdf8a2cf635d9eea5fca1",
+    "reports/training_tail_reaudit_2026_10_29/full_replay.log": "b842d3ab1b75c34a88a5222bd58bac827d1fd78d80dbdf8a2cf635d9eea5fca1",
+    "reports/training_tail_reaudit_2026_10_29/full_verification.json": "b842d3ab1b75c34a88a5222bd58bac827d1fd78d80dbdf8a2cf635d9eea5fca1",
+    "reports/training_tail_reaudit_2026_10_29/historical_README.md": "c6df477966868b79b877f8f085f4197661e53aff54540f4db92a7b1dd62bd0ca",
+    "reports/training_tail_reaudit_2026_10_29/historical_report_verification.json": "8b3626b4067c0ebdf6cf1c8c059a2958ac29aee37d66c0a93d6780ca19ede9fa",
+    "reports/training_tail_reaudit_2026_10_29/stratum_origin_semantics.csv": "ea47eb7d9dffb74a6ab419d56dedd1945bc53f76c3b35d8028cad8cdb82582f0",
+    "scripts/report_training_tail.py": "670f9205901d6a5579f6377833d22661a5170e5689d1b1a02f774edb12b02e1c",
+    "scripts/training_tail_core.py": "fcf6515649dbfe9b3220ddb123662b729242f7923321e2b988b63be7b167b3d0",
+    "scripts/verify_training_tail_dependencies.py": "7d828f79c09ee108430f7acd717e35d927a478ece5a4b1671a118787c95103a5",
+    "tests/test_training_tail_reaudit.py": "1183277012b5903dc037bb34588ff752a8900912072c84b5ca03f0ff11ec2df3"
+  }
+}

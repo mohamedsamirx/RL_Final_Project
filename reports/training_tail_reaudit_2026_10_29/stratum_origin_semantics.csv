@@ -1,0 +1,6 @@
+stratum,origins,origin_weight_denominator,legacy_any_soc_material_origin_numerator,within_stratum_material_origin_numerator,legacy_any_soc_material_origin_fraction,within_stratum_material_origin_fraction
+all,769,8469.0,623.0,623.0,0.07356240406187271,0.07356240406187271
+rare,69,69.0,47.0,47.0,0.6811594202898551,0.6811594202898551
+low_soc_le_1_mwh,769,8469.0,623.0,287.0,0.07356240406187271,0.03388829850041327
+high_soc_ge_19_mwh,769,8469.0,623.0,145.0,0.07356240406187271,0.01712126579289172
+distinct_controls,546,5826.0,623.0,623.0,0.1069344318571919,0.1069344318571919

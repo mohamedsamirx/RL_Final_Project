@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "report_sha256": "c6df477966868b79b877f8f085f4197661e53aff54540f4db92a7b1dd62bd0ca",
+  "summary_sha256": "4c9fa123bbc380e6ee5a4c47c645199d1f50128380fbfeacf35f88667b902212",
+  "checks": [
+    "audited_verification_passed",
+    "state_and_origin_counts",
+    "material_and_disjoint_fractions",
+    "raw_and_weighted_means",
+    "week_and_stratum_aggregates",
+    "in_sample_learner_summary",
+    "material_origin_ordering",
+    "figure_exports",
+    "source_hashes",
+    "scope_language"
+  ],
+  "material_origins": 95,
+  "material_state_occurrences": 146,
+  "figures": 4
+}
