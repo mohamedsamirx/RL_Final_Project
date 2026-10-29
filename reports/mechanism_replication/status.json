@@ -1,0 +1,14 @@
+{
+  "panel_blocks": 8,
+  "completed": 0,
+  "block_1": "data_unavailable",
+  "failure": "HTTPError('404 Client Error: The requested content does not exist. for url: https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20261028.zip')",
+  "raw_archives_processed": 54,
+  "partial_raw_hashes_verified": true,
+  "execution_lock_sources_checked": 144,
+  "selector_models_refit": false,
+  "forecasts_fit": false,
+  "policy_evaluations": 0,
+  "august_2025_unacquired": true,
+  "next_action": "Retry same block only after exact missing daily archives return HTTP200; never replace dates or report partial-week results"
+}

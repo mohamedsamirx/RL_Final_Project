@@ -579,3 +579,15 @@ failed condition. August remains unacquired.
 Keep empirical-diagnostics paper framing; pairwise cost-sensitive classification
 is established prior art. The new method is supervised rollout-policy improvement,
 not a new FQI/RL algorithm or proof of market superiority.
+
+
+## Calendar replication lock and first acquisition (2026-10-29)
+
+[Panel status](../reports/mechanism_replication/README.md). A 733-record
+outcome-blind inventory finds one eligible available week, October 22–28,2026.
+Eight consecutive blocks are now fixed, with144 source/model hashes and no
+selector fitting. Block1 acquisition stopped at the October 28 price archive's
+HTTP404; no policy or forecast fitting ran. Keep the dates and failed attempt.
+Resume only when the same required archives are available. Remaining blocks
+are future periods, not completed confirmation.157 tests pass, including a
+clearly synthetic complete-pipeline fixture; August 2025 remains untouched.

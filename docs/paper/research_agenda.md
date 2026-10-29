@@ -398,3 +398,15 @@ Next: eligible calendar-only multi-block mechanism replication, with chronologic
 training cutoffs and a complete exposure audit before acquisition. Most seasonal
 ranges are already exposed; do not promise twelve fresh historical weeks.
 The failed ranker gate and sealed August 2025 window remain unchanged.
+
+
+## Independent panel readiness (2026-10-29)
+
+An outcome-blind 733-record acquisition inventory supports only one currently
+available fresh week after excluding prior raw acquisition and sealed August.
+The [eight-week calendar panel](../../reports/mechanism_replication/README.md)
+is locked. The first acquisition attempt failed on the October 28 daily price
+archive (HTTP404), before forecast fitting or policy evaluation. This is a
+data-availability record, not a new empirical result. Retry exactly the same
+dates when the required archives are available; do not replace or shorten the
+week, and do not claim multi-block confirmation from this readiness milestone.

@@ -1,0 +1,27 @@
+{
+  "scope": "Post-readiness integrity record; original lock remains the pre-acquisition source freeze",
+  "files": {
+    "configs/mechanism_replication.json": "420abe638a9ee1fbd46d014b59760827b39561d870fd8f105957d5701c81b5c9",
+    "docs/mechanism_replication_protocol.md": "5b9407cd0a32b08f3994b4752bf7ed4cb23f0f5468edbf115bb3bcaabcd68bd7",
+    "reports/mechanism_replication/README.md": "84c0ce146c6b7c4f6a6a80feb63ef87d362a84c4314daddcc3bfebf5607df59a",
+    "reports/mechanism_replication/availability_recheck.json": "01947b64c7267ec2aeb016997baf3595afc6c0b69eb07a34c9417e4e4cdc2980",
+    "reports/mechanism_replication/calendar_01/data_failure.json": "ea14293399c0cb11d87f82deb0f2328080ea224221a39eedefba5a178ba8a7c5",
+    "reports/mechanism_replication/calendar_01/execution.json": "4f782f1611520bffac8caaf891bdcfef4c746e9bc42f7cade2d9382f8d047ba4",
+    "reports/mechanism_replication/calendar_01/raw_manifest.json": "b76df8a35cd483af4e6c6c8a376c7a229cd32cc9b627cec712029d5b1a3fc8a0",
+    "reports/mechanism_replication/environment.json": "c4a7ed1d4209ab92b82a0d5ceefcb9d10e8bc1fa2954839923af3e71e4938d36",
+    "reports/mechanism_replication/exposure_before_acquisition.json": "e578538012c026504cb4df2f728d88d44fda69d1f589967ed738177294d5dada",
+    "reports/mechanism_replication/interim_summary.json": "811e25d04e9c55a8f68d19da18806b61388a0ddc18ffe8954e8a25758b1c9976",
+    "reports/mechanism_replication/lock.json": "9497bfb0481ccb5099f32594a2b5944145d708921cccf5f18f2b62bd182b35b9",
+    "reports/mechanism_replication/readiness_verification.json": "0af14414ada202f025428db05721912419e9ed0475613f90f9bfa7418e2dae50",
+    "reports/mechanism_replication/reporting_lock.json": "1bba3cfee2b71b7c6857f29119786631c5a397e936b3f61ae5adb6c1c3aebe5d",
+    "reports/mechanism_replication/status.json": "772edf8a10143fc4693026c71cedeadb0131ae9efb3633ff468dda6fe61290b1",
+    "scripts/replication_exposure.py": "e5429219a7160e322eca8e23b1384e2f643e7ea55ec6f1fb8662e804c8bf2295",
+    "scripts/report_mechanism_replication.py": "e30a23529227f32333838cc1f11dd8b359c86c8dfed404d719dd93b47b5092a5",
+    "scripts/resume_mechanism_replication.py": "1ef5979528fea47938ad320e898d2ad35f16c80071be14d4cb4301e26b07762d",
+    "scripts/run_mechanism_replication.py": "ec904f217ed81bc74faa0c13a3a364c6ee4bd7c0291fbc412629aaa6873ff95b",
+    "scripts/verify_mechanism_replication.py": "ef612e16c4e2def7aee6289bd5bf6a06fe3fb4b0a245edc65ea3b6e79f12934e",
+    "tests/test_mechanism_replication_pipeline.py": "88d837861a5993e142e9afbc9c0620bba04a07d468dcc5ab35ed4a7ce4dd5119",
+    "tests/test_replication_exposure.py": "1883928f77a72c18684ddacaacdf63456dba721ca40c2a2efb8f7c2148960669",
+    "tests/test_replication_resume.py": "33266ecb6414b3c3cfff702374c35307a9077ec6701b7067e45b10c18730213e"
+  }
+}
