@@ -8,6 +8,8 @@ references and appendices. No target venue, submission, peer review, authorship
 list or publication readiness is asserted. This outline uses existing results
 and the new exploratory mechanism study; it must not present the latter as a
 new independent holdout. Mathematical detail is in `method_decomposition.md`.
+A working manuscript is in [`draft.md`](draft.md); the calendar replication there
+is explicitly 1/8 blocks.
 
 Working title: **Separating Forecast, Constraint and Risk Effects in
 Solar–Battery Model Predictive Control**.

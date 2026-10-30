@@ -1,0 +1,484 @@
+# When Local Decision Signals Do Not Transfer
+
+## A controlled study of forecasts, reserve access and learned expert selection for solar–battery bidding
+
+**Working draft — 2026-10-29. Not submission-ready.** This draft uses only
+results already audited in the repository. The calendar replication is
+**1/8 blocks**; no panel-level conclusion is available. No target venue,
+authorship, submission or publication claim is asserted. August 2025 remains
+unacquired.
+
+---
+
+## Abstract
+
+Solar–battery controllers are often evaluated by forecast error or by local
+action-value fit, yet merchant value depends on constrained inventory,
+reserve delivery and the continuation after each decision. We build a
+reproducible NEM-style simulator with exogenous prices, explicit energy and R6
+reserve accounting, a shared connection, and synthetic activation. Across
+chronological studies we find that better forecast scores and higher
+cross-controller totals do not reliably identify better closed-loop decisions.
+A matched reserve intervention shows that enabling reserve can reduce a
+controller's own marked value even when capacity payments are positive. A
+mechanism decomposition isolates ensemble means, price–solar cross-moments,
+solar-envelope constraints and CVaR on identical issued paths. A frozen FQI
+selector over four feasible experts fails its predeclared promotion gate; an
+advantage refinement improves seed agreement but not value. A fixed-policy
+continuation diagnostic changes local expert rankings, while a training-grid
+replication shows that material continuation losses are sparse in ordinary
+weeks but recur and become large in a rare-price episode. Full-week signed
+advantage accounting reconciles short-horizon proxies with actual weekly
+differences. Finally, the first fresh calendar block of a locked eight-week
+replication reverses the July development ordering: all three frozen selectors
+trail fixed joint MPC, and the Q24 gap ranker is worst. The contribution is a
+bounded, reproducible empirical diagnosis of when local learning signals fail
+to transfer, not a superior algorithm.
+
+---
+
+## 1. Introduction
+
+A price-taking solar–battery plant must commit a charge, discharge, curtailment
+and reserve decision before future prices, solar output and reserve requests are
+known. The decision is constrained by power, energy, connection headroom and
+reserve-delivery obligations. Forecast error is therefore not the only source of
+value loss: the continuation after a decision, the terminal inventory mark and
+the selected action library all matter.
+
+The project starts from a practical question: does improving a prediction or a
+local action score improve the closed-loop merchant value of the plant? The
+answer is not automatic. Forecast errors are economically unequal, local
+action values can be nearly tied, and a learned selector can change the state
+distribution it later encounters. The supplied literature contains strong
+forecast-plus-optimization and reinforcement-learning systems, but the
+comparisons are often made across different market assumptions, information
+timing and evaluation splits.
+
+We study the question in a controlled simulator built on Australian NEM data.
+The plant is hypothetical: prices are exogenous, R6 capacity is assumed
+accepted and enabled, and activation is synthetic. These assumptions are
+deliberate. They let us isolate decision mechanisms without claiming NEMDE
+clearing, actual FCAS delivery or commercial profitability.
+
+The paper makes five bounded contributions:
+
+1. A reproducible solar–battery benchmark with explicit energy/reserve
+   accounting, causal forecasts, solver certificates and independent audits.
+2. Controlled evidence that forecast-score improvements and higher
+   cross-controller totals do not imply better merchant decisions.
+3. A mechanism decomposition showing when reserve access and CVaR help or hurt,
+   with an exact zero-risk sufficient-statistic reduction for the implemented
+   shared-plan model.
+4. A sequence of negative or bounded learning results: FQI selection, advantage
+   refinement, inventory-value learning and a Q24 gap-weighted pairwise ranker.
+5. A continuation and replication diagnosis: local expert rankings are
+   reference-dependent; material losses are sparse in an ordinary July week but
+   recur in a rare-price training block; and the first fresh calendar block of a
+   locked eight-week panel reverses the July selector ordering.
+
+The paper does not claim a new RL algorithm, a universal controller ranking or
+statistical generalization from a handful of market weeks. Its intended
+contribution is measurement: showing which signals do and do not transfer, and
+making the failures reproducible.
+
+---
+
+## 2. Related work
+
+**Forecast-plus-optimization and battery bidding.** Li et al. (2024a) combine
+temporal features with SAC for joint energy and contingency-reserve bidding;
+Li et al. (2024b) study solar–storage coordination with attentive convolutional
+RL. Both use chronological splits and forecast-plus-MILP comparators, but their
+rewards, market rules, plant models and reserve products differ from ours. We
+adopt chronological evaluation and explicit headroom, not their architectures
+or revenue claims, and we do not reproduce their settlement regimes.
+
+**Decision-focused learning.** SPO+ (Elmachtoub and Grigas, 2022) trains a
+predictor for a downstream optimization problem. Decision-focused storage
+studies already exist (e.g., Alkhulaifi et al., 2025/2026). Our SPO+ experiment
+is therefore a diagnostic of one configured pipeline, not a novelty claim. The
+negative result—initialization wins validation—does not establish that
+decision-focused learning is generally inferior.
+
+**Scenario MPC, CVaR and economic NMPC.** Scenario approaches represent
+uncertainty with sampled paths; CVaR (Rockafellar and Uryasev, 2000) penalizes a
+tail of the return distribution. Our implementation uses one shared future
+control sequence across scenarios, so it is not a full multistage recourse
+model. At zero risk, the decision-relevant statistics reduce to mean prices,
+price–solar cross-moments and solar extrema; the derivation is in
+`method_decomposition.md`. This is a property of our implemented model, not a
+general stochastic-control theorem.
+
+**Batch RL and policy improvement.** Fitted Q iteration, classification-based
+policy iteration and rollout methods are established (Lazaric et al., 2016;
+Bertsekas, 1997; Ross and Bagnell, 2014). Our selector chooses among four
+feasible controllers rather than emitting unconstrained battery actions. The
+value/advantage decomposition is inspired by dueling architectures; the
+pairwise ranker is a cost-sensitive classification method. Neither is claimed
+as a new algorithm. The relevant question is whether these established tools
+transfer to constrained, rare-event-dominated control.
+
+**Evaluation and holdout reuse.** Adaptive data analysis and RL evaluation
+research warn that repeated development on the same weeks can overstate
+generalization (Dwork et al., 2015; Henderson et al., 2018; Agarwal et al.,
+2021). We therefore separate July development from the reserved August test,
+keep every seed and path visible, and lock a fresh calendar panel before
+acquisition. The first fresh block is reported as one descriptive block, not as
+panel confirmation.
+
+---
+
+## 3. System and market contract
+
+**Plant.** The model uses a hypothetical co-located solar and battery plant in
+NSW1 with the measured NYNGAN1 solar profile scaled to 20 MW. The battery has
+20 MWh capacity, 10 MW power, 10 MWh initial energy, 0.95 charge and discharge
+efficiencies, 1 AUD/MWh throughput wear and a 15 MW shared connection. Reserve
+is limited to 4 MW and is restricted to idle or discharging operation.
+
+**Market.** Energy and Raise-6-second reserve prices are exogenous five-minute
+AEMO dispatch prices. The controller may charge, discharge, curtail a fraction
+of available solar, and enable reserve. Reserve capacity is assumed accepted and
+enabled; actual activation is an exogenous request fraction. Settlement is
+energy price times net export plus reserve price times enabled MW times the
+interval length, minus wear. Activation consumes stored energy with discharge
+efficiency. There is no offer stack, NEMDE clearing, FCAS trapezium, metering
+verification or actual plant control.
+
+**Information timing.** At each five-minute origin, the controller observes
+battery energy, issued forecasts, lagged market/solar signals and clock
+features. It commits the first action of a six-hour plan, observes the realized
+price, solar and activation, then replans from the actual state. Future realized
+prices are never policy features. The scenario and continuation diagnostics use
+realized paths only for evaluation, and are labeled as hindsight.
+
+**Accounting.** All comparisons use marked operating value: simulated cash less
+wear plus a common training-window median inventory mark times the change in
+stored energy. Passive solar cash is subtracted where the diagnostic requires an
+incremental value. Raw cash and component ledgers are saved separately. These
+are simulated values under the stated assumptions, not commercial profit.
+
+**Audit.** Every major study freezes source/config/protocol hashes before
+evaluation, preserves solver certificates and trajectories, and has a separate
+independent audit. The audits reconstruct physics, cash, inventory, daily CVaR,
+cache keys and (where applicable) Bellman edges. They are within-project
+reconstructions, not external replication.
+
+---
+
+## 4. Methods
+
+### 4.1 Forecasts and MPC
+
+A ridge forecaster issues a six-hour path of energy price, reserve price and
+scaled solar from causal features. A deterministic MILP chooses a common future
+schedule under battery, connection and reserve-delivery constraints. Only the
+first action is executed; the next solve starts from the realized state. The
+terminal mark is the training-window median energy price. The controller is a
+receding-horizon MPC, not a direct RL policy.
+
+### 4.2 Experts
+
+Four feasible experts share the plant and accounting:
+
+- `energy_only`: reserve limit zero.
+- `joint_nominal`: joint energy/reserve planning with original forecasts.
+- `q_persistence`: joint planning with a persistence reserve-price forecast.
+- `fixed_mark`: energy-first first action plus an exact reserve filter using the
+  current issued prices and the linear inventory mark.
+
+A meta-action selects one expert at each five-minute state. The expert's own
+planner/filter determines the feasible first action.
+
+### 4.3 Learned selectors
+
+**FQI.** Counterfactual transitions are generated at 769 training origins ×
+nine SOC values (6,921 states) from January, February, April and June 2025.
+Each expert is evaluated under no-call and full-call current branches, weighted
+95/96 and 1/96. Targets use shaped reward plus a greedy continuation, with
+inverse-inclusion weights for rare-origin oversampling. ExtraTrees models are
+fitted for 24 undiscounted Bellman updates with seeds 42/43/44. The first update
+is the myopic control; a no-SOC ablation removes the inventory feature.
+
+**Advantage FQI.** The same data and budget are decomposed into a common value
+and centered expert advantages, each with 32 trees. The absolute-split control
+uses two 32-tree absolute regressors. This tests whether factorization improves
+stability; it is not a new dueling-DQN claim.
+
+**Q24 gap-weighted pairwise ranker.** For each state and unordered expert pair,
+the sign of the two-hour fixed-joint Q24 difference is a binary label. A single
+ExtraTrees classifier uses the 33 causal features plus six pair identifiers;
+sample weights are inverse-inclusion weight times absolute Q24 gap. At inference,
+six pair probabilities are summed into Borda scores. The ranker uses 3,868 pair
+rows; June 26 contributes 76.25% of primary pair training weight. This is a
+cost-sensitive classification baseline, not exact Weighted All-Pairs.
+
+### 4.4 Full-week signed advantage
+
+For a learned policy's own visited states on a realized path, define
+
+\[
+A_t = u_t + V^{\mathrm{joint}}_{t+1}(e_{t+1}) - V^{\mathrm{joint}}_t(e_t),
+\]
+
+where \(u_t\) is simulator cash minus passive-solar cash plus the fixed mark
+times SOC change, and \(V^{\mathrm{joint}}\) is the remaining-week value of the
+fixed joint-MPC reference. Because the terminal value is zero, summing along an
+episode telescopes exactly to the policy's weekly value minus joint's weekly
+value from the same initial state. H=1,12,24 use prefixes of the same graph.
+The reference is a fixed base policy, not optimal Q; the realized future is used
+only for evaluation.
+
+### 4.5 Calendar replication
+
+The eight-block panel fixes seven-day activity windows starting October 22,
+October 29, November 5, November 12, November 19, November 26, December 3 and
+December 10, 2026. Each block uses 21 preceding days: 14 for the ridge forecast
+and 7 for causal context. The selectors and seeds are frozen; no selector is
+refit or selected. Every block uses three synthetic IID activation paths and
+the same accounting. Blocks are acquired only after their final activity day
+closes; no date substitution or partial-week result is allowed. The first block
+completed after the exact October 28 archives were retried successfully.
+
+---
+
+## 5. Results
+
+### 5.1 Forecast scores and decision value can diverge
+
+On the expanded seasonal study, validation-selected ridge MPC earned AUD
+83,543.35 over three seven-day 2026 test weeks versus AUD 76,911.46 for the
+rule (+8.6%). The selected ridge also beat the two-hour ridge in each window.
+These gains are conditional on three ordinary-price weeks: no test week
+contained an energy price above AUD 1,000/MWh, so they do not establish spike
+robustness.
+
+The uncertainty study added 28 new days. Scenario risk MPC earned AUD 92,215.27
+versus AUD 90,234.53 for point MPC (+1,980.74). The CVaR penalty contributed only
+AUD 444.07 over risk-neutral scenario MPC; the bootstrap-mean change alone added
+AUD 1,203.14. The pooled worst-quarter daily loss improved, but the single worst
+day worsened. May and September reversed the point-versus-scenario ranking. A
+forecast-score or risk-score improvement is therefore not a universal value
+guarantee.
+
+### 5.2 Reserve access can reduce a controller's own value
+
+Under the October synthetic activation stress, enabling reserve added AUD
+387.91 to point MPC but reduced scenario MPC by AUD 161.91 and value-selected
+ridge by AUD 270.79. In the locked December/March blocks, all four frozen
+pipelines lost marked value when reserve was enabled, even with no activation;
+the December/March point-versus-scenario ranking also reversed. Capacity income
+is not the same as reserve value: energy scheduling, curtailment, wear and
+terminal inventory can change.
+
+The V4 mechanism study used identical issued scenario paths and all 24
+prescribed cells. Ensemble-mean replacement explained most of the
+point-versus-scenario difference: −AUD 1,212.25 in December and +AUD 4,850.82 in
+March. Cross-moment, solar-envelope, interaction and CVaR terms telescope
+exactly to the original gaps. CVaR gave up AUD 47.11 / 196.28 in mean value while
+improving the observed worst daily incremental value by AUD 14.55 / 40.96. This
+is a finite value/downside tradeoff, not a general risk guarantee.
+
+### 5.3 Expert opportunity is not the same as economic opportunity
+
+In the July development week, the four experts proposed distinct physical
+actions at 1,033/1,512 occurrences (68.32%), but the median best-minus-worst
+one-step marked span was only AUD 0.0364. A request-revealing greedy hindsight
+selector recomputed all experts at its own SOC and lost to joint MPC on all
+three request paths (mean −AUD 102.83). Local physical disagreement is therefore
+not a sufficient measure of opportunity.
+
+The fixed-policy continuation study followed each expert first action with the
+same joint MPC for 23 intervals. One-step and two-hour winner sets were disjoint
+at 415/1,503 occurrences (27.61%), covering 48 origins, but only 18 occurrences
+at two origins lost more than AUD 1; the mean shortfall was AUD 0.0801 and the
+maximum AUD 7.2230. The across-expert continuation correction differed at
+875/1,503 occurrences (58.22%), mean span AUD 0.7521. Changing the reference
+also reversed the old-FQI/advantage comparison: advantage had the smaller
+one-step shortfall, old FQI the smaller one- and two-hour shortfalls. This is
+reference dependence, not proof that either learner has lower true Q error.
+
+### 5.4 Continuation-sensitive labels recur in rare-price training blocks
+
+Repeating the two-hour fixed-policy continuation on the training grids produced
+95/769 material origins (12.35% raw, 7.36% inverse-inclusion weighted) and 146
+material state occurrences. One-step and two-hour winner sets were disjoint at
+349/6,921 states (5.04%), covering 221/769 origins. The weighted mean shortfall
+was AUD 0.96; the maximum was AUD 3,732.59.
+
+The opportunity is regime-dependent. January, February and April had 7, 19 and
+6 material origins, with maximum gaps of AUD 9.65, 23.92 and 14.36. June 2025 had
+63/252 material origins and 47/64 rare origins; 50 of the 63 were on June 26, so
+this is one clustered episode at adjacent five-minute origins, not 50 independent
+events. The nine SOC values are a fixed design grid, not policy-visited states.
+At the largest June state, both frozen learners chose a one-step winner
+in-sample and had the same AUD 3,732.59 two-hour gap; this is consistent with the
+flat learned continuation measured earlier, but it is not out-of-sample
+validation.
+
+### 5.5 Short-horizon signed sums can misstate weekly value
+
+On 27 July trajectories, the full-week signed advantage reconciled every
+episode to its actual weekly difference. The H=1, H=12 and H=24 sums were very
+different from the full result:
+
+| Family | H=1 | H=12 | H=24 | Full week |
+|---|---:|---:|---:|---:|
+| Old FQI | +430.21 | +200.25 | +70.67 | −2.61 |
+| Advantage FQI | +436.09 | +81.55 | +60.69 | −15.70 |
+| Q24 ranker | −0.17 | +0.68 | +10.82 | +0.13 |
+
+The Q24 ranker's positive and negative gross contributions were +35.29 and
+−35.16, leaving +0.13; old FQI had +440.54 versus −443.15. Gross local
+opportunity is not recoverable profit. This experiment uses one reused July week
+and saved policies; it does not establish that full-horizon training will
+generalize.
+
+### 5.6 A development-validated ranker fails its first fresh block
+
+The Q24 gap-weighted pairwise ranker was trained on the existing
+January/February/April/June labels. On July, its marginal median value was AUD
+25,499.89 versus AUD 25,496.83 for joint MPC (+3.05), but the median paired
+difference versus old FQI was −8.13, so the predeclared promotion gate failed
+(six of seven conditions passed). Its training weight was concentrated on June
+26 (76.25% of primary pair weight).
+
+The first fresh calendar block, October 22–28, 2026, was acquired after the
+October 28 archives were retried. On equal seed/path means:
+
+| Family | Net value (AUD) | Difference vs joint | Seed-mean range |
+|---|---:|---:|---:|
+| Joint MPC | 37,879.86 | — | — |
+| Old FQI | 37,859.19 | −20.67 | [−20.88, −20.42] |
+| Advantage FQI | 37,850.19 | −29.67 | [−29.67, −29.66] |
+| Q24 ranker | 37,811.00 | −68.86 | [−95.21, −30.77] |
+
+All three selectors trail joint MPC. The Q24 ranker's small July advantage did
+not transfer; it is the worst family on this fresh week. A post-hoc daily
+diagnostic shows the loss is concentrated on the final day: old FQI and
+advantage FQI are positive on days 1–6, then −108.24 and −126.32 on October 28;
+the Q24 ranker is −120.78 on that day. The week has no energy-price interval
+above AUD 1,000/MWh (maximum 202.37; R6 maximum 0.20), so this is an
+ordinary-price failure, not a spike. This is one block of eight, one market week
+with synthetic requests; it is not panel confirmation or a promotion decision.
+
+---
+
+## 6. Discussion and limitations
+
+**What the evidence supports.** Across the studies, forecast accuracy,
+cross-controller total value and local action-score fit are imperfect proxies
+for closed-loop merchant value. Reserve access can reduce a controller's own
+value. Scenario means explain most of the point-versus-scenario gap in the
+controlled decomposition. Local expert rankings are continuation-dependent, and
+full-week signed accounting can differ substantially from short-horizon sums.
+The first fresh calendar block reverses the July selector ordering and exposes a
+Q24 ranker that may have overfit the June 26 episode.
+
+**What it does not support.** The project does not establish a universally
+better controller, a new RL algorithm, a statistically significant ranking, or
+a deployable trading strategy. The FQI and ranker gates failed or remain
+unconfirmed. The calendar panel is 1/8. The July and training weeks are reused
+development data. Seeds and synthetic activation paths are not independent
+market histories. The reserve model assumes accepted/enabled capacity and ideal
+activation; it does not simulate NEMDE clearing, FCAS trapeziums, metering or
+actual delivery. The solar signal is dispatched SCADA, not unconstrained
+available solar. The terminal mark is a modeling choice, not a market price.
+
+**Threats to validity.** The samples are short; five-minute decisions are highly
+dependent; the price process is nonstationary; the controller library is small;
+the learned models use compressed observations and a coarse SOC grid; and the
+fresh-block result is one week. A single day dominates that week's loss, so the
+block-level ranking may not persist. The Q24 training concentration on June 26
+is a plausible overfitting mechanism, but one block cannot identify the cause.
+No p-values or confidence intervals are claimed.
+
+**Implications for research.** A credible next study should complete the locked
+calendar panel as data close, report all blocks with equal-block means and
+dependence caveats, and preselect any new selector objective before evaluation.
+If the panel continues to show no stable selector advantage, the paper's
+contribution should remain the diagnostic/measurement result. If a later block
+does show an advantage, it must survive paired seed comparisons, ordinary and
+rare-price regimes, and a fresh chronological test before any promotion claim.
+
+---
+
+## 7. Conclusion
+
+This project asks whether local forecast and action-value improvements transfer
+to constrained solar–battery merchant value. The answer in the executed studies
+is conditional and often negative. Better forecasts can coexist with worse
+decisions; reserve access can reduce value; local expert opportunity is usually
+small; continuation changes rankings; short-horizon proxies can misstate weekly
+value; and a Q24 ranker with a small development advantage is worst on the first
+fresh calendar block. The useful contribution is a reproducible, audited
+diagnosis of these failures, not a claim of a superior algorithm. Completing the
+locked eight-block replication is the next test.
+
+---
+
+## References (working list)
+
+- Agarwal, R., Schwarzer, M., Castro, P. S., Courville, A. C., and Bellemare,
+  M. G. (2021). Deep reinforcement learning at the edge of the statistical
+  precipice. NeurIPS.
+- Alkhulaifi, A. et al. (2025/2026). On the participation of energy storage
+  systems in reserve markets using decision-focused learning.
+- Bertsekas, D. P. (1997). Rollout algorithms for combinatorial optimization.
+  *Journal of Heuristics*.
+- Dwork, C., Feldman, V., Hardt, M., Pitassi, T., Reingold, O., and Roth, A.
+  (2015). Generalization in adaptive data analysis and holdout reuse. NeurIPS.
+- Elmachtoub, A. N., and Grigas, P. (2022). Smart “predict, then optimize.”
+  *Management Science*.
+- Henderson, P. et al. (2018). Deep reinforcement learning that matters. AAAI.
+- Lazaric, A., Ghavamzadeh, M., and Munos, R. (2016). Analysis of
+  classification-based policy iteration algorithms. JMLR.
+- Li, J., Wang, C., Zhang, Y., and Wang, H. (2024a). Temporal-aware deep
+  reinforcement learning for energy storage bidding in energy and contingency
+  reserve markets. arXiv:2402.19110.
+- Li, J., Wang, C., and Wang, H. (2024b). Attentive convolutional deep
+  reinforcement learning for optimizing solar-storage systems in real-time
+  electricity markets. arXiv:2401.15853.
+- Rockafellar, R. T., and Uryasev, S. (2000). Optimization of conditional
+  value-at-risk. *Journal of Risk*.
+- Ross, S., and Bagnell, J. A. (2014). Reinforcement and imitation learning via
+  interactive no-regret learning. arXiv:1406.5979.
+- Seifert, J. et al. (2025). Coordinated trading strategies for battery storage
+  in reserve and spot markets. arXiv:2406.08390.
+
+Additional primary sources and access notes are in
+`docs/research/deep_review_2026_10_29/` and the per-study reports.
+
+---
+
+## Appendix A. Study map
+
+| Study | Role | Main result |
+|---|---|---|
+| V1 pilot | Pipeline and baseline | Rule beat early MPC; ridge beat classical forecasts. |
+| V2 expanded | Seasonal energy benchmark | Ridge 83,543 vs rule 76,911 over three weeks; no spikes. |
+| V2 uncertainty | Scenario/CVaR | 92,215 vs 90,235; CVaR +444; worst day worse. |
+| V3 reproduction/FCAS | Reproducibility and reserve | 24 runs replayed; point +388, scenario −162 reserve effect. |
+| V3 confirmatory | Locked Dec/Mar | Ranking reversal; reserve negative in both blocks. |
+| V4 mechanism | Controlled decomposition | Means dominate; CVaR tradeoff; exact telescope. |
+| V4 SPO+ intervention | Optimization diagnostic | +37.68 (0.174%) on reused validation; not a repair. |
+| V4 inventory value | Learned reserve value | Better target error, no consistent value gain. |
+| V4 spike/persistence | Forecast-channel diagnosis | Reserve inflation matters; persistence not confirmed. |
+| V5 expert opportunity | Library diagnosis | 68.32% distinct actions; median span 0.0364; greedy loses. |
+| V5 policy tail | Continuation diagnostic | 27.61% disjoint; 2 material origins in July. |
+| Training tail | Training-grid recurrence | 95/769 material; June 63/252; max 3,732.59. |
+| Signed advantage | Full-week accounting | Short proxies differ from full-week values. |
+| Rollout ranker | Pairwise selector | 6/7 gate conditions; paired old-FQI fails. |
+| Calendar block 1 | Fresh replication (1/8) | All selectors trail joint; Q24 ranker worst. |
+
+## Appendix B. Claim boundaries
+
+- Do not describe simulated marked value as commercial profit.
+- Do not describe synthetic activation as actual FCAS delivery or acceptance.
+- Do not describe local shortfall sums as recoverable weekly profit.
+- Do not describe the fixed joint tail as optimal Q or an upper bound.
+- Do not describe the nine SOC values as policy-visited states.
+- Do not describe the June 26 cluster as 50 independent events.
+- Do not describe the 1/8 calendar block as panel-level confirmation.
+- August 2025 remains unacquired.
