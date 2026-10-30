@@ -1,0 +1,4 @@
+{
+  "reason": "Raw report CSV includes a short C footer as well as the full C header. The initial verifier indexed footer fields as header fields. Restrict the creation-timestamp cross-check to the actual NEMP.WORLD header; retain raw source/header checks. No producer, panel or metric changed.",
+  "revised_sha256": "9ab99bbdcbf4b0ec6610638f46b2ce2bdd386a727cfbb760f02e8da29a64fc83"
+}

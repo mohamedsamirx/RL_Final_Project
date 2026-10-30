@@ -32,9 +32,9 @@ advantage accounting reconciles short-horizon proxies with actual weekly
 differences. Finally, the first fresh calendar block of a locked eight-week
 replication reverses the July development ordering: all three frozen selectors
 trail fixed joint MPC, and the Q24 gap ranker is worst. An economic-consistency
-audit shows the largest block-1 gap is versus passive solar and is dominated by
-extra curtailment when price forecasts are negative but realized prices are
-positive; a feedback-curtailment counterfactual recovers 28.6% of that gap but
+audit shows that curtailment is the largest accounting component of the
+block-1 gap versus passive solar. Additional planned curtailment is concentrated
+where forecasts are negative but realized prices are positive; a feedback-curtailment counterfactual recovers 28.6% of that gap but
 not the rest. The contribution is a bounded, reproducible empirical diagnosis
 of when local learning signals fail to transfer, not a superior algorithm.
 
@@ -449,24 +449,29 @@ unit-level NYNGAN1 availability. A defensible per-plant availability experiment
 would require a unit-level feed or an explicit nameplate/share model; no
 UIGF-based controller is run here.
 
-### 5.9 External official forecast is far more accurate than our learned controller forecast
+### 5.9 Corrected day-level information comparison
 
-A single-day block1 released AEMO **P5MIN** 5-minute pre-dispatch forecast
-archive was parsed for the same market intervals. On 286 intervals in the
-2026-10-26 day sample, our issued ridge forecast has MAE 39.54 AUD/MWh and RMSE
-49.31 AUD/MWh, while the official AEMO P5MIN forecast has MAE 7.01 AUD/MWh and
-RMSE 12.81 AUD/MWh. A persistence forecast has MAE 8.95 AUD/MWh and RMSE 13.11
-AUD/MWh. This is a very strong external information baseline, and it is not a
-controller or deployable policy.
+An implementation review found that the original V8 audit indexed an October 26
+market day using the first day of the weekly forecast cube, used same-interval
+run labels without a pre-start generation cutoff, and mixed daily passive cash
+with weekly controller cash mislabeled as marked value. Those outputs are
+superseded by the [corrected audit](../../reports/review_2026_10_30/information_corrected/README.md).
 
-This shows the learned controller's own 5-minute price forecast is a much
-weaker information source than the official pre-dispatch path on that day. The
-information-timing story is therefore not only that the controller is slow to
-react; the forecast itself is materially weak.
+On 287 common intervals of the October 26 activity day, with report generation
+required before interval start, MAE/RMSE are 31.58/37.19 AUD/MWh for ridge,
+9.13/13.32 for persistence and 11.32/16.67 for P5MIN. Ridge predicts 39 negative
+prices despite no negative realized prices. Thus persistence outperforms P5MIN
+on this comparison; both outperform ridge. Report generation plus assumed
+latency is an availability proxy, not verified receipt timing. Persistence also
+retains the simulator assumption that the previous price is already observable;
+its release/receipt latency is unverified. A 300-second
+sensitivity gives the same qualitative ordering on 286 intervals.
 
-The comparison is not a policy recommendation. The AEMO archive is a regional
-profile model and contains no NEMDE clearing, offer acceptance, bidding, or
-market-timing details. No controller was trained or selected.
+Matched 288-interval day accounting is 7,307.57 AUD passive cash versus 1,306.09 AUD
+joint cash, plus 2,159.66 AUD of inventory marking, giving 3,465.75 AUD marked
+value. A fixed-trace no-activation ledger is not a zero-activation policy replay.
+These day-level diagnostics do not establish controller superiority or exclude
+control-design contributions to the weekly loss. The calendar panel remains 1/8.
 
 
 **What the evidence supports.** Across the studies, forecast accuracy,

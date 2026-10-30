@@ -1,0 +1,33 @@
+{
+  "base_commit": "18b5467",
+  "scope": "Post-review integrity record; corrected producer retains its separate pre-execution lock",
+  "files": {
+    "reports/review_2026_10_30/README.md": "0db7879fc6942655393a5776789c449c06083a61d697328079566d17da2657c0",
+    "reports/review_2026_10_30/additional_checks.json": "c53f2f3324145b38a1a7469c94d66001b7337742582044fc456557c269a50ced",
+    "reports/review_2026_10_30/final_validation.json": "3654f6f131cc0fa6f75fc888317c60db70429ad4b25774aaf006afa8203b3751",
+    "reports/review_2026_10_30/information_corrected/README.md": "82b2c67c817de13142c9eca909f0fdf8664f89612610661a2b65745d0d0f86f6",
+    "reports/review_2026_10_30/information_corrected/accounting.json": "b57b800128ed60948bd464f6a14a627554973e109a0402f9a8757903ef88adb3",
+    "reports/review_2026_10_30/information_corrected/corrected_forecasts.pdf": "7cc30c86c2651396e913b015c75d803219b27a646706220c52b15ad27d004112",
+    "reports/review_2026_10_30/information_corrected/corrected_forecasts.png": "5666ca02164dc5da54a3726bd7ac4acf34bad171790366b0580c7035540153dc",
+    "reports/review_2026_10_30/information_corrected/execution_lock.json": "3c9d5e7d53ad77a7325b47ee80d11dacdc2ce20dd207ccc620114720babf9ffe",
+    "reports/review_2026_10_30/information_corrected/metrics.csv": "998d3ffa280604ae198cb5616d45b516de5d05cd21517dc5e1ba61dd0f97f698",
+    "reports/review_2026_10_30/information_corrected/panel.csv": "14310a5c16346feff914cdfffb25734717f73cec3d00b2b2fb838c45e0481d4f",
+    "reports/review_2026_10_30/information_corrected/parsed_reports.csv": "dd169c835068ad0f10810e463d2f97b1d6c0130e2ed896982e60dd71e205a0fa",
+    "reports/review_2026_10_30/information_corrected/spec.json": "4b8bdb7fd2701460fc0417ea2ceef4e0a06cd22f023996672c73adad0326fdf9",
+    "reports/review_2026_10_30/information_corrected/verification.json": "8e91fb7fbbe751ca83ae513efb7d4aa726b2d5b2def401e32ce401ec81d2129c",
+    "reports/review_2026_10_30/information_corrected/verifier_amendment.json": "1096a068cc0b631d298e68224d2266c2b51c3c88fbcc2f0974429dc185d20783",
+    "reports/review_2026_10_30/information_corrected/verifier_frozen.py": "5a4d5cd78939b4da26b6744e6862f7d08bb31b078d2e193a4f782f73f5c94307",
+    "reports/review_2026_10_30/original_v8_README.md": "ccd2a32380307ede7e69772541f6fc50d4174afc337e9fcd82593671059f0bdb",
+    "reports/review_2026_10_30/prior_checks.json": "aa4a84d9704a6af765ed22d740b1c23ce90611539c47e97b4f43631fa8f48863",
+    "reports/review_2026_10_30/report_checks.json": "20addec4f264da1bde8381ffea9055959574ba829f328e64259d78a64bf92fa2",
+    "reports/review_2026_10_30/shadow_adapter_initial_attempts.json": "67bcc63eaa190dabae4e7f28facff627384e09dcb188fdff1a6e4bb2a1900732",
+    "reports/v8_information_timing/SUPERSEDED.json": "8d9bb3e56f5828792c24a417e46b035e6dbb35e081fa58cf8c080e9af18af7f4",
+    "scripts/audit_oct30_additional.py": "c80a0df183396db2c26b530e8d70ad2707085212b769fbc7ea716297037787c7",
+    "scripts/report_information_revisit.py": "893312ddb4008e79bd6c5eee1d9439ef160f900e5ad97c5315687c6542d3dfc6",
+    "scripts/review_oct30_existing_checks.py": "f290de81c9f8234f55b08bed9a366ef457570e5dee7d46bea447bd3774d78cf1",
+    "scripts/revisit_information_core.py": "63e47322f0c994df8e39a54d78ab395ec638c2b521e86428848c75a69ef16637",
+    "scripts/revisit_information_timing.py": "ed97fe1ca86748e8244983a8a9a9e722eefae6445c045bcdf82d373f01e9c1a0",
+    "scripts/verify_information_revisit.py": "9ab99bbdcbf4b0ec6610638f46b2ce2bdd386a727cfbb760f02e8da29a64fc83",
+    "tests/test_information_revisit.py": "a24b636bec54a72bed2c3512a95bcf93e3d4ea9d05f01ee51953e9212cca7fad"
+  }
+}

@@ -1,3 +1,5 @@
+> **Superseded after implementation review (2026-10-30).** This historical report has confirmed day/week forecast-index and accounting errors. Its numerical comparison and conclusion must not be used. See the [corrected audit](../review_2026_10_30/information_corrected/README.md). Original outputs and frozen code remain preserved below for provenance.
+
 # V8 information-timing audit
 
 ## Material Passport

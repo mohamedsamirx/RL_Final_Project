@@ -1,0 +1,27 @@
+[
+  {
+    "verifier": "verify_mechanism_replication",
+    "passed": true,
+    "shadow_outputs_only": true
+  },
+  {
+    "verifier": "verify_economic_consistency",
+    "passed": true,
+    "shadow_outputs_only": true
+  },
+  {
+    "verifier": "verify_economic_consistency_report",
+    "passed": true,
+    "shadow_outputs_only": true
+  },
+  {
+    "verifier": "verify_control_timing",
+    "passed": true,
+    "shadow_outputs_only": true
+  },
+  {
+    "verifier": "verify_control_timing_report",
+    "passed": true,
+    "shadow_outputs_only": true
+  }
+]

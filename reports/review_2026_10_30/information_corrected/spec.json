@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-30",
+  "day": "2026-10-26",
+  "lags_seconds": [
+    0,
+    60,
+    300
+  ],
+  "scope": "Post-outcome correction; creation timestamps are availability proxies, not verified receipt times",
+  "sources": {
+    "scripts/revisit_information_timing.py": "ed97fe1ca86748e8244983a8a9a9e722eefae6445c045bcdf82d373f01e9c1a0",
+    "scripts/revisit_information_core.py": "63e47322f0c994df8e39a54d78ab395ec638c2b521e86428848c75a69ef16637",
+    "scripts/verify_information_revisit.py": "5a4d5cd78939b4da26b6744e6862f7d08bb31b078d2e193a4f782f73f5c94307",
+    "reports/mechanism_replication/calendar_01/market.csv": "e993e4bbeb86cb9c4704df6b4fa49eee26bdb258a22e44723f72de5cd279a0d9",
+    "reports/mechanism_replication/calendar_01/forecast.npz": "bf06073869416b1b7033e7d151bb9dd6ab0ac2d379466315e5015ff9fd6a3fa4",
+    "reports/mechanism_replication/calendar_01/joint_1701_trajectory.csv": "6510414203b36347887dccc443e95ff81b301c46c7be2d4cc2df2f0542675215",
+    "reports/mechanism_replication/calendar_01/fit_metadata.json": "7cb955273cb8331b02454669b4cb76b57e16bffd4d0b5ffd0ae968bb5b7d483e",
+    "data/raw/v8_aemo_p5min_20261026.zip": "969644f8822f47a29e206143085579411602dfb69d2643b548a43c23d5223ba7",
+    "reports/v8_information_timing/spec.json": "b744a81073a1b039b18251908017077e69fc8cd2cf563ccb670c307464f293d0"
+  }
+}
