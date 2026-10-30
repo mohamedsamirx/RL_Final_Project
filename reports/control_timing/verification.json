@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "panel_rows": 363,
+  "periods": [
+    "calendar_01_2026_10",
+    "expanded_2026_april",
+    "expanded_2026_january",
+    "expanded_2026_july",
+    "july_2025_development",
+    "july_2025_fixed",
+    "reserve_validation_2025_01",
+    "reserve_validation_2025_04"
+  ],
+  "contracts": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "max_arithmetic_error_aud": 0.0,
+  "source_hashes_checked": 121,
+  "headline": {
+    "block1_joint_B_gain_aud": 4948.695700545068,
+    "block1_joint_B_removed_mwh": 88.15589245269553
+  },
+  "solar_probe": {
+    "intervals": 2016,
+    "correlation_plant_uigf": 0.8502968235217416,
+    "interpretation": [
+      "SS_SOLAR_UIGF and SS_SOLAR_AVAILABILITY are NSW1 regional aggregates.",
+      "They are not NYNGAN1 unit-level availability and cannot replace the plant SCADA series without a defensible capacity/share model.",
+      "The plant/UIGF ratio varies widely, so a constant scaling is not supported.",
+      "The current experiment remains a dispatched-output profile model; no UIGF-based controller is run.",
+      "A unit-level UIGF or availability feed, or an explicit nameplate/share model, is required for a second solar-availability experiment."
+    ]
+  },
+  "checks": [
+    "frozen_sources",
+    "A_saved_ledger",
+    "B_headroom",
+    "C_forecast_sign",
+    "D_actual_sign",
+    "delta_identity",
+    "removed_curtailment",
+    "summary_means",
+    "solar_probe_metadata"
+  ],
+  "limitations": [
+    "fixed actions/SOC; no reoptimization",
+    "C/D are not deployable",
+    "actual-price counterfactual",
+    "one block for C",
+    "no August 2025"
+  ]
+}

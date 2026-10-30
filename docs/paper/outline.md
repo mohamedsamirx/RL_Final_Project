@@ -87,12 +87,14 @@ is versus passive solar and is dominated by additional curtailment when price
 forecasts are negative but realized prices are positive.
 
 Next, complete the eight-block panel as data close, without early acquisition or
-outcome-dependent replacement; keep August sealed; and decide separately whether
-a new forecast/feedback-curtailment experiment is warranted. Do not silently add
-it to the frozen controller comparison. Strengthen the planning baselines, narrow
-the manuscript to one central diagnostic claim, and assess novelty against a
-broader literature set. The present work supports a research draft; it does not
-yet establish a publication claim or justify inventing a new algorithm.
+outcome-dependent replacement; keep August sealed. V7 shows a realized-headroom
+feedback contract recovers 28.6% of the block-1 passive gap but leaves most of
+it; a deployable feedback controller or reoptimization under alternative wear
+would be a new control-information/optimization study, not a silent addition to
+the frozen controller comparison. Strengthen the planning baselines, narrow the
+manuscript to one central diagnostic claim, and assess novelty against a broader
+literature set. The present work supports a research draft; it does not yet
+establish a publication claim or justify inventing a new algorithm.
 
 ## Training intervention evidence now available
 
@@ -342,3 +344,27 @@ Use this as a post-hoc diagnostic, not a policy result: passive solar is a
 benchmark, extra-curtailment value is not guaranteed profit, and the forecast
 association is not causal. It explains why the selector differences (AUD 20–69)
 are not the largest economic issue in that week.
+
+
+## V7 control-timing and solar-signal evidence (2026-10-29)
+
+The [V7 counterfactual](../../reports/control_timing/README.md) holds saved
+battery actions, reserve, SOC and terminal marks fixed and changes only the
+curtailment decision. A is production; B is minimum realized connection
+headroom; C curtails all solar when the issued current price is negative; D uses
+the realized price sign as a hindsight diagnostic.
+
+On block 1, B recovers AUD 4,948.70 and removes 88.16 MWh, which is 28.6% of the
+joint controller's −AUD 17,325.74 passive gap, leaving −AUD 12,377.07. C recovers
+only AUD 232.03; D equals B on the all-positive-price week. The remaining gap is
+battery trade, headroom-related curtailment, wear and inventory. Cross-period,
+B can lose value when realized prices are negative; D avoids that by using the
+realized sign. B is a different control-information contract, not a bug fix; C/D
+are not deployable policies.
+
+The solar probe extracts NSW1 `SS_SOLAR_UIGF`, `SS_SOLAR_AVAILABILITY` and
+`SS_SOLAR_CLEAREDMW` from DispatchIS `REGIONSUM`. Mean UIGF is 1,541.37 MW
+versus a 4.46 MW scaled plant proxy; correlation 0.850; the plant/UIGF ratio
+ranges 0–0.0136. This is a regional aggregate, not unit-level NYNGAN1
+availability. No UIGF-based controller is run; a defensible second experiment
+needs unit-level availability or an explicit nameplate/share model.

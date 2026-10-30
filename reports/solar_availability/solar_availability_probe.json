@@ -1,0 +1,46 @@
+{
+  "status": "regional_uigf_probe_complete",
+  "scope": "Data investigation only; no policy run and no plant-level availability claim",
+  "region": "NSW1",
+  "days": [
+    "2026-10-22",
+    "2026-10-23",
+    "2026-10-24",
+    "2026-10-25",
+    "2026-10-26",
+    "2026-10-27",
+    "2026-10-28"
+  ],
+  "intervals": 2016,
+  "first": "2026-10-22 00:05:00",
+  "last": "2026-10-29 00:00:00",
+  "source_hashes": {
+    "data/raw/PUBLIC_DISPATCHIS_20261022.zip": "47d3ac256ecb762e1130250400f4612250eac325bac3a2ec0a40939f97c096b1",
+    "data/raw/PUBLIC_DISPATCHIS_20261023.zip": "7928e37e74062bf84e8a9198ddd8d7553a430644909008be9bbef61574e405b4",
+    "data/raw/PUBLIC_DISPATCHIS_20261024.zip": "2f3a5637d9c64d447fe8520bc1db42f24141b2bf8b1ef9e02ff29a0c4266f3f7",
+    "data/raw/PUBLIC_DISPATCHIS_20261025.zip": "7db89d147f6e8c7a98ee83b0f3e3cc94944a4ac51c14a82e585e70264c130c1f",
+    "data/raw/PUBLIC_DISPATCHIS_20261026.zip": "fec2c29ac9f68018579098e438ec0699c5d8861400d53bb9a6f23dec8adb2b24",
+    "data/raw/PUBLIC_DISPATCHIS_20261027.zip": "3bb58db3405eb28108125d3f0f0000569814f685a43feeaa6e55f3e7a7161019",
+    "data/raw/PUBLIC_DISPATCHIS_20261028.zip": "e00db9e46217f5394b3622ccf9fd37d10216967c790610a1d6c91ff84192a870"
+  },
+  "uigf_mean_mw": 1541.3671654811508,
+  "availability_mean_mw": 1539.6869126785716,
+  "cleared_mean_mw": 1253.8514269841269,
+  "plant_mean_mw": 4.4646990740740735,
+  "correlation_plant_uigf": 0.8502968235217416,
+  "correlation_plant_cleared": 0.842431388157426,
+  "intervals_uigf_below_cleared": 1,
+  "uigf_to_cleared_sum_ratio": 1.2293060663403972,
+  "plant_uigf_ratio_mean": 0.002579169765699323,
+  "plant_uigf_ratio_median": 0.002454074672047852,
+  "plant_uigf_ratio_min": 0.0,
+  "plant_uigf_ratio_max": 0.013613662991532587,
+  "plant_uigf_ratio_std": 0.0019620728597112124,
+  "interpretation": [
+    "SS_SOLAR_UIGF and SS_SOLAR_AVAILABILITY are NSW1 regional aggregates.",
+    "They are not NYNGAN1 unit-level availability and cannot replace the plant SCADA series without a defensible capacity/share model.",
+    "The plant/UIGF ratio varies widely, so a constant scaling is not supported.",
+    "The current experiment remains a dispatched-output profile model; no UIGF-based controller is run.",
+    "A unit-level UIGF or availability feed, or an explicit nameplate/share model, is required for a second solar-availability experiment."
+  ]
+}

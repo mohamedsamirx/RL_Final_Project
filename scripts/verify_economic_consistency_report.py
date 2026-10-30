@@ -41,6 +41,9 @@ def main():
     assert report["block1_forecast"]["price_mae_aud_mwh"] == b1_forecast.price_mae_aud_mwh
     assert report["block1_forecast"]["extra_mwh_forecast_negative"] == b1_forecast.extra_mwh_forecast_negative
     assert report["block1_forecast"]["intervals_forecast_negative"] == b1_forecast.intervals_forecast_negative
+    correction = json.loads((OUT / "forecast_conditional_correction.json").read_text())
+    assert report["block1_forecast"]["forecast_negative_subset"] == correction["forecast_negative_subset"]
+    assert report["block1_forecast"]["extra_curtailment_subset"] == correction["extra_curtailment_subset"]
     assert len(waterfall) == 8
     assert np.isclose(waterfall.loc[waterfall.component == "marked_value", "aud"].iloc[0], b1.marked_aud)
     assert np.isclose(waterfall.loc[waterfall.component == "passive_solar", "aud"].iloc[0], b1.passive_aud)
@@ -50,7 +53,8 @@ def main():
             path = OUT / f"{stem}.{ext}"
             assert path.is_file() and path.stat().st_size > 1000, path
     readme = (OUT / "README.md").read_text()
-    for phrase in ("17,325.74", "88.16", "28.18", "23.93", "1/8"):
+    for phrase in ("17,325.74", "88.16", "28.18", "23.93", "1/8",
+                   "12.90", "129 intervals"):
         assert phrase in readme, phrase
     result = dict(
         status="passed",

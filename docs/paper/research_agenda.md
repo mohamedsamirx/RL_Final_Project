@@ -452,3 +452,26 @@ profit. A feedback-curtailment experiment would be a new control-information
 study. The eight-block replication remains frozen at 1/8; complete it as data
 close, then decide separately whether to test feedback or keep the diagnostic
 paper framing.
+
+
+## V7 control-timing counterfactual (2026-10-29)
+
+The [V7 audit](../../reports/control_timing/README.md) holds saved actions and
+SOC fixed and changes only curtailment. Contract B (minimum realized headroom)
+recovers AUD 4,948.70 and removes 88.16 MWh on block 1, or 28.6% of the
+−AUD 17,325.74 passive gap, leaving −AUD 12,377.07. Contract C (curtail all when
+the issued price is negative) recovers only AUD 232.03; D (realized-price sign)
+equals B on the all-positive week. The remaining gap is battery trade,
+headroom-related curtailment, wear and inventory. B can lose in negative-price
+weeks; D is a hindsight diagnostic.
+
+The AEMO `REGIONSUM` solar probe finds NSW1 UIGF mean 1,541.37 MW versus a
+4.46 MW scaled plant proxy, correlation 0.850, and a variable ratio (0–0.0136).
+UIGF is regional, not unit-level availability. No UIGF-based controller is run;
+a defensible availability experiment needs unit-level data or an explicit
+nameplate/share model.
+
+The result supports a bounded control-information paper claim, not a new
+algorithm. A deployable feedback controller or reoptimization under alternative
+wear would be a new study. The eight-block replication remains frozen at 1/8;
+complete it as data close.

@@ -1,0 +1,157 @@
+{
+  "status": "counterfactual_run_complete",
+  "block1_joint": {
+    "A": {
+      "marked_aud": 37874.23411206365,
+      "delta_vs_A_aud": 0.0,
+      "removed_curtail_mwh": 0.0
+    },
+    "B": {
+      "marked_aud": 42822.929812608716,
+      "delta_vs_A_aud": 4948.695700545068,
+      "removed_curtail_mwh": 88.15589245269553
+    },
+    "C": {
+      "marked_aud": 38106.2638863541,
+      "delta_vs_A_aud": 232.02977429045131,
+      "removed_curtail_mwh": 3.2082669446803935
+    },
+    "D": {
+      "marked_aud": 42822.929812608716,
+      "delta_vs_A_aud": 4948.695700545068,
+      "removed_curtail_mwh": 88.15589245269553
+    }
+  },
+  "block1_method_summary": [
+    {
+      "method": "adv_fqi",
+      "contract": "A",
+      "marked_mean_aud": 37850.192241704775,
+      "delta_vs_A_mean_aud": 0.0,
+      "removed_curtail_mwh": 0.0
+    },
+    {
+      "method": "adv_fqi",
+      "contract": "B",
+      "marked_mean_aud": 42858.15821442762,
+      "delta_vs_A_mean_aud": 5007.965972722841,
+      "removed_curtail_mwh": 89.20147015228474
+    },
+    {
+      "method": "adv_fqi",
+      "contract": "C",
+      "marked_mean_aud": 38105.54574344201,
+      "delta_vs_A_mean_aud": 255.3535017372366,
+      "removed_curtail_mwh": 3.6862259709516576
+    },
+    {
+      "method": "adv_fqi",
+      "contract": "D",
+      "marked_mean_aud": 42858.15821442762,
+      "delta_vs_A_mean_aud": 5007.965972722841,
+      "removed_curtail_mwh": 89.20147015228474
+    },
+    {
+      "method": "fqi",
+      "contract": "A",
+      "marked_mean_aud": 37859.19115439427,
+      "delta_vs_A_mean_aud": 0.0,
+      "removed_curtail_mwh": 0.0
+    },
+    {
+      "method": "fqi",
+      "contract": "B",
+      "marked_mean_aud": 42867.15712711711,
+      "delta_vs_A_mean_aud": 5007.965972722843,
+      "removed_curtail_mwh": 89.20147015228474
+    },
+    {
+      "method": "fqi",
+      "contract": "C",
+      "marked_mean_aud": 38114.544656131504,
+      "delta_vs_A_mean_aud": 255.35350173723822,
+      "removed_curtail_mwh": 3.6862259709516576
+    },
+    {
+      "method": "fqi",
+      "contract": "D",
+      "marked_mean_aud": 42867.15712711711,
+      "delta_vs_A_mean_aud": 5007.965972722843,
+      "removed_curtail_mwh": 89.20147015228474
+    },
+    {
+      "method": "joint",
+      "contract": "A",
+      "marked_mean_aud": 37879.85901944586,
+      "delta_vs_A_mean_aud": 0.0,
+      "removed_curtail_mwh": 0.0
+    },
+    {
+      "method": "joint",
+      "contract": "B",
+      "marked_mean_aud": 42828.55471999093,
+      "delta_vs_A_mean_aud": 4948.695700545068,
+      "removed_curtail_mwh": 88.15589245269553
+    },
+    {
+      "method": "joint",
+      "contract": "C",
+      "marked_mean_aud": 38111.88879373631,
+      "delta_vs_A_mean_aud": 232.02977429045617,
+      "removed_curtail_mwh": 3.208266944680394
+    },
+    {
+      "method": "joint",
+      "contract": "D",
+      "marked_mean_aud": 42828.55471999093,
+      "delta_vs_A_mean_aud": 4948.695700545068,
+      "removed_curtail_mwh": 88.15589245269553
+    },
+    {
+      "method": "q24_gap",
+      "contract": "A",
+      "marked_mean_aud": 37810.99568182409,
+      "delta_vs_A_mean_aud": 0.0,
+      "removed_curtail_mwh": 0.0
+    },
+    {
+      "method": "q24_gap",
+      "contract": "B",
+      "marked_mean_aud": 42825.5581203078,
+      "delta_vs_A_mean_aud": 5014.562438483709,
+      "removed_curtail_mwh": 89.23433805688622
+    },
+    {
+      "method": "q24_gap",
+      "contract": "C",
+      "marked_mean_aud": 38075.1220859901,
+      "delta_vs_A_mean_aud": 264.12640416600414,
+      "removed_curtail_mwh": 3.7781625030041215
+    },
+    {
+      "method": "q24_gap",
+      "contract": "D",
+      "marked_mean_aud": 42825.5581203078,
+      "delta_vs_A_mean_aud": 5014.562438483709,
+      "removed_curtail_mwh": 89.23433805688622
+    }
+  ],
+  "periods": [
+    "calendar_01_2026_10",
+    "expanded_2026_april",
+    "expanded_2026_january",
+    "expanded_2026_july",
+    "july_2025_development",
+    "july_2025_fixed",
+    "reserve_validation_2025_01",
+    "reserve_validation_2025_04"
+  ],
+  "trajectories_contracts": 363,
+  "limitations": [
+    "fixed saved battery actions/SOC; no reoptimization",
+    "C/D are counterfactual information contracts, not deployable policies",
+    "removed curtailment value is at actual prices, not guaranteed profit",
+    "block 1 only for the forecast-sign C contract",
+    "no August 2025 data"
+  ]
+}

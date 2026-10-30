@@ -425,3 +425,25 @@ wear widens the gap but does not cause it. The additional-curtailment value is a
 counterfactual solar-revenue loss, not guaranteed profit. The result is
 post-hoc, one week, and not a causal forecast intervention; a feedback-
 curtailment experiment would be a new control-information study.
+
+
+## V7 control timing: feedback recovers a minority, not the whole gap (2026-10-29)
+
+The [V7 counterfactual](../reports/control_timing/README.md) holds saved battery
+actions, reserve, SOC and terminal marks fixed and changes only curtailment.
+Contract B uses minimum realized connection headroom; C curtails all solar when
+the issued current price is negative; D uses the realized price sign as a
+hindsight diagnostic.
+
+On block 1, B recovers **AUD 4,948.70** and removes **88.16 MWh**, which is
+**28.6%** of the joint controller's −AUD 17,325.74 passive gap, leaving
+**−AUD 12,377.07**. C recovers only **AUD 232.03**; D equals B on the
+all-positive-price week. The remaining gap is battery trade, headroom-related
+curtailment, wear and inventory. Cross-period, B can lose value at negative
+realized prices; D can avoid that, but it is a hindsight diagnostic.
+
+The solar probe extracts NSW1 `SS_SOLAR_UIGF` from DispatchIS `REGIONSUM`:
+mean **1,541.37 MW** versus a **4.46 MW** scaled plant proxy, correlation
+**0.850**, plant/UIGF ratio 0–0.0136. It is a regional aggregate, not unit-level
+NYNGAN1 availability. No UIGF-based controller is run; a defensible second
+experiment needs unit-level availability or an explicit nameplate/share model.
