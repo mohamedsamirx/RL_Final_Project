@@ -31,9 +31,11 @@ weeks but recur and become large in a rare-price episode. Full-week signed
 advantage accounting reconciles short-horizon proxies with actual weekly
 differences. Finally, the first fresh calendar block of a locked eight-week
 replication reverses the July development ordering: all three frozen selectors
-trail fixed joint MPC, and the Q24 gap ranker is worst. The contribution is a
-bounded, reproducible empirical diagnosis of when local learning signals fail
-to transfer, not a superior algorithm.
+trail fixed joint MPC, and the Q24 gap ranker is worst. An economic-consistency
+audit shows the largest block-1 gap is versus passive solar and is dominated by
+extra curtailment when price forecasts are negative but realized prices are
+positive. The contribution is a bounded, reproducible empirical diagnosis of
+when local learning signals fail to transfer, not a superior algorithm.
 
 ---
 
@@ -365,7 +367,59 @@ with synthetic requests; it is not panel confirmation or a promotion decision.
 
 ---
 
-## 6. Discussion and limitations
+### 5.7 The largest block-1 gap is relative to passive solar
+
+A post-hoc economic-consistency audit reconstructed the block-1 waterfall from
+the saved trajectory. The fixed joint controller earned AUD 37,879.88, while a
+passive-solar reference that keeps the battery idle and caps solar at the
+connection earned AUD 55,205.62. The gap is AUD −17,325.74.
+
+| Component | AUD |
+|---|---:|
+| Passive solar | 55,205.62 |
+| Battery trade | −5,725.91 |
+| Curtailment effect | −11,280.60 |
+| Reserve activation | +126.11 |
+| Reserve capacity | +8.19 |
+| Wear | −957.27 |
+| Terminal inventory | +503.73 |
+| **Joint marked value** | **37,879.88** |
+
+Curtailment is the largest term. The controller curtailed 221.09 MWh, of which
+132.93 MWh was required by realized connection headroom and 88.16 MWh was
+additional planned curtailment. The additional curtailment is worth AUD 4,948.70
+at actual prices; it is a counterfactual solar-revenue loss, not guaranteed
+recoverable profit. Of that additional curtailment, 84.95 MWh / AUD 4,716.67
+occurred at intervals where the issued current price forecast was negative,
+while realized prices averaged AUD 61.80. The week contains no energy price
+above AUD 1,000/MWh and all actual prices are positive. The price-forecast MAE
+is 28.18 AUD/MWh (RMSE 35.87), while the solar-forecast MAE is 0.82 MW
+(RMSE 1.68). The controller is behaving consistently with its forecast; the
+forecast is wrong about realized prices.
+
+The audit covered 111 saved trajectories across the fresh block, July 2025,
+reserve-validation January/April 2025 and the 2026 seasonal weeks. October is
+the only period/method mean with a negative passive gap; July joint and learned
+families beat passive by roughly AUD 12.5k, and the seasonal controllers are
+positive. This makes the October result an unusual forecast/scheduling week, not
+a universal property of the controller library.
+
+The block-1 trajectory has 23.93 equivalent full cycles per week and AUD 957.27
+of modeled wear at AUD 1/MWh throughput. Accounting-only sensitivity on fixed
+actions shows the gap already exists at the original wear rate and widens at
+higher rates; wear is secondary, not the cause. The production executor still
+clips out-of-range curtailment fractions, but no saved trajectory violated the
+independent strict validator; a stricter wrapper would be a new source-locked
+change, not a retrofit.
+
+These results are post-hoc and descriptive. Passive solar is a benchmark, not a
+deployable strategy; the extra-curtailment value is not a feasible profit; and
+the forecast association is not a causal intervention. They do, however, change
+the paper's emphasis: the largest block-1 economic gap is a forecast/scheduling
+problem shared by all four controllers, much larger than the AUD 20–69
+differences among them.
+
+
 
 **What the evidence supports.** Across the studies, forecast accuracy,
 cross-controller total value and local action-score fit are imperfect proxies
@@ -412,9 +466,12 @@ is conditional and often negative. Better forecasts can coexist with worse
 decisions; reserve access can reduce value; local expert opportunity is usually
 small; continuation changes rankings; short-horizon proxies can misstate weekly
 value; and a Q24 ranker with a small development advantage is worst on the first
-fresh calendar block. The useful contribution is a reproducible, audited
-diagnosis of these failures, not a claim of a superior algorithm. Completing the
-locked eight-block replication is the next test.
+fresh calendar block. The economic-consistency audit shows that block's largest
+gap is a shared forecast/scheduling problem relative to passive solar—extra
+curtailment when forecast prices are negative but realized prices are
+positive—not a selector difference. The useful contribution is a reproducible,
+audited diagnosis of these failures, not a claim of a superior algorithm.
+Completing the locked eight-block replication is the next test.
 
 ---
 
@@ -471,6 +528,7 @@ Additional primary sources and access notes are in
 | Signed advantage | Full-week accounting | Short proxies differ from full-week values. |
 | Rollout ranker | Pairwise selector | 6/7 gate conditions; paired old-FQI fails. |
 | Calendar block 1 | Fresh replication (1/8) | All selectors trail joint; Q24 ranker worst. |
+| V6 economic audit | Passive-solar waterfall | Block 1 −17,325.74; extra curtailment at forecast-negative/actual-positive prices. |
 
 ## Appendix B. Claim boundaries
 

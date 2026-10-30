@@ -1,0 +1,87 @@
+{
+  "status": "posthoc_audit_complete",
+  "protocol": "docs/economic_consistency_protocol.md",
+  "panel_trajectories": 111,
+  "periods": [
+    "calendar_01_2026_10",
+    "expanded_2026_april",
+    "expanded_2026_january",
+    "expanded_2026_july",
+    "july_2025_development",
+    "july_2025_fixed",
+    "reserve_validation_2025_01",
+    "reserve_validation_2025_04"
+  ],
+  "block1_joint_path_1701": {
+    "passive_aud": 55205.62102867647,
+    "marked_aud": 37879.87848215733,
+    "delta_aud": -17325.74254651914,
+    "battery_trade_aud": -5725.909482393316,
+    "curtail_effect_aud": -11280.598633923753,
+    "activation_aud": 126.1146091666666,
+    "capacity_aud": 8.1885403537437,
+    "wear_aud": -957.2681498211655,
+    "terminal_aud": 503.7305700986844,
+    "curtail_total_mwh": 221.08693170737604,
+    "curtail_headroom_mwh": 132.9310392546805,
+    "curtail_extra_mwh": 88.15589245269553,
+    "extra_curtail_value_aud": 4948.695700545074,
+    "equivalent_full_cycles": 23.931703745529138
+  },
+  "block1_method_deltas": {
+    "adv_fqi": -17355.42878697169,
+    "fqi": -17346.4298742822,
+    "joint": -17325.762009230617,
+    "q24_gap": -17394.625346852376
+  },
+  "periods_with_negative_mean_delta": [
+    "calendar_01_2026_10"
+  ],
+  "forecast_diagnostic": {
+    "adv_fqi": {
+      "price_mae_aud_mwh": 28.179762253776726,
+      "price_rmse_aud_mwh": 35.86919024102566,
+      "solar_mae_mw": 0.8181829094402747,
+      "extra_mwh_forecast_negative": 85.51524418133307,
+      "extra_value_forecast_negative_aud": 4752.612470985602
+    },
+    "fqi": {
+      "price_mae_aud_mwh": 28.179762253776726,
+      "price_rmse_aud_mwh": 35.86919024102566,
+      "solar_mae_mw": 0.8181829094402747,
+      "extra_mwh_forecast_negative": 85.51524418133307,
+      "extra_value_forecast_negative_aud": 4752.612470985602
+    },
+    "joint": {
+      "price_mae_aud_mwh": 28.179762253776726,
+      "price_rmse_aud_mwh": 35.86919024102566,
+      "solar_mae_mw": 0.8181829094402747,
+      "extra_mwh_forecast_negative": 84.94762550801512,
+      "extra_value_forecast_negative_aud": 4716.665926254613
+    },
+    "q24_gap": {
+      "price_mae_aud_mwh": 28.179762253776726,
+      "price_rmse_aud_mwh": 35.86919024102566,
+      "solar_mae_mw": 0.8181829094402747,
+      "extra_mwh_forecast_negative": 85.45617555388209,
+      "extra_value_forecast_negative_aud": 4750.4360343177095
+    }
+  },
+  "wear_sensitivity_rate_1_50_aud_mwh": [
+    1.0,
+    5.0,
+    10.0,
+    20.0,
+    50.0
+  ],
+  "validation_all_passed": true,
+  "limitations": [
+    "post-outcome audit; not a new policy or independent market test",
+    "passive solar is a benchmark, not a deployable strategy",
+    "extra curtailment value is not guaranteed recoverable profit",
+    "wear sensitivity changes accounting only; actions are fixed",
+    "overlapping July periods are not independent market weeks",
+    "one market week cannot identify a general forecast failure mechanism",
+    "no August 2025 data were acquired"
+  ]
+}

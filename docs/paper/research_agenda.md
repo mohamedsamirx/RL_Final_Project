@@ -429,3 +429,26 @@ full-week result, while H=24 remains closer but not a reliable magnitude.
 This is 1/8 blocks and one market week, not panel-level confirmation. Complete
 the remaining blocks as they close, report all seed/path results and dependence
 caveats, do not promote a selector from this block, and keep August 2025 sealed.
+
+
+## V6 economic-consistency audit (2026-10-29)
+
+The [economic-consistency audit](../../reports/economic_consistency/README.md)
+reconstructed a passive-solar benchmark across 111 saved trajectories. Block-1
+joint MPC earned AUD 37,879.88 versus AUD 55,205.62 passive, a −AUD 17,325.74
+gap. The waterfall is battery trade −AUD 5,725.91, curtailment −AUD 11,280.60,
+reserve activation +AUD 126.11, capacity +AUD 8.19, wear −AUD 957.27 and terminal
++AUD 503.73. Of 221.09 MWh curtailed, 132.93 MWh is headroom and 88.16 MWh is
+additional planned curtailment worth AUD 4,948.70. 84.95 MWh of that additional
+curtailment occurs when the issued price forecast is negative but realized
+prices average AUD 61.80; price-forecast MAE is 28.18 AUD/MWh versus solar
+0.82 MW. October is the only negative passive-gap period; July and seasonal
+weeks are positive.
+
+This makes the block's largest economic issue a shared forecast/scheduling
+problem, not a selector difference. It is post-hoc, one week, and not a causal
+fix; passive solar is a benchmark and extra-curtailment value is not guaranteed
+profit. A feedback-curtailment experiment would be a new control-information
+study. The eight-block replication remains frozen at 1/8; complete it as data
+close, then decide separately whether to test feedback or keep the diagnostic
+paper framing.

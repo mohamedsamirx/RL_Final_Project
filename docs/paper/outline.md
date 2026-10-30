@@ -66,20 +66,31 @@ results by block/condition; source/verification and claim-scope map in appendix.
   22–28, 2026, old FQI, advantage FQI and the Q24 ranker all trail joint MPC by
   −AUD 20.67, −29.67 and −68.86; the ranker with a small July advantage is worst.
   This is 1/8 blocks and one week, not panel-level confirmation.
+- **The block's largest gap is versus passive solar:** −AUD 17,325.74 for joint
+  MPC, dominated by curtailment; 88.16 MWh of additional planned curtailment is
+  worth AUD 4,948.70 at actual prices and clusters where the issued price
+  forecast is negative but realized prices are positive. Post-hoc and not a
+  recoverable-profit claim; July and seasonal weeks beat passive.
 
 ## What remains before a submission-ready paper
 
 The mechanism, matched coordinate/gradient, inventory-filter, expert-opportunity,
-fixed-continuation and signed-advantage audits are complete. The continuation
-study adds previously unprocessed February/June 2025 historical holdouts and
-shows that continuation-sensitive labels recur in the training blocks but are
-concentrated in June's rare-price episode. A predeclared Q24 gap-weighted
-ranking experiment was then executed: it passed six of seven gate conditions but
+fixed-continuation, signed-advantage and economic-consistency audits are
+complete. The continuation study adds previously unprocessed February/June 2025
+historical holdouts and shows that continuation-sensitive labels recur in the
+training blocks but are concentrated in June's rare-price episode. A predeclared
+Q24 gap-weighted ranking experiment passed six of seven gate conditions but
 failed the paired old-FQI comparison, so it was not promoted. The first fresh
-calendar replica (1/8 blocks) is now complete: all three selectors underperform
-joint MPC, with the Q24 ranker worst. Next, complete the eight-block panel as
-data close, without early acquisition or outcome-dependent replacement; keep
-August sealed; strengthen the planning baselines; and assess novelty against a
+calendar replica (1/8 blocks) is complete: all three selectors underperform
+joint MPC, with the Q24 ranker worst. The V6 audit shows the block's largest gap
+is versus passive solar and is dominated by additional curtailment when price
+forecasts are negative but realized prices are positive.
+
+Next, complete the eight-block panel as data close, without early acquisition or
+outcome-dependent replacement; keep August sealed; and decide separately whether
+a new forecast/feedback-curtailment experiment is warranted. Do not silently add
+it to the frozen controller comparison. Strengthen the planning baselines, narrow
+the manuscript to one central diagnostic claim, and assess novelty against a
 broader literature set. The present work supports a research draft; it does not
 yet establish a publication claim or justify inventing a new algorithm.
 
@@ -306,3 +317,28 @@ AUD 1,000/MWh, so this is an ordinary-price failure, not a spike. This is one
 block, not panel confirmation; do not promote a selector, select a day, or
 infer a stable ranking. The failed first acquisition is preserved and the block
 count is 1/8; August remains sealed.
+
+
+## V6 economic-consistency audit (2026-10-29)
+
+The [audit](../../reports/economic_consistency/README.md) reconstructs a passive
+solar benchmark and a waterfall for 111 saved trajectories across the fresh
+block, July 2025, reserve-validation weeks and 2026 seasonal weeks. Block 1's
+joint controller earned AUD 37,879.88 versus AUD 55,205.62 passive, a gap of
+−AUD 17,325.74. Battery trade is −AUD 5,725.91; curtailment −AUD 11,280.60;
+reserve activation +AUD 126.11; capacity +AUD 8.19; wear −AUD 957.27; terminal
++AUD 503.73.
+
+Of 221.09 MWh curtailed, 132.93 MWh is connection headroom and 88.16 MWh is
+additional planned curtailment; the latter is worth AUD 4,948.70 at actual
+prices. 84.95 MWh / AUD 4,716.67 occurs where the issued price forecast is
+negative but actual prices average AUD 61.80. Price-forecast MAE is 28.18
+AUD/MWh versus solar-forecast MAE 0.82 MW. October is the only period/method
+mean with a negative passive gap; July and seasonal weeks are positive. Cycling
+is 23.93 equivalent full cycles/week; higher wear widens the gap but does not
+cause it.
+
+Use this as a post-hoc diagnostic, not a policy result: passive solar is a
+benchmark, extra-curtailment value is not guaranteed profit, and the forecast
+association is not causal. It explains why the selector differences (AUD 20–69)
+are not the largest economic issue in that week.

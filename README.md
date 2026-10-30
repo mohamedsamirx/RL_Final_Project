@@ -8,6 +8,7 @@ bidding system or a reproduction of the supplied papers.
 ## Start here
 
 - [Latest: locked eight-week replication — block 1 complete (1/8), learned selectors underperform joint MPC](reports/mechanism_replication/README.md)
+- [V6 economic-consistency audit: the block-1 passive-solar gap is a forecast/scheduling issue](reports/economic_consistency/README.md) · [protocol](docs/economic_consistency_protocol.md)
 
 - [Signed full-week advantages versus short continuation](reports/signed_advantage/README.md)
 - [20-paper method/evaluation review and next research design](docs/research/deep_review_2026_10_29/README.md)
@@ -123,6 +124,18 @@ The producer, analysis and report writers refuse overwrite. Use an isolated copy
 with an empty `reports/training_tail` directory. The training-tail study reuses
 the observed January/February/April/June 2025 grids and the frozen models; no
 download or new market data are required.
+
+## Reproduce the V6 economic-consistency audit
+
+```bash
+PYTHONPATH=src:scripts python scripts/audit_economic_consistency.py
+PYTHONPATH=src:scripts python scripts/verify_economic_consistency.py
+PYTHONPATH=src:scripts python scripts/report_economic_consistency.py
+PYTHONPATH=src:scripts python scripts/verify_economic_consistency_report.py
+```
+
+This post-hoc audit reads existing trajectories only. It fits and selects
+nothing, changes no frozen eight-block result, and requires no new download.
 
 ## Reproduce the expanded study
 

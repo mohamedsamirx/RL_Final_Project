@@ -609,3 +609,23 @@ This is 1/8 blocks, one market week with synthetic activation paths. Keep the
 panel descriptive, complete blocks 2–8 only as their activity days close, do not
 promote a selector from this block, and keep August 2025 sealed. See the
 [replication report](../reports/mechanism_replication/README.md).
+
+## V6 economic-consistency audit — 2026-10-29
+
+Reconstructed a passive-solar benchmark and waterfall for 111 existing
+trajectories. Block-1 joint MPC earned AUD 37,879.88 versus AUD 55,205.62
+passive, a −AUD 17,325.74 gap. The waterfall is battery trade −AUD 5,725.91,
+curtailment −AUD 11,280.60, reserve activation +AUD 126.11, capacity +AUD 8.19,
+wear −AUD 957.27 and terminal +AUD 503.73.
+
+Of 221.09 MWh curtailed, 132.93 MWh is connection headroom and 88.16 MWh is
+additional planned curtailment worth AUD 4,948.70 at actual prices. 84.95 MWh
+of the additional curtailment occurs at forecast-negative/actual-positive price
+intervals; price-forecast MAE is 28.18 AUD/MWh versus solar 0.82 MW. October is
+the only negative passive-gap period; July and seasonal weeks are positive.
+
+This is a post-hoc diagnostic, not a policy result: passive solar is a
+benchmark, extra-curtailment value is not guaranteed profit, and the forecast
+association is not causal. The eight-block replication remains frozen at 1/8;
+a feedback-curtailment model would be a new control-information experiment. See
+the [audit report](../reports/economic_consistency/README.md).

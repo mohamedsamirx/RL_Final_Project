@@ -154,3 +154,27 @@ policy evaluation; the exact dates, raw hashes and failure were retained under
 `attempts/`. The retry on October 29 used the same dates and archives once they
 returned HTTP 200. No date substitution, monthly fallback or partial-week result
 was used.
+
+**Why did the joint controller earn less than passive solar in the fresh block?**
+The V6 audit reconstructs the saved trajectory: passive solar AUD 55,205.62
+versus joint marked value AUD 37,879.88, a AUD 17,325.74 gap. The waterfall is
+battery trade −5,725.91, curtailment −11,280.60, reserve activation +126.11,
+capacity +8.19, wear −957.27 and terminal +503.73. The controller curtailed
+221.09 MWh, of which 132.93 MWh was required headroom and 88.16 MWh was
+additional planned curtailment. The additional curtailment is worth AUD 4,948.70
+at actual prices.
+
+**Was that a curtailment-executor bug?** No evidence of one. Of the additional
+curtailment, 84.95 MWh / AUD 4,716.67 occurs where the issued **price** forecast
+is negative, while realized prices average AUD 61.80. The controller is
+curtailing and charging because it expects negative prices; actual prices are
+positive. Price-forecast MAE is 28.18 AUD/MWh, while solar-forecast MAE is only
+0.82 MW. The executor's clipping behavior remains a latent hardening issue, but
+the strict validator found no saved trajectory violation.
+
+**Is October representative?** No. It is the only negative passive-gap
+period/method mean in the 111-trajectory panel; July 2025 and the 2026 seasonal
+weeks beat passive. That makes it an unusual forecast/scheduling week, not a
+universal property of the controller library. The audit is post-hoc and one
+week; passive solar is a benchmark, not a deployable strategy, and the extra-
+curtailment value is not guaranteed recoverable profit.

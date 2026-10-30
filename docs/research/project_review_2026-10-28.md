@@ -198,4 +198,23 @@ This is 1/8 blocks and one market week, not panel-level confirmation. It does,
 however, strengthen the recommendation to treat the project as a diagnostics
 paper unless the remaining blocks show a stable selector advantage. The failed
 first acquisition is preserved; no date was substituted and August remains
-sealed. The full suite at this update passes **157 tests**.
+sealed. The full suite at this update passes **162 tests** after the V6 audit tests.
+
+
+## V6 economic-consistency update (2026-10-29)
+
+The [economic-consistency audit](../reports/economic_consistency/README.md)
+reconstructs a passive-solar benchmark for 111 existing trajectories. Block 1's
+joint controller earned AUD 37,879.88 versus AUD 55,205.62 passive, a
+−AUD 17,325.74 gap. The waterfall is dominated by curtailment (−11,280.60),
+with battery trade −5,725.91, reserve +134.30, wear −957.27 and terminal
++503.73. Of 221.09 MWh curtailed, 88.16 MWh is additional planned curtailment
+worth AUD 4,948.70; 84.95 MWh occurs when the issued price forecast is negative
+but actual prices average AUD 61.80. Price-forecast MAE is 28.18 AUD/MWh versus
+solar 0.82 MW. October is the only negative passive-gap period; July and seasonal
+weeks are positive.
+
+This qualifies the paper's emphasis: the largest block-1 economic gap is a
+shared forecast/scheduling problem, not a selector difference. It is post-hoc,
+one week, and not a causal fix. The eight-block replication remains frozen at
+1/8; a feedback-curtailment model would be a new control-information experiment.
