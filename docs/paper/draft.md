@@ -449,7 +449,25 @@ unit-level NYNGAN1 availability. A defensible per-plant availability experiment
 would require a unit-level feed or an explicit nameplate/share model; no
 UIGF-based controller is run here.
 
-## 6. Discussion and limitations
+### 5.9 External official forecast is far more accurate than our learned controller forecast
+
+A single-day block1 released AEMO **P5MIN** 5-minute pre-dispatch forecast
+archive was parsed for the same market intervals. On 286 intervals in the
+2026-10-26 day sample, our issued ridge forecast has MAE 39.54 AUD/MWh and RMSE
+49.31 AUD/MWh, while the official AEMO P5MIN forecast has MAE 7.01 AUD/MWh and
+RMSE 12.81 AUD/MWh. A persistence forecast has MAE 8.95 AUD/MWh and RMSE 13.11
+AUD/MWh. This is a very strong external information baseline, and it is not a
+controller or deployable policy.
+
+This shows the learned controller's own 5-minute price forecast is a much
+weaker information source than the official pre-dispatch path on that day. The
+information-timing story is therefore not only that the controller is slow to
+react; the forecast itself is materially weak.
+
+The comparison is not a policy recommendation. The AEMO archive is a regional
+profile model and contains no NEMDE clearing, offer acceptance, bidding, or
+market-timing details. No controller was trained or selected.
+
 
 **What the evidence supports.** Across the studies, forecast accuracy,
 cross-controller total value and local action-score fit are imperfect proxies

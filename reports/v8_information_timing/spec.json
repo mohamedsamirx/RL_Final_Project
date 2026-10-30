@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-30",
+  "scope": "AEMO issued 5-minute pre-dispatch forecast audit on block1 day 2026-10-26",
+  "sources": {
+    "scripts/run_v8_information_timing.py": "2bf6e383abf7dd2cfb296078fd789041406236a269eba0bfbfa8a3cf4a2ee58b",
+    "scripts/v8_information_core.py": "9d336d12899bf730a1e9af6a9e7e095650528f3816a3383d2ca810fa4dc62261",
+    "reports/mechanism_replication/calendar_01/market.csv": "e993e4bbeb86cb9c4704df6b4fa49eee26bdb258a22e44723f72de5cd279a0d9",
+    "reports/mechanism_replication/calendar_01/forecast.npz": "bf06073869416b1b7033e7d151bb9dd6ab0ac2d379466315e5015ff9fd6a3fa4",
+    "reports/mechanism_replication/calendar_01/joint_1701_trajectory.csv": "6510414203b36347887dccc443e95ff81b301c46c7be2d4cc2df2f0542675215",
+    "data/raw/v8_aemo_p5min_20261026.zip": "969644f8822f47a29e206143085579411602dfb69d2643b548a43c23d5223ba7",
+    "docs/v8_information_timing_protocol.md": "5b1bea5f2392d09dcdb0be817af3a0b2036657dec1700a106d9122b4df9a387b",
+    "reports/mechanism_replication/calendar_01/verification.json": "e916ec50d9960318c261c7ad7ecbdced8b4dce86fb1633886dcea418036685be",
+    "reports/economic_consistency/verification.json": "d0775e4086ed0a041a5a16f4819e435f3ab79a5a0283bce1f66efbae425ab172"
+  },
+  "environment": {
+    "python": "3.13.2",
+    "numpy": "2.4.4",
+    "pandas": "2.3.2",
+    "sklearn": "1.8.0",
+    "platform": "Linux-5.15.0-198-generic-x86_64-with-glibc2.35"
+  },
+  "notes": [
+    "Only block1 forecast points and the AEMO P5 archive for the same day are used.",
+    "This is not a policy run; no controller is fitted or selected.",
+    "AEMO archived 5-minute pre-dispatch forecast is an information baseline, not a deployable strategy.",
+    "No new market data beyond the existing block1 week."
+  ]
+}

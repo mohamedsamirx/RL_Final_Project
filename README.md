@@ -8,7 +8,8 @@ bidding system or a reproduction of the supplied papers.
 ## Start here
 
 - [Latest: locked eight-week replication — block 1 complete (1/8), learned selectors underperform joint MPC](reports/mechanism_replication/README.md)
-- [Latest V7: controlled curtailment timing and the solar signal](reports/control_timing/README.md) · [protocol](docs/control_timing_protocol.md)
+- [Latest V8 information-timing audit: issued 5-minute forecast quality](reports/v8_information_timing/README.md) · [protocol](docs/v8_information_timing_protocol.md)
+- [V7: controlled curtailment timing and the solar signal](reports/control_timing/README.md) · [protocol](docs/control_timing_protocol.md)
 - [V6 economic-consistency audit: the block-1 passive-solar gap is a forecast/scheduling issue](reports/economic_consistency/README.md) · [protocol](docs/economic_consistency_protocol.md)
 
 - [Signed full-week advantages versus short continuation](reports/signed_advantage/README.md)
@@ -137,6 +138,17 @@ PYTHONPATH=src:scripts python scripts/verify_economic_consistency_report.py
 
 This post-hoc audit reads existing trajectories only. It fits and selects
 nothing, changes no frozen eight-block result, and requires no new download.
+
+## Reproduce the V8 information-timing audit
+
+```bash
+PYTHONPATH=src:scripts python scripts/run_v8_information_timing.py
+PYTHONPATH=src:scripts python scripts/verify_v8_information_timing.py
+PYTHONPATH=src:scripts python scripts/report_v8_information_timing.py
+```
+
+The V8 audit uses only existing block1 forecast points and one AEMO P5 archive
+day. It fits and selects nothing and changes no controller.
 
 ## Reproduce the V7 control-timing audit
 

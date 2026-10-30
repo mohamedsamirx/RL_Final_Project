@@ -1,0 +1,49 @@
+{
+  "status": "audit_complete_not_reported",
+  "day": "2026-10-26",
+  "panel_rows": 286,
+  "actual_price_mean": 91.52590041958042,
+  "metric_rows": [
+    {
+      "forecast": "ridge_r_rp",
+      "n_rows": 286,
+      "mae_aud_mwh": 39.543061463841,
+      "rmse_aud_mwh": 49.31132246922528,
+      "bias_aud_mwh": 30.573182141965233,
+      "negative_forecasts": 0,
+      "negative_actuals": 0,
+      "same_sign_count": 286
+    },
+    {
+      "forecast": "aemo_r_rp",
+      "n_rows": 286,
+      "mae_aud_mwh": 7.005831748251748,
+      "rmse_aud_mwh": 12.812948711040043,
+      "bias_aud_mwh": -5.201574405594406,
+      "negative_forecasts": 0,
+      "negative_actuals": 0,
+      "same_sign_count": 286
+    },
+    {
+      "forecast": "persistence_r_rp",
+      "n_rows": 286,
+      "mae_aud_mwh": 8.952691993006992,
+      "rmse_aud_mwh": 13.111365358637551,
+      "bias_aud_mwh": -0.10978017482517484,
+      "negative_forecasts": 0,
+      "negative_actuals": 0,
+      "same_sign_count": 286
+    }
+  ],
+  "negative_actual_count": 0,
+  "negative_ridge_count": 0,
+  "negative_aemo_count": 0,
+  "negative_persistence_count": 0,
+  "sources": {
+    "market": "reports/mechanism_replication/calendar_01/market.csv",
+    "forecast_points": "reports/mechanism_replication/calendar_01/forecast.npz",
+    "trajectory": "reports/mechanism_replication/calendar_01/joint_1701_trajectory.csv",
+    "aemo_archive": "data/raw/v8_aemo_p5min_20261026.zip"
+  },
+  "spec_sha256": "b744a81073a1b039b18251908017077e69fc8cd2cf563ccb670c307464f293d0"
+}

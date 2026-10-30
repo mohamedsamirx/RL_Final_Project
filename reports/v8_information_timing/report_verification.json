@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "spec_sha256": "b744a81073a1b039b18251908017077e69fc8cd2cf563ccb670c307464f293d0",
+  "panel_rows": 286,
+  "metric_rows": 3,
+  "baseline_rows": 3,
+  "sum_checks": [
+    "forecast_points",
+    "panel_metric_mae",
+    "rmse",
+    "bias"
+  ],
+  "boundary": [
+    "AEMO P5MIN is an information baseline, not a deployable policy",
+    "Day-level audit only",
+    "No block-1 result or eight-block result changed"
+  ]
+}
