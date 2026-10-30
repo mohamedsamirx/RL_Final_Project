@@ -31,7 +31,70 @@
     "solar_mae_mw": 0.8181829094402747,
     "extra_mwh_forecast_negative": 84.94762550801512,
     "extra_value_forecast_negative_aud": 4716.665926254613,
-    "intervals_forecast_negative": 82
+    "intervals_forecast_negative": 82,
+    "forecast_negative_subset": {
+      "count": 82,
+      "forecast_mean_aud_mwh": -12.900614064371423,
+      "actual_mean_aud_mwh": 55.38218841463415,
+      "bias_aud_mwh": -68.28280247900557,
+      "extra_mwh": 84.94762550801512,
+      "extra_value_aud": 4716.665926254614
+    },
+    "extra_curtailment_subset": {
+      "count": 129,
+      "forecast_mean_aud_mwh": 10.977675450733253,
+      "actual_mean_aud_mwh": 61.80466860465116,
+      "bias_aud_mwh": -50.82699315391791,
+      "extra_mwh": 88.15589245269553,
+      "extra_value_aud": 4948.695700545074
+    },
+    "correction": {
+      "status": "v6_report_correction",
+      "corrected_at_utc": "2026-10-29",
+      "source": "reports/economic_consistency/panel.csv + block1 joint trajectory/forecast",
+      "old_claim": {
+        "text": "82 test intervals have a negative issued current price; their realized price averages AUD 61.80 versus a forecast average of AUD 10.98.",
+        "problem": "The 10.98 and 61.80 values are the 129-interval extra-curtailment subset means, not the 82-interval forecast-negative subset means."
+      },
+      "forecast_negative_subset": {
+        "count": 82,
+        "forecast_mean_aud_mwh": -12.900614064371423,
+        "actual_mean_aud_mwh": 55.38218841463415,
+        "bias_aud_mwh": -68.28280247900557,
+        "extra_mwh": 84.94762550801512,
+        "extra_value_aud": 4716.665926254614
+      },
+      "extra_curtailment_subset": {
+        "count": 129,
+        "forecast_mean_aud_mwh": 10.977675450733253,
+        "actual_mean_aud_mwh": 61.80466860465116,
+        "bias_aud_mwh": -50.82699315391791,
+        "extra_mwh": 88.15589245269553,
+        "extra_value_aud": 4948.695700545074
+      },
+      "intersection": {
+        "count": 82,
+        "forecast_mean_aud_mwh": -12.900614064371423,
+        "actual_mean_aud_mwh": 55.38218841463415,
+        "bias_aud_mwh": -68.28280247900557,
+        "extra_mwh": 84.94762550801512,
+        "extra_value_aud": 4716.665926254614
+      },
+      "nonnegative_extra_subset": {
+        "count": 47,
+        "forecast_mean_aud_mwh": 52.63766992389459,
+        "actual_mean_aud_mwh": 73.00984680851063,
+        "bias_aud_mwh": -20.372176884616046,
+        "extra_mwh": 3.2082669446803926,
+        "extra_value_aud": 232.02977429046064
+      },
+      "source_hashes": {
+        "reports/economic_consistency/panel.csv": "beb3798b8e8935c116fdefdc2f689cdcc1c812f59f1d93c96a0584279a4a1ef1",
+        "reports/mechanism_replication/calendar_01/market.csv": "e993e4bbeb86cb9c4704df6b4fa49eee26bdb258a22e44723f72de5cd279a0d9",
+        "reports/mechanism_replication/calendar_01/joint_1701_trajectory.csv": "6510414203b36347887dccc443e95ff81b301c46c7be2d4cc2df2f0542675215",
+        "reports/mechanism_replication/calendar_01/forecast.npz": "bf06073869416b1b7033e7d151bb9dd6ab0ac2d379466315e5015ff9fd6a3fa4"
+      }
+    }
   },
   "wear_rates": [
     1.0,

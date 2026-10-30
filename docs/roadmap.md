@@ -629,3 +629,21 @@ benchmark, extra-curtailment value is not guaranteed profit, and the forecast
 association is not causal. The eight-block replication remains frozen at 1/8;
 a feedback-curtailment model would be a new control-information experiment. See
 the [audit report](../reports/economic_consistency/README.md).
+
+## V7 control timing and solar availability — 2026-10-29
+
+Added a separately versioned fixed-action counterfactual. Contract B (minimum
+realized connection headroom) recovers AUD 4,948.70 and removes 88.16 MWh on
+block 1, or 28.6% of the −AUD 17,325.74 passive gap, leaving −AUD 12,377.07.
+Forecast-sign C recovers only AUD 232.03; hindsight actual-sign D equals B on the
+all-positive week. B can lose in negative-price periods; C/D are not deployable.
+The remaining gap is battery trade, headroom curtailment, wear and inventory.
+
+The AEMO `REGIONSUM` probe finds NSW1 UIGF mean 1,541.37 MW versus a 4.46 MW
+scaled plant proxy, correlation 0.850, variable plant/UIGF ratio. UIGF is
+regional, not unit-level NYGAN1 availability; no UIGF-based controller was run.
+A unit-level availability feed or explicit nameplate/share model is required for
+a second solar experiment.
+
+The eight-block replication remains frozen at 1/8; V6 correction and V7 artifacts
+are separate. See the [control-timing report](../reports/control_timing/README.md).

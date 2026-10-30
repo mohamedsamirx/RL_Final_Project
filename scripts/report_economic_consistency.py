@@ -26,6 +26,9 @@ def save(fig, name):
 def main():
     verification = json.loads((OUT / "verification.json").read_text())
     assert verification["status"] == "passed"
+    correction = json.loads((OUT / "forecast_conditional_correction.json").read_text())
+    neg = correction["forecast_negative_subset"]
+    ext = correction["extra_curtailment_subset"]
     panel = pd.read_csv(OUT / "panel.csv", float_precision="round_trip")
     summary = pd.read_csv(OUT / "summary.csv", float_precision="round_trip")
     forecast = pd.read_csv(OUT / "forecast_diagnostic.csv", float_precision="round_trip")
@@ -148,6 +151,9 @@ def main():
             extra_mwh_forecast_negative=float(b1_forecast.extra_mwh_forecast_negative),
             extra_value_forecast_negative_aud=float(b1_forecast.extra_value_forecast_negative_aud),
             intervals_forecast_negative=int(b1_forecast.intervals_forecast_negative),
+            forecast_negative_subset=neg,
+            extra_curtailment_subset=ext,
+            correction=correction,
         ),
         wear_rates=list(wear.wear_rate_aud_mwh.drop_duplicates()),
         validation=verification,
@@ -205,6 +211,15 @@ This audit was motivated by the V6 review and is explicitly descriptive; it is
 not a new policy experiment or a promotion decision. August 2025 remains
 untouched.
 
+**Reporting correction (V7).** The original V6 README said the 82
+forecast-negative intervals averaged AUD 10.98 forecast and AUD 61.80 realized.
+Those values belong to the 129-interval *extra-curtailment* subset, not the
+82-interval forecast-negative subset. The underlying audit values are unchanged.
+Corrected values are in
+[forecast_conditional_correction.json](forecast_conditional_correction.json);
+the pre-correction README is preserved as
+[README_v6_pre_v7.md](README_v6_pre_v7.md).
+
 ## Answer
 
 **The block-1 joint controller earned AUD 37,879.88 versus AUD 55,205.62 for a
@@ -259,8 +274,13 @@ forecast is negative:
 
 - **84.95 MWh** and **AUD 4,716.67** at forecast-negative intervals.
 - **3.21 MWh** and **AUD 232.03** at forecast-nonnegative intervals.
-- 82 test intervals have a negative issued current price; their realized price
-  averages **AUD 61.80** versus a forecast average of **AUD 10.98**.
+- The **{neg['count']} forecast-negative intervals** have a mean issued price of
+  **−AUD {abs(neg['forecast_mean_aud_mwh']):.2f}/MWh** and a mean realized price of
+  **AUD {neg['actual_mean_aud_mwh']:.2f}/MWh** (bias −AUD {abs(neg['bias_aud_mwh']):.2f}/MWh).
+- The **{ext['count']} intervals with additional curtailment** have a mean issued
+  forecast of **AUD {ext['forecast_mean_aud_mwh']:.2f}/MWh** and a mean realized
+  price of **AUD {ext['actual_mean_aud_mwh']:.2f}/MWh**; {neg['count']} of the
+  {ext['count']} are forecast-negative.
 - The test week has **no energy price above AUD 1,000/MWh** (maximum 202.37;
   R6 maximum 0.20). Actual prices are all positive.
 

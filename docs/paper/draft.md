@@ -34,8 +34,9 @@ replication reverses the July development ordering: all three frozen selectors
 trail fixed joint MPC, and the Q24 gap ranker is worst. An economic-consistency
 audit shows the largest block-1 gap is versus passive solar and is dominated by
 extra curtailment when price forecasts are negative but realized prices are
-positive. The contribution is a bounded, reproducible empirical diagnosis of
-when local learning signals fail to transfer, not a superior algorithm.
+positive; a feedback-curtailment counterfactual recovers 28.6% of that gap but
+not the rest. The contribution is a bounded, reproducible empirical diagnosis
+of when local learning signals fail to transfer, not a superior algorithm.
 
 ---
 
@@ -419,7 +420,36 @@ the paper's emphasis: the largest block-1 economic gap is a forecast/scheduling
 problem shared by all four controllers, much larger than the AUD 20–69
 differences among them.
 
+### 5.8 Control timing explains a minority of the passive gap
 
+The V7 audit holds saved battery actions, reserve, SOC and terminal marks fixed
+and changes only the curtailment decision. Contract A is the saved production
+contract; B uses realized connection headroom; C curtails all solar when the
+issued current price forecast is negative, otherwise B; D uses the realized
+price sign and is a hindsight diagnostic.
+
+On block 1, B recovers AUD 4,948.70 and removes 88.16 MWh of additional
+curtailment. That is 28.6% of the joint controller's −AUD 17,325.74 passive gap,
+leaving −AUD 12,377.07. C recovers only AUD 232.03, because it still curtails at
+the forecast-negative/actual-positive intervals; D equals B on this
+all-positive-price week. The remaining gap comes from battery trade, headroom-
+related curtailment, wear and inventory, not only from curtailment timing.
+
+Cross-period, the contracts are not uniformly beneficial: minimum-headroom B can
+curtail at negative realized prices and lose value, while the actual-sign D can
+avoid that. C is available only for block 1, where the issued forecast is saved.
+B is a different control-information contract, not a bug fix; D is never a
+deployable baseline.
+
+The AEMO DispatchIS `REGIONSUM` table contains regional NSW1 `SS_SOLAR_UIGF` and
+`SS_SOLAR_AVAILABILITY`. Over the block-1 week, the mean regional UIGF is
+1,541.37 MW versus a 4.46 MW scaled plant proxy; the correlation is 0.850, and
+the plant/UIGF ratio ranges from 0 to 0.0136. This is a regional aggregate, not
+unit-level NYNGAN1 availability. A defensible per-plant availability experiment
+would require a unit-level feed or an explicit nameplate/share model; no
+UIGF-based controller is run here.
+
+## 6. Discussion and limitations
 
 **What the evidence supports.** Across the studies, forecast accuracy,
 cross-controller total value and local action-score fit are imperfect proxies
@@ -438,7 +468,9 @@ development data. Seeds and synthetic activation paths are not independent
 market histories. The reserve model assumes accepted/enabled capacity and ideal
 activation; it does not simulate NEMDE clearing, FCAS trapeziums, metering or
 actual delivery. The solar signal is dispatched SCADA, not unconstrained
-available solar. The terminal mark is a modeling choice, not a market price.
+available solar; the regional UIGF probe cannot replace it without unit-level
+availability data or a defensible share model. The terminal mark is a modeling
+choice, not a market price.
 
 **Threats to validity.** The samples are short; five-minute decisions are highly
 dependent; the price process is nonstationary; the controller library is small;
@@ -469,9 +501,11 @@ value; and a Q24 ranker with a small development advantage is worst on the first
 fresh calendar block. The economic-consistency audit shows that block's largest
 gap is a shared forecast/scheduling problem relative to passive solar—extra
 curtailment when forecast prices are negative but realized prices are
-positive—not a selector difference. The useful contribution is a reproducible,
-audited diagnosis of these failures, not a claim of a superior algorithm.
-Completing the locked eight-block replication is the next test.
+positive—not a selector difference. A controlled timing counterfactual recovers
+28.6% of the gap through realized-headroom feedback, leaving most of it
+unexplained by curtailment timing alone. The useful contribution is a
+reproducible, audited diagnosis of these failures, not a claim of a superior
+algorithm. Completing the locked eight-block replication is the next test.
 
 ---
 
@@ -529,6 +563,7 @@ Additional primary sources and access notes are in
 | Rollout ranker | Pairwise selector | 6/7 gate conditions; paired old-FQI fails. |
 | Calendar block 1 | Fresh replication (1/8) | All selectors trail joint; Q24 ranker worst. |
 | V6 economic audit | Passive-solar waterfall | Block 1 −17,325.74; extra curtailment at forecast-negative/actual-positive prices. |
+| V7 control timing | Fixed-action curtailment contracts | B recovers 4,948.70 (28.6%); C 232.03; regional UIGF is not plant availability. |
 
 ## Appendix B. Claim boundaries
 

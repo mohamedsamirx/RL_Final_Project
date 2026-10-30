@@ -198,7 +198,7 @@ This is 1/8 blocks and one market week, not panel-level confirmation. It does,
 however, strengthen the recommendation to treat the project as a diagnostics
 paper unless the remaining blocks show a stable selector advantage. The failed
 first acquisition is preserved; no date was substituted and August remains
-sealed. The full suite at this update passes **162 tests** after the V6 audit tests.
+sealed. The full suite at this update passes **166 tests** after the V6 and V7 tests.
 
 
 ## V6 economic-consistency update (2026-10-29)
@@ -218,3 +218,24 @@ This qualifies the paper's emphasis: the largest block-1 economic gap is a
 shared forecast/scheduling problem, not a selector difference. It is post-hoc,
 one week, and not a causal fix. The eight-block replication remains frozen at
 1/8; a feedback-curtailment model would be a new control-information experiment.
+
+
+## V7 control-timing and solar-availability update (2026-10-29)
+
+The [V7 counterfactual](../reports/control_timing/README.md) holds saved actions
+and SOC fixed and changes only curtailment. Minimum realized headroom (B)
+recovers AUD 4,948.70 and removes 88.16 MWh on block 1, or 28.6% of the
+−AUD 17,325.74 passive gap; forecast-sign C recovers only AUD 232.03; hindsight
+actual-sign D equals B on the all-positive week. The remaining −AUD 12,377.07 is
+battery trade, headroom-related curtailment, wear and inventory. B can lose in
+negative-price weeks; C/D are not deployable.
+
+The AEMO `REGIONSUM` probe shows NSW1 UIGF mean 1,541.37 MW versus a 4.46 MW
+scaled plant proxy, correlation 0.850, and a variable ratio (0–0.0136). UIGF is
+regional, not unit-level NYNGAN1 availability; no UIGF controller was run. A
+unit-level feed or explicit nameplate/share model is needed for a defensible
+availability experiment.
+
+This strengthens the diagnostic-paper direction and adds a bounded control-
+information result, but it is still one block and not a new algorithm. The
+eight-block replication remains at 1/8; August remains sealed.

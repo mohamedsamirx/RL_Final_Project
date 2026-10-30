@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "report_sha256": "777b5046c2e862132d659146efbcdfd55b66a27690fb7ad95cdc712fb2db161d",
+  "panel_rows": 363,
+  "trajectories": 111,
+  "block1_joint": {
+    "A_marked_aud": 37879.85901944586,
+    "B_marked_aud": 42828.55471999093,
+    "C_marked_aud": 38111.88879373631,
+    "D_marked_aud": 42828.55471999093,
+    "B_gain_vs_A_aud": 4948.695700545068,
+    "C_gain_vs_A_aud": 232.02977429045617,
+    "B_gap_vs_passive_aud": -12377.066308685542
+  },
+  "solar_probe_intervals": 2016,
+  "figures": 4,
+  "checks": [
+    "contract_values",
+    "block1_headline",
+    "solar_probe",
+    "figures",
+    "scope_language"
+  ]
+}

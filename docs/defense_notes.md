@@ -178,3 +178,24 @@ weeks beat passive. That makes it an unusual forecast/scheduling week, not a
 universal property of the controller library. The audit is post-hoc and one
 week; passive solar is a benchmark, not a deployable strategy, and the extra-
 curtailment value is not guaranteed recoverable profit.
+
+**What does the V7 curtailment-timing counterfactual show?** Holding saved
+battery actions and SOC fixed, replacing planned curtailment with minimum
+realized connection headroom (B) recovers AUD 4,948.70 and removes 88.16 MWh on
+block 1. That is 28.6% of the −AUD 17,325.74 passive-solar gap, leaving
+−AUD 12,377.07. A forecast-sign rule (C) recovers only AUD 232.03 because it
+still curtails at the forecast-negative/actual-positive intervals. A hindsight
+actual-price rule (D) equals B on this all-positive week.
+
+**Does that mean a simple feedback fix solves the problem?** No. B is a
+different control-information contract, not a bug fix; the remaining gap is
+battery trade, headroom-related curtailment, wear and inventory. In
+negative-price weeks, minimum-headroom B can lose value; D is a hindsight
+diagnostic, not deployable. The eight-block study is unchanged.
+
+**Can AEMO UIGF replace the solar signal?** The `REGIONSUM` UIGF is a NSW1
+regional aggregate, not NYNGAN1 unit-level availability. For block 1 the mean
+region UIGF is 1,541.37 MW versus a 4.46 MW scaled plant proxy; correlation
+0.850; the plant/UIGF ratio ranges 0–0.0136. A defensible plant-level
+availability experiment needs unit-level data or an explicit nameplate/share
+model. No UIGF-based controller was run.

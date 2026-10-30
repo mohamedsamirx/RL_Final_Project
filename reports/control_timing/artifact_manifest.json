@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-29",
+  "status": "v7_counterfactual_reported",
+  "scope": "V7 control-timing and solar-availability artifacts; no policy selection",
+  "files": {
+    "reports/control_timing/README.md": "777b5046c2e862132d659146efbcdfd55b66a27690fb7ad95cdc712fb2db161d",
+    "reports/control_timing/block1_contract_values.pdf": "ba4abaa9fd57eded5aff75746257eb6569236c47c91ea7db924db9d38fc1e70e",
+    "reports/control_timing/block1_contract_values.png": "0c66225d240a62256dc77f076606eadde4c6936e2da4db774fdf078ae87b7ba7",
+    "reports/control_timing/block1_gap_contracts.pdf": "61d07fba81a03fa4310c9555c6442c4ad699263fb35d7865953b161998ceb223",
+    "reports/control_timing/block1_gap_contracts.png": "5c63d0bf951c55583f1e19fc8223d447e77d0cf9d369af30243e49685771cc7e",
+    "reports/control_timing/block1_summary.csv": "bdb911f7059716a7023cfcc30257b55070db8d42bba3c853944dca727fda6576",
+    "reports/control_timing/cross_period_contracts.pdf": "c4c5eacc528ae584d45f06674fd784b666221fc213695e6b91023a82c324fa46",
+    "reports/control_timing/cross_period_contracts.png": "a2cf6171655aede85cf8e1c48e7973148eab5c84df358204d19108187f7c716f",
+    "reports/control_timing/execution_lock.json": "1b0dbd2df89c586e32d93f151dfd533f1289559ad0c9b5df9a0cf0f4749f01d3",
+    "reports/control_timing/panel.csv": "d5213e49628c80e1f1be0104d9010ec2970797f1e8e42b2bb1b78feab47e8341",
+    "reports/control_timing/report_summary.json": "c4dd17de3d3f7afd8f34f4de96ae945cee328bd07258bd3c448db4283c535e8b",
+    "reports/control_timing/report_verification.json": "c5b309d47dfb06792de449a20d3371ee6f4dd61ceb5c51b9639c12f61e066b10",
+    "reports/control_timing/solar_availability_probe.pdf": "f439ee6c78c7c8cbd301dea45fefbd2f10122278ee082d6639094b1c3ed6d032",
+    "reports/control_timing/solar_availability_probe.png": "b0b72ff4dbb4f93a396067c03dbce1286642069f18a7a549a11328859928a141",
+    "reports/control_timing/spec.json": "f3f0a8b3569d46ae5e400cee1fe478f6567594c0a229ffa0285248838bb728e7",
+    "reports/control_timing/summary.csv": "eccb8701ff0639764de2c95e4b02d63eaa03936a78f4e11c43641fc4b9e874da",
+    "reports/control_timing/summary.json": "0f49dfb8379cf3f506db13ef54f4138139f5df5d0d8ba1da87824645d5779442",
+    "reports/control_timing/verification.json": "f614bbeac481041b207a596951ed4fc5c18233cb4218501cc6ecbca443b5a20f",
+    "reports/solar_availability/solar_availability_probe.csv": "7079359547efea053e321ae300ffec667ebcad1e7b057cd3b05ed713f004b1db",
+    "reports/solar_availability/solar_availability_probe.json": "65c6f09ae44ebbd233f62d2f983c9e477c949ff5cc5c30518574611fbdb52597"
+  }
+}
