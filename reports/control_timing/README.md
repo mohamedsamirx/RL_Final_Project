@@ -100,6 +100,8 @@ an explicit nameplate/share model; no UIGF-based controller is run here.
 - All 111 A ledgers and all B/C/D identities reconcile.
 - Solar probe: 2,016 exact five-minute regional observations; source hashes in
   `solar_availability_probe.json`.
+- Seasonal marked values in `panel.csv` use the original studies' 21-day
+  reporting marks; the block-1 contract table and headline are unchanged.
 - Full suite: **166 tests pass**, including four V7 contract tests.
 - [Specification](spec.json), [execution lock](execution_lock.json),
   [verification](verification.json), [panel](panel.csv),

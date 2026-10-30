@@ -28,6 +28,20 @@ def close(a, b, message, atol=TOL, rtol=0.0):
         raise AssertionError(message)
 
 
+def period_mark(period, market):
+    if period.startswith("expanded_2026_"):
+        window = period.removeprefix("expanded_2026_")
+        metrics = pd.read_csv(ROOT / "reports/expanded/metrics.csv")
+        values = metrics.loc[metrics.window == window, "report_value_aud_mwh"].unique()
+        if len(values) != 1:
+            raise ValueError(period)
+        return float(values[0])
+    if period == "calendar_01_2026_10":
+        meta = json.loads((ROOT / "reports/mechanism_replication/calendar_01/fit_metadata.json").read_text())
+        return float(meta["terminal_aud_mwh"])
+    return float(market.RRP.iloc[:4032].median())
+
+
 def verify_sources():
     spec = json.loads((OUT / "spec.json").read_text())
     lock = json.loads((OUT / "execution_lock.json").read_text())
@@ -56,7 +70,7 @@ def reconstruct(row):
         export = trajectory.base_export_mw.to_numpy(float)
         wear = trajectory.degradation_aud.to_numpy(float)
         throughput = (c + d) * DT + trajectory.activation_energy_mwh.to_numpy(float)
-        mark = float(market.RRP.iloc[:4032].median())
+        mark = period_mark(row.period, market)
         reward = trajectory.reward_aud.to_numpy(float)
         passive = float(np.sum(p * np.minimum(z, 15.0) * DT))
         terminal = mark * (trajectory.energy_mwh.iloc[-1] - trajectory.energy_before_mwh.iloc[0])
@@ -76,7 +90,7 @@ def reconstruct(row):
         export = trajectory.export_mw.to_numpy(float)
         wear = trajectory.degradation_aud.to_numpy(float)
         throughput = (c + d) * DT
-        mark = float(market.RRP.iloc[:4032].median())
+        mark = period_mark(row.period, market)
         reward = trajectory.reward_aud.to_numpy(float)
         passive = float(np.sum(p * np.minimum(z, 15.0) * DT))
         terminal = mark * (trajectory.energy_mwh.iloc[-1] - trajectory.energy_before_mwh.iloc[0])
@@ -121,6 +135,20 @@ def main():
         close(row.extra_curtail_value_aud, rec["extra_value"], "extra value")
         close(row.curtail_total_mwh, rec["total_curtail"], "total curtail")
         close(row.reconciliation_aud, 0.0, "reconciliation", atol=1e-6)
+
+    # Cross-check expanded seasonal rows against the original study's metrics.
+    expanded_metrics = pd.read_csv(ROOT / "reports/expanded/metrics.csv")
+    expanded_checks = 0
+    for row in panel[panel.period.str.startswith("expanded_2026_")].itertuples(index=False):
+        window = row.period.removeprefix("expanded_2026_")
+        source = expanded_metrics[(expanded_metrics.window == window)
+                                  & (expanded_metrics.method == row.method)]
+        assert len(source) == 1, (window, row.method)
+        source = source.iloc[0]
+        close(row.marked_aud, source.net_value_aud, "expanded marked value")
+        close(row.passive_aud, source.passive_solar_value_aud, "expanded passive value")
+        close(row.delta_aud, source.incremental_battery_value_aud, "expanded incremental value")
+        expanded_checks += 1
 
     # Forecast diagnostic for block 1.
     with np.load(ROOT / "reports/mechanism_replication/calendar_01/forecast.npz") as z:
@@ -181,6 +209,7 @@ def main():
         max_panel_errors=max_errors,
         max_forecast_error=max_forecast_error,
         max_wear_error=wear_error,
+        expanded_metric_checks=expanded_checks,
         checks=[
             "frozen_source_hashes",
             "passive_reference",

@@ -42,6 +42,8 @@ def main():
     assert report["block1_forecast"]["extra_mwh_forecast_negative"] == b1_forecast.extra_mwh_forecast_negative
     assert report["block1_forecast"]["intervals_forecast_negative"] == b1_forecast.intervals_forecast_negative
     correction = json.loads((OUT / "forecast_conditional_correction.json").read_text())
+    mark_correction = json.loads((OUT / "seasonal_mark_correction.json").read_text())
+    assert report["mark_correction"] == mark_correction
     assert report["block1_forecast"]["forecast_negative_subset"] == correction["forecast_negative_subset"]
     assert report["block1_forecast"]["extra_curtailment_subset"] == correction["extra_curtailment_subset"]
     assert len(waterfall) == 8
@@ -54,7 +56,7 @@ def main():
             assert path.is_file() and path.stat().st_size > 1000, path
     readme = (OUT / "README.md").read_text()
     for phrase in ("17,325.74", "88.16", "28.18", "23.93", "1/8",
-                   "12.90", "129 intervals"):
+                   "12.90", "129 intervals", "Seasonal mark correction"):
         assert phrase in readme, phrase
     result = dict(
         status="passed",

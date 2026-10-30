@@ -39,7 +39,7 @@
     "extra_value_aud": 232.02977429046064
   },
   "source_hashes": {
-    "reports/economic_consistency/panel.csv": "beb3798b8e8935c116fdefdc2f689cdcc1c812f59f1d93c96a0584279a4a1ef1",
+    "reports/economic_consistency/panel.csv": "12219c2d7baac55958a132505f8a3c5f02d9739d216e6576fcfd02710f81a814",
     "reports/mechanism_replication/calendar_01/market.csv": "e993e4bbeb86cb9c4704df6b4fa49eee26bdb258a22e44723f72de5cd279a0d9",
     "reports/mechanism_replication/calendar_01/joint_1701_trajectory.csv": "6510414203b36347887dccc443e95ff81b301c46c7be2d4cc2df2f0542675215",
     "reports/mechanism_replication/calendar_01/forecast.npz": "bf06073869416b1b7033e7d151bb9dd6ab0ac2d379466315e5015ff9fd6a3fa4"

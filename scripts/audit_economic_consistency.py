@@ -113,6 +113,21 @@ def load_market(path):
     return frame.iloc[6048:].reset_index(drop=True), frame
 
 
+def period_mark(period, full):
+    """Use the original study's reporting mark for each included period."""
+    if period.startswith("expanded_2026_"):
+        window = period.removeprefix("expanded_2026_")
+        metrics = pd.read_csv(ROOT / "reports/expanded/metrics.csv")
+        values = metrics.loc[metrics.window == window, "report_value_aud_mwh"].unique()
+        if len(values) != 1:
+            raise ValueError(f"Ambiguous expanded reporting mark: {period}")
+        return float(values[0])
+    if period == "calendar_01_2026_10":
+        meta = json.loads((ROOT / "reports/mechanism_replication/calendar_01/fit_metadata.json").read_text())
+        return float(meta["terminal_aud_mwh"])
+    return float(full.RRP.iloc[:4032].median())
+
+
 def panel():
     specs = panel_specs()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -123,6 +138,8 @@ def panel():
         "scripts/audit_economic_consistency.py": sha(ROOT / "scripts/audit_economic_consistency.py"),
         "docs/economic_consistency_protocol.md": sha(ROOT / "docs/economic_consistency_protocol.md"),
         "reports/mechanism_replication/calendar_01/forecast.npz": sha(ROOT / "reports/mechanism_replication/calendar_01/forecast.npz"),
+        "reports/mechanism_replication/calendar_01/fit_metadata.json": sha(ROOT / "reports/mechanism_replication/calendar_01/fit_metadata.json"),
+        "reports/expanded/metrics.csv": sha(ROOT / "reports/expanded/metrics.csv"),
     }
     for spec in specs:
         for path in (spec["market"], spec["trajectory"]):
@@ -156,7 +173,7 @@ def panel():
         trajectory = pd.read_csv(ROOT / item["trajectory"])
         if len(trajectory) != len(frame):
             raise ValueError(f"Length mismatch: {item['trajectory']}")
-        mark = float(full.RRP.iloc[:4032].median())
+        mark = period_mark(item["period"], full)
         record = audit_trajectory(frame, trajectory, mark, item["schema"])
         record.update({key: item[key] for key in
                        ("period", "method", "seed", "path", "role", "note", "market", "trajectory")})

@@ -18,6 +18,14 @@ Corrected values are in
 the pre-correction README is preserved as
 [README_v6_pre_v7.md](README_v6_pre_v7.md).
 
+**Seasonal mark correction (V7.1).** The first V6 panel used the 14-day
+first-4032 median for the expanded 2026 seasonal weeks. Those studies report the
+21-day train+validation median (`report_value_aud_mwh`). January changes by
+AUD 0.00011/MWh, April by +AUD 2.35/MWh and July by +AUD 3.11/MWh. Block 1,
+July 2025 and the reserve-validation weeks are unchanged. Pre-mark-fix outputs
+are preserved in git history at `9dbf854`; corrected values are in
+[seasonal_mark_correction.json](seasonal_mark_correction.json).
+
 ## Answer
 
 **The block-1 joint controller earned AUD 37,879.88 versus AUD 55,205.62 for a
@@ -103,9 +111,9 @@ Period mean across included methods of marked value minus passive solar:
 | Period | Mean delta (AUD) |
 |---|---:|
 | calendar_01_2026_10 | -17,355.56 |
-| expanded_2026_april | 7,502.53 |
+| expanded_2026_april | 7,479.05 |
 | expanded_2026_january | 8,119.07 |
-| expanded_2026_july | 5,765.88 |
+| expanded_2026_july | 5,783.77 |
 | july_2025_development | 12,534.76 |
 | july_2025_fixed | 12,260.72 |
 | reserve_validation_2025_01 | 46,817.26 |
@@ -129,8 +137,8 @@ Representative component waterfalls across periods (AUD):
 | Jan 2025 joint | 40,301 | 42,230 | 4,002 | 79 | 35 | -386 | 791 | 46,751 |
 | Apr 2025 joint | 23,353 | 7,420 | 143 | 256 | 149 | -367 | -897 | 6,704 |
 | Jan 2026 ridge | 16,026 | 9,062 | 1,119 | 0 | 0 | -399 | -571 | 9,211 |
-| Apr 2026 ridge | 14,383 | 10,453 | 11 | 0 | 0 | -290 | -655 | 9,519 |
-| Jul 2026 ridge | 28,603 | 4,779 | 554 | 0 | 0 | -318 | 779 | 5,793 |
+| Apr 2026 ridge | 14,383 | 10,453 | 11 | 0 | 0 | -290 | -679 | 9,496 |
+| Jul 2026 ridge | 28,603 | 4,779 | 554 | 0 | 0 | -318 | 810 | 5,825 |
 
 The block-1 joint row is the anomaly; the other representative rows have
 positive passive gaps. The component columns are signed contributions to
@@ -173,7 +181,7 @@ change, not retrofitted into old results.
 
 ## Verification and provenance
 
-- 119 frozen source hashes checked.
+- 121 frozen source hashes checked.
 - Maximum panel reconstruction error: **0 AUD** for passive, marked, delta,
   curtailment, extra curtailment, wear and throughput.
 - Maximum forecast-diagnostic error: **0 AUD/MW**.

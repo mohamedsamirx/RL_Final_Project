@@ -239,3 +239,10 @@ availability experiment.
 This strengthens the diagnostic-paper direction and adds a bounded control-
 information result, but it is still one block and not a new algorithm. The
 eight-block replication remains at 1/8; August remains sealed.
+
+A later internal re-audit found that the first V6 panel used 14-day medians for
+the expanded 2026 seasonal weeks, while those studies report 21-day
+train+validation medians. The expanded marks and component rows were corrected;
+block 1, July 2025 and the reserve-validation weeks were unchanged. The
+pre-mark-fix outputs remain in git history at `9dbf854`, and the correction is
+recorded in `seasonal_mark_correction.json`.
