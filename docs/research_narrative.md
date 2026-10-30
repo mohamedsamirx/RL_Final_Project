@@ -377,8 +377,11 @@ baseline. Equal seed/path mean differences versus joint are **−AUD 20.67** for
 old FQI, **−AUD 29.67** for advantage FQI, and **−AUD 68.86** for the Q24 gap
 ranker. Joint net value is **AUD 37,879.86**. The Q24 ranker had a small July
 development advantage (+AUD 3.05 marginal median) but failed its paired gate;
-on this fresh week it is the worst learned family. This is the first
-development-to-replication reversal of the selector ordering.
+on this fresh week it is the worst learned family. Its training weight was
+concentrated on June 26 (76.25% of primary pair training weight), so the
+ordinary-week failure is consistent with episode overfitting, though one block
+cannot identify the cause. This is the first development-to-replication
+reversal of the selector ordering.
 
 The signed H=1 proxy is about −AUD 300 for all families, while the full-week
 difference is only −AUD 20 to −69. H=24 is closer but still overstates the old
