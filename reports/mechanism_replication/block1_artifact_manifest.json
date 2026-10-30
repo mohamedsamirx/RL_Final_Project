@@ -3,7 +3,7 @@
   "status": "block_1_complete",
   "scope": "Block-1 artifact snapshot; the earlier readiness manifest records the failed-attempt state; posthoc diagnostics are separately labeled",
   "files": {
-    "reports/mechanism_replication/README.md": "b17f42574f349bbbed3123327a09b5daedb377572d520e79124cbdd5f3bf6c66",
+    "reports/mechanism_replication/README.md": "76a4ddb3dccd18ae1a88b0657d6f275b8ad1753e89d28aed2ef6e926b36d23cc",
     "reports/mechanism_replication/availability_recheck_success.json": "e4de32c713530d8a3fd74597ca56e8460d3c77a00628db33f1ae7dc4b74167e3",
     "reports/mechanism_replication/calendar_01/COMPLETE.json": "9a68a2fa9ce0008feb6d1c14c9c63967477a41ae27ab535353d4203a04533aba",
     "reports/mechanism_replication/calendar_01/activation_paths.csv": "2006428352deb72e3825b3779ceb571a2eba848c6e25996a6116c5f32640d06e",

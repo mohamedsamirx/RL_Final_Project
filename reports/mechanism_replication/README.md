@@ -20,8 +20,11 @@ the fixed joint-MPC baseline on the same path:
 
 The Q24 ranker had a small July development advantage over joint MPC
 (+AUD 3.05 marginal median) but failed its paired promotion gate. On this fresh
-week it is the worst of the three learned families, at −AUD 68.86. That
-development-to-replication reversal is the main new result.
+week it is the worst of the three learned families, at −AUD 68.86. Its training
+weight was concentrated on June 26 (76.25% of primary pair training weight), so
+the ordinary-week failure is consistent with episode overfitting; one block
+cannot identify the cause. That development-to-replication reversal is the main
+new result.
 
 The H=1 and H=12 signed proxies are much more negative than the full-week
 difference. H=24 is closer, but still not a reliable magnitude: it overstates
