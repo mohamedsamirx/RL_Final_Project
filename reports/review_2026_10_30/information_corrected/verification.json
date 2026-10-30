@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "raw_nonintervention_rows": 3456,
+  "activity_day_intervals": 288,
+  "panel_rows": 864,
+  "source_hashes": 9,
+  "independent_raw_archive_join": true,
+  "global_origin_mapping_checked": true,
+  "report_generation_deadlines_checked": true,
+  "matched_accounting_checked": true,
+  "limitation": "Generation timestamps plus delays are proxies; actual receipt-time availability remains unverified."
+}

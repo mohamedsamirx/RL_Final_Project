@@ -1,0 +1,8 @@
+{
+  "status": "superseded_due_to_confirmed_implementation_errors",
+  "review_date": "2026-10-30",
+  "original_numerical_outputs_preserved": true,
+  "original_verification_not_sufficient": true,
+  "reasons": ["day-reset indices used against weekly forecast cube", "no pre-start report-generation cutoff", "mixed day/week cash and omitted inventory mark", "verifier did not independently join raw AEMO forecasts"],
+  "replacement": "reports/review_2026_10_30/information_corrected/README.md"
+}

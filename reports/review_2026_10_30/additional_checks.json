@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "solar_raw_nonintervention_rows": 2016,
+  "solar_signal_correlations_reconstructed": true,
+  "daily_to_weekly_reconciliations": 27,
+  "august_2025_unacquired": true
+}

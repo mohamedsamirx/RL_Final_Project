@@ -8,7 +8,8 @@ bidding system or a reproduction of the supplied papers.
 ## Start here
 
 - [Latest: locked eight-week replication — block 1 complete (1/8), learned selectors underperform joint MPC](reports/mechanism_replication/README.md)
-- [Latest V8 information-timing audit: issued 5-minute forecast quality](reports/v8_information_timing/README.md) · [protocol](docs/v8_information_timing_protocol.md)
+- [Implementation review and corrected V8 forecast/accounting audit](reports/review_2026_10_30/README.md)
+- [Superseded V8 report, retained with correction warning](reports/v8_information_timing/README.md)
 - [V7: controlled curtailment timing and the solar signal](reports/control_timing/README.md) · [protocol](docs/control_timing_protocol.md)
 - [V6 economic-consistency audit: the block-1 passive-solar gap is a forecast/scheduling issue](reports/economic_consistency/README.md) · [protocol](docs/economic_consistency_protocol.md)
 

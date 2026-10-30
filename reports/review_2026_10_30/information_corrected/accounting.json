@@ -1,0 +1,9 @@
+{
+  "intervals": 288,
+  "passive_cash_aud": 7307.574858292484,
+  "joint_cash_aud": 1306.0931988881073,
+  "inventory_mark_aud": 2159.6554397916666,
+  "joint_marked_aud": 3465.7486386797736,
+  "fixed_trace_no_activation_cash_aud": 1264.564605554774,
+  "boundary": "No-activation ledger removes interval activation cash/wear only; it is not a re-simulated SOC path or policy."
+}

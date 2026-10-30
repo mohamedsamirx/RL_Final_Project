@@ -1,0 +1,18 @@
+{
+  "tests_passed": 170,
+  "prior_checks_all_passed": true,
+  "active_local_links_pass": true,
+  "corrected_producer_and_data_hashes_unchanged": {
+    "scripts/revisit_information_timing.py": true,
+    "scripts/revisit_information_core.py": true,
+    "reports/mechanism_replication/calendar_01/market.csv": true,
+    "reports/mechanism_replication/calendar_01/forecast.npz": true,
+    "reports/mechanism_replication/calendar_01/joint_1701_trajectory.csv": true,
+    "reports/mechanism_replication/calendar_01/fit_metadata.json": true,
+    "data/raw/v8_aemo_p5min_20261026.zip": true,
+    "reports/v8_information_timing/spec.json": true
+  },
+  "real_calendar_blocks_completed": 1,
+  "planned_blocks": 8,
+  "august_2025_acquired": false
+}

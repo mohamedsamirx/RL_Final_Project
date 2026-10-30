@@ -385,3 +385,19 @@ archive hashes still match after the recorded HTTP404 failure. No forecaster
 fit, selector fit or policy evaluation occurred.157 tests pass; the new full
 pipeline smoke uses synthetic signals/stubs and is not optimizer or market
 validation. No partial-week results, alternate dates or automatic monitor.
+
+
+## October 30 implementation review and V8 correction
+
+[Full review](../reports/review_2026_10_30/README.md). Block 1, V6 and V7 numerical
+and report verifiers pass against shadow outputs. Independent raw extraction
+confirms all 2,016 regional solar records; 27 daily-to-weekly comparisons reconcile.
+V8 has confirmed day/week forecast-index, pre-start timing, mixed-period and
+inventory-mark defects; its verifier repeated the mapping and omitted raw AEMO
+join/source/accounting checks. Preserve those artifacts as superseded.
+The separately locked correction uses global market offsets and report-generation
+deadlines, independently reparses the archive and recomputes matched accounting.
+Persistence MAE 9.13 beats P5MIN 11.32; ridge 31.58 on 287 common intervals.
+Two integration regressions cover mapping/deadlines and matched ledger/marks;
+170 tests pass. Actual receipt latency and controller gains remain unverified.
+No frozen panel, selector or August 2025 data changed.
