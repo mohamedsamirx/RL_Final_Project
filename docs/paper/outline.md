@@ -296,6 +296,8 @@ Joint net value is AUD 37,879.86. The Q24 ranker's small July development
 advantage (+AUD 3.05 marginal median) did not transfer; it is the worst family
 on this fresh week. The H=1 signed proxy is about −AUD 300, H=12 about −AUD 100,
 and H=24 −AUD 43 to −74, while the full-week differences are −AUD 20 to −69.
-This is one block, not panel confirmation; do not promote a selector or infer
-a stable ranking. The failed first acquisition is preserved and the block count
-is 1/8; August remains sealed.
+Post-hoc, the block loss is concentrated on the final day, October 28; the week
+has no energy-price interval above AUD 1,000/MWh, so this is an ordinary-price
+failure, not a spike. This is one block, not panel confirmation; do not promote
+a selector, select a day, or infer a stable ranking. The failed first acquisition
+is preserved and the block count is 1/8; August remains sealed.

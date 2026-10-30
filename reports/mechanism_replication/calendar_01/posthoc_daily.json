@@ -1,0 +1,59 @@
+{
+  "status": "posthoc_descriptive_not_a_selection_rule",
+  "block": "calendar_01",
+  "source_script_sha256": "bb7bbad0bb40dd3cbabeb834a1acdae5261f362bd325805c1a9081135ddd6eee",
+  "block_verification_sha256": "e916ec50d9960318c261c7ad7ecbdced8b4dce86fb1633886dcea418036685be",
+  "n_daily_observations": 189,
+  "per_family": {
+    "fqi": {
+      "daily_mean_delta_aud": [
+        22.34200694,
+        26.15765204,
+        5.62444437,
+        25.26982807,
+        3.88520636,
+        4.29740047,
+        -108.24440331
+      ],
+      "week_sum_mean_delta_aud": -20.667865051582055
+    },
+    "adv_fqi": {
+      "daily_mean_delta_aud": [
+        34.62119877,
+        29.24620644,
+        4.47695036,
+        20.15268699,
+        3.8285597,
+        4.32520602,
+        -126.31758603
+      ],
+      "week_sum_mean_delta_aud": -29.66677774107336
+    },
+    "q24_gap": {
+      "daily_mean_delta_aud": [
+        7.45888889,
+        4.64432643,
+        5.2593216,
+        33.82633202,
+        -4.05410312,
+        4.78629084,
+        -120.78439429
+      ],
+      "week_sum_mean_delta_aud": -68.8633376217579
+    }
+  },
+  "market": {
+    "test_start": "2026-10-22 00:05:00+10:00",
+    "test_end": "2026-10-29 00:00:00+10:00",
+    "max_rrp_aud_mwh": 202.36604,
+    "intervals_rrp_ge_1000": 0,
+    "max_r6_aud_mw": 0.2,
+    "intervals_r6_ge_100": 0
+  },
+  "limitations": [
+    "one post-hoc week; the final-day concentration may not recur",
+    "equal seed/path daily means are descriptive, not independent market days",
+    "no policy, day, seed or horizon was selected from this diagnostic",
+    "August 2025 remains untouched"
+  ]
+}

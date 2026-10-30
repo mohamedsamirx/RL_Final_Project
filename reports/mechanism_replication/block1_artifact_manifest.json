@@ -1,9 +1,9 @@
 {
   "date": "2026-10-29",
   "status": "block_1_complete",
-  "scope": "Block-1 artifact snapshot; the earlier readiness manifest records the failed-attempt state",
+  "scope": "Block-1 artifact snapshot; the earlier readiness manifest records the failed-attempt state; posthoc diagnostics are separately labeled",
   "files": {
-    "reports/mechanism_replication/README.md": "24b9675953bf9e4a4d1954781a1676e1b5ebee9bd377c287f9dd93e69adc798a",
+    "reports/mechanism_replication/README.md": "b17f42574f349bbbed3123327a09b5daedb377572d520e79124cbdd5f3bf6c66",
     "reports/mechanism_replication/availability_recheck_success.json": "e4de32c713530d8a3fd74597ca56e8460d3c77a00628db33f1ae7dc4b74167e3",
     "reports/mechanism_replication/calendar_01/COMPLETE.json": "9a68a2fa9ce0008feb6d1c14c9c63967477a41ae27ab535353d4203a04533aba",
     "reports/mechanism_replication/calendar_01/activation_paths.csv": "2006428352deb72e3825b3779ceb571a2eba848c6e25996a6116c5f32640d06e",
@@ -114,6 +114,8 @@
     "reports/mechanism_replication/calendar_01/market.csv": "e993e4bbeb86cb9c4704df6b4fa49eee26bdb258a22e44723f72de5cd279a0d9",
     "reports/mechanism_replication/calendar_01/metrics.csv": "62c5616d7eb1745ad51c8f85cc1f0e768f9168bdfc771f0647b0b60759185dbc",
     "reports/mechanism_replication/calendar_01/planning_solver.csv": "0153d438ba815261c5d603fba83b5cd310f5a7f2a4d14d706ade64f63f51cbe0",
+    "reports/mechanism_replication/calendar_01/posthoc_daily.json": "0e5d4c7eb2a573311d158d7ac3968b6281146106313d390e0ba545395477cef9",
+    "reports/mechanism_replication/calendar_01/posthoc_daily_differences.csv": "9e41304046944baaf574f073b059f9014363b97dcfab68d80d4531c5c0679909",
     "reports/mechanism_replication/calendar_01/q24_gap_42_1701_advantages.csv": "a06c90ae1c25c2553334edfdb34fed04d3d1daacb708c6b05fd37ff5beca8300",
     "reports/mechanism_replication/calendar_01/q24_gap_42_1701_choices.csv": "cf50de1bce5263781e64667196a68ccb01c30bccf930e02945b3b35545bf321a",
     "reports/mechanism_replication/calendar_01/q24_gap_42_1701_daily.csv": "c3ef84e69813692d17cc67fa27a164f09cb8c7be5294ad0288624213dc01e6bf",
@@ -172,6 +174,7 @@
     "reports/mechanism_replication/lock.json": "9497bfb0481ccb5099f32594a2b5944145d708921cccf5f18f2b62bd182b35b9",
     "reports/mechanism_replication/readiness_verification.json": "2725b67c56c03c2a53540bbb0f237f130d3f90afa8c531487e0f9872a41e9274",
     "reports/mechanism_replication/reporting_lock.json": "1bba3cfee2b71b7c6857f29119786631c5a397e936b3f61ae5adb6c1c3aebe5d",
-    "reports/mechanism_replication/status.json": "653b642d995815670dbf3349d0b5cae8e5beaa91d86aae5b4a28447ec83bffb3"
+    "reports/mechanism_replication/status.json": "653b642d995815670dbf3349d0b5cae8e5beaa91d86aae5b4a28447ec83bffb3",
+    "scripts/diagnose_mechanism_replication.py": "bb7bbad0bb40dd3cbabeb834a1acdae5261f362bd325805c1a9081135ddd6eee"
   }
 }

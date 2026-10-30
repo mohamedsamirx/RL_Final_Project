@@ -44,6 +44,37 @@ every family and seed in this block. Path variation changes realized activation,
 SOC and cash, but not the selected experts. Seeds and paths are therefore not
 independent policy replications.
 
+## Post-hoc concentration (descriptive, not a selection rule)
+
+The block-level loss is not uniform across the week. Equal seed/path daily
+differences versus joint MPC are positive on days 1–6 for old FQI and advantage
+FQI, and strongly negative on the final day, October 28:
+
+| Day | Old FQI | Advantage FQI | Q24 ranker |
+|---|---:|---:|---:|
+| Oct 22 | +22.34 | +34.62 | +7.46 |
+| Oct 23 | +26.16 | +29.25 | +4.64 |
+| Oct 24 | +5.62 | +4.48 | +5.26 |
+| Oct 25 | +25.27 | +20.15 | +33.83 |
+| Oct 26 | +3.89 | +3.83 | −4.05 |
+| Oct 27 | +4.30 | +4.33 | +4.79 |
+| Oct 28 | **−108.24** | **−126.32** | **−120.78** |
+| Week | **−20.67** | **−29.67** | **−68.86** |
+
+The final day dominates every family's weekly result. The week contains no
+energy-price interval above AUD 1,000/MWh (maximum 202.37; R6 maximum 0.20,
+below AUD 100), so this is an ordinary-price failure, not a spike event. The
+concentration is a post-hoc description on one week, not a day-selection rule,
+a causal attribution, or evidence that the final-day pattern will recur. It
+does explain why a one-week aggregate can look stable across two families while
+hiding a single-day reversal.
+
+Post-hoc source: [diagnose_mechanism_replication.py](../../scripts/diagnose_mechanism_replication.py);
+outputs [posthoc_daily.json](calendar_01/posthoc_daily.json) and
+[posthoc_daily_differences.csv](calendar_01/posthoc_daily_differences.csv).
+This diagnostic is separate from the frozen reporting lock and changes no
+policy, seed, path, day or horizon.
+
 ![Interim block 1](interim_block1.png)
 
 ## What was completed
@@ -156,6 +187,7 @@ provenance. The successful retry did not overwrite the failed record.
 PYTHONPATH=src python scripts/resume_mechanism_replication.py --block 0 --closed-through 2026-10-28
 PYTHONPATH=src python scripts/verify_mechanism_replication.py --block 0
 PYTHONPATH=src python scripts/report_mechanism_replication.py
+PYTHONPATH=src python scripts/diagnose_mechanism_replication.py --block 0
 ```
 
 For later blocks, wait until all activity days close, then pass the actual

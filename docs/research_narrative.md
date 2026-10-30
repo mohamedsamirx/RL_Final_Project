@@ -387,3 +387,11 @@ Gross positive and negative contributions nearly cancel; local sums are not
 recoverable profit. The first block is **1/8**, one market week with three
 synthetic paths, not panel-level confirmation or a new promotion decision.
 August 2025 remains untouched.
+
+Post-hoc, the loss is concentrated on the final day, October 28: equal
+seed/path daily differences are positive on days 1–6 for old and advantage FQI,
+then −AUD 108.24 and −126.32 on the last day; the Q24 ranker is −AUD 120.78 on
+that day. The week has no energy-price interval above AUD 1,000/MWh (maximum
+202.37; R6 maximum below AUD 100), so this is an ordinary-price failure, not a
+spike. This is a one-week post-hoc description, not a day-selection rule or
+causal attribution.
