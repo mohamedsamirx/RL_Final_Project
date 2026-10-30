@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "report_sha256": "bbb2da65c7d6c72415693924b47a8287182edc9a9e0b4d7b6508112110187d7a",
+  "panel_trajectories": 111,
+  "periods": [
+    "calendar_01_2026_10",
+    "expanded_2026_april",
+    "expanded_2026_january",
+    "expanded_2026_july",
+    "july_2025_development",
+    "july_2025_fixed",
+    "reserve_validation_2025_01",
+    "reserve_validation_2025_04"
+  ],
+  "figures": 5,
+  "checks": [
+    "block1_waterfall",
+    "method_deltas",
+    "negative_periods",
+    "forecast_diagnostic",
+    "wear_table",
+    "figure_exports",
+    "scope_language"
+  ]
+}

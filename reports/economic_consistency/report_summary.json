@@ -1,0 +1,96 @@
+{
+  "status": "posthoc_economic_audit_reported",
+  "block1_joint_path_1701": {
+    "passive_aud": 55205.62102867647,
+    "marked_aud": 37879.87848215733,
+    "delta_aud": -17325.74254651914,
+    "battery_trade_aud": -5725.909482393316,
+    "curtail_effect_aud": -11280.598633923753,
+    "activation_aud": 126.1146091666666,
+    "capacity_aud": 8.1885403537437,
+    "wear_aud": -957.2681498211655,
+    "terminal_aud": 503.7305700986844,
+    "curtail_total_mwh": 221.08693170737604,
+    "curtail_headroom_mwh": 132.9310392546805,
+    "curtail_extra_mwh": 88.15589245269553,
+    "extra_curtail_value_aud": 4948.695700545074,
+    "equivalent_full_cycles": 23.931703745529138
+  },
+  "block1_method_deltas": {
+    "adv_fqi": -17355.42878697169,
+    "fqi": -17346.4298742822,
+    "joint": -17325.762009230617,
+    "q24_gap": -17394.625346852376
+  },
+  "negative_periods": [
+    "calendar_01_2026_10"
+  ],
+  "block1_forecast": {
+    "price_mae_aud_mwh": 28.179762253776726,
+    "price_rmse_aud_mwh": 35.86919024102566,
+    "solar_mae_mw": 0.8181829094402747,
+    "extra_mwh_forecast_negative": 84.94762550801512,
+    "extra_value_forecast_negative_aud": 4716.665926254613,
+    "intervals_forecast_negative": 82
+  },
+  "wear_rates": [
+    1.0,
+    5.0,
+    10.0,
+    20.0,
+    50.0
+  ],
+  "validation": {
+    "status": "passed",
+    "panel_trajectories": 111,
+    "periods": [
+      "calendar_01_2026_10",
+      "expanded_2026_april",
+      "expanded_2026_january",
+      "expanded_2026_july",
+      "july_2025_development",
+      "july_2025_fixed",
+      "reserve_validation_2025_01",
+      "reserve_validation_2025_04"
+    ],
+    "source_hashes_checked": 119,
+    "max_panel_errors": {
+      "passive": 0.0,
+      "marked": 0.0,
+      "delta": 0.0,
+      "curtail": 0.0,
+      "extra": 0.0,
+      "wear": 0.0,
+      "throughput": 0.0
+    },
+    "max_forecast_error": 0.0,
+    "max_wear_error": 1.4551915228366852e-11,
+    "checks": [
+      "frozen_source_hashes",
+      "passive_reference",
+      "joint_and_seasonal_waterfalls",
+      "curtailment_headroom_extra_split",
+      "export_energy_cash_reward_ledgers",
+      "block1_forecast_diagnostic",
+      "wear_sensitivity_rate_one_identity",
+      "summary_headline_values",
+      "strict_control_validation"
+    ],
+    "limitations": [
+      "post-outcome arithmetic audit only",
+      "passive solar is a benchmark, not a deployable policy",
+      "extra curtailment value is not guaranteed recoverable profit",
+      "fixed-action wear sensitivity is not reoptimization",
+      "no August 2025 data"
+    ]
+  },
+  "figures": 5,
+  "limitations": [
+    "post-outcome arithmetic audit, not a new policy test",
+    "passive solar is a benchmark, not a deployable strategy",
+    "extra curtailment value is not guaranteed recoverable profit",
+    "price-forecast association is descriptive, not a causal intervention",
+    "one market week and overlapping periods",
+    "August 2025 remains untouched"
+  ]
+}

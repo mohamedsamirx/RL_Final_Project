@@ -398,3 +398,30 @@ that day. The week has no energy-price interval above AUD 1,000/MWh (maximum
 202.37; R6 maximum below AUD 100), so this is an ordinary-price failure, not a
 spike. This is a one-week post-hoc description, not a day-selection rule or
 causal attribution.
+
+
+## V6 economic consistency: the block-1 gap is a forecast/scheduling issue (2026-10-29)
+
+The [economic-consistency audit](../reports/economic_consistency/README.md)
+reconstructed a passive-solar benchmark and a component waterfall for 111
+existing trajectories. On the fresh October block, joint MPC earned **AUD
+37,879.88** versus **AUD 55,205.62** for passive solar, a gap of **−AUD
+17,325.74**. Battery trade is −AUD 5,725.91; curtailment −AUD 11,280.60;
+reserve activation +AUD 126.11; capacity +AUD 8.19; wear −AUD 957.27; terminal
++AUD 503.73.
+
+The controller curtailed **221.09 MWh**: 132.93 MWh for realized connection
+headroom and **88.16 MWh additional planned curtailment**, worth AUD 4,948.70 at
+actual prices. Of that additional curtailment, **84.95 MWh / AUD 4,716.67**
+occurred where the issued price forecast was negative, while realized prices
+averaged **AUD 61.80**. The week has no energy price above AUD 1,000/MWh and all
+actual prices are positive. Price-forecast MAE is 28.18 AUD/MWh (RMSE 35.87),
+versus solar-forecast MAE 0.82 MW (RMSE 1.68).
+
+October is the only period/method mean with a negative passive gap among the
+fresh block, July 2025, reserve-validation January/April and 2026 seasonal
+weeks. The block-1 trajectory cycles 23.93 equivalent full cycles/week; higher
+wear widens the gap but does not cause it. The additional-curtailment value is a
+counterfactual solar-revenue loss, not guaranteed profit. The result is
+post-hoc, one week, and not a causal forecast intervention; a feedback-
+curtailment experiment would be a new control-information study.

@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "panel_trajectories": 111,
+  "periods": [
+    "calendar_01_2026_10",
+    "expanded_2026_april",
+    "expanded_2026_january",
+    "expanded_2026_july",
+    "july_2025_development",
+    "july_2025_fixed",
+    "reserve_validation_2025_01",
+    "reserve_validation_2025_04"
+  ],
+  "source_hashes_checked": 119,
+  "max_panel_errors": {
+    "passive": 0.0,
+    "marked": 0.0,
+    "delta": 0.0,
+    "curtail": 0.0,
+    "extra": 0.0,
+    "wear": 0.0,
+    "throughput": 0.0
+  },
+  "max_forecast_error": 0.0,
+  "max_wear_error": 1.4551915228366852e-11,
+  "checks": [
+    "frozen_source_hashes",
+    "passive_reference",
+    "joint_and_seasonal_waterfalls",
+    "curtailment_headroom_extra_split",
+    "export_energy_cash_reward_ledgers",
+    "block1_forecast_diagnostic",
+    "wear_sensitivity_rate_one_identity",
+    "summary_headline_values",
+    "strict_control_validation"
+  ],
+  "limitations": [
+    "post-outcome arithmetic audit only",
+    "passive solar is a benchmark, not a deployable policy",
+    "extra curtailment value is not guaranteed recoverable profit",
+    "fixed-action wear sensitivity is not reoptimization",
+    "no August 2025 data"
+  ]
+}
