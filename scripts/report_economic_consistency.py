@@ -27,6 +27,7 @@ def main():
     verification = json.loads((OUT / "verification.json").read_text())
     assert verification["status"] == "passed"
     correction = json.loads((OUT / "forecast_conditional_correction.json").read_text())
+    mark_correction = json.loads((OUT / "seasonal_mark_correction.json").read_text())
     neg = correction["forecast_negative_subset"]
     ext = correction["extra_curtailment_subset"]
     panel = pd.read_csv(OUT / "panel.csv", float_precision="round_trip")
@@ -144,6 +145,7 @@ def main():
             "curtail_extra_mwh", "extra_curtail_value_aud", "equivalent_full_cycles")},
         block1_method_deltas={k: float(v) for k, v in b1_methods.items()},
         negative_periods=sorted(panel.groupby("period").delta_aud.mean().loc[lambda x: x < 0].index.tolist()),
+        mark_correction=mark_correction,
         block1_forecast=dict(
             price_mae_aud_mwh=float(b1_forecast.price_mae_aud_mwh),
             price_rmse_aud_mwh=float(b1_forecast.price_rmse_aud_mwh),
@@ -219,6 +221,14 @@ Corrected values are in
 [forecast_conditional_correction.json](forecast_conditional_correction.json);
 the pre-correction README is preserved as
 [README_v6_pre_v7.md](README_v6_pre_v7.md).
+
+**Seasonal mark correction (V7.1).** The first V6 panel used the 14-day
+first-4032 median for the expanded 2026 seasonal weeks. Those studies report the
+21-day train+validation median (`report_value_aud_mwh`). January changes by
+AUD 0.00011/MWh, April by +AUD 2.35/MWh and July by +AUD 3.11/MWh. Block 1,
+July 2025 and the reserve-validation weeks are unchanged. Pre-mark-fix outputs
+are preserved in git history at `9dbf854`; corrected values are in
+[seasonal_mark_correction.json](seasonal_mark_correction.json).
 
 ## Answer
 

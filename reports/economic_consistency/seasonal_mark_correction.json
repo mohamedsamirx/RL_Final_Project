@@ -1,0 +1,38 @@
+{
+  "status": "v6_seasonal_mark_correction",
+  "date": "2026-10-29",
+  "old_rule": "first-4032-interval median (14 days)",
+  "corrected_rule": "original expanded-study report_value_aud_mwh (21-day train+validation median)",
+  "pre_fix_commit": "9dbf854",
+  "periods": {
+    "january": {
+      "old_mark_aud_mwh": 57.06014,
+      "corrected_mark_aud_mwh": 57.06003,
+      "old_mean_delta_aud": 8119.073846313687,
+      "corrected_mean_delta_aud": 8119.074946313687
+    },
+    "april": {
+      "old_mark_aud_mwh": 65.51279500000001,
+      "corrected_mark_aud_mwh": 67.86115000000001,
+      "old_mean_delta_aud": 7502.529912475414,
+      "corrected_mean_delta_aud": 7479.046362475415
+    },
+    "july": {
+      "old_mark_aud_mwh": 77.892975,
+      "corrected_mark_aud_mwh": 81.0,
+      "old_mean_delta_aud": 5765.880835803421,
+      "corrected_mean_delta_aud": 5783.774456241102
+    }
+  },
+  "unchanged_periods": [
+    "calendar_01_2026_10",
+    "july_2025_development",
+    "july_2025_fixed",
+    "reserve_validation_2025_01",
+    "reserve_validation_2025_04"
+  ],
+  "source_hashes": {
+    "reports/economic_consistency/panel.csv": "12219c2d7baac55958a132505f8a3c5f02d9739d216e6576fcfd02710f81a814",
+    "reports/expanded/metrics.csv": "d3089a7422eb640199ecada0412779fe1a6fe00f3a5c8b04457d0b2a7c71e546"
+  }
+}

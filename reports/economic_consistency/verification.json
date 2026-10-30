@@ -11,7 +11,7 @@
     "reserve_validation_2025_01",
     "reserve_validation_2025_04"
   ],
-  "source_hashes_checked": 119,
+  "source_hashes_checked": 121,
   "max_panel_errors": {
     "passive": 0.0,
     "marked": 0.0,
@@ -23,6 +23,7 @@
   },
   "max_forecast_error": 0.0,
   "max_wear_error": 1.4551915228366852e-11,
+  "expanded_metric_checks": 21,
   "checks": [
     "frozen_source_hashes",
     "passive_reference",

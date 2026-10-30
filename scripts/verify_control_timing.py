@@ -13,6 +13,20 @@ OUT = ROOT / "reports/control_timing"
 DT = 1.0 / 12.0
 
 
+def period_mark(period, market):
+    if period.startswith("expanded_2026_"):
+        window = period.removeprefix("expanded_2026_")
+        metrics = pd.read_csv(ROOT / "reports/expanded/metrics.csv")
+        values = metrics.loc[metrics.window == window, "report_value_aud_mwh"].unique()
+        if len(values) != 1:
+            raise ValueError(period)
+        return float(values[0])
+    if period == "calendar_01_2026_10":
+        meta = json.loads((ROOT / "reports/mechanism_replication/calendar_01/fit_metadata.json").read_text())
+        return float(meta["terminal_aud_mwh"])
+    return float(market.RRP.iloc[:4032].median())
+
+
 def close(a, b, message, atol=1e-6):
     if not np.allclose(np.asarray(a, float), np.asarray(b, float), atol=atol, rtol=0.0):
         raise AssertionError(message)
@@ -94,14 +108,14 @@ def main():
             activation = trajectory.activation_energy_cash_aud.to_numpy(float)
             capacity = trajectory.capacity_cash_aud.to_numpy(float)
             wear = trajectory.degradation_aud.to_numpy(float)
-            terminal = float(market.RRP.iloc[:4032].median()) * (
+            terminal = period_mark(row.period, market) * (
                 trajectory.energy_mwh.iloc[-1] - trajectory.energy_before_mwh.iloc[0])
         else:
             r = trajectory.reserve_mw.to_numpy(float)
             activation = np.zeros_like(r)
             capacity = trajectory.reserve_revenue_aud.to_numpy(float)
             wear = trajectory.degradation_aud.to_numpy(float)
-            terminal = float(market.RRP.iloc[:4032].median()) * (
+            terminal = period_mark(row.period, market) * (
                 trajectory.energy_mwh.iloc[-1] - trajectory.energy_before_mwh.iloc[0])
         head = np.maximum(z + d - c + r - 15.0, 0.0)
         alternatives = {"A": a_saved, "B": head,
@@ -118,6 +132,14 @@ def main():
         close(row.removed_curtail_mwh, (a_saved - a).sum() * DT,
               f"removed {row.period}/{row.method}/{row.contract}")
         max_error = max(max_error, abs(marked - row.marked_aud), abs(marked - base - row.delta_vs_A_aud))
+    # A-marked values must match the verified V6 panel.
+    v6 = pd.read_csv(ROOT / "reports/economic_consistency/panel.csv")
+    v6 = v6[["period", "method", "seed", "path", "marked_aud"]].rename(columns={"marked_aud": "v6_marked"})
+    a_rows = panel[panel.contract == "A"].merge(v6, on=["period", "method", "seed", "path"])
+    assert len(a_rows) == 111
+    for row in a_rows.itertuples(index=False):
+        close(row.marked_aud, row.v6_marked, "V7 A vs V6 marked")
+
     # Summary means.
     for row in summary.itertuples(index=False):
         part = panel[(panel.period == row.period) & (panel.method == row.method)
