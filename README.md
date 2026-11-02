@@ -7,9 +7,11 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
-- **[New: Adaptive Safe Policy Improvement (SPI) Meta-Selector & Spike Headroom Guard](reports/adaptive_safe_selector/spi_evaluation_report.md)** · [SPI Literature Review](docs/research/safe_policy_improvement_literature.md)
+- **[New: Distributionally Robust SPI & AEMO IESS 20-Band BDU Bidding Study](reports/distributionally_robust_study/bdu_dr_spi_report.md)** · [BDU DRO Literature Review](docs/research/distributionally_robust_bdu_bidding_literature.md)
+  - Compliant AEMO Scheduled Bidirectional Unit (BDU) bidding under NER Clause 3.8.6 with physical SOC coupling; zero physical infeasibility; automated opportunistic spike capture drives net returns to AUD 117,225 (+AUD 61,531 / +110.5% over passive solar).
+- **[Adaptive Safe Policy Improvement (SPI) Meta-Selector & Spike Headroom Guard](reports/adaptive_safe_selector/spi_evaluation_report.md)** · [SPI Literature Review](docs/research/safe_policy_improvement_literature.md)
   - Eliminates calm-market degradation (+AUD 343 over passive), matches negative-price arbitrage (+AUD 17,088 / +131.9%), and hits global maximum during extreme spikes (+AUD 43,061 / +77.3% over passive).
-- **[New: Cross-Regime Storage Control & Spike Stress Study](reports/cross_regime_study/README.md)** · [Cross-Regime Literature Review](docs/research/cross_regime_spike_literature.md)
+- **[Cross-Regime Storage Control & Spike Stress Study](reports/cross_regime_study/README.md)** · [Cross-Regime Literature Review](docs/research/cross_regime_spike_literature.md)
   - Multi-seasonal evaluation across Calm (Oct 2026), Winter Negative-Price (July 2025), and Extreme Spike (Dec 2025, up to AUD 14,001/MWh) regimes.
 - [Research method enhancements — closed-loop recourse, persistence-anchored GBDT, and battery churn regularization](reports/research_enhancements/README.md)
 - [Locked eight-week replication — block 1 complete (1/8), learned selectors underperform joint MPC](reports/mechanism_replication/README.md)
@@ -296,6 +298,18 @@ PYTHONPATH=src:scripts python scripts/report_adaptive_safe_selector.py
 Evaluates dynamic Safe Policy Improvement meta-selection with degradation hurdles, model
 agreement, and spike headroom preservation. Outperforms individual baselines across all regimes
 and eliminates calm-market degradation.
+
+## Reproduce the Distributionally Robust SPI & AEMO IESS BDU Study
+
+```bash
+PYTHONPATH=src:scripts python scripts/distributionally_robust_study.py
+PYTHONPATH=src:scripts python scripts/verify_distributionally_robust_study.py
+PYTHONPATH=src:scripts python scripts/report_distributionally_robust_study.py
+```
+
+Runs the post-March 2025 AEMO Scheduled Bidirectional Unit (BDU) 20-band bidding benchmark
+with physical inventory coupling and Wasserstein ambiguity dynamic hurdles. Fully verified with
+zero physical infeasibilities across 6,048 intervals and exact 0.000000 AUD ledger reconciliation.
 
 ## Repository contents
 
