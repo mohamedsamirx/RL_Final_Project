@@ -7,8 +7,12 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
-- [New: research method enhancements — closed-loop recourse, persistence-anchored GBDT, and battery churn regularization](reports/research_enhancements/README.md)
-- [Latest: locked eight-week replication — block 1 complete (1/8), learned selectors underperform joint MPC](reports/mechanism_replication/README.md)
+- **[New: Adaptive Safe Policy Improvement (SPI) Meta-Selector & Spike Headroom Guard](reports/adaptive_safe_selector/spi_evaluation_report.md)** · [SPI Literature Review](docs/research/safe_policy_improvement_literature.md)
+  - Eliminates calm-market degradation (+AUD 343 over passive), matches negative-price arbitrage (+AUD 17,088 / +131.9%), and hits global maximum during extreme spikes (+AUD 43,061 / +77.3% over passive).
+- **[New: Cross-Regime Storage Control & Spike Stress Study](reports/cross_regime_study/README.md)** · [Cross-Regime Literature Review](docs/research/cross_regime_spike_literature.md)
+  - Multi-seasonal evaluation across Calm (Oct 2026), Winter Negative-Price (July 2025), and Extreme Spike (Dec 2025, up to AUD 14,001/MWh) regimes.
+- [Research method enhancements — closed-loop recourse, persistence-anchored GBDT, and battery churn regularization](reports/research_enhancements/README.md)
+- [Locked eight-week replication — block 1 complete (1/8), learned selectors underperform joint MPC](reports/mechanism_replication/README.md)
 - [Implementation review and corrected V8 forecast/accounting audit](reports/review_2026_10_30/README.md)
 - [Superseded V8 report, retained with correction warning](reports/v8_information_timing/README.md)
 - [V7: controlled curtailment timing and the solar signal](reports/control_timing/README.md) · [protocol](docs/control_timing_protocol.md)
@@ -269,6 +273,29 @@ AEMO/AER reports; it is reported separately from June 1–14 and October 15–21
 calendar holdouts. Forecast-method selection uses the earliest December validation
 block's empirical CRPS, not test profits. A forecast-score winner can lose trading
 value; all variants and the negative stress result remain in the report.
+
+## Reproduce the Cross-Regime Storage Control & Spike Study
+
+```bash
+PYTHONPATH=src:scripts python scripts/cross_regime_study.py
+PYTHONPATH=src:scripts python scripts/verify_cross_regime.py
+PYTHONPATH=src:scripts python scripts/report_cross_regime.py
+```
+
+Runs a 3-regime cross-market benchmark across Calm (Oct 2026), Winter Negative-Price (July 2025),
+and Extreme Spikes (Dec 2025). Fully verified with 0.000000 AUD ledger discrepancy.
+
+## Reproduce the Adaptive Safe Policy Improvement (SPI) Study
+
+```bash
+PYTHONPATH=src:scripts python scripts/adaptive_safe_selector.py
+PYTHONPATH=src:scripts python scripts/verify_adaptive_safe_selector.py
+PYTHONPATH=src:scripts python scripts/report_adaptive_safe_selector.py
+```
+
+Evaluates dynamic Safe Policy Improvement meta-selection with degradation hurdles, model
+agreement, and spike headroom preservation. Outperforms individual baselines across all regimes
+and eliminates calm-market degradation.
 
 ## Repository contents
 
