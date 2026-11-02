@@ -145,7 +145,9 @@ def solve_joint(
     )
 
 
-def execute_joint(b, initial, control, price, reserve_price, solar, activation):
+def execute_joint(
+    b, initial, control, price, reserve_price, solar, activation, recourse_curtailment=False
+):
     """Execute locked enabled capacity; never clip an undeliverable commitment.
 
     activation is the within-interval time-average of a bounded [0,1] request.
@@ -154,6 +156,9 @@ def execute_joint(b, initial, control, price, reserve_price, solar, activation):
     schedule is otherwise unchanged. Any infeasibility raises, rather than paying
     for clipped reserve. Energy is settled once at interval price; capacity MW are
     not multiplied by an efficiency or activation fraction.
+    
+    If recourse_curtailment is True, voluntary curtailment is restricted to negative
+    prices while strictly maintaining connection headroom on non-negative prices.
     """
     c, d, f, _, _, r = np.asarray(control, dtype=float)
     values = np.r_[initial, control, price, reserve_price, solar, activation]
@@ -161,35 +166,55 @@ def execute_joint(b, initial, control, price, reserve_price, solar, activation):
         raise ValueError("Invalid delivery inputs")
     c, d, r = [0.0 if abs(v) < 1e-7 else float(v) for v in (c, d, r)]
     f = float(np.clip(f, 0, 1))
-    if min(c, d, r) < 0 or (c > 1e-6 and d + r > 1e-6):
-        raise ValueError("Invalid operating mode")
+    if min(c, d, r) < -1e-6 or (c > 1e-6 and d + r > 1e-6):
+        raise ValueError(f"Invalid operating mode: simultaneous charge/discharge (c={c}, d={d}, r={r})")
     if max(c, d + r) > b.power_mw + 1e-6:
-        raise ValueError("Insufficient power headroom")
+        raise ValueError(f"Insufficient power headroom: c={c}, d={d}, r={r}, d+r={d+r:.4f} > {b.power_mw}")
+    
     nominal = initial + b.eta_charge * c * DT - d * DT / b.eta_discharge
-    if (
-        not -1e-6 <= nominal <= b.capacity_mwh + 1e-6
-        or nominal - r * DT / b.eta_discharge < -1e-6
-    ):
-        raise ValueError("Insufficient energy for enabled reserve")
-    curtailed = max(solar * f, solar + d - c + r - b.connection_mw, 0.0)
-    if curtailed > solar + 1e-6:
-        raise ValueError("Insufficient connection headroom")
+    if nominal < -1e-6 or nominal > b.capacity_mwh + 1e-6:
+        raise ValueError(f"Energy limits violated: nominal={nominal:.4f} MWh not in [0, {b.capacity_mwh}]")
+    if nominal - r * DT / b.eta_discharge < -1e-6:
+        raise ValueError(f"Insufficient energy for enabled reserve: nominal={nominal:.4f}, reserve_energy={r*DT/b.eta_discharge:.4f}")
+
+    if recourse_curtailment:
+        headroom_curtail = max(0.0, solar + d - c + r - b.connection_mw)
+        if price >= 0:
+            curtailed = min(solar, headroom_curtail)
+            f_effective = curtailed / solar if solar > 1e-6 else 0.0
+        else:
+            curtailed = max(solar * f, headroom_curtail)
+            f_effective = curtailed / solar if solar > 1e-6 else 0.0
+        curtailed = float(np.clip(curtailed, 0.0, solar))
+    else:
+        curtailed = max(solar * f, solar + d - c + r - b.connection_mw, 0.0)
+        if curtailed > solar + 1e-6:
+            raise ValueError(f"Insufficient connection headroom: curtailed={curtailed} > solar={solar}")
+        f_effective = f
+
     base_export = solar - curtailed + d - c
     if base_export < -b.connection_mw - 1e-6:
-        raise ValueError("Import limit exceeded")
+        raise ValueError(f"Import limit exceeded: base_export={base_export} < {-b.connection_mw}")
+    if base_export + r > b.connection_mw + 1e-6:
+        raise ValueError(f"Connection export ceiling exceeded: export={base_export} + r={r} > {b.connection_mw}")
+
     activation_mwh = r * activation * DT
     energy = nominal - activation_mwh / b.eta_discharge
+    if energy < -1e-6:
+        raise ValueError(f"Battery energy depleted during activation: energy={energy:.4f}")
+    energy = float(np.clip(energy, 0, b.capacity_mwh))
+
     base_cash = price * base_export * DT
     activation_cash = price * activation_mwh
     capacity_cash = reserve_price * r * DT
     wear = b.degradation_aud_mwh * ((c + d) * DT + activation_mwh)
     return dict(
         energy_before_mwh=initial,
-        energy_mwh=float(np.clip(energy, 0, b.capacity_mwh)),
+        energy_mwh=energy,
         charge_mw=c,
         discharge_mw=d,
         enabled_reserve_mw=r,
-        curtail_fraction=f,
+        curtail_fraction=f_effective,
         curtailed_mw=curtailed,
         base_export_mw=base_export,
         mean_export_mw=base_export + r * activation,

@@ -7,7 +7,9 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
-- **[New: Distributionally Robust SPI & AEMO IESS 20-Band BDU Bidding Study](reports/distributionally_robust_study/bdu_dr_spi_report.md)** · [BDU DRO Literature Review](docs/research/distributionally_robust_bdu_bidding_literature.md)
+- **[New: V9 Market-Consistent Bid Curves & Constraint-Safe Execution Study](reports/v9_bidding_study/README.md)** · [BDU DRO Literature Review](docs/research/distributionally_robust_bdu_bidding_literature.md)
+  - Enforces combined inverter power limits ($\max(c, d+r) \le P^{\max}$) with zero silent clipping; causal bid curve formation without lookahead price leakage; AEMO EMMS cross-direction bid convexity ($\max P^c \le \min P^d$); clean 7-policy ablation across 3 regimes showing 20-band BDU curves beat simple 2-band bids in all regimes (+AUD 2,665 to +AUD 6,527 in spikes; max AUD 123,888.22), with 0.000000 AUD ledger reconciliation and zero physical infeasibilities across 6,048 intervals.
+- **[Distributionally Robust SPI & AEMO IESS 20-Band BDU Bidding Study](reports/distributionally_robust_study/bdu_dr_spi_report.md)**
   - Compliant AEMO Scheduled Bidirectional Unit (BDU) bidding under NER Clause 3.8.6 with physical SOC coupling; zero physical infeasibility; automated opportunistic spike capture drives net returns to AUD 117,225 (+AUD 61,531 / +110.5% over passive solar).
 - **[Adaptive Safe Policy Improvement (SPI) Meta-Selector & Spike Headroom Guard](reports/adaptive_safe_selector/spi_evaluation_report.md)** · [SPI Literature Review](docs/research/safe_policy_improvement_literature.md)
   - Eliminates calm-market degradation (+AUD 343 over passive), matches negative-price arbitrage (+AUD 17,088 / +131.9%), and hits global maximum during extreme spikes (+AUD 43,061 / +77.3% over passive).
