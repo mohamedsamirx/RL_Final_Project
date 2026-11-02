@@ -1,0 +1,200 @@
+[
+  {
+    "Regime": "October 2026 (Calm)",
+    "Method": "Passive Solar Reference",
+    "Net_Value_AUD": 55205.62102867647,
+    "Gap_vs_Passive_AUD": 0.0,
+    "Cash_AUD": 55205.62102867647,
+    "Inventory_Mark_AUD": 0.0,
+    "Total_Curtail_MWh": 45.964052287581694,
+    "Full_Cycles": 0.0,
+    "Wear_Cost_AUD": 0.0
+  },
+  {
+    "Regime": "October 2026 (Calm)",
+    "Method": "Ridge (Open-Loop Baseline)",
+    "Net_Value_AUD": 37937.52724004143,
+    "Gap_vs_Passive_AUD": -17268.093788635037,
+    "Cash_AUD": 37433.79666994275,
+    "Inventory_Mark_AUD": 503.7305700986844,
+    "Total_Curtail_MWh": 220.56922372849886,
+    "Full_Cycles": 23.93831973225957,
+    "Wear_Cost_AUD": 957.5327892903827
+  },
+  {
+    "Regime": "October 2026 (Calm)",
+    "Method": "Ridge + Recourse",
+    "Net_Value_AUD": 42898.40488052014,
+    "Gap_vs_Passive_AUD": -12307.21614815633,
+    "Cash_AUD": 42394.674310421455,
+    "Inventory_Mark_AUD": 503.7305700986844,
+    "Total_Curtail_MWh": 132.23250984291582,
+    "Full_Cycles": 23.93831973225957,
+    "Wear_Cost_AUD": 957.5327892903827
+  },
+  {
+    "Regime": "October 2026 (Calm)",
+    "Method": "Persistence + Recourse",
+    "Net_Value_AUD": 56477.951398350415,
+    "Gap_vs_Passive_AUD": 1272.3303696739458,
+    "Cash_AUD": 57602.283948350414,
+    "Inventory_Mark_AUD": -1124.33255,
+    "Total_Curtail_MWh": 76.93422181372549,
+    "Full_Cycles": 8.251072006177239,
+    "Wear_Cost_AUD": 330.04288024708956
+  },
+  {
+    "Regime": "October 2026 (Calm)",
+    "Method": "LightGBM + Recourse",
+    "Net_Value_AUD": 53590.53116370054,
+    "Gap_vs_Passive_AUD": -1615.0898649759256,
+    "Cash_AUD": 52478.26845895627,
+    "Inventory_Mark_AUD": 1112.2627047442734,
+    "Total_Curtail_MWh": 96.64535764540429,
+    "Full_Cycles": 3.5981657346838296,
+    "Wear_Cost_AUD": 143.9266293873532
+  },
+  {
+    "Regime": "October 2026 (Calm)",
+    "Method": "Safe Guarded (Wear $15)",
+    "Net_Value_AUD": 51971.30465511433,
+    "Gap_vs_Passive_AUD": -3234.316373562142,
+    "Cash_AUD": 50935.981765322664,
+    "Inventory_Mark_AUD": 1035.3228897916665,
+    "Total_Curtail_MWh": 98.38032794052052,
+    "Full_Cycles": 1.1688748268392557,
+    "Wear_Cost_AUD": 701.3248961035532
+  },
+  {
+    "Regime": "July 2025 (Winter Negative)",
+    "Method": "Passive Solar Reference",
+    "Net_Value_AUD": 12957.526534558823,
+    "Gap_vs_Passive_AUD": 0.0,
+    "Cash_AUD": 12957.526534558823,
+    "Inventory_Mark_AUD": 0.0,
+    "Total_Curtail_MWh": 25.08578431372549,
+    "Full_Cycles": 0.0,
+    "Wear_Cost_AUD": 0.0
+  },
+  {
+    "Regime": "July 2025 (Winter Negative)",
+    "Method": "Ridge (Open-Loop Baseline)",
+    "Net_Value_AUD": 25509.577509982857,
+    "Gap_vs_Passive_AUD": 12552.050975424034,
+    "Cash_AUD": 24540.377509982856,
+    "Inventory_Mark_AUD": 969.2,
+    "Total_Curtail_MWh": 94.59801949343631,
+    "Full_Cycles": 9.89432254715842,
+    "Wear_Cost_AUD": 395.7729018863368
+  },
+  {
+    "Regime": "July 2025 (Winter Negative)",
+    "Method": "Ridge + Recourse",
+    "Net_Value_AUD": 25608.5369936167,
+    "Gap_vs_Passive_AUD": 12651.010459057878,
+    "Cash_AUD": 24639.3369936167,
+    "Inventory_Mark_AUD": 969.2,
+    "Total_Curtail_MWh": 88.85756394686297,
+    "Full_Cycles": 9.89432254715842,
+    "Wear_Cost_AUD": 395.7729018863368
+  },
+  {
+    "Regime": "July 2025 (Winter Negative)",
+    "Method": "Persistence + Recourse",
+    "Net_Value_AUD": 24807.429208018508,
+    "Gap_vs_Passive_AUD": 11849.902673459685,
+    "Cash_AUD": 23838.229208018507,
+    "Inventory_Mark_AUD": 969.2,
+    "Total_Curtail_MWh": 107.50638390917875,
+    "Full_Cycles": 9.013890309716336,
+    "Wear_Cost_AUD": 360.55561238865346
+  },
+  {
+    "Regime": "July 2025 (Winter Negative)",
+    "Method": "LightGBM + Recourse",
+    "Net_Value_AUD": 30045.04929556603,
+    "Gap_vs_Passive_AUD": 17087.522761007207,
+    "Cash_AUD": 30226.77429556603,
+    "Inventory_Mark_AUD": -181.725,
+    "Total_Curtail_MWh": 85.39814271544611,
+    "Full_Cycles": 14.073117918931938,
+    "Wear_Cost_AUD": 562.9247167572776
+  },
+  {
+    "Regime": "July 2025 (Winter Negative)",
+    "Method": "Safe Guarded (Wear $15)",
+    "Net_Value_AUD": 25436.311737312975,
+    "Gap_vs_Passive_AUD": 12478.785202754152,
+    "Cash_AUD": 24467.111737312975,
+    "Inventory_Mark_AUD": 969.2,
+    "Total_Curtail_MWh": 82.36762925022119,
+    "Full_Cycles": 6.780948170443827,
+    "Wear_Cost_AUD": 4068.568902266296
+  },
+  {
+    "Regime": "December 2025 (Extreme Spikes)",
+    "Method": "Passive Solar Reference",
+    "Net_Value_AUD": 55693.237964624175,
+    "Gap_vs_Passive_AUD": 0.0,
+    "Cash_AUD": 55693.237964624175,
+    "Inventory_Mark_AUD": 0.0,
+    "Total_Curtail_MWh": 32.33660130718955,
+    "Full_Cycles": 0.0,
+    "Wear_Cost_AUD": 0.0
+  },
+  {
+    "Regime": "December 2025 (Extreme Spikes)",
+    "Method": "Ridge (Open-Loop Baseline)",
+    "Net_Value_AUD": 93945.71157060204,
+    "Gap_vs_Passive_AUD": 38252.473605977866,
+    "Cash_AUD": 93375.91157060204,
+    "Inventory_Mark_AUD": 569.8,
+    "Total_Curtail_MWh": 144.38565485745283,
+    "Full_Cycles": 19.8269107655035,
+    "Wear_Cost_AUD": 793.0764306201398
+  },
+  {
+    "Regime": "December 2025 (Extreme Spikes)",
+    "Method": "Ridge + Recourse",
+    "Net_Value_AUD": 97236.22809927494,
+    "Gap_vs_Passive_AUD": 41542.99013465077,
+    "Cash_AUD": 96666.42809927494,
+    "Inventory_Mark_AUD": 569.8,
+    "Total_Curtail_MWh": 75.51831429371019,
+    "Full_Cycles": 19.8269107655035,
+    "Wear_Cost_AUD": 793.0764306201398
+  },
+  {
+    "Regime": "December 2025 (Extreme Spikes)",
+    "Method": "Persistence + Recourse",
+    "Net_Value_AUD": 97456.86290769801,
+    "Gap_vs_Passive_AUD": 41763.62494307384,
+    "Cash_AUD": 98006.66992524188,
+    "Inventory_Mark_AUD": -549.8070175438596,
+    "Total_Curtail_MWh": 122.4253967907682,
+    "Full_Cycles": 11.215141429263301,
+    "Wear_Cost_AUD": 448.6056571705321
+  },
+  {
+    "Regime": "December 2025 (Extreme Spikes)",
+    "Method": "LightGBM + Recourse",
+    "Net_Value_AUD": 86099.9472445758,
+    "Gap_vs_Passive_AUD": 30406.709279951625,
+    "Cash_AUD": 86649.75426211966,
+    "Inventory_Mark_AUD": -549.8070175438596,
+    "Total_Curtail_MWh": 91.76278520394324,
+    "Full_Cycles": 12.573239509403631,
+    "Wear_Cost_AUD": 502.9295803761453
+  },
+  {
+    "Regime": "December 2025 (Extreme Spikes)",
+    "Method": "Safe Guarded (Wear $15)",
+    "Net_Value_AUD": 83079.32758122095,
+    "Gap_vs_Passive_AUD": 27386.08961659677,
+    "Cash_AUD": 83629.13459876481,
+    "Inventory_Mark_AUD": -549.8070175438596,
+    "Total_Curtail_MWh": 82.30098397945116,
+    "Full_Cycles": 9.562204302335463,
+    "Wear_Cost_AUD": 5737.322581401278
+  }
+]
