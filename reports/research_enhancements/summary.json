@@ -1,0 +1,101 @@
+[
+  {
+    "Method": "Passive Solar Reference",
+    "Net_Value_AUD": 55205.62102867647,
+    "Gap_vs_Passive_AUD": 0.0,
+    "Cash_AUD": 55205.62102867647,
+    "Inventory_Mark_AUD": 0.0,
+    "Extra_Curtail_MWh": 0.0,
+    "Total_Curtail_MWh": 45.964052287581694,
+    "Full_Cycles": 0.0,
+    "Wear_Cost_AUD": 0.0
+  },
+  {
+    "Method": "Original Joint MPC (Ridge, open-loop)",
+    "Net_Value_AUD": 37879.87848215733,
+    "Gap_vs_Passive_AUD": -17325.74254651914,
+    "Cash_AUD": 37376.147912058645,
+    "Inventory_Mark_AUD": 503.7305700986844,
+    "Extra_Curtail_MWh": 88.15589245269547,
+    "Total_Curtail_MWh": 221.08693170737598,
+    "Full_Cycles": 23.931703745529138,
+    "Wear_Cost_AUD": 957.2681498211655
+  },
+  {
+    "Method": "Ridge + Recourse Curtailment",
+    "Net_Value_AUD": 42828.574182702396,
+    "Gap_vs_Passive_AUD": -12377.046845974073,
+    "Cash_AUD": 42324.84361260371,
+    "Inventory_Mark_AUD": 503.7305700986844,
+    "Extra_Curtail_MWh": 0.0,
+    "Total_Curtail_MWh": 132.9310392546805,
+    "Full_Cycles": 23.931703745529138,
+    "Wear_Cost_AUD": 957.2681498211655
+  },
+  {
+    "Method": "Persistence + Recourse Curtailment",
+    "Net_Value_AUD": 57125.17698092033,
+    "Gap_vs_Passive_AUD": 1919.5559522438634,
+    "Cash_AUD": 57480.22936513086,
+    "Inventory_Mark_AUD": -355.05238421052655,
+    "Extra_Curtail_MWh": 0.0,
+    "Total_Curtail_MWh": 71.50245098055342,
+    "Full_Cycles": 5.57325692619767,
+    "Wear_Cost_AUD": 222.93027704790683
+  },
+  {
+    "Method": "LightGBM + Open-Loop Curtailment",
+    "Net_Value_AUD": 53969.724384564455,
+    "Gap_vs_Passive_AUD": -1235.8966441120137,
+    "Cash_AUD": 52924.29236438902,
+    "Inventory_Mark_AUD": 1045.4320201754388,
+    "Extra_Curtail_MWh": 0.9166666666666572,
+    "Total_Curtail_MWh": 87.75257384591188,
+    "Full_Cycles": 3.390543746696533,
+    "Wear_Cost_AUD": 135.62174986786133
+  },
+  {
+    "Method": "LightGBM + Recourse Curtailment",
+    "Net_Value_AUD": 53972.75947706446,
+    "Gap_vs_Passive_AUD": -1232.8615516120117,
+    "Cash_AUD": 52927.32745688902,
+    "Inventory_Mark_AUD": 1045.4320201754388,
+    "Extra_Curtail_MWh": 0.0,
+    "Total_Curtail_MWh": 86.83590717924523,
+    "Full_Cycles": 3.390543746696533,
+    "Wear_Cost_AUD": 135.62174986786133
+  },
+  {
+    "Method": "LightGBM + Recourse + Wear $15",
+    "Net_Value_AUD": 52560.018461029504,
+    "Gap_vs_Passive_AUD": -2645.6025676469653,
+    "Cash_AUD": 51687.47635599789,
+    "Inventory_Mark_AUD": 872.5421050316126,
+    "Extra_Curtail_MWh": 0.0,
+    "Total_Curtail_MWh": 87.76084650882822,
+    "Full_Cycles": 1.0945148830813112,
+    "Wear_Cost_AUD": 656.7089298487867
+  },
+  {
+    "Method": "LightGBM + Recourse + Wear $25",
+    "Net_Value_AUD": 52216.82803743565,
+    "Gap_vs_Passive_AUD": -2988.7929912408217,
+    "Cash_AUD": 51344.28593240403,
+    "Inventory_Mark_AUD": 872.5421050316126,
+    "Extra_Curtail_MWh": 0.0,
+    "Total_Curtail_MWh": 87.19797354967668,
+    "Full_Cycles": 1.0066801647064267,
+    "Wear_Cost_AUD": 1006.6801647064267
+  },
+  {
+    "Method": "Safe Passive-Guarded MPC (Wear $15)",
+    "Net_Value_AUD": 52548.34946227302,
+    "Gap_vs_Passive_AUD": -2657.2715664034477,
+    "Cash_AUD": 51596.906827416846,
+    "Inventory_Mark_AUD": 951.4426348561739,
+    "Extra_Curtail_MWh": 0.0,
+    "Total_Curtail_MWh": 88.03769097086953,
+    "Full_Cycles": 1.025147385389714,
+    "Wear_Cost_AUD": 615.0884312338283
+  }
+]

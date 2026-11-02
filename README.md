@@ -7,6 +7,7 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
+- [New: research method enhancements — closed-loop recourse, persistence-anchored GBDT, and battery churn regularization](reports/research_enhancements/README.md)
 - [Latest: locked eight-week replication — block 1 complete (1/8), learned selectors underperform joint MPC](reports/mechanism_replication/README.md)
 - [Implementation review and corrected V8 forecast/accounting audit](reports/review_2026_10_30/README.md)
 - [Superseded V8 report, retained with correction warning](reports/v8_information_timing/README.md)
