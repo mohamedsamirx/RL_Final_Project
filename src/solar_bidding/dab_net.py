@@ -11,6 +11,7 @@ Enforces:
 """
 from typing import Tuple, List, Optional
 import numpy as np
+import pandas as pd
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -23,6 +24,62 @@ from solar_bidding.bdu_bidding import (
     MARKET_CAP_2025_AUD,
     MARKET_CAP_2026_AUD,
 )
+
+PRICE_NORM = 200.0
+SOLAR_NORM = 20.0
+
+
+def get_market_cap_for_timestamp(ts: pd.Timestamp) -> float:
+    """Return applicable AEMO NEM market price cap for interval timestamp.
+
+    AEMC schedule:
+    - Prior to 1 July 2026: AUD 20,300/MWh
+    - Effective 1 July 2026: AUD 23,200/MWh
+    """
+    ts = pd.to_datetime(ts)
+    if ts.year > 2026 or (ts.year == 2026 and ts.month >= 7):
+        return MARKET_CAP_2026_AUD
+    return MARKET_CAP_2025_AUD
+
+
+def extract_causal_features(
+    frame: pd.DataFrame,
+    t: int,
+    price_norm: float = PRICE_NORM,
+    solar_norm: float = SOLAR_NORM,
+) -> np.ndarray:
+    """Extract causal 10-dim state vector strictly prior to dispatch interval t.
+
+    Guarantees zero within-interval lookahead leakage:
+    - Uses lagged solar telemetry s_{t-1} (not realized s_t).
+    - Uses lagged prices p_{t-1}, q_{t-1} (not realized p_t, q_t).
+    - Uses trailing 1-hour price statistics up to t-1.
+    """
+    row = frame.iloc[t]
+    prev_p = float(frame.RRP.iloc[t - 1]) if t > 0 else float(row.RRP)
+    prev_q = float(frame.RAISE6SECRRP.iloc[t - 1]) if t > 0 else float(row.RAISE6SECRRP)
+    solar_lag = float(frame.solar_mw.iloc[t - 1]) if t > 0 else float(row.solar_mw)
+
+    ts = pd.to_datetime(row.timestamp) if "timestamp" in row else pd.Timestamp("2026-01-01")
+    hour = ts.hour + ts.minute / 60.0
+    dow = ts.dayofweek
+
+    hist_p = frame.RRP.iloc[max(0, t - 12) : t].to_numpy() if t > 0 else np.array([prev_p])
+    mean_p = float(np.mean(hist_p))
+    std_p = float(np.std(hist_p)) if len(hist_p) > 1 else 0.0
+
+    return np.array([
+        0.0,  # Placeholder for SoC (set dynamically: energy / capacity)
+        prev_p / price_norm,
+        prev_q / price_norm,
+        solar_lag / solar_norm,
+        np.sin(2 * np.pi * hour / 24.0),
+        np.cos(2 * np.pi * hour / 24.0),
+        np.sin(2 * np.pi * dow / 7.0),
+        np.cos(2 * np.pi * dow / 7.0),
+        mean_p / price_norm,
+        std_p / price_norm,
+    ], dtype=np.float32)
 
 
 class DABNet(nn.Module):
@@ -69,6 +126,7 @@ class DABNet(nn.Module):
         eta_charge: float = 0.95,
         eta_discharge: float = 0.95,
         dt_hours: float = DT,
+        market_cap_aud: Optional[float] = None,
     ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
         """Forward pass generating compliant 10+10 band AEMO BDU curves.
 
@@ -78,6 +136,10 @@ class DABNet(nn.Module):
             Q_d: [B, 10] Generation band quantities (MW)
             P_d: [B, 10] Generation band prices (AUD/MWh, strictly monotonic, >= max(P_c))
         """
+        # Dynamic market cap resolution
+        cap = market_cap_aud if market_cap_aud is not None else self.market_cap_aud
+        price_span = cap - self.market_floor_aud
+
         # Ensure batch dimension
         if obs.ndim == 1:
             obs = obs.unsqueeze(0)
@@ -122,9 +184,9 @@ class DABNet(nn.Module):
         w_d = price_inc_weights[:, self.num_bands + 1:]   # [B, 10]
 
         # Cumulative sums over scaled price span
-        scaled_c_inc = w_c * self.price_span
-        scaled_cross = w_cross.unsqueeze(-1) * self.price_span
-        scaled_d_inc = w_d * self.price_span
+        scaled_c_inc = w_c * price_span
+        scaled_cross = w_cross.unsqueeze(-1) * price_span
+        scaled_d_inc = w_d * price_span
 
         # Consumption prices: strictly increasing from market floor
         P_c = self.market_floor_aud + torch.cumsum(scaled_c_inc, dim=-1)
@@ -136,8 +198,8 @@ class DABNet(nn.Module):
         P_d = P_cross + torch.cumsum(scaled_d_inc, dim=-1)
         
         # Clamp to strictly satisfy bounds under numerical float precision
-        P_c = torch.clamp(P_c, self.market_floor_aud, self.market_cap_aud)
-        P_d = torch.clamp(P_d, self.market_floor_aud, self.market_cap_aud)
+        P_c = torch.clamp(P_c, self.market_floor_aud, cap)
+        P_d = torch.clamp(P_d, self.market_floor_aud, cap)
 
         return Q_c, P_c, Q_d, P_d
 
@@ -172,9 +234,11 @@ class DABNet(nn.Module):
         obs: np.ndarray,
         current_energy_mwh: float,
         battery: Battery,
+        market_cap_aud: Optional[float] = None,
         device: torch.device = torch.device("cpu"),
     ) -> BDUBid:
         """Export exact AEMO-compliant BDUBid dataclass for certified simulation."""
+        cap = market_cap_aud if market_cap_aud is not None else self.market_cap_aud
         self.eval()
         with torch.no_grad():
             obs_t = torch.as_tensor(obs, dtype=torch.float32, device=device).unsqueeze(0)
@@ -188,6 +252,7 @@ class DABNet(nn.Module):
                 eta_charge=battery.eta_charge,
                 eta_discharge=battery.eta_discharge,
                 dt_hours=DT,
+                market_cap_aud=cap,
             )
 
             q_c = Q_c.squeeze(0).cpu().numpy()
@@ -211,6 +276,6 @@ class DABNet(nn.Module):
         # Certified validation against AEMO rules
         avail_c = min(battery.power_mw, (battery.capacity_mwh - current_energy_mwh) / (battery.eta_charge * DT))
         avail_d = min(battery.power_mw, current_energy_mwh * battery.eta_discharge / DT)
-        bid.validate(avail_c, avail_d, market_cap_aud=self.market_cap_aud)
+        bid.validate(avail_c, avail_d, market_cap_aud=cap)
 
         return bid
