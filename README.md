@@ -7,7 +7,11 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
-- **[New: V9 Market-Consistent Bid Curves & Constraint-Safe Execution Study](reports/v9_bidding_study/README.md)** · [BDU DRO Literature Review](docs/research/distributionally_robust_bdu_bidding_literature.md)
+- **[New: DAB-Net — Differentiable Adaptive BDU Network Benchmark](reports/dab_net_benchmark/README.md)** · [Mathematical Formulation](docs/research/dab_net_formulation.md)
+  - Our novel neuro-symbolic deep architecture mapping market context directly to compliant 20-band AEMO IESS bid curves. Guarantees 0 physical infeasibilities via dynamic softmax headroom allocation, enforces AEMO cross-direction convexity via cumulative simplex projection, and trains end-to-end through temperature-relaxed differentiable market clearing. Achieves AUD 122,377.48 under extreme December 2025 spikes with a record 70.5% spike capture rate and only 0.90 full cycles (a 6x–14x battery wear reduction over rolling MPC and deep RL).
+- **[Deep RL vs MPC Benchmark (SAC & PPO)](reports/rl_benchmark/README.md)**
+  - Hard constraint-safety evaluation proving that unconstrained RL collapses (100% violation rate), while action-projected Safe PPO beats point MPC in calm markets (AUD 61,219 vs 57,655) and spikes (AUD 100,493 vs 89,994).
+- **[V9 Market-Consistent Bid Curves & Constraint-Safe Execution Study](reports/v9_bidding_study/README.md)** · [BDU DRO Literature Review](docs/research/distributionally_robust_bdu_bidding_literature.md)
   - Enforces combined inverter power limits ($\max(c, d+r) \le P^{\max}$) with zero silent clipping; causal bid curve formation without lookahead price leakage; AEMO EMMS cross-direction bid convexity ($\max P^c \le \min P^d$); clean 7-policy ablation across 3 regimes showing 20-band BDU curves beat simple 2-band bids in all regimes (+AUD 2,665 to +AUD 6,527 in spikes; max AUD 123,888.22), with 0.000000 AUD ledger reconciliation and zero physical infeasibilities across 6,048 intervals.
 - **[Distributionally Robust SPI & AEMO IESS 20-Band BDU Bidding Study](reports/distributionally_robust_study/bdu_dr_spi_report.md)**
   - Compliant AEMO Scheduled Bidirectional Unit (BDU) bidding under NER Clause 3.8.6 with physical SOC coupling; zero physical infeasibility; automated opportunistic spike capture drives net returns to AUD 117,225 (+AUD 61,531 / +110.5% over passive solar).
