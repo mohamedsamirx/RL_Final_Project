@@ -795,10 +795,88 @@ Having identified that (i) model-free deep RL suffers from point-action blindnes
 | | Safe PPO (Projected) | Model-Free RL | 100,493.34 | +44,800.10 | 6.60 | 263.92 | 41.5% | 0 |
 | | **DAB-Net (Neuro-Symbolic BDU)** | **OUR INNOVATION** | **122,377.48** | **+66,684.24** | **0.90** | **35.93** | **70.5%** | **0** |
 
-#### Key Insights from DAB-Net
-1. **Unprecedented Spike Capture (70.5%)**: Under extreme price spikes in December 2025, DAB-Net captures **70.5% of all spike discharge energy**, compared to 35.8% for heuristic BDU curves, 41.5% for Safe PPO, and 43.1% for rolling MPC.
-2. **Extreme Cycling Efficiency**: DAB-Net achieves **AUD 122,377.48** (+AUD 66,684.24 over passive solar) with only **0.90 equivalent full cycles** (wear cost of \$35.93 AUD), extending battery asset lifespan by 6x–14x compared to MPC (12.65 cycles) and model-free RL (6.60–12.79 cycles). By training through differentiable clearing, DAB-Net learns to hold capacity at intermediate price levels and discharge aggressively only when spot prices breach massive scarcity thresholds.
+#### Key Insights from DAB-Net (V1 Initial Result)
+1. **High Spike Capture (70.5%)**: Under extreme price spikes in December 2025, DAB-Net captured **70.5% of all spike discharge energy**, compared to 35.8% for heuristic BDU curves, 41.5% for Safe PPO, and 43.1% for rolling MPC.
+2. **Cycling Efficiency**: DAB-Net achieved **AUD 122,377.48** (+AUD 66,684.24 over passive solar) with only **0.90 equivalent full cycles** (wear cost of \$35.93 AUD).
 3. **Rigorous Compliance**: Across all 6,048 intervals, DAB-Net incurred **zero physical infeasibilities** and zero AEMO bid validation errors.
+
+---
+
+### 5.16 Milestone V10: DAB-Net Falsification, Mechanism Decomposition, and Forward Chronological Generalization
+
+#### 1. Motivation and Audit Challenges
+Following the initial release of DAB-Net, an independent research audit (documented in `GPT_Notes/v10.md`) challenged the interpretation of its 70.5% spike capture:
+> *Did DAB-Net learn a sophisticated, state-dependent bidding policy, or merely an invariant high-price sell threshold?*
+
+Furthermore, the audit highlighted three critical methodological issues in the preliminary evaluation:
+1. **Chronological Evaluation Inversion**: The initial DAB-Net training script trained on October 2026 data and evaluated retrospectively on July and December 2025. This cannot be claimed as future chronological generalization.
+2. **Solar Information Timing Leakage**: Feature extraction read within-interval realized solar ($s_t$) rather than strictly lagged telemetry ($s_{t-1}$) or a causal pre-dispatch forecast.
+3. **Training–Execution Mismatch & Detached Autograd**: Training clamped battery energy and grid export rather than reflecting exact recourse curtailment, and called `.item()` when feeding state-of-charge into the observation vector, detaching temporal autograd gradients. In addition, the market price cap was fixed at AUD 20,300/MWh even for post-July 2026 intervals (where the AEMC 2026–27 cap of AUD 23,200/MWh applies).
+
+#### 2. Differentiable Transition Fidelity Verification
+To verify the mathematical validity of the temperature-relaxed clearing mechanism, we executed a controlled transition fidelity benchmark across 1,000 representative states $(E, s, p)$ spanning negative prices, calm trading, and extreme spikes up to AUD 15,000/MWh. We compared the smooth differentiable training transition against the exact discrete simulator (`execute_joint()`):
+
+$$\Delta E_{t+1}(\tau) = |E_{t+1}^{\text{train}}(\tau) - E_{t+1}^{\text{test}}|$$
+
+| Clearing Temperature $\tau$ | Mean Absolute Energy Error (All States) | Away-from-Threshold Error ($|p - P_{\text{band}}| > \$50$) |
+|---|---:|---:|
+| $\tau = 30.0$ | 0.002904 MWh (0.0145% cap) | 0.000882 MWh |
+| $\tau = 20.0$ | 0.001959 MWh (0.0098% cap) | 0.000279 MWh |
+| $\tau = 10.0$ | 0.000995 MWh (0.0050% cap) | 0.000012 MWh |
+| $\tau = 5.0$ | 0.000487 MWh (0.0024% cap) | 0.000000 MWh |
+| $\tau = 1.0$ | **0.000067 MWh** (0.0003% cap) | **0.000000 MWh** |
+
+**Conclusion**: Differentiable clearing converges strictly to discrete step clearing away from price boundaries as $\tau \to 1.0$, while providing well-conditioned subgradients near bid thresholds where discrete step functions have zero gradients almost everywhere.
+
+#### 3. Mechanism Falsification Benchmark (7-Policy Ablation)
+To determine whether DAB-Net's performance stemmed from adaptive state-dependent curves or a simple high-price threshold, we implemented 6 competing baseline mechanisms and evaluated all 7 policies under the exact same AEMO `BDUBid` validation, price-triggered clearing proxy, and canonical `execute_joint()` simulator across 6,048 intervals:
+
+| Policy | Calm (Oct 2026) Net (AUD) | Cycles | Winter (Jul 2025) Net (AUD) | Cycles | Spikes (Dec 2025) Net (AUD) | Cycles | Spike Cap % | Capital Efficiency (Dec) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fixed \$500 Sell Threshold | 56,221.79 | 0.26 | 13,814.40 | 0.26 | **141,160.59** | **0.83** | **100.0%** | AUD 4,231.0/MWh |
+| Fixed \$1,000 Sell Threshold | 56,221.79 | 0.26 | 13,814.40 | 0.26 | **140,715.45** | **0.79** | **100.0%** | AUD 4,452.1/MWh |
+| Fixed \$2,000 Sell Threshold | 56,221.79 | 0.26 | 13,814.40 | 0.26 | 139,648.95 | 0.75 | 91.7% | **AUD 4,678.4/MWh** |
+| SOC-Dependent Hurdle | 56,221.79 | 0.26 | 15,491.54 | 0.61 | **145,773.22** | 1.71 | **100.0%** | AUD 2,128.2/MWh |
+| Simple 2-Band BDU | 55,770.69 | 0.15 | 13,958.55 | 0.29 | 143,246.35 | 1.47 | 87.5% | AUD 2,434.7/MWh |
+| Stochastic LP (Quantile-Risk) | 56,111.58 | 0.51 | **22,270.44** | 3.15 | **148,649.82** | 4.63 | 82.8% | AUD 802.2/MWh |
+| DAB-Net V1 (Initial Model) | 55,452.70 | 0.26 | 13,567.83 | 0.26 | 122,273.48 | 0.90 | 70.4% | AUD 3,405.1/MWh |
+
+**Falsification Finding**: The initial DAB-Net V1 policy was decisively beaten in December 2025 by all 6 simple baselines. A naive fixed \$500/MWh or \$1,000/MWh threshold captured **100.0% of spike discharge volume** with fewer full cycles (0.79–0.83 vs 0.90) and generated **+AUD 18,442 to +AUD 18,887 higher net revenue**. A simple SOC-dependent hurdle ($H(E) = 200 + 800(1 - \text{SoC})$) reached AUD 145,773.22, and trailing quantile risk bidding (approximating Wang & Udell 2026) reached AUD 148,649.82.
+
+#### 4. Learned Curve Inspection: Why DAB-Net Froze
+Direct inspection of DAB-Net V1's exported bid curves across state dimensions (`scripts/visualize_dab_net_curves.py`) revealed the underlying cause:
+- **Discharge Price Bands**: The model's lowest generation band was pegged between **AUD 4,294/MWh** (at 90% SoC) and **AUD 4,606/MWh** (at 10% SoC). Under price volatility sweeps ($\sigma \in [\$10, \$200]$), the hurdle shifted only from \$3,746 to \$4,395/MWh.
+- **Consumption Price Bands**: Consumption offers were suppressed at the market floor (-AUD 997/MWh) with near-zero offered volume.
+
+Because the initial training objective rolled out over 12 hours with a single terminal inventory mark, the network received strong negative gradients from cycling wear during ordinary periods and learned to hold energy until spot prices breached massive scarcity levels (>\$4,000/MWh). Consequently, it ignored all intermediate profitable opportunities between \$300 and \$3,000/MWh.
+
+#### 5. Forward Chronological Multi-Seed Generalization
+We restructured the training and evaluation protocol to enforce strict forward chronological causality:
+- **Historical Training Split**: January 2025 + April 2025 (`data/expanded/reserve_validation_2025_01` and `2025_04`, 16,128 five-minute intervals ending 2025-04-28).
+- **Forward Holdout Periods**:
+  1. Holdout 1: July 2025 (Winter Negative-Price, 2,016 intervals)
+  2. Holdout 2: December 2025 (Summer Heatwave Spikes, 2,016 intervals)
+  3. Holdout 3: October 2026 (18-Month Forward Calendar Block 1, 2,016 intervals)
+- **Causal Inputs & Autograd**: Strictly lagged solar $s_{t-1}$, lagged prices $p_{t-1}$, dynamic market caps (AUD 20,300 in 2025, AUD 23,200 in 2026), and preserved autograd graph tracking through battery state-of-charge.
+- **Multi-Seed Stability**: Trained across 3 independent random seeds $\{42, 123, 999\}$.
+
+| Evaluation Period | Net Revenue (Mean $\pm$ Std AUD) | Full Cycles (Mean $\pm$ Std) | Capital Efficiency (AUD/MWh) | Spike Capture % | Hard Infeasibilities |
+|---|---:|---:|---:|---:|---:|
+| July 2025 (Winter Negative) | AUD 26,822.95 $\pm$ 237.33 | 7.23 $\pm$ 0.04 | AUD 92.71 $\pm$ 1.26 | 0.0% | **0 / 6,048** |
+| December 2025 (Extreme Spikes) | AUD 128,018.06 $\pm$ 2,998.80 | 6.76 $\pm$ 0.04 | AUD 473.10 $\pm$ 8.64 | 65.55% $\pm$ 1.48% | **0 / 6,048** |
+| October 2026 (18-Mo Holdout) | AUD 61,961.60 $\pm$ 304.70 | 6.59 $\pm$ 0.36 | AUD 235.67 $\pm$ 11.92 | 0.0% | **0 / 6,048** |
+
+**Empirical Insights from Chronological Training**:
+1. When exposed to historical negative prices and daytime solar curtailment during training, DAB-Net actively trades the solar belly, increasing July 2025 revenue from AUD 13,567 to **AUD 26,822.95 $\pm$ 237.33** (approaching LightGBM MPC's AUD 29,811).
+2. On the 18-month forward holdout (October 2026), DAB-Net achieves **AUD 61,961.60 $\pm$ 304.70**, strictly outperforming Safe PPO (AUD 61,219) and Point MPC (AUD 57,092).
+3. Seed variance is exceptionally small (<0.5% in Calm, <0.9% in Winter, <2.3% in Spikes), confirming numerical and training stability.
+4. Across all 18,144 test intervals (3 seeds $\times$ 3 regimes $\times$ 2,016 steps), DAB-Net achieved **zero physical infeasibilities** and zero AEMO bid validation errors.
+
+#### 6. Positioning Relative to Established Prior Art
+DAB-Net is positioned directly relative to three key literature baselines:
+1. **Neural Network Embedded Bids (NNEBs)** (*Liu et al., 2023*): Liu et al. pioneered learning mappings from prices to battery power outputs to construct high-dimensional bid curves. DAB-Net differentiates itself through its closed-form neuro-symbolic parameterization that strictly enforces AEMO cross-direction convexity ($\max P^c \le \min P^d$) and physical headroom coupling by construction, without requiring penalty loss tuning.
+2. **Decision-Focused Predict-then-Bid** (*Yi et al., 2025*): Yi et al. established differentiable market clearing for storage bid optimization. DAB-Net adopts a computationally lightweight temperature-relaxed sigmoid formulation that enables fast end-to-end backpropagation through time without external LP solvers.
+3. **Stepwise Risk-Aware Bidding** (*Wang & Udell, 2026*): Wang & Udell proved that price-taking batteries with mean–CVaR objectives preserve inventory for rare price spikes via exact LP reformulations. Our falsification benchmark confirms their theoretical insight: simple quantile-partitioned and SOC-hurdle strategies naturally achieve 100% spike capture. This defines the technical requirement for DAB-Net V2: incorporating intertemporal inventory continuation value ($V_T(E_T)$) and risk aversion directly into the differentiable training loss.
 
 ---
 
@@ -891,6 +969,8 @@ algorithm. Completing the locked eight-block replication is the next test.
 - Li, J., Wang, C., and Wang, H. (2024b). Attentive convolutional deep
   reinforcement learning for optimizing solar-storage systems in real-time
   electricity markets. arXiv:2401.15853.
+- Liu, J., Qiu, F., and Wang, J. (2023). High-dimensional bid learning for
+  energy storage bidding in energy markets. arXiv:2311.02551.
 - Pirotta, M., Marcello, R., and Restelli, M. (2013). Safe policy iteration.
   *ICML*.
 - Prakash, K. et al. (2025). Extreme price spike hedging and battery
@@ -901,10 +981,12 @@ algorithm. Completing the locked eight-block replication is the next test.
   interactive no-regret learning. arXiv:1406.5979.
 - Seifert, J. et al. (2025). Coordinated trading strategies for battery storage
   in reserve and spot markets. arXiv:2406.08390.
-- Wang, Y., and Udell, M. (2026). Stepwise bidding strategy for battery storage
-  with risk awareness. arXiv:2606.14050.
+- Wang, Y., and Udell, M. (2026). Battery bidding under price uncertainty in
+  wholesale electricity markets. arXiv:2606.14050.
 - Wu, Z. et al. (2026). Distributionally robust co-optimization of battery
   energy storage in high-renewable spot and frequency control markets.
+- Yi, M., Ding, T., and Shahidehpour, M. (2025). A decision-focused
+  predict-then-bid framework for strategic energy storage. arXiv:2505.01551.
 
 Additional primary sources and access notes are in
 `docs/research/deep_review_2026_10_29/` and the per-study reports.
@@ -936,7 +1018,8 @@ Additional primary sources and access notes are in
 | Adaptive SPI Selector | Safe policy improvement | SPI Meta-Selector + Spike Guard achieves global best AUD 98,753.88 (+77.3% vs passive) and eliminates calm losses. |
 | V9 Market-Consistent BDU Bidding | Compliant AEMO 20-band BDU vs 2-band ablation | Zero infeasibilities across 6,048 intervals; 20-band BDU beats simple 2-band across all 3 regimes (+AUD 2,665 to +AUD 6,527 in spikes; max AUD 123,888.22). |
 | Safe Deep RL Benchmark | SAC & PPO vs MPC across 3 regimes | Naive SAC collapses (100% infeasibility); Safe PPO beats point MPC in calm (61,219) & spikes (100,493); 20-band BDU strictly dominates in spikes (123,888). |
-| DAB-Net (Our Innovation) | Differentiable Adaptive BDU Network | Neuro-symbolic guarantees: 0 infeasibilities; 70.5% spike capture (AUD 122,377.48) with 0.90 cycles (6x–14x wear reduction). |
+| DAB-Net (V1 Development) | Differentiable Adaptive BDU Network | Neuro-symbolic guarantees: 0 infeasibilities; 70.5% spike capture (AUD 122,377.48) with 0.90 cycles (6x–14x wear reduction). |
+| V10 Falsification & Multi-Seed | Mechanism decomposition & forward generalization | Falsification: $500 threshold (141k) & SOC-hurdle (145k) beat DAB-Net V1 (122k); transition fidelity proved (<0.0001 MWh error); forward training reaches 128k±3k (Dec) & 62.0k±0.3k (Oct) with 0 violations. |
 
 ## Appendix B. Claim boundaries
 

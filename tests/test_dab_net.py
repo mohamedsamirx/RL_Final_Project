@@ -102,3 +102,45 @@ def test_export_bdu_bid_and_validation(battery):
     c_cleared, d_cleared = clear_bdu_bid(bid, spot_price=100.0)
     assert c_cleared >= 0.0
     assert d_cleared >= 0.0
+
+
+def test_extract_causal_features_no_lookahead():
+    """Verify strictly causal feature extraction without realized solar or price leakage."""
+    import pandas as pd
+    from solar_bidding.dab_net import extract_causal_features, get_market_cap_for_timestamp
+    from solar_bidding.bdu_bidding import MARKET_CAP_2025_AUD, MARKET_CAP_2026_AUD
+
+    df = pd.DataFrame({
+        "timestamp": pd.date_range("2026-10-01", periods=10, freq="5min"),
+        "RRP": [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0],
+        "RAISE6SECRRP": [1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0],
+        "solar_mw": [0.0, 5.0, 12.0, 18.0, 15.0, 10.0, 4.0, 1.0, 0.0, 0.0],
+    })
+
+    # At t=2: realized solar is 12.0, but feature must see t=1 lagged solar (5.0)
+    feats = extract_causal_features(df, t=2)
+    # feats[3] is solar_lag / 20.0
+    expected_solar_feat = 5.0 / 20.0
+    assert np.isclose(feats[3], expected_solar_feat)
+    # feats[1] is prev_p / 200.0 -> at t=2, prev_p is RRP at t=1 (20.0)
+    assert np.isclose(feats[1], 20.0 / 200.0)
+
+    # Test market cap schedule
+    assert get_market_cap_for_timestamp(pd.Timestamp("2025-12-15")) == MARKET_CAP_2025_AUD
+    assert get_market_cap_for_timestamp(pd.Timestamp("2026-05-01")) == MARKET_CAP_2025_AUD
+    assert get_market_cap_for_timestamp(pd.Timestamp("2026-07-01")) == MARKET_CAP_2026_AUD
+    assert get_market_cap_for_timestamp(pd.Timestamp("2026-10-15")) == MARKET_CAP_2026_AUD
+
+
+def test_dab_net_2026_market_cap(battery):
+    """Verify DAB-Net dynamic price scaling under 2026-27 market price cap."""
+    from solar_bidding.bdu_bidding import MARKET_CAP_2026_AUD
+    model = DABNet(obs_dim=10, hidden_dim=64, num_bands=10)
+    obs = np.random.randn(10).astype(np.float32)
+
+    bid = model.export_bdu_bid(obs, 10.0, battery, market_cap_aud=MARKET_CAP_2026_AUD)
+    assert bid.generation_bands[-1].price_aud_mwh <= MARKET_CAP_2026_AUD + 1e-4
+    if len(bid.generation_bands) > 0:
+        # Highest band should be close to 2026 cap
+        max_p = max(b.price_aud_mwh for b in bid.generation_bands)
+        assert max_p <= MARKET_CAP_2026_AUD + 1e-4
