@@ -115,9 +115,12 @@ def build_scenario_lp_bid(
     c_obj[:B_d] = -np.mean(C_d, axis=0)
     c_obj[B_d : B_d + B_c] = -np.mean(C_c, axis=0)
 
-    # CVaR contribution: beta_cvar * [ zeta + 1/((1 - alpha)*S) sum_s u_s ]
+    # Rockafellar-Uryasev (2000) CVaR tail loss contribution:
+    # min zeta + 1/(alpha_tail * S) sum_s u_s
+    # where alpha_quantile = 0.20 is the tail probability mass (worst 20% loss tail).
+    # Confidence level gamma = 1 - alpha_quantile = 0.80.
     c_obj[B_d + B_c] = beta_cvar
-    c_obj[B_d + B_c + 1 :] = beta_cvar / ((1.0 - alpha_quantile) * S)
+    c_obj[B_d + B_c + 1 :] = beta_cvar / (alpha_quantile * S)
 
     # Constraints:
     # A_ub * z <= b_ub
@@ -190,6 +193,7 @@ def build_scenario_lp_bid(
     bid = BDUBid(consumption_bands=c_bands, generation_bands=d_bands)
     bid.validate(avail_c, avail_d, market_cap_aud=market_cap_aud)
     return bid
+
 
 
 def build_critic_scenario_lp_bid(
@@ -274,8 +278,135 @@ def build_critic_scenario_lp_bid(
     c_obj = np.zeros(n_vars, dtype=np.float64)
     c_obj[:B_d] = -np.mean(C_d, axis=0)
     c_obj[B_d : B_d + B_c] = -np.mean(C_c, axis=0)
+    # Rockafellar-Uryasev (2000) CVaR tail loss contribution for worst alpha_quantile fraction:
     c_obj[B_d + B_c] = beta_cvar
-    c_obj[B_d + B_c + 1 :] = beta_cvar / ((1.0 - alpha_quantile) * S)
+    c_obj[B_d + B_c + 1 :] = beta_cvar / (alpha_quantile * S)
+
+    A_ub = []
+    b_ub = []
+    for s in range(S):
+        row = np.zeros(n_vars, dtype=np.float64)
+        row[:B_d] = -C_d[s]
+        row[B_d : B_d + B_c] = -C_c[s]
+        row[B_d + B_c] = -1.0
+        row[B_d + B_c + 1 + s] = -1.0
+        A_ub.append(row)
+        b_ub.append(0.0)
+
+    bounds = (
+        [(0.0, avail_d / B_d)] * B_d
+        + [(0.0, avail_c / B_c)] * B_c
+        + [(None, None)]
+        + [(0.0, None)] * S
+    )
+    res = linprog(
+        c_obj,
+        A_ub=np.array(A_ub, dtype=np.float64),
+        b_ub=np.array(b_ub, dtype=np.float64),
+        bounds=bounds,
+        method="highs",
+    )
+
+    c_bands = []
+    d_bands = []
+    if res.success:
+        q_d_opt = np.maximum(0.0, res.x[:B_d])
+        q_c_opt = np.maximum(0.0, res.x[B_d : B_d + B_c])
+        band_id = 1
+        for b in range(B_c):
+            if q_c_opt[b] > 1e-4:
+                c_bands.append(BDUBand(band_id, float(q_c_opt[b]), float(p_c_grid[b])))
+                band_id += 1
+        band_id = 1
+        for b in range(B_d):
+            if q_d_opt[b] > 1e-4:
+                d_bands.append(BDUBand(band_id, float(q_d_opt[b]), float(p_d_grid[b])))
+                band_id += 1
+
+    bid = BDUBid(consumption_bands=c_bands, generation_bands=d_bands)
+    bid.validate(avail_c, avail_d, market_cap_aud=market_cap_aud)
+    return bid
+
+
+
+def build_heuristic_scenario_lp_bid(
+    frame: pd.DataFrame,
+    t: int,
+    energy: float,
+    battery: Battery,
+    market_cap_aud: float,
+    beta_cvar: float = 0.05,
+    alpha_quantile: float = 0.20,
+    num_scenarios: int = 48,
+) -> BDUBid:
+    """Heuristic SOC-Hurdle Scenario Mean-CVaR LP (Controlled Baseline).
+
+    Controlled comparator for build_critic_scenario_lp_bid: holds the exact same
+    scenarios, slice bounds, and Rockafellar-Uryasev formulation constant, but
+    evaluates a rule-based SOC hurdle lambda(E) = 300 + 1700*(1 - E/E_max)^2
+    instead of the learned neural ConcaveValueCritic. Isolates the value of
+    learned intertemporal continuation valuation from the structural multi-band LP setup.
+    """
+    avail_c = min(battery.power_mw, (battery.capacity_mwh - energy) / (battery.eta_charge * DT))
+    avail_d = min(battery.power_mw, energy * battery.eta_discharge / DT)
+    if avail_c <= 1e-4 and avail_d <= 1e-4:
+        return BDUBid(consumption_bands=[], generation_bands=[])
+
+    B_d = 5
+    B_c = 4
+    e_slices_d = np.linspace(max(0.0, energy - 0.8 * energy), energy, B_d)[::-1].copy()
+
+    # Rule-based SOC hurdle schedule across the 5 slices
+    soc_slices = np.clip(e_slices_d / battery.capacity_mwh, 0.0, 1.0)
+    lam_d = 300.0 + 1700.0 * (1.0 - soc_slices) ** 2
+    scarcity_escalation = np.array([1.0, 1.35, 2.2, 5.0, 14.0], dtype=np.float64)
+    lam_slice_d = lam_d * scarcity_escalation
+
+    p_d_grid = np.maximum(
+        85.0,
+        np.minimum(
+            3500.0,
+            lam_slice_d / battery.eta_discharge + battery.degradation_aud_mwh + np.arange(B_d) * 15.0,
+        ),
+    )
+    p_c_grid = np.array(
+        [-450.0, -25.0, 15.0, min(p_d_grid[0] - 5.0, float(lam_d[0] * battery.eta_charge - 15.0))],
+        dtype=np.float64,
+    )
+    p_c_grid = np.sort(p_c_grid)
+
+    hist_len = min(t, 288)
+    if hist_len >= 12:
+        trailing = frame.RRP.iloc[max(0, t - hist_len) : t].to_numpy(dtype=np.float64)
+        idx = np.linspace(0, len(trailing) - 1, min(num_scenarios, len(trailing)), dtype=int)
+        scenarios = np.concatenate([trailing[idx], np.array([-1000.0, 500.0, 2000.0, 6000.0], dtype=np.float64)])
+    else:
+        scenarios = np.array([-1000.0, 0.0, 30.0, 80.0, 200.0, 600.0, 2000.0, 6000.0], dtype=np.float64)
+
+    S = len(scenarios)
+    C_d = np.zeros((S, B_d), dtype=np.float64)
+    C_c = np.zeros((S, B_c), dtype=np.float64)
+    c_wear = battery.degradation_aud_mwh
+    eta_c = battery.eta_charge
+    eta_d = battery.eta_discharge
+    lam_charge_slices = np.array([-400.0, lam_d[0] * 0.4, lam_d[0] * 0.7, lam_d[0] * 0.95], dtype=np.float64)
+
+    for s in range(S):
+        pi = scenarios[s]
+        for b in range(B_d):
+            if pi >= p_d_grid[b]:
+                C_d[s, b] = (pi - c_wear - lam_slice_d[b] / eta_d) * DT
+        for b in range(B_c):
+            if pi <= p_c_grid[b]:
+                C_c[s, b] = (-pi - c_wear + lam_charge_slices[b] * eta_c) * DT
+
+    n_vars = B_d + B_c + 1 + S
+    c_obj = np.zeros(n_vars, dtype=np.float64)
+    c_obj[:B_d] = -np.mean(C_d, axis=0)
+    c_obj[B_d : B_d + B_c] = -np.mean(C_c, axis=0)
+    # Rockafellar-Uryasev (2000) CVaR tail loss contribution for worst alpha_quantile fraction:
+    c_obj[B_d + B_c] = beta_cvar
+    c_obj[B_d + B_c + 1 :] = beta_cvar / (alpha_quantile * S)
 
     A_ub = []
     b_ub = []

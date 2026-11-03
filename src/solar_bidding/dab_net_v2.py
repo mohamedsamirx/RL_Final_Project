@@ -12,7 +12,7 @@ Implements DAB-Net V2 for battery storage bidding in wholesale electricity marke
    - Exact export to certified AEMO BDUBid dataclasses with 0 physical infeasibilities.
 3. Differentiable temperature-relaxed clearing for end-to-end gradient learning.
 """
-from typing import Tuple, List, Optional
+from typing import Tuple, List, Optional, Union, Callable
 import numpy as np
 import pandas as pd
 import torch
@@ -150,6 +150,7 @@ class DABNetV2(nn.Module):
         degradation_aud_mwh: float = 1.0,
         dt_hours: float = DT,
         market_cap_aud: Optional[float] = None,
+        tail_preserving: bool = True,
     ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
         """Forward pass generating compliant 10+10 band AEMO BDU curves grounded by marginal value.
 
@@ -194,17 +195,21 @@ class DABNetV2(nn.Module):
         # Active arbitrage volume is weighted by alpha / (1 - alpha); residual physical headroom
         # is parked in the extreme tail bands (e_1 at market floor, e_10 at scarcity ceiling)
         # to preserve 100% closed-loop contingency insurance without forfeiting tail optionality.
-        alpha = torch.sigmoid(self.mode_gate(h2))  # [B, 1]
-        c_weights = F.softmax(self.c_vol_head(h2), dim=-1)
-        d_weights = F.softmax(self.d_vol_head(h2), dim=-1)
+        if tail_preserving:
+            alpha = torch.sigmoid(self.mode_gate(h2))  # [B, 1]
+            c_weights = F.softmax(self.c_vol_head(h2), dim=-1)
+            d_weights = F.softmax(self.d_vol_head(h2), dim=-1)
 
-        e_first = torch.zeros_like(c_weights)
-        e_first[:, 0] = 1.0
-        e_last = torch.zeros_like(d_weights)
-        e_last[:, -1] = 1.0
+            e_first = torch.zeros_like(c_weights)
+            e_first[:, 0] = 1.0
+            e_last = torch.zeros_like(d_weights)
+            e_last[:, -1] = 1.0
 
-        w_c_full = alpha * c_weights + (1.0 - alpha) * e_first
-        w_d_full = (1.0 - alpha) * d_weights + alpha * e_last
+            w_c_full = alpha * c_weights + (1.0 - alpha) * e_first
+            w_d_full = (1.0 - alpha) * d_weights + alpha * e_last
+        else:
+            w_c_full = F.softmax(self.c_vol_head(h2), dim=-1)
+            w_d_full = F.softmax(self.d_vol_head(h2), dim=-1)
 
         Q_c = w_c_full * avail_c
         Q_d = w_d_full * avail_d
@@ -260,6 +265,7 @@ class DABNetV2(nn.Module):
         degradation_aud_mwh: float = 1.0,
         dt_hours: float = DT,
         market_cap_aud: Optional[float] = None,
+        tail_preserving: bool = True,
     ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
         """Actor forward pass conditioned on an explicit or static hurdle lambda."""
         cap = market_cap_aud if market_cap_aud is not None else self.market_cap_aud
@@ -285,17 +291,21 @@ class DABNetV2(nn.Module):
             battery_power_mw,
         )
 
-        alpha = torch.sigmoid(self.mode_gate(h2))
-        c_weights = F.softmax(self.c_vol_head(h2), dim=-1)
-        d_weights = F.softmax(self.d_vol_head(h2), dim=-1)
+        if tail_preserving:
+            alpha = torch.sigmoid(self.mode_gate(h2))
+            c_weights = F.softmax(self.c_vol_head(h2), dim=-1)
+            d_weights = F.softmax(self.d_vol_head(h2), dim=-1)
 
-        e_first = torch.zeros_like(c_weights)
-        e_first[:, 0] = 1.0
-        e_last = torch.zeros_like(d_weights)
-        e_last[:, -1] = 1.0
+            e_first = torch.zeros_like(c_weights)
+            e_first[:, 0] = 1.0
+            e_last = torch.zeros_like(d_weights)
+            e_last[:, -1] = 1.0
 
-        w_c_full = alpha * c_weights + (1.0 - alpha) * e_first
-        w_d_full = (1.0 - alpha) * d_weights + alpha * e_last
+            w_c_full = alpha * c_weights + (1.0 - alpha) * e_first
+            w_d_full = (1.0 - alpha) * d_weights + alpha * e_last
+        else:
+            w_c_full = F.softmax(self.c_vol_head(h2), dim=-1)
+            w_d_full = F.softmax(self.d_vol_head(h2), dim=-1)
 
         Q_c = w_c_full * avail_c
         Q_d = w_d_full * avail_d
@@ -358,7 +368,8 @@ class DABNetV2(nn.Module):
         current_energy_mwh: float,
         battery: Battery,
         market_cap_aud: Optional[float] = None,
-        lambda_override: Optional[float] = None,
+        lambda_override: Optional[Union[float, Callable[[float], float]]] = None,
+        tail_preserving: bool = True,
         device: torch.device = torch.device("cpu"),
     ) -> BDUBid:
         """Export exact AEMO-compliant BDUBid dataclass for certified non-clipped execution."""
@@ -369,7 +380,11 @@ class DABNetV2(nn.Module):
             e_t = torch.tensor([current_energy_mwh], dtype=torch.float32, device=device)
 
             if lambda_override is not None:
-                lam_t = torch.tensor([lambda_override], dtype=torch.float32, device=device)
+                if callable(lambda_override):
+                    lam_scalar = float(lambda_override(current_energy_mwh))
+                else:
+                    lam_scalar = float(lambda_override)
+                lam_t = torch.tensor([lam_scalar], dtype=torch.float32, device=device)
                 Q_c, P_c, Q_d, P_d = self.forward_actor_only(
                     obs_t,
                     e_t,
@@ -381,6 +396,7 @@ class DABNetV2(nn.Module):
                     degradation_aud_mwh=battery.degradation_aud_mwh,
                     dt_hours=DT,
                     market_cap_aud=cap,
+                    tail_preserving=tail_preserving,
                 )
             else:
                 Q_c, P_c, Q_d, P_d, _, _ = self.forward(
@@ -393,6 +409,7 @@ class DABNetV2(nn.Module):
                     degradation_aud_mwh=battery.degradation_aud_mwh,
                     dt_hours=DT,
                     market_cap_aud=cap,
+                    tail_preserving=tail_preserving,
                 )
 
             q_c = Q_c.squeeze(0).cpu().numpy().astype(np.float64)

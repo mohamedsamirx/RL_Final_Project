@@ -226,3 +226,25 @@ def test_dab_net_v2_transition_fidelity(battery):
     assert mean_err_c < 0.05, f"Mean error in charge clearing at tau=1 must be < 0.05 MW, got {mean_err_c}"
     assert mean_err_d < 0.05, f"Mean error in discharge clearing at tau=1 must be < 0.05 MW, got {mean_err_d}"
 
+
+
+def test_dab_net_v2_tail_preserving_and_lambda_override(battery):
+    """Verify that export_bdu_bid supports tail_preserving toggle and callable lambda_override."""
+    model = DABNetV2(obs_dim=10, hidden_dim=64, num_bands=10)
+    obs = np.random.randn(10).astype(np.float32)
+
+    # 1. Test tail_preserving=False (Standard Simplex)
+    bid_std = model.export_bdu_bid(obs, 10.0, battery, tail_preserving=False)
+    assert len(bid_std.consumption_bands) <= 10
+    assert len(bid_std.generation_bands) <= 10
+
+    # 2. Test callable lambda_override (Rule-Based SOC Hurdle)
+    hurdle_fn = lambda E: 300.0 + 1700.0 * (1.0 - E / battery.capacity_mwh) ** 2
+    bid_rule = model.export_bdu_bid(obs, 10.0, battery, lambda_override=hurdle_fn)
+    assert len(bid_rule.consumption_bands) <= 10
+    assert len(bid_rule.generation_bands) <= 10
+
+    # 3. Test float lambda_override (Static $60 hurdle)
+    bid_static = model.export_bdu_bid(obs, 10.0, battery, lambda_override=60.0)
+    assert len(bid_static.consumption_bands) <= 10
+    assert len(bid_static.generation_bands) <= 10
