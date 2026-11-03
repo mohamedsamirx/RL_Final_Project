@@ -47,7 +47,7 @@ from solar_bidding.fcas import execute_joint
 from solar_bidding.bdu_bidding import clear_bdu_bid, BDUBid, BDUBand, MARKET_CAP_2025_AUD
 from solar_bidding.dab_net import DABNet, extract_causal_features, get_market_cap_for_timestamp
 from solar_bidding.dab_net_v2 import DABNetV2
-from solar_bidding.scenario_lp import build_scenario_lp_bid
+from solar_bidding.scenario_lp import build_scenario_lp_bid, build_critic_scenario_lp_bid
 
 OUT_DIR = ROOT / "reports/v12_ablation_study"
 
@@ -600,11 +600,25 @@ def run_v12_study():
                 res_v1 = evaluate_policy_generic("Chronological DAB-Net V1", make_v1_fn(m_v1), frame, start_idx, 2016, battery, reg_name, seed=s)
                 all_rows.append(res_v1)
 
+            # Scenario Mean-CVaR LP + Concave Critic (Hybrid OR + RL)
+            res_critic_lp = evaluate_policy_generic(
+                "Scenario Mean-CVaR LP + Concave Critic",
+                lambda f, t, e, b, cap: build_critic_scenario_lp_bid(f, t, e, b, cap, m_full.critic, device),
+                frame,
+                start_idx,
+                2016,
+                battery,
+                reg_name,
+                seed=s,
+            )
+            all_rows.append(res_critic_lp)
+
             print(
                 f"Seed {s:3d} | {reg_name:30s} | "
                 f"V2 Full: AUD {res_full['Net_Value_AUD']:10,.2f} (Inc: {res_full['Incremental_Value_AUD']:8,.2f}, CapEff: {res_full['Incremental_Capital_Efficiency_AUD_MWh']:5.1f}) | "
                 f"No-CVaR: {res_nocvar['Net_Value_AUD']:10,.2f} | "
-                f"No-Critic: {res_nocritic['Net_Value_AUD']:10,.2f}",
+                f"No-Critic: {res_nocritic['Net_Value_AUD']:10,.2f} | "
+                f"Critic-LP: {res_critic_lp['Net_Value_AUD']:10,.2f}",
                 flush=True,
             )
 

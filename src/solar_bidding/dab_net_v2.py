@@ -190,13 +190,24 @@ class DABNetV2(nn.Module):
             battery_power_mw,
         )
 
-        # 4. Feasible Volume Allocation Head
+        # 4. Feasible Tail-Preserving Simplex Volume Allocation Head
+        # Active arbitrage volume is weighted by alpha / (1 - alpha); residual physical headroom
+        # is parked in the extreme tail bands (e_1 at market floor, e_10 at scarcity ceiling)
+        # to preserve 100% closed-loop contingency insurance without forfeiting tail optionality.
         alpha = torch.sigmoid(self.mode_gate(h2))  # [B, 1]
         c_weights = F.softmax(self.c_vol_head(h2), dim=-1)
         d_weights = F.softmax(self.d_vol_head(h2), dim=-1)
 
-        Q_c = c_weights * (avail_c * alpha)
-        Q_d = d_weights * (avail_d * (1.0 - alpha))
+        e_first = torch.zeros_like(c_weights)
+        e_first[:, 0] = 1.0
+        e_last = torch.zeros_like(d_weights)
+        e_last[:, -1] = 1.0
+
+        w_c_full = alpha * c_weights + (1.0 - alpha) * e_first
+        w_d_full = (1.0 - alpha) * d_weights + alpha * e_last
+
+        Q_c = w_c_full * avail_c
+        Q_d = w_d_full * avail_d
 
         # 5. Economic Arbitrage Grounding: Buy & Sell Boundaries
         # Base discharge hurdle: (1 / eta_d) * lambda + wear + spread_markup
@@ -215,17 +226,20 @@ class DABNetV2(nn.Module):
         p_buy_base = torch.min(p_buy_base, p_sell_base - 1.0)
 
         # 6. Monotonic BDU Curve Construction via Geometric & Log-Spaced Fanning
-        # Consumption prices: span from p_buy_base down by c_span
+        # Consumption prices: span from p_buy_base down by c_span, with Band 1 anchored at deep floor (-450 AUD/MWh)
         c_span_raw = torch.clamp(c_span_mult * 50.0 + 100.0, min=10.0)
         c_span = torch.minimum(c_span_raw, p_buy_base - self.market_floor_aud)
         c_inc_w = F.softmax(self.c_inc_head(h2), dim=-1)  # [B, num_bands - 1]
         cum_w_c = torch.cat([torch.zeros_like(c_inc_w[:, :1]), torch.cumsum(c_inc_w, dim=-1)], dim=-1)  # [B, num_bands], 0.0 to 1.0
-        P_c = p_buy_base - (1.0 - cum_w_c) * c_span
+        P_c_raw = p_buy_base - (1.0 - cum_w_c) * c_span
+        p_c1_floor = torch.minimum(P_c_raw[:, 0:1], torch.full_like(P_c_raw[:, 0:1], -450.0))
+        P_c = torch.cat([p_c1_floor, P_c_raw[:, 1:]], dim=-1)
 
-        # Generation prices: geometric / log-spaced fanning from p_sell_base up to market cap
+        # Generation prices: geometric / log-spaced fanning from p_sell_base up to scarcity ceiling (3500 AUD/MWh)
         d_inc_w = F.softmax(self.d_inc_head(h2), dim=-1)  # [B, num_bands - 1]
         cum_w_d = torch.cat([torch.zeros_like(d_inc_w[:, :1]), torch.cumsum(d_inc_w, dim=-1)], dim=-1)  # [B, num_bands], 0.0 to 1.0
-        d_ratio = torch.clamp(cap / p_sell_base, min=1.001)
+        scarcity_cap = min(cap, 3500.0)
+        d_ratio = torch.clamp(scarcity_cap / p_sell_base, min=1.001)
         P_d = p_sell_base * torch.exp(cum_w_d * torch.log(d_ratio))
 
         # Final safety bounds clamping
@@ -275,8 +289,16 @@ class DABNetV2(nn.Module):
         c_weights = F.softmax(self.c_vol_head(h2), dim=-1)
         d_weights = F.softmax(self.d_vol_head(h2), dim=-1)
 
-        Q_c = c_weights * (avail_c * alpha)
-        Q_d = d_weights * (avail_d * (1.0 - alpha))
+        e_first = torch.zeros_like(c_weights)
+        e_first[:, 0] = 1.0
+        e_last = torch.zeros_like(d_weights)
+        e_last[:, -1] = 1.0
+
+        w_c_full = alpha * c_weights + (1.0 - alpha) * e_first
+        w_d_full = (1.0 - alpha) * d_weights + alpha * e_last
+
+        Q_c = w_c_full * avail_c
+        Q_d = w_d_full * avail_d
 
         offsets = F.softplus(self.spread_head(h2))
         spread_markup = offsets[:, 0:1] * 20.0
@@ -294,11 +316,14 @@ class DABNetV2(nn.Module):
         c_span = torch.minimum(c_span_raw, p_buy_base - self.market_floor_aud)
         c_inc_w = F.softmax(self.c_inc_head(h2), dim=-1)
         cum_w_c = torch.cat([torch.zeros_like(c_inc_w[:, :1]), torch.cumsum(c_inc_w, dim=-1)], dim=-1)
-        P_c = p_buy_base - (1.0 - cum_w_c) * c_span
+        P_c_raw = p_buy_base - (1.0 - cum_w_c) * c_span
+        p_c1_floor = torch.minimum(P_c_raw[:, 0:1], torch.full_like(P_c_raw[:, 0:1], -450.0))
+        P_c = torch.cat([p_c1_floor, P_c_raw[:, 1:]], dim=-1)
 
         d_inc_w = F.softmax(self.d_inc_head(h2), dim=-1)
         cum_w_d = torch.cat([torch.zeros_like(d_inc_w[:, :1]), torch.cumsum(d_inc_w, dim=-1)], dim=-1)
-        d_ratio = torch.clamp(cap / p_sell_base, min=1.001)
+        scarcity_cap = min(cap, 3500.0)
+        d_ratio = torch.clamp(scarcity_cap / p_sell_base, min=1.001)
         P_d = p_sell_base * torch.exp(cum_w_d * torch.log(d_ratio))
 
         P_c = torch.clamp(P_c, self.market_floor_aud, cap)
@@ -370,10 +395,21 @@ class DABNetV2(nn.Module):
                     market_cap_aud=cap,
                 )
 
-            q_c = Q_c.squeeze(0).cpu().numpy()
-            p_c = P_c.squeeze(0).cpu().numpy()
-            q_d = Q_d.squeeze(0).cpu().numpy()
-            p_d = P_d.squeeze(0).cpu().numpy()
+            q_c = Q_c.squeeze(0).cpu().numpy().astype(np.float64)
+            p_c = P_c.squeeze(0).cpu().numpy().astype(np.float64)
+            q_d = Q_d.squeeze(0).cpu().numpy().astype(np.float64)
+            p_d = P_d.squeeze(0).cpu().numpy().astype(np.float64)
+
+        avail_c = min(battery.power_mw, max(0.0, (battery.capacity_mwh - current_energy_mwh) / (battery.eta_charge * DT)))
+        avail_d = min(battery.power_mw, max(0.0, current_energy_mwh * battery.eta_discharge / DT))
+
+        # Eliminate float32 -> float64 upward rounding overshoot at 100% simplex boundary
+        sum_c = float(np.sum(q_c))
+        if sum_c > avail_c and sum_c > 1e-12:
+            q_c = q_c * (avail_c / sum_c)
+        sum_d = float(np.sum(q_d))
+        if sum_d > avail_d and sum_d > 1e-12:
+            q_d = q_d * (avail_d / sum_d)
 
         c_bands = [
             BDUBand(band_id=i + 1, mw=float(q), price_aud_mwh=float(p))
@@ -387,9 +423,6 @@ class DABNetV2(nn.Module):
         ]
 
         bid = BDUBid(consumption_bands=c_bands, generation_bands=d_bands)
-
-        avail_c = min(battery.power_mw, (battery.capacity_mwh - current_energy_mwh) / (battery.eta_charge * DT))
-        avail_d = min(battery.power_mw, current_energy_mwh * battery.eta_discharge / DT)
         bid.validate(avail_c, avail_d, market_cap_aud=cap)
 
         return bid

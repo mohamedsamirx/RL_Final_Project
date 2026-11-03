@@ -82,9 +82,9 @@ def test_dab_net_v2_invariants_and_shape(battery):
         tot_c = float(torch.sum(Q_c[b_idx]).detach())
         tot_d = float(torch.sum(Q_d[b_idx]).detach())
 
-        # Physical headroom
-        assert tot_c <= avail_c + 1e-5
-        assert tot_d <= avail_d + 1e-5
+        # Physical headroom conservation (Tail-Preserving Simplex Allocation)
+        assert abs(tot_c - avail_c) <= 1e-4
+        assert abs(tot_d - avail_d) <= 1e-4
 
         p_c_arr = P_c[b_idx].detach().numpy()
         p_d_arr = P_d[b_idx].detach().numpy()
@@ -96,10 +96,11 @@ def test_dab_net_v2_invariants_and_shape(battery):
         # Cross-direction convexity
         assert np.max(p_c_arr) <= np.min(p_d_arr) + 1e-5
 
-        # Bounds & Geometric Fanning Termination Invariants
+        # Bounds & Scarcity Reservation Ceiling Invariants
         assert np.min(p_c_arr) >= MARKET_FLOOR_AUD - 1e-4
+        assert p_c_arr[0] <= -450.0 + 1e-4, f"Band 1 consumption must anchor at <= -450 AUD/MWh, got {p_c_arr[0]}"
         assert np.max(p_d_arr) <= MARKET_CAP_2025_AUD + 1e-4
-        assert abs(p_d_arr[-1] - MARKET_CAP_2025_AUD) <= 0.05, f"Top generation band must reach market cap, got {p_d_arr[-1]}"
+        assert abs(p_d_arr[-1] - 3500.0) <= 0.05, f"Top generation band must reach scarcity ceiling 3500.0, got {p_d_arr[-1]}"
         # Band 1 starts at base opportunity hurdle, not pushed to $2000+ by linear spacing
         assert p_d_arr[0] < 1500.0
         if e >= 10.0:
