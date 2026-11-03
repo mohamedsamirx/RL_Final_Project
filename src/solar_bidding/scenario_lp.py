@@ -1,0 +1,192 @@
+"""Scenario-Based Mean-CVaR Linear Program for Battery Bidding.
+
+Implementation of the exact linear programming reformulation for price-taker
+energy storage bidding under price uncertainty from:
+Vincent Yinjun-Wang and Madeleine Udell (2026),
+"Battery Bidding under Price Uncertainty in Wholesale Electricity Markets",
+arXiv:2606.14050.
+
+Methodology:
+- Given candidate generation price bands {p_{d,b}} and consumption price bands {p_{c,b}}.
+- Scenarios {pi^{(s)}} drawn from trailing historical price distribution.
+- Decision variables: incremental offered capacities q_{d,b} >= 0 and q_{c,b} >= 0.
+- Cleared volumes per scenario are linear in q:
+    x^{(s)} = sum_{b: p_{d,b} <= pi^{(s)}} q_{d,b}
+    y^{(s)} = sum_{b: p_{c,b} >= pi^{(s)}} q_{c,b}
+- Scenario net revenue:
+    Rev^{(s)} = (pi^{(s)} - c_wear) * x^{(s)} * DT - (pi^{(s)} + c_wear) * y^{(s)} * DT
+                + lambda_term * (E - x^{(s)}*DT/eta_d + y^{(s)}*DT*eta_c)
+- Objective: Maximize Mean - beta_cvar * CVaR_{alpha}(Loss)
+  Reformulated via Rockafellar-Uryasev (2000) into an exact linear program (LP)
+  solved via HiGHS.
+"""
+from typing import List, Tuple, Optional
+import numpy as np
+import pandas as pd
+from scipy.optimize import linprog
+
+from solar_bidding.model import Battery, DT
+from solar_bidding.bdu_bidding import BDUBid, BDUBand, MARKET_FLOOR_AUD, MARKET_CAP_2025_AUD
+
+
+def build_scenario_lp_bid(
+    frame: pd.DataFrame,
+    t: int,
+    energy: float,
+    battery: Battery,
+    market_cap_aud: float = MARKET_CAP_2025_AUD,
+    beta_cvar: float = 0.05,
+    alpha_quantile: float = 0.20,
+    num_scenarios: int = 48,
+    terminal_val_aud_mwh: float = 60.0,
+) -> BDUBid:
+    """Construct an optimal BDUBid by solving the Yinjun-Wang & Udell (2026) Scenario Mean-CVaR LP.
+    
+    Parameters:
+    - frame: Market historical frame containing 'RRP'
+    - t: Current interval index (causally trailing data only)
+    - energy: Current state of charge in MWh
+    - battery: Battery specification dataclass
+    - market_cap_aud: Upper market price cap for interval timestamp
+    - beta_cvar: Weight on CVaR risk penalty
+    - alpha_quantile: Risk tail percentile (e.g. 0.20 for worst quintile)
+    - num_scenarios: Number of trailing scenario draws
+    - terminal_val_aud_mwh: Valuation of residual stored energy
+    """
+    # 1. Physical headroom limits for this interval
+    avail_c = min(battery.power_mw, (battery.capacity_mwh - energy) / (battery.eta_charge * DT))
+    avail_d = min(battery.power_mw, energy * battery.eta_discharge / DT)
+
+    # Fast exit if no headroom
+    if avail_c <= 1e-4 and avail_d <= 1e-4:
+        return BDUBid(consumption_bands=[], generation_bands=[])
+
+    # 2. Extract trailing price scenarios (strict causality: up to t - 1)
+    hist_len = min(t, 288)  # trailing 24 hours
+    if hist_len >= 12:
+        trailing = frame.RRP.iloc[max(0, t - hist_len) : t].to_numpy(dtype=np.float64)
+        if len(trailing) > num_scenarios:
+            # Deterministic strided subsample covering the full trailing distribution
+            indices = np.linspace(0, len(trailing) - 1, num_scenarios, dtype=int)
+            scenarios = trailing[indices]
+        else:
+            scenarios = trailing
+    else:
+        # Default scenario distribution if history is too short
+        scenarios = np.array([-50.0, 0.0, 30.0, 50.0, 100.0, 300.0, 1000.0, 5000.0], dtype=np.float64)
+
+    S = len(scenarios)
+
+    # 3. Fixed candidate price grids ensuring cross-direction convexity (max P_c < min P_d)
+    # Consumption bands: negative absorption up to low grid charging
+    p_c_grid = np.array([-100.0, 0.0, 25.0, 45.0], dtype=np.float64)
+    # Generation bands: peak commercial up to market cap
+    p_d_grid = np.array([85.0, 150.0, 350.0, 1500.0, market_cap_aud], dtype=np.float64)
+
+    B_c = len(p_c_grid)
+    B_d = len(p_d_grid)
+
+    # 4. Scenario revenue matrix coefficients
+    # Rev^(s) = sum_b C_d[s, b] * q_d[b] + sum_b C_c[s, b] * q_c[b]
+    C_d = np.zeros((S, B_d), dtype=np.float64)
+    C_c = np.zeros((S, B_c), dtype=np.float64)
+
+    c_wear = battery.degradation_aud_mwh
+    eta_c = battery.eta_charge
+    eta_d = battery.eta_discharge
+
+    for s in range(S):
+        pi = scenarios[s]
+        for b in range(B_d):
+            if pi >= p_d_grid[b]:
+                # Net arbitrage cash minus wear minus lost terminal inventory
+                C_d[s, b] = (pi - c_wear - terminal_val_aud_mwh / eta_d) * DT
+        for b in range(B_c):
+            if pi <= p_c_grid[b]:
+                # Absorption payment/cost minus wear plus gained terminal inventory
+                C_c[s, b] = (-pi - c_wear + terminal_val_aud_mwh * eta_c) * DT
+
+    # 5. Formulate standard LP: min c_obj^T z
+    # Variables z: [q_d (B_d), q_c (B_c), zeta (1), u_1 ... u_S (S)]
+    n_vars = B_d + B_c + 1 + S
+    c_obj = np.zeros(n_vars, dtype=np.float64)
+
+    # Expected revenue contribution: -1/S sum_s Rev^(s)
+    c_obj[:B_d] = -np.mean(C_d, axis=0)
+    c_obj[B_d : B_d + B_c] = -np.mean(C_c, axis=0)
+
+    # CVaR contribution: beta_cvar * [ zeta + 1/((1 - alpha)*S) sum_s u_s ]
+    c_obj[B_d + B_c] = beta_cvar
+    c_obj[B_d + B_c + 1 :] = beta_cvar / ((1.0 - alpha_quantile) * S)
+
+    # Constraints:
+    # A_ub * z <= b_ub
+    A_ub = []
+    b_ub = []
+
+    # Constraint 1: Tail loss slack u_s >= -Rev^(s) - zeta  ==>  -Rev^(s) - zeta - u_s <= 0
+    for s in range(S):
+        row = np.zeros(n_vars, dtype=np.float64)
+        row[:B_d] = -C_d[s]
+        row[B_d : B_d + B_c] = -C_c[s]
+        row[B_d + B_c] = -1.0       # -zeta
+        row[B_d + B_c + 1 + s] = -1.0 # -u_s
+        A_ub.append(row)
+        b_ub.append(0.0)
+
+    # Constraint 2: Total discharge <= avail_d
+    row_d = np.zeros(n_vars, dtype=np.float64)
+    row_d[:B_d] = 1.0
+    A_ub.append(row_d)
+    b_ub.append(avail_d)
+
+    # Constraint 3: Total charge <= avail_c
+    row_c = np.zeros(n_vars, dtype=np.float64)
+    row_c[B_d : B_d + B_c] = 1.0
+    A_ub.append(row_c)
+    b_ub.append(avail_c)
+
+    bounds = (
+        [(0.0, avail_d)] * B_d +
+        [(0.0, avail_c)] * B_c +
+        [(None, None)] +          # zeta (unbounded real)
+        [(0.0, None)] * S         # u_s >= 0
+    )
+
+    res = linprog(
+        c_obj,
+        A_ub=np.array(A_ub, dtype=np.float64),
+        b_ub=np.array(b_ub, dtype=np.float64),
+        bounds=bounds,
+        method="highs",
+    )
+
+    c_bands = []
+    d_bands = []
+
+    if res.success:
+        q_d_opt = np.maximum(0.0, res.x[:B_d])
+        q_c_opt = np.maximum(0.0, res.x[B_d : B_d + B_c])
+
+        # Formulate BDUBand objects for non-zero allocations
+        band_id = 1
+        for b in range(B_c):
+            if q_c_opt[b] > 1e-4:
+                c_bands.append(BDUBand(band_id, float(q_c_opt[b]), float(p_c_grid[b])))
+                band_id += 1
+
+        band_id = 1
+        for b in range(B_d):
+            if q_d_opt[b] > 1e-4:
+                d_bands.append(BDUBand(band_id, float(q_d_opt[b]), float(p_d_grid[b])))
+                band_id += 1
+    else:
+        # Fallback to conservative threshold if solver encounters issues
+        if avail_d > 1e-4:
+            d_bands.append(BDUBand(1, avail_d, 300.0))
+        if avail_c > 1e-4:
+            c_bands.append(BDUBand(1, avail_c, 30.0))
+
+    bid = BDUBid(consumption_bands=c_bands, generation_bands=d_bands)
+    bid.validate(avail_c, avail_d, market_cap_aud=market_cap_aud)
+    return bid

@@ -10,7 +10,8 @@ Evaluates 7 competing bidding mechanisms across all 3 Australian NEM regimes:
 3. Fixed $2,000/MWh Sell Threshold
 4. Dynamic SOC-dependent Hurdle (Hurdle = 200 + 800 * (1 - SoC))
 5. Simple 2-Band BDU (Arbitrage + Super-Peak tiers)
-6. Stochastic LP Bidding (Yinjun-Wang & Udell 2026 Quantile-Risk Approximation)
+6. Trailing-Quantile Bidding Heuristic (Approx. Wang & Udell 2026)
+7. Scenario Mean-CVaR LP (Wang & Udell 2026 Exact Linear Program)
 7. DAB-Net (Differentiable Adaptive BDU Network)
 
 All policies export validated AEMO BDUBid dataclasses and clear through
@@ -35,6 +36,7 @@ from solar_bidding.bdu_bidding import (
     MARKET_CAP_2026_AUD,
 )
 from solar_bidding.dab_net import DABNet, extract_causal_features, get_market_cap_for_timestamp
+from solar_bidding.scenario_lp import build_scenario_lp_bid
 
 OUT_DIR = ROOT / "reports/v10_falsification"
 
@@ -107,14 +109,14 @@ def build_two_band_bid(
     return bid
 
 
-def build_stochastic_lp_bid(
+def build_trailing_quantile_heuristic_bid(
     frame: pd.DataFrame,
     t: int,
     energy: float,
     battery: Battery,
     market_cap_aud: float = MARKET_CAP_2025_AUD,
 ) -> BDUBid:
-    """Stochastic LP Bidding (Yinjun-Wang & Udell 2026 Quantile-Risk Approximation).
+    """Trailing-Quantile Bidding Heuristic (Approx. Wang & Udell 2026).
     
     Partitions empirical distribution of trailing prices into progressive risk bands:
     - Generation: 30% at q75, 40% at q90, 30% at q99.
@@ -252,6 +254,9 @@ def evaluate_policy(
         spike_capture_pct = 0.0
 
     capital_efficiency = net_val / max(0.1, throughput_mwh)
+    passive_solar_aud = float((df_res.price * np.minimum(df_res.solar_mw, battery.connection_mw) * DT).sum())
+    incremental_value_aud = net_val - passive_solar_aud
+    incremental_cap_eff = incremental_value_aud / max(0.1, throughput_mwh)
 
     return dict(
         Regime=regime_name,
@@ -259,11 +264,14 @@ def evaluate_policy(
         Net_Value_AUD=net_val,
         Cash_AUD=cash,
         Inventory_Mark_AUD=mark,
+        Passive_Solar_AUD=passive_solar_aud,
+        Incremental_Value_AUD=incremental_value_aud,
         Total_Curtail_MWh=curtailed,
         Full_Cycles=efc,
         Wear_Cost_AUD=wear,
         Throughput_MWh=throughput_mwh,
         Capital_Efficiency_AUD_MWh=capital_efficiency,
+        Incremental_Capital_Efficiency_AUD_MWh=incremental_cap_eff,
         Spike_Discharge_MWh=spike_dis,
         Spike_Capture_Pct=spike_capture_pct,
         Infeasibility_Count=infeasibility_count,
@@ -306,7 +314,8 @@ def run_benchmark():
         ("Fixed $2000 Sell Threshold", lambda f, t, e, b, cap: build_fixed_threshold_bid(e, b, 2000.0, 30.0, cap)),
         ("SOC-Dependent Hurdle", lambda f, t, e, b, cap: build_soc_hurdle_bid(e, b, 30.0, cap)),
         ("Simple 2-Band BDU", lambda f, t, e, b, cap: build_two_band_bid(e, b, cap)),
-        ("Stochastic LP (Quantile-Risk)", lambda f, t, e, b, cap: build_stochastic_lp_bid(f, t, e, b, cap)),
+        ("Trailing-Quantile Heuristic (Approx. Wang & Udell 2026)", lambda f, t, e, b, cap: build_trailing_quantile_heuristic_bid(f, t, e, b, cap)),
+        ("Scenario Mean-CVaR LP (Wang & Udell 2026)", lambda f, t, e, b, cap: build_scenario_lp_bid(f, t, e, b, cap)),
         ("DAB-Net (Neuro-Symbolic BDU)", dab_net_policy),
     ]
 
