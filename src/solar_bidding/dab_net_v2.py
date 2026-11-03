@@ -109,15 +109,17 @@ class DABNetV2(nn.Module):
     ):
         super().__init__()
         self.obs_dim = obs_dim
+        self.context_dim = obs_dim - 1 if obs_dim > 1 else obs_dim  # Exogenous context excluding SoC
         self.hidden_dim = hidden_dim
         self.num_bands = num_bands
         self.market_floor_aud = market_floor_aud
         self.market_cap_aud = market_cap_aud
 
-        # Intertemporal Value Critic
-        self.critic = ConcaveValueCritic(obs_dim=obs_dim, hidden_dim=hidden_dim, K=4)
+        # Intertemporal Value Critic receives strictly exogenous context (obs[:, 1:])
+        # This guarantees dV/dE == lambda_phi identically without confounding chain-rule derivatives
+        self.critic = ConcaveValueCritic(obs_dim=self.context_dim, hidden_dim=hidden_dim, K=4)
 
-        # Actor Backbone (receives state + shadow price lambda)
+        # Actor Backbone (receives full state: SoC + context + shadow price lambda)
         self.in_proj = nn.Linear(obs_dim + 1, hidden_dim)
         self.fc1 = nn.Linear(hidden_dim, hidden_dim)
         self.fc2 = nn.Linear(hidden_dim, hidden_dim)
@@ -165,7 +167,9 @@ class DABNetV2(nn.Module):
         current_energy_mwh = current_energy_mwh.view(-1, 1)
 
         # 1. Critic evaluation: get continuation value and marginal opportunity cost lambda
-        V, lambda_val = self.critic(obs, current_energy_mwh)
+        # Strip obs[:, 0] (SoC) so dV/dE == lambda_val strictly by chain rule
+        context_obs = obs[:, 1:] if obs.shape[-1] == self.obs_dim else obs
+        V, lambda_val = self.critic(context_obs, current_energy_mwh)
         lambda_norm = lambda_val / PRICE_NORM
 
         # 2. Actor Feature Backbone
@@ -230,6 +234,78 @@ class DABNetV2(nn.Module):
 
         return Q_c, P_c, Q_d, P_d, V, lambda_val
 
+    def forward_actor_only(
+        self,
+        obs: torch.Tensor,
+        current_energy_mwh: torch.Tensor,
+        lambda_val: torch.Tensor,
+        battery_power_mw: float = 10.0,
+        battery_capacity_mwh: float = 20.0,
+        eta_charge: float = 0.95,
+        eta_discharge: float = 0.95,
+        degradation_aud_mwh: float = 1.0,
+        dt_hours: float = DT,
+        market_cap_aud: Optional[float] = None,
+    ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
+        """Actor forward pass conditioned on an explicit or static hurdle lambda."""
+        cap = market_cap_aud if market_cap_aud is not None else self.market_cap_aud
+        if obs.ndim == 1:
+            obs = obs.unsqueeze(0)
+        current_energy_mwh = current_energy_mwh.view(-1, 1)
+        lambda_val = lambda_val.view(-1, 1)
+        lambda_norm = lambda_val / PRICE_NORM
+
+        actor_in = torch.cat([obs, lambda_norm], dim=-1)
+        h0 = F.silu(self.in_proj(actor_in))
+        h1 = F.silu(self.fc1(self.norm1(h0))) + h0
+        h2 = F.silu(self.fc2(self.norm2(h1))) + h1
+
+        avail_c = torch.clamp(
+            (battery_capacity_mwh - current_energy_mwh) / (eta_charge * dt_hours),
+            0.0,
+            battery_power_mw,
+        )
+        avail_d = torch.clamp(
+            (current_energy_mwh * eta_discharge) / dt_hours,
+            0.0,
+            battery_power_mw,
+        )
+
+        alpha = torch.sigmoid(self.mode_gate(h2))
+        c_weights = F.softmax(self.c_vol_head(h2), dim=-1)
+        d_weights = F.softmax(self.d_vol_head(h2), dim=-1)
+
+        Q_c = c_weights * (avail_c * alpha)
+        Q_d = d_weights * (avail_d * (1.0 - alpha))
+
+        offsets = F.softplus(self.spread_head(h2))
+        spread_markup = offsets[:, 0:1] * 20.0
+        charge_discount = offsets[:, 1:2] * 20.0
+        c_span_mult = offsets[:, 2:3]
+
+        p_sell_base = (lambda_val / eta_discharge) + degradation_aud_mwh + spread_markup
+        p_buy_base = (lambda_val * eta_charge) - degradation_aud_mwh - charge_discount
+
+        p_sell_base = torch.clamp(p_sell_base, min=10.0, max=cap - 50.0)
+        p_buy_base = torch.clamp(p_buy_base, min=self.market_floor_aud + 10.0)
+        p_buy_base = torch.min(p_buy_base, p_sell_base - 1.0)
+
+        c_span_raw = torch.clamp(c_span_mult * 50.0 + 100.0, min=10.0)
+        c_span = torch.minimum(c_span_raw, p_buy_base - self.market_floor_aud)
+        c_inc_w = F.softmax(self.c_inc_head(h2), dim=-1)
+        cum_w_c = torch.cat([torch.zeros_like(c_inc_w[:, :1]), torch.cumsum(c_inc_w, dim=-1)], dim=-1)
+        P_c = p_buy_base - (1.0 - cum_w_c) * c_span
+
+        d_inc_w = F.softmax(self.d_inc_head(h2), dim=-1)
+        cum_w_d = torch.cat([torch.zeros_like(d_inc_w[:, :1]), torch.cumsum(d_inc_w, dim=-1)], dim=-1)
+        d_ratio = torch.clamp(cap / p_sell_base, min=1.001)
+        P_d = p_sell_base * torch.exp(cum_w_d * torch.log(d_ratio))
+
+        P_c = torch.clamp(P_c, self.market_floor_aud, cap)
+        P_d = torch.clamp(P_d, self.market_floor_aud, cap)
+
+        return Q_c, P_c, Q_d, P_d
+
     def differentiable_clear(
         self,
         Q_c: torch.Tensor,
@@ -257,6 +333,7 @@ class DABNetV2(nn.Module):
         current_energy_mwh: float,
         battery: Battery,
         market_cap_aud: Optional[float] = None,
+        lambda_override: Optional[float] = None,
         device: torch.device = torch.device("cpu"),
     ) -> BDUBid:
         """Export exact AEMO-compliant BDUBid dataclass for certified non-clipped execution."""
@@ -266,17 +343,32 @@ class DABNetV2(nn.Module):
             obs_t = torch.as_tensor(obs, dtype=torch.float32, device=device).unsqueeze(0)
             e_t = torch.tensor([current_energy_mwh], dtype=torch.float32, device=device)
 
-            Q_c, P_c, Q_d, P_d, _, _ = self.forward(
-                obs_t,
-                e_t,
-                battery_power_mw=battery.power_mw,
-                battery_capacity_mwh=battery.capacity_mwh,
-                eta_charge=battery.eta_charge,
-                eta_discharge=battery.eta_discharge,
-                degradation_aud_mwh=battery.degradation_aud_mwh,
-                dt_hours=DT,
-                market_cap_aud=cap,
-            )
+            if lambda_override is not None:
+                lam_t = torch.tensor([lambda_override], dtype=torch.float32, device=device)
+                Q_c, P_c, Q_d, P_d = self.forward_actor_only(
+                    obs_t,
+                    e_t,
+                    lam_t,
+                    battery_power_mw=battery.power_mw,
+                    battery_capacity_mwh=battery.capacity_mwh,
+                    eta_charge=battery.eta_charge,
+                    eta_discharge=battery.eta_discharge,
+                    degradation_aud_mwh=battery.degradation_aud_mwh,
+                    dt_hours=DT,
+                    market_cap_aud=cap,
+                )
+            else:
+                Q_c, P_c, Q_d, P_d, _, _ = self.forward(
+                    obs_t,
+                    e_t,
+                    battery_power_mw=battery.power_mw,
+                    battery_capacity_mwh=battery.capacity_mwh,
+                    eta_charge=battery.eta_charge,
+                    eta_discharge=battery.eta_discharge,
+                    degradation_aud_mwh=battery.degradation_aud_mwh,
+                    dt_hours=DT,
+                    market_cap_aud=cap,
+                )
 
             q_c = Q_c.squeeze(0).cpu().numpy()
             p_c = P_c.squeeze(0).cpu().numpy()
