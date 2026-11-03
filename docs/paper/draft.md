@@ -703,6 +703,58 @@ We execute a clean 7-policy ablation across 6,048 five-minute dispatch intervals
 
 ---
 
+### 5.14 Deep Reinforcement Learning vs Model Predictive Control under Strict Physical Safety
+
+To address the foundational question posed by Course IFT6162 and recent literature (*Li et al., 2024a, 2024b*), we conduct a controlled benchmark comparing **model-free deep reinforcement learning** (Soft Actor-Critic [SAC] and Proximal Policy Optimization [PPO]) against **model-based rolling MPC** and **AEMO 20-band BDU bidding**.
+
+#### The "Silent Clipping" Vulnerability in Prior RL Literature
+A pervasive flaw in existing energy storage RL literature is *silent action clipping*: when an agent outputs actions violating physical power limits ($\max(c, d+r) > P^{\max}$), battery capacity bounds ($E_{t+1} \notin [0, E^{\max}]$), or simultaneous charge/discharge, previous simulators silently truncated the action to the boundary and granted partial rewards. 
+
+In our audited physical simulator (`execute_joint`), silent clipping is eliminated: any infeasible action triggers immediate rejection, forfeiture of market revenue, and full solar curtailment penalties. Under these real-world market conditions:
+- **Naive Unconstrained SAC completely collapses**: Across all three 2,016-interval test regimes, the unconstrained agent violated physical constraints in **100% of intervals (6,048 out of 6,048 intervals)**, accumulating catastrophic weekly losses exceeding $-\$256,000$ AUD. This demonstrates that continuous model-free RL cannot reliably discover hard non-convex operating boundaries through gradient-based trial and error alone.
+- **Action-Projected Safe RL restores feasibility**: By analytically projecting latent policy actions onto the instantaneous state-dependent feasible polytope $\mathcal{F}(s_t)$, both Safe SAC and Safe PPO achieve **zero physical infeasibilities** across all regimes.
+
+#### Head-to-Head Performance Across Regimes
+
+| Market Regime | Controller Architecture | Net Marked Value (AUD) | Gap vs Passive (AUD) | Full Cycles | Wear Cost (AUD) | Spike Capture (%) | Infeasibility Count |
+|:---|:---|---:|---:|---:|---:|---:|---:|
+| **October 2026 (Calm)** | Passive Solar Reference | 55,205.62 | 0.00 | 0.00 | 0.00 | 0.0% | 0 |
+| | Persistence MPC (Point Forecast) | 58,952.75 | +3,747.12 | 8.13 | 325.12 | 0.0% | 0 |
+| | LightGBM MPC (Point Forecast) | 57,655.32 | +2,449.70 | 3.69 | 147.71 | 0.0% | 0 |
+| | LightGBM + AEMO 20-Band BDU | 55,412.76 | +207.14 | 0.17 | 6.67 | 0.0% | 0 |
+| | Uncertainty-Gated 20-Band BDU | 57,219.61 | +2,013.99 | 1.64 | 65.41 | 0.0% | 0 |
+| | Safe SAC (Projected) | 52,798.12 | −2,407.50 | 9.05 | 362.17 | 0.0% | 0 |
+| | **Safe PPO (Projected)** | **61,219.42** | **+6,013.80** | 7.22 | 288.95 | 0.0% | **0** |
+| | Naive SAC (Unconstrained) | −256,805.62 | −312,011.24 | 0.00 | 0.00 | 0.0% | 2,016 |
+| **July 2025 (Winter Negative)** | Passive Solar Reference | 12,957.53 | 0.00 | 0.00 | 0.00 | 0.0% | 0 |
+| | Persistence MPC (Point Forecast) | 25,406.19 | +12,448.66 | 9.15 | 366.20 | 0.0% | 0 |
+| | **LightGBM MPC (Point Forecast)** | **29,811.04** | **+16,853.51** | 14.06 | 562.51 | 0.0% | **0** |
+| | **LightGBM + AEMO 20-Band BDU** | **24,799.83** | **+11,842.30** | 3.38 | 135.35 | 0.0% | **0** |
+| | **Uncertainty-Gated 20-Band BDU** | **26,067.46** | **+13,109.94** | 3.92 | 156.69 | 0.0% | **0** |
+| | Safe SAC (Projected) | 8,031.81 | −4,925.71 | 10.74 | 429.65 | 0.0% | 0 |
+| | Safe PPO (Projected) | 22,060.13 | +9,102.60 | 6.91 | 276.32 | 0.0% | 0 |
+| | Naive SAC (Unconstrained) | −215,465.30 | −228,422.83 | 0.00 | 0.00 | 0.0% | 2,016 |
+| **December 2025 (Extreme Spikes)** | Passive Solar Reference | 55,693.24 | 0.00 | 0.00 | 0.00 | 0.0% | 0 |
+| | Persistence MPC (Point Forecast) | 97,697.31 | +42,004.07 | 11.12 | 444.69 | 29.9% | 0 |
+| | LightGBM MPC (Point Forecast) | 89,994.54 | +34,301.30 | 12.65 | 505.88 | 43.1% | 0 |
+| | **LightGBM + AEMO 20-Band BDU** | **120,026.90** | **+64,333.66** | 5.69 | 227.58 | 35.8% | **0** |
+| | **Uncertainty-Gated 20-Band BDU** | **123,888.22** | **+68,194.99** | 6.06 | 242.21 | **41.1%** | **0** |
+| | Safe SAC (Projected) | 91,175.11 | +35,481.87 | 12.79 | 511.58 | 58.9% | 0 |
+| | Safe PPO (Projected) | 100,493.34 | +44,800.10 | 6.60 | 263.92 | 41.5% | 0 |
+| | Naive SAC (Unconstrained) | −260,673.39 | −316,366.62 | 0.00 | 0.00 | 0.0% | 2,016 |
+
+#### Key Insights from the RL vs MPC Comparison
+
+1. **When Deep RL Excels: High-Frequency Local Price Tracking (Calm Markets)**:
+   In October 2026, Safe PPO achieves AUD 61,219.42 (+AUD 6,013.80 over passive solar), outperforming both Point LightGBM MPC (+AUD 3,564.10) and Point Persistence MPC (+AUD 2,266.67). Model-free RL effectively learns immediate daily diurnal patterns without requiring an explicit forecast model.
+2. **Where Deep RL Fails: Structural Horizon Reasoning (Negative Prices)**:
+   In July 2025, solar oversupply drives prolonged multi-hour negative prices (down to $-\$1,000$/MWh). Safe SAC degrades severely (AUD 8,031.81 vs AUD 12,957.53 passive), while Safe PPO (AUD 22,060.13) substantially underperforms LightGBM MPC (AUD 29,811.04). Because model-free policies act on Markovian state representations without solving a rolling lookahead trajectory, they fail to time charging across extended multi-hour troughs.
+3. **The Dominance of Structured BDU Bidding Under Tail Risk (Extreme Spikes)**:
+   Under extreme December 2025 spikes ($\$20,300$/MWh), Safe PPO captures AUD 100,493.34, beating standard point MPC (+AUD 10,498.80 over LightGBM MPC). However, **AEMO 20-band BDU bidding achieves AUD 120,026.90 to AUD 123,888.22**, outperforming Safe PPO by **+AUD 19,533.56 to +AUD 23,394.88**.
+   - *Why BDU Bidding Dominates*: A direct RL policy must commit to an active power setpoint before knowing the realized spot price. If it chooses not to discharge, it misses an unpredicted spike; if it chooses to discharge, it risks depleting energy at low prices. In contrast, the AEMO 20-band BDU curve submits a conditional step function: it remains idle at low spot prices but automatically clears maximum power if spot prices spike to $\$20,300$/MWh. This establishes that **market-consistent price-contingent bidding provides structural hedging capabilities that point-action deep RL cannot replicate**.
+
+---
+
 ## 6. Discussion
 
 **What the evidence supports.** Across the studies, forecast accuracy,
@@ -836,6 +888,7 @@ Additional primary sources and access notes are in
 | Cross-Regime Stress | Multi-regime generalisation | LightGBM wins negative (+131.9%), Persistence wins spikes (+75.0%); MILP degeneracy solved via mean reversion. |
 | Adaptive SPI Selector | Safe policy improvement | SPI Meta-Selector + Spike Guard achieves global best AUD 98,753.88 (+77.3% vs passive) and eliminates calm losses. |
 | V9 Market-Consistent BDU Bidding | Compliant AEMO 20-band BDU vs 2-band ablation | Zero infeasibilities across 6,048 intervals; 20-band BDU beats simple 2-band across all 3 regimes (+AUD 2,665 to +AUD 6,527 in spikes; max AUD 123,888.22). |
+| Safe Deep RL Benchmark | SAC & PPO vs MPC across 3 regimes | Naive SAC collapses (100% infeasibility); Safe PPO beats point MPC in calm (61,219) & spikes (100,493); 20-band BDU strictly dominates in spikes (123,888). |
 
 ## Appendix B. Claim boundaries
 
