@@ -5,7 +5,11 @@ import pandas as pd
 
 from solar_bidding.model import Battery
 from solar_bidding.bdu_bidding import clear_bdu_bid, MARKET_CAP_2025_AUD
-from solar_bidding.scenario_lp import build_scenario_lp_bid, build_critic_scenario_lp_bid
+from solar_bidding.scenario_lp import (
+    build_scenario_lp_bid,
+    build_heuristic_scenario_lp_bid,
+    build_critic_scenario_lp_bid,
+)
 from solar_bidding.dab_net_v2 import ConcaveValueCritic
 
 
@@ -82,3 +86,25 @@ def test_critic_scenario_lp_multi_band_diversification(battery):
     assert len(bid.consumption_bands) >= 1
     c_clr, d_clr = clear_bdu_bid(bid, spot_price=4000.0)
     assert d_clr > 0.0
+
+
+def test_heuristic_scenario_lp_bid(battery):
+    """Verify that heuristic SOC-hurdle scenario LP solves and generates compliant bids."""
+    n_intervals = 300
+    prices = np.random.choice([25.0, 45.0, -20.0, 350.0, 5000.0], size=n_intervals, p=[0.6, 0.2, 0.1, 0.08, 0.02])
+    frame = pd.DataFrame({"RRP": prices})
+
+    bid = build_heuristic_scenario_lp_bid(
+        frame=frame,
+        t=250,
+        energy=10.0,
+        battery=battery,
+        market_cap_aud=MARKET_CAP_2025_AUD,
+    )
+
+    assert len(bid.generation_bands) >= 1
+    assert len(bid.consumption_bands) >= 1
+    tot_c = sum(b.mw for b in bid.consumption_bands)
+    tot_d = sum(b.mw for b in bid.generation_bands)
+    assert tot_c <= battery.power_mw + 1e-5
+    assert tot_d <= battery.power_mw + 1e-5
