@@ -53,6 +53,8 @@ from solar_bidding.scenario_lp import (
     build_sliced_linear_scenario_lp_bid,
     build_calibrated_heuristic_scenario_lp_bid,
     build_critic_scenario_lp_bid,
+    solve_factorial_scenario_lp_bid,
+    solve_hypograph_continuation_scenario_lp_bid,
 )
 
 OUT_DIR = ROOT / "reports/v14_definitive_study"
@@ -672,8 +674,20 @@ def run_v14_definitive_study():
         )
         all_benchmark_rows.append(res_passive)
 
-        # Baseline 2: Fixed $500 Sell Threshold
-        def make_fixed_bid(f, t, e, b, cap):
+        # Baseline 2a: Fixed $500 Sell / $30 Buy (V13 Baseline)
+        def make_fixed_bid_v13(f, t, e, b, cap):
+            avail_c = min(b.power_mw, (b.capacity_mwh - e) / (b.eta_charge * DT))
+            avail_d = min(b.power_mw, e * b.eta_discharge / DT)
+            c_bands = [BDUBand(1, avail_c, 30.0)] if avail_c > 1e-5 else []
+            d_bands = [BDUBand(1, avail_d, 500.0)] if avail_d > 1e-5 else []
+            bid = BDUBid(consumption_bands=c_bands, generation_bands=d_bands)
+            bid.validate(avail_c, avail_d, market_cap_aud=cap)
+            return bid
+        res_fixed_v13 = evaluate_policy_generic("Fixed $500 Sell (Buy $30, V13 Standard)", make_fixed_bid_v13, frame, start_idx, 2016, base_battery, reg_name, seed=0)
+        all_benchmark_rows.append(res_fixed_v13)
+
+        # Baseline 2b: Fixed $500 Sell / -$50 Buy (Conservative Floor)
+        def make_fixed_bid_cons(f, t, e, b, cap):
             avail_c = min(b.power_mw, (b.capacity_mwh - e) / (b.eta_charge * DT))
             avail_d = min(b.power_mw, e * b.eta_discharge / DT)
             c_bands = [BDUBand(1, avail_c, -50.0)] if avail_c > 1e-5 else []
@@ -681,12 +695,12 @@ def run_v14_definitive_study():
             bid = BDUBid(consumption_bands=c_bands, generation_bands=d_bands)
             bid.validate(avail_c, avail_d, market_cap_aud=cap)
             return bid
-        res_fixed = evaluate_policy_generic("Fixed $500 Sell Threshold", make_fixed_bid, frame, start_idx, 2016, base_battery, reg_name, seed=0)
-        all_benchmark_rows.append(res_fixed)
+        res_fixed_cons = evaluate_policy_generic("Fixed $500 Sell (Buy -$50, Conservative)", make_fixed_bid_cons, frame, start_idx, 2016, base_battery, reg_name, seed=0)
+        all_benchmark_rows.append(res_fixed_cons)
 
-        # LP Tier 1: Standard Wang & Udell 2026 Scenario LP (un-sliced)
+        # LP Tier 1: Standard Wang & Udell 2026 Scenario LP Surrogate (un-sliced)
         res_lp_tier1 = evaluate_policy_generic(
-            "Scenario Mean-CVaR LP (Wang & Udell 2026)",
+            "Scenario Mean-CVaR LP Surrogate (inspired by Wang & Udell 2026)",
             lambda f, t, e, b, cap: build_scenario_lp_bid(f, t, e, b, cap, beta_cvar=0.05),
             frame, start_idx, 2016, base_battery, reg_name, seed=0,
         )
@@ -716,15 +730,51 @@ def run_v14_definitive_study():
     # =========================================================================
     trained_bundles = {}
     for s in seeds:
-        bundle = train_seed_bundle(s, train_frame, cached, base_battery, device)
-        trained_bundles[s] = bundle
+        ck_cvar = OUT_DIR / f"dab_net_v2_cvar_seed_{s}.pt"
+        ck_rn = OUT_DIR / f"dab_net_v2_risk_neutral_seed_{s}.pt"
+        ck_ws = OUT_DIR / f"dab_net_v2_warmstart_seed_{s}.pt"
+        ck_std = OUT_DIR / f"dab_net_v2_std_simplex_seed_{s}.pt"
+        ck_nc = OUT_DIR / f"dab_net_v2_nocritic_seed_{s}.pt"
 
-        # Save model checkpoints
-        torch.save(bundle["m_cvar_tp"].state_dict(), OUT_DIR / f"dab_net_v2_cvar_seed_{s}.pt")
-        torch.save(bundle["m_rn_tp"].state_dict(), OUT_DIR / f"dab_net_v2_risk_neutral_seed_{s}.pt")
-        torch.save(bundle["m_warmstart"].state_dict(), OUT_DIR / f"dab_net_v2_warmstart_seed_{s}.pt")
-        torch.save(bundle["m_std_trained"].state_dict(), OUT_DIR / f"dab_net_v2_std_simplex_seed_{s}.pt")
-        torch.save(bundle["m_nocritic"].state_dict(), OUT_DIR / f"dab_net_v2_nocritic_seed_{s}.pt")
+        if ck_cvar.exists() and ck_rn.exists() and ck_ws.exists() and ck_std.exists() and ck_nc.exists():
+            print(f"Loading pre-trained checkpoints for seed {s} from {OUT_DIR}...", flush=True)
+            m_cvar_tp = DABNetV2(obs_dim=10, hidden_dim=128).to(device)
+            m_cvar_tp.load_state_dict(torch.load(ck_cvar, map_location=device))
+            m_cvar_tp.eval()
+
+            m_rn_tp = DABNetV2(obs_dim=10, hidden_dim=128).to(device)
+            m_rn_tp.load_state_dict(torch.load(ck_rn, map_location=device))
+            m_rn_tp.eval()
+
+            m_warmstart = DABNetV2(obs_dim=10, hidden_dim=128).to(device)
+            m_warmstart.load_state_dict(torch.load(ck_ws, map_location=device))
+            m_warmstart.eval()
+
+            m_std_trained = DABNetV2(obs_dim=10, hidden_dim=128).to(device)
+            m_std_trained.load_state_dict(torch.load(ck_std, map_location=device))
+            m_std_trained.eval()
+
+            m_nocritic = DABNetV2(obs_dim=10, hidden_dim=128).to(device)
+            m_nocritic.load_state_dict(torch.load(ck_nc, map_location=device))
+            m_nocritic.eval()
+
+            bundle = {
+                "m_cvar_tp": m_cvar_tp,
+                "m_rn_tp": m_rn_tp,
+                "m_warmstart": m_warmstart,
+                "m_std_trained": m_std_trained,
+                "m_nocritic": m_nocritic,
+            }
+        else:
+            bundle = train_seed_bundle(s, train_frame, cached, base_battery, device)
+            # Save model checkpoints
+            torch.save(bundle["m_cvar_tp"].state_dict(), ck_cvar)
+            torch.save(bundle["m_rn_tp"].state_dict(), ck_rn)
+            torch.save(bundle["m_warmstart"].state_dict(), ck_ws)
+            torch.save(bundle["m_std_trained"].state_dict(), ck_std)
+            torch.save(bundle["m_nocritic"].state_dict(), ck_nc)
+
+        trained_bundles[s] = bundle
 
         m_cvar_tp = bundle["m_cvar_tp"]
         m_rn_tp = bundle["m_rn_tp"]
@@ -809,6 +859,17 @@ def run_v14_definitive_study():
             )
             all_benchmark_rows.append(res_lp_tier4)
             all_lp_rows.append({**res_lp_tier4, "LP_Tier": "Tier 4: Sliced Critic-Grounded LP"})
+
+            # 8. Exact Hypograph Continuation LP (Learned Critic)
+            res_lp_hypo = evaluate_policy_generic(
+                "Exact Hypograph Continuation LP (Learned Critic)",
+                lambda f, t, e, b, cap: solve_hypograph_continuation_scenario_lp_bid(
+                    f, t, e, b, cap, critic=m_cvar_tp.critic, device=device, beta_cvar=0.05
+                ),
+                frame, start_idx, 2016, base_battery, reg_name, seed=s,
+            )
+            all_benchmark_rows.append(res_lp_hypo)
+            all_lp_rows.append({**res_lp_hypo, "LP_Tier": "Exact Hypograph Continuation LP (Learned Critic)"})
 
     # =========================================================================
     # Part 3: Battery Degradation Wear Sensitivity Grid
@@ -933,6 +994,26 @@ def run_v14_definitive_study():
         })
     df_lp_summary = pd.DataFrame(lp_summary_rows)
     df_lp_summary.to_csv(OUT_DIR / "v14_lp_4tier_summary.csv", index=False)
+
+    # Compute Whole-Portfolio Aggregate Capital Efficiency Summary across 6 regimes
+    agg_rows = []
+    for pol, grp in df_raw.groupby("Policy", sort=False):
+        n_seeds = max(1, len(grp.Seed.unique()))
+        total_net = grp.Net_Value_AUD.sum() / n_seeds
+        total_inc_val = grp.Incremental_Value_AUD.sum() / n_seeds
+        total_mwh = grp.Throughput_MWh.sum() / n_seeds
+        total_cycles = grp.Full_Cycles.sum() / n_seeds
+        agg_eff = total_inc_val / max(0.1, total_mwh)
+        agg_rows.append({
+            "Policy": pol,
+            "Total_6Regime_Net_AUD": total_net,
+            "Total_6Regime_IncVal_AUD": total_inc_val,
+            "Total_6Regime_Full_Cycles": total_cycles,
+            "Total_6Regime_Throughput_MWh": total_mwh,
+            "Aggregate_Inc_Capital_Efficiency_AUD_MWh": agg_eff,
+        })
+    df_agg = pd.DataFrame(agg_rows)
+    df_agg.to_csv(OUT_DIR / "v14_portfolio_aggregate_summary.csv", index=False)
 
     print(f"\n[DONE] Milestone V14 execution complete! Results saved in {OUT_DIR}")
 

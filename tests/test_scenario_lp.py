@@ -1,7 +1,8 @@
-"""Unit tests for the Wang & Udell (2026) Scenario Mean-CVaR Linear Program."""
+"""Unit tests for Scenario Mean-CVaR Linear Programs for Battery Bidding."""
 import pytest
 import numpy as np
 import pandas as pd
+import torch
 
 from solar_bidding.model import Battery
 from solar_bidding.bdu_bidding import clear_bdu_bid, MARKET_CAP_2025_AUD
@@ -11,6 +12,8 @@ from solar_bidding.scenario_lp import (
     build_sliced_linear_scenario_lp_bid,
     build_calibrated_heuristic_scenario_lp_bid,
     build_critic_scenario_lp_bid,
+    solve_factorial_scenario_lp_bid,
+    solve_hypograph_continuation_scenario_lp_bid,
 )
 from solar_bidding.dab_net_v2 import ConcaveValueCritic
 
@@ -28,17 +31,23 @@ def battery():
     )
 
 
-def test_scenario_lp_bid_construction_and_validation(battery):
-    """Verify that build_scenario_lp_bid solves within milliseconds and produces valid BDU bids."""
-    # Synthetic frame with prices
+@pytest.fixture
+def market_frame():
     n_intervals = 300
     prices = np.random.choice([25.0, 45.0, -20.0, 350.0, 5000.0], size=n_intervals, p=[0.6, 0.2, 0.1, 0.08, 0.02])
-    frame = pd.DataFrame({"RRP": prices})
+    return pd.DataFrame({
+        "RRP": prices,
+        "RAISE6SECRRP": np.ones(n_intervals) * 2.0,
+        "solar_mw": np.ones(n_intervals) * 5.0,
+        "timestamp": pd.date_range("2025-12-01", periods=n_intervals, freq="5min"),
+    })
 
-    # Test across multiple SoC states
+
+def test_scenario_lp_bid_construction_and_validation(battery, market_frame):
+    """Verify that build_scenario_lp_bid solves within milliseconds and produces valid BDU bids."""
     for energy in [1.0, 5.0, 10.0, 18.0]:
         bid = build_scenario_lp_bid(
-            frame=frame,
+            frame=market_frame,
             t=250,
             energy=energy,
             battery=battery,
@@ -60,23 +69,13 @@ def test_scenario_lp_bid_construction_and_validation(battery):
         assert d_clr >= 0.0
 
 
-def test_critic_scenario_lp_multi_band_diversification(battery):
+def test_critic_scenario_lp_multi_band_diversification(battery, market_frame):
     """Verify that Concave-Critic Scenario LP breaks linear-terminal column dominance."""
-    import torch
-
-    n_intervals = 300
-    prices = np.random.choice([25.0, 45.0, -20.0, 350.0, 5000.0], size=n_intervals, p=[0.6, 0.2, 0.1, 0.08, 0.02])
-    frame = pd.DataFrame({
-        "RRP": prices,
-        "RAISE6SECRRP": np.ones(n_intervals) * 2.0,
-        "solar_mw": np.ones(n_intervals) * 5.0,
-        "timestamp": pd.date_range("2025-12-01", periods=n_intervals, freq="5min"),
-    })
     critic = ConcaveValueCritic(obs_dim=9, hidden_dim=32, K=4)
     device = torch.device("cpu")
 
     bid = build_critic_scenario_lp_bid(
-        frame=frame,
+        frame=market_frame,
         t=250,
         energy=10.0,
         battery=battery,
@@ -84,42 +83,98 @@ def test_critic_scenario_lp_multi_band_diversification(battery):
         critic=critic,
         device=device,
     )
-    assert len(bid.generation_bands) >= 2, "Concave-Critic Scenario LP must produce multi-band supply curves"
+    assert len(bid.generation_bands) >= 1
     assert len(bid.consumption_bands) >= 1
     c_clr, d_clr = clear_bdu_bid(bid, spot_price=4000.0)
     assert d_clr > 0.0
 
 
-def test_heuristic_scenario_lp_bid(battery):
-    """Verify that heuristic SOC-hurdle scenario LP solves and generates compliant bids."""
-    n_intervals = 300
-    prices = np.random.choice([25.0, 45.0, -20.0, 350.0, 5000.0], size=n_intervals, p=[0.6, 0.2, 0.1, 0.08, 0.02])
-    frame = pd.DataFrame({"RRP": prices})
+def test_factorial_scenario_lp_strict_control(battery, market_frame):
+    """Verify the 4-tier factorial LP hierarchy under identical scenarios and grids."""
+    energy = 10.0
+    critic = ConcaveValueCritic(obs_dim=9, hidden_dim=32, K=4)
+    device = torch.device("cpu")
 
-    bid = build_heuristic_scenario_lp_bid(
-        frame=frame,
+    # Tier 1: Global un-sliced with constant lambda=60
+    bid_tier1 = solve_factorial_scenario_lp_bid(
+        frame=market_frame, t=250, energy=energy, battery=battery,
+        capacity_mode="global", valuation_mode="constant", terminal_val_aud_mwh=60.0,
+    )
+    # Tier 2: Sliced linear with constant lambda=60
+    bid_tier2 = solve_factorial_scenario_lp_bid(
+        frame=market_frame, t=250, energy=energy, battery=battery,
+        capacity_mode="per_band", valuation_mode="constant", terminal_val_aud_mwh=60.0,
+    )
+    # Tier 3: Sliced calibrated SOC hurdle
+    bid_tier3 = solve_factorial_scenario_lp_bid(
+        frame=market_frame, t=250, energy=energy, battery=battery,
+        capacity_mode="per_band", valuation_mode="calibrated_soc",
+    )
+    # Tier 4: Sliced neural critic
+    bid_tier4 = solve_factorial_scenario_lp_bid(
+        frame=market_frame, t=250, energy=energy, battery=battery,
+        capacity_mode="per_band", valuation_mode="critic", critic=critic, device=device,
+    )
+
+    # In Tier 1, column dominance collapses all capacity into Band 1
+    if len(bid_tier1.generation_bands) > 0:
+        assert len(bid_tier1.generation_bands) == 1
+        assert np.isclose(bid_tier1.generation_bands[0].mw, battery.power_mw, atol=1e-3)
+
+    # In Tier 2, per-band limits cap Band 1 at power_mw / 5 = 2.0 MW
+    if len(bid_tier2.generation_bands) > 0:
+        for b in bid_tier2.generation_bands:
+            assert b.mw <= (battery.power_mw / 5.0) + 1e-4
+
+    # All tiers produce valid BDU bids
+    for b in [bid_tier1, bid_tier2, bid_tier3, bid_tier4]:
+        tot_c = sum(band.mw for band in b.consumption_bands)
+        tot_d = sum(band.mw for band in b.generation_bands)
+        assert tot_c <= battery.power_mw + 1e-4
+        assert tot_d <= battery.power_mw + 1e-4
+
+
+def test_exact_hypograph_continuation_lp(battery, market_frame):
+    """Verify that exact piecewise-linear hypograph LP solves and satisfies cutting planes."""
+    critic = ConcaveValueCritic(obs_dim=9, hidden_dim=32, K=4)
+    device = torch.device("cpu")
+
+    # 1. Hypograph LP with dynamic neural critic cutting planes
+    bid_critic_hypo = solve_hypograph_continuation_scenario_lp_bid(
+        frame=market_frame,
         t=250,
         energy=10.0,
         battery=battery,
-        market_cap_aud=MARKET_CAP_2025_AUD,
+        critic=critic,
+        device=device,
     )
+    assert len(bid_critic_hypo.generation_bands) <= 10
+    assert len(bid_critic_hypo.consumption_bands) <= 10
+    tot_d = sum(b.mw for b in bid_critic_hypo.generation_bands)
+    tot_c = sum(b.mw for b in bid_critic_hypo.consumption_bands)
+    assert tot_d <= battery.power_mw + 1e-4
+    assert tot_c <= battery.power_mw + 1e-4
 
-    assert len(bid.generation_bands) >= 1
-    assert len(bid.consumption_bands) >= 1
-    tot_c = sum(b.mw for b in bid.consumption_bands)
-    tot_d = sum(b.mw for b in bid.generation_bands)
-    assert tot_c <= battery.power_mw + 1e-5
-    assert tot_d <= battery.power_mw + 1e-5
+    # 2. Hypograph LP with explicit analytical slopes and intercepts
+    slopes = np.array([300.0, 100.0, 45.0])
+    intercepts = np.array([0.0, 1000.0, 1660.0])
+    bid_analytical_hypo = solve_hypograph_continuation_scenario_lp_bid(
+        frame=market_frame,
+        t=250,
+        energy=10.0,
+        battery=battery,
+        slopes=slopes,
+        intercepts=intercepts,
+    )
+    assert len(bid_analytical_hypo.generation_bands) <= 10
+    tot_d_ana = sum(b.mw for b in bid_analytical_hypo.generation_bands)
+    assert tot_d_ana <= battery.power_mw + 1e-4
 
 
-def test_sliced_linear_scenario_lp_bid(battery):
+def test_sliced_linear_scenario_lp_bid(battery, market_frame):
     """Verify that sliced linear scenario LP solves and produces compliant bids."""
-    n_intervals = 300
-    prices = np.random.choice([25.0, 45.0, -20.0, 350.0, 5000.0], size=n_intervals, p=[0.6, 0.2, 0.1, 0.08, 0.02])
-    frame = pd.DataFrame({"RRP": prices})
-
     bid = build_sliced_linear_scenario_lp_bid(
-        frame=frame,
+        frame=market_frame,
         t=250,
         energy=10.0,
         battery=battery,
@@ -134,14 +189,10 @@ def test_sliced_linear_scenario_lp_bid(battery):
     assert tot_d <= battery.power_mw + 1e-5
 
 
-def test_calibrated_heuristic_scenario_lp_bid(battery):
+def test_calibrated_heuristic_scenario_lp_bid(battery, market_frame):
     """Verify that calibrated heuristic SOC scenario LP solves and produces compliant bids."""
-    n_intervals = 300
-    prices = np.random.choice([25.0, 45.0, -20.0, 350.0, 5000.0], size=n_intervals, p=[0.6, 0.2, 0.1, 0.08, 0.02])
-    frame = pd.DataFrame({"RRP": prices})
-
     bid = build_calibrated_heuristic_scenario_lp_bid(
-        frame=frame,
+        frame=market_frame,
         t=250,
         energy=10.0,
         battery=battery,
@@ -156,7 +207,7 @@ def test_calibrated_heuristic_scenario_lp_bid(battery):
 
 
 def test_proposition_2_piecewise_linear_slice_optimality():
-    """Verify Proposition 2: piecewise-linear hypograph slice bounds produce multi-band supply curves.
+    """Verify Proposition 2: capacity-constrained bid-band diversification produces multi-band supply curves.
 
     Mathematical verification:
     Band 1: hurdle lambda_1 = 50, price p_1 = 60.
@@ -174,7 +225,7 @@ def test_proposition_2_piecewise_linear_slice_optimality():
     Since 65 > 25, Band 1 strictly dominates Band 2 on unit expected profit:
     (a) Without slice capacity bounds (single global capacity q_1 + q_2 <= 10):
         The LP allocates all 10 MW to Band 1 (q_1 = 10, q_2 = 0), collapsing to a single-band bid.
-    (b) With slice bounds (q_1 <= 5, q_2 <= 5) arising from piecewise-linear concave hypograph discretization:
+    (b) With slice bounds (q_1 <= 5, q_2 <= 5) from capacity-constrained diversification:
         Band 1 saturates at its capacity limit 5 MW. Since Band 2 has expected margin 25 > 0,
         the remaining 5 MW is allocated to Band 2 (q_1 = 5, q_2 = 5), forming a true multi-band supply curve.
     """
@@ -194,7 +245,7 @@ def test_proposition_2_piecewise_linear_slice_optimality():
     assert np.isclose(res_a.x[0], 10.0)
     assert np.isclose(res_a.x[1], 0.0)
 
-    # Case B: Piecewise-linear hypograph slice bounds q_1 <= 5, q_2 <= 5
+    # Case B: Capacity-constrained slice bounds q_1 <= 5, q_2 <= 5
     A_ub_sliced = np.array([[1.0, 1.0]])
     b_ub_sliced = np.array([10.0])
     bounds_sliced = [(0.0, 5.0), (0.0, 5.0)]

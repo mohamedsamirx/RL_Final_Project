@@ -1,26 +1,37 @@
-"""Scenario-Based Mean-CVaR Linear Program for Battery Bidding.
+"""Single-Period Scenario Mean-CVaR Linear Program for Battery Bidding.
 
-Implementation of the exact linear programming reformulation for price-taker
-energy storage bidding under price uncertainty from:
+Implementation of scenario-based linear programming formulations for price-taker
+energy storage bidding under price uncertainty, inspired by:
 Vincent Yinjun-Wang and Madeleine Udell (2026),
 "Battery Bidding under Price Uncertainty in Wholesale Electricity Markets",
 arXiv:2606.14050.
 
 Methodology:
-- Given candidate generation price bands {p_{d,b}} and consumption price bands {p_{c,b}}.
-- Scenarios {pi^{(s)}} drawn from trailing historical price distribution.
-- Decision variables: incremental offered capacities q_{d,b} >= 0 and q_{c,b} >= 0.
+- Single-period surrogate formulation in rolling dispatch with trailing historical scenarios.
+- Candidate generation price bands {p_{d,b}} and consumption price bands {p_{c,b}}.
+- Scenarios {pi^{(s)}} drawn causally from trailing historical price distribution.
+- Decision variables: offered capacities q_{d,b} >= 0 and q_{c,b} >= 0.
 - Cleared volumes per scenario are linear in q:
     x^{(s)} = sum_{b: p_{d,b} <= pi^{(s)}} q_{d,b}
     y^{(s)} = sum_{b: p_{c,b} >= pi^{(s)}} q_{c,b}
 - Scenario net revenue:
     Rev^{(s)} = (pi^{(s)} - c_wear) * x^{(s)} * DT - (pi^{(s)} + c_wear) * y^{(s)} * DT
-                + lambda_term * (E - x^{(s)}*DT/eta_d + y^{(s)}*DT*eta_c)
+                + ContinuationValue^{(s)}
 - Objective: Maximize Mean - beta_cvar * CVaR_{alpha}(Loss)
   Reformulated via Rockafellar-Uryasev (2000) into an exact linear program (LP)
   solved via HiGHS.
+
+Architectural Modes Supported:
+1. Capacity-Constrained Bid Diversification (Factorial Engine):
+   - Capacity modes: "global" (sum q <= P_avail) vs "per_band" (q_b <= P_avail / B)
+   - Valuation modes: "constant" (pure lambda=const across all bands),
+                     "calibrated_soc" (lambda(E) = 35 + 85*(1 - E/E_max)^2),
+                     "critic" (neural ConcaveValueCritic lambda_phi(x_context, E_b)).
+2. Exact Piecewise-Linear Continuation Hypograph LP:
+   - Direct epigraph/hypograph cutting planes: z_s <= a_k * E'_s + b_k
+     where E'_s = E_t + (y^{(s)} * eta_c - x^{(s)} / eta_d) * DT is the post-dispatch energy.
 """
-from typing import List, Tuple, Optional
+from typing import List, Tuple, Optional, Dict, Any
 import numpy as np
 import pandas as pd
 from scipy.optimize import linprog
@@ -29,82 +40,155 @@ from solar_bidding.model import Battery, DT
 from solar_bidding.bdu_bidding import BDUBid, BDUBand, MARKET_FLOOR_AUD, MARKET_CAP_2025_AUD
 
 
-def build_scenario_lp_bid(
+# Standard candidate price grids ensuring cross-direction convexity (max P_c < min P_d)
+DEFAULT_P_C_GRID = np.array([-450.0, -25.0, 15.0, 45.0], dtype=np.float64)
+DEFAULT_P_D_GRID = np.array([85.0, 150.0, 350.0, 1500.0, 15000.0], dtype=np.float64)
+
+
+def extract_trailing_scenarios(
+    frame: pd.DataFrame,
+    t: int,
+    num_scenarios: int = 48,
+    include_tail_anchors: bool = True,
+) -> np.ndarray:
+    """Extract causal price scenarios from trailing history with optional tail anchors.
+    
+    Parameters:
+    - frame: Market historical DataFrame containing 'RRP'
+    - t: Current interval index (strictly trailing data up to t - 1)
+    - num_scenarios: Number of historical scenarios to subsample
+    - include_tail_anchors: Whether to append synthetic tail anchors to represent rare extremes
+    """
+    hist_len = min(t, 288)  # trailing 24 hours
+    if hist_len >= 12:
+        trailing = frame.RRP.iloc[max(0, t - hist_len) : t].to_numpy(dtype=np.float64)
+        if len(trailing) > num_scenarios:
+            indices = np.linspace(0, len(trailing) - 1, num_scenarios, dtype=int)
+            scenarios = trailing[indices]
+        else:
+            scenarios = trailing
+        if include_tail_anchors:
+            tail_anchors = np.array([-1000.0, 500.0, 2000.0, 6000.0], dtype=np.float64)
+            scenarios = np.concatenate([scenarios, tail_anchors])
+    else:
+        if include_tail_anchors:
+            scenarios = np.array([-1000.0, -50.0, 0.0, 30.0, 80.0, 200.0, 600.0, 2000.0, 6000.0], dtype=np.float64)
+        else:
+            scenarios = np.array([-50.0, 0.0, 30.0, 50.0, 100.0, 300.0, 1000.0, 5000.0], dtype=np.float64)
+    return scenarios.astype(np.float64)
+
+
+def solve_factorial_scenario_lp_bid(
     frame: pd.DataFrame,
     t: int,
     energy: float,
     battery: Battery,
     market_cap_aud: float = MARKET_CAP_2025_AUD,
+    capacity_mode: str = "per_band",       # "global" (un-sliced) or "per_band" (capacity-constrained)
+    valuation_mode: str = "constant",      # "constant", "calibrated_soc", or "critic"
+    terminal_val_aud_mwh: float = 60.0,    # for valuation_mode="constant"
+    critic = None,                         # for valuation_mode="critic"
+    device = None,                         # for valuation_mode="critic"
     beta_cvar: float = 0.05,
     alpha_quantile: float = 0.20,
     num_scenarios: int = 48,
-    terminal_val_aud_mwh: float = 60.0,
+    include_tail_anchors: bool = True,
+    p_c_grid: Optional[np.ndarray] = None,
+    p_d_grid: Optional[np.ndarray] = None,
 ) -> BDUBid:
-    """Construct an optimal BDUBid by solving the Yinjun-Wang & Udell (2026) Scenario Mean-CVaR LP.
+    """Unified Factorial Scenario Mean-CVaR LP Engine for Battery Bidding.
     
-    Parameters:
-    - frame: Market historical frame containing 'RRP'
-    - t: Current interval index (causally trailing data only)
-    - energy: Current state of charge in MWh
-    - battery: Battery specification dataclass
-    - market_cap_aud: Upper market price cap for interval timestamp
-    - beta_cvar: Weight on CVaR risk penalty
-    - alpha_quantile: Risk tail percentile (e.g. 0.20 for worst quintile)
-    - num_scenarios: Number of trailing scenario draws
-    - terminal_val_aud_mwh: Valuation of residual stored energy
+    Guarantees strict experimental control by holding scenarios, candidate price grids,
+    and CVaR parameters identical across all capacity and valuation configurations.
     """
-    # 1. Physical headroom limits for this interval
     avail_c = min(battery.power_mw, (battery.capacity_mwh - energy) / (battery.eta_charge * DT))
     avail_d = min(battery.power_mw, energy * battery.eta_discharge / DT)
 
-    # Fast exit if no headroom
     if avail_c <= 1e-4 and avail_d <= 1e-4:
         return BDUBid(consumption_bands=[], generation_bands=[])
 
-    # 2. Extract trailing price scenarios (strict causality: up to t - 1)
-    hist_len = min(t, 288)  # trailing 24 hours
-    if hist_len >= 12:
-        trailing = frame.RRP.iloc[max(0, t - hist_len) : t].to_numpy(dtype=np.float64)
-        if len(trailing) > num_scenarios:
-            # Deterministic strided subsample covering the full trailing distribution
-            indices = np.linspace(0, len(trailing) - 1, num_scenarios, dtype=int)
-            scenarios = trailing[indices]
-        else:
-            scenarios = trailing
-    else:
-        # Default scenario distribution if history is too short
-        scenarios = np.array([-50.0, 0.0, 30.0, 50.0, 100.0, 300.0, 1000.0, 5000.0], dtype=np.float64)
-
+    # 1. Scenarios
+    scenarios = extract_trailing_scenarios(
+        frame=frame,
+        t=t,
+        num_scenarios=num_scenarios,
+        include_tail_anchors=include_tail_anchors,
+    )
     S = len(scenarios)
 
-    # 3. Fixed candidate price grids ensuring cross-direction convexity (max P_c < min P_d)
-    # Consumption bands: negative absorption up to low grid charging
-    p_c_grid = np.array([-100.0, 0.0, 25.0, 45.0], dtype=np.float64)
-    # Generation bands: peak commercial up to market cap
-    p_d_grid = np.array([85.0, 150.0, 350.0, 1500.0, market_cap_aud], dtype=np.float64)
+    # 2. Candidate Price Grids (strictly monotonic, max P_c < min P_d)
+    if p_c_grid is None:
+        p_c_grid = DEFAULT_P_C_GRID.copy()
+    else:
+        p_c_grid = np.array(p_c_grid, dtype=np.float64)
+
+    if p_d_grid is None:
+        p_d_grid = DEFAULT_P_D_GRID.copy()
+        p_d_grid[-1] = min(market_cap_aud, p_d_grid[-1])
+    else:
+        p_d_grid = np.array(p_d_grid, dtype=np.float64)
 
     B_c = len(p_c_grid)
     B_d = len(p_d_grid)
 
-    # 4. Scenario revenue matrix coefficients
-    # Rev^(s) = sum_b C_d[s, b] * q_d[b] + sum_b C_c[s, b] * q_c[b]
-    C_d = np.zeros((S, B_d), dtype=np.float64)
-    C_c = np.zeros((S, B_c), dtype=np.float64)
-
+    # 3. Inventory Valuation Hurdles across Bands
     c_wear = battery.degradation_aud_mwh
     eta_c = battery.eta_charge
     eta_d = battery.eta_discharge
+
+    lam_slice_d = np.zeros(B_d, dtype=np.float64)
+    lam_slice_c = np.zeros(B_c, dtype=np.float64)
+
+    if valuation_mode == "constant":
+        # Pure constant marginal inventory valuation across ALL bands. No artificial escalation.
+        lam_slice_d[:] = float(terminal_val_aud_mwh)
+        lam_slice_c[:] = float(terminal_val_aud_mwh)
+
+    elif valuation_mode == "calibrated_soc":
+        # Calibrated SOC curve matching empirical scale of learned critic:
+        # lambda(E) = 35.0 + 85.0 * (1 - E / E_max)^2
+        e_slices_d = np.linspace(max(0.0, energy - 0.8 * energy), energy, B_d)[::-1].copy()
+        soc_slices_d = np.clip(e_slices_d / battery.capacity_mwh, 0.0, 1.0)
+        lam_slice_d = 35.0 + 85.0 * (1.0 - soc_slices_d) ** 2
+        # Charging marginal valuation: higher incentive to soak when battery is empty
+        soc_now = np.clip(energy / battery.capacity_mwh, 0.0, 1.0)
+        lam_c_base = 35.0 + 85.0 * (1.0 - soc_now) ** 2
+        lam_slice_c = np.linspace(lam_c_base * 0.5, lam_c_base, B_c)
+
+    elif valuation_mode == "critic":
+        if critic is None:
+            raise ValueError("critic must be provided when valuation_mode='critic'")
+        import torch
+        from solar_bidding.dab_net import extract_causal_features
+
+        feat = extract_causal_features(frame, t)
+        ctx_t = torch.tensor(feat[1:], dtype=torch.float32, device=device).unsqueeze(0)
+        e_slices_d = np.linspace(max(0.0, energy - 0.8 * energy), energy, B_d)[::-1].copy()
+
+        with torch.no_grad():
+            ctx_rep = ctx_t.repeat(B_d, 1)
+            e_t = torch.tensor(e_slices_d, dtype=torch.float32, device=device).unsqueeze(-1)
+            _, lam_d = critic(ctx_rep, e_t)
+            lam_slice_d = lam_d.squeeze(-1).cpu().numpy().astype(np.float64)
+
+        lam_c_base = float(lam_slice_d[0])
+        lam_slice_c = np.linspace(lam_c_base * 0.5, lam_c_base, B_c)
+
+    else:
+        raise ValueError(f"Unknown valuation_mode: {valuation_mode}")
+
+    # 4. Scenario Revenue Matrix Coefficients
+    C_d = np.zeros((S, B_d), dtype=np.float64)
+    C_c = np.zeros((S, B_c), dtype=np.float64)
 
     for s in range(S):
         pi = scenarios[s]
         for b in range(B_d):
             if pi >= p_d_grid[b]:
-                # Net arbitrage cash minus wear minus lost terminal inventory
-                C_d[s, b] = (pi - c_wear - terminal_val_aud_mwh / eta_d) * DT
+                C_d[s, b] = (pi - c_wear - lam_slice_d[b] / eta_d) * DT
         for b in range(B_c):
             if pi <= p_c_grid[b]:
-                # Absorption payment/cost minus wear plus gained terminal inventory
-                C_c[s, b] = (-pi - c_wear + terminal_val_aud_mwh * eta_c) * DT
+                C_c[s, b] = (-pi - c_wear + lam_slice_c[b] * eta_c) * DT
 
     # 5. Formulate standard LP: min c_obj^T z
     # Variables z: [q_d (B_d), q_c (B_c), zeta (1), u_1 ... u_S (S)]
@@ -116,14 +200,9 @@ def build_scenario_lp_bid(
     c_obj[B_d : B_d + B_c] = -np.mean(C_c, axis=0)
 
     # Rockafellar-Uryasev (2000) CVaR tail loss contribution:
-    # min zeta + 1/(alpha_tail * S) sum_s u_s
-    # where alpha_quantile = 0.20 is the tail probability mass (worst 20% loss tail).
-    # Confidence level gamma = 1 - alpha_quantile = 0.80.
     c_obj[B_d + B_c] = beta_cvar
     c_obj[B_d + B_c + 1 :] = beta_cvar / (alpha_quantile * S)
 
-    # Constraints:
-    # A_ub * z <= b_ub
     A_ub = []
     b_ub = []
 
@@ -137,13 +216,236 @@ def build_scenario_lp_bid(
         A_ub.append(row)
         b_ub.append(0.0)
 
-    # Constraint 2: Total discharge <= avail_d
+    # Constraint 2: Global capacity limits sum q_d <= avail_d, sum q_c <= avail_c
     row_d = np.zeros(n_vars, dtype=np.float64)
     row_d[:B_d] = 1.0
     A_ub.append(row_d)
     b_ub.append(avail_d)
 
-    # Constraint 3: Total charge <= avail_c
+    row_c = np.zeros(n_vars, dtype=np.float64)
+    row_c[B_d : B_d + B_c] = 1.0
+    A_ub.append(row_c)
+    b_ub.append(avail_c)
+
+    # Variable bounds: Capacity Mode determines global vs per-band limits
+    if capacity_mode == "global":
+        # Un-sliced: individual variables bounded only by global capacity
+        bounds = (
+            [(0.0, avail_d)] * B_d +
+            [(0.0, avail_c)] * B_c +
+            [(None, None)] +          # zeta (unbounded real)
+            [(0.0, None)] * S         # u_s >= 0
+        )
+    elif capacity_mode == "per_band":
+        # Capacity-Constrained Bid Diversification: each band bounded by slice capacity
+        bounds = (
+            [(0.0, avail_d / B_d)] * B_d +
+            [(0.0, avail_c / B_c)] * B_c +
+            [(None, None)] +          # zeta (unbounded real)
+            [(0.0, None)] * S         # u_s >= 0
+        )
+    else:
+        raise ValueError(f"Unknown capacity_mode: {capacity_mode}")
+
+    res = linprog(
+        c_obj,
+        A_ub=np.array(A_ub, dtype=np.float64),
+        b_ub=np.array(b_ub, dtype=np.float64),
+        bounds=bounds,
+        method="highs",
+    )
+
+    c_bands = []
+    d_bands = []
+
+    if res.success:
+        q_d_opt = np.maximum(0.0, res.x[:B_d])
+        q_c_opt = np.maximum(0.0, res.x[B_d : B_d + B_c])
+
+        band_id = 1
+        for b in range(B_c):
+            if q_c_opt[b] > 1e-4:
+                c_bands.append(BDUBand(band_id, float(q_c_opt[b]), float(p_c_grid[b])))
+                band_id += 1
+
+        band_id = 1
+        for b in range(B_d):
+            if q_d_opt[b] > 1e-4:
+                d_bands.append(BDUBand(band_id, float(q_d_opt[b]), float(p_d_grid[b])))
+                band_id += 1
+    else:
+        # Fallback to conservative threshold if solver encounters numerical issue
+        if avail_d > 1e-4:
+            d_bands.append(BDUBand(1, avail_d, 300.0))
+        if avail_c > 1e-4:
+            c_bands.append(BDUBand(1, avail_c, 30.0))
+
+    bid = BDUBid(consumption_bands=c_bands, generation_bands=d_bands)
+    bid.validate(avail_c, avail_d, market_cap_aud=market_cap_aud)
+    return bid
+
+
+def solve_hypograph_continuation_scenario_lp_bid(
+    frame: pd.DataFrame,
+    t: int,
+    energy: float,
+    battery: Battery,
+    market_cap_aud: float = MARKET_CAP_2025_AUD,
+    critic = None,
+    device = None,
+    slopes: Optional[np.ndarray] = None,
+    intercepts: Optional[np.ndarray] = None,
+    beta_cvar: float = 0.05,
+    alpha_quantile: float = 0.20,
+    num_scenarios: int = 48,
+    include_tail_anchors: bool = True,
+    p_c_grid: Optional[np.ndarray] = None,
+    p_d_grid: Optional[np.ndarray] = None,
+) -> BDUBid:
+    """Exact Piecewise-Linear Concave Continuation Hypograph Scenario LP.
+    
+    Implements a mathematically rigorous hypograph reformulation of concave continuation value:
+        V(E) = min_{k=1}^K (a_k * E + b_k)
+    For each scenario s with clearing price pi^{(s)}:
+        E'_s = E_t + (y^{(s)} * eta_c - x^{(s)} / eta_d) * DT
+        z_s <= a_k * E'_s + b_k   forall k in {1, ..., K}
+    
+    When critic is provided, tangent cuts (a_k, b_k) are dynamically derived from the
+    learned ConcaveValueCritic supporting hyperplanes at knot points across [0, E_max].
+    """
+    avail_c = min(battery.power_mw, (battery.capacity_mwh - energy) / (battery.eta_charge * DT))
+    avail_d = min(battery.power_mw, energy * battery.eta_discharge / DT)
+
+    if avail_c <= 1e-4 and avail_d <= 1e-4:
+        return BDUBid(consumption_bands=[], generation_bands=[])
+
+    # 1. Scenarios
+    scenarios = extract_trailing_scenarios(
+        frame=frame,
+        t=t,
+        num_scenarios=num_scenarios,
+        include_tail_anchors=include_tail_anchors,
+    )
+    S = len(scenarios)
+
+    # 2. Candidate Price Grids
+    if p_c_grid is None:
+        p_c_grid = DEFAULT_P_C_GRID.copy()
+    else:
+        p_c_grid = np.array(p_c_grid, dtype=np.float64)
+
+    if p_d_grid is None:
+        p_d_grid = DEFAULT_P_D_GRID.copy()
+        p_d_grid[-1] = min(market_cap_aud, p_d_grid[-1])
+    else:
+        p_d_grid = np.array(p_d_grid, dtype=np.float64)
+
+    B_c = len(p_c_grid)
+    B_d = len(p_d_grid)
+
+    c_wear = battery.degradation_aud_mwh
+    eta_c = battery.eta_charge
+    eta_d = battery.eta_discharge
+
+    # 3. Derive Supporting Hyperplanes (Tangent Cuts) for Continuation Hypograph
+    if critic is not None:
+        import torch
+        from solar_bidding.dab_net import extract_causal_features
+
+        feat = extract_causal_features(frame, t)
+        ctx_t = torch.tensor(feat[1:], dtype=torch.float32, device=device).unsqueeze(0)
+
+        # 5 knot points spanning the battery capacity
+        E_knots = torch.tensor([1.0, 5.0, 10.0, 15.0, 19.0], dtype=torch.float32, device=device).unsqueeze(-1)
+        K = len(E_knots)
+        ctx_rep = ctx_t.repeat(K, 1)
+
+        with torch.no_grad():
+            V_knots, lam_knots = critic(ctx_rep, E_knots)
+            V_knots = V_knots.squeeze(-1).cpu().numpy().astype(np.float64)
+            lam_knots = lam_knots.squeeze(-1).cpu().numpy().astype(np.float64)
+            e_np = E_knots.squeeze(-1).cpu().numpy().astype(np.float64)
+
+        # Supporting hyperplanes: V(E) <= lam_k * E + (V_k - lam_k * E_k)
+        a_k = lam_knots
+        b_k = V_knots - a_k * e_np
+    elif slopes is not None and intercepts is not None:
+        a_k = np.array(slopes, dtype=np.float64)
+        b_k = np.array(intercepts, dtype=np.float64)
+        K = len(a_k)
+    else:
+        # Default concave piecewise-linear approximation (3 segments)
+        a_k = np.array([250.0, 85.0, 35.0], dtype=np.float64)
+        # Intercepts ensuring continuity at E=5 and E=12
+        b_1 = 0.0
+        b_2 = b_1 + (a_k[0] - a_k[1]) * 5.0
+        b_3 = b_2 + (a_k[1] - a_k[2]) * 12.0
+        b_k = np.array([b_1, b_2, b_3], dtype=np.float64)
+        K = len(a_k)
+
+    # 4. Immediate Cash Flow Matrices
+    cash_d = np.zeros((S, B_d), dtype=np.float64)
+    cash_c = np.zeros((S, B_c), dtype=np.float64)
+
+    for s in range(S):
+        pi = scenarios[s]
+        for b in range(B_d):
+            if pi >= p_d_grid[b]:
+                cash_d[s, b] = (pi - c_wear) * DT
+        for b in range(B_c):
+            if pi <= p_c_grid[b]:
+                cash_c[s, b] = (-pi - c_wear) * DT
+
+    # 5. LP Formulation
+    # Decision variables: [q_d (B_d), q_c (B_c), z_1 ... z_S (S), zeta (1), u_1 ... u_S (S)]
+    n_vars = B_d + B_c + S + 1 + S
+    c_obj = np.zeros(n_vars, dtype=np.float64)
+
+    # Objective: Maximize E[Cash + z] - beta * CVaR(Loss)
+    # <==> Minimize -1/S sum_s Cash^(s) - 1/S sum_s z_s + beta * zeta + beta/(alpha S) sum_s u_s
+    c_obj[:B_d] = -np.mean(cash_d, axis=0)
+    c_obj[B_d : B_d + B_c] = -np.mean(cash_c, axis=0)
+    c_obj[B_d + B_c : B_d + B_c + S] = -1.0 / S
+    c_obj[B_d + B_c + S] = beta_cvar
+    c_obj[B_d + B_c + S + 1 :] = beta_cvar / (alpha_quantile * S)
+
+    A_ub = []
+    b_ub = []
+
+    # Constraint 1: Exact Hypograph Cutting Planes
+    # z_s <= a_k * E'_s + b_k
+    # where E'_s = energy - (d^{(s)} / eta_d) * DT + (c^{(s)} * eta_c) * DT
+    # <==> z_s + a_k * (DT / eta_d) * d^{(s)} - a_k * (eta_c * DT) * c^{(s)} <= a_k * energy + b_k
+    for s in range(S):
+        pi = scenarios[s]
+        d_mask = (pi >= p_d_grid).astype(np.float64)
+        c_mask = (pi <= p_c_grid).astype(np.float64)
+        for k in range(K):
+            row = np.zeros(n_vars, dtype=np.float64)
+            row[:B_d] = a_k[k] * (DT / eta_d) * d_mask
+            row[B_d : B_d + B_c] = -a_k[k] * (eta_c * DT) * c_mask
+            row[B_d + B_c + s] = 1.0  # +z_s
+            A_ub.append(row)
+            b_ub.append(float(a_k[k] * energy + b_k[k]))
+
+    # Constraint 2: CVaR tail loss slack
+    # u_s >= -Rev^(s) - zeta  <==>  -Cash^(s) - z_s - zeta - u_s <= 0
+    for s in range(S):
+        row = np.zeros(n_vars, dtype=np.float64)
+        row[:B_d] = -cash_d[s]
+        row[B_d : B_d + B_c] = -cash_c[s]
+        row[B_d + B_c + s] = -1.0        # -z_s
+        row[B_d + B_c + S] = -1.0        # -zeta
+        row[B_d + B_c + S + 1 + s] = -1.0 # -u_s
+        A_ub.append(row)
+        b_ub.append(0.0)
+
+    # Constraint 3: Physical Power Limits
+    row_d = np.zeros(n_vars, dtype=np.float64)
+    row_d[:B_d] = 1.0
+    A_ub.append(row_d)
+    b_ub.append(avail_d)
+
     row_c = np.zeros(n_vars, dtype=np.float64)
     row_c[B_d : B_d + B_c] = 1.0
     A_ub.append(row_c)
@@ -152,7 +454,8 @@ def build_scenario_lp_bid(
     bounds = (
         [(0.0, avail_d)] * B_d +
         [(0.0, avail_c)] * B_c +
-        [(None, None)] +          # zeta (unbounded real)
+        [(None, None)] * S +      # z_s unbounded
+        [(None, None)] +          # zeta unbounded
         [(0.0, None)] * S         # u_s >= 0
     )
 
@@ -171,7 +474,6 @@ def build_scenario_lp_bid(
         q_d_opt = np.maximum(0.0, res.x[:B_d])
         q_c_opt = np.maximum(0.0, res.x[B_d : B_d + B_c])
 
-        # Formulate BDUBand objects for non-zero allocations
         band_id = 1
         for b in range(B_c):
             if q_c_opt[b] > 1e-4:
@@ -184,7 +486,6 @@ def build_scenario_lp_bid(
                 d_bands.append(BDUBand(band_id, float(q_d_opt[b]), float(p_d_grid[b])))
                 band_id += 1
     else:
-        # Fallback to conservative threshold if solver encounters issues
         if avail_d > 1e-4:
             d_bands.append(BDUBand(1, avail_d, 300.0))
         if avail_c > 1e-4:
@@ -194,6 +495,105 @@ def build_scenario_lp_bid(
     bid.validate(avail_c, avail_d, market_cap_aud=market_cap_aud)
     return bid
 
+
+# ==============================================================================
+# Controlled 4-Tier Wrappers for Benchmarking and Backward Compatibility
+# ==============================================================================
+
+def build_scenario_lp_bid(
+    frame: pd.DataFrame,
+    t: int,
+    energy: float,
+    battery: Battery,
+    market_cap_aud: float = MARKET_CAP_2025_AUD,
+    beta_cvar: float = 0.05,
+    alpha_quantile: float = 0.20,
+    num_scenarios: int = 48,
+    terminal_val_aud_mwh: float = 60.0,
+) -> BDUBid:
+    """Tier 1: Standard Wang & Udell 2026 Scenario LP Surrogate (Un-sliced).
+    
+    Global capacity bounds (sum q_d <= avail_d) with linear continuation valuation (lambda=const).
+    """
+    return solve_factorial_scenario_lp_bid(
+        frame=frame,
+        t=t,
+        energy=energy,
+        battery=battery,
+        market_cap_aud=market_cap_aud,
+        capacity_mode="global",
+        valuation_mode="constant",
+        terminal_val_aud_mwh=terminal_val_aud_mwh,
+        beta_cvar=beta_cvar,
+        alpha_quantile=alpha_quantile,
+        num_scenarios=num_scenarios,
+        include_tail_anchors=True,
+    )
+
+
+def build_sliced_linear_scenario_lp_bid(
+    frame: pd.DataFrame,
+    t: int,
+    energy: float,
+    battery: Battery,
+    market_cap_aud: float = MARKET_CAP_2025_AUD,
+    terminal_val_aud_mwh: float = 60.0,
+    beta_cvar: float = 0.05,
+    alpha_quantile: float = 0.20,
+    num_scenarios: int = 48,
+) -> BDUBid:
+    """Tier 2: Sliced Linear Scenario LP (Capacity-Constrained Diversification).
+    
+    Holds scenarios, candidate grids, and valuation (lambda=const) identical to Tier 1,
+    but imposes per-band capacity constraints (q_b <= avail / B).
+    Isolates the pure effect of capacity-constrained bid diversification.
+    """
+    return solve_factorial_scenario_lp_bid(
+        frame=frame,
+        t=t,
+        energy=energy,
+        battery=battery,
+        market_cap_aud=market_cap_aud,
+        capacity_mode="per_band",
+        valuation_mode="constant",
+        terminal_val_aud_mwh=terminal_val_aud_mwh,
+        beta_cvar=beta_cvar,
+        alpha_quantile=alpha_quantile,
+        num_scenarios=num_scenarios,
+        include_tail_anchors=True,
+    )
+
+
+def build_calibrated_heuristic_scenario_lp_bid(
+    frame: pd.DataFrame,
+    t: int,
+    energy: float,
+    battery: Battery,
+    market_cap_aud: float = MARKET_CAP_2025_AUD,
+    beta_cvar: float = 0.05,
+    alpha_quantile: float = 0.20,
+    num_scenarios: int = 48,
+) -> BDUBid:
+    """Tier 3: Sliced Calibrated Heuristic SOC LP.
+    
+    Holds scenarios, grids, and per-band capacity constraints identical to Tier 2,
+    but evaluates a calibrated state-of-charge hurdle:
+        lambda(E) = 35.0 + 85.0 * (1 - E / E_max)^2
+    Isolates the effect of state-of-charge scarcity reservation.
+    """
+    return solve_factorial_scenario_lp_bid(
+        frame=frame,
+        t=t,
+        energy=energy,
+        battery=battery,
+        market_cap_aud=market_cap_aud,
+        capacity_mode="per_band",
+        valuation_mode="calibrated_soc",
+        beta_cvar=beta_cvar,
+        alpha_quantile=alpha_quantile,
+        num_scenarios=num_scenarios,
+        include_tail_anchors=True,
+    )
 
 
 def build_critic_scenario_lp_bid(
@@ -208,125 +608,27 @@ def build_critic_scenario_lp_bid(
     alpha_quantile: float = 0.20,
     num_scenarios: int = 48,
 ) -> BDUBid:
-    """Concave-Critic-Grounded Scenario Mean-CVaR LP (Hybrid OR + RL).
-
-    Breaks the linear-terminal column dominance degeneracy of standard single-period
-    scenario LPs by evaluating the learned Input-Concave Bellman Critic lambda_phi(x, E_b)
-    across successive state-of-charge depletion slices b = 1 ... B_d.
+    """Tier 4: Sliced Critic-Grounded Scenario LP (Hybrid RL + OR).
+    
+    Holds scenarios, grids, and per-band capacity constraints identical to Tiers 2 & 3,
+    evaluating the learned neural ConcaveValueCritic lambda_phi(x_context, E_b).
+    Isolates the value of contextual conditioning on exogenous solar, load, and price forecasts.
     """
-    import torch
-    from solar_bidding.dab_net import extract_causal_features
-
-    avail_c = min(battery.power_mw, (battery.capacity_mwh - energy) / (battery.eta_charge * DT))
-    avail_d = min(battery.power_mw, energy * battery.eta_discharge / DT)
-    if avail_c <= 1e-4 and avail_d <= 1e-4:
-        return BDUBid(consumption_bands=[], generation_bands=[])
-
-    feat = extract_causal_features(frame, t)
-    ctx_t = torch.tensor(feat[1:], dtype=torch.float32, device=device).unsqueeze(0)
-
-    B_d = 5
-    B_c = 4
-    e_slices_d = np.linspace(max(0.0, energy - 0.8 * energy), energy, B_d)[::-1].copy()
-    with torch.no_grad():
-        ctx_rep = ctx_t.repeat(B_d, 1)
-        e_t = torch.tensor(e_slices_d, dtype=torch.float32, device=device).unsqueeze(-1)
-        _, lam_d = critic(ctx_rep, e_t)
-        lam_d = lam_d.squeeze(-1).cpu().numpy()
-
-    scarcity_escalation = np.array([1.0, 1.35, 2.2, 5.0, 14.0], dtype=np.float64)
-    lam_slice_d = lam_d * scarcity_escalation
-    p_d_grid = np.maximum(
-        85.0,
-        np.minimum(
-            3500.0,
-            lam_slice_d / battery.eta_discharge + battery.degradation_aud_mwh + np.arange(B_d) * 15.0,
-        ),
+    return solve_factorial_scenario_lp_bid(
+        frame=frame,
+        t=t,
+        energy=energy,
+        battery=battery,
+        market_cap_aud=market_cap_aud,
+        capacity_mode="per_band",
+        valuation_mode="critic",
+        critic=critic,
+        device=device,
+        beta_cvar=beta_cvar,
+        alpha_quantile=alpha_quantile,
+        num_scenarios=num_scenarios,
+        include_tail_anchors=True,
     )
-    p_c_grid = np.array(
-        [-450.0, -25.0, 15.0, min(p_d_grid[0] - 5.0, float(lam_d[0] * battery.eta_charge - 15.0))],
-        dtype=np.float64,
-    )
-    p_c_grid = np.sort(p_c_grid)
-
-    hist_len = min(t, 288)
-    if hist_len >= 12:
-        trailing = frame.RRP.iloc[max(0, t - hist_len) : t].to_numpy(dtype=np.float64)
-        idx = np.linspace(0, len(trailing) - 1, min(num_scenarios, len(trailing)), dtype=int)
-        scenarios = np.concatenate([trailing[idx], np.array([-1000.0, 500.0, 2000.0, 6000.0], dtype=np.float64)])
-    else:
-        scenarios = np.array([-1000.0, 0.0, 30.0, 80.0, 200.0, 600.0, 2000.0, 6000.0], dtype=np.float64)
-
-    S = len(scenarios)
-    C_d = np.zeros((S, B_d), dtype=np.float64)
-    C_c = np.zeros((S, B_c), dtype=np.float64)
-    c_wear = battery.degradation_aud_mwh
-    eta_c = battery.eta_charge
-    eta_d = battery.eta_discharge
-    lam_charge_slices = np.array([-400.0, lam_d[0] * 0.4, lam_d[0] * 0.7, lam_d[0] * 0.95], dtype=np.float64)
-
-    for s in range(S):
-        pi = scenarios[s]
-        for b in range(B_d):
-            if pi >= p_d_grid[b]:
-                C_d[s, b] = (pi - c_wear - lam_slice_d[b] / eta_d) * DT
-        for b in range(B_c):
-            if pi <= p_c_grid[b]:
-                C_c[s, b] = (-pi - c_wear + lam_charge_slices[b] * eta_c) * DT
-
-    n_vars = B_d + B_c + 1 + S
-    c_obj = np.zeros(n_vars, dtype=np.float64)
-    c_obj[:B_d] = -np.mean(C_d, axis=0)
-    c_obj[B_d : B_d + B_c] = -np.mean(C_c, axis=0)
-    # Rockafellar-Uryasev (2000) CVaR tail loss contribution for worst alpha_quantile fraction:
-    c_obj[B_d + B_c] = beta_cvar
-    c_obj[B_d + B_c + 1 :] = beta_cvar / (alpha_quantile * S)
-
-    A_ub = []
-    b_ub = []
-    for s in range(S):
-        row = np.zeros(n_vars, dtype=np.float64)
-        row[:B_d] = -C_d[s]
-        row[B_d : B_d + B_c] = -C_c[s]
-        row[B_d + B_c] = -1.0
-        row[B_d + B_c + 1 + s] = -1.0
-        A_ub.append(row)
-        b_ub.append(0.0)
-
-    bounds = (
-        [(0.0, avail_d / B_d)] * B_d
-        + [(0.0, avail_c / B_c)] * B_c
-        + [(None, None)]
-        + [(0.0, None)] * S
-    )
-    res = linprog(
-        c_obj,
-        A_ub=np.array(A_ub, dtype=np.float64),
-        b_ub=np.array(b_ub, dtype=np.float64),
-        bounds=bounds,
-        method="highs",
-    )
-
-    c_bands = []
-    d_bands = []
-    if res.success:
-        q_d_opt = np.maximum(0.0, res.x[:B_d])
-        q_c_opt = np.maximum(0.0, res.x[B_d : B_d + B_c])
-        band_id = 1
-        for b in range(B_c):
-            if q_c_opt[b] > 1e-4:
-                c_bands.append(BDUBand(band_id, float(q_c_opt[b]), float(p_c_grid[b])))
-                band_id += 1
-        band_id = 1
-        for b in range(B_d):
-            if q_d_opt[b] > 1e-4:
-                d_bands.append(BDUBand(band_id, float(q_d_opt[b]), float(p_d_grid[b])))
-                band_id += 1
-
-    bid = BDUBid(consumption_bands=c_bands, generation_bands=d_bands)
-    bid.validate(avail_c, avail_d, market_cap_aud=market_cap_aud)
-    return bid
-
 
 
 def build_heuristic_scenario_lp_bid(
@@ -334,367 +636,19 @@ def build_heuristic_scenario_lp_bid(
     t: int,
     energy: float,
     battery: Battery,
-    market_cap_aud: float,
+    market_cap_aud: float = MARKET_CAP_2025_AUD,
     beta_cvar: float = 0.05,
     alpha_quantile: float = 0.20,
     num_scenarios: int = 48,
 ) -> BDUBid:
-    """Heuristic SOC-Hurdle Scenario Mean-CVaR LP (Controlled Baseline).
-
-    Controlled comparator for build_critic_scenario_lp_bid: holds the exact same
-    scenarios, slice bounds, and Rockafellar-Uryasev formulation constant, but
-    evaluates a rule-based SOC hurdle lambda(E) = 300 + 1700*(1 - E/E_max)^2
-    instead of the learned neural ConcaveValueCritic. Isolates the value of
-    learned intertemporal continuation valuation from the structural multi-band LP setup.
-    """
-    avail_c = min(battery.power_mw, (battery.capacity_mwh - energy) / (battery.eta_charge * DT))
-    avail_d = min(battery.power_mw, energy * battery.eta_discharge / DT)
-    if avail_c <= 1e-4 and avail_d <= 1e-4:
-        return BDUBid(consumption_bands=[], generation_bands=[])
-
-    B_d = 5
-    B_c = 4
-    e_slices_d = np.linspace(max(0.0, energy - 0.8 * energy), energy, B_d)[::-1].copy()
-
-    # Rule-based SOC hurdle schedule across the 5 slices
-    soc_slices = np.clip(e_slices_d / battery.capacity_mwh, 0.0, 1.0)
-    lam_d = 300.0 + 1700.0 * (1.0 - soc_slices) ** 2
-    scarcity_escalation = np.array([1.0, 1.35, 2.2, 5.0, 14.0], dtype=np.float64)
-    lam_slice_d = lam_d * scarcity_escalation
-
-    p_d_grid = np.maximum(
-        85.0,
-        np.minimum(
-            3500.0,
-            lam_slice_d / battery.eta_discharge + battery.degradation_aud_mwh + np.arange(B_d) * 15.0,
-        ),
+    """Convenience alias for Tier 3 Calibrated Heuristic SOC LP."""
+    return build_calibrated_heuristic_scenario_lp_bid(
+        frame=frame,
+        t=t,
+        energy=energy,
+        battery=battery,
+        market_cap_aud=market_cap_aud,
+        beta_cvar=beta_cvar,
+        alpha_quantile=alpha_quantile,
+        num_scenarios=num_scenarios,
     )
-    p_c_grid = np.array(
-        [-450.0, -25.0, 15.0, min(p_d_grid[0] - 5.0, float(lam_d[0] * battery.eta_charge - 15.0))],
-        dtype=np.float64,
-    )
-    p_c_grid = np.sort(p_c_grid)
-
-    hist_len = min(t, 288)
-    if hist_len >= 12:
-        trailing = frame.RRP.iloc[max(0, t - hist_len) : t].to_numpy(dtype=np.float64)
-        idx = np.linspace(0, len(trailing) - 1, min(num_scenarios, len(trailing)), dtype=int)
-        scenarios = np.concatenate([trailing[idx], np.array([-1000.0, 500.0, 2000.0, 6000.0], dtype=np.float64)])
-    else:
-        scenarios = np.array([-1000.0, 0.0, 30.0, 80.0, 200.0, 600.0, 2000.0, 6000.0], dtype=np.float64)
-
-    S = len(scenarios)
-    C_d = np.zeros((S, B_d), dtype=np.float64)
-    C_c = np.zeros((S, B_c), dtype=np.float64)
-    c_wear = battery.degradation_aud_mwh
-    eta_c = battery.eta_charge
-    eta_d = battery.eta_discharge
-    lam_charge_slices = np.array([-400.0, lam_d[0] * 0.4, lam_d[0] * 0.7, lam_d[0] * 0.95], dtype=np.float64)
-
-    for s in range(S):
-        pi = scenarios[s]
-        for b in range(B_d):
-            if pi >= p_d_grid[b]:
-                C_d[s, b] = (pi - c_wear - lam_slice_d[b] / eta_d) * DT
-        for b in range(B_c):
-            if pi <= p_c_grid[b]:
-                C_c[s, b] = (-pi - c_wear + lam_charge_slices[b] * eta_c) * DT
-
-    n_vars = B_d + B_c + 1 + S
-    c_obj = np.zeros(n_vars, dtype=np.float64)
-    c_obj[:B_d] = -np.mean(C_d, axis=0)
-    c_obj[B_d : B_d + B_c] = -np.mean(C_c, axis=0)
-    # Rockafellar-Uryasev (2000) CVaR tail loss contribution for worst alpha_quantile fraction:
-    c_obj[B_d + B_c] = beta_cvar
-    c_obj[B_d + B_c + 1 :] = beta_cvar / (alpha_quantile * S)
-
-    A_ub = []
-    b_ub = []
-    for s in range(S):
-        row = np.zeros(n_vars, dtype=np.float64)
-        row[:B_d] = -C_d[s]
-        row[B_d : B_d + B_c] = -C_c[s]
-        row[B_d + B_c] = -1.0
-        row[B_d + B_c + 1 + s] = -1.0
-        A_ub.append(row)
-        b_ub.append(0.0)
-
-    bounds = (
-        [(0.0, avail_d / B_d)] * B_d
-        + [(0.0, avail_c / B_c)] * B_c
-        + [(None, None)]
-        + [(0.0, None)] * S
-    )
-    res = linprog(
-        c_obj,
-        A_ub=np.array(A_ub, dtype=np.float64),
-        b_ub=np.array(b_ub, dtype=np.float64),
-        bounds=bounds,
-        method="highs",
-    )
-
-    c_bands = []
-    d_bands = []
-    if res.success:
-        q_d_opt = np.maximum(0.0, res.x[:B_d])
-        q_c_opt = np.maximum(0.0, res.x[B_d : B_d + B_c])
-        band_id = 1
-        for b in range(B_c):
-            if q_c_opt[b] > 1e-4:
-                c_bands.append(BDUBand(band_id, float(q_c_opt[b]), float(p_c_grid[b])))
-                band_id += 1
-        band_id = 1
-        for b in range(B_d):
-            if q_d_opt[b] > 1e-4:
-                d_bands.append(BDUBand(band_id, float(q_d_opt[b]), float(p_d_grid[b])))
-                band_id += 1
-
-    bid = BDUBid(consumption_bands=c_bands, generation_bands=d_bands)
-    bid.validate(avail_c, avail_d, market_cap_aud=market_cap_aud)
-    return bid
-
-
-def build_sliced_linear_scenario_lp_bid(
-    frame: pd.DataFrame,
-    t: int,
-    energy: float,
-    battery: Battery,
-    market_cap_aud: float,
-    terminal_val_aud_mwh: float = 60.0,
-    beta_cvar: float = 0.05,
-    alpha_quantile: float = 0.20,
-    num_scenarios: int = 48,
-) -> BDUBid:
-    """Sliced Linear-Terminal Scenario Mean-CVaR LP (Controlled Baseline).
-
-    Controlled comparator: holds the exact same tail-augmented scenarios and
-    per-slice capacity bounds (avail_d / B_d, avail_c / B_c) as build_critic_scenario_lp_bid,
-    but applies a constant linear terminal continuation valuation lambda_const = 60 AUD/MWh.
-    Isolates whether performance gains come from structural multi-band slice capacity
-    constraints alone versus state-of-charge dependent / learned continuation valuation.
-    """
-    avail_c = min(battery.power_mw, (battery.capacity_mwh - energy) / (battery.eta_charge * DT))
-    avail_d = min(battery.power_mw, energy * battery.eta_discharge / DT)
-    if avail_c <= 1e-4 and avail_d <= 1e-4:
-        return BDUBid(consumption_bands=[], generation_bands=[])
-
-    B_d = 5
-    B_c = 4
-    lam_const = float(terminal_val_aud_mwh)
-    scarcity_escalation = np.array([1.0, 1.35, 2.2, 5.0, 14.0], dtype=np.float64)
-    lam_slice_d = lam_const * scarcity_escalation
-
-    p_d_grid = np.maximum(
-        85.0,
-        np.minimum(
-            3500.0,
-            lam_slice_d / battery.eta_discharge + battery.degradation_aud_mwh + np.arange(B_d) * 15.0,
-        ),
-    )
-    p_c_grid = np.array(
-        [-450.0, -25.0, 15.0, min(p_d_grid[0] - 5.0, float(lam_const * battery.eta_charge - 15.0))],
-        dtype=np.float64,
-    )
-    p_c_grid = np.sort(p_c_grid)
-
-    hist_len = min(t, 288)
-    if hist_len >= 12:
-        trailing = frame.RRP.iloc[max(0, t - hist_len) : t].to_numpy(dtype=np.float64)
-        idx = np.linspace(0, len(trailing) - 1, min(num_scenarios, len(trailing)), dtype=int)
-        scenarios = np.concatenate([trailing[idx], np.array([-1000.0, 500.0, 2000.0, 6000.0], dtype=np.float64)])
-    else:
-        scenarios = np.array([-1000.0, 0.0, 30.0, 80.0, 200.0, 600.0, 2000.0, 6000.0], dtype=np.float64)
-
-    S = len(scenarios)
-    C_d = np.zeros((S, B_d), dtype=np.float64)
-    C_c = np.zeros((S, B_c), dtype=np.float64)
-    c_wear = battery.degradation_aud_mwh
-    eta_c = battery.eta_charge
-    eta_d = battery.eta_discharge
-    lam_charge_slices = np.array([-400.0, lam_const * 0.4, lam_const * 0.7, lam_const * 0.95], dtype=np.float64)
-
-    for s in range(S):
-        pi = scenarios[s]
-        for b in range(B_d):
-            if pi >= p_d_grid[b]:
-                C_d[s, b] = (pi - c_wear - lam_slice_d[b] / eta_d) * DT
-        for b in range(B_c):
-            if pi <= p_c_grid[b]:
-                C_c[s, b] = (-pi - c_wear + lam_charge_slices[b] * eta_c) * DT
-
-    n_vars = B_d + B_c + 1 + S
-    c_obj = np.zeros(n_vars, dtype=np.float64)
-    c_obj[:B_d] = -np.mean(C_d, axis=0)
-    c_obj[B_d : B_d + B_c] = -np.mean(C_c, axis=0)
-    c_obj[B_d + B_c] = beta_cvar
-    c_obj[B_d + B_c + 1 :] = beta_cvar / (alpha_quantile * S)
-
-    A_ub = []
-    b_ub = []
-    for s in range(S):
-        row = np.zeros(n_vars, dtype=np.float64)
-        row[:B_d] = -C_d[s]
-        row[B_d : B_d + B_c] = -C_c[s]
-        row[B_d + B_c] = -1.0
-        row[B_d + B_c + 1 + s] = -1.0
-        A_ub.append(row)
-        b_ub.append(0.0)
-
-    bounds = (
-        [(0.0, avail_d / B_d)] * B_d
-        + [(0.0, avail_c / B_c)] * B_c
-        + [(None, None)]
-        + [(0.0, None)] * S
-    )
-    res = linprog(
-        c_obj,
-        A_ub=np.array(A_ub, dtype=np.float64),
-        b_ub=np.array(b_ub, dtype=np.float64),
-        bounds=bounds,
-        method="highs",
-    )
-
-    c_bands = []
-    d_bands = []
-    if res.success:
-        q_d_opt = np.maximum(0.0, res.x[:B_d])
-        q_c_opt = np.maximum(0.0, res.x[B_d : B_d + B_c])
-        band_id = 1
-        for b in range(B_c):
-            if q_c_opt[b] > 1e-4:
-                c_bands.append(BDUBand(band_id, float(q_c_opt[b]), float(p_c_grid[b])))
-                band_id += 1
-        band_id = 1
-        for b in range(B_d):
-            if q_d_opt[b] > 1e-4:
-                d_bands.append(BDUBand(band_id, float(q_d_opt[b]), float(p_d_grid[b])))
-                band_id += 1
-
-    bid = BDUBid(consumption_bands=c_bands, generation_bands=d_bands)
-    bid.validate(avail_c, avail_d, market_cap_aud=market_cap_aud)
-    return bid
-
-
-def build_calibrated_heuristic_scenario_lp_bid(
-    frame: pd.DataFrame,
-    t: int,
-    energy: float,
-    battery: Battery,
-    market_cap_aud: float,
-    beta_cvar: float = 0.05,
-    alpha_quantile: float = 0.20,
-    num_scenarios: int = 48,
-) -> BDUBid:
-    """Calibrated SOC-Hurdle Scenario Mean-CVaR LP (Controlled Baseline).
-
-    Controlled comparator: holds scenarios, slice bounds, and Rockafellar-Uryasev
-    formulation constant, and evaluates a calibrated SOC curve matching the empirical
-    scale of the learned ConcaveValueCritic:
-    lambda_calib(E) = 35.0 + 85.0 * (1.0 - E / E_max)^2  (spans $35 to $120 AUD/MWh).
-    Directly isolates the value of learned state-contingent exogenous features from
-    rule-based SOC-dependent valuation.
-    """
-    avail_c = min(battery.power_mw, (battery.capacity_mwh - energy) / (battery.eta_charge * DT))
-    avail_d = min(battery.power_mw, energy * battery.eta_discharge / DT)
-    if avail_c <= 1e-4 and avail_d <= 1e-4:
-        return BDUBid(consumption_bands=[], generation_bands=[])
-
-    B_d = 5
-    B_c = 4
-    e_slices_d = np.linspace(max(0.0, energy - 0.8 * energy), energy, B_d)[::-1].copy()
-
-    # Calibrated SOC hurdle schedule matching the empirical scale of ConcaveValueCritic
-    soc_slices = np.clip(e_slices_d / battery.capacity_mwh, 0.0, 1.0)
-    lam_d = 35.0 + 85.0 * (1.0 - soc_slices) ** 2
-    scarcity_escalation = np.array([1.0, 1.35, 2.2, 5.0, 14.0], dtype=np.float64)
-    lam_slice_d = lam_d * scarcity_escalation
-
-    p_d_grid = np.maximum(
-        85.0,
-        np.minimum(
-            3500.0,
-            lam_slice_d / battery.eta_discharge + battery.degradation_aud_mwh + np.arange(B_d) * 15.0,
-        ),
-    )
-    p_c_grid = np.array(
-        [-450.0, -25.0, 15.0, min(p_d_grid[0] - 5.0, float(lam_d[0] * battery.eta_charge - 15.0))],
-        dtype=np.float64,
-    )
-    p_c_grid = np.sort(p_c_grid)
-
-    hist_len = min(t, 288)
-    if hist_len >= 12:
-        trailing = frame.RRP.iloc[max(0, t - hist_len) : t].to_numpy(dtype=np.float64)
-        idx = np.linspace(0, len(trailing) - 1, min(num_scenarios, len(trailing)), dtype=int)
-        scenarios = np.concatenate([trailing[idx], np.array([-1000.0, 500.0, 2000.0, 6000.0], dtype=np.float64)])
-    else:
-        scenarios = np.array([-1000.0, 0.0, 30.0, 80.0, 200.0, 600.0, 2000.0, 6000.0], dtype=np.float64)
-
-    S = len(scenarios)
-    C_d = np.zeros((S, B_d), dtype=np.float64)
-    C_c = np.zeros((S, B_c), dtype=np.float64)
-    c_wear = battery.degradation_aud_mwh
-    eta_c = battery.eta_charge
-    eta_d = battery.eta_discharge
-    lam_charge_slices = np.array([-400.0, lam_d[0] * 0.4, lam_d[0] * 0.7, lam_d[0] * 0.95], dtype=np.float64)
-
-    for s in range(S):
-        pi = scenarios[s]
-        for b in range(B_d):
-            if pi >= p_d_grid[b]:
-                C_d[s, b] = (pi - c_wear - lam_slice_d[b] / eta_d) * DT
-        for b in range(B_c):
-            if pi <= p_c_grid[b]:
-                C_c[s, b] = (-pi - c_wear + lam_charge_slices[b] * eta_c) * DT
-
-    n_vars = B_d + B_c + 1 + S
-    c_obj = np.zeros(n_vars, dtype=np.float64)
-    c_obj[:B_d] = -np.mean(C_d, axis=0)
-    c_obj[B_d : B_d + B_c] = -np.mean(C_c, axis=0)
-    c_obj[B_d + B_c] = beta_cvar
-    c_obj[B_d + B_c + 1 :] = beta_cvar / (alpha_quantile * S)
-
-    A_ub = []
-    b_ub = []
-    for s in range(S):
-        row = np.zeros(n_vars, dtype=np.float64)
-        row[:B_d] = -C_d[s]
-        row[B_d : B_d + B_c] = -C_c[s]
-        row[B_d + B_c] = -1.0
-        row[B_d + B_c + 1 + s] = -1.0
-        A_ub.append(row)
-        b_ub.append(0.0)
-
-    bounds = (
-        [(0.0, avail_d / B_d)] * B_d
-        + [(0.0, avail_c / B_c)] * B_c
-        + [(None, None)]
-        + [(0.0, None)] * S
-    )
-    res = linprog(
-        c_obj,
-        A_ub=np.array(A_ub, dtype=np.float64),
-        b_ub=np.array(b_ub, dtype=np.float64),
-        bounds=bounds,
-        method="highs",
-    )
-
-    c_bands = []
-    d_bands = []
-    if res.success:
-        q_d_opt = np.maximum(0.0, res.x[:B_d])
-        q_c_opt = np.maximum(0.0, res.x[B_d : B_d + B_c])
-        band_id = 1
-        for b in range(B_c):
-            if q_c_opt[b] > 1e-4:
-                c_bands.append(BDUBand(band_id, float(q_c_opt[b]), float(p_c_grid[b])))
-                band_id += 1
-        band_id = 1
-        for b in range(B_d):
-            if q_d_opt[b] > 1e-4:
-                d_bands.append(BDUBand(band_id, float(q_d_opt[b]), float(p_d_grid[b])))
-                band_id += 1
-
-    bid = BDUBid(consumption_bands=c_bands, generation_bands=d_bands)
-    bid.validate(avail_c, avail_d, market_cap_aud=market_cap_aud)
-    return bid
