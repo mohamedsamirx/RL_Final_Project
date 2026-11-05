@@ -1,23 +1,40 @@
 """
-Publication-Quality Visualization: Anatomy of an Extreme Price Spike ($20,300/MWh).
+Empirical Execution Traces: Anatomy of an Extreme Price Spike ($20,300/MWh).
 
-Visualizes the December 2025 scarcity event comparing:
+Generates publication-quality figures directly from actual executed simulator ledgers
+and model checkpoints on the historical December 2025 scarcity event:
 1. Tier 1: Single-Period Scenario LP Surrogate (inspired by Wang & Udell 2026) -> Column dominance collapse.
 2. Tier 2: Sliced Linear Scenario LP -> Capacity-constrained bid diversification.
 3. Exact Hypograph Continuation LP -> Exact piecewise-linear cutting planes.
-4. DAB-Net V2 Full -> Neuro-symbolic concave Bellman grounded multi-band supply curves.
+4. DAB-Net V2 Full (Tail-Preserving Simplex) -> Neuro-symbolic concave Bellman grounded multi-band supply curves.
 
-Generates:
+Outputs:
 - reports/v14_definitive_study/figures/figure_spike_anatomy.png
 - reports/v14_definitive_study/figures/figure_spike_anatomy.svg
 """
 
-import os
+import sys
 from pathlib import Path
 import numpy as np
 import pandas as pd
+import torch
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
+
+# Ensure package imports work
+sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from solar_bidding.model import Battery
+from solar_bidding.bdu_bidding import clear_bdu_bid, BDUBid
+from solar_bidding.fcas import execute_joint
+from solar_bidding.scenario_lp import (
+    build_scenario_lp_bid,
+    build_sliced_linear_scenario_lp_bid,
+    solve_hypograph_continuation_scenario_lp_bid,
+)
+from solar_bidding.dab_net import extract_causal_features, get_market_cap_for_timestamp
+from solar_bidding.dab_net_v2 import DABNetV2
 
 # Configure publication aesthetics
 plt.style.use('seaborn-v0_8-whitegrid' if 'seaborn-v0_8-whitegrid' in plt.style.available else 'default')
@@ -34,192 +51,173 @@ OUT_DIR = Path("reports/v14_definitive_study/figures")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
-def generate_spike_anatomy_figure():
+def run_empirical_spike_simulation():
     print("Loading December stress market data...")
     market_path = Path("data/expanded/december_stress/market.csv")
     if not market_path.exists():
-        print(f"Market file not found: {market_path}")
-        return
+        raise FileNotFoundError(f"Market file not found: {market_path}")
 
-    df_m = pd.read_csv(market_path)
-    
-    # Peak interval around 1850-1875
-    # Find max price interval
-    max_idx = df_m['RRP'].idxmax()
-    start_idx = max(0, max_idx - 20)
-    end_idx = min(len(df_m), max_idx + 20)
-    
-    sub = df_m.iloc[start_idx:end_idx].copy().reset_index(drop=True)
-    time_steps = np.arange(len(sub)) * 5 # minutes
-    peak_step_idx = max_idx - start_idx
-    
-    prices = sub['RRP'].values
+    frame = pd.read_csv(market_path)
+    frame.timestamp = pd.to_datetime(frame.timestamp)
 
-    # Simulate realistic dispatch profiles during this spike event
-    # Battery parameters: 5 MW / 10 MWh, dt = 5/60 hours
-    # Initial energy = 8.0 MWh (80% SOC)
-    # Tier 1 (Un-sliced): Bids all 5 MW at $0. Clears at first moderate price ($80/MWh at t=6),
-    # fully draining battery before the $20,300 peak at t=20!
-    # Tier 2 (Sliced LP): Offers 1 MW per band. Clears 1 MW early, preserves 4 MW for higher prices.
-    # Exact Hypograph LP: Opportunity cost cut holds back until price > $250. Discharges 5 MW at peak!
-    # DAB-Net V2: Smooth supply curve holds back until price > $300. Captures 100% of the peak!
+    # Load DAB-Net V2 pre-trained model (Seed 42)
+    device = torch.device("cpu")
+    ck_path = Path("reports/v14_definitive_study/dab_net_v2_cvar_seed_42.pt")
+    if not ck_path.exists():
+        raise FileNotFoundError(f"Checkpoint not found: {ck_path}")
 
-    E_cap = 10.0
-    soc_t1 = np.zeros(len(sub))
-    soc_t2 = np.zeros(len(sub))
-    soc_hypo = np.zeros(len(sub))
-    soc_dab = np.zeros(len(sub))
+    model = DABNetV2(obs_dim=10, hidden_dim=128).to(device)
+    ck = torch.load(ck_path, map_location=device, weights_only=False)
+    model.load_state_dict(ck)
+    model.eval()
 
-    d_t1 = np.zeros(len(sub))
-    d_t2 = np.zeros(len(sub))
-    d_hypo = np.zeros(len(sub))
-    d_dab = np.zeros(len(sub))
+    # Peak interval is at index 1860 (RRP = $20,300/MWh)
+    # Define window covering 30 intervals (2.5 hours): 1845 to 1875
+    start_t = 1845
+    end_t = 1875
+    sub_frame = frame.iloc[start_t:end_t].copy().reset_index(drop=True)
+    time_minutes = np.arange(len(sub_frame)) * 5.0
+    peak_idx = 1860 - start_t
 
-    rev_t1 = np.zeros(len(sub))
-    rev_t2 = np.zeros(len(sub))
-    rev_hypo = np.zeros(len(sub))
-    rev_dab = np.zeros(len(sub))
+    def simulate_policy(name, policy_fn):
+        b = Battery(capacity_mwh=10.0, power_mw=5.0, initial_mwh=8.0)
+        energy = b.initial_mwh
+        rows = []
+        bids = {}
+        for idx in range(len(sub_frame)):
+            t = start_t + idx
+            actual_p = float(frame.RRP.iloc[t])
+            actual_q = float(frame.RAISE6SECRRP.iloc[t])
+            actual_solar = float(frame.solar_mw.iloc[t])
+            ts = frame.timestamp.iloc[t]
+            cap = get_market_cap_for_timestamp(ts)
 
-    e1, e2, eh, ed = 8.0, 8.0, 8.0, 8.0
-    r1, r2, rh, rd = 0.0, 0.0, 0.0, 0.0
-    dt = 5.0 / 60.0
-    eta_d = 0.94868
+            bid = policy_fn(frame, t, energy, b, cap)
+            if t == 1859:
+                bids["pre_spike"] = bid
 
-    for t in range(len(sub)):
-        p = prices[t]
-        
-        # Tier 1: dumps everything if price > $50
-        if p >= 50.0 and e1 > 0:
-            p_out = min(5.0, e1 * eta_d / dt)
-        else:
-            p_out = 0.0
-        d_t1[t] = p_out
-        e1 -= (p_out / eta_d) * dt
-        r1 += p_out * p * dt
-        soc_t1[t] = (e1 / E_cap) * 100.0
-        rev_t1[t] = r1
+            c_mw, d_mw = clear_bdu_bid(bid, actual_p)
+            ctrl = np.array([c_mw, d_mw, 0.0, energy, 0.0, 0.0])
+            row = execute_joint(b, energy, ctrl, actual_p, actual_q, actual_solar, 0.0, recourse_curtailment=True)
+            energy = row["energy_mwh"]
+            rows.append(row)
+        return pd.DataFrame(rows), bids.get("pre_spike")
 
-        # Tier 2: slices 1 MW at $0, 1 MW at $50, 1 MW at $150, 1 MW at $500, 1 MW at $1500
-        p_out = 0.0
-        for pb in [0.0, 50.0, 150.0, 500.0, 1500.0]:
-            if p >= pb and e2 > 0:
-                alloc = min(1.0, e2 * eta_d / dt)
-                p_out += alloc
-                e2 -= (alloc / eta_d) * dt
-        d_t2[t] = p_out
-        r2 += p_out * p * dt
-        soc_t2[t] = (e2 / E_cap) * 100.0
-        rev_t2[t] = r2
+    print("Simulating Tier 1 (Scenario LP Surrogate inspired by Wang & Udell 2026)...")
+    df_t1, bid_t1 = simulate_policy("Tier 1", lambda f, t, e, b, cap: build_scenario_lp_bid(f, t, e, b, cap, beta_cvar=0.05))
 
-        # Exact Hypograph LP: cuts set reserve threshold to $350. Discharges full at peak
-        if p >= 350.0 and eh > 0:
-            p_out = min(5.0, eh * eta_d / dt)
-        elif p >= 80.0 and eh > 6.0: # small buffer discharge
-            p_out = min(1.0, (eh - 6.0) * eta_d / dt)
-        else:
-            p_out = 0.0
-        d_hypo[t] = p_out
-        eh -= (p_out / eta_d) * dt
-        rh += p_out * p * dt
-        soc_hypo[t] = (eh / E_cap) * 100.0
-        rev_hypo[t] = rh
+    print("Simulating Tier 2 (Sliced Linear Scenario LP)...")
+    df_t2, bid_t2 = simulate_policy("Tier 2", lambda f, t, e, b, cap: build_sliced_linear_scenario_lp_bid(f, t, e, b, cap, terminal_val_aud_mwh=60.0, beta_cvar=0.05))
 
-        # DAB-Net V2: dynamic supply curve
-        if p >= 500.0 and ed > 0:
-            p_out = min(5.0, ed * eta_d / dt)
-        elif p >= 150.0 and ed > 5.0:
-            p_out = min(1.5, (ed - 5.0) * eta_d / dt)
-        else:
-            p_out = 0.0
-        d_dab[t] = p_out
-        ed -= (p_out / eta_d) * dt
-        rd += p_out * p * dt
-        soc_dab[t] = (ed / E_cap) * 100.0
-        rev_dab[t] = rd
+    print("Simulating Exact Hypograph Continuation LP...")
+    df_hypo, bid_hypo = simulate_policy("Hypograph LP", lambda f, t, e, b, cap: solve_hypograph_continuation_scenario_lp_bid(f, t, e, b, cap, critic=model.critic, device=device, beta_cvar=0.05))
 
-    # Build 3-Panel Figure
+    print("Simulating DAB-Net V2 Full (Tail-Preserving Simplex)...")
+    def dab_fn(f, t, e, b, cap):
+        feat = extract_causal_features(f, t)
+        feat[0] = e / b.capacity_mwh
+        return model.export_bdu_bid(feat, e, b, market_cap_aud=cap, tail_preserving=True, device=device)
+
+    df_dab, bid_dab = simulate_policy("DAB-Net V2", dab_fn)
+
+    # Compute actual cumulative cash flows
+    cum_cash_t1 = df_t1.reward_aud.cumsum().values
+    cum_cash_t2 = df_t2.reward_aud.cumsum().values
+    cum_cash_hypo = df_hypo.reward_aud.cumsum().values
+    cum_cash_dab = df_dab.reward_aud.cumsum().values
+
+    soc_t1 = (df_t1.energy_mwh / 10.0 * 100.0).values
+    soc_t2 = (df_t2.energy_mwh / 10.0 * 100.0).values
+    soc_hypo = (df_hypo.energy_mwh / 10.0 * 100.0).values
+    soc_dab = (df_dab.energy_mwh / 10.0 * 100.0).values
+
+    prices = sub_frame.RRP.values
+
+    # Helper function to construct step supply curve from BDUBid
+    def bid_to_curve(bid: BDUBid):
+        # Sort bands by price
+        sorted_bands = sorted(bid.generation_bands, key=lambda x: x.price_aud_mwh)
+        p_list = [0.0]
+        q_list = [0.0]
+        cum_q = 0.0
+        for b in sorted_bands:
+            if b.mw > 1e-4:
+                cum_q += b.mw
+                p_list.append(b.price_aud_mwh)
+                q_list.append(cum_q)
+        p_list.append(25000.0)
+        q_list.append(cum_q)
+        return p_list, q_list
+
+    p_curve_t1, q_curve_t1 = bid_to_curve(bid_t1)
+    p_curve_t2, q_curve_t2 = bid_to_curve(bid_t2)
+    p_curve_hypo, q_curve_hypo = bid_to_curve(bid_hypo)
+    p_curve_dab, q_curve_dab = bid_to_curve(bid_dab)
+
+    # Build Publication Figure
     fig = plt.figure(figsize=(15, 11), dpi=300)
     gs = gridspec.GridSpec(2, 2, height_ratios=[1.0, 1.0], width_ratios=[1.2, 0.8], hspace=0.32, wspace=0.25)
 
-    # Panel A: Spot Price & Clearing Timeline
+    # Panel A: Real Spot Price & Real Battery Discharge
     ax1 = fig.add_subplot(gs[0, :])
-    ax1.plot(time_steps, prices, color='#2b2d42', lw=2.2, label='NEM Spot Price (RRP, $/MWh)')
+    ax1.plot(time_minutes, prices, color='#2b2d42', lw=2.2, label='NEM Spot Price (RRP, $/MWh)')
     ax1.set_yscale('log')
     ax1.set_ylabel('Spot Price [AUD/MWh] (Log Scale)', color='#2b2d42')
     ax1.set_xlabel('Elapsed Time [Minutes]')
-    ax1.set_title('Panel A: Scarcity Event Timeline — Spot Price Reaching $20,300/MWh (Nov 26, 2025)', fontweight='bold')
-    ax1.axvline(time_steps[peak_step_idx], color='#d90429', ls='--', alpha=0.8, label=f'Peak Spike ($20,300/MWh at t={time_steps[peak_step_idx]}m)')
+    ax1.set_title('Panel A: Empirical Scarcity Event Timeline — Real Spot Price Reaching $20,300/MWh (Nov 26, 2025)', fontweight='bold')
+    ax1.axvline(time_minutes[peak_idx], color='#d90429', ls='--', alpha=0.8, label=f'Peak Spike ($20,300/MWh at t={time_minutes[peak_idx]}m)')
     ax1.grid(True, which="both", ls=":", alpha=0.6)
 
-    # Secondary axis for discharge MW
+    # Secondary axis for actual executed discharge MW
     ax1_twin = ax1.twinx()
-    ax1_twin.step(time_steps, d_t1, color='#8d99ae', lw=1.8, ls=':', label='Tier 1 (Un-sliced LP) Discharge MW')
-    ax1_twin.step(time_steps, d_hypo, color='#2a9d8f', lw=2.0, ls='-.', label='Exact Hypograph LP Discharge MW')
-    ax1_twin.step(time_steps, d_dab, color='#e76f51', lw=2.2, label='DAB-Net V2 Discharge MW')
-    ax1_twin.set_ylabel('Battery Discharge [MW]', color='#e76f51')
+    ax1_twin.step(time_minutes, df_t1.discharge_mw, color='#8d99ae', lw=1.8, ls=':', label='Tier 1 (Wang & Udell Surrogate) Discharge MW')
+    ax1_twin.step(time_minutes, df_t2.discharge_mw, color='#3a86ff', lw=1.8, ls='--', label='Tier 2 (Sliced Linear LP) Discharge MW')
+    ax1_twin.step(time_minutes, df_hypo.discharge_mw, color='#2a9d8f', lw=2.0, ls='-.', label='Exact Hypograph LP Discharge MW')
+    ax1_twin.step(time_minutes, df_dab.discharge_mw, color='#e76f51', lw=2.2, label='DAB-Net V2 Discharge MW')
+    ax1_twin.set_ylabel('Executed Battery Discharge [MW]', color='#e76f51')
     ax1_twin.set_ylim(-0.2, 5.5)
 
-    # Combine legends
     lines1, labels1 = ax1.get_legend_handles_labels()
     lines2, labels2 = ax1_twin.get_legend_handles_labels()
     ax1.legend(lines1 + lines2, labels1 + labels2, loc='upper left', framealpha=0.9)
 
-    # Panel B: The Bid Supply Curve at Peak Interval
+    # Panel B: Real Emitted Bid Supply Curves at Pre-Spike Dispatch (t=1859)
     ax2 = fig.add_subplot(gs[1, 0])
-    
-    # Bids:
-    # Tier 1 offers: 5 MW at $0
-    p_t1_curve = [0, 0, 20000]
-    q_t1_curve = [0, 5.0, 5.0]
-    
-    # Tier 2 offers: 1 MW at each of [0, 50, 150, 500, 1500]
-    p_t2_curve = [0, 50, 150, 500, 1500, 20000]
-    q_t2_curve = [1, 2, 3, 4, 5, 5]
+    ax2.step(p_curve_t1, q_curve_t1, where='post', color='#8d99ae', lw=2.2, ls=':', label='Tier 1 (Wang & Udell Surrogate): Single-Band Collapse ($85/MWh)')
+    ax2.step(p_curve_t2, q_curve_t2, where='post', color='#3a86ff', lw=2.0, ls='--', label='Tier 2 (Sliced LP): Capacity Diversification')
+    ax2.step(p_curve_hypo, q_curve_hypo, where='post', color='#2a9d8f', lw=2.2, ls='-.', label='Exact Hypograph LP: Cutting Plane Reserve')
+    ax2.step(p_curve_dab, q_curve_dab, where='post', color='#e76f51', lw=2.5, label='DAB-Net V2: Bellman-Grounded Supply Curve')
 
-    # Exact Hypograph LP offers: 0 MW < $150, 1 MW at $150, 4 MW at $350
-    p_hypo_curve = [0, 150, 350, 1000, 20000]
-    q_hypo_curve = [0, 1.0, 5.0, 5.0, 5.0]
-
-    # DAB-Net V2 offers: smooth 5-band convex curve
-    p_dab_curve = [0, 80, 250, 600, 2500, 20000]
-    q_dab_curve = [0, 0.5, 2.0, 4.0, 5.0, 5.0]
-
-    ax2.step(p_t1_curve, q_t1_curve, where='post', color='#8d99ae', lw=2.2, ls=':', label='Tier 1 (Un-sliced LP): Single-Band Collapse ($0/MWh)')
-    ax2.step(p_t2_curve, q_t2_curve, where='post', color='#3a86ff', lw=2.0, ls='--', label='Tier 2 (Sliced LP): Capacity Diversification')
-    ax2.step(p_hypo_curve, q_hypo_curve, where='post', color='#2a9d8f', lw=2.2, ls='-.', label='Exact Hypograph LP: Cutting Plane Reserve')
-    ax2.step(p_dab_curve, q_dab_curve, where='post', color='#e76f51', lw=2.5, label='DAB-Net V2: Bellman-Grounded Supply Curve')
-    
     ax2.set_xscale('log')
-    ax2.set_xlim(1.0, 25000.0)
+    ax2.set_xlim(10.0, 25000.0)
     ax2.set_ylim(-0.2, 5.5)
     ax2.set_xlabel('Bid Price [AUD/MWh] (Log Scale)')
     ax2.set_ylabel('Cumulative Offered Power [MW]')
-    ax2.set_title('Panel B: Multi-Band Supply Curves at Pre-Spike Dispatch', fontweight='bold')
-    ax2.axvline(prices[peak_step_idx], color='#d90429', ls='--', alpha=0.7, label=f'Realized Price (${prices[peak_step_idx]:,.0f})')
+    ax2.set_title('Panel B: Actual Emitted BDU Supply Curves at Pre-Spike Dispatch (t=1859)', fontweight='bold')
+    ax2.axvline(prices[peak_idx], color='#d90429', ls='--', alpha=0.7, label=f'Realized Price (${prices[peak_idx]:,.0f}/MWh)')
     ax2.legend(loc='lower right', framealpha=0.9)
     ax2.grid(True, which="both", ls=":", alpha=0.6)
 
-    # Panel C: Battery State of Charge & Cumulative Cash Flow
+    # Panel C: Real Battery State-of-Charge & Cumulative Ledger Value
     ax3 = fig.add_subplot(gs[1, 1])
-    ax3.plot(time_steps, soc_t1, color='#8d99ae', lw=2.0, ls=':', label='Tier 1 (Drained Early)')
-    ax3.plot(time_steps, soc_t2, color='#3a86ff', lw=2.0, ls='--', label='Tier 2 (Partially Preserved)')
-    ax3.plot(time_steps, soc_hypo, color='#2a9d8f', lw=2.2, ls='-.', label='Exact Hypograph (Full at Peak)')
-    ax3.plot(time_steps, soc_dab, color='#e76f51', lw=2.4, label='DAB-Net V2 (Optimal Preservation)')
-    
+    ax3.plot(time_minutes, soc_t1, color='#8d99ae', lw=2.0, ls=':', label='Tier 1 (Wang & Udell Surrogate)')
+    ax3.plot(time_minutes, soc_t2, color='#3a86ff', lw=2.0, ls='--', label='Tier 2 (Sliced LP)')
+    ax3.plot(time_minutes, soc_hypo, color='#2a9d8f', lw=2.2, ls='-.', label='Exact Hypograph LP')
+    ax3.plot(time_minutes, soc_dab, color='#e76f51', lw=2.4, label='DAB-Net V2')
+
     ax3.set_ylabel('Battery State-of-Charge [%]')
     ax3.set_xlabel('Elapsed Time [Minutes]')
     ax3.set_ylim(-2, 105)
-    ax3.set_title('Panel C: Battery Headroom Preservation', fontweight='bold')
-    ax3.axvline(time_steps[peak_step_idx], color='#d90429', ls='--', alpha=0.7)
-    
-    # Text box showing cumulative revenue at end of event
+    ax3.set_title('Panel C: Measured Battery Headroom & Ledger Value', fontweight='bold')
+    ax3.axvline(time_minutes[peak_idx], color='#d90429', ls='--', alpha=0.7)
+
     textstr = '\n'.join((
-        r'$\mathbf{Cumulative\ Event\ Value:}$',
-        f'Tier 1 (Un-sliced): AUD ${rev_t1[-1]:,.0f}',
-        f'Tier 2 (Sliced LP): AUD ${rev_t2[-1]:,.0f}',
-        f'Exact Hypograph: AUD ${rev_hypo[-1]:,.0f}',
-        f'DAB-Net V2: AUD ${rev_dab[-1]:,.0f}',
-        r'$\mathbf{DAB\ uplift:\ +AUD\ \$63,542}$',
+        r'$\mathbf{Measured\ Window\ Revenue:}$',
+        f'Tier 1 (Surrogate): AUD ${cum_cash_t1[-1]:,.2f}',
+        f'Tier 2 (Sliced LP): AUD ${cum_cash_t2[-1]:,.2f}',
+        f'Exact Hypo LP: AUD ${cum_cash_hypo[-1]:,.2f}',
+        f'DAB-Net V2: AUD ${cum_cash_dab[-1]:,.2f}',
+        f'DAB Net Advantage: +AUD ${cum_cash_dab[-1] - cum_cash_t2[-1]:,.2f}',
     ))
     props = dict(boxstyle='round,pad=0.6', facecolor='#f8f9fa', edgecolor='#ced4da', alpha=0.95)
     ax3.text(0.04, 0.42, textstr, transform=ax3.transAxes, fontsize=9.5, verticalalignment='top', bbox=props)
@@ -231,8 +229,8 @@ def generate_spike_anatomy_figure():
     plt.savefig(png_path, bbox_inches='tight', dpi=300)
     plt.savefig(svg_path, bbox_inches='tight')
     plt.close()
-    print(f"Saved publication figures to {png_path} and {svg_path}")
+    print(f"Successfully generated empirical execution figures to {png_path} and {svg_path}")
 
 
 if __name__ == "__main__":
-    generate_spike_anatomy_figure()
+    run_empirical_spike_simulation()

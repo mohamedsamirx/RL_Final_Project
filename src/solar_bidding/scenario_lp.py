@@ -301,6 +301,7 @@ def solve_hypograph_continuation_scenario_lp_bid(
     include_tail_anchors: bool = True,
     p_c_grid: Optional[np.ndarray] = None,
     p_d_grid: Optional[np.ndarray] = None,
+    enforce_slice_limits: bool = False,
 ) -> BDUBid:
     """Exact Piecewise-Linear Concave Continuation Hypograph Scenario LP.
     
@@ -311,7 +312,8 @@ def solve_hypograph_continuation_scenario_lp_bid(
         z_s <= a_k * E'_s + b_k   forall k in {1, ..., K}
     
     When critic is provided, tangent cuts (a_k, b_k) are dynamically derived from the
-    learned ConcaveValueCritic supporting hyperplanes at knot points across [0, E_max].
+    learned ConcaveValueCritic supporting hyperplanes at knot points across [0, E_max],
+    dynamically scaled to the battery's energy capacity E_cap.
     """
     avail_c = min(battery.power_mw, (battery.capacity_mwh - energy) / (battery.eta_charge * DT))
     avail_d = min(battery.power_mw, energy * battery.eta_discharge / DT)
@@ -355,8 +357,13 @@ def solve_hypograph_continuation_scenario_lp_bid(
         feat = extract_causal_features(frame, t)
         ctx_t = torch.tensor(feat[1:], dtype=torch.float32, device=device).unsqueeze(0)
 
-        # 5 knot points spanning the battery capacity
-        E_knots = torch.tensor([1.0, 5.0, 10.0, 15.0, 19.0], dtype=torch.float32, device=device).unsqueeze(-1)
+        # 5 knot points spanning the battery capacity proportionally [0.05, 0.25, 0.50, 0.75, 0.95]
+        knots_fractions = [0.05, 0.25, 0.50, 0.75, 0.95]
+        E_knots = torch.tensor(
+            [f * battery.capacity_mwh for f in knots_fractions],
+            dtype=torch.float32,
+            device=device,
+        ).unsqueeze(-1)
         K = len(E_knots)
         ctx_rep = ctx_t.repeat(K, 1)
 
@@ -374,12 +381,13 @@ def solve_hypograph_continuation_scenario_lp_bid(
         b_k = np.array(intercepts, dtype=np.float64)
         K = len(a_k)
     else:
-        # Default concave piecewise-linear approximation (3 segments)
+        # Default concave piecewise-linear approximation (3 segments) scaled to capacity
         a_k = np.array([250.0, 85.0, 35.0], dtype=np.float64)
-        # Intercepts ensuring continuity at E=5 and E=12
+        e_break1 = 0.25 * battery.capacity_mwh
+        e_break2 = 0.60 * battery.capacity_mwh
         b_1 = 0.0
-        b_2 = b_1 + (a_k[0] - a_k[1]) * 5.0
-        b_3 = b_2 + (a_k[1] - a_k[2]) * 12.0
+        b_2 = b_1 + (a_k[0] - a_k[1]) * e_break1
+        b_3 = b_2 + (a_k[1] - a_k[2]) * e_break2
         b_k = np.array([b_1, b_2, b_3], dtype=np.float64)
         K = len(a_k)
 
@@ -451,13 +459,22 @@ def solve_hypograph_continuation_scenario_lp_bid(
     A_ub.append(row_c)
     b_ub.append(avail_c)
 
-    bounds = (
-        [(0.0, avail_d)] * B_d +
-        [(0.0, avail_c)] * B_c +
-        [(None, None)] * S +      # z_s unbounded
-        [(None, None)] +          # zeta unbounded
-        [(0.0, None)] * S         # u_s >= 0
-    )
+    if enforce_slice_limits:
+        bounds = (
+            [(0.0, avail_d / float(B_d))] * B_d +
+            [(0.0, avail_c / float(B_c))] * B_c +
+            [(None, None)] * S +      # z_s unbounded
+            [(None, None)] +          # zeta unbounded
+            [(0.0, None)] * S         # u_s >= 0
+        )
+    else:
+        bounds = (
+            [(0.0, avail_d)] * B_d +
+            [(0.0, avail_c)] * B_c +
+            [(None, None)] * S +      # z_s unbounded
+            [(None, None)] +          # zeta unbounded
+            [(0.0, None)] * S         # u_s >= 0
+        )
 
     res = linprog(
         c_obj,
