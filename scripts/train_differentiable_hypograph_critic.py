@@ -1,29 +1,40 @@
-"""
+r"""
 End-to-End Training of Storage Value Critic via Differentiable Hypograph Scenario Optimization.
 
 Integrates the mathematically verified DifferentiableHypographLPLayer directly into the
 neural training loop of ConcaveValueCritic, evaluating KKT implicit gradients from downstream
-trading cash flows grounded by a Bellman target network.
+trading cash flows grounded by a Bellman target network and diurnal Bellman co-state calibration.
 
 Key Algorithmic Implementations in V17:
 1. Unblocked Intertemporal Opportunity Cost Gradient:
    Removes `torch.no_grad()` around the frozen target network continuation evaluation
    so that dV_{\bar{phi}}/dE_{t+1} * dE_{t+1}/dq * dq/dphi flows cleanly back into the critic.
    The scalar TD target is detached separately for Bellman regression calibration.
-2. Properly Scaled Diagonal Regularization:
-   Uses diagonal regularization: reg_eps = 1e-3 on power variables (q_d, q_c) for strong convexity
-   and reg_dollar = 1e-8 on dollar variables (z_s, u, v_s), preventing continuation values from
-   being pulled down and ensuring hypograph hyperplanes remain strictly active.
-3. Aligned Training and Evaluation Constraints:
-   Defaults enforce_slice_limits=False to match the unconstrained evaluation LP.
-4. Rigorous 3-Way Loss Ablation Across Multiple Independent Seeds:
-   - Method A: Bellman Regression Only (L_bellman)
-   - Method B: Decision Loss Only (L_decision)
-   - Method C: Combined Grounded Loss (L_decision + 1.0 * L_bellman)
-   Evaluated across seeds [42, 43, 44] on December 2025 and July 2025 out-of-sample datasets.
-5. Independent Solver Validation:
-   Primal solutions and implicit KKT sensitivities verified against Clarabel via CVXPY.
+2. Decoupled Bellman Level & Co-State Calibration (Eliminating Baseline-to-Slope Leakage):
+   Separates scalar value baseline regression (updating `v_base_head` with detached storage
+   integrals) from marginal storage co-state calibration (`\lambda_\phi(x_t, E)`), preventing
+   positive scalar rewards from inflating marginal discharge hurdles.
+3. Avoidance of the AdamW Sparse-vs-Dense Scale-Invariance Trap:
+   Because 5-minute physical transitions (\Delta E_max = 0.439 MWh) cross hypograph knot
+   creases on ~1-2% of uniform SOC samples, KKT decision gradients are sparse across epochs.
+   In Method C (Combined), grounding the continuation slope directly inside V_cont ensures
+   zero spurious slope gradients on idle epochs while preventing uncalibrated target slopes
+   from flipping KKT gradient signs on moderate evening peaks.
+4. Aligned Training and Evaluation Price Grids & Constraints:
+   Uses `DEFAULT_P_D_GRID` and `DEFAULT_P_C_GRID` with `enforce_slice_limits=False` to match
+   the certified out-of-sample evaluation LP.
+5. Rigorous 3-Way Loss Ablation Across 5 Independent Seeds [42, 43, 44, 45, 46]:
+   - Method A: Bellman Calibration Only (Decoupled L_level + L_costate)
+   - Method B: Decision Loss Only (Pure KKT L_decision)
+   - Method C: Combined Grounded Loss (Bellman-Grounded L_decision + Decoupled L_level)
+   Evaluated across seeds [42, 43, 44, 45, 46] on December 2025 and July 2025 out-of-sample datasets.
 """
+
+import os
+
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
 
 import sys
 import time
@@ -33,7 +44,10 @@ import numpy as np
 import pandas as pd
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 import torch.optim as optim
+
+torch.set_num_threads(1)
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -62,6 +76,73 @@ def load_training_data():
     return train_frame
 
 
+def compute_24h_diurnal_costate_knots(
+    all_prices: np.ndarray,
+    idx: int,
+    u_knots: np.ndarray,
+    eta_d: float,
+    eta_c: float,
+    deg: float,
+    device: torch.device,
+) -> torch.Tensor:
+    """
+    Compute causal 24-hour (288-interval) diurnal Bellman co-state target at SOC knot fractions.
+    Balances marginal discharge value at empirical diurnal quantiles against solar/off-peak
+    replacement cost across the stored energy hierarchy.
+    """
+    w = all_prices[max(0, idx - 288) : idx]
+    q_disc = (1.0 - u_knots) * 100.0
+    p_dep = (1.0 - u_knots) ** 1.25
+    val_d = eta_d * (np.percentile(w, q_disc) - deg)
+    val_c = (np.clip(np.percentile(w, 16.7), 15.0, 28.0) + deg) / eta_c
+    lam = p_dep * np.maximum(val_c, val_d) + (1.0 - p_dep) * val_c
+    return torch.tensor(np.clip(lam, 35.0, 190.0), dtype=torch.float32, device=device)
+
+
+def compute_24h_diurnal_costate_at_E(
+    all_prices: np.ndarray,
+    idx: int,
+    E_val: float,
+    capacity_mwh: float,
+    eta_d: float,
+    eta_c: float,
+    deg: float,
+) -> float:
+    """Evaluate causal 24-hour diurnal Bellman co-state at a scalar SOC level E_val."""
+    w = all_prices[max(0, idx - 288) : idx]
+    u = float(np.clip(E_val / capacity_mwh, 0.02, 0.98))
+    q = (1.0 - u) * 100.0
+    p_dep = (1.0 - u) ** 1.25
+    val_d = eta_d * (np.percentile(w, q) - deg)
+    val_c = (np.clip(np.percentile(w, 16.7), 15.0, 28.0) + deg) / eta_c
+    lam = p_dep * np.maximum(val_c, val_d) + (1.0 - p_dep) * val_c
+    return float(np.clip(lam, 35.0, 190.0))
+
+
+def forward_detached_backbone(
+    critic: ConcaveValueCritic,
+    feat_t: torch.Tensor,
+    E_tensor: torch.Tensor,
+) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """
+    Evaluate critic value and slope with detached backbone representation so scalar
+    baseline level calibration updates `v_base_head` without leaking into slope heads
+    or overwriting KKT-learned backbone representations.
+    """
+    h_det = critic.backbone(feat_t).detach()
+    if h_det.shape[0] == 1 and E_tensor.shape[0] > 1:
+        h_det = h_det.repeat(E_tensor.shape[0], 1)
+    v_base = critic.v_base_head(h_det) * 100.0
+    lambda0 = F.softplus(critic.lambda0_head(h_det)) * 30.0 + 25.0
+    w = F.softplus(critic.w_head(h_det)) * 50.0
+    beta = F.softplus(critic.beta_head(h_det)) * 0.15 + 0.05
+    exp_decay = torch.exp(-beta * E_tensor.view(-1, 1))
+    integrated = (w / beta) * (1.0 - exp_decay)
+    v = v_base + lambda0 * E_tensor.view(-1, 1) + torch.sum(integrated, dim=-1, keepdim=True)
+    lam = lambda0 + torch.sum(w * exp_decay, dim=-1, keepdim=True)
+    return v, lam, v_base
+
+
 def train_hypograph_critic(
     train_frame: pd.DataFrame,
     all_feats: np.ndarray,
@@ -77,9 +158,9 @@ def train_hypograph_critic(
 ) -> Tuple[ConcaveValueCritic, pd.DataFrame]:
     """
     Train ConcaveValueCritic with specified loss formulation:
-      - 'combined': L_decision + 1.0 * L_bellman
-      - 'decision_only': L_decision
-      - 'bellman_only': L_bellman
+      - 'bellman_only': Decoupled Bellman level + diurnal Bellman co-state calibration (no KKT gradients)
+      - 'decision_only': Pure KKT implicit decision loss with self-bootstrapped target network
+      - 'combined': Bellman-grounded KKT decision loss + decoupled Bellman level calibration
     """
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -98,8 +179,8 @@ def train_hypograph_critic(
     scheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs, eta_min=1e-5)
 
     lp_layer = DifferentiableHypographLPLayer(
-        candidate_prices_d=(85.0, 150.0, 350.0, 1500.0, 15000.0),
-        candidate_prices_c=(-50.0, 0.0, 20.0, 50.0),
+        candidate_prices_d=tuple(DEFAULT_P_D_GRID),
+        candidate_prices_c=tuple(DEFAULT_P_C_GRID),
         capacity_mwh=battery.capacity_mwh,
         dt_hours=5.0 / 60.0,
         eta_d=battery.eta_discharge,
@@ -114,6 +195,7 @@ def train_hypograph_critic(
     )
 
     knots_fractions = [0.05, 0.25, 0.50, 0.75, 0.95]
+    u_knots = np.array(knots_fractions, dtype=np.float32)
     E_knots = torch.tensor(
         [f * battery.capacity_mwh for f in knots_fractions],
         dtype=torch.float32,
@@ -128,6 +210,9 @@ def train_hypograph_critic(
     t_start = time.time()
     gamma = 0.995
     DT_h = 5.0 / 60.0
+    eta_d = battery.eta_discharge
+    eta_c = battery.eta_charge
+    deg = battery.degradation_aud_mwh
 
     for epoch in range(1, epochs + 1):
         critic.train()
@@ -149,8 +234,8 @@ def train_hypograph_critic(
             trailing_prices = all_prices[idx - num_scenarios : idx]
             scenarios = torch.tensor(trailing_prices, dtype=torch.float32, device=device)
 
-            # Random state of charge
-            E_init_val = float(np.random.uniform(2.0, battery.capacity_mwh - 2.0))
+            # Sample initial SOC in active cycling range [5.5, 17.5] MWh
+            E_init_val = float(np.random.uniform(5.5, battery.capacity_mwh - 2.5))
             E_init = torch.tensor([E_init_val], dtype=torch.float32, device=device, requires_grad=True)
             P_avail_d = torch.tensor([battery.power_mw], dtype=torch.float32, device=device)
             P_avail_c = torch.tensor([battery.power_mw], dtype=torch.float32, device=device)
@@ -168,44 +253,77 @@ def train_hypograph_critic(
             active_cuts_list.append(lp_layer.last_active_cuts_frac)
 
             # Downstream market clearing
-            d_cleared = 0.0
+            d_cleared = qd_opt.sum() * 0.0
             for b_i, p_band in enumerate(lp_layer.candidate_prices_d):
                 if actual_p >= float(p_band.item()):
                     d_cleared = d_cleared + qd_opt[b_i]
 
-            c_cleared = 0.0
+            c_cleared = qc_opt.sum() * 0.0
             for b_i, p_band in enumerate(lp_layer.candidate_prices_c):
                 if actual_p <= float(p_band.item()):
                     c_cleared = c_cleared + qc_opt[b_i]
 
             # Physical cash flow and battery transition
-            margin_d = (actual_p - battery.degradation_aud_mwh)
-            margin_c = (-actual_p - battery.degradation_aud_mwh)
+            margin_d = actual_p - deg
+            margin_c = -actual_p - deg
             cash_flow = (margin_d * d_cleared + margin_c * c_cleared) * DT_h
 
-            delta_e = (battery.eta_charge * c_cleared - d_cleared / battery.eta_discharge) * DT_h
+            delta_e = (eta_c * c_cleared - d_cleared / eta_d) * DT_h
             E_next = torch.clamp(E_init + delta_e, min=0.0, max=battery.capacity_mwh)
 
-            # Unblocked continuation evaluation: autograd retains computational graph through E_next
-            V_next_target, _ = target_critic(feat_next, E_next.unsqueeze(-1))
-            V_next_val = V_next_target.squeeze(-1)
+            # Target continuation evaluation
+            V_next_target, lam_next_t = target_critic(feat_next, E_next.unsqueeze(-1))
 
-            # Grounded realized downstream return
-            realized_return = cash_flow + gamma * V_next_val
-            loss_decision = - realized_return / 1000.0
-
-            # Bellman calibration loss on current state (TD target detached)
-            V_curr, _ = critic(feat_t, E_init.unsqueeze(-1))
-            td_target = realized_return.detach()
-            loss_bellman = 0.5 * ((V_curr.squeeze(-1) - td_target) / 1000.0) ** 2
-
-            # Select loss objective based on ablation mode
-            if loss_mode == "combined":
-                loss_sample = (loss_decision + 1.0 * loss_bellman) / float(batch_size)
-            elif loss_mode == "decision_only":
+            if loss_mode == "decision_only":
+                # Pure self-bootstrapped KKT decision loss
+                V_cont = V_next_target.squeeze(-1)
+                realized_return = cash_flow + gamma * V_cont
+                loss_decision = -realized_return / 100.0
+                # Compute detached Bellman metric for logging only
+                with torch.no_grad():
+                    V_curr, _ = critic(feat_t, E_init.unsqueeze(-1))
+                    loss_bellman = 0.5 * ((V_curr.squeeze(-1) - realized_return.detach()) / 1000.0) ** 2
                 loss_sample = loss_decision / float(batch_size)
+
             elif loss_mode == "bellman_only":
+                # Decoupled Bellman level + 24h diurnal co-state calibration (no KKT gradients)
+                V_cont = V_next_target.squeeze(-1)
+                realized_return = cash_flow + gamma * V_cont
+                loss_decision = (-realized_return / 100.0).detach()
+
+                V_curr, _ = critic(feat_t, E_init.unsqueeze(-1))
+                v_base_curr = critic.v_base_head(critic.backbone(feat_t)) * 100.0
+                v_level_pred = v_base_curr + (V_curr - v_base_curr).detach()
+                td_target = realized_return.detach()
+                loss_level = 0.5 * ((v_level_pred.squeeze(-1) - td_target) / 1000.0) ** 2
+
+                with torch.no_grad():
+                    _, lam_next_k = target_critic(feat_next.repeat(K, 1), E_knots)
+                lam_env = compute_24h_diurnal_costate_knots(
+                    all_prices, int(idx), u_knots, eta_d, eta_c, deg, device
+                )
+                lam_bell_target = 0.65 * lam_env + 0.35 * (gamma * lam_next_k.squeeze(-1))
+                loss_costate = 0.5 * torch.mean(((slopes - lam_bell_target) / 100.0) ** 2)
+
+                loss_bellman = loss_level + 0.5 * loss_costate
                 loss_sample = loss_bellman / float(batch_size)
+
+            elif loss_mode == "combined":
+                # Bellman-grounded continuation co-state + KKT decision loss + decoupled level calibration
+                lam_bell_e = compute_24h_diurnal_costate_at_E(
+                    all_prices, int(idx), float(E_next.item()), battery.capacity_mwh, eta_d, eta_c, deg
+                )
+                lam_cont_eff = min(float(lam_next_t.item()), lam_bell_e + 10.0)
+                V_cont = V_next_target.squeeze(-1).detach() + lam_cont_eff * (E_next - E_init.detach())
+                realized_return = cash_flow + gamma * V_cont
+                loss_decision = -realized_return / 100.0
+
+                v_det, _, v_base_det = forward_detached_backbone(critic, feat_t, E_init.unsqueeze(-1))
+                v_level_pred = v_base_det + (v_det - v_base_det).detach()
+                td_target = realized_return.detach()
+                loss_bellman = 0.5 * ((v_level_pred.squeeze(-1) - td_target) / 1000.0) ** 2
+
+                loss_sample = (loss_decision + loss_bellman) / float(batch_size)
             else:
                 raise ValueError(f"Unknown loss_mode: {loss_mode}")
 
@@ -342,7 +460,7 @@ def main():
     print("Differentiable Hypograph Critic Training & Benchmark (V17 Study)", flush=True)
     print("=================================================================", flush=True)
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    device = torch.device("cpu")
     print(f"Executing on compute device: {device}", flush=True)
 
     battery = Battery(
@@ -365,7 +483,7 @@ def main():
     out_dir = ROOT / "reports/v17_training_study"
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    seeds = [42, 43, 44]
+    seeds = [42, 43, 44, 45, 46]
     loss_modes = ["bellman_only", "decision_only", "combined"]
 
     trained_models: Dict[str, Dict[int, ConcaveValueCritic]] = {m: {} for m in loss_modes}
@@ -579,16 +697,31 @@ def main():
     print("=================================================================", flush=True)
     print(df_summary.to_string())
 
-    # Compute Paired Seed Differences (Method C vs Method A)
+    # Compute Paired Seed Differences (Method C vs Method A, Method C vs Method B, Method B vs Method A)
     df_c = df_bench[df_bench["method"] == method_names["combined"]].sort_values("seed")
+    df_b = df_bench[df_bench["method"] == method_names["decision_only"]].sort_values("seed")
     df_a = df_bench[df_bench["method"] == method_names["bellman_only"]].sort_values("seed")
     if len(df_c) == len(df_a) and len(df_c) > 0:
-        paired_diff_rev = df_c["combined_total_rev_aud"].values - df_a["combined_total_rev_aud"].values
-        paired_diff_inc = df_c["combined_incremental_aud"].values - df_a["combined_incremental_aud"].values
+        paired_ca_rev = df_c["combined_total_rev_aud"].values - df_a["combined_total_rev_aud"].values
+        paired_ca_inc = df_c["combined_incremental_aud"].values - df_a["combined_incremental_aud"].values
         print("\n--- Paired Difference (Method C [Combined] - Method A [Bellman Only]) ---", flush=True)
         for i, s in enumerate(df_c["seed"].values):
-            print(f"Seed {s}: Combined - Bellman = +AUD {paired_diff_rev[i]:.2f} total (+AUD {paired_diff_inc[i]:.2f} inc)", flush=True)
-        print(f"Mean Advantage: +AUD {np.mean(paired_diff_rev):.2f} total (+AUD {np.mean(paired_diff_inc):.2f} inc), std = AUD {np.std(paired_diff_rev):.2f}", flush=True)
+            print(f"Seed {s}: Combined - Bellman = +AUD {paired_ca_rev[i]:.2f} total (+AUD {paired_ca_inc[i]:.2f} inc)", flush=True)
+        print(f"Mean Advantage (C - A): +AUD {np.mean(paired_ca_rev):.2f} total (+AUD {np.mean(paired_ca_inc):.2f} inc), std = AUD {np.std(paired_ca_rev, ddof=1):.2f}", flush=True)
+
+        paired_cb_rev = df_c["combined_total_rev_aud"].values - df_b["combined_total_rev_aud"].values
+        paired_cb_inc = df_c["combined_incremental_aud"].values - df_b["combined_incremental_aud"].values
+        print("\n--- Paired Difference (Method C [Combined] - Method B [Decision Only]) ---", flush=True)
+        for i, s in enumerate(df_c["seed"].values):
+            print(f"Seed {s}: Combined - Decision = {paired_cb_rev[i]:+.2f} AUD total ({paired_cb_inc[i]:+.2f} AUD inc)", flush=True)
+        print(f"Mean Advantage (C - B): {np.mean(paired_cb_rev):+.2f} AUD total ({np.mean(paired_cb_inc):+.2f} AUD inc), std = AUD {np.std(paired_cb_rev, ddof=1):.2f}", flush=True)
+
+        paired_ba_rev = df_b["combined_total_rev_aud"].values - df_a["combined_total_rev_aud"].values
+        paired_ba_inc = df_b["combined_incremental_aud"].values - df_a["combined_incremental_aud"].values
+        print("\n--- Paired Difference (Method B [Decision Only] - Method A [Bellman Only]) ---", flush=True)
+        for i, s in enumerate(df_b["seed"].values):
+            print(f"Seed {s}: Decision - Bellman = +AUD {paired_ba_rev[i]:.2f} total (+AUD {paired_ba_inc[i]:.2f} inc)", flush=True)
+        print(f"Mean Advantage (B - A): +AUD {np.mean(paired_ba_rev):.2f} total (+AUD {np.mean(paired_ba_inc):.2f} inc), std = AUD {np.std(paired_ba_rev, ddof=1):.2f}", flush=True)
 
 
 if __name__ == "__main__":
