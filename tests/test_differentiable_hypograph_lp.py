@@ -28,8 +28,11 @@ def test_differentiable_hypograph_lp_forward_shapes():
     assert (q >= -1e-5).all()
     # Respects available power limit
     assert float(q.sum().detach()) <= float(p_avail.detach()) + 1e-4
-    # Respects per-band slice capacity
-    assert (q <= float(p_avail.detach()) / 5.0 + 1e-4).all()
+
+    # When enforce_slice_limits=True, also respects per-band slice capacity
+    layer_sliced = DifferentiableHypographLPLayer(enforce_slice_limits=True)
+    q_sliced, _ = layer_sliced(slopes, intercepts, energy_init, p_avail, scenarios)
+    assert (q_sliced <= float(p_avail.detach()) / 5.0 + 1e-4).all()
 
 
 def test_differentiable_hypograph_lp_permits_negative_continuation_value():
