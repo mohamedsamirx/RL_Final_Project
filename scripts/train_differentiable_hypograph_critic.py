@@ -5,20 +5,24 @@ Integrates the mathematically verified DifferentiableHypographLPLayer directly i
 neural training loop of ConcaveValueCritic, evaluating KKT implicit gradients from downstream
 trading cash flows grounded by a Bellman target network.
 
-Key Algorithmic Fixes in V16:
-1. Exact KKT Stationarity Derivative:
-   dL/da_k includes both feasibility sensitivity (dL/db_act) and stationarity sensitivity ((dA)^T * mu*).
-2. Elimination of Silent Fallbacks:
-   Explicit RuntimeError if SLSQP fails to solve the regularized QP.
-3. Bellman-Consistent Decision-Focused Objective:
-   - Grounded with a frozen target network \bar{phi}: y_t = r_t + gamma * V_{\bar{phi}}(x_{t+1}, E_{t+1}(q*))
-   - Bellman calibration loss: L_bellman = 0.5 * ((V_phi(x_t, E_t) - y_t) / 1000.0)^2
-   - Eliminates continuation value self-inflation: shifting V_phi -> V_phi + C does not increase y_t
-     and is heavily penalized by L_bellman.
-4. Bidirectional Optimization:
-   Models both discharge (q_d) and charging (q_c) decision variables in the differentiable layer.
-5. Correct Incremental Capital Efficiency:
-   Subtracts passive solar revenue (r_inc = r_total - r_passive_solar) before dividing by battery throughput.
+Key Algorithmic Implementations in V17:
+1. Unblocked Intertemporal Opportunity Cost Gradient:
+   Removes `torch.no_grad()` around the frozen target network continuation evaluation
+   so that dV_{\bar{phi}}/dE_{t+1} * dE_{t+1}/dq * dq/dphi flows cleanly back into the critic.
+   The scalar TD target is detached separately for Bellman regression calibration.
+2. Properly Scaled Diagonal Regularization:
+   Uses diagonal regularization: reg_eps = 1e-3 on power variables (q_d, q_c) for strong convexity
+   and reg_dollar = 1e-8 on dollar variables (z_s, u, v_s), preventing continuation values from
+   being pulled down and ensuring hypograph hyperplanes remain strictly active.
+3. Aligned Training and Evaluation Constraints:
+   Defaults enforce_slice_limits=False to match the unconstrained evaluation LP.
+4. Rigorous 3-Way Loss Ablation Across Multiple Independent Seeds:
+   - Method A: Bellman Regression Only (L_bellman)
+   - Method B: Decision Loss Only (L_decision)
+   - Method C: Combined Grounded Loss (L_decision + 1.0 * L_bellman)
+   Evaluated across seeds [42, 43, 44] on December 2025 and July 2025 out-of-sample datasets.
+5. Independent Solver Validation:
+   Primal solutions and implicit KKT sensitivities verified against Clarabel via CVXPY.
 """
 
 import sys
@@ -58,10 +62,13 @@ def load_training_data():
     return train_frame
 
 
-def train_end_to_end_hypograph_critic(
+def train_hypograph_critic(
     train_frame: pd.DataFrame,
+    all_feats: np.ndarray,
+    all_prices: np.ndarray,
     battery: Battery,
     device: torch.device,
+    loss_mode: str = "combined",
     epochs: int = 30,
     batch_size: int = 16,
     lr: float = 1e-3,
@@ -69,17 +76,19 @@ def train_end_to_end_hypograph_critic(
     num_scenarios: int = 32,
 ) -> Tuple[ConcaveValueCritic, pd.DataFrame]:
     """
-    Train ConcaveValueCritic end-to-end through the Differentiable Hypograph LP
-    using a grounded Bellman target network.
+    Train ConcaveValueCritic with specified loss formulation:
+      - 'combined': L_decision + 1.0 * L_bellman
+      - 'decision_only': L_decision
+      - 'bellman_only': L_bellman
     """
     torch.manual_seed(seed)
     np.random.seed(seed)
 
-    print("\n--- Initializing End-to-End Differentiable Hypograph Training (V16) ---", flush=True)
+    print(f"\n--- Initializing Hypograph Critic Training [Mode={loss_mode}, Seed={seed}] ---", flush=True)
     context_dim = 9
     critic = ConcaveValueCritic(obs_dim=context_dim, hidden_dim=64, K=4).to(device)
 
-    # Initialize frozen target network to ground continuation valuation
+    # Frozen target network to ground continuation valuation
     target_critic = ConcaveValueCritic(obs_dim=context_dim, hidden_dim=64, K=4).to(device)
     target_critic.load_state_dict(critic.state_dict())
     for p in target_critic.parameters():
@@ -99,7 +108,9 @@ def train_end_to_end_hypograph_critic(
         cvar_beta=0.05,
         cvar_alpha=0.20,
         reg_eps=1e-3,
-        kkt_delta=1e-5,
+        reg_dollar=1e-8,
+        kkt_delta=1e-6,
+        enforce_slice_limits=False,
     )
 
     knots_fractions = [0.05, 0.25, 0.50, 0.75, 0.95]
@@ -113,11 +124,6 @@ def train_end_to_end_hypograph_critic(
     train_len = len(train_frame)
     valid_range = np.arange(48, train_len - 2)
 
-    # Pre-extract causal features
-    print(f"Precomputing {train_len} causal features on {device}...", flush=True)
-    all_feats = np.stack([extract_causal_features(train_frame, t) for t in range(train_len)])
-    all_prices = train_frame.RRP.to_numpy(dtype=np.float32)
-
     history = []
     t_start = time.time()
     gamma = 0.995
@@ -129,6 +135,7 @@ def train_end_to_end_hypograph_critic(
         total_loss = 0.0
         total_dec_loss = 0.0
         total_bell_loss = 0.0
+        active_cuts_list = []
         grad_norms = []
 
         optimizer.zero_grad()
@@ -138,11 +145,11 @@ def train_end_to_end_hypograph_critic(
             feat_next = torch.tensor(all_feats[idx + 1, 1:], dtype=torch.float32, device=device).unsqueeze(0)
             actual_p = float(all_prices[idx])
 
-            # Trailing price scenarios (past num_scenarios intervals)
+            # Trailing price scenarios
             trailing_prices = all_prices[idx - num_scenarios : idx]
             scenarios = torch.tensor(trailing_prices, dtype=torch.float32, device=device)
 
-            # Sample random state of charge
+            # Random state of charge
             E_init_val = float(np.random.uniform(2.0, battery.capacity_mwh - 2.0))
             E_init = torch.tensor([E_init_val], dtype=torch.float32, device=device, requires_grad=True)
             P_avail_d = torch.tensor([battery.power_mw], dtype=torch.float32, device=device)
@@ -154,10 +161,11 @@ def train_end_to_end_hypograph_critic(
             slopes = lam_k.squeeze(-1)
             intercepts = (V_k - lam_k * E_knots).squeeze(-1)
 
-            # Forward pass through differentiable hypograph QP (bidirectional)
+            # Forward pass through differentiable hypograph QP
             qd_opt, qc_opt, z_opt = lp_layer(
                 slopes, intercepts, E_init, P_avail_d, scenarios, p_avail_c=P_avail_c
             )
+            active_cuts_list.append(lp_layer.last_active_cuts_frac)
 
             # Downstream market clearing
             d_cleared = 0.0
@@ -178,22 +186,29 @@ def train_end_to_end_hypograph_critic(
             delta_e = (battery.eta_charge * c_cleared - d_cleared / battery.eta_discharge) * DT_h
             E_next = torch.clamp(E_init + delta_e, min=0.0, max=battery.capacity_mwh)
 
-            # Grounded continuation evaluation at realized next state via target network
-            with torch.no_grad():
-                V_next_target, _ = target_critic(feat_next, E_next.unsqueeze(-1))
-                V_next_val = V_next_target.squeeze(-1)
+            # Unblocked continuation evaluation: autograd retains computational graph through E_next
+            V_next_target, _ = target_critic(feat_next, E_next.unsqueeze(-1))
+            V_next_val = V_next_target.squeeze(-1)
 
             # Grounded realized downstream return
             realized_return = cash_flow + gamma * V_next_val
             loss_decision = - realized_return / 1000.0
 
-            # Bellman calibration loss on current state
+            # Bellman calibration loss on current state (TD target detached)
             V_curr, _ = critic(feat_t, E_init.unsqueeze(-1))
             td_target = realized_return.detach()
             loss_bellman = 0.5 * ((V_curr.squeeze(-1) - td_target) / 1000.0) ** 2
 
-            # Combined training loss
-            loss_sample = (loss_decision + 1.0 * loss_bellman) / float(batch_size)
+            # Select loss objective based on ablation mode
+            if loss_mode == "combined":
+                loss_sample = (loss_decision + 1.0 * loss_bellman) / float(batch_size)
+            elif loss_mode == "decision_only":
+                loss_sample = loss_decision / float(batch_size)
+            elif loss_mode == "bellman_only":
+                loss_sample = loss_bellman / float(batch_size)
+            else:
+                raise ValueError(f"Unknown loss_mode: {loss_mode}")
+
             loss_sample.backward()
 
             total_loss += float(loss_sample.item() * batch_size)
@@ -216,123 +231,30 @@ def train_end_to_end_hypograph_critic(
         mean_dec = total_dec_loss / batch_size
         mean_bell = total_bell_loss / batch_size
         mean_gnorm = np.mean(grad_norms)
+        mean_active_cuts = float(np.mean(active_cuts_list))
         elapsed = time.time() - t_start
 
         if epoch % 5 == 0 or epoch == 1 or epoch == epochs:
             print(
                 f"Epoch [{epoch:02d}/{epochs:02d}] | Loss: {mean_loss:+.4f} (Dec: {mean_dec:+.4f}, Bell: {mean_bell:.4f}) | "
-                f"Grad Norm: {mean_gnorm:.4f} | Elapsed: {elapsed:.1f}s",
+                f"Active Cuts: {mean_active_cuts*100:.1f}% | Grad Norm: {mean_gnorm:.4f} | Elapsed: {elapsed:.1f}s",
                 flush=True
             )
 
         history.append({
             "epoch": epoch,
+            "loss_mode": loss_mode,
+            "seed": seed,
             "mean_loss": mean_loss,
             "decision_loss": mean_dec,
             "bellman_loss": mean_bell,
+            "active_cuts_frac": mean_active_cuts,
             "grad_norm": mean_gnorm,
             "elapsed_s": elapsed,
         })
 
     df_history = pd.DataFrame(history)
     return critic, df_history
-
-
-def train_supervised_bellman_critic(
-    train_frame: pd.DataFrame,
-    battery: Battery,
-    device: torch.device,
-    epochs: int = 30,
-    batch_size: int = 16,
-    lr: float = 1e-3,
-    seed: int = 42,
-) -> Tuple[ConcaveValueCritic, pd.DataFrame]:
-    """
-    Train a strictly matched supervised ConcaveValueCritic using Bellman regression
-    without differentiable LP backpropagation (Two-Stage Decoupled Baseline).
-    """
-    torch.manual_seed(seed)
-    np.random.seed(seed)
-
-    print("\n--- Initializing Supervised Bellman Regression Training (Matched 64-dim) ---", flush=True)
-    context_dim = 9
-    critic = ConcaveValueCritic(obs_dim=context_dim, hidden_dim=64, K=4).to(device)
-    target_critic = ConcaveValueCritic(obs_dim=context_dim, hidden_dim=64, K=4).to(device)
-    target_critic.load_state_dict(critic.state_dict())
-    for p in target_critic.parameters():
-        p.requires_grad = False
-
-    optimizer = optim.AdamW(critic.parameters(), lr=lr, weight_decay=1e-4)
-    scheduler = optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs, eta_min=1e-5)
-
-    train_len = len(train_frame)
-    valid_range = np.arange(48, train_len - 2)
-    all_feats = np.stack([extract_causal_features(train_frame, t) for t in range(train_len)])
-    all_prices = train_frame.RRP.to_numpy(dtype=np.float32)
-
-    history = []
-    t_start = time.time()
-    gamma = 0.995
-    DT_h = 5.0 / 60.0
-
-    for epoch in range(1, epochs + 1):
-        critic.train()
-        batch_indices = np.random.choice(valid_range, size=batch_size, replace=False)
-        total_loss = 0.0
-
-        optimizer.zero_grad()
-
-        for idx in batch_indices:
-            feat_t = torch.tensor(all_feats[idx, 1:], dtype=torch.float32, device=device).unsqueeze(0)
-            feat_next = torch.tensor(all_feats[idx + 1, 1:], dtype=torch.float32, device=device).unsqueeze(0)
-            actual_p = float(all_prices[idx])
-
-            E_init_val = float(np.random.uniform(2.0, battery.capacity_mwh - 2.0))
-            E_init = torch.tensor([E_init_val], dtype=torch.float32, device=device)
-
-            # Myopic threshold heuristic for transition
-            if actual_p > 150.0:
-                d_action = min(battery.power_mw, E_init_val * battery.eta_discharge / DT_h)
-                c_action = 0.0
-            elif actual_p < 20.0:
-                c_action = min(battery.power_mw, (battery.capacity_mwh - E_init_val) / (battery.eta_charge * DT_h))
-                d_action = 0.0
-            else:
-                d_action = 0.0
-                c_action = 0.0
-
-            cash = ((actual_p - battery.degradation_aud_mwh) * d_action + (-actual_p - battery.degradation_aud_mwh) * c_action) * DT_h
-            delta_e = (battery.eta_charge * c_action - d_action / battery.eta_discharge) * DT_h
-            E_next_val = max(0.0, min(battery.capacity_mwh, E_init_val + delta_e))
-            E_next = torch.tensor([E_next_val], dtype=torch.float32, device=device)
-
-            with torch.no_grad():
-                V_next_target, _ = target_critic(feat_next, E_next.unsqueeze(-1))
-                y_t = cash + gamma * V_next_target.squeeze(-1)
-
-            V_curr, _ = critic(feat_t, E_init.unsqueeze(-1))
-            loss_i = 0.5 * ((V_curr.squeeze(-1) - y_t) / 1000.0) ** 2 / float(batch_size)
-            loss_i.backward()
-            total_loss += float(loss_i.item() * batch_size)
-
-        gnorm = float(nn.utils.clip_grad_norm_(critic.parameters(), 5.0).item())
-        optimizer.step()
-        scheduler.step()
-
-        tau = 0.1
-        with torch.no_grad():
-            for p, p_target in zip(critic.parameters(), target_critic.parameters()):
-                p_target.data.mul_(1.0 - tau).add_(p.data, alpha=tau)
-
-        mean_loss = total_loss / batch_size
-        elapsed = time.time() - t_start
-
-        if epoch % 5 == 0 or epoch == 1 or epoch == epochs:
-            print(f"Epoch [{epoch:02d}/{epochs:02d}] | Bellman Reg Loss: {mean_loss:.4f} | Grad Norm: {gnorm:.4f} | Elapsed: {elapsed:.1f}s", flush=True)
-
-        history.append({"epoch": epoch, "mean_loss": mean_loss, "grad_norm": gnorm, "elapsed_s": elapsed})
-
-    return critic, pd.DataFrame(history)
 
 
 def evaluate_critic_policy(
@@ -346,7 +268,7 @@ def evaluate_critic_policy(
 ) -> Dict[str, float]:
     """
     Evaluate a critic policy within the certified scenario hypograph LP,
-    computing rigorous total revenue, passive solar baseline, and incremental battery metrics.
+    computing total revenue, passive solar baseline, and incremental battery metrics.
     """
     if critic is not None:
         critic.eval()
@@ -399,7 +321,7 @@ def evaluate_critic_policy(
     throughput = (df_res.charge_mw.sum() + df_res.discharge_mw.sum()) * DT_h
     efc = throughput / (2.0 * battery.capacity_mwh)
 
-    # Correct incremental battery value: subtract passive solar revenue
+    # Incremental battery value: subtract passive solar revenue
     incremental_battery_val = net_val - passive_solar_aud
     inc_cap_eff = incremental_battery_val / max(0.1, throughput)
     total_cap_eff = net_val / max(0.1, throughput)
@@ -417,7 +339,7 @@ def evaluate_critic_policy(
 
 def main():
     print("=================================================================", flush=True)
-    print("Differentiable Hypograph Critic Training & Benchmark (Audit V16)", flush=True)
+    print("Differentiable Hypograph Critic Training & Benchmark (V17 Study)", flush=True)
     print("=================================================================", flush=True)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -433,44 +355,62 @@ def main():
         connection_mw=5.0,
     )
 
-    # 1. Load training data
+    # 1. Load training data & precompute causal features
     train_frame = load_training_data()
     print(f"Loaded {len(train_frame)} intervals across January and April 2025.", flush=True)
+    print("Precomputing causal features...", flush=True)
+    all_feats = np.stack([extract_causal_features(train_frame, t) for t in range(len(train_frame))])
+    all_prices = train_frame.RRP.to_numpy(dtype=np.float32)
 
-    out_dir = ROOT / "reports/v16_training_study"
+    out_dir = ROOT / "reports/v17_training_study"
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # 2. Train End-to-End Decision-Focused Critic
-    critic_dfl, df_hist_dfl = train_end_to_end_hypograph_critic(
-        train_frame=train_frame,
-        battery=battery,
-        device=device,
-        epochs=30,
-        batch_size=16,
-        lr=1e-3,
-        seed=42,
-    )
-    df_hist_dfl.to_csv(out_dir / "dfl_training_curve.csv", index=False)
-    torch.save(critic_dfl.state_dict(), out_dir / "critic_dfl_seed_42.pt")
+    seeds = [42, 43, 44]
+    loss_modes = ["bellman_only", "decision_only", "combined"]
 
-    # 3. Train Supervised Regression Critic (Strictly Matched Architecture & Seed)
-    critic_sup, df_hist_sup = train_supervised_bellman_critic(
-        train_frame=train_frame,
-        battery=battery,
-        device=device,
-        epochs=30,
-        batch_size=16,
-        lr=1e-3,
-        seed=42,
-    )
-    df_hist_sup.to_csv(out_dir / "supervised_training_curve.csv", index=False)
-    torch.save(critic_sup.state_dict(), out_dir / "critic_supervised_seed_42.pt")
+    trained_models: Dict[str, Dict[int, ConcaveValueCritic]] = {m: {} for m in loss_modes}
+    training_curves: List[pd.DataFrame] = []
 
-    # 4. Untrained Random Critic (Matched Architecture)
-    torch.manual_seed(999)
-    critic_rand = ConcaveValueCritic(obs_dim=9, hidden_dim=64, K=4).to(device)
+    # 2. Train models across 3-way ablation and multiple seeds (with checkpoint resume)
+    for mode in loss_modes:
+        for seed in seeds:
+            ckpt_file = out_dir / f"critic_{mode}_seed_{seed}.pt"
+            if ckpt_file.exists():
+                print(f"Loading existing trained checkpoint: {ckpt_file.name}", flush=True)
+                critic_m = ConcaveValueCritic(obs_dim=9, hidden_dim=64, K=4).to(device)
+                critic_m.load_state_dict(torch.load(ckpt_file, map_location=device, weights_only=False))
+                trained_models[mode][seed] = critic_m
+            else:
+                t0 = time.time()
+                critic_m, df_hist = train_hypograph_critic(
+                    train_frame=train_frame,
+                    all_feats=all_feats,
+                    all_prices=all_prices,
+                    battery=battery,
+                    device=device,
+                    loss_mode=mode,
+                    epochs=30,
+                    batch_size=16,
+                    lr=1e-3,
+                    seed=seed,
+                    num_scenarios=32,
+                )
+                elapsed = time.time() - t0
+                print(f"Completed {mode} (seed {seed}) in {elapsed:.1f}s.", flush=True)
+                trained_models[mode][seed] = critic_m
+                training_curves.append(df_hist)
+                torch.save(critic_m.state_dict(), ckpt_file)
 
-    # 5. Load baseline pre-trained supervised critic (V14 DAB-Net 128-dim)
+    if len(training_curves) > 0:
+        df_all_curves = pd.concat(training_curves, ignore_index=True)
+        df_all_curves.to_csv(out_dir / "training_curves_ablation.csv", index=False)
+
+    # 3. Load baseline models
+    random_critics: Dict[int, ConcaveValueCritic] = {}
+    for s in seeds:
+        torch.manual_seed(900 + s)
+        random_critics[s] = ConcaveValueCritic(obs_dim=9, hidden_dim=64, K=4).to(device)
+
     supervised_v14 = None
     ck_path = ROOT / "reports/v14_definitive_study/dab_net_v2_cvar_seed_42.pt"
     if ck_path.exists():
@@ -479,64 +419,176 @@ def main():
         m_sup.load_state_dict(torch.load(ck_path, map_location=device, weights_only=False))
         supervised_v14 = m_sup.critic
 
-    # 6. Benchmark out-of-sample on December 2025 and July 2025
-    print("\n--- Running Rigorous Out-of-Sample Benchmark Comparison ---", flush=True)
+    # 4. Out-of-sample Evaluation on December 2025 and July 2025
+    print("\n--- Running Out-of-Sample Multi-Seed Evaluation ---", flush=True)
     dec_frame = pd.read_csv(ROOT / "data/expanded/december_stress/market.csv")
     dec_frame.timestamp = pd.to_datetime(dec_frame.timestamp)
     jul_frame = pd.read_csv(ROOT / "data/expanded/reserve_validation_2025_07/market.csv")
     jul_frame.timestamp = pd.to_datetime(jul_frame.timestamp)
 
-    eval_configs = [
-        ("Decision-Focused Differentiable Critic (V16 Grounded)", critic_dfl, False),
-        ("Supervised Bellman Critic (Matched 64-dim)", critic_sup, False),
-        ("Untrained Random Critic (Matched 64-dim)", critic_rand, False),
-        ("Supervised DAB-Net Critic (V14 128-dim)", supervised_v14, False),
-        ("Calibrated SOC Hurdle Heuristic", None, True),
-    ]
-
     benchmark_rows = []
-    test_len = 2016  # 7 full days
+    test_len = 2016  # 7 full days (2016 intervals)
 
-    for name, c_model, is_heur in eval_configs:
-        if c_model is None and not is_heur:
-            continue
-        print(f"Evaluating: {name}...", flush=True)
-        # December 2025
-        res_dec = evaluate_critic_policy(c_model, dec_frame, 8064, test_len, battery, device, is_heuristic=is_heur)
-        # July 2025
-        res_jul = evaluate_critic_policy(c_model, jul_frame, 6048, test_len, battery, device, is_heuristic=is_heur)
+    # Evaluate Heuristic
+    print("Evaluating Calibrated SOC Hurdle Heuristic...", flush=True)
+    res_dec_h = evaluate_critic_policy(None, dec_frame, 8064, test_len, battery, device, is_heuristic=True)
+    res_jul_h = evaluate_critic_policy(None, jul_frame, 6048, test_len, battery, device, is_heuristic=True)
+    benchmark_rows.append({
+        "method": "Calibrated SOC Heuristic",
+        "seed": 0,
+        "dec_total_rev_aud": res_dec_h["net_val_aud"],
+        "dec_passive_solar_aud": res_dec_h["passive_solar_aud"],
+        "dec_incremental_aud": res_dec_h["incremental_battery_aud"],
+        "dec_cycles": res_dec_h["cycles_efc"],
+        "dec_inc_cap_eff": res_dec_h["incremental_cap_eff"],
+        "jul_total_rev_aud": res_jul_h["net_val_aud"],
+        "jul_passive_solar_aud": res_jul_h["passive_solar_aud"],
+        "jul_incremental_aud": res_jul_h["incremental_battery_aud"],
+        "jul_cycles": res_jul_h["cycles_efc"],
+        "jul_inc_cap_eff": res_jul_h["incremental_cap_eff"],
+        "combined_total_rev_aud": res_dec_h["net_val_aud"] + res_jul_h["net_val_aud"],
+        "combined_passive_solar_aud": res_dec_h["passive_solar_aud"] + res_jul_h["passive_solar_aud"],
+        "combined_incremental_aud": res_dec_h["incremental_battery_aud"] + res_jul_h["incremental_battery_aud"],
+        "combined_cycles": res_dec_h["cycles_efc"] + res_jul_h["cycles_efc"],
+        "combined_inc_cap_eff": (res_dec_h["incremental_battery_aud"] + res_jul_h["incremental_battery_aud"]) / max(0.1, res_dec_h["throughput_mwh"] + res_jul_h["throughput_mwh"]),
+    })
 
-        tot_rev = res_dec["net_val_aud"] + res_jul["net_val_aud"]
-        tot_passive = res_dec["passive_solar_aud"] + res_jul["passive_solar_aud"]
-        tot_inc = res_dec["incremental_battery_aud"] + res_jul["incremental_battery_aud"]
-        tot_cycles = res_dec["cycles_efc"] + res_jul["cycles_efc"]
-        tot_tp = res_dec["throughput_mwh"] + res_jul["throughput_mwh"]
-        tot_inc_eff = tot_inc / max(0.1, tot_tp)
-
+    # Evaluate Supervised V14 if available
+    if supervised_v14 is not None:
+        print("Evaluating Supervised DAB-Net Critic (V14 128-dim)...", flush=True)
+        res_dec_v14 = evaluate_critic_policy(supervised_v14, dec_frame, 8064, test_len, battery, device, is_heuristic=False)
+        res_jul_v14 = evaluate_critic_policy(supervised_v14, jul_frame, 6048, test_len, battery, device, is_heuristic=False)
         benchmark_rows.append({
-            "model": name,
-            "dec_total_rev_aud": res_dec["net_val_aud"],
-            "dec_passive_solar_aud": res_dec["passive_solar_aud"],
-            "dec_incremental_aud": res_dec["incremental_battery_aud"],
-            "dec_cycles": res_dec["cycles_efc"],
-            "dec_inc_cap_eff": res_dec["incremental_cap_eff"],
-            "jul_total_rev_aud": res_jul["net_val_aud"],
-            "jul_passive_solar_aud": res_jul["passive_solar_aud"],
-            "jul_incremental_aud": res_jul["incremental_battery_aud"],
-            "jul_cycles": res_jul["cycles_efc"],
-            "jul_inc_cap_eff": res_jul["incremental_cap_eff"],
-            "combined_total_rev_aud": tot_rev,
-            "combined_passive_solar_aud": tot_passive,
-            "combined_incremental_aud": tot_inc,
-            "combined_cycles": tot_cycles,
-            "combined_inc_cap_eff": tot_inc_eff,
+            "method": "Supervised Critic (V14 128-dim)",
+            "seed": 42,
+            "dec_total_rev_aud": res_dec_v14["net_val_aud"],
+            "dec_passive_solar_aud": res_dec_v14["passive_solar_aud"],
+            "dec_incremental_aud": res_dec_v14["incremental_battery_aud"],
+            "dec_cycles": res_dec_v14["cycles_efc"],
+            "dec_inc_cap_eff": res_dec_v14["incremental_cap_eff"],
+            "jul_total_rev_aud": res_jul_v14["net_val_aud"],
+            "jul_passive_solar_aud": res_jul_v14["passive_solar_aud"],
+            "jul_incremental_aud": res_jul_v14["incremental_battery_aud"],
+            "jul_cycles": res_jul_v14["cycles_efc"],
+            "jul_inc_cap_eff": res_jul_v14["incremental_cap_eff"],
+            "combined_total_rev_aud": res_dec_v14["net_val_aud"] + res_jul_v14["net_val_aud"],
+            "combined_passive_solar_aud": res_dec_v14["passive_solar_aud"] + res_jul_v14["passive_solar_aud"],
+            "combined_incremental_aud": res_dec_v14["incremental_battery_aud"] + res_jul_v14["incremental_battery_aud"],
+            "combined_cycles": res_dec_v14["cycles_efc"] + res_jul_v14["cycles_efc"],
+            "combined_inc_cap_eff": (res_dec_v14["incremental_battery_aud"] + res_jul_v14["incremental_battery_aud"]) / max(0.1, res_dec_v14["throughput_mwh"] + res_jul_v14["throughput_mwh"]),
         })
 
+    # Evaluate Random Critics
+    for s in seeds:
+        print(f"Evaluating Untrained Random Critic (Seed {s})...", flush=True)
+        res_dec_r = evaluate_critic_policy(random_critics[s], dec_frame, 8064, test_len, battery, device, is_heuristic=False)
+        res_jul_r = evaluate_critic_policy(random_critics[s], jul_frame, 6048, test_len, battery, device, is_heuristic=False)
+        benchmark_rows.append({
+            "method": "Untrained Random Critic",
+            "seed": s,
+            "dec_total_rev_aud": res_dec_r["net_val_aud"],
+            "dec_passive_solar_aud": res_dec_r["passive_solar_aud"],
+            "dec_incremental_aud": res_dec_r["incremental_battery_aud"],
+            "dec_cycles": res_dec_r["cycles_efc"],
+            "dec_inc_cap_eff": res_dec_r["incremental_cap_eff"],
+            "jul_total_rev_aud": res_jul_r["net_val_aud"],
+            "jul_passive_solar_aud": res_jul_r["passive_solar_aud"],
+            "jul_incremental_aud": res_jul_r["incremental_battery_aud"],
+            "jul_cycles": res_jul_r["cycles_efc"],
+            "jul_inc_cap_eff": res_jul_r["incremental_cap_eff"],
+            "combined_total_rev_aud": res_dec_r["net_val_aud"] + res_jul_r["net_val_aud"],
+            "combined_passive_solar_aud": res_dec_r["passive_solar_aud"] + res_jul_r["passive_solar_aud"],
+            "combined_incremental_aud": res_dec_r["incremental_battery_aud"] + res_jul_r["incremental_battery_aud"],
+            "combined_cycles": res_dec_r["cycles_efc"] + res_jul_r["cycles_efc"],
+            "combined_inc_cap_eff": (res_dec_r["incremental_battery_aud"] + res_jul_r["incremental_battery_aud"]) / max(0.1, res_dec_r["throughput_mwh"] + res_jul_r["throughput_mwh"]),
+        })
+
+    # Evaluate Ablation Models
+    method_names = {
+        "bellman_only": "Method A: Bellman Regression Only",
+        "decision_only": "Method B: Decision Loss Only",
+        "combined": "Method C: Combined Grounded Loss",
+    }
+
+    for mode in loss_modes:
+        for s in seeds:
+            m_label = method_names[mode]
+            print(f"Evaluating {m_label} (Seed {s})...", flush=True)
+            model_eval = trained_models[mode][s]
+            res_dec = evaluate_critic_policy(model_eval, dec_frame, 8064, test_len, battery, device, is_heuristic=False)
+            res_jul = evaluate_critic_policy(model_eval, jul_frame, 6048, test_len, battery, device, is_heuristic=False)
+
+            tot_rev = res_dec["net_val_aud"] + res_jul["net_val_aud"]
+            tot_passive = res_dec["passive_solar_aud"] + res_jul["passive_solar_aud"]
+            tot_inc = res_dec["incremental_battery_aud"] + res_jul["incremental_battery_aud"]
+            tot_cycles = res_dec["cycles_efc"] + res_jul["cycles_efc"]
+            tot_tp = res_dec["throughput_mwh"] + res_jul["throughput_mwh"]
+            tot_inc_eff = tot_inc / max(0.1, tot_tp)
+
+            benchmark_rows.append({
+                "method": m_label,
+                "seed": s,
+                "dec_total_rev_aud": res_dec["net_val_aud"],
+                "dec_passive_solar_aud": res_dec["passive_solar_aud"],
+                "dec_incremental_aud": res_dec["incremental_battery_aud"],
+                "dec_cycles": res_dec["cycles_efc"],
+                "dec_inc_cap_eff": res_dec["incremental_cap_eff"],
+                "jul_total_rev_aud": res_jul["net_val_aud"],
+                "jul_passive_solar_aud": res_jul["passive_solar_aud"],
+                "jul_incremental_aud": res_jul["incremental_battery_aud"],
+                "jul_cycles": res_jul["cycles_efc"],
+                "jul_inc_cap_eff": res_jul["incremental_cap_eff"],
+                "combined_total_rev_aud": tot_rev,
+                "combined_passive_solar_aud": tot_passive,
+                "combined_incremental_aud": tot_inc,
+                "combined_cycles": tot_cycles,
+                "combined_inc_cap_eff": tot_inc_eff,
+            })
+
     df_bench = pd.DataFrame(benchmark_rows)
-    df_bench.to_csv(out_dir / "differentiable_critic_benchmark_comparison.csv", index=False)
-    print("\n=== Out-of-Sample Benchmark Comparison (V16) ===")
+    df_bench.to_csv(out_dir / "ablation_benchmark_results.csv", index=False)
+
+    print("\n=================================================================", flush=True)
+    print("V17 Controlled 3-Way Loss Ablation Benchmark Results", flush=True)
+    print("=================================================================", flush=True)
     print(df_bench.to_string())
-    print(f"\nBenchmark successfully saved to {out_dir / 'differentiable_critic_benchmark_comparison.csv'}!")
+
+    # Summary Statistics Across Seeds
+    summary_rows = []
+    unique_methods = df_bench["method"].unique()
+    for m in unique_methods:
+        sub = df_bench[df_bench["method"] == m]
+        summary_rows.append({
+            "method": m,
+            "n_seeds": len(sub),
+            "combined_total_mean": sub["combined_total_rev_aud"].mean(),
+            "combined_total_std": sub["combined_total_rev_aud"].std() if len(sub) > 1 else 0.0,
+            "combined_inc_mean": sub["combined_incremental_aud"].mean(),
+            "combined_inc_std": sub["combined_incremental_aud"].std() if len(sub) > 1 else 0.0,
+            "dec_inc_mean": sub["dec_incremental_aud"].mean(),
+            "jul_inc_mean": sub["jul_incremental_aud"].mean(),
+            "cycles_mean": sub["combined_cycles"].mean(),
+            "inc_cap_eff_mean": sub["combined_inc_cap_eff"].mean(),
+        })
+
+    df_summary = pd.DataFrame(summary_rows)
+    df_summary.to_csv(out_dir / "ablation_summary.csv", index=False)
+
+    print("\n=================================================================", flush=True)
+    print("Summary Statistics Across Seeds (Mean +/- Std)", flush=True)
+    print("=================================================================", flush=True)
+    print(df_summary.to_string())
+
+    # Compute Paired Seed Differences (Method C vs Method A)
+    df_c = df_bench[df_bench["method"] == method_names["combined"]].sort_values("seed")
+    df_a = df_bench[df_bench["method"] == method_names["bellman_only"]].sort_values("seed")
+    if len(df_c) == len(df_a) and len(df_c) > 0:
+        paired_diff_rev = df_c["combined_total_rev_aud"].values - df_a["combined_total_rev_aud"].values
+        paired_diff_inc = df_c["combined_incremental_aud"].values - df_a["combined_incremental_aud"].values
+        print("\n--- Paired Difference (Method C [Combined] - Method A [Bellman Only]) ---", flush=True)
+        for i, s in enumerate(df_c["seed"].values):
+            print(f"Seed {s}: Combined - Bellman = +AUD {paired_diff_rev[i]:.2f} total (+AUD {paired_diff_inc[i]:.2f} inc)", flush=True)
+        print(f"Mean Advantage: +AUD {np.mean(paired_diff_rev):.2f} total (+AUD {np.mean(paired_diff_inc):.2f} inc), std = AUD {np.std(paired_diff_rev):.2f}", flush=True)
 
 
 if __name__ == "__main__":

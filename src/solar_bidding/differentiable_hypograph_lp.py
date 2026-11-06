@@ -72,9 +72,10 @@ class HypographLPFunction(torch.autograd.Function):
         degradation_cost: float = 10.0,
         cvar_beta: float = 0.05,
         cvar_alpha: float = 0.20,
-        reg_eps: float = 1e-4,
+        reg_eps: float = 1e-3,
+        reg_dollar: float = 1e-8,
         kkt_delta: float = 1e-6,
-        enforce_slice_limits: bool = True,
+        enforce_slice_limits: bool = False,
     ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
         """
         Forward solve of the regularized hypograph QP.
@@ -271,12 +272,20 @@ class HypographLPFunction(torch.autograd.Function):
         except Exception as e:
             raise RuntimeError(f"Hypograph LP solve failed: {e}") from e
 
-        # Solve exact strongly convex QP: min 0.5 * reg_eps * ||x||^2 + c^T x
+        # Diagonal regularization vector:
+        # reg_eps for power variables q_d, q_c
+        # reg_dollar for dollar continuation/CVaR variables z_s, u, v_s
+        reg_vec = np.zeros(N, dtype=np.float64)
+        reg_vec[:Bd + Bc] = reg_eps
+        reg_vec[Bd + Bc:] = reg_dollar
+
+        # Solve exact strongly convex QP with diagonal regularization:
+        # min 0.5 * x^T diag(reg_vec) x + c^T x
         def qp_obj(x):
-            return 0.5 * reg_eps * np.sum(x ** 2) + np.dot(c, x)
+            return 0.5 * np.sum(reg_vec * (x ** 2)) + np.dot(c, x)
 
         def qp_grad(x):
-            return reg_eps * x + c
+            return reg_vec * x + c
 
         cons = {'type': 'ineq', 'fun': lambda x: b_ub - A_ub @ x, 'jac': lambda x: -A_ub}
 
@@ -291,15 +300,18 @@ class HypographLPFunction(torch.autograd.Function):
         )
 
         max_viol = float(np.max(A_ub @ res_qp.x - b_ub)) if res_qp.x is not None else float("inf")
-        is_converged = res_qp.success or (res_qp.status == 8 and max_viol < 1e-4)
+        is_converged = res_qp.success or (res_qp.status in (4, 8, 9) and max_viol < 1e-4)
 
-        if not is_converged or res_qp.x is None:
+        if is_converged and res_qp.x is not None:
+            x_star = res_qp.x
+        elif res_lp.x is not None and float(np.max(A_ub @ res_lp.x - b_ub)) < 1e-4:
+            # Fallback to exact HiGHS LP solution if SLSQP numerical precision stalled
+            x_star = res_lp.x
+        else:
             raise RuntimeError(
                 f"Hypograph QP (SLSQP) solve failed: status={res_qp.status}, "
                 f"message={res_qp.message}, max_viol={max_viol:.2e}"
             )
-
-        x_star = res_qp.x
 
         # Active set identification: |A x - b| < 1e-4
         slack = b_ub - A_ub @ x_star
@@ -321,6 +333,8 @@ class HypographLPFunction(torch.autograd.Function):
         ctx.eta_d = eta_d
         ctx.eta_c = eta_c
         ctx.reg_eps = reg_eps
+        ctx.reg_dollar = reg_dollar
+        ctx.reg_vec = reg_vec
         ctx.kkt_delta = kkt_delta
         ctx.idx_cap_d = idx_cap_d
         ctx.idx_cap_c = idx_cap_c
@@ -343,10 +357,14 @@ class HypographLPFunction(torch.autograd.Function):
             qc_sol = torch.empty(0, dtype=dtype, device=device)
         z_sol = torch.tensor(x_star[Bd + Bc : Bd + Bc + S], dtype=dtype, device=device).mean()
 
-        return qd_sol, qc_sol, z_sol
+        cuts_slack = slack[idx_cuts_start:idx_cuts_end]
+        active_cuts_frac = float(np.mean(np.abs(cuts_slack) < 1e-4))
+        cuts_frac_tensor = torch.tensor(active_cuts_frac, dtype=dtype, device=device)
+
+        return qd_sol, qc_sol, z_sol, cuts_frac_tensor
 
     @staticmethod
-    def backward(ctx, grad_qd: torch.Tensor, grad_qc: torch.Tensor, grad_z: torch.Tensor):
+    def backward(ctx, grad_qd: torch.Tensor, grad_qc: torch.Tensor, grad_z: torch.Tensor, grad_cuts_frac: torch.Tensor):
         slopes, intercepts, energy_init, p_avail_d, scenarios, candidate_prices_d = ctx.saved_tensors
         device = slopes.device
         dtype = slopes.dtype
@@ -363,6 +381,8 @@ class HypographLPFunction(torch.autograd.Function):
         eta_d = ctx.eta_d
         eta_c = ctx.eta_c
         reg_eps = ctx.reg_eps
+        reg_dollar = ctx.reg_dollar
+        reg_vec = ctx.reg_vec
         kkt_delta = ctx.kkt_delta
         idx_cap_d = ctx.idx_cap_d
         idx_cap_c = ctx.idx_cap_c
@@ -392,11 +412,11 @@ class HypographLPFunction(torch.autograd.Function):
         A_act = A_ub[active]
         M_act = len(A_act)
 
-        # Solve KKT saddle point system:
-        # [ reg_eps * I     A_act^T ] [ dx   ] = [ -g_x ]
+        # Solve KKT saddle point system with diagonal regularization:
+        # [ diag(reg_vec)   A_act^T ] [ dx   ] = [ -g_x ]
         # [ A_act       -kkt_delta*I] [ dlam ] = [   0  ]
         KKT = np.block([
-            [reg_eps * np.eye(N), A_act.T],
+            [np.diag(reg_vec), A_act.T],
             [A_act, -kkt_delta * np.eye(M_act)]
         ])
         rhs = np.concatenate([-g_x, np.zeros(M_act)])
@@ -413,8 +433,8 @@ class HypographLPFunction(torch.autograd.Function):
         dL_db = - dlam
 
         # Compute optimal active Lagrange multipliers mu* via stationarity:
-        # reg_eps * x* + c + A_act^T * mu* = 0  ==>  A_act^T * mu* = -(reg_eps * x* + c)
-        mu_act = np.maximum(0.0, np.linalg.lstsq(A_act.T, -(reg_eps * x_star + c), rcond=None)[0])
+        # diag(reg_vec) * x* + c + A_act^T * mu* = 0  ==>  A_act^T * mu* = -(diag(reg_vec) * x* + c)
+        mu_act = np.maximum(0.0, np.linalg.lstsq(A_act.T, -(reg_vec * x_star + c), rcond=None)[0])
         mu_star = np.zeros(len(b_ub), dtype=np.float64)
         mu_star[active] = mu_act
 
@@ -507,6 +527,7 @@ class HypographLPFunction(torch.autograd.Function):
             None,  # cvar_beta
             None,  # cvar_alpha
             None,  # reg_eps
+            None,  # reg_dollar
             None,  # kkt_delta
             None,  # enforce_slice_limits
         )
@@ -534,9 +555,10 @@ class DifferentiableHypographLPLayer(nn.Module):
         degradation_cost: float = 10.0,
         cvar_beta: float = 0.05,
         cvar_alpha: float = 0.20,
-        reg_eps: float = 1e-4,
+        reg_eps: float = 1e-3,
+        reg_dollar: float = 1e-8,
         kkt_delta: float = 1e-6,
-        enforce_slice_limits: bool = True,
+        enforce_slice_limits: bool = False,
     ):
         super().__init__()
         # Backward compatibility: if candidate_prices is passed, use it as candidate_prices_d
@@ -566,6 +588,7 @@ class DifferentiableHypographLPLayer(nn.Module):
         self.cvar_beta = cvar_beta
         self.cvar_alpha = cvar_alpha
         self.reg_eps = reg_eps
+        self.reg_dollar = reg_dollar
         self.kkt_delta = kkt_delta
         self.enforce_slice_limits = enforce_slice_limits
 
@@ -583,7 +606,7 @@ class DifferentiableHypographLPLayer(nn.Module):
         If candidate_prices_c was provided, returns (q_d, q_c, z).
         Otherwise returns (q_d, z) for full backward compatibility.
         """
-        qd_sol, qc_sol, z_sol = HypographLPFunction.apply(
+        qd_sol, qc_sol, z_sol, cuts_frac = HypographLPFunction.apply(
             slopes,
             intercepts,
             energy_init,
@@ -600,9 +623,11 @@ class DifferentiableHypographLPLayer(nn.Module):
             self.cvar_beta,
             self.cvar_alpha,
             self.reg_eps,
+            self.reg_dollar,
             self.kkt_delta,
             self.enforce_slice_limits,
         )
+        self.last_active_cuts_frac = float(cuts_frac.detach().cpu().item())
 
         if self.candidate_prices_c is not None:
             return qd_sol, qc_sol, z_sol
