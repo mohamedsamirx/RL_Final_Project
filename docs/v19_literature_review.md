@@ -24,8 +24,8 @@ enters a rare spike regime?**
   that, given the primal QP solution and the active set, the derivative can be
   computed explicitly from a reduced linear system; this avoids a full
   primal-dual KKT solve and clarifies the role of the active set.
-- **dXPP (2026), A Penalty Approach for Differentiation Through Black-Box QP
-  Solvers.** Replaces KKT differentiation with a smoothed penalty problem whose
+- **Linghu, Liu & Deng (2026), dXPP: A Penalty Approach for Differentiation
+  Through Black-Box QP Solvers.** Replaces KKT differentiation with a smoothed penalty problem whose
   backward pass is a primal-dimensional SPD system. The paper explicitly
   argues that this remains well-defined under degeneracy because of smoothing.
   This is the closest numerical remedy to the V18 rank-deficiency finding.
@@ -59,12 +59,12 @@ the first as a documented extension.
 - **Kang & Kim (2026), Decision-Focused Learning in reserve markets.** Reports
   up to 23.2% cumulative revenue improvement with MLP models over standard
   approaches.
-- **Borenstein, Bushnell & Wolak (2026), Battery Bidding under Price
-  Uncertainty.** A mean-CVaR asset-level bid-curve model. Two findings matter
-  for V19: withholding can be rational without market power because scarce
-  stored energy is valuable, and uncertainty effects depend on the state of
-  charge. Risk management produces layered bid curves that preserve exposure
-  to rare but valuable spikes.
+- **Yinjun-Wang & Udell (2026), Battery Bidding under Price Uncertainty in
+  Wholesale Electricity Markets.** A mean-CVaR asset-level bid-curve model.
+  Two findings matter for V19: withholding can be rational without market
+  power because scarce stored energy is valuable, and uncertainty effects
+  depend on the state of charge. Risk management produces layered bid curves
+  that preserve exposure to rare but valuable spikes.
 
 **V19 implication.** A useful stress policy is not necessarily a better price
 forecaster. It is a policy that (a) holds energy when the state of charge is

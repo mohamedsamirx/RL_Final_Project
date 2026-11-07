@@ -7,7 +7,9 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
-- **[New: V19 stress-aware bidding — spike-reserve carve-out](reports/v19_stress_dfl/README.md)** · [literature review](docs/v19_literature_review.md) · [protocol](docs/v19_stress_protocol.md)
+- **[New: V20 corrected stress accounting and adaptive reserve](reports/v20_adaptive_reserve/README.md)** · [protocol](docs/v20_accounting_and_reserve_protocol.md)
+  - Fixes the V19 capture ratio (hybrid plant revenue was divided by a battery-only oracle), records every infeasible execution, re-evaluates October/June with battery-only capture and hybrid incremental revenue, and compares fixed reserves 0/2/4/6/8 MWh with causal adaptive rules and a battery-matched Spike Guard. Data provenance and a verification script are committed.
+- **[V19 stress-aware bidding — spike-reserve carve-out](reports/v19_stress_dfl/README.md)** · [literature review](docs/v19_literature_review.md) · [protocol](docs/v19_stress_protocol.md)
   - Carves a fraction of stored energy out of normal arbitrage and offers it only in a high-price spike band. On the real October 2026 NEM event, the reserve lifts spike capture from 37% to 94% (4 MWh) or 100% (6 MWh); it also generalizes to the June 2025 NEM event. The synthetic holdout identifies the boundary: when the baseline already has charge, the reserve only costs opportunity. It is a stress hedge, not a universal improvement.
 - **[V18 numerical correctness, causal isolation, and fresh evaluation](reports/v18_validation/README.md)** · [technical note](docs/v18_numerical_validation.md)
   - Removes the LP/QP fallback mismatch, certifies full QP KKT residuals, expands independent Clarabel validation from 2 to 38 cases, matches initialization exactly, isolates the co-state cap and detached backbone in a 2x2x2 factorial, and evaluates a frozen untouched November 2026 window. Headline: training improves over identical initialization on 5/5 seeds, but the V17 Method C advantage does not generalize to the fresh calm window.
@@ -156,6 +158,21 @@ PYTHONPATH=src:scripts python scripts/verify_economic_consistency_report.py
 
 This post-hoc audit reads existing trajectories only. It fits and selects
 nothing, changes no frozen eight-block result, and requires no new download.
+
+## Reproduce the V20 accounting and adaptive-reserve study
+
+```bash
+PYTHONPATH=src:scripts python scripts/build_v20_data_provenance.py
+PYTHONPATH=src:scripts python scripts/verify_v20_data.py
+PYTHONPATH=src:scripts python scripts/v20_accounting_audit.py --workers 3
+PYTHONPATH=src:scripts python scripts/v20_reserve_study.py --workers 3
+PYTHONPATH=src:scripts python scripts/v20_train_reserve_selector.py
+PYTHONPATH=src:scripts python scripts/v20_eval_mlp.py --workers 3
+PYTHONPATH=src:scripts python scripts/report_v20.py
+```
+
+The expanded market CSVs remain gitignored; `reports/v20_data_provenance.json`
+records their SHA256 hashes and acquisition instructions.
 
 ## Reproduce the V19 stress study
 

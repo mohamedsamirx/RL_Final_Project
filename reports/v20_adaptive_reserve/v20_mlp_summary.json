@@ -1,0 +1,70 @@
+{
+  "policy": "mlp",
+  "stress_gain_oct_jun": 51663.21957689281,
+  "calm_cost_dec_jul_nov": 43577.00887583816,
+  "five_window_mean": 19048.04569054619,
+  "worst_window": 2278.3760686906458,
+  "per_window": [
+    {
+      "window": "dec_2025",
+      "mean_incremental_aud": 31611.09808947317,
+      "std_incremental_aud": 694.1428403803747,
+      "mean_battery_capture": NaN,
+      "mean_hybrid_capture": NaN,
+      "mean_hybrid_incremental_aud": NaN,
+      "mean_soc_before_spike": NaN,
+      "mean_missed_spikes": NaN,
+      "mean_cycles": 6.631425108642247,
+      "total_infeasible": 0
+    },
+    {
+      "window": "fresh_nov_2026",
+      "mean_incremental_aud": 2278.3760686906458,
+      "std_incremental_aud": 338.0078039270426,
+      "mean_battery_capture": NaN,
+      "mean_hybrid_capture": NaN,
+      "mean_hybrid_incremental_aud": NaN,
+      "mean_soc_before_spike": NaN,
+      "mean_missed_spikes": NaN,
+      "mean_cycles": 1.9551165401598989,
+      "total_infeasible": 0
+    },
+    {
+      "window": "jul_2025",
+      "mean_incremental_aud": 9687.534717674349,
+      "std_incremental_aud": 366.239117795271,
+      "mean_battery_capture": NaN,
+      "mean_hybrid_capture": NaN,
+      "mean_hybrid_incremental_aud": NaN,
+      "mean_soc_before_spike": NaN,
+      "mean_missed_spikes": NaN,
+      "mean_cycles": 4.895313947211736,
+      "total_infeasible": 0
+    },
+    {
+      "window": "jun_stress_2025",
+      "mean_incremental_aud": 22032.31540621781,
+      "std_incremental_aud": 8838.854585015912,
+      "mean_battery_capture": 0.05888614005804388,
+      "mean_hybrid_capture": 0.05888614005804389,
+      "mean_hybrid_incremental_aud": 11478.072394171428,
+      "mean_soc_before_spike": 1.4917609231309688,
+      "mean_missed_spikes": 38.8,
+      "mean_cycles": 3.30135206534431,
+      "total_infeasible": 0
+    },
+    {
+      "window": "oct_stress_2026",
+      "mean_incremental_aud": 29630.904170674992,
+      "std_incremental_aud": 6274.891856331242,
+      "mean_battery_capture": 0.429300477367497,
+      "mean_hybrid_capture": 0.4268685210213229,
+      "mean_hybrid_incremental_aud": 24945.11035730302,
+      "mean_soc_before_spike": 0.0,
+      "mean_missed_spikes": 7.0,
+      "mean_cycles": 2.2202215425247185,
+      "total_infeasible": 0
+    }
+  ],
+  "total_infeasible": 0
+}

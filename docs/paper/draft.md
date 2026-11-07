@@ -1213,8 +1213,10 @@ dominates NEM battery revenue. The real 12 October 2026 NSW event (AU$23,107/MWh
 and the 10 October cap event (AU$23,200/MWh) are present in the local
 `october_recent` data. On a 7-day window containing both events, the frozen
 V17 and V18 policies entered the first spike with **0 MWh**, missed 9-10 of the
-12 intervals above AU$5,000/MWh, and captured only 33-37% of the
-perfect-foresight spike revenue. The battery was empty when the spike arrived.
+12 intervals above AU$5,000/MWh, and captured only 21-26% of the
+perfect-foresight **battery** spike revenue. The battery was empty when the
+spike arrived. (An earlier V19 draft reported 33-37% because it divided hybrid
+plant revenue, including solar, by a battery-only oracle; V20 corrects this.)
 
 V19 adds a **spike-reserve carve-out** to the hypograph bid: a six-band
 discharge grid with an extra AU$5,000/MWh band; a reserve \(R\) of stored
@@ -1227,10 +1229,10 @@ On the October 2026 stress window (5 seeds):
 
 | Policy | Incremental (AUD) | Spike capture | SOC before spike | Missed spikes |
 |---|---:|---:|---:|---:|
-| V17 C | 17,060 | 33% | 0.0 MWh | 9.6 / 12 |
-| V18 C1_B0 | 20,186 | 37% | 0.0 MWh | 9.2 / 12 |
-| 6-band, no reserve | 22,235 | 40% | 0.0 MWh | 8.6 / 12 |
-| 6-band, 4 MWh reserve | **57,391** | **94%** | **4.0 MWh** | **0.6 / 12** |
+| V17 C | 17,060 | 20.9% | 0.0 MWh | 9.6 / 12 |
+| V18 C1_B0 | 20,186 | 25.8% | 0.0 MWh | 9.2 / 12 |
+| 6-band, no reserve | 22,235 | 29.4% | 0.0 MWh | 8.6 / 12 |
+| 6-band, 4 MWh reserve | **57,391** | **93.1%** | **4.0 MWh** | **0.6 / 12** |
 | 6-band, 6 MWh reserve | **60,850** | **100%** | **6.0 MWh** | **0.0 / 12** |
 
 The reserve is a hedge, not a free lunch. Relative to V18 C1_B0, the 4 MWh
@@ -1246,8 +1248,8 @@ the no-reserve six-band control is +35,156 AUD (5/5; 95% CI 28,962 to 41,351).
 The reserve also generalizes to the **June 2025 NEM wind-drought event**
 (12 June 2025, up to AU$17,026/MWh, 38 intervals above AU$10,000/MWh). On a
 7-day holdout window, V17 C and V18 C1_B0 capture only 0.7-0.9% of the
-perfect-foresight spike revenue; the 4 MWh reserve reaches 33.6% and the 6 MWh
-reserve 43.8%, with pre-spike SOC of 4.3 and 6.1 MWh. The paired incremental
+perfect-foresight battery spike revenue; the 4 MWh reserve reaches 33.6% and
+the 6 MWh reserve 43.8%, with pre-spike SOC of 4.3 and 6.1 MWh. The paired incremental
 gain over V18 C1_B0 is +59,552 AUD for the 4 MWh reserve (5/5 seeds; 95% CI
 54,771 to 64,334) and +78,766 AUD for the 6 MWh reserve (5/5; 95% CI 74,344 to
 83,187). The June event has many more spike intervals, so a one-time reserve is
@@ -1273,9 +1275,55 @@ reserve, not the spike head, is the V19 mechanism.
 
 The reserve is an operational risk choice, not a learned Bellman object. Its
 benefit depends on the spike price exceeding the AU$5,000 band; a moderate
-price rise below that band only pays the opportunity cost. The real events
+price rise below that band only pays the opportunity cost. V20 reports both
+battery discharge capture and hybrid incremental spike revenue, and records
+every infeasible execution instead of silently zeroing it. The real events
 are single episodes, and the synthetic stress distribution is a controllable
 stress test, not a calibrated forecast.
+
+##### V20: corrected spike accounting and the adaptive-reserve falsification
+
+V19's capture ratio divided hybrid plant revenue (solar plus battery) by a
+battery-only oracle. V20 reports battery-only discharge capture and hybrid
+incremental spike revenue separately. On the October 2026 event the corrected
+battery capture is 20.9% (V17 C), 25.8% (V18 C1_B0), 29.4% (six-band R=0),
+**93.1% (R=4)** and **100% (R=6)**. On June 2025 it is 0.7%, 0.9%, 2.6%,
+**33.6%** and **43.8%**. The revenue gains and the reserve conclusion are
+unchanged; the earlier percentages were inflated for the baseline policies by
+solar revenue. Every execution was checked for physical feasibility: zero
+infeasible intervals across ten policies, five seeds and five windows.
+
+V20 then tested whether a causal adaptive reserve can beat a fixed reserve on
+the six-band critic:
+
+| Reserve policy | Stress gain (Oct+Jun) | Calm cost vs R=0 | Five-window mean |
+|---|---:|---:|---:|
+| Fixed 0 | 38,458 | 0 | 16,375 |
+| Fixed 2 | 94,345 | 755 | 27,402 |
+| Fixed 4 | 129,885 | 3,115 | 34,038 |
+| Fixed 6 | 151,325 | 5,507 | 37,847 |
+| Fixed 8 | **167,246** | **8,109** | **40,511** |
+| Risk score (best adaptive) | 132,260 | 3,516 | 34,433 |
+| SOC-scaled | 151,325 | 5,507 | 37,847 |
+| Volatility | 119,081 | 1,052 | 32,290 |
+| Evening | 56,583 | 1,342 | 19,732 |
+| Battery-matched Spike Guard | 38,507 | 528 | 16,279 |
+| MLP selector | 51,663 | -158 | 19,048 |
+
+The fixed grid traces an efficient frontier. No tested causal adaptive rule
+beats fixed R=6/8. The best adaptive rule (`risk_score`) is close to fixed R=4
+but far below R=6/8. `soc_scaled` collapses to fixed R=6. `volatility`,
+`evening` and the Spike Guard are dominated. The MLP selector improves over no
+reserve but under-reserves (27% validation accuracy) and is not competitive
+with fixed R=4/6/8. The battery-matched Spike Guard adds only 48 AUD of stress
+gain over R=0.
+
+The V20 answer is therefore a **negative result for the tested adaptive
+rules**: a robust fixed reserve remains the best policy on these windows. A
+better adaptive selector would need calibrated scarcity uncertainty and a more
+representative distribution of stress outcomes; simply making the reserve
+state-dependent is not enough. Data provenance and a hash-verification script
+are committed with the results.
 
 6. **Zero Physical Infeasibilities Across 36,288 Out-of-Sample Intervals**:
    Across all six out-of-sample regimes and all three seeds (36,288 simulated intervals), `DABNetV2` generated **zero hard simulator infeasibilities** and zero cross-direction convexity clearing violations.

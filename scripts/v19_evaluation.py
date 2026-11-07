@@ -1,15 +1,27 @@
-"""V19 stress evaluation: trajectory metrics and a perfect-foresight oracle.
+"""V20 stress evaluation: corrected accounting, infeasibility audit, and oracles.
 
-The V18 evaluator reports weekly net value.  A stress event needs finer
-metrics: revenue during the spike window, state of charge before the spike,
-discharge during the spike, missed spike intervals, and capture relative to a
-perfect-foresight battery oracle.
+Two distinct quantities are reported:
+
+1. **Battery discharge capture** against a battery-only perfect-foresight
+   oracle:
+       sum_t (p_t - c_deg) d_t dt / sum_t (p_t - c_deg) d_t^oracle dt
+2. **Hybrid incremental spike revenue** against the passive-solar baseline:
+       sum_t (reward_t - p_t min(solar_t, connection) dt)
+
+The earlier V19 report divided hybrid plant revenue by battery-only oracle
+revenue, which was not a like-for-like ratio.  The hybrid oracle below runs the
+same `execute_joint` physics/accounting as the policy, so the hybrid comparison
+uses matching connection and curtailment rules.
+
+Execution failures are recorded with timestamp, reason and attempted revenue;
+they are never silently converted into zero-reward intervals without a count.
 """
 
 from __future__ import annotations
 
+from collections import Counter
 from pathlib import Path
-from typing import Dict, Optional
+from typing import Callable, Dict, Optional
 
 import numpy as np
 import pandas as pd
@@ -29,6 +41,23 @@ from solar_bidding.scenario_lp import (
 from v18_evaluation_core import DT_H, REGIMES, load_frame, terminal_mark
 
 ROOT = Path(__file__).resolve().parents[1]
+ReservePolicy = Callable[[pd.DataFrame, int, float, Battery], float]
+
+
+def _battery() -> Battery:
+    return Battery(
+        power_mw=5.0,
+        capacity_mwh=20.0,
+        initial_mwh=10.0,
+        eta_charge=0.94868,
+        eta_discharge=0.94868,
+        degradation_aud_mwh=10.0,
+        connection_mw=5.0,
+    )
+
+
+def _passive_solar_revenue(price: float, solar: float, connection_mw: float) -> float:
+    return price * min(float(solar), float(connection_mw)) * DT_H
 
 
 def evaluate_with_trajectory(
@@ -42,15 +71,17 @@ def evaluate_with_trajectory(
     terminal: float,
     is_heuristic: bool = False,
     reserve_mwh: float = 0.0,
+    reserve_policy: Optional[ReservePolicy] = None,
     reserve_price_threshold: float = 5000.0,
     p_d_grid: Optional[tuple[float, ...]] = None,
 ) -> tuple[Dict[str, float], pd.DataFrame]:
-    """Run the policy and record interval-level actions and state."""
+    """Run the policy and record actions, state, reserve and infeasibilities."""
     if critic is not None:
         critic.eval()
     energy = battery.initial_mwh
     rows = []
     passive_solar_aud = 0.0
+    infeasible_records = []
 
     for i in range(num_steps):
         t = start_idx + i
@@ -59,9 +90,15 @@ def evaluate_with_trajectory(
         actual_solar = float(frame.solar_mw.iloc[t])
         ts = pd.to_datetime(frame.timestamp.iloc[t])
         cap = get_market_cap_for_timestamp(ts)
+        reserve_for_t = (
+            float(reserve_policy(frame, t, energy, battery))
+            if reserve_policy is not None
+            else float(reserve_mwh)
+        )
 
-        solar_export = min(actual_solar, battery.connection_mw)
-        passive_solar_aud += actual_p * solar_export * DT_H
+        passive_solar_aud += _passive_solar_revenue(
+            actual_p, actual_solar, battery.connection_mw
+        )
 
         if is_heuristic:
             bid = build_calibrated_heuristic_scenario_lp_bid(
@@ -77,13 +114,16 @@ def evaluate_with_trajectory(
                 critic=critic,
                 device=device,
                 beta_cvar=0.05,
-                reserve_mwh=reserve_mwh,
+                reserve_mwh=reserve_for_t,
                 reserve_price_threshold=reserve_price_threshold,
                 p_d_grid=np.asarray(p_d_grid, dtype=float) if p_d_grid else None,
             )
         cleared_c, cleared_d = clear_bdu_bid(bid, spot_price=actual_p)
         energy_before = energy
         ctrl = np.array([cleared_c, cleared_d, 0.0, energy, 0.0, 0.0])
+        infeasible = False
+        infeasible_reason = ""
+        attempted_reward = np.nan
         try:
             row = execute_joint(
                 battery,
@@ -99,10 +139,30 @@ def evaluate_with_trajectory(
             reward = row["reward_aud"]
             charge = row.get("charge_mw", cleared_c)
             discharge = row.get("discharge_mw", cleared_d)
-        except ValueError:
+            curtailed = row.get("curtailed_mw", 0.0)
+        except ValueError as exc:
+            infeasible = True
+            infeasible_reason = str(exc)
+            attempted_export = min(actual_solar, battery.connection_mw) + cleared_d - cleared_c
+            attempted_reward = (
+                actual_p * attempted_export * DT_H
+                - battery.degradation_aud_mwh * (cleared_c + cleared_d) * DT_H
+            )
+            infeasible_records.append(
+                dict(
+                    timestamp=ts,
+                    price=actual_p,
+                    energy_before_mwh=energy_before,
+                    cleared_charge_mw=cleared_c,
+                    cleared_discharge_mw=cleared_d,
+                    reason=infeasible_reason,
+                    attempted_reward_aud=attempted_reward,
+                )
+            )
             reward = 0.0
             charge = 0.0
             discharge = 0.0
+            curtailed = 0.0
         rows.append(
             dict(
                 timestamp=ts,
@@ -115,6 +175,11 @@ def evaluate_with_trajectory(
                 discharge_mw=discharge,
                 energy_after_mwh=energy,
                 reward_aud=reward,
+                curtailed_mw=curtailed,
+                reserve_mwh=reserve_for_t,
+                infeasible=infeasible,
+                infeasible_reason=infeasible_reason,
+                attempted_reward_aud=attempted_reward,
             )
         )
 
@@ -125,6 +190,9 @@ def evaluate_with_trajectory(
     throughput = (trajectory.charge_mw.sum() + trajectory.discharge_mw.sum()) * DT_H
     efc = throughput / (2.0 * battery.capacity_mwh)
     incremental = net_val - passive_solar_aud
+    reasons = Counter(
+        record["reason"] for record in infeasible_records
+    )
     summary = dict(
         net_val_aud=net_val,
         passive_solar_aud=passive_solar_aud,
@@ -134,6 +202,11 @@ def evaluate_with_trajectory(
         incremental_cap_eff=incremental / max(0.1, throughput),
         terminal_mark_aud=terminal,
         final_energy_mwh=end_energy,
+        infeasible_intervals=len(infeasible_records),
+        infeasible_attempted_revenue_aud=float(
+            np.nansum([r["attempted_reward_aud"] for r in infeasible_records])
+        ),
+        infeasible_reason_counts=dict(reasons),
     )
     return summary, trajectory
 
@@ -146,11 +219,7 @@ def perfect_foresight_oracle(
     *,
     terminal: float,
 ) -> Dict[str, float]:
-    """Perfect-foresight battery LP over the same window.
-
-    Variables are charge, discharge, and end-of-interval energy.  This is an
-    upper bound for a price-taking battery, not a market-clearing equilibrium.
-    """
+    """Perfect-foresight battery-only LP over the same window."""
     prices = frame.RRP.iloc[start_idx : start_idx + num_steps].to_numpy(float)
     T = len(prices)
     dt = DT_H
@@ -160,21 +229,15 @@ def perfect_foresight_oracle(
     pmax = battery.power_mw
     cap = battery.capacity_mwh
 
-    # x = [c_0..c_{T-1}, d_0..d_{T-1}, e_0..e_{T-1}]
     n = 3 * T
     c = np.zeros(n)
     c[:T] = (prices + deg) * dt
     c[T : 2 * T] = -(prices - deg) * dt
-    c[2 * T :] = 0.0
-    # terminal value on the final energy
     c[3 * T - 1] -= terminal
 
-    rows = []
-    cols = []
-    vals = []
+    rows, cols, vals = [], [], []
     rhs = np.zeros(T)
     for t in range(T):
-        # e_t - eta_c*dt*c_t + dt/eta_d*d_t - e_{t-1} = initial if t=0 else 0
         rows.extend([t, t, t])
         cols.extend([2 * T + t, t, T + t])
         vals.extend([1.0, -eta_c * dt, dt / eta_d])
@@ -184,18 +247,8 @@ def perfect_foresight_oracle(
             vals.append(-1.0)
         rhs[t] = battery.initial_mwh if t == 0 else 0.0
     A_eq = sparse.csr_matrix((vals, (rows, cols)), shape=(T, n))
-    bounds = (
-        [(0.0, pmax)] * T
-        + [(0.0, pmax)] * T
-        + [(0.0, cap)] * T
-    )
-    result = linprog(
-        c,
-        A_eq=A_eq,
-        b_eq=rhs,
-        bounds=bounds,
-        method="highs",
-    )
+    bounds = [(0.0, pmax)] * T + [(0.0, pmax)] * T + [(0.0, cap)] * T
+    result = linprog(c, A_eq=A_eq, b_eq=rhs, bounds=bounds, method="highs")
     if not result.success:
         raise RuntimeError(f"Perfect-foresight oracle failed: {result.message}")
     x = result.x
@@ -216,40 +269,148 @@ def perfect_foresight_oracle(
     )
 
 
+def perfect_foresight_hybrid_oracle(
+    frame: pd.DataFrame,
+    start_idx: int,
+    num_steps: int,
+    battery: Battery,
+    *,
+    terminal: float,
+    battery_oracle: Optional[Dict[str, float]] = None,
+) -> Dict[str, float]:
+    """Run the battery oracle schedule through the same hybrid accounting.
+
+    The battery schedule is optimized without solar curtailment, but the
+    revenue is settled with the exact `execute_joint` physics, connection
+    limits and curtailment rule used by the policy.  This gives a matching-
+    constraints hybrid benchmark rather than a battery-only revenue floor.
+    """
+    if battery_oracle is None:
+        battery_oracle = perfect_foresight_oracle(
+            frame, start_idx, num_steps, battery, terminal=terminal
+        )
+    charge = np.asarray(battery_oracle["charge_mw"], dtype=float)
+    discharge = np.asarray(battery_oracle["discharge_mw"], dtype=float)
+    energy = battery.initial_mwh
+    rows = []
+    infeasible = []
+    for i in range(num_steps):
+        t = start_idx + i
+        price = float(frame.RRP.iloc[t])
+        solar = float(frame.solar_mw.iloc[t])
+        q_price = float(frame.RAISE6SECRRP.iloc[t])
+        ts = pd.to_datetime(frame.timestamp.iloc[t])
+        ctrl = np.array([charge[i], discharge[i], 0.0, energy, 0.0, 0.0])
+        try:
+            row = execute_joint(
+                battery,
+                energy,
+                ctrl,
+                price,
+                q_price,
+                solar,
+                0.0,
+                recourse_curtailment=True,
+            )
+            energy = row["energy_mwh"]
+            reward = row["reward_aud"]
+            curtailed = row.get("curtailed_mw", 0.0)
+        except ValueError as exc:
+            infeasible.append(dict(timestamp=ts, reason=str(exc)))
+            reward = 0.0
+            curtailed = 0.0
+        rows.append(
+            dict(
+                timestamp=ts,
+                price=price,
+                solar_mw=solar,
+                energy_before_mwh=energy,
+                charge_mw=charge[i],
+                discharge_mw=discharge[i],
+                energy_after_mwh=energy,
+                reward_aud=reward,
+                curtailed_mw=curtailed,
+            )
+        )
+    trajectory = pd.DataFrame(rows)
+    cash = float(trajectory.reward_aud.sum())
+    end_energy = float(trajectory.energy_after_mwh.iloc[-1])
+    net = cash + terminal * (end_energy - battery.initial_mwh)
+    return dict(
+        net_val_aud=net,
+        cash_aud=cash,
+        trajectory=trajectory,
+        infeasible_intervals=len(infeasible),
+        infeasible_reasons=dict(Counter(r["reason"] for r in infeasible)),
+    )
+
+
 def stress_metrics(
     trajectory: pd.DataFrame,
     *,
     threshold: float = 5000.0,
     battery_initial_mwh: float = 10.0,
+    degradation_aud_mwh: float = 10.0,
+    connection_mw: float = 5.0,
 ) -> Dict[str, float]:
-    """Spike-window metrics from an interval-level trajectory."""
+    """Spike metrics with separate battery-only and hybrid accounting."""
     mask = trajectory.price >= threshold
     if not mask.any():
         return dict(
             spike_threshold_aud_mwh=threshold,
             spike_intervals=0,
             spike_revenue_aud=0.0,
+            spike_hybrid_revenue_aud=0.0,
+            spike_battery_discharge_revenue_aud=0.0,
+            spike_battery_charge_cost_aud=0.0,
+            spike_battery_net_revenue_aud=0.0,
+            spike_passive_solar_revenue_aud=0.0,
+            spike_incremental_hybrid_aud=0.0,
             spike_discharge_mwh=0.0,
             soc_before_first_spike_mwh=float("nan"),
             missed_spike_intervals=0,
+            infeasible_spike_intervals=0,
             spike_capture_ratio=float("nan"),
         )
     spike = trajectory[mask]
     first_idx = int(np.flatnonzero(mask.to_numpy())[0])
     soc_before = (
         float(trajectory.energy_before_mwh.iloc[first_idx])
-        if first_idx >= 0
+        if "energy_before_mwh" in trajectory
         else float(battery_initial_mwh)
+    )
+    discharge_revenue = float(
+        ((spike.price - degradation_aud_mwh) * spike.discharge_mw * DT_H).sum()
+    )
+    charge_cost = float(
+        ((spike.price + degradation_aud_mwh) * spike.charge_mw * DT_H).sum()
+    )
+    hybrid_revenue = float(spike.reward_aud.sum())
+    passive_revenue = float(
+        sum(
+            _passive_solar_revenue(p, s, connection_mw)
+            for p, s in zip(spike.price, spike.solar_mw)
+        )
     )
     return dict(
         spike_threshold_aud_mwh=threshold,
         spike_intervals=int(mask.sum()),
-        spike_revenue_aud=float(spike.reward_aud.sum()),
+        spike_revenue_aud=hybrid_revenue,
+        spike_hybrid_revenue_aud=hybrid_revenue,
+        spike_battery_discharge_revenue_aud=discharge_revenue,
+        spike_battery_charge_cost_aud=charge_cost,
+        spike_battery_net_revenue_aud=discharge_revenue - charge_cost,
+        spike_passive_solar_revenue_aud=passive_revenue,
+        spike_incremental_hybrid_aud=hybrid_revenue - passive_revenue,
         spike_discharge_mwh=float((spike.discharge_mw * DT_H).sum()),
         soc_before_first_spike_mwh=soc_before,
         missed_spike_intervals=int((spike.discharge_mw < 0.1).sum()),
+        infeasible_spike_intervals=int(spike.infeasible.sum())
+        if "infeasible" in spike
+        else 0,
         spike_mean_price_aud_mwh=float(spike.price.mean()),
         spike_max_price_aud_mwh=float(spike.price.max()),
+        spike_capture_ratio=float("nan"),
     )
 
 
@@ -261,71 +422,92 @@ def evaluate_stress_regime(
     threshold: float = 5000.0,
     is_heuristic: bool = False,
     reserve_mwh: float = 0.0,
+    reserve_policy: Optional[ReservePolicy] = None,
     reserve_price_threshold: float = 5000.0,
     p_d_grid: Optional[tuple[float, ...]] = None,
 ) -> Dict[str, float]:
     entry = REGIMES[regime]
     frame = load_frame(regime)
     mark = terminal_mark(frame, regime)
+    battery = _battery()
     summary, trajectory = evaluate_with_trajectory(
         critic,
         frame,
         entry["start"],
         entry["steps"],
-        battery=_battery(),
-        device=device,
+        battery,
+        device,
         terminal=mark,
         is_heuristic=is_heuristic,
         reserve_mwh=reserve_mwh,
+        reserve_policy=reserve_policy,
         reserve_price_threshold=reserve_price_threshold,
         p_d_grid=p_d_grid,
     )
     metrics = stress_metrics(
         trajectory,
         threshold=threshold,
-        battery_initial_mwh=_battery().initial_mwh,
+        battery_initial_mwh=battery.initial_mwh,
+        degradation_aud_mwh=battery.degradation_aud_mwh,
+        connection_mw=battery.connection_mw,
     )
-    oracle = perfect_foresight_oracle(
+    battery_oracle = perfect_foresight_oracle(
+        frame, entry["start"], entry["steps"], battery, terminal=mark
+    )
+    hybrid_oracle = perfect_foresight_hybrid_oracle(
         frame,
         entry["start"],
         entry["steps"],
-        _battery(),
+        battery,
         terminal=mark,
+        battery_oracle=battery_oracle,
     )
-    oracle_mask = (
-        frame.RRP.iloc[entry["start"] : entry["start"] + entry["steps"]].to_numpy(float)
-        >= threshold
-    )
-    oracle_spike_revenue = float(
+    prices = frame.RRP.iloc[entry["start"] : entry["start"] + entry["steps"]].to_numpy(float)
+    mask = prices >= threshold
+    oracle_battery_spike = float(
         np.sum(
-            (frame.RRP.iloc[entry["start"] : entry["start"] + entry["steps"]].to_numpy(float)[oracle_mask] - _battery().degradation_aud_mwh)
+            (prices[mask] - battery.degradation_aud_mwh)
             * DT_H
-            * oracle["discharge_mw"][oracle_mask]
+            * battery_oracle["discharge_mw"][mask]
         )
     )
-    metrics["oracle_spike_revenue_aud"] = oracle_spike_revenue
-    metrics["spike_capture_ratio"] = (
-        metrics["spike_revenue_aud"] / oracle_spike_revenue
-        if oracle_spike_revenue > 1e-9
+    oracle_hybrid_spike = float(
+        hybrid_oracle["trajectory"].loc[mask, "reward_aud"].sum()
+    )
+    passive_spike = metrics["spike_passive_solar_revenue_aud"]
+    metrics["oracle_battery_spike_revenue_aud"] = oracle_battery_spike
+    metrics["oracle_hybrid_spike_revenue_aud"] = oracle_hybrid_spike
+    metrics["oracle_hybrid_incremental_spike_aud"] = oracle_hybrid_spike - passive_spike
+    metrics["battery_capture_ratio"] = (
+        metrics["spike_battery_discharge_revenue_aud"] / oracle_battery_spike
+        if oracle_battery_spike > 1e-9
         else float("nan")
     )
-    metrics["oracle_net_val_aud"] = oracle["net_val_aud"]
-    metrics["oracle_cycles_efc"] = oracle["cycles_efc"]
+    metrics["battery_net_capture_ratio"] = (
+        metrics["spike_battery_net_revenue_aud"] / oracle_battery_spike
+        if oracle_battery_spike > 1e-9
+        else float("nan")
+    )
+    metrics["hybrid_capture_ratio"] = (
+        metrics["spike_incremental_hybrid_aud"]
+        / metrics["oracle_hybrid_incremental_spike_aud"]
+        if abs(metrics["oracle_hybrid_incremental_spike_aud"]) > 1e-9
+        else float("nan")
+    )
+    metrics["spike_capture_ratio"] = metrics["battery_capture_ratio"]
+    metrics["oracle_net_val_aud"] = battery_oracle["net_val_aud"]
+    metrics["oracle_cycles_efc"] = battery_oracle["cycles_efc"]
+    metrics["oracle_hybrid_net_val_aud"] = hybrid_oracle["net_val_aud"]
+    metrics["oracle_hybrid_infeasible_intervals"] = hybrid_oracle["infeasible_intervals"]
+    metrics["oracle_hybrid_infeasible_reasons"] = hybrid_oracle["infeasible_reasons"]
     metrics["policy_net_val_aud"] = summary["net_val_aud"]
     metrics["policy_incremental_battery_aud"] = summary["incremental_battery_aud"]
     metrics["policy_cycles_efc"] = summary["cycles_efc"]
+    metrics["infeasible_intervals"] = summary["infeasible_intervals"]
+    metrics["infeasible_attempted_revenue_aud"] = summary[
+        "infeasible_attempted_revenue_aud"
+    ]
+    metrics["infeasible_reason_counts"] = summary["infeasible_reason_counts"]
     metrics["regime"] = regime
     metrics["regime_label"] = entry["label"]
     return metrics
-
-
-def _battery() -> Battery:
-    return Battery(
-        power_mw=5.0,
-        capacity_mwh=20.0,
-        initial_mwh=10.0,
-        eta_charge=0.94868,
-        eta_discharge=0.94868,
-        degradation_aud_mwh=10.0,
-        connection_mw=5.0,
-    )
