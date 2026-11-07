@@ -1,0 +1,21 @@
+{
+  "n_states": 240,
+  "horizon": 36,
+  "reserve_levels": [
+    0.0,
+    2.0,
+    4.0,
+    6.0,
+    8.0
+  ],
+  "label_counts": {
+    "0.0": 95,
+    "2.0": 48,
+    "4.0": 34,
+    "6.0": 31,
+    "8.0": 32
+  },
+  "train_accuracy": 0.5,
+  "validation_accuracy": 0.2708333432674408,
+  "checkpoint": "reports/v20_adaptive_reserve/selector_mlp.pt"
+}

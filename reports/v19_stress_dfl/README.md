@@ -1,5 +1,12 @@
 # V19 stress-aware bidding: spike-reserve carve-out and stress holdouts
 
+> **V20 accounting correction:** the "capture" column in this V19 report
+> divided hybrid plant revenue (solar + battery) by a battery-only oracle.
+> V20 supersedes it with battery-only discharge capture and hybrid incremental
+> spike revenue; see `reports/v20_adaptive_reserve/README.md`. The V19 revenue
+> gains and the reserve conclusion are unchanged; the capture percentages are
+> superseded.
+
 **Predecessor:** V18 at commit `7fa9a4d`. No V17/V18 artifact is overwritten.
 
 ## Question
