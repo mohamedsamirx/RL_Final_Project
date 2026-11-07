@@ -95,6 +95,8 @@ class HypographQP:
     idx_slices_c: int
     idx_feas_d: int
     idx_feas_c: int
+    idx_reserve_d: int
+    n_reserve_rows: int
     idx_cuts_start: int
     idx_cuts_end: int
     K: int
@@ -141,6 +143,8 @@ def build_hypograph_qp(
     reg_eps: float = 1e-3,
     reg_dollar: float = 1e-8,
     enforce_slice_limits: bool = False,
+    reserve_mwh: float = 0.0,
+    reserve_price_threshold: float = 5000.0,
 ) -> HypographQP:
     """Build the exact regularized hypograph QP used by the layer.
 
@@ -268,6 +272,16 @@ def build_hypograph_qp(
             rows.append(r)
             rhs.append(headroom)
 
+    idx_reserve_d = len(rows)
+    if reserve_mwh > 0.0:
+        lower_mask = (p_d_np < reserve_price_threshold).astype(np.float64)
+        for s in range(S):
+            r = np.zeros(N)
+            r[:Bd] = (dt_hours / eta_d) * D[s, :] * lower_mask
+            rows.append(r)
+            rhs.append(float(max(0.0, E0 - reserve_mwh)))
+    n_reserve_rows = len(rows) - idx_reserve_d
+
     idx_cuts_start = len(rows)
     for s in range(S):
         for k in range(K):
@@ -317,6 +331,8 @@ def build_hypograph_qp(
         idx_slices_c=idx_slices_c,
         idx_feas_d=idx_feas_d,
         idx_feas_c=idx_feas_c,
+        idx_reserve_d=idx_reserve_d,
+        n_reserve_rows=n_reserve_rows,
         idx_cuts_start=idx_cuts_start,
         idx_cuts_end=idx_cuts_end,
         K=K,
@@ -568,6 +584,8 @@ class HypographLPFunction(torch.autograd.Function):
         kkt_tol: float = 1e-6,
         active_tol: float = 1e-6,
         on_kkt_failure: str = "error",
+        reserve_mwh: float = 0.0,
+        reserve_price_threshold: float = 5000.0,
     ) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
         device = slopes.device
         dtype = slopes.dtype
@@ -599,6 +617,8 @@ class HypographLPFunction(torch.autograd.Function):
             reg_eps=reg_eps,
             reg_dollar=reg_dollar,
             enforce_slice_limits=enforce_slice_limits,
+            reserve_mwh=reserve_mwh,
+            reserve_price_threshold=reserve_price_threshold,
         )
 
         x_star, mu_star, active, diagnostics = solve_qp_certified(
@@ -709,6 +729,8 @@ class HypographLPFunction(torch.autograd.Function):
                 None,
                 None,
                 None,
+                None,
+                None,
             )
 
         g_x = np.zeros(N, dtype=np.float64)
@@ -775,6 +797,8 @@ class HypographLPFunction(torch.autograd.Function):
         if Bc > 0:
             for s in range(S):
                 grad_E0 -= dL_db[problem.idx_feas_c + s]
+        for s in range(problem.n_reserve_rows):
+            grad_E0 += dL_db[problem.idx_reserve_d + s]
 
         grad_Pmax_d += dL_db[problem.idx_cap_d]
         if ctx.enforce_slice_limits:
@@ -822,6 +846,8 @@ class HypographLPFunction(torch.autograd.Function):
             None,
             None,
             None,
+            None,
+            None,
         )
 
 
@@ -848,6 +874,8 @@ class DifferentiableHypographLPLayer(nn.Module):
         kkt_tol: float = 1e-6,
         active_tol: float = 1e-6,
         on_kkt_failure: str = "error",
+        reserve_mwh: float = 0.0,
+        reserve_price_threshold: float = 5000.0,
     ):
         super().__init__()
         p_d_init = candidate_prices if candidate_prices is not None else candidate_prices_d
@@ -877,6 +905,8 @@ class DifferentiableHypographLPLayer(nn.Module):
         self.kkt_tol = kkt_tol
         self.active_tol = active_tol
         self.on_kkt_failure = on_kkt_failure
+        self.reserve_mwh = reserve_mwh
+        self.reserve_price_threshold = reserve_price_threshold
         self.last_diagnostics: Dict[str, Any] = {}
         self.last_active_cuts_frac = 0.0
 
@@ -913,6 +943,8 @@ class DifferentiableHypographLPLayer(nn.Module):
             self.kkt_tol,
             self.active_tol,
             self.on_kkt_failure,
+            self.reserve_mwh,
+            self.reserve_price_threshold,
         )
         self.last_diagnostics = get_last_diagnostics()
         self.last_active_cuts_frac = float(cuts_frac.detach().cpu().item())

@@ -7,7 +7,9 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
-- **[New: V18 numerical correctness, causal isolation, and fresh evaluation](reports/v18_validation/README.md)** · [technical note](docs/v18_numerical_validation.md)
+- **[New: V19 stress-aware bidding — spike-reserve carve-out](reports/v19_stress_dfl/README.md)** · [literature review](docs/v19_literature_review.md) · [protocol](docs/v19_stress_protocol.md)
+  - Carves a fraction of stored energy out of normal arbitrage and offers it only in a high-price spike band. On the real October 2026 NEM event, the reserve lifts spike capture from 37% to 94% (4 MWh) or 100% (6 MWh); it also generalizes to the June 2025 NEM event. The synthetic holdout identifies the boundary: when the baseline already has charge, the reserve only costs opportunity. It is a stress hedge, not a universal improvement.
+- **[V18 numerical correctness, causal isolation, and fresh evaluation](reports/v18_validation/README.md)** · [technical note](docs/v18_numerical_validation.md)
   - Removes the LP/QP fallback mismatch, certifies full QP KKT residuals, expands independent Clarabel validation from 2 to 38 cases, matches initialization exactly, isolates the co-state cap and detached backbone in a 2x2x2 factorial, and evaluates a frozen untouched November 2026 window. Headline: training improves over identical initialization on 5/5 seeds, but the V17 Method C advantage does not generalize to the fresh calm window.
 - **[New: DAB-Net — Differentiable Adaptive BDU Network Benchmark](reports/dab_net_benchmark/README.md)** · [Mathematical Formulation](docs/research/dab_net_formulation.md)
   - Our novel neuro-symbolic deep architecture mapping market context directly to compliant 20-band AEMO IESS bid curves. Guarantees 0 physical infeasibilities via dynamic softmax headroom allocation, enforces AEMO cross-direction convexity via cumulative simplex projection, and trains end-to-end through temperature-relaxed differentiable market clearing. Achieves AUD 122,377.48 under extreme December 2025 spikes with a record 70.5% spike capture rate and only 0.90 full cycles (a 6x–14x battery wear reduction over rolling MPC and deep RL).
@@ -154,6 +156,18 @@ PYTHONPATH=src:scripts python scripts/verify_economic_consistency_report.py
 
 This post-hoc audit reads existing trajectories only. It fits and selects
 nothing, changes no frozen eight-block result, and requires no new download.
+
+## Reproduce the V19 stress study
+
+```bash
+PYTHONPATH=src:scripts python scripts/v19_stress_dfl.py --seed 42 --epochs 30
+PYTHONPATH=src:scripts python scripts/v19_benchmark.py --workers 3
+PYTHONPATH=src:scripts python scripts/v19_stress_holdout.py --workers 3
+PYTHONPATH=src:scripts python scripts/report_v19.py
+```
+
+The October 2026 window is a development stress event; June 2025 and the
+held-out synthetic seeds are the stress holdouts.
 
 ## Reproduce the V18 validation
 

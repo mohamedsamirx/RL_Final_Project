@@ -31,13 +31,13 @@ Architectural Modes Supported:
    - Direct epigraph/hypograph cutting planes: z_s <= a_k * E'_s + b_k
      where E'_s = E_t + (y^{(s)} * eta_c - x^{(s)} / eta_d) * DT is the post-dispatch energy.
 """
-from typing import List, Tuple, Optional, Dict, Any
+from typing import Optional
 import numpy as np
 import pandas as pd
 from scipy.optimize import linprog
 
 from solar_bidding.model import Battery, DT
-from solar_bidding.bdu_bidding import BDUBid, BDUBand, MARKET_FLOOR_AUD, MARKET_CAP_2025_AUD
+from solar_bidding.bdu_bidding import BDUBid, BDUBand, MARKET_CAP_2025_AUD
 
 
 # Standard candidate price grids ensuring cross-direction convexity (max P_c < min P_d)
@@ -302,6 +302,8 @@ def solve_hypograph_continuation_scenario_lp_bid(
     p_c_grid: Optional[np.ndarray] = None,
     p_d_grid: Optional[np.ndarray] = None,
     enforce_slice_limits: bool = False,
+    reserve_mwh: float = 0.0,
+    reserve_price_threshold: float = 5000.0,
 ) -> BDUBid:
     """Exact Piecewise-Linear Concave Continuation Hypograph Scenario LP.
     
@@ -448,7 +450,28 @@ def solve_hypograph_continuation_scenario_lp_bid(
         A_ub.append(row)
         b_ub.append(0.0)
 
-    # Constraint 3: Physical Power Limits
+    # Constraint 3: Scenario energy feasibility and optional spike reserve.
+    # The lower-price bands may not consume more than energy - reserve_mwh;
+    # bands at/above the spike threshold may use the reserved energy.
+    if reserve_mwh > 0.0:
+        lower_mask_d = (p_d_grid < reserve_price_threshold).astype(np.float64)
+        for s in range(S):
+            pi = scenarios[s]
+            d_mask = (pi >= p_d_grid).astype(np.float64)
+            c_mask = (pi <= p_c_grid).astype(np.float64)
+            # total post-dispatch energy must be non-negative
+            row = np.zeros(n_vars, dtype=np.float64)
+            row[:B_d] = (DT / eta_d) * d_mask
+            row[B_d : B_d + B_c] = -(eta_c * DT) * c_mask
+            A_ub.append(row)
+            b_ub.append(float(energy))
+            # lower bands must leave the reserve untouched
+            row = np.zeros(n_vars, dtype=np.float64)
+            row[:B_d] = (DT / eta_d) * d_mask * lower_mask_d
+            A_ub.append(row)
+            b_ub.append(float(max(0.0, energy - reserve_mwh)))
+
+    # Constraint 4: Physical Power Limits
     row_d = np.zeros(n_vars, dtype=np.float64)
     row_d[:B_d] = 1.0
     A_ub.append(row_d)
