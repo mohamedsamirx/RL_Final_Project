@@ -1206,6 +1206,77 @@ To examine whether the Standard Simplex nominal revenue advantage survives highe
    - **Six-regime robustness is weaker than the two-week result**: Across the six V14 regimes, Method C averages \$59,167 $\pm$ 596 AUD versus Method A \$57,756 $\pm$ 974 and Method B \$58,828 $\pm$ 1,236. The paired C$-$A advantage is $+1,411$ AUD (4/5 seeds; 95% CI $-471$ to $+3,294$), and C$-$B is $+340$ AUD (3/5; 95% CI $-1,689$ to $+2,368$). The C$-$A advantage is therefore not robust to the four additional regimes; it is concentrated in the December 2025 spike week and the July 2025 winter week.
    - **Fresh-window generalization does not replicate the method ranking**: The untouched November 2-6, 2026 window is calm (mean RRP 92.60 AUD/MWh, maximum 206.79, 3.0% negative intervals). All three V17 methods improve over identical initialization on 5/5 seeds: A $+680$, B $+732$, C $+690$ AUD. But C$-$A is only $+10$ AUD (2/5) and C$-$B is $-42$ AUD (2/5); the cap-on minus cap-off factorial contrast is $+151$ AUD (4/5; 95% CI $-225$ to $+527$), and the deterministic SOC heuristic is competitive at \$2,630 AUD. The December/July advantage of Method C does not transfer to this fresh calm regime. The defensible V18 claim is that training adds value, not that Method C is generally superior.
 
+##### Spike-reserve stress hedge: from an empty battery to 94-100% capture
+
+The V18 fresh window was calm, so it could not test the stress regime that
+dominates NEM battery revenue. The real 12 October 2026 NSW event (AU$23,107/MWh)
+and the 10 October cap event (AU$23,200/MWh) are present in the local
+`october_recent` data. On a 7-day window containing both events, the frozen
+V17 and V18 policies entered the first spike with **0 MWh**, missed 9-10 of the
+12 intervals above AU$5,000/MWh, and captured only 33-37% of the
+perfect-foresight spike revenue. The battery was empty when the spike arrived.
+
+V19 adds a **spike-reserve carve-out** to the hypograph bid: a six-band
+discharge grid with an extra AU$5,000/MWh band; a reserve \(R\) of stored
+energy that the lower-price bands cannot consume; and the spike bands can use
+the reserve. This holds energy for a spike without forcing discharge in normal
+arbitrage. The reserve-aware QP is used in both training and evaluation, with
+the V18 C1_B0 critic protocol.
+
+On the October 2026 stress window (5 seeds):
+
+| Policy | Incremental (AUD) | Spike capture | SOC before spike | Missed spikes |
+|---|---:|---:|---:|---:|
+| V17 C | 17,060 | 33% | 0.0 MWh | 9.6 / 12 |
+| V18 C1_B0 | 20,186 | 37% | 0.0 MWh | 9.2 / 12 |
+| 6-band, no reserve | 22,235 | 40% | 0.0 MWh | 8.6 / 12 |
+| 6-band, 4 MWh reserve | **57,391** | **94%** | **4.0 MWh** | **0.6 / 12** |
+| 6-band, 6 MWh reserve | **60,850** | **100%** | **6.0 MWh** | **0.0 / 12** |
+
+The reserve is a hedge, not a free lunch. Relative to V18 C1_B0, the 4 MWh
+reserve gives up 2,531 AUD in December 2025, 495 AUD in July 2025, and 299 AUD
+on the fresh November 2026 window, while adding 37,206 AUD on the October
+stress window. The four-window aggregate improves by **+33,882 AUD** (5/5
+seeds; 95% CI 27,687 to 40,077). The 6 MWh reserve gives up more calm revenue
+but delivers **+40,664 AUD** on October (5/5; 95% CI 35,910 to 45,418) and a
+four-window gain of **+34,944 AUD** (5/5; 95% CI 29,846 to 40,043). The extra
+AU$5,000 band alone does not explain the effect: the reserve contrast against
+the no-reserve six-band control is +35,156 AUD (5/5; 95% CI 28,962 to 41,351).
+
+The reserve also generalizes to the **June 2025 NEM wind-drought event**
+(12 June 2025, up to AU$17,026/MWh, 38 intervals above AU$10,000/MWh). On a
+7-day holdout window, V17 C and V18 C1_B0 capture only 0.7-0.9% of the
+perfect-foresight spike revenue; the 4 MWh reserve reaches 33.6% and the 6 MWh
+reserve 43.8%, with pre-spike SOC of 4.3 and 6.1 MWh. The paired incremental
+gain over V18 C1_B0 is +59,552 AUD for the 4 MWh reserve (5/5 seeds; 95% CI
+54,771 to 64,334) and +78,766 AUD for the 6 MWh reserve (5/5; 95% CI 74,344 to
+83,187). The June event has many more spike intervals, so a one-time reserve is
+depleted before the end of the event; this is a real limitation, not a claim of
+100% capture.
+
+The boundary condition is equally important. On three severe held-out
+synthetic stress scenarios, the baseline already enters the first spike with
+3-16 MWh of charge and captures 67-100% of the spike revenue. The reserve then
+only pays its opportunity cost: -37,307 AUD for the 4 MWh reserve and -47,118
+AUD for the 6 MWh reserve, summed over the three scenarios and paired by seed
+(0/5 seeds). The reserve is therefore **insurance for low-SOC severe events**,
+not a universal improvement. A risk-conditioned reserve that activates only
+when the battery is scarce and a spike is plausible is the natural V20
+extension.
+
+A causal spike-probability head was also tested. It reaches AUC 0.88 on the
+stress-augmented validation set, but before the sudden 12 October jump its
+probability is approximately \(2	imes10^{-4}\): it detects the spike only at
+the last minute. This is consistent with the NEM observation that holding
+charge is more robust than forecasting the exact spike. The operational
+reserve, not the spike head, is the V19 mechanism.
+
+The reserve is an operational risk choice, not a learned Bellman object. Its
+benefit depends on the spike price exceeding the AU$5,000 band; a moderate
+price rise below that band only pays the opportunity cost. The real events
+are single episodes, and the synthetic stress distribution is a controllable
+stress test, not a calibrated forecast.
+
 6. **Zero Physical Infeasibilities Across 36,288 Out-of-Sample Intervals**:
    Across all six out-of-sample regimes and all three seeds (36,288 simulated intervals), `DABNetV2` generated **zero hard simulator infeasibilities** and zero cross-direction convexity clearing violations.
 

@@ -88,10 +88,25 @@ REGIMES: Dict[str, dict] = {
         steps=1440,
         terminal_rule="warmup_288",
     ),
+    "oct_stress_2026": dict(
+        label="October 2026 NEM stress (10 and 12 October events)",
+        path="data/expanded/october_recent/market.csv",
+        start=6048,
+        steps=2016,
+        terminal_rule="first_4032",
+    ),
+    "jun_stress_2025": dict(
+        label="June 2025 NEM stress (12 June event)",
+        path="data/expanded/inventory_june_2025/market.csv",
+        start=2304,
+        steps=2016,
+        terminal_rule="prefix_before_start",
+    ),
 }
 
 V17_TWO_WEEK_REGIMES = ("dec_2025", "jul_2025")
 SIX_REGIMES = ("dec_2025", "jul_2025", "oct_2026", "aug_2026", "mar_2026", "nov_2025")
+STRESS_REGIME = "oct_stress_2026"
 
 
 def load_frame(regime: str) -> pd.DataFrame:
@@ -107,6 +122,8 @@ def terminal_mark(frame: pd.DataFrame, regime: str) -> float:
         return float(frame.RRP.iloc[:4032].median())
     if rule == "warmup_288":
         return float(frame.RRP.iloc[:288].median())
+    if rule == "prefix_before_start":
+        return float(frame.RRP.iloc[: REGIMES[regime]["start"]].median())
     raise ValueError(rule)
 
 
