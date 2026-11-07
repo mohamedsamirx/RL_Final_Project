@@ -157,11 +157,24 @@ def fig_adaptive_scatter(summary):
             s=45,
             zorder=3,
         )
+        label = POLICY_LABELS.get(row.policy, row.policy)
+        if row.policy == "soc_scaled":
+            label = "SOC-scaled (= Fixed 6)"
+            offset = (6, -12)
+        elif row.policy == "spike_guard":
+            label = "Spike Guard (≈ Fixed 0)"
+            offset = (6, 8)
+        elif row.policy == "fixed4":
+            offset = (-6, -12)
+        elif row.policy == "risk_score":
+            offset = (6, 5)
+        else:
+            offset = (4, 3)
         ax.annotate(
-            POLICY_LABELS.get(row.policy, row.policy),
+            label,
             (row.calm_cost_vs_fixed0, row.stress_gain_oct_jun),
             fontsize=7,
-            xytext=(4, 3),
+            xytext=offset,
             textcoords="offset points",
         )
     ax.set_xlabel("Calm cost versus R=0: sacrificed Dec+Jul+Nov revenue (AUD)")
