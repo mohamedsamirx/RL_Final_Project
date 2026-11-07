@@ -216,6 +216,24 @@ The practical consequences are:
    that makes the QP strictly convex without distorting the economic
    continuation value.
 
+### Literature context
+
+The KKT adjoint implemented here is the standard OptNet construction for a
+strictly convex QP with a unique KKT point (Amos & Kolter, 2017). Differentiable
+convex optimization layers generalize the same idea to cone programs (Agrawal
+et al., 2019), and decision-focused learning motivates differentiating a
+downstream decision loss rather than only a prediction loss (Donti et al., 2017;
+Elmachtoub & Grigas, 2022).
+
+The degeneracy finding is not an implementation detail that a tighter solver
+tolerance removes. When the active constraint matrix is rank-deficient, the
+dual solution is not unique and the classical KKT adjoint is set-valued.
+Sensitivity analysis for degenerate nonlinear programs with non-unique duals
+requires additional theory (e.g., Pacaud et al., 2025), and recent black-box QP
+differentiation work (NeurIPS 2025) explores differentiating through solver
+outputs rather than assuming a unique active set. V18 reports the minimum-norm
+generalized VJP as a documented limitation, not as an exact derivative.
+
 ---
 
 ## 6. Co-state cap as a surrogate gradient
