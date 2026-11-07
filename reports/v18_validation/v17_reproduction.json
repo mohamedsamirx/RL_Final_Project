@@ -1,0 +1,23 @@
+{
+  "v17_commit": "644faa4",
+  "method": "combined",
+  "seed": 42,
+  "historical_frozen_layer": {
+    "max_abs_weight_delta_vs_v17_checkpoint": 0.0,
+    "slsqp_status_counts": {
+      "0": 480
+    },
+    "qp_calls": 480,
+    "lp_calls": 480,
+    "elapsed_s": 10.0,
+    "note": "run before the V18 layer changes; bit-exact reproduction"
+  },
+  "corrected_v18_layer": {
+    "max_abs_weight_delta_vs_v17_checkpoint": 0.0014172196388244629,
+    "solver_counts": {},
+    "slsqp_status_counts": {},
+    "kkt_failures": 0,
+    "elapsed_s": 3.5673153400421143,
+    "note": "same seed/data; certified Clarabel QP changes the trajectory slightly"
+  }
+}

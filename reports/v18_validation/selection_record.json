@@ -1,0 +1,29 @@
+{
+  "status": "frozen_before_fresh_evaluation",
+  "frozen_at_utc": "2026-11-07T18:23:19Z",
+  "source_factorial_summary_sha256": "141d720f66104a58ff03660e080bbfc0c384613dff904d75fc66f4b198a99b21",
+  "selected_cells": [
+    "D1_C1_B0",
+    "D1_C0_B0"
+  ],
+  "labels": {
+    "D1_C1_B0": "decision gradient on, co-state cap on, shared backbone",
+    "D1_C0_B0": "decision gradient on, co-state cap off, shared backbone"
+  },
+  "rationale": [
+    "The 2x2x2 factorial shows no statistically significant main effect on two weeks with five seeds.",
+    "The co-state cap is the only mechanism with positive point estimates on 5/5 seeds at B=1 and 4/5 at B=0; its interval includes zero, so the fresh test is a direct cap test rather than a victory claim.",
+    "The detached backbone is negative at D=1 (0/5 seeds), so the shared-backbone setting is used for both fresh variants.",
+    "The D=1 cells are the decision-focused variants; D=0 cells are controls and are not carried to the fresh window."
+  ],
+  "analysis_plan": [
+    "Evaluate both selected cells, all frozen V17 A/B/C checkpoints, the matched initial critics, and the heuristic on the fresh window.",
+    "Report paired cap-on minus cap-off differences across seeds 42-46 with 95% intervals.",
+    "Do not select or tune any further variant on the fresh window."
+  ],
+  "fresh_window_used_for_selection": false,
+  "notes": [
+    "The fresh window was acquired and frozen before any V18 model evaluation.",
+    "The factorial and six-regime results are development evidence, not untouched holdouts."
+  ]
+}

@@ -77,9 +77,21 @@ def test_differentiable_hypograph_lp_energy_feasibility_enforcement():
 
     dt_hours = 5.0 / 60.0
     eta_d = 0.94868
-    # Max possible discharged energy cannot exceed E0
-    energy_used = float(q.sum().detach()) * dt_hours / eta_d
-    assert energy_used <= float(energy_init.detach()) + 1e-4
+    # Energy feasibility is scenario-dependent: a band only consumes stored
+    # energy in scenarios where that band clears.  Check each scenario mask.
+    q_np = q.detach().numpy()
+    bands = layer.candidate_prices_d.detach().numpy()
+    for scenario in scenarios.detach().numpy():
+        cleared = (scenario >= bands).astype(float)
+        energy_used = float(np.sum(cleared * q_np)) * dt_hours / eta_d
+        assert energy_used <= float(energy_init.detach()) + 1e-5
+    # The high-price scenario should be energy-binding for this fixture.
+    high = (float(scenarios[1].detach()) >= bands).astype(float)
+    assert np.isclose(
+        float(np.sum(high * q_np)) * dt_hours / eta_d,
+        float(energy_init.detach()),
+        atol=1e-5,
+    )
 
 
 def test_differentiable_hypograph_lp_analytical_gradients():
