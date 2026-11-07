@@ -7,6 +7,8 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
+- **[New: V18 numerical correctness, causal isolation, and fresh evaluation](reports/v18_validation/README.md)** · [technical note](docs/v18_numerical_validation.md)
+  - Removes the LP/QP fallback mismatch, certifies full QP KKT residuals, expands independent Clarabel validation from 2 to 38 cases, matches initialization exactly, isolates the co-state cap and detached backbone in a 2x2x2 factorial, and evaluates a frozen untouched November 2026 window. Headline: training improves over identical initialization on 5/5 seeds, but the V17 Method C advantage does not generalize to the fresh calm window.
 - **[New: DAB-Net — Differentiable Adaptive BDU Network Benchmark](reports/dab_net_benchmark/README.md)** · [Mathematical Formulation](docs/research/dab_net_formulation.md)
   - Our novel neuro-symbolic deep architecture mapping market context directly to compliant 20-band AEMO IESS bid curves. Guarantees 0 physical infeasibilities via dynamic softmax headroom allocation, enforces AEMO cross-direction convexity via cumulative simplex projection, and trains end-to-end through temperature-relaxed differentiable market clearing. Achieves AUD 122,377.48 under extreme December 2025 spikes with a record 70.5% spike capture rate and only 0.90 full cycles (a 6x–14x battery wear reduction over rolling MPC and deep RL).
 - **[Deep RL vs MPC Benchmark (SAC & PPO)](reports/rl_benchmark/README.md)**
@@ -152,6 +154,22 @@ PYTHONPATH=src:scripts python scripts/verify_economic_consistency_report.py
 
 This post-hoc audit reads existing trajectories only. It fits and selects
 nothing, changes no frozen eight-block result, and requires no new download.
+
+## Reproduce the V18 validation
+
+```bash
+PYTHONPATH=src:scripts python scripts/download_v18_fresh.py
+PYTHONPATH=src:scripts python scripts/v18_diagnose_v17_pipeline.py
+PYTHONPATH=src:scripts python scripts/v18_initialization_baselines.py --workers 3
+PYTHONPATH=src:scripts python scripts/v18_gradient_diagnostics.py --samples 48
+PYTHONPATH=src:scripts python scripts/v18_factorial_study.py --workers 3
+PYTHONPATH=src:scripts python scripts/v18_six_regime.py --workers 3
+PYTHONPATH=src:scripts python scripts/v18_fresh_holdout.py --workers 3
+PYTHONPATH=src:scripts python scripts/report_v18.py
+```
+
+The V18 fresh window is acquired once, frozen with hashes, and evaluated once.
+The factorial and six-regime runs are development evidence, not holdouts.
 
 ## Reproduce the V8 information-timing audit
 

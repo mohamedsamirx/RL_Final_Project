@@ -1,0 +1,75 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "methods": {
+    "bellman_only": {
+      "n_seeds": 5,
+      "mean_delta_incremental_aud": 1154.3385830145166,
+      "std_delta_incremental_aud": 697.7398485006752,
+      "positive_seeds": 5,
+      "mean_delta_net_aud": 1154.3385830145155,
+      "std_delta_net_aud": 697.7398485006752
+    },
+    "decision_only": {
+      "n_seeds": 5,
+      "mean_delta_incremental_aud": 1843.1225456695436,
+      "std_delta_incremental_aud": 612.4658545959286,
+      "positive_seeds": 5,
+      "mean_delta_net_aud": 1843.1225456695422,
+      "std_delta_net_aud": 612.4658545959282
+    },
+    "combined": {
+      "n_seeds": 5,
+      "mean_delta_incremental_aud": 2102.0192849974424,
+      "std_delta_incremental_aud": 458.967362157144,
+      "positive_seeds": 5,
+      "mean_delta_net_aud": 2102.0192849974437,
+      "std_delta_net_aud": 458.96736215714554
+    }
+  },
+  "initialization_noise": {
+    "matched_initial_six_regime_mean_aud": 55422.82004491824,
+    "matched_initial_six_regime_std_aud": 1086.2045834206078,
+    "mismatched_random_six_regime_mean_aud": 55994.470474398986,
+    "mismatched_random_six_regime_std_aud": 2040.4726122578136,
+    "mean_matched_minus_random_aud": -571.6504294807485,
+    "matched_vs_random_positive_seeds": 2
+  },
+  "regime_means": {
+    "dec_2025": {
+      "Calibrated SOC Heuristic": 28400.15045115661,
+      "Initial critic (matched)": 31410.862449836586,
+      "Random critic (mismatched seeds 942-946)": 31340.385851621315
+    },
+    "jul_2025": {
+      "Calibrated SOC Heuristic": 5330.196347244821,
+      "Initial critic (matched)": 9343.72175371992,
+      "Random critic (mismatched seeds 942-946)": 9798.922780949699
+    },
+    "oct_2026": {
+      "Calibrated SOC Heuristic": 223.27840786175875,
+      "Initial critic (matched)": 952.150211948852,
+      "Random critic (mismatched seeds 942-946)": 696.934171809446
+    },
+    "aug_2026": {
+      "Calibrated SOC Heuristic": 2887.368721349514,
+      "Initial critic (matched)": 3782.919091183399,
+      "Random critic (mismatched seeds 942-946)": 3623.0785007683235
+    },
+    "mar_2026": {
+      "Calibrated SOC Heuristic": 713.5831921147746,
+      "Initial critic (matched)": 714.4204169080909,
+      "Random critic (mismatched seeds 942-946)": 478.4745386117032
+    },
+    "nov_2025": {
+      "Calibrated SOC Heuristic": 6285.309953153311,
+      "Initial critic (matched)": 9218.746121321397,
+      "Random critic (mismatched seeds 942-946)": 10056.674630638496
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "checkpoint": "reports/v17_training_study/critic_combined_seed_42.pt",
+  "samples": 48,
+  "certified_fraction": 1.0,
+  "legacy_active_cut_fraction": {
+    "mean": 0.19999999999999998,
+    "std": 2.80492935900107e-17,
+    "note": "1/K by construction; not evidence about q"
+  },
+  "kkt_degeneracy": {
+    "mean_n_active": 82.85416666666667,
+    "mean_rank_deficiency": 12.083333333333334,
+    "fraction_rank_deficient": 0.7083333333333334,
+    "mean_condition_number": 30019.143022777662,
+    "infinite_condition_fraction": 0.7708333333333334,
+    "mean_positive_mu": 82.85416666666667
+  },
+  "dq_da": {
+    "mean_norm": 0.06727089420280669,
+    "median_norm": 6.5247608291073805e-12,
+    "max_norm": 12.216291042318163,
+    "nonzero_parameter_fraction": 0.025000000000000005,
+    "samples_with_any_nonzero": 0.125
+  },
+  "dq_db": {
+    "mean_norm": 8.167676492216721e-07,
+    "median_norm": 1.6936514500358297e-13,
+    "max_norm": 0.00014739852356201444,
+    "nonzero_parameter_fraction": 0.008333333333333333,
+    "samples_with_any_nonzero": 0.041666666666666664
+  },
+  "layer_vjp": {
+    "combined": {
+      "zero_fraction": 0.0,
+      "mean_norm": 11.900015812018118,
+      "median_norm": 11.836077363716281,
+      "conditional_mean_norm": 11.900015812018118
+    },
+    "qd": {
+      "zero_fraction": 1.0,
+      "mean_norm": 3.3276563671684667e-12,
+      "median_norm": 2.3354225193053506e-12,
+      "nonzero_samples": 0,
+      "cleared_nonzero_samples": 0,
+      "cleared_mean_norm": 1.274544766404331e-11
+    },
+    "qc": {
+      "zero_fraction": 0.8958333333333334,
+      "mean_norm": 1.590898345693645e-10,
+      "median_norm": 6.7897460897242055e-12,
+      "nonzero_samples": 5,
+      "cleared_nonzero_samples": 0,
+      "cleared_mean_norm": 3.2093983001208393e-12
+    },
+    "z": {
+      "zero_fraction": 0.0,
+      "mean_norm": 11.900015812018118,
+      "median_norm": 11.836077363716281,
+      "nonzero_samples": 48
+    }
+  },
+  "market_clearing_sparsity": {
+    "actual_clears_fraction": 0.6666666666666666,
+    "n_clearing": 32,
+    "conditional_actual_full_norm": 1.5294947382348984e-12,
+    "conditional_actual_capped_norm": 1.4523600588387683e-12,
+    "conditional_actual_cosine": 0.9999999979264093,
+    "conditional_on_clearing_and_qd_vjp": {
+      "n": 0,
+      "mean_full_norm": NaN,
+      "mean_capped_norm": NaN,
+      "mean_cosine": NaN
+    }
+  },
+  "controlled_cap_comparison": {
+    "cap_binding_fraction": 0.25,
+    "mean_synthetic_full_norm": 1.2613924014879156e-11,
+    "mean_synthetic_capped_norm": 1.2515833166021811e-11,
+    "mean_synthetic_cosine": 0.8333332384739599,
+    "conditional_on_qd_vjp_nonzero": {
+      "n": 0,
+      "mean_full_norm": NaN,
+      "mean_capped_norm": NaN,
+      "mean_cosine": NaN
+    }
+  },
+  "interpretation": [
+    "the 20% active-cut fraction is exactly 1/K and is not a gradient diagnostic",
+    "dq/da and dq/db measure cut-to-bid sensitivity directly",
+    "the layer VJP measures whether cut parameters can update the critic",
+    "market-clearing sparsity is separate from layer differentiability",
+    "full vs capped continuation gradients are compared on identical states"
+  ]
+}

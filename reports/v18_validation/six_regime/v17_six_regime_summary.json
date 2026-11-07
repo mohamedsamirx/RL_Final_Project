@@ -1,0 +1,327 @@
+{
+  "regimes": [
+    "dec_2025",
+    "jul_2025",
+    "oct_2026",
+    "aug_2026",
+    "mar_2026",
+    "nov_2025"
+  ],
+  "method_totals": {
+    "bellman_only": {
+      "mean_six_regime_incremental_aud": 57756.26413984866,
+      "std_six_regime_incremental_aud": 973.6426701779263,
+      "mean_six_regime_cycles": 23.79139260765715
+    },
+    "decision_only": {
+      "mean_six_regime_incremental_aud": 58827.8106818511,
+      "std_six_regime_incremental_aud": 1236.2661944460365,
+      "mean_six_regime_cycles": 24.06007542729146
+    },
+    "combined": {
+      "mean_six_regime_incremental_aud": 59167.36148846759,
+      "std_six_regime_incremental_aud": 595.7734433327942,
+      "mean_six_regime_cycles": 24.686167056477753
+    }
+  },
+  "paired_contrasts": {
+    "combined_minus_bellman_only": {
+      "mean": 1411.0973486189293,
+      "std": 1516.172939390989,
+      "ci95_low": -471.4800052736432,
+      "ci95_high": 3293.674702511502,
+      "positive_seeds": 4,
+      "per_seed": [
+        -760.0352803674468,
+        1947.0343122824052,
+        1139.9482833191505,
+        1291.0783807336775,
+        3437.4610471268606
+      ]
+    },
+    "combined_minus_decision_only": {
+      "mean": 339.5508066164883,
+      "std": 1633.42651528285,
+      "ci95_low": -1688.6160911216612,
+      "ci95_high": 2367.7177043546376,
+      "positive_seeds": 3,
+      "per_seed": [
+        -1071.8344228808928,
+        2662.1889026745703,
+        -1284.6319516170624,
+        252.41199646727182,
+        1139.6195084385545
+      ]
+    },
+    "decision_only_minus_bellman_only": {
+      "mean": 1071.5465420024411,
+      "std": 1332.7694610672538,
+      "ci95_low": -583.3053157102042,
+      "ci95_high": 2726.3983997150863,
+      "positive_seeds": 4,
+      "per_seed": [
+        311.799142513446,
+        -715.1545903921651,
+        2424.580234936213,
+        1038.6663842664057,
+        2297.841538688306
+      ]
+    },
+    "V18 factorial D1_C1_B0_minus_V18 factorial D1_C0_B0": {
+      "mean": 728.0380069882638,
+      "std": 1212.6828100562368,
+      "ci95_low": -777.706579499142,
+      "ci95_high": 2233.7825934756693,
+      "positive_seeds": 4,
+      "per_seed": [
+        -139.14862355433434,
+        24.560474768426502,
+        893.2931356325062,
+        85.26703810198524,
+        2776.2180099927355
+      ]
+    }
+  },
+  "per_regime": [
+    {
+      "method": "V18 factorial D1_C0_B0",
+      "regime": "aug_2026",
+      "mean_incremental_aud": 3498.5234615645177,
+      "std_incremental_aud": 304.4880986235874,
+      "mean_cycles": 2.6775054261858076,
+      "mean_net_aud": 20738.97996168705
+    },
+    {
+      "method": "V18 factorial D1_C0_B0",
+      "regime": "dec_2025",
+      "mean_incremental_aud": 31382.93433308713,
+      "std_incremental_aud": 300.044346843474,
+      "mean_cycles": 6.522264053158966,
+      "mean_net_aud": 68727.34410649403
+    },
+    {
+      "method": "V18 factorial D1_C0_B0",
+      "regime": "jul_2025",
+      "mean_incremental_aud": 9462.556454887846,
+      "std_incremental_aud": 301.64933215592544,
+      "mean_cycles": 4.801817780023521,
+      "mean_net_aud": 18512.63627956106
+    },
+    {
+      "method": "V18 factorial D1_C0_B0",
+      "regime": "mar_2026",
+      "mean_incremental_aud": 625.9439239366696,
+      "std_incremental_aud": 220.66405738500583,
+      "mean_cycles": 1.2812147559533327,
+      "mean_net_aud": 16752.406939151995
+    },
+    {
+      "method": "V18 factorial D1_C0_B0",
+      "regime": "nov_2025",
+      "mean_incremental_aud": 9348.600168026382,
+      "std_incremental_aud": 639.8945228074086,
+      "mean_cycles": 5.352424289491372,
+      "mean_net_aud": 12444.042794456114
+    },
+    {
+      "method": "V18 factorial D1_C0_B0",
+      "regime": "oct_2026",
+      "mean_incremental_aud": 833.3349837184026,
+      "std_incremental_aud": 285.88979103949845,
+      "mean_cycles": 1.2533625442851202,
+      "mean_net_aud": 28818.972147321398
+    },
+    {
+      "method": "V18 factorial D1_C1_B0",
+      "regime": "aug_2026",
+      "mean_incremental_aud": 3363.996663202727,
+      "std_incremental_aud": 214.55535874858143,
+      "mean_cycles": 2.6926428568295586,
+      "mean_net_aud": 20604.453163325263
+    },
+    {
+      "method": "V18 factorial D1_C1_B0",
+      "regime": "dec_2025",
+      "mean_incremental_aud": 31641.276869491667,
+      "std_incremental_aud": 421.3543130251585,
+      "mean_cycles": 6.6706753888230805,
+      "mean_net_aud": 68985.68664289857
+    },
+    {
+      "method": "V18 factorial D1_C1_B0",
+      "regime": "jul_2025",
+      "mean_incremental_aud": 9696.050823627293,
+      "std_incremental_aud": 202.73542877373464,
+      "mean_cycles": 4.904232881974922,
+      "mean_net_aud": 18746.130648300506
+    },
+    {
+      "method": "V18 factorial D1_C1_B0",
+      "regime": "mar_2026",
+      "mean_incremental_aud": 453.5945201780531,
+      "std_incremental_aud": 251.20765395620066,
+      "mean_cycles": 1.302572927213712,
+      "mean_net_aud": 16580.057535393382
+    },
+    {
+      "method": "V18 factorial D1_C1_B0",
+      "regime": "nov_2025",
+      "mean_incremental_aud": 9964.241915204515,
+      "std_incremental_aud": 759.9137116723361,
+      "mean_cycles": 5.672837533931008,
+      "mean_net_aud": 13059.68454163425
+    },
+    {
+      "method": "V18 factorial D1_C1_B0",
+      "regime": "oct_2026",
+      "mean_incremental_aud": 760.7705405049571,
+      "std_incremental_aud": 192.95455842894543,
+      "mean_cycles": 1.2576047913831707,
+      "mean_net_aud": 28746.40770410795
+    },
+    {
+      "method": "bellman_only",
+      "regime": "aug_2026",
+      "mean_incremental_aud": 3343.4902375340703,
+      "std_incremental_aud": 40.77856103443792,
+      "mean_cycles": 2.674017716166181,
+      "mean_net_aud": 20583.946737656606
+    },
+    {
+      "method": "bellman_only",
+      "regime": "dec_2025",
+      "mean_incremental_aud": 31712.33656227876,
+      "std_incremental_aud": 73.69471170127538,
+      "mean_cycles": 6.9642634548154065,
+      "mean_net_aud": 69056.74633568566
+    },
+    {
+      "method": "bellman_only",
+      "regime": "jul_2025",
+      "mean_incremental_aud": 10196.586224292254,
+      "std_incremental_aud": 108.24565034429015,
+      "mean_cycles": 5.237530316805038,
+      "mean_net_aud": 19246.666048965468
+    },
+    {
+      "method": "bellman_only",
+      "regime": "mar_2026",
+      "mean_incremental_aud": 792.7692410240209,
+      "std_incremental_aud": 317.62338128915064,
+      "mean_cycles": 1.2881388659861137,
+      "mean_net_aud": 16919.23225623935
+    },
+    {
+      "method": "bellman_only",
+      "regime": "nov_2025",
+      "mean_incremental_aud": 11132.08066336918,
+      "std_incremental_aud": 534.8368247896071,
+      "mean_cycles": 6.379972380330232,
+      "mean_net_aud": 14227.523289798915
+    },
+    {
+      "method": "bellman_only",
+      "regime": "oct_2026",
+      "mean_incremental_aud": 579.0012113503748,
+      "std_incremental_aud": 147.45352804499998,
+      "mean_cycles": 1.2474698735541832,
+      "mean_net_aud": 28564.638374953367
+    },
+    {
+      "method": "combined",
+      "regime": "aug_2026",
+      "mean_incremental_aud": 3269.994630863446,
+      "std_incremental_aud": 341.60539510790136,
+      "mean_cycles": 2.842621943600492,
+      "mean_net_aud": 20510.45113098598
+    },
+    {
+      "method": "combined",
+      "regime": "dec_2025",
+      "mean_incremental_aud": 32300.849798462463,
+      "std_incremental_aud": 334.32950147104987,
+      "mean_cycles": 7.24851605404878,
+      "mean_net_aud": 69645.25957186936
+    },
+    {
+      "method": "combined",
+      "regime": "jul_2025",
+      "mean_incremental_aud": 10555.753690091482,
+      "std_incremental_aud": 208.6719839080353,
+      "mean_cycles": 5.26632501587125,
+      "mean_net_aud": 19605.833514764694
+    },
+    {
+      "method": "combined",
+      "regime": "mar_2026",
+      "mean_incremental_aud": 646.0317656098912,
+      "std_incremental_aud": 132.2096879966037,
+      "mean_cycles": 1.358347969313368,
+      "mean_net_aud": 16772.49478082522
+    },
+    {
+      "method": "combined",
+      "regime": "nov_2025",
+      "mean_incremental_aud": 11666.946370496318,
+      "std_incremental_aud": 210.4430115795135,
+      "mean_cycles": 6.638010677650899,
+      "mean_net_aud": 14762.388996926054
+    },
+    {
+      "method": "combined",
+      "regime": "oct_2026",
+      "mean_incremental_aud": 727.7852329439935,
+      "std_incremental_aud": 201.83203165587813,
+      "mean_cycles": 1.332345395992969,
+      "mean_net_aud": 28713.422396546986
+    },
+    {
+      "method": "decision_only",
+      "regime": "aug_2026",
+      "mean_incremental_aud": 3439.243175357694,
+      "std_incremental_aud": 340.92197354704865,
+      "mean_cycles": 2.800165570159843,
+      "mean_net_aud": 20679.69967548023
+    },
+    {
+      "method": "decision_only",
+      "regime": "dec_2025",
+      "mean_incremental_aud": 32404.979659647048,
+      "std_incremental_aud": 503.37705308759104,
+      "mean_cycles": 7.093463997644894,
+      "mean_net_aud": 69749.38943305395
+    },
+    {
+      "method": "decision_only",
+      "regime": "jul_2025",
+      "mean_incremental_aud": 10192.727089578995,
+      "std_incremental_aud": 519.3779722084363,
+      "mean_cycles": 5.083624815492933,
+      "mean_net_aud": 19242.806914252207
+    },
+    {
+      "method": "decision_only",
+      "regime": "mar_2026",
+      "mean_incremental_aud": 671.4793896155021,
+      "std_incremental_aud": 130.15000799482016,
+      "mean_cycles": 1.3746966158756468,
+      "mean_net_aud": 16797.94240483083
+    },
+    {
+      "method": "decision_only",
+      "regime": "nov_2025",
+      "mean_incremental_aud": 11218.314556148986,
+      "std_incremental_aud": 705.1632313586236,
+      "mean_cycles": 6.371710285050527,
+      "mean_net_aud": 14313.757182578722
+    },
+    {
+      "method": "decision_only",
+      "regime": "oct_2026",
+      "mean_incremental_aud": 901.0668115028777,
+      "std_incremental_aud": 274.2575594603857,
+      "mean_cycles": 1.3364141430676115,
+      "mean_net_aud": 28886.703975105873
+    }
+  ]
+}

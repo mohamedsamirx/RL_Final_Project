@@ -1,0 +1,10 @@
+{
+  "rows": 1728,
+  "first": "2026-11-01 00:05:00+10:00",
+  "last": "2026-11-07 00:00:00+10:00",
+  "missing_intervals": 0,
+  "duplicates": 0,
+  "negative_scada_clipped": 0,
+  "source_kind": "daily_nemweb_dispatchis_and_dispatch_scada",
+  "vintage_note": "event-time observations acquired 2026-11-07; not a publication-vintage reconstruction"
+}

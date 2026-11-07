@@ -1,0 +1,133 @@
+{
+  "window": {
+    "name": "november_fresh_2026",
+    "start": "2026-11-01",
+    "days": 6,
+    "region": "NSW1",
+    "duid": "NYNGAN1",
+    "solar_capacity_mw": 20.0,
+    "warmup_intervals": 288,
+    "evaluation_intervals": 1440
+  },
+  "evaluation_rows": 31,
+  "methods": {
+    "Calibrated SOC Heuristic": {
+      "n_seeds": 1,
+      "mean_incremental_aud": 2629.498000741407,
+      "std_incremental_aud": 0.0,
+      "mean_net_aud": 17312.592608584568,
+      "mean_cycles": 1.5548398000297903,
+      "mean_cap_eff": 42.27924318458768
+    },
+    "Initial critic (matched)": {
+      "n_seeds": 5,
+      "mean_incremental_aud": 2034.1498155153986,
+      "std_incremental_aud": 232.54090521554662,
+      "mean_net_aud": 16717.244423358563,
+      "mean_cycles": 1.7796843090661756,
+      "mean_cap_eff": 28.515658481118617
+    },
+    "V17 Method A: Bellman Regression Only": {
+      "n_seeds": 5,
+      "mean_incremental_aud": 2714.097351504672,
+      "std_incremental_aud": 159.05174350268163,
+      "mean_net_aud": 17397.19195934783,
+      "mean_cycles": 2.2199745017447694,
+      "mean_cap_eff": 30.551306950026696
+    },
+    "V17 Method B: Decision Loss Only": {
+      "n_seeds": 5,
+      "mean_incremental_aud": 2765.653074264269,
+      "std_incremental_aud": 66.35878609515089,
+      "mean_net_aud": 17448.74768210743,
+      "mean_cycles": 2.2602575254615247,
+      "mean_cap_eff": 30.594449254786344
+    },
+    "V17 Method C: Combined Grounded Loss": {
+      "n_seeds": 5,
+      "mean_incremental_aud": 2724.1480425419404,
+      "std_incremental_aud": 24.820077218292667,
+      "mean_net_aud": 17407.2426503851,
+      "mean_cycles": 2.292156135096765,
+      "mean_cap_eff": 29.712737497404373
+    },
+    "V18 factorial D1_C0_B0": {
+      "n_seeds": 5,
+      "mean_incremental_aud": 2144.64067177778,
+      "std_incremental_aud": 378.72862791912144,
+      "mean_net_aud": 16827.735279620938,
+      "mean_cycles": 1.8312259206404637,
+      "mean_cap_eff": 29.15472994647459
+    },
+    "V18 factorial D1_C1_B0": {
+      "n_seeds": 5,
+      "mean_incremental_aud": 2295.689424839657,
+      "std_incremental_aud": 386.3703702526047,
+      "mean_net_aud": 16978.78403268282,
+      "mean_cycles": 1.9450450529526293,
+      "mean_cap_eff": 29.457892168076473
+    }
+  },
+  "contrasts": {
+    "factorial_cap_minus_nocap": {
+      "n": 5,
+      "mean": 151.04875306187677,
+      "std": 302.7275301866504,
+      "ci95_low": -224.83712243603105,
+      "ci95_high": 526.9346285597846,
+      "positive_seeds": 4,
+      "per_seed": [
+        1.215474622684269,
+        31.11654015845488,
+        38.16455695509649,
+        -6.760224067733361,
+        691.5074176408816
+      ]
+    },
+    "V17_C_minus_A": {
+      "n": 5,
+      "mean": 10.050691037268553,
+      "std": 144.33515167857357,
+      "ci95_low": -169.16507047729618,
+      "ci95_high": 189.2664525518333,
+      "positive_seeds": 2,
+      "per_seed": [
+        -46.2801861587468,
+        -177.3597058440173,
+        -5.955307038100727,
+        65.61347734834999,
+        214.2351768788576
+      ]
+    },
+    "V17_C_minus_B": {
+      "n": 5,
+      "mean": -41.50503172232857,
+      "std": 87.77995853959554,
+      "ci95_low": -150.49824600476362,
+      "ci95_high": 67.48818256010648,
+      "positive_seeds": 2,
+      "per_seed": [
+        -0.3763116874761181,
+        38.65539614588488,
+        -99.11649447296804,
+        19.815972855900327,
+        -166.50372145298388
+      ]
+    },
+    "V17_C_minus_initial": {
+      "n": 5,
+      "mean": 689.998227026542,
+      "std": 230.17223363875115,
+      "ci95_low": 404.2016511311588,
+      "ci95_high": 975.7948029219253,
+      "positive_seeds": 5,
+      "per_seed": [
+        870.1528582812462,
+        856.5093609378855,
+        615.0443252825571,
+        320.4719891946261,
+        787.8126014363952
+      ]
+    }
+  }
+}
