@@ -123,8 +123,9 @@ Differentiating with respect to \(R\),
 =\lambda(R)-A.
 \]
 
-Since the shield binds, the unconstrained action wants more discharge, so
-\(A>\lambda(R)\). Therefore the **shadow price of protection**, i.e. the
+Since the shield binds, the unconstrained action wants at least as much
+discharge, so \(A\ge\lambda(R)\), with equality only in the degenerate
+boundary case. Therefore the **shadow price of protection**, i.e. the
 marginal value of relaxing the floor by one MWh, is
 
 \[
@@ -210,8 +211,9 @@ J_R(V)
 }
 \]
 
-where \(J_0(V)\) is the unconstrained value at \(R=0\). This decomposes the
-shielded value into:
+where \(J_0(V)\) is the unconstrained value at \(R=0\). If \(R>E\), the
+right-hand side is flat and the integral truncates at \(E\); the formula above
+assumes \(R\le E\). This decomposes the shielded value into:
 
 1. the unconstrained value of the learned continuation function; minus
 2. the **protection cost**, the integral of the shadow price over the binding
@@ -318,34 +320,86 @@ k(p)=\min\{k:p<\tau_k\},
 \qquad R(p)=R_{k(p)}.
 \]
 
-The one-step theorem applies with \(R=R(p)\) on the active total row. The
+The one-step theorem applies with \(R=R(p)\) on the price-band total row. The
 nested lower-threshold rows can tighten lower-band subsets further, so the
 realized protection can be stronger than \(R(p)\); it is never weaker. Above
-\(\tau_K\), no additional floor is guaranteed.
+\(\tau_K\), no additional total floor is guaranteed. The ladder is a nested
+**band-conditional** guarantee, not a physical state floor: a band above a
+threshold can still clear and consume the reserve. The V25 timeline shows this
+in January 2026, where the battery falls below the max-dual floor during a
+spike above 15,000 AUD/MWh.
 
 ### 7.2 Scenario LP and CVaR
 
-Let \(J(R)\) be the optimal value of the scenario LP and \(\mu\) the dual
-multiplier of the shield row. The envelope theorem gives
+Let \(J(R)\) be the optimal value of the scenario LP. Let \(y\) be the dual of
+the shield row in **AUD per MWh of right-hand-side energy**, and let
 
 \[
-\frac{\partial J}{\partial R}=-\mu.
+\mu=\frac{\Delta t}{\eta_d}\,y
 \]
+
+be the corresponding **AUD per MW** multiplier of the normalized discharge
+constraint. The envelope theorem gives
+
+\[
+\boxed{
+\frac{\partial J}{\partial R}=-y,
+\qquad
+\pi_R=-\frac{\partial J}{\partial R}=y\ge0.
+}
+\]
+
+The units matter: \(y\) is AUD/MWh, \(\mu\) is AUD/MW, and
+\(\mu=(\Delta t/\eta_d)y\). A statement such as
+\(\partial J/\partial R=-\mu\) is dimensionally wrong unless \(\mu\) is
+redefined as the energy-unit dual.
 
 For the risk-neutral mean objective, if the same active shield row is binding
-in scenario \(s\), the scenario gap is
+and the active continuation cut is unique, the scenario gap is
 
 \[
-\mu_s=\frac{\Delta t}{\eta_d}
-\bigl(\eta_d(p_s-w)-\lambda_s(R)\bigr)_+,
+y_s=\bigl(\eta_d(p_s-w)-\lambda_s(R)\bigr)_+,
 \]
 
-and the aggregate multiplier is the probability-weighted combination of the
-active scenario gaps. For the mean–CVaR objective, the dual weights are
-risk-adjusted and may be signed; the same complementarity and envelope relation
-hold, but the scalar equality is replaced by the risk-weighted dual sum. The
-one-step theorem is therefore the **mechanism**, while the scenario LP is its
-risk-weighted numerical implementation.
+and the aggregate dual is a risk-weighted combination of the scenario gaps
+under additional common-band assumptions. For the mean–CVaR objective, write
+\(\nu_s\ge0\) for the CVaR-row duals. Stationarity in \(z_s\) and \(\zeta\)
+gives nonnegative effective weights
+
+\[
+w_s=\frac1S+\nu_s\ge0,
+\qquad
+\sum_s w_s=1+\beta.
+\]
+
+The weights are not signed; the scenario **net gaps**
+\(\eta_d(p_s-w)-\lambda_s(R)\) can be signed. For a shared reserve row the
+exact scalar equality
+\(y=\sum_s w_s(A_s-\lambda_s(R))_+\) does not hold in general: the row
+constrains offered band quantities, not scenario dispatch, and the
+decomposition is not unique at a degenerate optimum. The defensible statement
+is that the full-LP dual is the exact local sensitivity, and the risk-weighted
+scenario sum is an interpretation under additional assumptions.
+
+Two boundary cases matter. First, the code uses
+\(b=\max(0,E-R)\). If \(R>E\), the right-hand side is flat, so
+\(\partial J/\partial R=0\) even when the RHS shadow price \(y\) is positive; at
+\(R=E\) the left derivative is \(-y\) and the right derivative is zero. The
+integral decomposition should therefore be truncated:
+
+\[
+J(R)=J(0)-\int_0^{\min(R,E)}\pi_r\,dr.
+\]
+
+Second, the positive part \(y=(A-\lambda(R))_+\) requires the reserve row to be
+the marginal discharge constraint. If the battery power limit binds first, the
+reserve row is slack and \(y=0\). The power-limited corollary in
+`docs/v25_full_lp_duals.md` states the condition
+\((E-R)\eta_d/\Delta t<\bar q_d\).
+
+The one-step theorem is therefore the **mechanism**, while the full scenario LP
+is its risk-weighted numerical implementation and the exact dual is the LP
+sensitivity.
 
 ## 8. Numerical validation
 

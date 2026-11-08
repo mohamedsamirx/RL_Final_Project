@@ -185,6 +185,14 @@ RL method.
 
 ## 7. Limits
 
+**V25 qualification.** The V24 validation set included January 2026, and
+January 2026 is also in the V24 test set. The continuous curve's strong
+January 2026 result is therefore not a forward-time out-of-sample result. V25
+re-tunes the entire pipeline strictly before 2025-11-01 and does not reproduce
+the V24 dominance claim: the clean V25 ladders are slightly worse than the
+tuned scalar on event mean and trade severe-stress revenue for calm-period
+revenue. See `reports/v25_chronological/README.md`.
+
 - The search is a stochastic policy-class search, not a differentiable
   end-to-end learner.
 - The two new held-out stress events are real, but the five V21 windows were
