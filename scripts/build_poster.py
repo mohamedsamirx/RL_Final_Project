@@ -332,9 +332,10 @@ def main():
         "<b>Plant:</b> 20 MW solar + 10 MW / 20 MWh battery; 15 MW connection; 95% efficiency each way.<br/>"
         "<b>Bid:</b> six-band scenario LP grounded by a hand-designed or learned concave inventory value. "
         "A deterministic row carves every ordinary-price band out of the reserve.<br/>"
-        "<b>Windows:</b> Oct 2026, Jun 2025, Dec 2025, Jul 2025, Nov 2026. Learned critic over five seeds.<br/>"
-        "<b>Evidence:</b> 70 attribution runs + 105 reserve-sweep runs; zero infeasible intervals.",
-        21,
+        "<b>Dynamics:</b> E(t+1) = E(t) + eta_c c(t) dt - d(t) dt/eta_d; "
+        "<b>Bellman:</b> V(t,E) = max_u { r(t) + gamma E[V(t+1,E')] }.<br/>"
+        "<b>Evidence:</b> five windows, five learned seeds, 70 attribution + 105 sweep runs; zero infeasible intervals.",
+        20,
     )
     text(x2, lower_top, "02 / What the attribution says", 29, INK, True)
     bottom2 = para(

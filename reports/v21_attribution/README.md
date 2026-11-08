@@ -115,6 +115,9 @@ mismatched rollout.
   R=0 to +2,006 AUD at R=8, while the calm premium turns positive. The reserve
   substitutes for learned inventory protection; see
   `reports/v21_reserve_sweep/README.md`.
+- A course-aligned dynamics lab makes the state/action/transition/reward model
+  explicit and adds phase-portrait, value-slice and Bellman-contraction
+  diagnostics; see `reports/v21_dynamics/README.md`.
 - The fixed threshold + reserve is the stress-specialized rule: it has the
   highest stress total and five-window mean on these selected windows, but a
   much worse calm/worst-window profile. The reserve-level sweep shows the same

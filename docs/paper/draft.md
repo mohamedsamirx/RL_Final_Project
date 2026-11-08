@@ -65,7 +65,7 @@ value critic achieves **AUD 153,972.54 $\pm$ 549.89 (97.6% spike capture)** and 
 six regimes with **\$131.12 AUD/MWh** aggregate incremental capital efficiency.
 The contribution is a bounded, reproducible empirical and control-theoretic synthesis of decision
 transferability, concave Bellman co-state grounding, and compliant BDU functional policies in extreme merchant regimes.
-A final controlled attribution separates the reserve constraint, scenario optimization, and the learned inventory value on identical dates and battery limits: the reserve dominates stress revenue, while learning mainly improves calm-period and worst-window behavior. A fair one-step selector shows that the tested adaptive-reserve failure is a credit-assignment problem, not an MLP-capacity limit, and the reserve guarantee is an inventory property rather than a claim about spike participation. A reserve-level sweep shows the learning premium declining from +12,730 AUD at R=0 to +2,006 AUD at R=8, consistent with the reserve substituting for learned inventory protection.
+A final controlled attribution separates the reserve constraint, scenario optimization, and the learned inventory value on identical dates and battery limits: the reserve dominates stress revenue, while learning mainly improves calm-period and worst-window behavior. A fair one-step selector shows that the tested adaptive-reserve failure is a credit-assignment problem, not an MLP-capacity limit, and the reserve guarantee is an inventory property rather than a claim about spike participation. A reserve-level sweep shows the learning premium declining from +12,730 AUD at R=0 to +2,006 AUD at R=8, consistent with the reserve substituting for learned inventory protection. The paper also makes the state/action/transition/reward model explicit and adds phase-portrait, value-slice and Bellman-contraction diagnostics.
 
 ---
 
@@ -1416,6 +1416,75 @@ ordinary inventory valuation, but explicit inventory protection is what makes
 the policy robust in rare high-consequence events. The project demonstrates
 both the usefulness and the limitations of approximate dynamic programming
 and differentiable control.
+
+##### Dynamics, MDP, and Bellman operators
+
+The controller is a controlled system, not a price-to-action black box. The
+state is stored energy together with a causal market context,
+\(x_t=(E_t,\text{lagged prices},\text{lagged solar},\text{time encodings})\).
+The action is a six-band consumption/generation bid, the disturbances are
+future prices, solar, reserve price and activation, and the reward is energy
+cash plus reserve capacity cash minus modeled wear. The battery transition is
+
+\[
+E_{t+1}
+=E_t+\eta_c c_t\Delta t-\frac{d_t\Delta t}{\eta_d}
+-\frac{a_t r_t\Delta t}{\eta_d},
+\qquad
+r_t=p_t(s_t-\mathrm{curt}_t+d_t-c_t)\Delta t+q_t r_t\Delta t-\mathrm{wear}_t.
+\]
+
+The finite-horizon Bellman recursion is
+
+\[
+V_t(E_t,x_t)
+=
+\max_{u_t\in\mathcal U(E_t,x_t)}
+\left[
+r_t(E_t,x_t,u_t)
++\gamma\,\mathbb E\left[V_{t+1}(E_{t+1},x_{t+1})\right]
+\right].
+\]
+
+The market controller approximates this object with a hand-designed concave
+inventory value or a learned concave critic \(V_\phi(E,x)\), whose marginal
+value \(\lambda_\phi=\partial V_\phi/\partial E\) is the shadow price of one
+more MWh. The scenario LP uses supporting hyperplanes of the concave value
+function, so the critic enters the optimization as tangent cuts rather than as
+a black-box action. This is the approximate-Bellman / fitted-value view of the
+learned controller.
+
+Four diagnostics make the dynamics visible. The system diagram fixes the
+boundary and information pattern; the October phase portrait shows how the
+reserve changes the visited state–price set; the learned value slices show
+concavity and a falling shadow price; and a stylized three-price,
+41-state value-iteration lab shows the Bellman operator contracting.
+
+![System diagram](../../reports/v21_dynamics/fig_dynamics_system.png)
+
+![Phase portrait](../../reports/v21_dynamics/fig_dynamics_phase.png)
+
+![Value slices](../../reports/v21_dynamics/fig_dynamics_value.png)
+
+![DP lab](../../reports/v21_dynamics/fig_dynamics_dp.png)
+
+The DP lab uses a sticky three-state price chain, five actions from −1 to +1 MW
+and discount \(\gamma=0.95\). Value iteration converges in 407 iterations to a
+sup-norm residual of \(9.7\times10^{-8}\). At \(E=6\) MWh the values are
+2,513.9, 2,730.7 and 4,213.7 AUD for price states 50, 200 and 1,000 AUD/MWh;
+the greedy actions at \(E=6\) are charge, discharge and discharge. The lab is a
+teaching check, not a market result: it has no solar, reserve, connection limit
+or market clearing.
+
+| Course theme | Where it appears |
+|---|---|
+| Controlled systems | boundary, state, action, disturbance and information pattern |
+| Trajectory optimization / KKT | the scenario LP that forms the six-band bid |
+| Model predictive control | five-minute receding-horizon replanning |
+| Finite-horizon DP | Bellman recursion, value slices and the receding-horizon scenario LP |
+| Infinite-horizon MDPs | stylized value iteration, contraction residual and policy map |
+| Approximate Bellman equations | learned concave critic and shadow-price cuts |
+| Monte Carlo / fitted Q | scenario sampling and counterfactual labels |
 
 6. **Zero Physical Infeasibilities Across 36,288 Out-of-Sample Intervals**:
    Across all six out-of-sample regimes and all three seeds (36,288 simulated intervals), `DABNetV2` generated **zero hard simulator infeasibilities** and zero cross-direction convexity clearing violations.
