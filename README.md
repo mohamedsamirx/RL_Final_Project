@@ -7,6 +7,8 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
+- **[New: V25 chronological validation and full-LP dual sensitivity](reports/v25_chronological/README.md)** · [dual derivation](docs/v25_full_lp_duals.md) · [theory page](website/theory.html)
+  - Replaces V24's retrospective split with a strict pre-cutoff protocol: train Jan/Feb/Apr 2025, tune baselines on Jun/Jul 2025, select the shield on Sep/Oct 2025, then freeze everything and test every window from Nov 2025 onward. A fresh critic is trained only on real Jan/Feb/Apr 2025 data. The test panel is evaluated per event, per day and per interval, with paired day/event bootstrap intervals. **The strict test does not reproduce V24's dominance claim.** The clean V25 continuous/discrete ladders are slightly worse than the tuned scalar on event mean (paired event-bootstrap intervals include zero) and trade severe-stress revenue for calm-period revenue. The positive event-mean gains are confined to exposed prior baselines (V24 curve, audit ladder, grid4, prior critic + prior curve); none of the V25-clean controllers has an event-mean interval that excludes zero. V24 selected the prior curve on a validation set that included January 2026, a V25 test stress event; its advantage is consistent with validation leakage, not forward-time generalization. The fixed-threshold and quantile baselines are competitive but not dominant. The study also extracts reserve-row duals from the actual scenario LP, validates the HiGHS sign convention against finite differences (mean relative error \(8.3\times10^{-12}\)), and shows why the one-step illustrative shadow price is not the full-LP dual: the current-price one-step correlates only 0.09–0.11 with the actual dual, while the scenario-average diagnostic correlates 0.66–0.93; with a 5 MW battery and five-minute intervals, the shield is power-limited in 66–93% of intervals. The test windows are a reused-period chronological evaluation, not a project-level blind holdout; the exposure ledger is committed.
 - **[New: V21 conditional reserve guarantee and learning-versus-optimization attribution](reports/v21_attribution/README.md)** · [guarantee proof](docs/v21_reserve_guarantee.md) · [reserve-level sweep](reports/v21_reserve_sweep/README.md)
   - Replaces the per-scenario reserve rows with one deterministic row over every ordinary-price band, proves the conditional inventory guarantee \(E_t\ge R \Rightarrow E_{t+1}\ge R\), and replaces the replay hybrid oracle with a true joint battery+solar+connection perfect-foresight LP. The six-controller attribution separates the reserve, scenario optimization, and learned critic: the reserve dominates, while the learned critic adds a modest calm/worst-window benefit over the **default** hand-designed value; V22's tuned hand value is competitive. A fair one-step selector shows the adaptive-reserve failure is credit assignment, not MLP capacity. A reserve-level sweep (R=0/2/4/6/8) shows the learned-critic stress premium over a hand-designed value falls monotonically as the reserve rises, consistent with the reserve substituting for learned inventory protection. A course-aligned dynamics lab adds the explicit state/action/transition/reward model, a phase portrait, learned value and shadow-price slices, and a discounted Bellman value-iteration check.
 - **[New: V22 price-contingent inventory shield](reports/v22_pcis/README.md)** · [guarantee](docs/v22_pcis_guarantee.md) · [literature boundary](docs/v22_literature.md)
@@ -187,6 +189,14 @@ PYTHONPATH=src:scripts python scripts/v24_continuous_pcis.py --workers 3
 PYTHONPATH=src:scripts python scripts/v24_rl_curve.py --workers 3
 PYTHONPATH=src:scripts python scripts/build_substitution_figure.py
 PYTHONPATH=src:scripts python scripts/report_v24.py
+
+# V25: strict pre-cutoff tuning, frozen post-cutoff test, full-LP reserve duals
+PYTHONPATH=src:scripts python scripts/v25_train_critic.py --seed 42 --epochs 30
+PYTHONPATH=src:scripts python scripts/v25_tune.py --workers 4
+PYTHONPATH=src:scripts python scripts/v25_extend_scalar.py --workers 4
+PYTHONPATH=src:scripts python scripts/v25_test.py --workers 4
+PYTHONPATH=src:scripts python scripts/v25_dual_study.py
+PYTHONPATH=src:scripts python scripts/report_v25.py
 PYTHONPATH=src:scripts python scripts/v21_train_selector_onestep.py
 PYTHONPATH=src:scripts python scripts/v20_eval_mlp.py --workers 3 \
   --checkpoint reports/v21_selector/selector_mlp_onestep.pt --prefix v21_mlp_onestep

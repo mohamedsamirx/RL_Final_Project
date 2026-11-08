@@ -49,7 +49,7 @@
 </header>
 <main>
 <section class="hero theory-hero">
-  <p class="eyebrow">V24 · Theory</p>
+  <p class="eyebrow">V25 · Theory</p>
   <h1>Protection can substitute<br><em>for learning.</em></h1>
   <div class="intro">
     <p>The empirical result is simple: once a hard inventory floor binds, the learned inventory value stops setting ordinary discharge. This page derives that statement, identifies the shadow price of protection, and shows when the learned value still matters.</p>
@@ -94,7 +94,7 @@
     <ol>
       <li><strong>Slack case.</strong> If <i>d</i>* ≤ (<i>E</i>−<i>R</i>)<i>η<sub>d</sub></i>/<i>Δt</i>, increasing <i>R</i> locally does not change <i>d</i>*, so ∂<i>J<sub>R</sub></i>/∂R = 0 and π<sub>R</sub> = 0.</li>
       <li><strong>Binding case.</strong> If the floor binds, <i>d<sub>R</sub></i> = (<i>E</i>−<i>R</i>)<i>η<sub>d</sub></i>/<i>Δt</i> and <i>E</i>′ = <i>R</i>. Therefore <i>J<sub>R</sub></i> = (<i>p</i>−<i>w</i>)(<i>E</i>−<i>R</i>)<i>η<sub>d</sub></i> + <i>V</i>(<i>R</i>), and ∂<i>J<sub>R</sub></i>/∂R = λ(<i>R</i>) − <i>A</i>.</li>
-      <li><strong>Positive part.</strong> Since the shield binds only when the unconstrained action wants more discharge, <i>A</i> &gt; λ(<i>R</i>). Hence π<sub>R</sub> = <i>A</i> − λ(<i>R</i>) &gt; 0. Combining the two cases gives π<sub>R</sub> = (<i>A</i>−λ(<i>R</i>))<sub>+</sub>.</li>
+      <li><strong>Positive part.</strong> Since the shield binds only when the unconstrained action wants at least as much discharge, <i>A</i> ≥ λ(<i>R</i>), with equality only at the degenerate boundary. Hence π<sub>R</sub> = (<i>A</i> − λ(<i>R</i>))<sub>+</sub>.</li>
       <li><strong>Integral.</strong> Integrate ∂<i>J<sub>R</sub></i>/∂R = −π<sub>R</sub> from 0 to <i>R</i>: <i>J<sub>R</sub></i> = <i>J</i><sub>0</sub> − ∫<sub>0</sub><sup>R</sup> π<sub>r</sub> dr.</li>
     </ol>
   </div>
@@ -124,15 +124,54 @@
     <tbody>
       <tr><td>Oct 2026, 1 h before spike</td><td>299.81</td><td>274.9</td><td>106.3</td><td>168.6</td><td>binding</td></tr>
       <tr><td>Jun 2025, 1 h before spike</td><td>299.99</td><td>275.1</td><td>91.3</td><td>183.8</td><td>binding</td></tr>
-      <tr><td>Nov 2026, fresh holdout</td><td>99.02</td><td>84.5</td><td>80.8</td><td>3.7</td><td>nearly binding</td></tr>
+      <tr><td>Nov 2026, latest window</td><td>99.02</td><td>84.5</td><td>80.8</td><td>3.7</td><td>nearly binding</td></tr>
       <tr><td>Dec 2025, calm midday</td><td>35.46</td><td>24.2</td><td>82.1</td><td>0.0</td><td>slack</td></tr>
       <tr><td>Jul 2025, negative trough</td><td>−20.37</td><td>−28.8</td><td>83.2</td><td>0.0</td><td>slack</td></tr>
     </tbody>
   </table>
+  <div class="callout">
+    <h3>These are one-step illustrative estimates</h3>
+    <p>The table uses lagged prices and a critic slice at R = 6. It is not the dual of the full scenario LP. V25 extracts the actual reserve-row duals from HiGHS and reports them separately.</p>
+  </div>
 </section>
 
 <section>
-  <p class="eyebrow">06 / Scope</p>
+  <p class="eyebrow">06 / Full-LP duals</p>
+  <h2>The one-step number<br>is not the LP dual.</h2>
+  <p>The six-band scenario LP adds a reserve row for each threshold. For row k, HiGHS returns the derivative of the minimized cost with respect to the row's right-hand side. The economic shadow price of protection is</p>
+  <div class="eq">π<sub>k</sub> = −ineqlin.marginals[k] ≥ 0 &nbsp; (AUD/MWh of stored energy)</div>
+  <p>The normalized discharge multiplier is μ<sub>k</sub> = (Δt/η<sub>d</sub>)π<sub>k</sub> in AUD/MW. In a single-scenario LP with a linear continuation value, this reduces exactly to π = (A − λ)<sub>+</sub>.</p>
+  <div class="theorem">
+    <h3>Power-limited corollary</h3>
+    <p>With battery power limit q̄<sub>d</sub>, the one-step diagnostic is</p>
+    <div class="eq">π<sub>R</sub> = (A − λ(R))<sub>+</sub> · 1[(E − R)η<sub>d</sub>/Δt &lt; q̄<sub>d</sub>]</div>
+    <p>For a 5 MW battery and five-minute intervals, (E − R) must be below about 0.439 MWh for a 6 MWh reserve to bind. At high state of charge the power limit binds first and the reserve row is slack.</p>
+  </div>
+  <p>The full-LP dual is a local, risk-weighted sensitivity. With mean–CVaR, the effective scenario weights are nonnegative and sum to 1 + β; the scenario net gaps can be signed. The shared reserve row does not generally reduce to a scalar probability-weighted sum. V25 reports every row's dual, slack, tight flag and binding flag, and uses the maximum-dual row for the one-step comparison.</p>
+  <table class="theory-table">
+    <thead><tr><th>Controller</th><th>Positive dual</th><th>Power-limited</th><th>Raw one-step corr.</th><th>Scenario one-step corr.</th></tr></thead>
+    <tbody>
+      <tr><td>Tuned scalar R=16</td><td>34.3%</td><td>65.7%</td><td>0.108</td><td>0.933</td></tr>
+      <tr><td>V25 continuous ladder</td><td>12.6%</td><td>87.4%</td><td>0.094</td><td>0.811</td></tr>
+      <tr><td>V25 discrete ladder</td><td>4.5%</td><td>92.6%</td><td>0.099</td><td>0.658</td></tr>
+      <tr><td>Fresh critic + shield</td><td>17.3%</td><td>79.7%</td><td>0.090</td><td>0.701</td></tr>
+    </tbody>
+  </table>
+  <p>The current-price one-step formula is a poor proxy for the actual LP dual. The scenario-average diagnostic is much better because the reserve row is shared across the scenario set. The finite-difference check matches the HiGHS dual to a mean relative error of 8.3 × 10<sup>−12</sup>.</p>
+  <p>The ladder is a nested <strong>band-conditional</strong> guarantee, not a physical state floor. The January 2026 timeline shows the maximum-dual floor near 2.7 MWh while the battery falls to about 0.5 MWh during a spike above 15,000 AUD/MWh: the 15,000 band can still clear and consume the reserve. Above the highest threshold no additional total floor is guaranteed.</p>
+  <div class="callout">
+    <h3>The strict chronological test is a negative result for V24 dominance</h3>
+    <p>The clean V25 continuous and discrete ladders are slightly worse than the tuned scalar on event mean and trade severe-stress revenue for calm-period revenue. The prior V24 curve remains the best event-mean controller, but V24 selected it on a validation set that included January 2026, a V25 test stress window. Its advantage is consistent with validation leakage, not demonstrated forward-time generalization. The correct conclusion is a stress/calm frontier, not a single winner.</p>
+  </div>
+  <figure class="figure">
+    <img src="assets/v25_chronological/fig_v25_dual_box.png" alt="Full-LP reserve-row duals for the scalar, discrete, continuous and learned-critic shields.">
+    <figcaption>Full-LP reserve-row duals on the post-cutoff panel. The V25 report also compares these duals with the one-step diagnostic, checks a finite difference of LP profit, and separates intervals where the battery is already below its floor.</figcaption>
+  </figure>
+  <p><a href="https://github.com/mohamedsamirx/RL_Final_Project/blob/main/docs/v25_full_lp_duals.md">Full V25 dual derivation and power-limit corollary</a> · <a href="https://github.com/mohamedsamirx/RL_Final_Project/blob/main/reports/v25_chronological/README.md">V25 chronological report</a></p>
+</section>
+
+<section>
+  <p class="eyebrow">07 / Scope</p>
   <h2>What the theorem<br>does and does not say.</h2>
   <div class="two-up">
     <div>
@@ -150,5 +189,5 @@
   </div>
 </section>
 </main>
-<footer><span>SOLAR × STORAGE / IFT6162</span><span>V24 theory · reserve–learning substitution</span></footer>
+<footer><span>SOLAR × STORAGE / IFT6162</span><span>V25 theory · reserve–learning substitution and full-LP duals</span></footer>
 </body></html>

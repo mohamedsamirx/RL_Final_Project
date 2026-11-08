@@ -1,0 +1,779 @@
+"""Shared V25 chronological protocol, controllers and metrics.
+
+V25 fixes the V24 evaluation protocol in three ways:
+
+1. every tuning window ends before the test cutoff;
+2. the continuous shield is frozen before the test windows are touched;
+3. per-interval LP duals are recorded from the actual reserve rows, not
+   reconstructed from a one-step formula.
+
+The module is deliberately self-contained so the V24 scripts remain unchanged
+and reproducible.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+from typing import Optional
+
+import numpy as np
+import pandas as pd
+
+from solar_bidding.baseline_bids import GRID6, fixed_threshold_bid, heuristic_value_cuts
+from solar_bidding.dab_net import extract_causal_features
+from solar_bidding.model import Battery, DT
+from solar_bidding.scenario_lp import solve_hypograph_continuation_scenario_lp_bid
+
+from v19_evaluation import evaluate_with_trajectory, stress_metrics
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "reports/v25_chronological"
+CUTOFF = pd.Timestamp("2025-11-01", tz="Etc/GMT-10")
+CAPACITY = 20.0
+POWER_MW = 5.0
+THRESHOLDS = (350.0, 1500.0, 5000.0, 15000.0)
+SPIKE_THRESHOLD = 5000.0
+CHECKPOINT = ROOT / "reports/v19_stress_dfl/checkpoints/qp_grid6_seed_42.pt"
+
+# Event definitions.  Train and validation are strictly before CUTOFF.  Test
+# windows start on or after CUTOFF.  The November 2026 window is the only one
+# that was never examined in an earlier project version; the report labels it
+# explicitly rather than treating the whole panel as fresh.
+EVENTS: dict[str, dict] = {
+    "jan_2025": dict(
+        path="data/expanded/reserve_validation_2025_01/market.csv",
+        start="2025-01-15",
+        steps=2016,
+        role="train",
+        label="Jan 2025",
+    ),
+    "feb_2025": dict(
+        path="data/expanded/inventory_february_2025/market.csv",
+        start="2025-02-01",
+        steps=2016,
+        role="train",
+        label="Feb 2025",
+    ),
+    "apr_2025": dict(
+        path="data/expanded/reserve_validation_2025_04/market.csv",
+        start="2025-04-05",
+        steps=2016,
+        role="train",
+        label="Apr 2025",
+    ),
+    "jun_2025": dict(
+        path="data/expanded/inventory_june_2025/market.csv",
+        start="2025-06-10",
+        steps=2016,
+        role="validation",
+        label="Jun 2025",
+    ),
+    "jul_2025": dict(
+        path="data/expanded/reserve_validation_2025_07/market.csv",
+        start="2025-07-21",
+        steps=2016,
+        role="validation",
+        label="Jul 2025",
+    ),
+    "sep_2025": dict(
+        path="data/expanded/october_fcas_fresh/market.csv",
+        start="2025-09-20",
+        steps=2016,
+        role="validation",
+        label="Sep 2025",
+    ),
+    "oct_2025": dict(
+        path="data/expanded/october_fcas_fresh/market.csv",
+        start="2025-10-05",
+        steps=2016,
+        role="validation",
+        label="Oct 2025",
+    ),
+    "nov_2025": dict(
+        path="data/expanded/november_dfl_stress/market.csv",
+        start="2025-11-01",
+        steps=2016,
+        role="test",
+        label="Nov 2025",
+    ),
+    "dec_2025_calm": dict(
+        path="data/expanded/december_confirmatory/market.csv",
+        start="2025-12-01",
+        steps=2016,
+        role="test",
+        label="Dec 2025 calm",
+    ),
+    "dec_2025_stress": dict(
+        path="data/expanded/december_stress/market.csv",
+        start="2025-12-18",
+        steps=2016,
+        role="test",
+        label="Dec 2025 stress",
+    ),
+    "jan_2026": dict(
+        path="data/expanded/january/market.csv",
+        start="2026-01-05",
+        steps=2016,
+        role="test",
+        label="Jan 2026",
+    ),
+    "feb_2026": dict(
+        path="data/expanded/february/market.csv",
+        start="2026-02-01",
+        steps=2016,
+        role="test",
+        label="Feb 2026",
+    ),
+    "mar_2026": dict(
+        path="data/expanded/march_confirmatory/market.csv",
+        start="2026-03-02",
+        steps=2016,
+        role="test",
+        label="Mar 2026",
+    ),
+    "apr_2026": dict(
+        path="data/expanded/april/market.csv",
+        start="2026-04-05",
+        steps=2016,
+        role="test",
+        label="Apr 2026",
+    ),
+    "jun_2026": dict(
+        path="data/expanded/june_calibration/market.csv",
+        start="2026-06-01",
+        steps=2016,
+        role="test",
+        label="Jun 2026",
+    ),
+    "jul_2026": dict(
+        path="data/expanded/july/market.csv",
+        start="2026-07-05",
+        steps=2016,
+        role="test",
+        label="Jul 2026",
+    ),
+    "aug_2026": dict(
+        path="data/expanded/august/market.csv",
+        start="2026-08-01",
+        steps=2016,
+        role="test",
+        label="Aug 2026",
+    ),
+    "sep_2026": dict(
+        path="data/expanded/september_uncertainty/market.csv",
+        start="2026-09-01",
+        steps=2016,
+        role="test",
+        label="Sep 2026",
+    ),
+    "oct_2026_stress": dict(
+        path="data/expanded/october_recent/market.csv",
+        start="2026-10-08",
+        steps=2016,
+        role="test",
+        label="Oct 2026 stress",
+    ),
+    "oct_2026_calm": dict(
+        path="reports/mechanism_replication/calendar_01/market.csv",
+        start="2026-10-22",
+        steps=2016,
+        role="test",
+        label="Oct 2026 calm",
+    ),
+    "nov_2026": dict(
+        path="data/expanded/november_fresh_2026/market.csv",
+        start="2026-11-02",
+        steps=1440,
+        role="test",
+        label="Nov 2026 latest",
+    ),
+}
+
+TRAIN_EVENTS = tuple(name for name, spec in EVENTS.items() if spec["role"] == "train")
+VALID_EVENTS = tuple(name for name, spec in EVENTS.items() if spec["role"] == "validation")
+TEST_EVENTS = tuple(name for name, spec in EVENTS.items() if spec["role"] == "test")
+
+# Validation is split into two pre-cutoff blocks so the baseline
+# hyperparameters and the shield/learned selection do not reuse the same
+# events.  Both blocks end before CUTOFF.
+VALID_BASELINE_EVENTS = ("jun_2025", "jul_2025")
+VALID_SHIELD_EVENTS = ("sep_2025", "oct_2025")
+
+# Predeclared regime labels and an exposure ledger.  Every post-cutoff window
+# has appeared in an earlier project phase; the V25 claim is therefore
+# "chronological with respect to parameter selection", not "project-level
+# blind".  The ledger is written to the report.
+EVENT_REGIME = {
+    "jan_2025": "train",
+    "feb_2025": "train",
+    "apr_2025": "train",
+    "jun_2025": "validation",
+    "jul_2025": "validation",
+    "sep_2025": "validation",
+    "oct_2025": "validation",
+    "nov_2025": "mixed",
+    "dec_2025_calm": "calm",
+    "dec_2025_stress": "stress",
+    "jan_2026": "stress",
+    "feb_2026": "stress",
+    "mar_2026": "calm",
+    "apr_2026": "mixed",
+    "jun_2026": "mixed",
+    "jul_2026": "calm",
+    "aug_2026": "calm",
+    "sep_2026": "mixed",
+    "oct_2026_stress": "stress",
+    "oct_2026_calm": "calm",
+    "nov_2026": "calm",
+}
+
+EVENT_EXPOSURE = {
+    "jan_2025": "V14/V19 critic training; V22/V24 train",
+    "feb_2025": "V24 train",
+    "apr_2025": "V19 critic training; V24 test; V25 train",
+    "jun_2025": "V19 stress holdout; V22 evaluation; V25 baseline validation",
+    "jul_2025": "V19 benchmark; V22 evaluation; V25 baseline validation",
+    "sep_2025": "unused pre-cutoff slice of the October fresh file; V25 shield validation",
+    "oct_2025": "V24 validation; V25 shield validation",
+    "nov_2025": "V22 used Nov 11-18; this Nov 1-7 window avoids that tuning slice",
+    "dec_2025_calm": "December calibration/benchmark in earlier versions",
+    "dec_2025_stress": "V19 benchmark; V22 evaluation; December calibration Dec 18-24",
+    "jan_2026": "V24 validation Jan 5-11; expanded January period",
+    "feb_2026": "V24 test; full_months February test",
+    "mar_2026": "V22 tuning Mar 1-8; V24 validation",
+    "apr_2026": "expanded/uncertainty period; not a V24 test",
+    "jun_2026": "June calibration/DFL period",
+    "jul_2026": "expanded July period",
+    "aug_2026": "V22 tuning Jul 25-Aug 1; V24 train",
+    "sep_2026": "September uncertainty period",
+    "oct_2026_stress": "V19 development stress; V22 evaluation; V24 test",
+    "oct_2026_calm": "V18 six-regime calm; V24 test",
+    "nov_2026": "V18/V19/V22/V24 holdout; latest window, not untouched",
+}
+
+
+def battery() -> Battery:
+    return Battery(
+        power_mw=POWER_MW,
+        capacity_mwh=CAPACITY,
+        initial_mwh=10.0,
+        eta_charge=0.94868,
+        eta_discharge=0.94868,
+        degradation_aud_mwh=10.0,
+        connection_mw=5.0,
+    )
+
+
+def load_event(name: str):
+    """Load an event and a causal terminal mark from data before the window."""
+    spec = EVENTS[name]
+    frame = pd.read_csv(ROOT / spec["path"])
+    stamps = pd.to_datetime(frame["timestamp"])
+    if stamps.dt.tz is None:
+        stamps = stamps.dt.tz_localize("Etc/GMT-10")
+    frame["timestamp"] = stamps
+    target = pd.Timestamp(spec["start"], tz="Etc/GMT-10")
+    matches = frame.index[frame.timestamp >= target]
+    if len(matches) == 0:
+        raise ValueError(f"{name}: start {spec['start']} not in data")
+    start = int(matches[0])
+    steps = int(spec["steps"])
+    if start + steps > len(frame):
+        raise ValueError(f"{name}: window exceeds data")
+    prefix = frame.RRP.iloc[:start]
+    if len(prefix) < 12:
+        raise ValueError(f"{name}: not enough causal history for terminal mark")
+    terminal = float(prefix.median())
+    return frame, start, steps, terminal, spec
+
+
+def hand_value(E: float | np.ndarray, base: float, scarcity: float) -> float | np.ndarray:
+    E = np.asarray(E, dtype=float)
+    value = base * E + scarcity * (
+        E - E**2 / CAPACITY + E**3 / (3.0 * CAPACITY**2)
+    )
+    return float(value) if value.ndim == 0 else value
+
+
+def hand_marginal(E: float | np.ndarray, base: float, scarcity: float):
+    E = np.asarray(E, dtype=float)
+    marginal = base + scarcity * (1.0 - E / CAPACITY) ** 2
+    return float(marginal) if marginal.ndim == 0 else marginal
+
+
+def hand_cuts(base: float, scarcity: float) -> tuple[np.ndarray, np.ndarray]:
+    return heuristic_value_cuts(
+        battery(), base_value=base, scarcity_value=scarcity
+    )
+
+
+def load_critic(path: Path | str = CHECKPOINT):
+    import torch
+
+    from solar_bidding.dab_net_v2 import ConcaveValueCritic
+
+    critic = ConcaveValueCritic(obs_dim=9, hidden_dim=64, K=4)
+    critic.load_state_dict(
+        torch.load(Path(path), map_location="cpu", weights_only=False)
+    )
+    critic.eval()
+    return critic
+
+
+def critic_marginals(
+    critic, frame: pd.DataFrame, t: int, levels: list[float]
+) -> list[float]:
+    import torch
+
+    feat = extract_causal_features(frame, t)
+    ctx = torch.tensor(feat[1:], dtype=torch.float32).unsqueeze(0)
+    ctx = ctx.repeat(len(levels), 1)
+    e = torch.tensor(levels, dtype=torch.float32).unsqueeze(-1)
+    with torch.no_grad():
+        _, lam = critic(ctx, e)
+    return [float(value) for value in lam.squeeze(-1).tolist()]
+
+
+def curve_from_logits(logits: np.ndarray) -> list[tuple[float, float]]:
+    shifted = logits - np.max(logits)
+    pi = np.exp(shifted) / np.sum(np.exp(shifted))
+    reserves = [CAPACITY * float(np.sum(pi[k + 1 :])) for k in range(len(THRESHOLDS))]
+    return [
+        (float(threshold), float(reserve))
+        for threshold, reserve in zip(THRESHOLDS, reserves)
+    ]
+
+
+def logits_from_reserves(reserves: list[float]) -> np.ndarray:
+    r = [float(value) for value in reserves]
+    pi = np.array(
+        [
+            1.0 - r[0] / CAPACITY,
+            (r[0] - r[1]) / CAPACITY,
+            (r[1] - r[2]) / CAPACITY,
+            (r[2] - r[3]) / CAPACITY,
+            r[3] / CAPACITY,
+        ]
+    )
+    pi = np.clip(pi, 1e-4, None)
+    pi = pi / pi.sum()
+    return np.log(pi)
+
+
+def ladder_from_reserves(reserves: list[float]) -> list[tuple[float, float]]:
+    values = [float(value) for value in reserves]
+    return [(float(t), float(r)) for t, r in zip(THRESHOLDS, values)]
+
+
+def ladder_reserves(ladder: list[tuple[float, float]]) -> dict[float, float]:
+    return {float(threshold): float(reserve) for threshold, reserve in ladder}
+
+
+def active_reserve(ladder: list[tuple[float, float]], price: float) -> tuple[float, float]:
+    """Return the price-band total row, not necessarily the binding row.
+
+    For a price below the highest threshold, this is the first threshold above
+    the price.  For a price above every threshold, it is the last row (the row
+    whose mask contains all lower bands).  The realized floor can be stronger
+    because lower-threshold subset rows may also bind; the dual diagnostics
+    therefore report every row and use the maximum-dual row, not this label.
+    """
+    rows = sorted(
+        [(float(threshold), float(reserve)) for threshold, reserve in ladder if reserve > 0.0]
+    )
+    if not rows:
+        return float("nan"), 0.0
+    for threshold, reserve in rows:
+        if price < threshold:
+            return threshold, reserve
+    return rows[-1]
+
+
+def quantile_reserve(frame: pd.DataFrame, t: int, spec: dict) -> float:
+    history = frame.RRP.iloc[max(0, t - 288) : t].to_numpy(dtype=float)
+    if len(history) == 0:
+        return float(spec["r_low"])
+    q = float(np.quantile(history, float(spec["q_level"])))
+    return float(spec["r_high"] if q >= float(spec["trigger"]) else spec["r_low"])
+
+
+def score(values) -> float:
+    array = np.asarray(values, dtype=float)
+    return float(array.mean() + 0.25 * array.min())
+
+
+def _controller_bid(
+    controller: dict,
+    frame: pd.DataFrame,
+    t: int,
+    energy: float,
+    bat: Battery,
+    cap: float,
+    diag: Optional[dict] = None,
+):
+    kind = controller.get("kind", "lp")
+    if kind == "fixed":
+        return fixed_threshold_bid(
+            frame,
+            t,
+            energy,
+            bat,
+            cap,
+            reserve_mwh=float(controller["reserve_mwh"]),
+            charge_price=float(controller["charge_price"]),
+            ordinary_price=float(controller["ordinary_price"]),
+            spike_price=float(controller["spike_price"]),
+        )
+
+    if kind == "quantile":
+        reserve = float(controller["_reserve_cache"][t])
+    else:
+        reserve = float(controller.get("reserve_mwh", 0.0))
+
+    ladder = controller.get("ladder")
+    if ladder is not None:
+        ladder = [(float(a), float(b)) for a, b in ladder]
+
+    if controller.get("value", "hand") == "critic":
+        critic = controller["_critic"]
+        slopes = intercepts = None
+    else:
+        critic = None
+        slopes, intercepts = hand_cuts(
+            float(controller["base_value"]), float(controller["scarcity_value"])
+        )
+
+    sink = [] if diag is not None else None
+    bid = solve_hypograph_continuation_scenario_lp_bid(
+        frame,
+        t,
+        energy,
+        bat,
+        cap,
+        critic=critic,
+        device=None,
+        slopes=slopes,
+        intercepts=intercepts,
+        beta_cvar=float(controller.get("beta_cvar", 0.05)),
+        reserve_mwh=reserve,
+        reserve_price_threshold=SPIKE_THRESHOLD,
+        reserve_ladder=ladder,
+        p_d_grid=np.asarray(GRID6, dtype=float),
+        diagnostics_sink=sink,
+    )
+    if diag is not None:
+        record = sink[0] if sink else {"success": False, "reserve_duals": []}
+        # Attach the value-function marginal at each protected level so the
+        # one-step comparison uses the same continuation value as the LP.
+        levels = [float(r) for _, r in (ladder or []) if float(r) > 0.0]
+        if not levels and reserve > 0.0:
+            levels = [reserve]
+        if controller.get("value", "hand") == "critic":
+            marginals = critic_marginals(controller["_critic"], frame, t, levels)
+        else:
+            marginals = [
+                hand_marginal(
+                    level,
+                    float(controller["base_value"]),
+                    float(controller["scarcity_value"]),
+                )
+                for level in levels
+            ]
+        record["value_marginals"] = dict(zip(levels, marginals))
+        record["reserve_mwh_requested"] = reserve
+        diag.update(record)
+    return bid
+
+
+def evaluate_event(
+    name: str,
+    controller: dict,
+    *,
+    collect_diagnostics: bool = False,
+    return_trajectory: bool = False,
+):
+    """Evaluate one controller on one event and return event/daily/interval data."""
+    os.environ.setdefault("OMP_NUM_THREADS", "1")
+    os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+    os.environ.setdefault("MKL_NUM_THREADS", "1")
+
+    frame, start, steps, terminal, spec = load_event(name)
+    bat = battery()
+    controller = dict(controller)
+    if controller.get("value") == "critic" and "_critic" not in controller:
+        controller["_critic"] = load_critic(
+            controller.get("critic_path", CHECKPOINT)
+        )
+
+    reserve_cache: dict[int, float] = {}
+    reserve_policy = None
+    if controller.get("kind") == "quantile":
+
+        def reserve_policy(fr, t, energy, battery_obj):
+            value = quantile_reserve(fr, t, controller)
+            reserve_cache[t] = value
+            return value
+
+        controller["_reserve_cache"] = reserve_cache
+
+    diag_records: list[dict] = []
+
+    def builder(fr, t, energy, battery_obj, cap):
+        diag = {} if collect_diagnostics else None
+        bid = _controller_bid(controller, fr, t, energy, battery_obj, cap, diag=diag)
+        if collect_diagnostics:
+            diag_records.append(diag if diag is not None else {})
+        return bid
+
+    summary, trajectory = evaluate_with_trajectory(
+        None,
+        frame,
+        start,
+        steps,
+        bat,
+        None,
+        terminal=terminal,
+        reserve_policy=reserve_policy,
+        bid_builder=builder,
+    )
+
+    metrics = stress_metrics(
+        trajectory,
+        threshold=SPIKE_THRESHOLD,
+        battery_initial_mwh=bat.initial_mwh,
+        degradation_aud_mwh=bat.degradation_aud_mwh,
+        connection_mw=bat.connection_mw,
+    )
+    regime = EVENT_REGIME.get(name, spec["role"])
+    exposure = EVENT_EXPOSURE.get(name, "")
+    event_row = dict(
+        event=name,
+        label=spec["label"],
+        role=spec["role"],
+        regime=regime,
+        prior_exposure=exposure,
+        latest=name == "nov_2026",
+        start=spec["start"],
+        steps=steps,
+        mean_price_aud_mwh=float(frame.RRP.iloc[start : start + steps].mean()),
+        max_price_aud_mwh=float(frame.RRP.iloc[start : start + steps].max()),
+        **summary,
+    )
+    event_row.update(metrics)
+
+    daily = daily_metrics(trajectory, terminal, bat)
+    daily["event"] = name
+    daily["label"] = spec["label"]
+    daily["role"] = spec["role"]
+    daily["regime"] = regime
+
+    intervals = None
+    if collect_diagnostics:
+        intervals = _interval_table(
+            trajectory, diag_records, controller, start, frame, bat
+        )
+
+    if return_trajectory:
+        return event_row, daily, intervals, trajectory
+    return event_row, daily, intervals
+
+
+def daily_metrics(trajectory: pd.DataFrame, terminal: float, bat: Battery) -> pd.DataFrame:
+    frame = trajectory.copy()
+    frame["date"] = pd.to_datetime(frame["timestamp"]).dt.date
+    frame["passive_solar_aud"] = (
+        frame["price"] * np.minimum(frame["solar_mw"], bat.connection_mw) * DT
+    )
+    frame["operating_aud"] = frame["reward_aud"] - frame["passive_solar_aud"]
+    spike = frame[frame.price >= SPIKE_THRESHOLD]
+    spike_revenue = spike.groupby("date").reward_aud.sum()
+    spike_discharge = spike.groupby("date").discharge_mw.sum() * DT
+    daily = (
+        frame.groupby("date")
+        .agg(
+            operating_aud=("operating_aud", "sum"),
+            reward_aud=("reward_aud", "sum"),
+            passive_solar_aud=("passive_solar_aud", "sum"),
+            charge_mwh=("charge_mw", lambda values: float(values.sum() * DT)),
+            discharge_mwh=("discharge_mw", lambda values: float(values.sum() * DT)),
+            spike_intervals=("price", lambda values: int((values >= SPIKE_THRESHOLD).sum())),
+            mean_price_aud_mwh=("price", "mean"),
+            max_price_aud_mwh=("price", "max"),
+            infeasible=("infeasible", "sum"),
+        )
+        .reset_index()
+    )
+    daily["spike_revenue_aud"] = daily.date.map(spike_revenue).fillna(0.0)
+    daily["spike_discharge_mwh"] = daily.date.map(spike_discharge).fillna(0.0)
+    terminal_adjustment = terminal * (
+        float(frame.energy_after_mwh.iloc[-1]) - bat.initial_mwh
+    )
+    daily["terminal_adjustment_aud"] = 0.0
+    daily.loc[daily.index[-1], "terminal_adjustment_aud"] = terminal_adjustment
+    daily["total_aud"] = daily.operating_aud + daily.terminal_adjustment_aud
+    return daily
+
+
+def _interval_table(
+    trajectory: pd.DataFrame,
+    diagnostics: list[dict],
+    controller: dict,
+    start: int,
+    frame: pd.DataFrame,
+    bat: Battery,
+) -> pd.DataFrame:
+    rows = []
+    ladder = [(float(a), float(b)) for a, b in (controller.get("ladder") or [])]
+    if not ladder and float(controller.get("reserve_mwh", 0.0)) > 0.0:
+        ladder = [(SPIKE_THRESHOLD, float(controller["reserve_mwh"]))]
+    for i, (_, record) in enumerate(trajectory.iterrows()):
+        diag = diagnostics[i] if i < len(diagnostics) else {}
+        price = float(record.price)
+        energy = float(record.energy_before_mwh)
+        price_tau, price_r = active_reserve(ladder, price)
+        duals = {float(d["threshold"]): d for d in diag.get("reserve_duals", [])}
+        value_marginals = diag.get("value_marginals", {})
+        row = dict(
+            t=start + i,
+            timestamp=record.timestamp,
+            price=price,
+            energy_before_mwh=energy,
+            energy_after_mwh=float(record.energy_after_mwh),
+            charge_mw=float(record.charge_mw),
+            discharge_mw=float(record.discharge_mw),
+            reward_aud=float(record.reward_aud),
+            requested_reserve_mwh=float(diag.get("reserve_mwh_requested", 0.0)),
+            reserve_mwh=float(diag.get("reserve_mwh_requested", 0.0)),
+            lp_success=bool(diag.get("success", False)),
+            lp_profit_aud=float(diag.get("lp_profit_aud", np.nan)),
+            price_band_threshold=price_tau,
+            price_band_reserve_mwh=price_r,
+            active_threshold=price_tau,
+            active_reserve_mwh=price_r,
+        )
+        for threshold in THRESHOLDS:
+            detail = duals.get(float(threshold), {})
+            reserve = float(detail.get("reserve_mwh", np.nan))
+            row[f"dual_tau{int(threshold)}"] = float(
+                detail.get("shadow_price_aud_mwh", 0.0)
+            )
+            row[f"binding_tau{int(threshold)}"] = bool(detail.get("binding", False))
+            row[f"tight_tau{int(threshold)}"] = bool(
+                detail.get("tight", detail.get("binding", False))
+            )
+            row[f"slack_tau{int(threshold)}"] = float(
+                detail.get("slack_mwh", np.nan)
+            )
+            row[f"lambda_tau{int(threshold)}"] = float(
+                value_marginals.get(reserve, np.nan)
+                if np.isfinite(reserve)
+                else np.nan
+            )
+        positive = [
+            (tau, detail)
+            for tau, detail in duals.items()
+            if float(detail.get("shadow_price_aud_mwh", 0.0)) > 0.0
+        ]
+        if positive:
+            max_tau, max_detail = max(
+                positive,
+                key=lambda item: float(item[1].get("shadow_price_aud_mwh", 0.0)),
+            )
+            max_reserve = float(max_detail.get("reserve_mwh", 0.0))
+            max_dual = float(max_detail.get("shadow_price_aud_mwh", 0.0))
+        else:
+            max_tau, max_reserve, max_dual = float("nan"), 0.0, 0.0
+        row["max_dual_threshold"] = max_tau
+        row["max_dual_reserve_mwh"] = max_reserve
+        row["max_dual_aud_mwh"] = max_dual
+        row["max_dual_lambda_aud_mwh"] = float(
+            value_marginals.get(max_reserve, np.nan) if max_reserve > 0.0 else np.nan
+        )
+        row["n_binding_rows"] = int(
+            sum(bool(detail.get("binding", False)) for detail in duals.values())
+        )
+        row["n_tight_rows"] = int(
+            sum(
+                bool(detail.get("tight", detail.get("binding", False)))
+                for detail in duals.values()
+            )
+        )
+        row["max_dual_power_limited"] = bool(
+            max_reserve > 0.0
+            and (energy - max_reserve) * bat.eta_discharge / DT >= bat.power_mw
+        )
+        row["max_dual_above_floor"] = bool(
+            max_reserve > 0.0 and energy > max_reserve
+        )
+        row["rhs_shadow_price_aud_mwh"] = max_dual
+        row["reserve_derivative_aud_mwh"] = (
+            max_dual if row["max_dual_above_floor"] else 0.0
+        )
+        active_detail = duals.get(float(price_tau), {})
+        row["active_dual_aud_mwh"] = float(
+            active_detail.get("shadow_price_aud_mwh", 0.0)
+        )
+        row["active_binding"] = bool(active_detail.get("binding", False))
+        row["power_limited"] = row["max_dual_power_limited"]
+        row["active_lambda_aud_mwh"] = float(
+            value_marginals.get(price_r, np.nan) if price_r > 0.0 else np.nan
+        )
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def summarize_events(events: pd.DataFrame) -> pd.DataFrame:
+    rows = []
+    for controller, group in events.groupby("controller"):
+        stress = group[group.regime == "stress"]
+        calm = group[group.regime == "calm"]
+        rows.append(
+            dict(
+                controller=controller,
+                event_mean=float(group.incremental_battery_aud.mean()),
+                event_min=float(group.incremental_battery_aud.min()),
+                event_total=float(group.incremental_battery_aud.sum()),
+                interval_weighted_mean=float(
+                    group.incremental_battery_aud.sum() / group.steps.sum()
+                ),
+                stress_total=float(stress.incremental_battery_aud.sum()),
+                calm_total=float(calm.incremental_battery_aud.sum()),
+                spike_intervals=int(group.spike_intervals.sum()),
+                spike_revenue_aud=float(group.spike_revenue_aud.sum()),
+                infeasible_intervals=int(group.infeasible_intervals.sum()),
+                cycles_efc=float(group.cycles_efc.mean()),
+            )
+        )
+    return pd.DataFrame(rows)
+
+
+def summarize_daily(daily: pd.DataFrame) -> pd.DataFrame:
+    rows = []
+    for controller, group in daily.groupby("controller"):
+        # Per-day operating margin excludes the terminal inventory mark, which
+        # is a window-level accounting adjustment and would otherwise be
+        # dumped onto the last day.
+        values = group.operating_aud.to_numpy(dtype=float)
+        rows.append(
+            dict(
+                controller=controller,
+                day_mean=float(np.mean(values)),
+                day_median=float(np.median(values)),
+                day_min=float(np.min(values)),
+                day_p10=float(np.quantile(values, 0.10)),
+                day_std=float(np.std(values, ddof=1)) if len(values) > 1 else 0.0,
+                day_total=float(np.sum(values)),
+                terminal_adjustment_total=float(group.terminal_adjustment_aud.sum()),
+                total_with_terminal=float(group.total_aud.sum()),
+                days=int(len(values)),
+                positive_days=int(np.sum(values > 0)),
+            )
+        )
+    return pd.DataFrame(rows)
+
+
+def write_json(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2) + "\n")

@@ -65,7 +65,7 @@ value critic achieves **AUD 153,972.54 $\pm$ 549.89 (97.6% spike capture)** and 
 six regimes with **\$131.12 AUD/MWh** aggregate incremental capital efficiency.
 The contribution is a bounded, reproducible empirical and control-theoretic synthesis of decision
 transferability, concave Bellman co-state grounding, and compliant BDU functional policies in extreme merchant regimes.
-A final controlled attribution separates the reserve constraint, scenario optimization, and the learned inventory value on identical dates and battery limits: the reserve dominates stress revenue, while learning mainly improves calm-period and worst-window behavior, although that premium is not robust to tuning the hand-designed value. A fair one-step selector shows that the tested adaptive-reserve failure is a credit-assignment problem, not an MLP-capacity limit, and the reserve guarantee is an inventory property rather than a claim about spike participation. A reserve-level sweep shows the learning premium declining from +12,730 AUD at R=0 to +2,006 AUD at R=8, consistent with the reserve substituting for learned inventory protection. The paper also makes the state/action/transition/reward model explicit and adds phase-portrait, value-slice and Bellman-contraction diagnostics. A multi-threshold certified inventory shield moves the stress/mean frontier beyond a scalar reserve. A continuous monotone shield generalizes to two new held-out real stress events and dominates scalar R=8 on stress, calm, mean and worst-window, while remaining a balanced point against more aggressive ladders. The learned critic does not add value over the tuned hand value on these shields. The proposed methods combine a learned value/policy-search layer with constrained scenario control; rule-only and hand-value variants are treated as baselines/ablations, not as pure neural policies. A one-step KKT theorem explains the substitution: when the shield binds, the reserve shadow price is (A−λ(R))₊ and ordinary discharge is fixed by R, so the learned value can only value the protected inventory. A paired counterfactual study then shows that most per-state reserve-switching value is explained by choosing a better fixed reserve for the window; residual state-level switching is small and not captured by a causal selector.
+A final controlled attribution separates the reserve constraint, scenario optimization, and the learned inventory value on identical dates and battery limits: the reserve dominates stress revenue, while learning mainly improves calm-period and worst-window behavior, although that premium is not robust to tuning the hand-designed value. A fair one-step selector shows that the tested adaptive-reserve failure is a credit-assignment problem, not an MLP-capacity limit, and the reserve guarantee is an inventory property rather than a claim about spike participation. A reserve-level sweep shows the learning premium declining from +12,730 AUD at R=0 to +2,006 AUD at R=8, consistent with the reserve substituting for learned inventory protection. The paper also makes the state/action/transition/reward model explicit and adds phase-portrait, value-slice and Bellman-contraction diagnostics. A multi-threshold certified inventory shield moves the stress/mean frontier beyond a scalar reserve. A continuous monotone shield generalizes to two new held-out real stress events and dominates scalar R=8 on stress, calm, mean and worst-window, while remaining a balanced point against more aggressive ladders. The learned critic does not add value over the tuned hand value on these shields. The proposed methods combine a learned value/policy-search layer with constrained scenario control; rule-only and hand-value variants are treated as baselines/ablations, not as pure neural policies. A one-step KKT theorem explains the substitution: when the shield binds, the reserve shadow price is (A−λ(R))₊ and ordinary discharge is fixed by R, so the learned value can only value the protected inventory. A paired counterfactual study then shows that most per-state reserve-switching value is explained by choosing a better fixed reserve for the window; residual state-level switching is small and not captured by a causal selector. V25 re-tunes the full pipeline on pre-cutoff data, trains a fresh pre-cutoff critic, evaluates a multi-month post-cutoff panel per event/day/interval, and extracts reserve-row duals from the actual scenario LP. The full-LP dual is not the one-step illustrative number: when the battery power limit binds first, the shield is slack even if the one-step gap is positive. The strict V25 test does not reproduce the V24 dominance claim: the clean continuous and discrete ladders are slightly worse than the tuned scalar on event mean and trade severe-stress revenue for calm-period revenue; the prior V24 curve's advantage is consistent with validation exposure on January 2026, one of the V25 test stress events. The V25 results are a reused-period chronological evaluation, not a project-level blind holdout.
 
 ---
 
@@ -1656,7 +1656,7 @@ discharge decision \(d\) with one-step objective
 
 \[
 J(d)=(p-w)d\Delta t+V\!\left(E-\frac{d\Delta t}{\eta_d}
-ight),
+\right),
 \qquad
 \lambda(E')=V'(E').
 \]
@@ -1709,15 +1709,21 @@ Second, for any two value functions,
 The shield cannot amplify a value-function error; it can only restrict the
 action channel through which the error is expressed.
 
-For a price-contingent ladder, the theorem applies with the active total floor
-\(R(p)=R_{k(p)}\), where \(k(p)=\min\{k:p<\tau_k\}\). Nested lower-threshold
-rows can tighten subsets further, so realized protection may be stronger than
-the guaranteed floor. In the risk-neutral scenario mean, the aggregate shield
-multiplier is the probability-weighted combination of scenario gaps
-\((A_s-\lambda_s(R))_+\); with mean–CVaR the dual weights are risk-adjusted and
-the scalar equality is replaced by the risk-weighted dual sum. The theorem is
-the mechanism, not a claim that the empirical premium is monotone for every
-value function.
+For a price-contingent ladder, the theorem applies with the price-band total
+row \(R(p)=R_{k(p)}\), where \(k(p)=\min\{k:p<\tau_k\}\). Nested
+lower-threshold rows can tighten subsets further, so realized protection may be
+stronger than the guaranteed floor; above the highest threshold the subset rows
+still protect the lower bands. The exact object in the full LP is the
+reserve-row dual \(y_k=-\texttt{ineqlin.marginals}[k]\) in AUD/MWh. In a
+single-scenario LP with a linear continuation value, \(y=(A-\lambda)_+\).
+With the battery power limit, the one-step diagnostic is
+\((A-\lambda(R))_+\mathbf 1[(E-R)\eta_d/\Delta t<\bar q_d]\). In the
+multi-scenario mean–CVaR LP, the effective scenario weights are nonnegative and
+sum to \(1+\beta\), while the scenario net gaps can be signed; the shared
+reserve row does not generally reduce to a scalar probability-weighted sum.
+The theorem is the mechanism, not a claim that the empirical premium is
+monotone for every value function or that the one-step formula equals the full
+LP dual.
 
 ![Reserve–learning substitution](../../reports/v24_substitution/fig_substitution.png)
 
@@ -1734,6 +1740,155 @@ following Rockafellar & Uryasev (2000). The storage-specific formulation is
 related to Yinjun-Wang & Udell (2026), Wu et al. (2026), Abudurexiti (2026),
 Tapia & Dvorkin (2026) and Imannezhad et al. (2026/27); the full proof and
 references are in `docs/v24_substitution_theorem.md`.
+
+##### V25: strict chronological validation and full-LP duals
+
+V24 selected its shield on a training set that included August 2026 and tested
+on earlier 2025 windows. That is a held-out comparison, not a forward-time
+generalization test. V25 fixes the protocol:
+
+- **Train:** January, February and April 2025.
+- **Baseline validation:** June and July 2025 (hand value, scalar reserve,
+  quantile rule and fixed-threshold rule).
+- **Shield validation:** September and October 2025 (ladder and learned-critic
+  selection). The two validation blocks are disjoint.
+- **Test:** every window starting on or after 1 November 2025: November and
+  December 2025, January–April 2026, June–October 2026, and November 2026. No
+  test window is read during tuning.
+
+All hand-value parameters, reserve levels, ladder parameters, quantile
+thresholds and fixed-threshold parameters are frozen before the test. A fresh
+concave critic was trained only on real January/February/April 2025 data, with
+no synthetic stress days and no post-cutoff rows; the older V19 checkpoint is
+reported only as an exposed prior baseline. The test panel is evaluated per
+event, per day and per interval; the headline is not an equal-weighted mean of
+eight hand-picked windows. The test windows have appeared in earlier project
+phases, so V25 is a **reused-period chronological evaluation**, not a
+project-level blind holdout. The exposure ledger is in
+`reports/v25_chronological/v25_exposure_ledger.csv`. The claim is that no test
+data entered V25 parameter selection, not that the market periods were never
+seen by the research programme.
+
+The frozen V25 parameters are a hand value with base 110 and scarcity 85, a
+scalar reserve of 16 MWh, a discrete ladder of 2/2/1/0 MWh, a
+continuous-parameter ladder of 2.73/2.61/2.22/0.51 MWh, a quantile-triggered
+shield that uses 9 MWh when the trailing 24 h q95 exceeds 1,000 AUD/MWh and
+3 MWh otherwise, and a fixed-threshold rule with charge 50, ordinary 500 and
+spike 1,500 AUD/MWh. The hand-value grid was extended to base 140/170; 110/85
+remains the best score, so the selection is not a grid-boundary artifact. The tuned scalar is aggressive because its validation
+block contains the June 2025 stress event; the shield-validation block
+(Sep/Oct 2025) selects a much milder ladder. The test panel decides which
+trade-off is better out of period. The fresh critic selects the same 2/2/1/0
+ladder as the discrete shield, so the learned value does not change the
+selected protection level.
+
+The theory is extended in `docs/v25_full_lp_duals.md`. The reserve-row dual
+from the actual scenario LP is
+
+\[
+\pi_k=-\texttt{ineqlin.marginals}[k]\ge0,
+\]
+
+because the row is \( \sum_{b:p_{d,b}<\tau_k}(\Delta t/\eta_d)q_{d,b}\le E-R_k \)
+and HiGHS reports the derivative of the minimized cost with respect to the
+right-hand side. In a single-scenario LP with a linear continuation value and
+no CVaR, the dual reduces exactly to
+
+\[
+\pi=(A-\lambda)_+,
+\qquad A=\eta_d(p-w).
+\]
+
+With the battery power limit \(\bar q_d\), the one-step diagnostic is
+power-limited:
+
+\[
+\pi_R=(A-\lambda(R))_+\,\mathbf 1\!
+\left[\frac{(E-R)\eta_d}{\Delta t}<\bar q_d\right].
+\]
+
+For a 5 MW battery and five-minute intervals the dischargeable energy is about
+0.439 MWh, so a 6 MWh shield only binds when stored energy is within roughly
+0.44 MWh of the floor. This is the main reason the one-step illustrative
+shadow prices in V24 are not the full-LP duals observed at high state of
+charge. The full-LP dual is a local, risk-weighted sensitivity; it is not an
+exact multi-scenario identity. The empirical dual study reports binding
+frequency, dual distributions, the full-LP-versus-one-step comparison,
+forward-looking spike-probability diagnostics and a finite-difference
+validation of the HiGHS dual.
+
+The frozen test produces a mixed result that qualifies the V24 narrative:
+
+| Controller | Stress total | Calm total | Event mean | Event min | Day mean | Infeasible |
+|---|---:|---:|---:|---:|---:|---:|
+| Tuned scalar R=16 | 143,999 | 6,191 | 11,087 | 256 | 1,524 | 0 |
+| V25 continuous ladder | 124,564 | 13,356 | 10,823 | 256 | 1,506 | 0 |
+| V25 discrete ladder | 122,599 | 13,356 | 10,694 | 256 | 1,487 | 0 |
+| Quantile-triggered shield | 139,448 | 13,334 | 11,879 | 256 | 1,660 | 0 |
+| Fixed-threshold rule | 150,000 | 2,839 | 11,090 | 253 | 1,515 | 0 |
+| Fresh critic + shield | 109,739 | 19,714 | 10,627 | 191 | 1,613 | 0 |
+| No shield (mean–CVaR) | 80,254 | 13,356 | 7,697 | 256 | 1,050 | 0 |
+| Prior V24 curve (exposed) | 151,998 | 12,014 | 12,569 | 256 | 1,757 | 0 |
+
+The clean V25 continuous and discrete ladders do **not** beat the tuned scalar
+on event mean. Their point estimates are −264 and −392 AUD, and the paired
+event-bootstrap intervals include zero. They are much better on the calm-event
+total (13,356 vs 6,191 AUD) and much worse in the severe January and October
+2026 stress windows. The positive event-mean gains are confined to exposed prior
+baselines: the prior V24 curve (+1,483 AUD; 95% event-bootstrap interval 850 to
+2,250), the prior audit ladder (+1,351), the prior grid4 ladder (+1,048) and
+the prior critic + prior curve (+1,313). No V25-clean controller has an
+event-mean interval that excludes zero. The prior V24 curve is the strongest
+of these, but V24 selected it on a validation set that included January 2026,
+one of the V25 test stress windows. The clean
+V25 selection never sees January 2026 and earns 25,972 AUD there, versus 45,909
+for the scalar and 47,254 for the prior V24 curve. The V24 advantage is
+therefore consistent with validation leakage into a test stress event, not a
+demonstrated forward-time improvement.
+
+The January/October gap is also structural. The ladder is a nested
+**band-conditional** guarantee: the row at threshold \(\tau_k\) protects the
+bands priced below \(\tau_k\), while a band above \(\tau_k\) can still clear and
+consume the reserve. Above the highest threshold no additional total floor is
+guaranteed. The V25 dual timeline shows the continuous shield's max-dual floor
+near 2.7 MWh while the battery falls to about 0.5 MWh during a >15,000 AUD/MWh
+spike. The mild V25 ladders enter these spikes with less energy because their
+lower-band reserves are smaller. This is not a solver failure; it is the
+economic boundary of the price-contingent guarantee.
+
+The quantile and fixed-threshold baselines are competitive but not dominant.
+The fixed rule is a stress specialist (150,000 stress, 2,839 calm); the
+quantile rule is a balanced compromise (139,448 stress, 13,334 calm) with a
+positive point estimate and an interval that includes zero. The risk-aware
+no-shield LP improves over mean–CVaR without a shield but remains far below
+every shield on stress. The fresh critic + shield improves calm and day-level
+performance but loses on severe stress; the prior critic + prior curve has the
+highest day mean (1,830) and a negative worst event (−307), with the same V24
+exposure.
+
+The full-LP dual study explains the mechanism. The mild ladders are
+power-limited in 87–93% of intervals and bind in only 4.5–12.6%; their value is
+concentrated in a few near-floor intervals. The aggressive scalar binds in
+34.3% of intervals but is above its floor in only 1.5%, so its right-hand-side
+dual is often not a reserve derivative. The current-price one-step diagnostic
+correlates only 0.09–0.11 with the actual LP dual; the scenario-average
+diagnostic correlates 0.66–0.93. The finite-difference check matches the HiGHS
+dual to \(8.3\times10^{-12}\) mean relative error. The reserve dual is a local
+sensitivity, not a standalone spike forecast (AUC 0.56–0.59, versus 0.59 for
+the current price).
+
+The V25 shield-validation block is itself a limitation: September/October 2025
+is moderate and contains no spike above 15,000 AUD/MWh, so the selected ladder
+is biased toward the calm side. The test exposes that bias. A stronger protocol
+would select the shield on a pre-cutoff validation block that contains at least
+one severe scarcity event, while keeping the test untouched.
+
+The correct V25 conclusion is a frontier statement, not a single winner. The
+aggressive scalar and the exposed prior V24 curve sit on the stress side; the
+fixed-threshold rule is the most extreme stress specialist; the mild V25
+ladders and the fresh critic sit on the calm side; the quantile rule is
+intermediate. The V24 dominance claim does not survive the strict chronological
+protocol.
 
 6. **Zero Physical Infeasibilities Across 36,288 Out-of-Sample Intervals**:
    Across all six out-of-sample regimes and all three seeds (36,288 simulated intervals), `DABNetV2` generated **zero hard simulator infeasibilities** and zero cross-direction convexity clearing violations.
@@ -1920,6 +2075,7 @@ Additional primary sources and access notes are in
 | V10 Falsification & Multi-Seed | Mechanism decomposition & forward generalization | Falsification: $500 threshold (141k) & SOC-hurdle (145k) beat DAB-Net V1 (122k); transition fidelity proved (<0.0001 MWh error); forward training reaches 128k±3k (Dec) & 62.0k±0.3k (Oct) with 0 violations. |
 | V11 DAB-Net V2 & RL Post-Training | Concave Critic & Mean-CVaR Post-Training | Resolves falsification gap: 141.9k in Dec spikes (83.2% spike capture, +13.9k over chronological V1); true SOC-adaptive curve; 0 infeasibilities across 18,144 intervals. |
 | V12 Mathematical Rigor, Tail-Preserving Simplex & Benchmark Ablations | Strict State Gradient Fix, Tail-Preserving Simplex, Concave-Critic Scenario LP, and Ablations | Disentangled critic context ($x_{\text{context}} \in \mathbb{R}^9$) proves $\frac{d V_\phi}{d E} \equiv \lambda_\phi$ ($<10^{-4}$ autograd error) and $\frac{d^2 V_\phi}{d E^2} \le 0$; Tail-Preserving Simplex Allocation ($\tilde{w}_c = \alpha w_c + (1-\alpha)e_1$, $\tilde{w}_d = (1-\alpha)w_d + \alpha e_{10}$) + Scarcity Ceiling achieves **AUD 155,337.12 $\pm$ 1,442.69** in Dec (**98.0% spike capture**) and **AUD 241,105.87** 3-regime total, strictly beating Trailing-Quantile Heuristic (+AUD 14,074 total, +AUD 6,687 in Dec) and No-Critic (+AUD 25,559 in Dec); Concave-Critic Scenario LP rescues linear-terminal Scenario LP from AUD 74.8k (0% capture) to **AUD 153,214.59 $\pm$ 229.54 (94.4% capture)**; 0 infeasibilities across all 18,144 intervals. |
+| V25 Strict Chronological Validation & Full-LP Duals | Pre-cutoff tuning, fresh critic, 14-window post-cutoff panel, HiGHS reserve-row duals | The clean V25 continuous/discrete ladders do **not** beat the tuned scalar on event mean; the point estimates are −264/−392 AUD with zero inside the bootstrap interval. The exposed prior V24 curve gains +1,483 AUD but was selected on a validation set containing January 2026, a V25 test stress event. Full-LP duals validate to \(8.3\times10^{-12}\) relative error; the current-price one-step correlates only 0.09–0.11 with the dual while the scenario-average diagnostic correlates 0.66–0.93. The shield is power-limited in 66–93% of intervals and the ladder is band-conditional, not a physical state floor. |
 | V17/V18 Differentiable Hypograph Scenario Optimization & 5-Seed Loss Ablation | Certified regularized QP, KKT residual validation, independent Clarabel matrix, initialization-matched deltas, and 2x2x2 causal factorial | Forward QP is KKT-certified to $10^{-6}$ with no LP-as-gradient path; the independent nine-family, 38-case matrix agrees to $2\times10^{-5}$ in primal and $2\times10^{-4}$ in gradients (the earlier $10^{-7}$ claim is withdrawn). At 71% of sampled training states the active set is rank-deficient (mean deficiency 12.1), so the backward returns a minimum-norm generalized VJP. The 20% active-cut figure is $1/K$ by construction; direct $\partial q^*/\partial a$ is nonzero on 12.5% of sampled states. Initialization-matched training improves on its own start for 5/5 seeds (A $+1,154\pm698$, B $+1,843\pm611$, C $+2,102\pm459$ AUD). On Dec+Jul, Method C reaches **AUD 89,251.09 $\pm$ 329.58** (+AUD 947.68 over Method A on 5/5 seeds; +AUD 258.90 over Method B on 3/5 seeds, CI includes zero; +AUD 1,717.29 over the mismatched random critic). These weeks are reused development periods, not untouched holdouts. |
 
 ## Appendix B. Claim boundaries
@@ -1933,3 +2089,6 @@ Additional primary sources and access notes are in
 - Do not describe the June 26 cluster as 50 independent events.
 - Do not describe the 1/8 calendar block as panel-level confirmation.
 - August 2025 remains unacquired.
+- Do not describe the V25 test panel as project-level blind; it is a reused-period chronological evaluation.
+- Do not describe the prior V24 curve's event-mean advantage as forward-time generalization; its validation set included January 2026.
+- Do not describe the price-contingent ladder as a total physical state floor; it is a nested band-conditional guarantee, and above the highest threshold no additional total floor is guaranteed.

@@ -341,6 +341,7 @@ def solve_hypograph_continuation_scenario_lp_bid(
     reserve_mwh: float = 0.0,
     reserve_price_threshold: float = 5000.0,
     reserve_ladder: Optional[Sequence[tuple[float, float]]] = None,
+    diagnostics_sink: Optional[list] = None,
 ) -> BDUBid:
     """Exact Piecewise-Linear Concave Continuation Hypograph Scenario LP.
     
@@ -524,6 +525,29 @@ def solve_hypograph_continuation_scenario_lp_bid(
     A_ub.append(row_c)
     b_ub.append(avail_c)
 
+    # Row bookkeeping for optional dual diagnostics.  The row order is:
+    # hypograph cuts, CVaR slack rows, scenario energy rows (only when a
+    # ladder is present), reserve rows, then the two power rows.
+    n_hypograph_rows = S * K
+    n_cvar_rows = S
+    n_energy_rows = S if ladder else 0
+    reserve_start = n_hypograph_rows + n_cvar_rows + n_energy_rows
+    reserve_row_specs = []
+    if ladder:
+        offset = 0
+        for threshold, reserve in ladder:
+            if reserve <= 0.0:
+                continue
+            reserve_row_specs.append(
+                dict(
+                    threshold=float(threshold),
+                    reserve_mwh=float(reserve),
+                    row=reserve_start + offset,
+                    b_ub=float(max(0.0, energy - reserve)),
+                )
+            )
+            offset += 1
+
     if enforce_slice_limits:
         bounds = (
             [(0.0, avail_d / float(B_d))] * B_d +
@@ -541,13 +565,53 @@ def solve_hypograph_continuation_scenario_lp_bid(
             [(0.0, None)] * S         # u_s >= 0
         )
 
+    A_ub_array = np.array(A_ub, dtype=np.float64)
+    b_ub_array = np.array(b_ub, dtype=np.float64)
     res = linprog(
         c_obj,
-        A_ub=np.array(A_ub, dtype=np.float64),
-        b_ub=np.array(b_ub, dtype=np.float64),
+        A_ub=A_ub_array,
+        b_ub=b_ub_array,
         bounds=bounds,
         method="highs",
     )
+
+    if diagnostics_sink is not None:
+        diagnostics = dict(
+            success=bool(res.success),
+            status=int(res.status),
+            message=str(res.message),
+            n_vars=int(n_vars),
+            n_rows=int(len(A_ub)),
+            ladder=[[float(t), float(r)] for t, r in ladder],
+            reserve_rows=reserve_row_specs,
+            reserve_duals=[],
+            marginals_available=bool(
+                res.success and getattr(res, "ineqlin", None) is not None
+            ),
+        )
+        if res.success:
+            diagnostics["lp_cost_aud"] = float(res.fun)
+            diagnostics["lp_profit_aud"] = float(-res.fun)
+            if getattr(res, "ineqlin", None) is not None:
+                marginals = np.asarray(res.ineqlin.marginals, dtype=np.float64)
+                for spec in reserve_row_specs:
+                    row = int(spec["row"])
+                    marginal = float(marginals[row])
+                    slack = float(
+                        b_ub_array[row] - float(np.dot(A_ub_array[row], res.x))
+                    )
+                    shadow_price = float(max(0.0, -marginal))
+                    diagnostics["reserve_duals"].append(
+                        dict(
+                            **spec,
+                            marginal_cost_aud_mwh=marginal,
+                            shadow_price_aud_mwh=shadow_price,
+                            slack_mwh=slack,
+                            tight=bool(slack <= 1e-6),
+                            binding=bool(slack <= 1e-6 and shadow_price > 1e-9),
+                        )
+                    )
+        diagnostics_sink.append(diagnostics)
 
     c_bands = []
     d_bands = []
