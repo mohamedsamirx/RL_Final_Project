@@ -61,7 +61,7 @@ bidding system or a reproduction of the supplied papers.
 
 - [Interactive project website](https://solar-battery-research-samir.starrymacaw7.chatgpt.site) (private, owner sign-in required)
 - [V21 interactive reserve selector](website/reserve_selector.html) (static source; precomputed October 2026 trajectories at 0/2/4/6/8 MWh)
-- [V21 dynamics and Bellman lab](reports/v21_dynamics/README.md) (state/action/transition model, value slices, phase portrait, stylized DP)
+- [V21 dynamics and Bellman lab](reports/v21_dynamics/README.md) · [interactive page](website/dynamics.html) (state/action/transition model, value slices, phase portrait, browser DP)
 - [A1 research poster](output/pdf/solar-storage-poster.pdf)
 - [Website/poster build instructions and checks](website/README.md) · [public-review deployment checklist](website/DEPLOY.md)
 

@@ -34,6 +34,13 @@ OUT = ROOT / "reports/v21_dynamics"
 WEB = ROOT / "website/assets/v21_dynamics"
 CHECKPOINT = ROOT / "reports/v19_stress_dfl/checkpoints/qp_grid6_seed_42.pt"
 CAPACITY = 20.0
+CONTEXT_LABELS = {
+    "oct_stress_2026": "Oct 2026, 1 h before spike",
+    "jun_stress_2025": "Jun 2025, 1 h before spike",
+    "dec_2025": "Dec 2025, calm midday",
+    "jul_2025": "Jul 2025, negative-price trough",
+    "fresh_nov_2026": "Nov 2026, fresh holdout",
+}
 
 
 def style():
@@ -250,13 +257,7 @@ def fig_value_slices():
     critic.load_state_dict(torch.load(CHECKPOINT, map_location="cpu", weights_only=False))
     critic.eval()
     contexts = select_contexts()
-    labels = {
-        "oct_stress_2026": "Oct 2026, 1 h before spike",
-        "jun_stress_2025": "Jun 2025, 1 h before spike",
-        "dec_2025": "Dec 2025, calm midday",
-        "jul_2025": "Jul 2025, negative-price trough",
-        "fresh_nov_2026": "Nov 2026, fresh holdout",
-    }
+    labels = CONTEXT_LABELS
     colors = ["#ae4937", "#b96a19", "#226b91", "#687b80", "#267a62"]
     E = np.linspace(0.0, CAPACITY, 401)
     values = {}
@@ -294,7 +295,7 @@ def dp_lab():
             [0.05, 0.35, 0.60],
         ]
     )
-    E = np.arange(0.0, CAPACITY + 0.25, 0.25)
+    E = np.arange(0.0, CAPACITY + 0.5, 0.5)
     actions = np.array([-1.0, -0.5, 0.0, 0.5, 1.0])
     eta_c = 0.95
     eta_d = 0.95
@@ -373,6 +374,13 @@ def main():
     fig_phase()
     contexts, values, shadow = fig_value_slices()
     E, prices, actions, V, policy, residuals = fig_dp_lab()
+    energy = np.linspace(0.0, CAPACITY, 401)
+    web_payload = {
+        "capacity_mwh": CAPACITY,
+        "E": [round(float(value), 4) for value in energy],
+        "contexts": [],
+        "dp_defaults": {"gamma": 0.95, "wear": 2.0, "high_price": 1000.0},
+    }
     summary = {
         "value_slices": {},
         "dp_lab": {
@@ -383,20 +391,32 @@ def main():
         },
     }
     for regime, (frame, t) in contexts.items():
-        energy = np.linspace(0.0, CAPACITY, 401)
         idx6 = int(np.argmin(np.abs(energy - 6.0)))
+        price = float(frame.RRP.iloc[t - 1] if t > 0 else frame.RRP.iloc[t])
         summary["value_slices"][regime] = {
-            "price_aud_mwh": float(frame.RRP.iloc[t - 1] if t > 0 else frame.RRP.iloc[t]),
+            "price_aud_mwh": price,
             "V_at_0": float(values[regime][0]),
             "V_at_6": float(values[regime][idx6]),
             "V_at_20": float(values[regime][-1]),
             "lambda_at_6": float(shadow[regime][idx6]),
         }
+        web_payload["contexts"].append(
+            {
+                "key": regime,
+                "label": CONTEXT_LABELS[regime],
+                "price_aud_mwh": round(price, 2),
+                "V": [round(float(value), 4) for value in values[regime]],
+                "lambda": [round(float(value), 4) for value in shadow[regime]],
+            }
+        )
     idx6 = int(np.argmin(np.abs(E - 6.0)))
     summary["dp_lab"]["value_at_6"] = [float(V[i, idx6]) for i in range(len(prices))]
     summary["dp_lab"]["policy_at_6"] = [float(actions[policy[i, idx6]]) for i in range(len(prices))]
     (OUT / "v21_dynamics_summary.json").write_text(
         json.dumps(summary, indent=2) + "\n"
+    )
+    (ROOT / "website/dynamics_data.json").write_text(
+        json.dumps(web_payload, separators=(",", ":")) + "\n"
     )
     print(json.dumps(summary, indent=2))
 
