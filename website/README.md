@@ -91,4 +91,10 @@ credential is supplied through hidden stdin and never saved in this repository.
 `reports/presentation/deployment.json` identifies the deployed source version;
 that provider source commit differs from the main GitHub repository commit.
 
+The current deployment is owner-private. The source and static build are ready;
+the final audience change requires the Sites native tools and the owner’s
+credentials. See `website/DEPLOY.md` for the exact build, package and publish
+sequence. A V21 deployment archive can be generated without credentials with
+the Sites packaging helper; only the publish call needs the owner.
+
 See `reports/presentation/README.md` for verification and remaining boundaries.
