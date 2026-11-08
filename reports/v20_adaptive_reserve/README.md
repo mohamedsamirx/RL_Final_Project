@@ -1,5 +1,10 @@
 # V20: corrected stress accounting and adaptive reserve
 
+> **V21 update:** the adaptive-reserve subsection is superseded by the fair
+> one-step selector and the learning-versus-optimization attribution in
+> `reports/v21_attribution/README.md`. The V20 corrected accounting, fixed
+> reserve grid and fixed-vs-adaptive negative result remain valid.
+
 **Predecessor:** V19 at commit `dcfe897`.
 
 ## 1. P0 accounting correction
@@ -8,8 +13,10 @@ V19 divided hybrid plant revenue (solar + battery) by a battery-only oracle.
 V20 reports two separate quantities:
 
 - **battery discharge capture** against the battery-only oracle;
-- **hybrid incremental spike revenue** against the passive-solar baseline,
-  with a hybrid oracle replayed through the same `execute_joint` physics.
+- **hybrid incremental spike revenue** against the passive-solar baseline.
+  V21 replaces the earlier battery-schedule replay oracle with a true joint
+  battery + solar + connection perfect-foresight LP; the V20
+  spike-incremental values are unchanged.
 
 | Model | Oct battery capture | Oct hybrid capture | June battery capture | June hybrid capture | Infeasible intervals |
 |---|---:|---:|---:|---:|---:|
@@ -48,33 +55,33 @@ infeasible intervals.
 
 All rows use the frozen six-band `qp_grid6` critic. Only the reserve changes.
 
-| Policy | Oct inc | Oct capture | June inc | June capture | Dec | Jul | Nov fresh | Stress gain | Calm revenue | Calm cost vs R=0 | Five-window mean | Worst window |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Fixed 0 | 22,235.0 | 29.4% | 16,222.7 | 2.6% | 31,428.1 | 9,687.5 | 2,302.9 | 38,457.7 | 43,418.5 | 0.0 | 16,375.3 | 2,302.9 |
-| Fixed 2 | 44,776.1 | 69.8% | 49,568.6 | 21.3% | 30,883.3 | 9,549.7 | 2,230.8 | 94,344.7 | 42,663.9 | 754.6 | 27,401.7 | 2,230.8 |
-| Fixed 4 | 58,269.6 | 94.5% | 71,615.0 | 33.6% | 29,110.0 | 9,201.7 | 1,991.7 | 129,884.6 | 40,303.4 | 3,115.1 | 34,037.6 | 1,991.7 |
-| Fixed 6 | 60,945.9 | 100.0% | 90,378.8 | 43.8% | 27,522.9 | 8,687.7 | 1,700.6 | 151,324.8 | 37,911.3 | 5,507.3 | 37,847.2 | 1,700.6 |
-| Fixed 8 | 60,120.2 | 100.0% | 107,125.4 | 53.5% | 26,362.8 | 7,606.4 | 1,340.1 | 167,245.6 | 35,309.4 | 8,109.2 | 40,511.0 | 1,340.1 |
+| Policy | Oct inc | Oct capture | June inc | June capture | Dec | Jul | Nov fresh | Stress total | Uplift vs R=0 | Calm revenue | Calm cost vs R=0 | Five-window mean | Worst window |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fixed 0 | 22,235.0 | 29.4% | 16,222.7 | 2.6% | 31,428.1 | 9,687.5 | 2,302.9 | 38,457.7 | 0.0 | 43,418.5 | 0.0 | 16,375.3 | 2,302.9 |
+| Fixed 2 | 44,776.1 | 69.8% | 49,568.6 | 21.3% | 30,883.3 | 9,549.7 | 2,230.8 | 94,344.7 | 55,887.0 | 42,663.9 | 754.6 | 27,401.7 | 2,230.8 |
+| Fixed 4 | 58,269.6 | 94.5% | 71,615.0 | 33.6% | 29,110.0 | 9,201.7 | 1,991.7 | 129,884.6 | 91,426.9 | 40,303.4 | 3,115.1 | 34,037.6 | 1,991.7 |
+| Fixed 6 | 60,945.9 | 100.0% | 90,378.8 | 43.8% | 27,522.9 | 8,687.7 | 1,700.6 | 151,324.8 | 112,867.0 | 37,911.3 | 5,507.3 | 37,847.2 | 1,700.6 |
+| Fixed 8 | 60,120.2 | 100.0% | 107,125.4 | 53.5% | 26,362.8 | 7,606.4 | 1,340.1 | 167,245.6 | 128,787.9 | 35,309.4 | 8,109.2 | 40,511.0 | 1,340.1 |
 
 ![Fixed reserve grid](fig_v20_fixed_grid.png)
 
-The fixed grid traces an efficient frontier: stress gain rises monotonically
+The fixed grid traces an efficient frontier: stress total rises monotonically
 with the reserve, from 38,458 AUD at R=0 to 167,246 AUD at R=8, while the calm
-revenue sacrificed rises from 0 to 8,109 AUD. R=6 is the lower-cost compromise
-(151,325 AUD stress gain for 5,507 AUD calm cost); R=8 has the highest
-five-window mean (40,511 AUD) and the highest stress gain, at the largest calm
-cost.
+revenue sacrificed rises from 0 to 8,109 AUD. R=6 earns **151,325 AUD total
+across the two stress windows**, an **uplift of 112,867 AUD over R=0**, for a
+5,507 AUD calm cost. R=8 has the highest five-window mean (40,511 AUD) and the
+highest stress total (167,246 AUD), with a 128,788 AUD uplift over R=0.
 
 ## 3. Causal adaptive reserve
 
-| Policy | Oct inc | Oct capture | June inc | June capture | Stress gain | Calm revenue | Calm cost vs R=0 | Five-window mean | Worst window | Stress gain vs fixed 4 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| SOC-scaled | 60,945.9 | 100.0% | 90,378.8 | 43.8% | 151,324.8 | 37,911.3 | 5,507.3 | 37,847.2 | 1,700.6 | 21,440.1 |
-| Risk score | 58,274.6 | 94.4% | 73,985.8 | 35.6% | 132,260.5 | 39,902.1 | 3,516.5 | 34,432.5 | 2,095.3 | 2,375.8 |
-| Volatility | 47,859.8 | 75.0% | 71,221.4 | 33.6% | 119,081.1 | 42,366.4 | 1,052.1 | 32,289.5 | 2,302.9 | -10,803.5 |
-| Evening | 22,393.3 | 29.4% | 34,189.6 | 14.2% | 56,582.9 | 42,076.2 | 1,342.3 | 19,731.8 | 2,277.6 | -73,301.7 |
-| MLP selector | 29,630.9 | 42.9% | 22,032.3 | 5.9% | 51,663.2 | 43,577.0 | -158.5 | 19,048.0 | 2,278.4 | -78,221.4 |
-| Spike Guard | 22,283.7 | 29.4% | 16,222.7 | 2.6% | 38,506.5 | 42,890.7 | 527.9 | 16,279.4 | 2,302.9 | -91,378.1 |
+| Policy | Oct inc | Oct capture | June inc | June capture | Stress total | Uplift vs R=0 | Calm revenue | Calm cost vs R=0 | Five-window mean | Worst window | Stress uplift vs fixed 4 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| SOC-scaled | 60,945.9 | 100.0% | 90,378.8 | 43.8% | 151,324.8 | 112,867.0 | 37,911.3 | 5,507.3 | 37,847.2 | 1,700.6 | 21,440.1 |
+| Risk score | 58,274.6 | 94.4% | 73,985.8 | 35.6% | 132,260.5 | 93,802.7 | 39,902.1 | 3,516.5 | 34,432.5 | 2,095.3 | 2,375.8 |
+| Volatility | 47,859.8 | 75.0% | 71,221.4 | 33.6% | 119,081.1 | 80,623.4 | 42,366.4 | 1,052.1 | 32,289.5 | 2,302.9 | -10,803.5 |
+| Evening | 22,393.3 | 29.4% | 34,189.6 | 14.2% | 56,582.9 | 18,125.2 | 42,076.2 | 1,342.3 | 19,731.8 | 2,277.6 | -73,301.7 |
+| MLP selector | 29,630.9 | 42.9% | 22,032.3 | 5.9% | 51,663.2 | 13,205.5 | 43,577.0 | -158.5 | 19,048.0 | 2,278.4 | -78,221.4 |
+| Spike Guard | 22,283.7 | 29.4% | 16,222.7 | 2.6% | 38,506.5 | 48.8 | 42,890.7 | 527.9 | 16,279.4 | 2,302.9 | -91,378.1 |
 
 ![Adaptive trade-off](fig_v20_adaptive_scatter.png)
 

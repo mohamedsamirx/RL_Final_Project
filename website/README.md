@@ -1,14 +1,17 @@
 # Interactive research presentation
 
-The site presents the preserved locked December/March evaluation. It is a static
-website: no controller fitting, policy recomputation, accounts, database or market
-submission occurs in its interface. Browser controls select actual saved runs.
+The site presents the preserved locked December/March evaluation and the V21
+reserve selector. It is a static website: no controller fitting, policy
+recomputation, accounts, database or market submission occurs in its interface.
+Browser controls select actual saved runs.
 
 Production: https://solar-battery-research-samir.starrymacaw7.chatgpt.site
 
 The Site is **private by default** and requires the owner's sign-in. A course
 reviewer cannot be assumed to have access. Public course sharing remains a
-separate audience choice. The repository's visibility is unchanged.
+separate audience choice. The repository's visibility is unchanged. The V21
+reserve selector is included in the source and the generated `dist/`; pushing
+it to the production Site requires the owner's Sites credentials.
 
 ## Rebuild and preview
 
@@ -16,6 +19,7 @@ From the repository root, with the existing Python environment:
 
 ```bash
 python -m pip install -r website/requirements.txt
+python scripts/build_reserve_selector_data.py
 python scripts/build_poster.py
 python scripts/build_presentation.py
 python scripts/verify_presentation.py
@@ -47,6 +51,27 @@ CSVs and independent scientific audits remain authoritative.
   readouts and result tables remain available. Animation is user initiated.
 - C's initialization equals A and is disclosed as an alias. No extra independent
   run or trained-SPO+ gain is invented. Stress activation is explicitly synthetic.
+
+## V21 reserve selector
+
+`reserve_selector.html` is a separate static page linked from the main navigation.
+It loads `reserve_data.json`: 10,080 precomputed rows covering five reserve levels
+(0, 2, 4, 6 and 8 MWh) across the 2,016 five-minute intervals of the October 2026
+stress window. The five buttons switch the saved trajectory; the page draws price,
+stored energy and battery discharge, and reports October uplift, spike capture,
+June uplift, calm cost, five-window mean, worst window, pre-spike SOC and missed
+spike intervals.
+
+The October trajectories are generated from
+`reports/v19_stress_dfl/checkpoints/qp_grid6_seed_42.pt`. June, calm and
+five-window context uses the V20 fixed-reserve summary. The page does not run a
+policy, solve a bid or claim that the conditional guarantee creates spike revenue.
+Regenerate the data with `python scripts/build_reserve_selector_data.py`; the
+presentation build copies both the page and JSON into `dist/`.
+
+The guarantee text and the V21 attribution findings are in
+`reports/v21_attribution/README.md` and `docs/v21_reserve_guarantee.md` in the
+repository.
 
 ## Poster
 

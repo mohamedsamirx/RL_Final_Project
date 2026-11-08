@@ -50,9 +50,7 @@ def _worker(job):
         torch.load(job["path"], map_location=device, weights_only=False)
     )
     critic.eval()
-    policy = MLPReserve(
-        checkpoint=str(ROOT / "reports/v20_adaptive_reserve/selector_mlp.pt")
-    )
+    policy = MLPReserve(checkpoint=job["checkpoint"])
     entry = REGIMES[job["window"]]
     if job["window"] in STRESS_WINDOWS:
         result = evaluate_stress_regime(
@@ -90,13 +88,27 @@ def _worker(job):
     return result
 
 
-def main(workers: int = 3) -> None:
+def main(
+    workers: int = 3,
+    checkpoint: str = "reports/v20_adaptive_reserve/selector_mlp.pt",
+    prefix: str = "v20_mlp",
+) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    checkpoint_path = ROOT / checkpoint
+    if not checkpoint_path.exists():
+        raise FileNotFoundError(checkpoint_path)
     jobs = []
     for seed in SEEDS:
         path = ROOT / f"reports/v19_stress_dfl/checkpoints/qp_grid6_seed_{seed}.pt"
         for window in WINDOWS:
-            jobs.append(dict(seed=seed, path=str(path), window=window))
+            jobs.append(
+                dict(
+                    seed=seed,
+                    path=str(path),
+                    window=window,
+                    checkpoint=str(checkpoint_path),
+                )
+            )
     rows = []
     with ProcessPoolExecutor(max_workers=workers) as pool:
         for index, result in enumerate(pool.map(_worker, jobs), 1):
@@ -104,7 +116,7 @@ def main(workers: int = 3) -> None:
             if index % 5 == 0 or index == len(jobs):
                 print(f"evaluated {index}/{len(jobs)}", flush=True)
     frame = pd.DataFrame(rows)
-    frame.to_csv(OUT / "v20_mlp_results.csv", index=False)
+    frame.to_csv(OUT / f"{prefix}_results.csv", index=False)
 
     per_window = (
         frame.groupby("window")
@@ -121,7 +133,7 @@ def main(workers: int = 3) -> None:
         )
         .reset_index()
     )
-    per_window.to_csv(OUT / "v20_mlp_per_window.csv", index=False)
+    per_window.to_csv(OUT / f"{prefix}_per_window.csv", index=False)
     pivot = per_window.set_index("window")["mean_incremental_aud"]
     summary = dict(
         policy="mlp",
@@ -138,7 +150,7 @@ def main(workers: int = 3) -> None:
         per_window=per_window.to_dict("records"),
         total_infeasible=int(frame.infeasible_intervals.sum()),
     )
-    (OUT / "v20_mlp_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    (OUT / f"{prefix}_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary, indent=2))
 
 
@@ -147,5 +159,9 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--workers", type=int, default=3)
+    parser.add_argument(
+        "--checkpoint", default="reports/v20_adaptive_reserve/selector_mlp.pt"
+    )
+    parser.add_argument("--prefix", default="v20_mlp")
     args = parser.parse_args()
-    main(workers=args.workers)
+    main(workers=args.workers, checkpoint=args.checkpoint, prefix=args.prefix)

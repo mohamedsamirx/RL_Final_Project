@@ -1,0 +1,947 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "windows": [
+    "oct_stress_2026",
+    "jun_stress_2025",
+    "dec_2025",
+    "jul_2025",
+    "fresh_nov_2026"
+  ],
+  "controllers": [
+    "fixed_threshold_R0",
+    "fixed_threshold_R6",
+    "heuristic_value_R0",
+    "heuristic_value_R6",
+    "learned_critic_R0",
+    "learned_critic_R6"
+  ],
+  "summary": [
+    {
+      "controller": "fixed_threshold_R0",
+      "stress_gain_oct_jun": 115005.00887685773,
+      "calm_total_dec_jul_nov": 27070.954069898537,
+      "five_window_mean": 28415.192589351256,
+      "worst_window": 646.3851683649245,
+      "oct_incremental": 66110.07793389395,
+      "jun_incremental": 48894.93094296378,
+      "oct_battery_capture": 1.0,
+      "jun_battery_capture": 0.11980524582022703
+    },
+    {
+      "controller": "fixed_threshold_R6",
+      "stress_gain_oct_jun": 171537.14733110773,
+      "calm_total_dec_jul_nov": 27075.567212947397,
+      "five_window_mean": 39722.542908811025,
+      "worst_window": 646.3851683649245,
+      "oct_incremental": 64191.59227753378,
+      "jun_incremental": 107345.55505357395,
+      "oct_battery_capture": 1.0,
+      "jun_battery_capture": 0.43784463541333557
+    },
+    {
+      "controller": "heuristic_value_R0",
+      "stress_gain_oct_jun": 25727.4563751481,
+      "calm_total_dec_jul_nov": 44571.14629046812,
+      "five_window_mean": 14059.720533123244,
+      "worst_window": 2516.9468680492264,
+      "oct_incremental": 19292.47040180756,
+      "jun_incremental": 6434.985973340539,
+      "oct_battery_capture": 0.232402708997352,
+      "jun_battery_capture": 0.0
+    },
+    {
+      "controller": "heuristic_value_R6",
+      "stress_gain_oct_jun": 147629.64351833213,
+      "calm_total_dec_jul_nov": 37816.31111015817,
+      "five_window_mean": 37089.19092569806,
+      "worst_window": 1636.5373348127468,
+      "oct_incremental": 60326.6629201966,
+      "jun_incremental": 87302.98059813553,
+      "oct_battery_capture": 1.0,
+      "jun_battery_capture": 0.43784463541333557
+    },
+    {
+      "controller": "learned_critic_R0",
+      "stress_gain_oct_jun": 38457.720794365654,
+      "calm_total_dec_jul_nov": 43418.53717232867,
+      "five_window_mean": 16375.251593338864,
+      "worst_window": 2302.9079622133777,
+      "oct_incremental": 22234.972506261627,
+      "jun_incremental": 16222.748288104029,
+      "oct_battery_capture": 0.2938686601541659,
+      "jun_battery_capture": 0.025866832945832714
+    },
+    {
+      "controller": "learned_critic_R6",
+      "stress_gain_oct_jun": 151324.75823083505,
+      "calm_total_dec_jul_nov": 37911.26880893995,
+      "five_window_mean": 37847.205407955,
+      "worst_window": 1700.6374960611324,
+      "oct_incremental": 60945.94609102751,
+      "jun_incremental": 90378.81213980755,
+      "oct_battery_capture": 1.0,
+      "jun_battery_capture": 0.43784463541333557
+    }
+  ],
+  "per_window": [
+    {
+      "controller": "fixed_threshold_R0",
+      "window": "dec_2025",
+      "mean_incremental_aud": 25475.6576464627,
+      "std_incremental_aud": NaN,
+      "mean_battery_capture": NaN,
+      "mean_hybrid_incremental": NaN,
+      "mean_soc_before_spike": NaN,
+      "mean_missed_spikes": NaN,
+      "mean_cycles": 1.275101830345053,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "fixed_threshold_R0",
+      "window": "fresh_nov_2026",
+      "mean_incremental_aud": 646.3851683649245,
+      "std_incremental_aud": NaN,
+      "mean_battery_capture": NaN,
+      "mean_hybrid_incremental": NaN,
+      "mean_soc_before_spike": NaN,
+      "mean_missed_spikes": NaN,
+      "mean_cycles": 0.2635240544756929,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "fixed_threshold_R0",
+      "window": "jul_2025",
+      "mean_incremental_aud": 948.9112550709087,
+      "std_incremental_aud": NaN,
+      "mean_battery_capture": NaN,
+      "mean_hybrid_incremental": NaN,
+      "mean_soc_before_spike": NaN,
+      "mean_missed_spikes": NaN,
+      "mean_cycles": 0.2855148756902442,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "fixed_threshold_R0",
+      "window": "jun_stress_2025",
+      "mean_incremental_aud": 48894.93094296378,
+      "std_incremental_aud": NaN,
+      "mean_battery_capture": 0.11980524582022703,
+      "mean_hybrid_incremental": 23352.409979166663,
+      "mean_soc_before_spike": 14.611602243819473,
+      "mean_missed_spikes": 36.0,
+      "mean_cycles": 1.3663343200666662,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "fixed_threshold_R0",
+      "window": "oct_stress_2026",
+      "mean_incremental_aud": 66110.07793389395,
+      "std_incremental_aud": NaN,
+      "mean_battery_capture": 1.0,
+      "mean_hybrid_incremental": 58437.45586491013,
+      "mean_soc_before_spike": 9.121559001278971,
+      "mean_missed_spikes": 0.0,
+      "mean_cycles": 1.0017539090503085,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "fixed_threshold_R6",
+      "window": "dec_2025",
+      "mean_incremental_aud": 25480.27078951156,
+      "std_incremental_aud": NaN,
+      "mean_battery_capture": NaN,
+      "mean_hybrid_incremental": NaN,
+      "mean_soc_before_spike": NaN,
+      "mean_missed_spikes": NaN,
+      "mean_cycles": 1.2635689727228805,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "fixed_threshold_R6",
+      "window": "fresh_nov_2026",
+      "mean_incremental_aud": 646.3851683649245,
+      "std_incremental_aud": NaN,
+      "mean_battery_capture": NaN,
+      "mean_hybrid_incremental": NaN,
+      "mean_soc_before_spike": NaN,
+      "mean_missed_spikes": NaN,
+      "mean_cycles": 0.2635240544756929,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "fixed_threshold_R6",
+      "window": "jul_2025",
+      "mean_incremental_aud": 948.9112550709087,
+      "std_incremental_aud": NaN,
+      "mean_battery_capture": NaN,
+      "mean_hybrid_incremental": NaN,
+      "mean_soc_before_spike": NaN,
+      "mean_missed_spikes": NaN,
+      "mean_cycles": 0.2855148756902442,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "fixed_threshold_R6",
+      "window": "jun_stress_2025",
+      "mean_incremental_aud": 107345.55505357395,
+      "std_incremental_aud": NaN,
+      "mean_battery_capture": 0.43784463541333557,
+      "mean_hybrid_incremental": 85344.57204564827,
+      "mean_soc_before_spike": 14.611602243819473,
+      "mean_missed_spikes": 22.0,
+      "mean_cycles": 1.3569593852499995,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "fixed_threshold_R6",
+      "window": "oct_stress_2026",
+      "mean_incremental_aud": 64191.59227753378,
+      "std_incremental_aud": NaN,
+      "mean_battery_capture": 1.0,
+      "mean_hybrid_incremental": 58437.45586491013,
+      "mean_soc_before_spike": 9.952833333333334,
+      "mean_missed_spikes": 0.0,
+      "mean_cycles": 0.8178304974805212,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "heuristic_value_R0",
+      "window": "dec_2025",
+      "mean_incremental_aud": 31680.507490004813,
+      "std_incremental_aud": NaN,
+      "mean_battery_capture": NaN,
+      "mean_hybrid_incremental": NaN,
+      "mean_soc_before_spike": NaN,
+      "mean_missed_spikes": NaN,
+      "mean_cycles": 6.950583304232078,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "heuristic_value_R0",
+      "window": "fresh_nov_2026",
+      "mean_incremental_aud": 2516.9468680492264,
+      "std_incremental_aud": NaN,
+      "mean_battery_capture": NaN,
+      "mean_hybrid_incremental": NaN,
+      "mean_soc_before_spike": NaN,
+      "mean_missed_spikes": NaN,
+      "mean_cycles": 2.111524143246722,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "heuristic_value_R0",
+      "window": "jul_2025",
+      "mean_incremental_aud": 10373.691932414076,
+      "std_incremental_aud": NaN,
+      "mean_battery_capture": NaN,
+      "mean_hybrid_incremental": NaN,
+      "mean_soc_before_spike": NaN,
+      "mean_missed_spikes": NaN,
+      "mean_cycles": 5.236636408672771,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "heuristic_value_R0",
+      "window": "jun_stress_2025",
+      "mean_incremental_aud": 6434.985973340539,
+      "std_incremental_aud": NaN,
+      "mean_battery_capture": 0.0,
+      "mean_hybrid_incremental": 0.0,
+      "mean_soc_before_spike": 0.0,
+      "mean_missed_spikes": 42.0,
+      "mean_cycles": 3.0861993411940225,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "heuristic_value_R0",
+      "window": "oct_stress_2026",
+      "mean_incremental_aud": 19292.47040180756,
+      "std_incremental_aud": NaN,
+      "mean_battery_capture": 0.232402708997352,
+      "mean_hybrid_incremental": 14481.804059607848,
+      "mean_soc_before_spike": 0.0,
+      "mean_missed_spikes": 10.0,
+      "mean_cycles": 2.2083465816347188,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "heuristic_value_R6",
+      "window": "dec_2025",
+      "mean_incremental_aud": 27849.133508211336,
+      "std_incremental_aud": NaN,
+      "mean_battery_capture": NaN,
+      "mean_hybrid_incremental": NaN,
+      "mean_soc_before_spike": NaN,
+      "mean_missed_spikes": NaN,
+      "mean_cycles": 5.703706671474153,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "heuristic_value_R6",
+      "window": "fresh_nov_2026",
+      "mean_incremental_aud": 1636.5373348127468,
+      "std_incremental_aud": NaN,
+      "mean_battery_capture": NaN,
+      "mean_hybrid_incremental": NaN,
+      "mean_soc_before_spike": NaN,
+      "mean_missed_spikes": NaN,
+      "mean_cycles": 1.780297093928623,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "heuristic_value_R6",
+      "window": "jul_2025",
+      "mean_incremental_aud": 8330.640267134084,
+      "std_incremental_aud": NaN,
+      "mean_battery_capture": NaN,
+      "mean_hybrid_incremental": NaN,
+      "mean_soc_before_spike": NaN,
+      "mean_missed_spikes": NaN,
+      "mean_cycles": 4.37271145488696,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "heuristic_value_R6",
+      "window": "jun_stress_2025",
+      "mean_incremental_aud": 87302.98059813553,
+      "std_incremental_aud": NaN,
+      "mean_battery_capture": 0.43784463541333557,
+      "mean_hybrid_incremental": 85344.57204564827,
+      "mean_soc_before_spike": 6.0,
+      "mean_missed_spikes": 22.0,
+      "mean_cycles": 2.556978026768717,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "heuristic_value_R6",
+      "window": "oct_stress_2026",
+      "mean_incremental_aud": 60326.6629201966,
+      "std_incremental_aud": NaN,
+      "mean_battery_capture": 1.0,
+      "mean_hybrid_incremental": 58437.45586491013,
+      "mean_soc_before_spike": 6.0,
+      "mean_missed_spikes": 0.0,
+      "mean_cycles": 1.639788827709841,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "learned_critic_R0",
+      "window": "dec_2025",
+      "mean_incremental_aud": 31428.094492440945,
+      "std_incremental_aud": 657.0446268874681,
+      "mean_battery_capture": NaN,
+      "mean_hybrid_incremental": NaN,
+      "mean_soc_before_spike": NaN,
+      "mean_missed_spikes": NaN,
+      "mean_cycles": 6.642656542335454,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "learned_critic_R0",
+      "window": "fresh_nov_2026",
+      "mean_incremental_aud": 2302.9079622133777,
+      "std_incremental_aud": 383.72853345180226,
+      "mean_battery_capture": NaN,
+      "mean_hybrid_incremental": NaN,
+      "mean_soc_before_spike": NaN,
+      "mean_missed_spikes": NaN,
+      "mean_cycles": 1.9551165401598989,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "learned_critic_R0",
+      "window": "jul_2025",
+      "mean_incremental_aud": 9687.534717674349,
+      "std_incremental_aud": 366.239117795271,
+      "mean_battery_capture": NaN,
+      "mean_hybrid_incremental": NaN,
+      "mean_soc_before_spike": NaN,
+      "mean_missed_spikes": NaN,
+      "mean_cycles": 4.895313947211736,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "learned_critic_R0",
+      "window": "jun_stress_2025",
+      "mean_incremental_aud": 16222.748288104029,
+      "std_incremental_aud": 11692.502540934312,
+      "mean_battery_capture": 0.025866832945832714,
+      "mean_hybrid_incremental": 5041.95691664544,
+      "mean_soc_before_spike": 0.8282368686552763,
+      "mean_missed_spikes": 40.4,
+      "mean_cycles": 3.3343744798918067,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "learned_critic_R0",
+      "window": "oct_stress_2026",
+      "mean_incremental_aud": 22234.972506261627,
+      "std_incremental_aud": 8158.96093990619,
+      "mean_battery_capture": 0.2938686601541659,
+      "mean_hybrid_incremental": 17168.153798911015,
+      "mean_soc_before_spike": 0.0,
+      "mean_missed_spikes": 8.6,
+      "mean_cycles": 2.2202215425247185,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "learned_critic_R6",
+      "window": "dec_2025",
+      "mean_incremental_aud": 27522.910515784904,
+      "std_incremental_aud": 155.97785582562653,
+      "mean_battery_capture": NaN,
+      "mean_hybrid_incremental": NaN,
+      "mean_soc_before_spike": NaN,
+      "mean_missed_spikes": NaN,
+      "mean_cycles": 5.646151263735463,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "learned_critic_R6",
+      "window": "fresh_nov_2026",
+      "mean_incremental_aud": 1700.6374960611324,
+      "std_incremental_aud": 120.19776751947147,
+      "mean_battery_capture": NaN,
+      "mean_hybrid_incremental": NaN,
+      "mean_soc_before_spike": NaN,
+      "mean_missed_spikes": NaN,
+      "mean_cycles": 1.7861556676682953,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "learned_critic_R6",
+      "window": "jul_2025",
+      "mean_incremental_aud": 8687.72079709391,
+      "std_incremental_aud": 78.46925374704959,
+      "mean_battery_capture": NaN,
+      "mean_hybrid_incremental": NaN,
+      "mean_soc_before_spike": NaN,
+      "mean_missed_spikes": NaN,
+      "mean_cycles": 4.696363466056334,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "learned_critic_R6",
+      "window": "jun_stress_2025",
+      "mean_incremental_aud": 90378.81213980755,
+      "std_incremental_aud": 2875.8084672455884,
+      "mean_battery_capture": 0.43784463541333557,
+      "mean_hybrid_incremental": 85344.57204564827,
+      "mean_soc_before_spike": 6.087802874169016,
+      "mean_missed_spikes": 22.0,
+      "mean_cycles": 2.9539781988342257,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "learned_critic_R6",
+      "window": "oct_stress_2026",
+      "mean_incremental_aud": 60945.94609102751,
+      "std_incremental_aud": 456.7612426298222,
+      "mean_battery_capture": 1.0,
+      "mean_hybrid_incremental": 58437.45586491013,
+      "mean_soc_before_spike": 6.0,
+      "mean_missed_spikes": 0.0,
+      "mean_cycles": 1.8104194572300507,
+      "total_infeasible": 0
+    }
+  ],
+  "contrasts": [
+    {
+      "controller_a": "fixed_threshold_R6",
+      "controller_b": "fixed_threshold_R0",
+      "window": "oct_stress_2026",
+      "metric": "incremental_battery_aud",
+      "mean": -1918.4856563601643,
+      "std": 0.0,
+      "ci95_low": -1918.4856563601643,
+      "ci95_high": -1918.4856563601643,
+      "positive_seeds": 0,
+      "per_seed": [
+        -1918.4856563601643
+      ]
+    },
+    {
+      "controller_a": "fixed_threshold_R6",
+      "controller_b": "fixed_threshold_R0",
+      "window": "jun_stress_2025",
+      "metric": "incremental_battery_aud",
+      "mean": 58450.624110610166,
+      "std": 0.0,
+      "ci95_low": 58450.624110610166,
+      "ci95_high": 58450.624110610166,
+      "positive_seeds": 1,
+      "per_seed": [
+        58450.624110610166
+      ]
+    },
+    {
+      "controller_a": "fixed_threshold_R6",
+      "controller_b": "fixed_threshold_R0",
+      "window": "dec_2025",
+      "metric": "incremental_battery_aud",
+      "mean": 4.6131430488603655,
+      "std": 0.0,
+      "ci95_low": 4.6131430488603655,
+      "ci95_high": 4.6131430488603655,
+      "positive_seeds": 1,
+      "per_seed": [
+        4.6131430488603655
+      ]
+    },
+    {
+      "controller_a": "fixed_threshold_R6",
+      "controller_b": "fixed_threshold_R0",
+      "window": "jul_2025",
+      "metric": "incremental_battery_aud",
+      "mean": 0.0,
+      "std": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0,
+      "positive_seeds": 0,
+      "per_seed": [
+        0.0
+      ]
+    },
+    {
+      "controller_a": "fixed_threshold_R6",
+      "controller_b": "fixed_threshold_R0",
+      "window": "fresh_nov_2026",
+      "metric": "incremental_battery_aud",
+      "mean": 0.0,
+      "std": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0,
+      "positive_seeds": 0,
+      "per_seed": [
+        0.0
+      ]
+    },
+    {
+      "controller_a": "heuristic_value_R6",
+      "controller_b": "heuristic_value_R0",
+      "window": "oct_stress_2026",
+      "metric": "incremental_battery_aud",
+      "mean": 41034.19251838904,
+      "std": 0.0,
+      "ci95_low": 41034.19251838904,
+      "ci95_high": 41034.19251838904,
+      "positive_seeds": 1,
+      "per_seed": [
+        41034.19251838904
+      ]
+    },
+    {
+      "controller_a": "heuristic_value_R6",
+      "controller_b": "heuristic_value_R0",
+      "window": "jun_stress_2025",
+      "metric": "incremental_battery_aud",
+      "mean": 80867.99462479498,
+      "std": 0.0,
+      "ci95_low": 80867.99462479498,
+      "ci95_high": 80867.99462479498,
+      "positive_seeds": 1,
+      "per_seed": [
+        80867.99462479498
+      ]
+    },
+    {
+      "controller_a": "heuristic_value_R6",
+      "controller_b": "heuristic_value_R0",
+      "window": "dec_2025",
+      "metric": "incremental_battery_aud",
+      "mean": -3831.3739817934766,
+      "std": 0.0,
+      "ci95_low": -3831.3739817934766,
+      "ci95_high": -3831.3739817934766,
+      "positive_seeds": 0,
+      "per_seed": [
+        -3831.3739817934766
+      ]
+    },
+    {
+      "controller_a": "heuristic_value_R6",
+      "controller_b": "heuristic_value_R0",
+      "window": "jul_2025",
+      "metric": "incremental_battery_aud",
+      "mean": -2043.0516652799924,
+      "std": 0.0,
+      "ci95_low": -2043.0516652799924,
+      "ci95_high": -2043.0516652799924,
+      "positive_seeds": 0,
+      "per_seed": [
+        -2043.0516652799924
+      ]
+    },
+    {
+      "controller_a": "heuristic_value_R6",
+      "controller_b": "heuristic_value_R0",
+      "window": "fresh_nov_2026",
+      "metric": "incremental_battery_aud",
+      "mean": -880.4095332364795,
+      "std": 0.0,
+      "ci95_low": -880.4095332364795,
+      "ci95_high": -880.4095332364795,
+      "positive_seeds": 0,
+      "per_seed": [
+        -880.4095332364795
+      ]
+    },
+    {
+      "controller_a": "learned_critic_R6",
+      "controller_b": "learned_critic_R0",
+      "window": "oct_stress_2026",
+      "metric": "incremental_battery_aud",
+      "mean": 38710.973584765874,
+      "std": 7715.3255899057185,
+      "ci95_low": 29131.131565359705,
+      "ci95_high": 48290.81560417204,
+      "positive_seeds": 5,
+      "per_seed": [
+        45030.28232312763,
+        26983.905689470354,
+        39325.51397850228,
+        46046.31147327516,
+        36168.854459453985
+      ]
+    },
+    {
+      "controller_a": "learned_critic_R6",
+      "controller_b": "learned_critic_R0",
+      "window": "jun_stress_2025",
+      "metric": "incremental_battery_aud",
+      "mean": 74156.06385170351,
+      "std": 9729.658329716156,
+      "ci95_low": 62075.09738887157,
+      "ci95_high": 86237.03031453546,
+      "positive_seeds": 5,
+      "per_seed": [
+        78582.05451657285,
+        56830.4848673738,
+        79912.13366720352,
+        77372.39637763481,
+        78083.24982973258
+      ]
+    },
+    {
+      "controller_a": "learned_critic_R6",
+      "controller_b": "learned_critic_R0",
+      "window": "dec_2025",
+      "metric": "incremental_battery_aud",
+      "mean": -3905.1839766560456,
+      "std": 638.9569437108632,
+      "ci95_low": -4698.553810064135,
+      "ci95_high": -3111.814143247956,
+      "positive_seeds": 0,
+      "per_seed": [
+        -3246.527287182733,
+        -3429.8217487602233,
+        -4366.931357214904,
+        -3724.5601934747174,
+        -4758.079296647651
+      ]
+    },
+    {
+      "controller_a": "learned_critic_R6",
+      "controller_b": "learned_critic_R0",
+      "window": "jul_2025",
+      "metric": "incremental_battery_aud",
+      "mean": -999.8139205804371,
+      "std": 312.0963126460269,
+      "ci95_low": -1387.3326759651554,
+      "ci95_high": -612.2951651957186,
+      "positive_seeds": 0,
+      "per_seed": [
+        -1188.0024772101315,
+        -475.82636088802246,
+        -963.5700257510871,
+        -1118.3188565024684,
+        -1253.3518825504761
+      ]
+    },
+    {
+      "controller_a": "learned_critic_R6",
+      "controller_b": "learned_critic_R0",
+      "window": "fresh_nov_2026",
+      "metric": "incremental_battery_aud",
+      "mean": -602.2704661522454,
+      "std": 342.39613009567665,
+      "ci95_low": -1027.4114140163401,
+      "ci95_high": -177.12951828815056,
+      "positive_seeds": 0,
+      "per_seed": [
+        -326.1062422841733,
+        -244.23924556861675,
+        -636.017352247798,
+        -1106.3075494221994,
+        -698.6819412384393
+      ]
+    },
+    {
+      "controller_a": "heuristic_value_R6",
+      "controller_b": "fixed_threshold_R6",
+      "window": "oct_stress_2026",
+      "metric": "incremental_battery_aud",
+      "mean": -3864.9293573371833,
+      "std": 0.0,
+      "ci95_low": -3864.9293573371833,
+      "ci95_high": -3864.9293573371833,
+      "positive_seeds": 0,
+      "per_seed": [
+        -3864.9293573371833
+      ]
+    },
+    {
+      "controller_a": "heuristic_value_R6",
+      "controller_b": "fixed_threshold_R6",
+      "window": "jun_stress_2025",
+      "metric": "incremental_battery_aud",
+      "mean": -20042.574455438415,
+      "std": 0.0,
+      "ci95_low": -20042.574455438415,
+      "ci95_high": -20042.574455438415,
+      "positive_seeds": 0,
+      "per_seed": [
+        -20042.574455438415
+      ]
+    },
+    {
+      "controller_a": "heuristic_value_R6",
+      "controller_b": "fixed_threshold_R6",
+      "window": "dec_2025",
+      "metric": "incremental_battery_aud",
+      "mean": 2368.8627186997765,
+      "std": 0.0,
+      "ci95_low": 2368.8627186997765,
+      "ci95_high": 2368.8627186997765,
+      "positive_seeds": 1,
+      "per_seed": [
+        2368.8627186997765
+      ]
+    },
+    {
+      "controller_a": "heuristic_value_R6",
+      "controller_b": "fixed_threshold_R6",
+      "window": "jul_2025",
+      "metric": "incremental_battery_aud",
+      "mean": 7381.729012063175,
+      "std": 0.0,
+      "ci95_low": 7381.729012063175,
+      "ci95_high": 7381.729012063175,
+      "positive_seeds": 1,
+      "per_seed": [
+        7381.729012063175
+      ]
+    },
+    {
+      "controller_a": "heuristic_value_R6",
+      "controller_b": "fixed_threshold_R6",
+      "window": "fresh_nov_2026",
+      "metric": "incremental_battery_aud",
+      "mean": 990.1521664478223,
+      "std": 0.0,
+      "ci95_low": 990.1521664478223,
+      "ci95_high": 990.1521664478223,
+      "positive_seeds": 1,
+      "per_seed": [
+        990.1521664478223
+      ]
+    },
+    {
+      "controller_a": "learned_critic_R6",
+      "controller_b": "heuristic_value_R6",
+      "window": "oct_stress_2026",
+      "metric": "incremental_battery_aud",
+      "mean": 619.2831708309095,
+      "std": 456.76124262982177,
+      "ci95_low": 52.139180082644316,
+      "ci95_high": 1186.4271615791747,
+      "positive_seeds": 5,
+      "per_seed": [
+        173.97584264233592,
+        1309.1996859587525,
+        740.1511145679251,
+        237.99474986015412,
+        635.0944611253799
+      ]
+    },
+    {
+      "controller_a": "learned_critic_R6",
+      "controller_b": "heuristic_value_R6",
+      "window": "jun_stress_2025",
+      "metric": "incremental_battery_aud",
+      "mean": 3075.8315416720143,
+      "std": 2875.8084672455884,
+      "ci95_low": -494.9562978363888,
+      "ci95_high": 6646.619381180417,
+      "positive_seeds": 5,
+      "per_seed": [
+        118.03162631363375,
+        6480.98459711473,
+        5502.208075868068,
+        472.56508315012616,
+        2805.368325913514
+      ]
+    },
+    {
+      "controller_a": "learned_critic_R6",
+      "controller_b": "heuristic_value_R6",
+      "window": "dec_2025",
+      "metric": "incremental_battery_aud",
+      "mean": -326.2229924264364,
+      "std": 155.9778558256268,
+      "ci95_low": -519.8950805221348,
+      "ci95_high": -132.550904330738,
+      "positive_seeds": 0,
+      "per_seed": [
+        -304.58174681248056,
+        -520.4849478896576,
+        -373.8860666247929,
+        -88.45650680774997,
+        -343.70569399750093
+      ]
+    },
+    {
+      "controller_a": "learned_critic_R6",
+      "controller_b": "heuristic_value_R6",
+      "window": "jul_2025",
+      "metric": "incremental_battery_aud",
+      "mean": 357.08052995982797,
+      "std": 78.46925374704952,
+      "ci95_low": 259.64808261620055,
+      "ci95_high": 454.5129773034554,
+      "positive_seeds": 5,
+      "per_seed": [
+        392.01209828924766,
+        282.18538438875476,
+        286.44529342998794,
+        470.23670997955196,
+        354.5231637115976
+      ]
+    },
+    {
+      "controller_a": "learned_critic_R6",
+      "controller_b": "heuristic_value_R6",
+      "window": "fresh_nov_2026",
+      "metric": "incremental_battery_aud",
+      "mean": 64.10016124838549,
+      "std": 120.19776751947147,
+      "ci95_low": -85.14507934500827,
+      "ci95_high": 213.34540184177925,
+      "positive_seeds": 3,
+      "per_seed": [
+        -54.10555683408529,
+        186.18625743079792,
+        -74.85103100748529,
+        147.1743963147328,
+        116.09674033796728
+      ]
+    },
+    {
+      "controller_a": "learned_critic_R6",
+      "controller_b": "fixed_threshold_R6",
+      "window": "oct_stress_2026",
+      "metric": "incremental_battery_aud",
+      "mean": -3245.646186506274,
+      "std": 456.76124262982177,
+      "ci95_low": -3812.7901772545392,
+      "ci95_high": -2678.5021957580084,
+      "positive_seeds": 0,
+      "per_seed": [
+        -3690.9535146948474,
+        -2555.729671378431,
+        -3124.778242769258,
+        -3626.934607477029,
+        -3229.8348962118034
+      ]
+    },
+    {
+      "controller_a": "learned_critic_R6",
+      "controller_b": "fixed_threshold_R6",
+      "window": "jun_stress_2025",
+      "metric": "incremental_battery_aud",
+      "mean": -16966.7429137664,
+      "std": 2875.8084672455884,
+      "ci95_low": -20537.530753274805,
+      "ci95_high": -13395.955074257998,
+      "positive_seeds": 0,
+      "per_seed": [
+        -19924.54282912478,
+        -13561.589858323685,
+        -14540.366379570347,
+        -19570.00937228829,
+        -17237.2061295249
+      ]
+    },
+    {
+      "controller_a": "learned_critic_R6",
+      "controller_b": "fixed_threshold_R6",
+      "window": "dec_2025",
+      "metric": "incremental_battery_aud",
+      "mean": 2042.63972627334,
+      "std": 155.9778558256268,
+      "ci95_low": 1848.9676381776417,
+      "ci95_high": 2236.3118143690385,
+      "positive_seeds": 5,
+      "per_seed": [
+        2064.280971887296,
+        1848.3777708101188,
+        1994.9766520749836,
+        2280.4062118920265,
+        2025.1570247022755
+      ]
+    },
+    {
+      "controller_a": "learned_critic_R6",
+      "controller_b": "fixed_threshold_R6",
+      "window": "jul_2025",
+      "metric": "incremental_battery_aud",
+      "mean": 7738.809542023004,
+      "std": 78.46925374704952,
+      "ci95_low": 7641.377094679377,
+      "ci95_high": 7836.241989366631,
+      "positive_seeds": 5,
+      "per_seed": [
+        7773.741110352423,
+        7663.91439645193,
+        7668.174305493163,
+        7851.965722042727,
+        7736.252175774773
+      ]
+    },
+    {
+      "controller_a": "learned_critic_R6",
+      "controller_b": "fixed_threshold_R6",
+      "window": "fresh_nov_2026",
+      "metric": "incremental_battery_aud",
+      "mean": 1054.2523276962079,
+      "std": 120.19776751947147,
+      "ci95_low": 905.0070871028141,
+      "ci95_high": 1203.4975682896015,
+      "positive_seeds": 5,
+      "per_seed": [
+        936.046609613737,
+        1176.3384238786202,
+        915.301135440337,
+        1137.326562762555,
+        1106.2489067857896
+      ]
+    }
+  ],
+  "infeasibility": {
+    "total": 0,
+    "by_controller": {
+      "fixed_threshold_R0": 0,
+      "fixed_threshold_R6": 0,
+      "heuristic_value_R0": 0,
+      "heuristic_value_R6": 0,
+      "learned_critic_R0": 0,
+      "learned_critic_R6": 0
+    }
+  }
+}

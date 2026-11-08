@@ -26,14 +26,17 @@ def records(path):
 
 def main():
     DEST.mkdir(parents=True, exist_ok=True)
-    for name in ("index.html", "style.css", "app.js"):
+    for name in ("index.html", "style.css", "app.js", "reserve_selector.html"):
         shutil.copyfile(ROOT / "website" / name, DEST / name)
+    shutil.copyfile(ROOT / "website" / "reserve_data.json", DEST / "reserve_data.json")
     data = DEST / "data"
     data.mkdir(exist_ok=True)
     sources = {}
 
     def track(path):
         sources[str(path.relative_to(ROOT))] = hashlib.sha256(path.read_bytes()).hexdigest()
+
+    track(ROOT / "website" / "reserve_data.json")
 
     summary = {"comparisons": records(SOURCE / "comparison.csv"),
                "forecasts": records(SOURCE / "forecast_summary.csv"),

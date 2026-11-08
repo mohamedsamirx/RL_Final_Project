@@ -2,7 +2,7 @@
 
 ## A controlled study of forecasts, reserve access, and market-consistent bidding for solar–battery storage
 
-**Working draft — 2026-11-02. Not submission-ready.** This draft uses only
+**Working draft — 2026-11-07. Not submission-ready.** This draft uses only
 results already audited in the repository. The calendar replication is
 **1/8 blocks**; no panel-level conclusion is available. No target venue,
 authorship, submission or publication claim is asserted. August 2025 remains
@@ -65,6 +65,7 @@ value critic achieves **AUD 153,972.54 $\pm$ 549.89 (97.6% spike capture)** and 
 six regimes with **\$131.12 AUD/MWh** aggregate incremental capital efficiency.
 The contribution is a bounded, reproducible empirical and control-theoretic synthesis of decision
 transferability, concave Bellman co-state grounding, and compliant BDU functional policies in extreme merchant regimes.
+A final controlled attribution separates the reserve constraint, scenario optimization, and the learned inventory value on identical dates and battery limits: the reserve dominates stress revenue, while learning mainly improves calm-period and worst-window behavior. A fair one-step selector shows that the tested adaptive-reserve failure is a credit-assignment problem, not an MLP-capacity limit, and the reserve guarantee is an inventory property rather than a claim about spike participation.
 
 ---
 
@@ -1268,7 +1269,7 @@ extension.
 
 A causal spike-probability head was also tested. It reaches AUC 0.88 on the
 stress-augmented validation set, but before the sudden 12 October jump its
-probability is approximately \(2	imes10^{-4}\): it detects the spike only at
+probability is approximately \(2\times10^{-4}\): it detects the spike only at
 the last minute. This is consistent with the NEM observation that holding
 charge is more robust than forecasting the exact spike. The operational
 reserve, not the spike head, is the V19 mechanism.
@@ -1296,22 +1297,24 @@ infeasible intervals across ten policies, five seeds and five windows.
 V20 then tested whether a causal adaptive reserve can beat a fixed reserve on
 the six-band critic:
 
-| Reserve policy | Stress gain (Oct+Jun) | Calm cost vs R=0 | Five-window mean |
-|---|---:|---:|---:|
-| Fixed 0 | 38,458 | 0 | 16,375 |
-| Fixed 2 | 94,345 | 755 | 27,402 |
-| Fixed 4 | 129,885 | 3,115 | 34,038 |
-| Fixed 6 | 151,325 | 5,507 | 37,847 |
-| Fixed 8 | **167,246** | **8,109** | **40,511** |
-| Risk score (best adaptive) | 132,260 | 3,516 | 34,433 |
-| SOC-scaled | 151,325 | 5,507 | 37,847 |
-| Volatility | 119,081 | 1,052 | 32,290 |
-| Evening | 56,583 | 1,342 | 19,732 |
-| Battery-matched Spike Guard | 38,507 | 528 | 16,279 |
-| MLP selector | 51,663 | -158 | 19,048 |
+| Reserve policy | Stress total (Oct+Jun) | Uplift vs R=0 | Calm cost vs R=0 | Five-window mean |
+|---|---:|---:|---:|---:|
+| Fixed 0 | 38,458 | 0 | 0 | 16,375 |
+| Fixed 2 | 94,345 | 55,887 | 755 | 27,402 |
+| Fixed 4 | 129,885 | 91,427 | 3,115 | 34,038 |
+| Fixed 6 | 151,325 | **112,867** | 5,507 | 37,847 |
+| Fixed 8 | **167,246** | **128,788** | **8,109** | **40,511** |
+| Risk score (best adaptive) | 132,260 | 93,802 | 3,516 | 34,433 |
+| SOC-scaled | 151,325 | 112,867 | 5,507 | 37,847 |
+| Volatility | 119,081 | 80,623 | 1,052 | 32,290 |
+| Evening | 56,583 | 18,125 | 1,342 | 19,732 |
+| Battery-matched Spike Guard | 38,507 | 49 | 528 | 16,279 |
+| MLP selector | 51,663 | 13,205 | -158 | 19,048 |
 
-The fixed grid traces an efficient frontier. No tested causal adaptive rule
-beats fixed R=6/8. The best adaptive rule (`risk_score`) is close to fixed R=4
+The fixed grid traces an efficient frontier. The 6 MWh policy earns 151,325
+AUD in total across the two stress windows; its uplift over the no-reserve
+policy is 112,867 AUD, not 151,000. No tested causal adaptive rule beats fixed
+R=6/8. The best adaptive rule (`risk_score`) is close to fixed R=4
 but far below R=6/8. `soc_scaled` collapses to fixed R=6. `volatility`,
 `evening` and the Spike Guard are dominated. The MLP selector improves over no
 reserve but under-reserves (27% validation accuracy) and is not competitive
@@ -1324,6 +1327,64 @@ better adaptive selector would need calibrated scarcity uncertainty and a more
 representative distribution of stress outcomes; simply making the reserve
 state-dependent is not enough. Data provenance and a hash-verification script
 are committed with the results.
+
+##### V21: conditional reserve guarantee and learning-versus-optimization attribution
+
+The reserve constraint is now deterministic over every possible ordinary-band
+clearing outcome:
+\[
+\frac{\Delta t}{\eta_d}\sum_{b:\,p_b<5000}q_{d,b}\le \max(0,E_t-R).
+\]
+If \(E_t\ge R\), every clearing ordinary band is covered by this constraint,
+no spike band clears, and charging is nonnegative, then
+\(E_{t+1}\ge R\). If \(E_t<R\), ordinary discharge is zero. This is an
+**inventory guarantee**, not a spike-revenue guarantee: it does not require
+any high-price band quantity and does not create energy.
+
+The hybrid benchmark is now a true joint battery + solar + connection
+perfect-foresight LP, not a battery-only schedule replayed through hybrid
+physics. The 6 MWh policy earns 151,325 AUD total across October + June; its
+uplift over R=0 is 112,867 AUD.
+
+The learning-versus-optimization attribution holds the battery, six-band
+action space, dates and 6 MWh reserve fixed:
+
+| Controller | Stress total | Calm total | Five-window mean | Worst window |
+|---|---:|---:|---:|---:|
+| Fixed threshold, R=0 | 115,005 | 27,071 | 28,415 | 646 |
+| Fixed threshold, R=6 | **171,537** | 27,076 | **39,723** | 646 |
+| Hand value + LP, R=0 | 25,728 | 44,571 | 14,060 | 2,517 |
+| Hand value + LP, R=6 | 147,630 | 37,816 | 37,089 | 1,637 |
+| Learned critic, R=0 | 38,458 | 43,419 | 16,375 | 2,303 |
+| Learned critic, R=6 | 151,325 | 37,911 | 37,847 | 1,701 |
+
+The reserve is the dominant mechanism in every controller. Under the same
+reserve, the learned critic adds +3,695 AUD stress total, +95 AUD calm total
+and +758 AUD five-window mean over the hand-designed inventory value: a
+modest learning contribution. Paired by seed, it gains 619 AUD in October
+(5/5 seeds; 95% CI 52–1,186) and 3,076 AUD in June (5/5; 95% CI −495–6,647),
+but loses 326 AUD in December (0/5). The learned value is a real but
+regime-dependent improvement, not a uniform gain. The simple fixed threshold + R=6 has the
+highest stress total and five-window mean, but the lowest calm revenue and the
+worst worst-window value. The learned critic + R=6 is the more balanced
+policy. On these stress-heavy selected windows, the fixed threshold wins the
+mean; this is a risk-return trade-off, not a universal ranking.
+
+The fair adaptive selector confirms the difficulty. The V20 36-step
+differentiable-QP selector had 27% validation accuracy. The V21 one-step
+scenario-LP selector has 97% validation accuracy but 1,747 of 1,800 labels are
+R=0: the immediate reward plus terminal energy value is myopic and does not
+pay for holding energy through a future spike. Both selectors land between
+R=0 and R=2 and are far below fixed R=4/6/8. The adaptive-reserve failure is a
+**credit-assignment problem**, not a shortage of MLP capacity. A credible
+adaptive reserve needs a value-aware long-horizon label or a learned option
+value.
+
+For the course project, the integrated lesson is precise: learning improves
+ordinary inventory valuation, but explicit inventory protection is what makes
+the policy robust in rare high-consequence events. The project demonstrates
+both the usefulness and the limitations of approximate dynamic programming
+and differentiable control.
 
 6. **Zero Physical Infeasibilities Across 36,288 Out-of-Sample Intervals**:
    Across all six out-of-sample regimes and all three seeds (36,288 simulated intervals), `DABNetV2` generated **zero hard simulator infeasibilities** and zero cross-direction convexity clearing violations.

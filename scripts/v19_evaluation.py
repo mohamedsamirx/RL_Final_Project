@@ -74,6 +74,7 @@ def evaluate_with_trajectory(
     reserve_policy: Optional[ReservePolicy] = None,
     reserve_price_threshold: float = 5000.0,
     p_d_grid: Optional[tuple[float, ...]] = None,
+    bid_builder: Optional[object] = None,
 ) -> tuple[Dict[str, float], pd.DataFrame]:
     """Run the policy and record actions, state, reserve and infeasibilities."""
     if critic is not None:
@@ -100,7 +101,9 @@ def evaluate_with_trajectory(
             actual_p, actual_solar, battery.connection_mw
         )
 
-        if is_heuristic:
+        if bid_builder is not None:
+            bid = bid_builder(frame, t, energy, battery, cap)
+        elif is_heuristic:
             bid = build_calibrated_heuristic_scenario_lp_bid(
                 frame, t, energy, battery, cap, beta_cvar=0.05
             )
@@ -345,6 +348,128 @@ def perfect_foresight_hybrid_oracle(
     )
 
 
+def perfect_foresight_hybrid_joint_oracle(
+    frame: pd.DataFrame,
+    start_idx: int,
+    num_steps: int,
+    battery: Battery,
+    *,
+    terminal: float,
+) -> Dict[str, float]:
+    """Joint battery + solar + connection perfect-foresight LP.
+
+    This is a true joint hybrid optimum over the same physical constraints as
+    the policy, not a battery-only schedule replayed through the hybrid model.
+    Voluntary solar curtailment is allowed; the passive-solar comparison uses
+    the uncurtailed solar resource.
+    """
+    prices = frame.RRP.iloc[start_idx : start_idx + num_steps].to_numpy(float)
+    solar = frame.solar_mw.iloc[start_idx : start_idx + num_steps].to_numpy(float)
+    T = len(prices)
+    dt = DT_H
+    eta_c = battery.eta_charge
+    eta_d = battery.eta_discharge
+    deg = battery.degradation_aud_mwh
+    pmax = battery.power_mw
+    cap = battery.capacity_mwh
+    conn = battery.connection_mw
+
+    # x = [c, d, e, s] each length T
+    n = 4 * T
+    objective = np.zeros(n)
+    objective[:T] = (prices + deg) * dt
+    objective[T : 2 * T] = -(prices - deg) * dt
+    objective[2 * T : 3 * T] = 0.0
+    objective[3 * T :] = -prices * dt
+    objective[3 * T - 1] -= terminal
+
+    rows, cols, vals = [], [], []
+    rhs = np.zeros(T)
+    for t in range(T):
+        # energy balance
+        rows.extend([t, t, t])
+        cols.extend([2 * T + t, t, T + t])
+        vals.extend([1.0, -eta_c * dt, dt / eta_d])
+        if t > 0:
+            rows.append(t)
+            cols.append(2 * T + t - 1)
+            vals.append(-1.0)
+        rhs[t] = battery.initial_mwh if t == 0 else 0.0
+    A_eq = sparse.csr_matrix((vals, (rows, cols)), shape=(T, n))
+
+    rows, cols, vals = [], [], []
+    rhs_ub = np.zeros(3 * T)
+    for t in range(T):
+        # s + d - c <= conn
+        rows.extend([t, t, t])
+        cols.extend([3 * T + t, T + t, t])
+        vals.extend([1.0, 1.0, -1.0])
+        rhs_ub[t] = conn
+        # -(s + d - c) <= conn
+        rows.extend([T + t, T + t, T + t])
+        cols.extend([3 * T + t, T + t, t])
+        vals.extend([-1.0, -1.0, 1.0])
+        rhs_ub[T + t] = conn
+        # charge + discharge power headroom
+        rows.extend([2 * T + t, 2 * T + t])
+        cols.extend([t, T + t])
+        vals.extend([1.0, 1.0])
+        rhs_ub[2 * T + t] = pmax
+    A_ub = sparse.csr_matrix((vals, (rows, cols)), shape=(3 * T, n))
+
+    bounds = (
+        [(0.0, pmax)] * T
+        + [(0.0, pmax)] * T
+        + [(0.0, cap)] * T
+        + [(0.0, float(solar[t])) for t in range(T)]
+    )
+    result = linprog(
+        objective,
+        A_ub=A_ub,
+        b_ub=rhs_ub,
+        A_eq=A_eq,
+        b_eq=rhs,
+        bounds=bounds,
+        method="highs",
+    )
+    if not result.success:
+        raise RuntimeError(f"Joint hybrid oracle failed: {result.message}")
+    x = result.x
+    charge = x[:T]
+    discharge = x[T : 2 * T]
+    energy = x[2 * T : 3 * T]
+    solar_used = x[3 * T :]
+    cash = float(
+        np.sum(
+            prices * (solar_used + discharge - charge) * dt
+            - deg * (charge + discharge) * dt
+        )
+    )
+    net = cash + terminal * (energy[-1] - battery.initial_mwh)
+    spike = prices >= 5000.0
+    passive = float(np.sum(prices[spike] * np.minimum(solar[spike], conn) * dt))
+    hybrid_spike = float(
+        np.sum(
+            prices[spike] * (solar_used[spike] + discharge[spike] - charge[spike]) * dt
+            - deg * (charge[spike] + discharge[spike]) * dt
+        )
+    )
+    return dict(
+        net_val_aud=net,
+        cash_aud=cash,
+        hybrid_spike_revenue_aud=hybrid_spike,
+        passive_solar_spike_aud=passive,
+        incremental_hybrid_spike_aud=hybrid_spike - passive,
+        battery_discharge_spike_aud=float(
+            np.sum((prices[spike] - deg) * discharge[spike] * dt)
+        ),
+        charge_mw=charge,
+        discharge_mw=discharge,
+        solar_used_mw=solar_used,
+        simultaneous_charge_discharge=float(np.minimum(charge, discharge).sum()),
+    )
+
+
 def stress_metrics(
     trajectory: pd.DataFrame,
     *,
@@ -425,6 +550,7 @@ def evaluate_stress_regime(
     reserve_policy: Optional[ReservePolicy] = None,
     reserve_price_threshold: float = 5000.0,
     p_d_grid: Optional[tuple[float, ...]] = None,
+    bid_builder: Optional[object] = None,
 ) -> Dict[str, float]:
     entry = REGIMES[regime]
     frame = load_frame(regime)
@@ -443,6 +569,7 @@ def evaluate_stress_regime(
         reserve_policy=reserve_policy,
         reserve_price_threshold=reserve_price_threshold,
         p_d_grid=p_d_grid,
+        bid_builder=bid_builder,
     )
     metrics = stress_metrics(
         trajectory,
@@ -454,13 +581,12 @@ def evaluate_stress_regime(
     battery_oracle = perfect_foresight_oracle(
         frame, entry["start"], entry["steps"], battery, terminal=mark
     )
-    hybrid_oracle = perfect_foresight_hybrid_oracle(
+    hybrid_oracle = perfect_foresight_hybrid_joint_oracle(
         frame,
         entry["start"],
         entry["steps"],
         battery,
         terminal=mark,
-        battery_oracle=battery_oracle,
     )
     prices = frame.RRP.iloc[entry["start"] : entry["start"] + entry["steps"]].to_numpy(float)
     mask = prices >= threshold
@@ -471,9 +597,7 @@ def evaluate_stress_regime(
             * battery_oracle["discharge_mw"][mask]
         )
     )
-    oracle_hybrid_spike = float(
-        hybrid_oracle["trajectory"].loc[mask, "reward_aud"].sum()
-    )
+    oracle_hybrid_spike = float(hybrid_oracle["hybrid_spike_revenue_aud"])
     passive_spike = metrics["spike_passive_solar_revenue_aud"]
     metrics["oracle_battery_spike_revenue_aud"] = oracle_battery_spike
     metrics["oracle_hybrid_spike_revenue_aud"] = oracle_hybrid_spike
@@ -498,8 +622,11 @@ def evaluate_stress_regime(
     metrics["oracle_net_val_aud"] = battery_oracle["net_val_aud"]
     metrics["oracle_cycles_efc"] = battery_oracle["cycles_efc"]
     metrics["oracle_hybrid_net_val_aud"] = hybrid_oracle["net_val_aud"]
-    metrics["oracle_hybrid_infeasible_intervals"] = hybrid_oracle["infeasible_intervals"]
-    metrics["oracle_hybrid_infeasible_reasons"] = hybrid_oracle["infeasible_reasons"]
+    metrics["oracle_hybrid_infeasible_intervals"] = 0
+    metrics["oracle_hybrid_infeasible_reasons"] = {}
+    metrics["oracle_hybrid_simultaneous_charge_discharge_mwh"] = float(
+        hybrid_oracle["simultaneous_charge_discharge"]
+    )
     metrics["policy_net_val_aud"] = summary["net_val_aud"]
     metrics["policy_incremental_battery_aud"] = summary["incremental_battery_aud"]
     metrics["policy_cycles_efc"] = summary["cycles_efc"]
