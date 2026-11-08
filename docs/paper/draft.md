@@ -65,7 +65,7 @@ value critic achieves **AUD 153,972.54 $\pm$ 549.89 (97.6% spike capture)** and 
 six regimes with **\$131.12 AUD/MWh** aggregate incremental capital efficiency.
 The contribution is a bounded, reproducible empirical and control-theoretic synthesis of decision
 transferability, concave Bellman co-state grounding, and compliant BDU functional policies in extreme merchant regimes.
-A final controlled attribution separates the reserve constraint, scenario optimization, and the learned inventory value on identical dates and battery limits: the reserve dominates stress revenue, while learning mainly improves calm-period and worst-window behavior, although that premium is not robust to tuning the hand-designed value. A fair one-step selector shows that the tested adaptive-reserve failure is a credit-assignment problem, not an MLP-capacity limit, and the reserve guarantee is an inventory property rather than a claim about spike participation. A reserve-level sweep shows the learning premium declining from +12,730 AUD at R=0 to +2,006 AUD at R=8, consistent with the reserve substituting for learned inventory protection. The paper also makes the state/action/transition/reward model explicit and adds phase-portrait, value-slice and Bellman-contraction diagnostics. A multi-threshold certified inventory shield moves the stress/mean frontier beyond a scalar reserve. A continuous monotone shield generalizes to two new held-out real stress events and dominates scalar R=8 on stress, calm, mean and worst-window, while remaining a balanced point against more aggressive ladders. The learned critic does not add value over the tuned hand value on these shields. The proposed methods combine a learned value/policy-search layer with constrained scenario control; rule-only and hand-value variants are treated as baselines/ablations, not as pure neural policies. A paired counterfactual study then shows that most per-state reserve-switching value is explained by choosing a better fixed reserve for the window; residual state-level switching is small and not captured by a causal selector.
+A final controlled attribution separates the reserve constraint, scenario optimization, and the learned inventory value on identical dates and battery limits: the reserve dominates stress revenue, while learning mainly improves calm-period and worst-window behavior, although that premium is not robust to tuning the hand-designed value. A fair one-step selector shows that the tested adaptive-reserve failure is a credit-assignment problem, not an MLP-capacity limit, and the reserve guarantee is an inventory property rather than a claim about spike participation. A reserve-level sweep shows the learning premium declining from +12,730 AUD at R=0 to +2,006 AUD at R=8, consistent with the reserve substituting for learned inventory protection. The paper also makes the state/action/transition/reward model explicit and adds phase-portrait, value-slice and Bellman-contraction diagnostics. A multi-threshold certified inventory shield moves the stress/mean frontier beyond a scalar reserve. A continuous monotone shield generalizes to two new held-out real stress events and dominates scalar R=8 on stress, calm, mean and worst-window, while remaining a balanced point against more aggressive ladders. The learned critic does not add value over the tuned hand value on these shields. The proposed methods combine a learned value/policy-search layer with constrained scenario control; rule-only and hand-value variants are treated as baselines/ablations, not as pure neural policies. A one-step KKT theorem explains the substitution: when the shield binds, the reserve shadow price is (A−λ(R))₊ and ordinary discharge is fixed by R, so the learned value can only value the protected inventory. A paired counterfactual study then shows that most per-state reserve-switching value is explained by choosing a better fixed reserve for the window; residual state-level switching is small and not captured by a causal selector.
 
 ---
 
@@ -1648,6 +1648,92 @@ per-state CRIC/Laya model yet.
 ![V24 curves](../../reports/v24_continuous_pcis/fig_v24_curves.png)
 
 ![V24 aggregate](../../reports/v24_continuous_pcis/fig_v24_aggregate.png)
+
+##### The reserve–learning substitution theorem
+
+The empirical substitution effect has a one-step KKT explanation. Consider a
+discharge decision \(d\) with one-step objective
+
+\[
+J(d)=(p-w)d\Delta t+V\!\left(E-\frac{d\Delta t}{\eta_d}
+ight),
+\qquad
+\lambda(E')=V'(E').
+\]
+
+The shield is \(d\le (E-R)\eta_d/\Delta t\). Define the market marginal revenue
+per MWh of stored energy \(A=\eta_d(p-w)\). The unconstrained interior action
+\(d^*\) satisfies \(\lambda(E-d^*\Delta t/\eta_d)=A\), and the shielded action is
+\(d_R=\min\{d^*,(E-R)\eta_d/\Delta t\}\).
+
+If the shield is slack, the learned value sets the action and the reserve
+shadow price is zero. If it binds, \(d_R=(E-R)\eta_d/\Delta t\), \(E'=R\), and
+
+\[
+\boxed{
+\pi_R\triangleq-\frac{\partial J_R}{\partial R}
+=\max\{0,A-\lambda(R)\}.
+}
+\]
+
+The LP multiplier of the shield row is
+\(\mu_R=(\Delta t/\eta_d)(A-\lambda(R))_+\). The protected value decomposes as
+
+\[
+\boxed{
+J_R(V)=J_0(V)-\int_0^R\bigl(A-\lambda(r)\bigr)_+\,dr,
+}
+\]
+
+so the unconstrained value of learning is offset by the integral of the
+protection cost. The KKT conditions give the same substitution statement:
+\(\mu_R\ge0\), \(d_R\le (E-R)\eta_d/\Delta t\), and
+\(\mu_R(d_R-(E-R)\eta_d/\Delta t)=0\). When \(\mu_R>0\), ordinary discharge is
+fixed by \(R\); learned value can only value the protected inventory.
+
+Two corollaries are useful. First, if the shield binds for two continuation
+values \(V_L,V_H\), then
+
+\[
+J_R(V_L)-J_R(V_H)=V_L(R)-V_H(R),
+\]
+
+so the shielded value gap is exactly the value-function gap at the floor.
+Second, for any two value functions,
+
+\[
+\bigl|J_R(V_L)-J_R(V_H)\bigr|
+\le \sup_{E'}|V_L(E')-V_H(E')|.
+\]
+
+The shield cannot amplify a value-function error; it can only restrict the
+action channel through which the error is expressed.
+
+For a price-contingent ladder, the theorem applies with the active total floor
+\(R(p)=R_{k(p)}\), where \(k(p)=\min\{k:p<\tau_k\}\). Nested lower-threshold
+rows can tighten subsets further, so realized protection may be stronger than
+the guaranteed floor. In the risk-neutral scenario mean, the aggregate shield
+multiplier is the probability-weighted combination of scenario gaps
+\((A_s-\lambda_s(R))_+\); with mean–CVaR the dual weights are risk-adjusted and
+the scalar equality is replaced by the risk-weighted dual sum. The theorem is
+the mechanism, not a claim that the empirical premium is monotone for every
+value function.
+
+![Reserve–learning substitution](../../reports/v24_substitution/fig_substitution.png)
+
+The empirical illustration uses the learned critic slices at \(R=6\):
+October and June before the spike have large reserve shadow prices
+(168.6 and 183.8 AUD/MWh), November is nearly binding (3.7), and December/July
+are slack (0). This is exactly the pattern in the reserve sweep: the learned
+value matters when the shield is slack, and the shield determines ordinary
+discharge when it binds.
+
+The derivation uses the KKT conditions and sensitivity analysis
+(Bertsekas, 1999; Boyd & Vandenberghe, 2004, §5.5–5.6), with the CVaR dual
+following Rockafellar & Uryasev (2000). The storage-specific formulation is
+related to Yinjun-Wang & Udell (2026), Wu et al. (2026), Abudurexiti (2026),
+Tapia & Dvorkin (2026) and Imannezhad et al. (2026/27); the full proof and
+references are in `docs/v24_substitution_theorem.md`.
 
 6. **Zero Physical Infeasibilities Across 36,288 Out-of-Sample Intervals**:
    Across all six out-of-sample regimes and all three seeds (36,288 simulated intervals), `DABNetV2` generated **zero hard simulator infeasibilities** and zero cross-direction convexity clearing violations.

@@ -30,6 +30,7 @@ This writes the complete static site to `website/dist/`, including:
 - `index.html`
 - `reserve_selector.html`
 - `dynamics.html`
+- `theory.html`
 - `dynamics.js`
 - `dynamics_data.json`
 - `reserve_data.json`
