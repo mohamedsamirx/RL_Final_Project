@@ -26,9 +26,12 @@ def records(path):
 
 def main():
     DEST.mkdir(parents=True, exist_ok=True)
-    for name in ("index.html", "style.css", "app.js", "reserve_selector.html"):
+    for name in ("index.html", "style.css", "app.js", "reserve_selector.html", "dynamics.html"):
         shutil.copyfile(ROOT / "website" / name, DEST / name)
     shutil.copyfile(ROOT / "website" / "reserve_data.json", DEST / "reserve_data.json")
+    assets = ROOT / "website/assets"
+    if assets.exists():
+        shutil.copytree(assets, DEST / "assets", dirs_exist_ok=True)
     data = DEST / "data"
     data.mkdir(exist_ok=True)
     sources = {}
@@ -37,6 +40,8 @@ def main():
         sources[str(path.relative_to(ROOT))] = hashlib.sha256(path.read_bytes()).hexdigest()
 
     track(ROOT / "website" / "reserve_data.json")
+    for figure in sorted((ROOT / "website/assets/v21_dynamics").glob("*.png")):
+        track(figure)
 
     summary = {"comparisons": records(SOURCE / "comparison.csv"),
                "forecasts": records(SOURCE / "forecast_summary.csv"),
