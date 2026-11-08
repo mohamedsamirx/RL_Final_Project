@@ -1471,7 +1471,7 @@ concavity and a falling shadow price; and a stylized three-price,
 The DP lab uses a sticky three-state price chain, five actions from −1 to +1 MW
 and discount \(\gamma=0.95\). Value iteration converges in 407 iterations to a
 sup-norm residual of \(9.7\times10^{-8}\). At \(E=6\) MWh the values are
-2,513.9, 2,730.7 and 4,213.7 AUD for price states 50, 200 and 1,000 AUD/MWh;
+2,498.5, 2,706.8 and 4,185.2 AUD for price states 50, 200 and 1,000 AUD/MWh;
 the greedy actions at \(E=6\) are charge, discharge and discharge. The lab is a
 teaching check, not a market result: it has no solar, reserve, connection limit
 or market clearing.

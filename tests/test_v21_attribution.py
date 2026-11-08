@@ -112,3 +112,16 @@ def test_reserve_selector_data_covers_all_five_levels():
             assert 0.0 <= row["d"] <= 5.0
     assert payload["threshold_aud_mwh"] == 5000.0
     assert "no browser policy recomputation" in payload["source"]["note"]
+
+
+def test_dynamics_site_data_is_complete():
+    root = Path(__file__).resolve().parents[1]
+    payload = json.loads((root / "website/dynamics_data.json").read_text())
+    assert len(payload["E"]) == 401
+    assert len(payload["contexts"]) == 5
+    for context in payload["contexts"]:
+        assert len(context["V"]) == len(payload["E"])
+        assert len(context["lambda"]) == len(payload["E"])
+        assert all(np.isfinite(context["V"]))
+        assert all(np.isfinite(context["lambda"]))
+    assert payload["dp_defaults"]["gamma"] == 0.95

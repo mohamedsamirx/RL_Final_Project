@@ -6,7 +6,8 @@
   "actual_intervals": 72576,
   "source_sha256": {
     "website/reserve_data.json": "e29f5214a1a8ff20b046b963df872f39306158fcc2fb337a1ceb390e9a962251",
-    "website/assets/v21_dynamics/fig_dynamics_dp.png": "1ed08619cd77742e27d95749dc961977d09e388b49519a2b318dc515510a084f",
+    "website/dynamics_data.json": "cfebbac62656db4e50c28c3a64a0e635797d25472d86c1efffb47897512f9e3c",
+    "website/assets/v21_dynamics/fig_dynamics_dp.png": "52ac2431125d5189aefdabf64eae5117bb67dff9ab4b2f753ac2532c1bbb97c2",
     "website/assets/v21_dynamics/fig_dynamics_phase.png": "6c2f72e341313335cfdba70d7706c52b21a58dfe93e2edf3ae9afd5f6943e4a3",
     "website/assets/v21_dynamics/fig_dynamics_system.png": "507c2b048905527ce1b83b4132096e0723382e687b0b4910673308a74da59b79",
     "website/assets/v21_dynamics/fig_dynamics_value.png": "f09d6ad11ac22bd7858dca012a3dd0ea46b000e7fc1c79152133015eb255dcdd",

@@ -30,6 +30,8 @@ This writes the complete static site to `website/dist/`, including:
 - `index.html`
 - `reserve_selector.html`
 - `dynamics.html`
+- `dynamics.js`
+- `dynamics_data.json`
 - `reserve_data.json`
 - `assets/v21_dynamics/` figures
 - `style.css`, `app.js`

@@ -130,8 +130,8 @@ simulator, a small infinite-horizon battery MDP uses:
 - value iteration until \(\|V_{k+1}-V_k\|_\infty<10^{-7}\).
 
 The value iteration converges in **407 iterations** to a final residual of
-**\(9.7\times10^{-8}\)**. At \(E=6\) MWh the optimal values are 2,513.9, 2,730.7
-and 4,213.7 AUD for the three price states; the greedy actions at \(E=6\) are
+**\(9.7\times10^{-8}\)**. At \(E=6\) MWh the optimal values are 2,498.5, 2,706.8
+and 4,185.2 AUD for the three price states; the greedy actions at \(E=6\) are
 charge at the low price and discharge at the middle and high prices. The policy
 map shows the charge/discharge thresholds, and the residual plot is the
 contraction expected from the Bellman operator.
@@ -170,6 +170,10 @@ Outputs:
 
 - `reports/v21_dynamics/fig_dynamics_*.png` and `.pdf`
 - `reports/v21_dynamics/v21_dynamics_summary.json`
+- `website/dynamics_data.json`
 - `website/assets/v21_dynamics/fig_dynamics_*.png`
 
-The website page is `website/dynamics.html`.
+The website page is `website/dynamics.html`. Its browser version is interactive:
+the value explorer has a context selector and SOC slider, the phase portrait has
+an interval slider and R=0/R=6 toggles, and the DP lab re-solves the value
+iteration in JavaScript when the discount, wear or high-price control changes.
