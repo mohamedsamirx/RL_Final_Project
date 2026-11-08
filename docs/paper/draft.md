@@ -65,7 +65,7 @@ value critic achieves **AUD 153,972.54 $\pm$ 549.89 (97.6% spike capture)** and 
 six regimes with **\$131.12 AUD/MWh** aggregate incremental capital efficiency.
 The contribution is a bounded, reproducible empirical and control-theoretic synthesis of decision
 transferability, concave Bellman co-state grounding, and compliant BDU functional policies in extreme merchant regimes.
-A final controlled attribution separates the reserve constraint, scenario optimization, and the learned inventory value on identical dates and battery limits: the reserve dominates stress revenue, while learning mainly improves calm-period and worst-window behavior, although that premium is not robust to tuning the hand-designed value. A fair one-step selector shows that the tested adaptive-reserve failure is a credit-assignment problem, not an MLP-capacity limit, and the reserve guarantee is an inventory property rather than a claim about spike participation. A reserve-level sweep shows the learning premium declining from +12,730 AUD at R=0 to +2,006 AUD at R=8, consistent with the reserve substituting for learned inventory protection. The paper also makes the state/action/transition/reward model explicit and adds phase-portrait, value-slice and Bellman-contraction diagnostics. A multi-threshold certified inventory shield moves the stress/mean frontier beyond a scalar reserve. A continuous monotone shield generalizes to two new held-out real stress events and dominates scalar R=8 on stress, calm, mean and worst-window, while remaining a balanced point against more aggressive ladders. The learned critic does not add value over the tuned hand value on these shields. A paired counterfactual study then shows that most per-state reserve-switching value is explained by choosing a better fixed reserve for the window; residual state-level switching is small and not captured by a causal selector.
+A final controlled attribution separates the reserve constraint, scenario optimization, and the learned inventory value on identical dates and battery limits: the reserve dominates stress revenue, while learning mainly improves calm-period and worst-window behavior, although that premium is not robust to tuning the hand-designed value. A fair one-step selector shows that the tested adaptive-reserve failure is a credit-assignment problem, not an MLP-capacity limit, and the reserve guarantee is an inventory property rather than a claim about spike participation. A reserve-level sweep shows the learning premium declining from +12,730 AUD at R=0 to +2,006 AUD at R=8, consistent with the reserve substituting for learned inventory protection. The paper also makes the state/action/transition/reward model explicit and adds phase-portrait, value-slice and Bellman-contraction diagnostics. A multi-threshold certified inventory shield moves the stress/mean frontier beyond a scalar reserve. A continuous monotone shield generalizes to two new held-out real stress events and dominates scalar R=8 on stress, calm, mean and worst-window, while remaining a balanced point against more aggressive ladders. The learned critic does not add value over the tuned hand value on these shields. The proposed methods combine a learned value/policy-search layer with constrained scenario control; rule-only and hand-value variants are treated as baselines/ablations, not as pure neural policies. A paired counterfactual study then shows that most per-state reserve-switching value is explained by choosing a better fixed reserve for the window; residual state-level switching is small and not captured by a causal selector.
 
 ---
 
@@ -1609,7 +1609,12 @@ new held-out real stress events (Apr 2025, Feb 2026) and one calm window
 (Oct 2026).
 
 The selected curve is 7.23 MWh below 350 AUD/MWh, 7.23 below 1,500, 3.41 below
-5,000 and 1.12 below 15,000. On the eight-event test set, with the tuned hand
+5,000 and 1.12 below 15,000. The method has two explicit layers: an RL layer
+(learned concave value critic and policy search over the shield parameters) and
+a control layer (six-band scenario LP, receding-horizon replanning, battery
+dynamics and power/connection/reserve constraints). The fixed-threshold rule is
+a control-only baseline; the hand value is a non-neural fitted-value ablation.
+No method in the comparison is a pure neural policy. On the eight-event test set, with the tuned hand
 value:
 
 | Controller | Stress total | Calm total | Mean | Worst |
@@ -1625,6 +1630,14 @@ On the two new held-out stress events it earns 30,232 AUD on Apr 2025 and
 14,352 on Feb 2026, versus 29,147 and 14,235 for scalar R=8. The learned critic
 is slightly worse than the hand value on the same curve, consistent with V22:
 the shield does not require the neural critic.
+
+The explicit RL + control refinement **RL-CPCIS** re-ranked the top curves with
+the learned concave critic on the training events and selected a curve with
+8.32 / 6.50 / 2.25 / 0.00 MWh at the four thresholds. On the independent test
+set it earns 228,846 stress / 8,411 calm / 29,657 mean / −147 worst, worse than
+the hand continuous curve and slightly worse than scalar learned R=8. The
+learned value does not robustly improve the shield; this is a negative result
+for the RL layer, not a failure of the control layer.
 
 Limits: the search is a low-dimensional stochastic policy-class search, not a
 differentiable end-to-end learner; the two new events are real but the five V21

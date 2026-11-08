@@ -208,6 +208,49 @@ def main():
         (test.kind == "hand") & (test.event.isin(["apr_2025", "feb_2026"]))
     ].pivot(index="controller", columns="event", values="incremental_battery_aud")
     curve = payload["chosen_curve"]
+    rl_path = OUT / "v24_rl_curve.json"
+    rl_text = ""
+    if rl_path.exists():
+        rl = json.loads(rl_path.read_text())
+        rl_curve = rl["chosen_curve"]
+        rl_test = rl["test"]
+        rl_text = f"""
+
+### RL-CPCIS refinement
+
+The hand-value search above is a control/ablation warm start. The
+**RL-CPCIS** variant re-ranks the top hand-value curves using the learned
+concave critic on the training events, validates on the newer events, and tests
+on the independent set. Its selected curve is:
+
+| Threshold | Protected MWh |
+|---:|---:|
+| 350 | {rl_curve[0][1]:.2f} |
+| 1,500 | {rl_curve[1][1]:.2f} |
+| 5,000 | {rl_curve[2][1]:.2f} |
+| 15,000 | {rl_curve[3][1]:.2f} |
+
+On the independent-event test set it earns
+**{fmt(rl_test['stress_total'])} stress / {fmt(rl_test['calm_total'])} calm /
+{fmt(rl_test['mean'])} mean / {fmt(rl_test['worst'])} worst**, with
+{rl_test['infeasible']} infeasible intervals. This is **worse** than the hand
+continuous curve ({fmt(hand.loc['continuous', 'stress_total'])} /
+{fmt(hand.loc['continuous', 'calm_total'])} /
+{fmt(hand.loc['continuous', 'mean'])} /
+{fmt(hand.loc['continuous', 'worst'])}) and slightly worse than scalar learned
+R=8 on stress/mean. The learned critic selection overfits the validation
+events and does not transfer to the independent test set. This is a negative
+result for the RL layer, not a failure of the control layer. The explicit
+RL + control method is:
+
+| Layer | V24 implementation |
+|---|---|
+| RL | learned concave value critic (approximate DP) plus policy search over shield parameters |
+| Control | six-band scenario LP, receding-horizon replanning, battery dynamics, power/connection limits and the conditional shield |
+
+The fixed-threshold, hand-value and discrete-ladder rows are control/ablation
+baselines, not claims that a pure neural policy is sufficient.
+"""
     metadata_rows = []
     for event in TRAIN_EVENTS + VALID_EVENTS + TEST_EVENTS:
         frame, start, steps, _, label = _event(event)
@@ -278,6 +321,8 @@ All 64 test runs have zero infeasible intervals.
 
 ![Aggregate](fig_v24_aggregate.png)
 
+{rl_text}
+
 The continuous curve:
 
 - stress: **{fmt(hand.loc['continuous', 'stress_total'])} AUD**, versus
@@ -309,20 +354,36 @@ New held-out stress events:
 | Apr 2025 | {fmt(float(new_stress.loc['continuous', 'apr_2025']))} | {fmt(float(new_stress.loc['grid4', 'apr_2025']))} | {fmt(float(new_stress.loc['audit', 'apr_2025']))} | {fmt(float(new_stress.loc['scalar_R8', 'apr_2025']))} |
 | Feb 2026 | {fmt(float(new_stress.loc['continuous', 'feb_2026']))} | {fmt(float(new_stress.loc['grid4', 'feb_2026']))} | {fmt(float(new_stress.loc['audit', 'feb_2026']))} | {fmt(float(new_stress.loc['scalar_R8', 'feb_2026']))} |
 
-## 5. What this says
+## 5. RL + control taxonomy
+
+Every **proposed** V24 method contains both a learning layer and a control layer:
+
+| Method | RL / learning component | Control component |
+|---|---|---|
+| Hand value + LP | parametric fitted value (non-neural) | scenario LP + constraints |
+| Learned critic + LP | concave critic trained by approximate DP | scenario LP + constraints |
+| Continuous shield (hand) | policy search over shield parameters | scenario LP + shield |
+| **RL-CPCIS** | learned critic + policy search | scenario LP + shield |
+
+The fixed-threshold rule is a control-only baseline. It is not presented as an
+RL method.
+
+## 6. What this says
 
 - A continuous monotone shield can be learned with a low-dimensional search and
   transfers to two new real stress events.
 - The learned curve is not a stress-maximizing rule. It sacrifices some
   stress/mean relative to grid4 to preserve calm and worst-window revenue.
 - The hand value is slightly better than the learned critic on the continuous
-  curve, consistent with V22's tuned-hand result. The shield does not require
-  the neural critic.
+  curve, consistent with V22's tuned-hand result. The RL-CPCIS refinement
+  (learned critic + policy search) is worse on the independent test set. The
+  shield does not require the neural critic, and the learned value does not
+  robustly improve the shield.
 - The V23 decision is unchanged: do not train a larger per-state CRIC/Laya
   model. The useful action class is the structural shield, not a scalar
   reserve classifier.
 
-## 6. Limits
+## 7. Limits
 
 - The search is a stochastic policy-class search, not a differentiable
   end-to-end learner.
@@ -334,7 +395,7 @@ New held-out stress events:
   remain necessary.
 - The model is a price-taking proxy, not a NEMDE/market-compliance claim.
 
-## 7. Literature boundary
+## 8. Literature boundary
 
 The curve is a monotone, price-conditioned inventory shield. It is close in
 spirit to layered bid curves and risk-aware SOC-reserve wrappers:
@@ -344,7 +405,7 @@ continuous monotone parameterization plus the independent-event evaluation,
 not a claim that price-contingent reserve is new. See
 `docs/v22_literature.md`.
 
-## 8. Reproduction
+## 9. Reproduction
 
 ```bash
 PYTHONPATH=src:scripts python scripts/v24_continuous_pcis.py --workers 3
