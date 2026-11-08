@@ -21,9 +21,12 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 import pandas as pd
 
+from solar_bidding.model import DT
+
 from v25_common import (
     CHECKPOINT,
     OUT,
+    POWER_MW,
     TEST_EVENTS,
     evaluate_event,
     summarize_daily,
@@ -271,14 +274,26 @@ def main(workers: int = 4) -> None:
     dual_integrity = {}
     if len(intervals):
         for name, group in intervals.groupby("controller"):
+            reference = group.max_dual_reserve_mwh.where(
+                group.max_dual_aud_mwh > 0.0, group.price_band_reserve_mwh
+            )
+            power_limited = (reference > 0.0) & (
+                (group.energy_before_mwh - reference) * 0.94868 / DT
+                >= POWER_MW
+            )
             dual_integrity[name] = dict(
                 intervals=int(len(group)),
                 lp_success_rate=float(group.lp_success.mean()),
-                positive_dual_fraction=float((group.active_dual_aud_mwh > 0).mean()),
-                binding_fraction=float(group.active_binding.mean()),
-                power_limited_fraction=float(group.power_limited.mean()),
-                mean_active_dual=float(group.active_dual_aud_mwh.mean()),
-                max_active_dual=float(group.active_dual_aud_mwh.max()),
+                positive_dual_fraction=float((group.max_dual_aud_mwh > 0).mean()),
+                binding_fraction=float((group.max_dual_aud_mwh > 0).mean()),
+                tight_fraction=float((group.n_tight_rows > 0).mean()),
+                power_limited_fraction=float(power_limited.mean()),
+                above_floor_fraction=float(group.max_dual_above_floor.mean()),
+                mean_reserve_derivative=float(
+                    group.reserve_derivative_aud_mwh.mean()
+                ),
+                mean_max_dual=float(group.max_dual_aud_mwh.mean()),
+                max_max_dual=float(group.max_dual_aud_mwh.max()),
             )
 
     payload = dict(

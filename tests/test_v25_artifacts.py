@@ -59,6 +59,23 @@ def test_v25_dual_rows_have_nonnegative_economic_shadow_prices():
     assert np.all(duals.loc[below, "reserve_derivative_aud_mwh"] == 0.0)
 
 
+def test_v25_test_and_dual_summaries_agree():
+    test_summary = json.loads((OUT / "v25_test_summary.json").read_text())
+    dual_summary = json.loads((OUT / "v25_dual_summary.json").read_text())
+    for name in ("scalar", "discrete", "continuous", "learned_shield"):
+        test_row = test_summary["dual_integrity"][name]
+        dual_row = dual_summary["controllers"][name]
+        assert np.isclose(
+            test_row["positive_dual_fraction"], dual_row["positive_dual_fraction"]
+        )
+        assert np.isclose(
+            test_row["power_limited_fraction"], dual_row["power_limited_fraction"]
+        )
+        assert np.isclose(
+            test_row["mean_max_dual"], dual_row["mean_dual"]
+        )
+
+
 def test_v25_dual_summary_and_finite_difference():
     summary = json.loads((OUT / "v25_dual_summary.json").read_text())
     finite = summary["finite_difference"]
