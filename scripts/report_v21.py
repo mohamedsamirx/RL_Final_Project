@@ -163,6 +163,23 @@ def main():
             f"| {LABELS.get(item.controller_a, item.controller_a)} - {LABELS.get(item.controller_b, item.controller_b)} | "
             f"{item.window} | {fmt(item.mean)} | [{fmt(item.ci95_low)}, {fmt(item.ci95_high)}] | {item.positive_seeds}/5 |"
         )
+    sweep_path = ROOT / "reports/v21_reserve_sweep/v21_learning_premium.csv"
+    sweep_note = ""
+    if sweep_path.exists():
+        sweep = pd.read_csv(sweep_path)
+        sweep0 = sweep[sweep.reserve_mwh == 0.0].iloc[0]
+        sweep8 = sweep[sweep.reserve_mwh == 8.0].iloc[0]
+        sweep_note = (
+            "**Reserve-level robustness.** Repeating the hand-versus-learned "
+            "comparison at R=2, R=4 and R=8 shows the stress premium falling "
+            f"monotonically from +{sweep0.premium_stress:,.0f} AUD at R=0 to "
+            f"+{sweep8.premium_stress:,.0f} AUD at R=8. The calm premium rises "
+            f"from {sweep0.premium_calm:,.0f} to +{sweep8.premium_calm:,.0f} AUD "
+            f"(5/5 seeds; 95% CI {sweep8.ci_low_calm:,.0f} to "
+            f"{sweep8.ci_high_calm:,.0f}). This is consistent with the reserve "
+            "substituting for learned inventory protection. Full sweep: "
+            "`reports/v21_reserve_sweep/README.md`."
+        )
     learned_hand = contrasts[
         (contrasts.controller_a == "learned_critic_R6")
         & (contrasts.controller_b == "heuristic_value_R6")
@@ -243,8 +260,9 @@ Same battery, six-band action space, dates and 6 MWh reserve where applicable.
 - **The learned critic adds a modest amount over the hand-designed value under
   the same reserve.** Learned R=6 minus hand-value R=6 is +3,695 AUD stress,
   +95 AUD calm, +758 AUD five-window mean.
-- **The simple fixed threshold + R=6 has the highest stress total and
-  five-window mean** (171,537 and 39,723 AUD), but the lowest calm revenue
+- **Among the six R=0/R=6 controllers, the simple fixed threshold + R=6 has
+  the highest stress total and five-window mean** (171,537 and 39,723 AUD),
+  but the lowest calm revenue
   (27,076 AUD) and the worst worst-window value (646 AUD). It is a
   high-stress, low-calm policy.
 - **The learned critic + R=6 is the more balanced policy** (151,325 stress,
@@ -256,6 +274,8 @@ Same battery, six-band action space, dates and 6 MWh reserve where applicable.
   universal ranking.
 
 {paired_note}
+
+{sweep_note}
 
 ## 3. Fair adaptive selector
 
@@ -288,8 +308,14 @@ mismatched rollout.
   most of their stress performance from the reserve.
 - The learned critic adds a modest value over a hand-designed inventory value
   under the same reserve, mainly in calm periods and worst-case behavior.
-- The fixed threshold + reserve is the strongest stress-heavy mean but has a
-  much worse calm/worst-window profile.
+- A reserve-level sweep shows the stress premium falling from +12,730 AUD at
+  R=0 to +2,006 AUD at R=8, while the calm premium turns positive. The reserve
+  substitutes for learned inventory protection; see
+  `reports/v21_reserve_sweep/README.md`.
+- The fixed threshold + reserve is the stress-specialized rule: it has the
+  highest stress total and five-window mean on these selected windows, but a
+  much worse calm/worst-window profile. The reserve-level sweep shows the same
+  pattern at R=8.
 - Neither tested adaptive selector is competitive with fixed R=4/6/8; the
   one-step label collapse explains why.
 

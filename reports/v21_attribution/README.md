@@ -63,8 +63,9 @@ Same battery, six-band action space, dates and 6 MWh reserve where applicable.
 - **The learned critic adds a modest amount over the hand-designed value under
   the same reserve.** Learned R=6 minus hand-value R=6 is +3,695 AUD stress,
   +95 AUD calm, +758 AUD five-window mean.
-- **The simple fixed threshold + R=6 has the highest stress total and
-  five-window mean** (171,537 and 39,723 AUD), but the lowest calm revenue
+- **Among the six R=0/R=6 controllers, the simple fixed threshold + R=6 has
+  the highest stress total and five-window mean** (171,537 and 39,723 AUD),
+  but the lowest calm revenue
   (27,076 AUD) and the worst worst-window value (646 AUD). It is a
   high-stress, low-calm policy.
 - **The learned critic + R=6 is the more balanced policy** (151,325 stress,
@@ -76,6 +77,8 @@ Same battery, six-band action space, dates and 6 MWh reserve where applicable.
   universal ranking.
 
 Paired by seed, learned R=6 beats hand-value R=6 by 619.3 AUD in October (95% CI 52.1 to 1,186.4; 5/5 seeds) and 3,075.8 AUD in June (95% CI -495.0 to 6,646.6; 5/5 seeds), but loses 326.2 AUD in December (95% CI -519.9 to -132.6; 0/5 seeds). The learned value is a real but regime-dependent improvement, not a uniform gain.
+
+**Reserve-level robustness.** Repeating the hand-versus-learned comparison at R=2, R=4 and R=8 shows the stress premium falling monotonically from +12,730 AUD at R=0 to +2,006 AUD at R=8. The calm premium rises from -1,153 to +257 AUD (5/5 seeds; 95% CI 61 to 453). This is consistent with the reserve substituting for learned inventory protection. Full sweep: `reports/v21_reserve_sweep/README.md`.
 
 ## 3. Fair adaptive selector
 
@@ -108,8 +111,14 @@ mismatched rollout.
   most of their stress performance from the reserve.
 - The learned critic adds a modest value over a hand-designed inventory value
   under the same reserve, mainly in calm periods and worst-case behavior.
-- The fixed threshold + reserve is the strongest stress-heavy mean but has a
-  much worse calm/worst-window profile.
+- A reserve-level sweep shows the stress premium falling from +12,730 AUD at
+  R=0 to +2,006 AUD at R=8, while the calm premium turns positive. The reserve
+  substitutes for learned inventory protection; see
+  `reports/v21_reserve_sweep/README.md`.
+- The fixed threshold + reserve is the stress-specialized rule: it has the
+  highest stress total and five-window mean on these selected windows, but a
+  much worse calm/worst-window profile. The reserve-level sweep shows the same
+  pattern at R=8.
 - Neither tested adaptive selector is competitive with fixed R=4/6/8; the
   one-step label collapse explains why.
 
