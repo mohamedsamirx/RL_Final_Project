@@ -75,3 +75,19 @@ def test_v24_continuous_shield_artifacts_are_complete():
     )
     assert "apr_2025" in payload["test_events"]
     assert "feb_2026" in payload["test_events"]
+
+
+def test_v24_rl_curve_artifacts_are_complete():
+    payload = json.loads(
+        (ROOT / "reports/v24_continuous_pcis/v24_rl_curve.json").read_text()
+    )
+    test = pd.read_csv(ROOT / "reports/v24_continuous_pcis/v24_rl_test.csv")
+    assert len(test) == 8
+    assert int(test.infeasible_intervals.sum()) == 0
+    reserves = [reserve for _, reserve in payload["chosen_curve"]]
+    assert all(0.0 <= reserve <= 20.0 for reserve in reserves)
+    assert all(
+        reserves[index] >= reserves[index + 1] - 1e-9
+        for index in range(len(reserves) - 1)
+    )
+    assert payload["test"]["stress_total"] > 0
