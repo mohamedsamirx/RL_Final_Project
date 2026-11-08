@@ -1,0 +1,52 @@
+{
+  "reserve_mwh": 6.0,
+  "eta": 0.94868,
+  "degradation_aud_mwh": 10.0,
+  "rows": [
+    {
+      "context": "oct_stress_2026",
+      "label": "Oct 2026, 1 h before spike",
+      "price_aud_mwh": 299.81,
+      "A_aud_mwh": 274.9369508,
+      "lambda_at_R": 106.297,
+      "reserve_shadow_price": 168.63995079999998,
+      "binding": true
+    },
+    {
+      "context": "jun_stress_2025",
+      "label": "Jun 2025, 1 h before spike",
+      "price_aud_mwh": 299.99,
+      "A_aud_mwh": 275.1077132,
+      "lambda_at_R": 91.3308,
+      "reserve_shadow_price": 183.77691319999997,
+      "binding": true
+    },
+    {
+      "context": "dec_2025",
+      "label": "Dec 2025, calm midday",
+      "price_aud_mwh": 35.46,
+      "A_aud_mwh": 24.1533928,
+      "lambda_at_R": 82.1468,
+      "reserve_shadow_price": 0.0,
+      "binding": false
+    },
+    {
+      "context": "jul_2025",
+      "label": "Jul 2025, negative trough",
+      "price_aud_mwh": -20.37,
+      "A_aud_mwh": -28.8114116,
+      "lambda_at_R": 83.2164,
+      "reserve_shadow_price": 0.0,
+      "binding": false
+    },
+    {
+      "context": "fresh_nov_2026",
+      "label": "Nov 2026, fresh holdout",
+      "price_aud_mwh": 99.02,
+      "A_aud_mwh": 84.45149359999999,
+      "lambda_at_R": 80.8388,
+      "reserve_shadow_price": 3.612693599999986,
+      "binding": true
+    }
+  ]
+}

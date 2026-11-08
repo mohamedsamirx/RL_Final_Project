@@ -4,6 +4,9 @@
 real stress events and generalize to new, held-out real stress events better
 than a scalar reserve or a discrete PCIS ladder?
 
+The theory behind the learning/protection interaction is in
+`docs/v24_substitution_theorem.md` and the [theory page](../../website/theory.html).
+
 **Answer (exploratory).** The continuous curve is a balanced frontier point.
 It dominates scalar R=8 on all four aggregate metrics (stress, calm, mean,
 worst), but does not dominate the more aggressive grid4 shield on stress and
