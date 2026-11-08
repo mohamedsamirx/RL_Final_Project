@@ -274,12 +274,13 @@ def build_hypograph_qp(
 
     idx_reserve_d = len(rows)
     if reserve_mwh > 0.0:
+        # Deterministic over every possible clearing outcome: the sum of ALL
+        # lower-price discharge bands cannot consume more than E0 - reserve.
         lower_mask = (p_d_np < reserve_price_threshold).astype(np.float64)
-        for s in range(S):
-            r = np.zeros(N)
-            r[:Bd] = (dt_hours / eta_d) * D[s, :] * lower_mask
-            rows.append(r)
-            rhs.append(float(max(0.0, E0 - reserve_mwh)))
+        r = np.zeros(N)
+        r[:Bd] = (dt_hours / eta_d) * lower_mask
+        rows.append(r)
+        rhs.append(float(max(0.0, E0 - reserve_mwh)))
     n_reserve_rows = len(rows) - idx_reserve_d
 
     idx_cuts_start = len(rows)

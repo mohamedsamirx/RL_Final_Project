@@ -1,0 +1,21 @@
+{
+  "n_states": 1800,
+  "reserve_levels": [
+    0.0,
+    2.0,
+    4.0,
+    6.0,
+    8.0
+  ],
+  "label_counts": {
+    "0.0": 1747,
+    "2.0": 1,
+    "4.0": 7,
+    "6.0": 10,
+    "8.0": 35
+  },
+  "train_accuracy": 0.9770833253860474,
+  "validation_accuracy": 0.9694444537162781,
+  "checkpoint": "reports/v21_selector/selector_mlp_onestep.pt",
+  "label_mode": "one_step_scenario_lp"
+}

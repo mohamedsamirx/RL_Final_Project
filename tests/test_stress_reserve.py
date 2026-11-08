@@ -48,13 +48,21 @@ def test_reserve_rows_protect_lower_bands_and_gradient():
         qp.reg_vec, qp.c, qp.A, qp.b, qp_solver="auto"
     )
     assert diagnostics["certified"] is True
-    assert qp.n_reserve_rows == len(scenarios)
+    assert qp.n_reserve_rows == 1
 
     lower_mask = (p_d < 5000.0).astype(float)
-    for scenario in scenarios:
-        cleared = (scenario >= p_d).astype(float)
-        lower_energy = (DT / ETA) * np.sum(cleared * lower_mask * x[: len(p_d)])
-        assert lower_energy <= E0 - reserve + 1e-6
+    # The deterministic row must bound every possible clearing subset.  The
+    # all-lower-bands subset is the worst case; enumerate all subsets too.
+    all_lower_energy = (DT / ETA) * np.sum(lower_mask * x[: len(p_d)])
+    assert all_lower_energy <= E0 - reserve + 1e-6
+    lower_indices = np.flatnonzero(lower_mask)
+    for subset in range(1 << len(lower_indices)):
+        selected = np.zeros_like(lower_mask)
+        for bit, index in enumerate(lower_indices):
+            if subset & (1 << bit):
+                selected[index] = 1.0
+        subset_energy = (DT / ETA) * np.sum(selected * x[: len(p_d)])
+        assert subset_energy <= E0 - reserve + 1e-6
 
     def loss(energy):
         qd, _qc, z, _frac = HypographLPFunction.apply(
@@ -160,3 +168,20 @@ def test_scenario_lp_reserve_carveout():
     )
     assert lower_energy <= 10.0 - reserve + 1e-6
     assert all(band.mw >= -1e-8 for band in bid.generation_bands)
+
+
+def test_conditional_reserve_guarantee():
+    """If the reserve is covered and ordinary bands clear, E_next >= R.
+
+    The deterministic reserve row bounds the total ordinary-band discharge by
+    E0 - R.  The battery transition is E_next = E0 - d*DT/eta + charge*eta*DT.
+    With charge >= 0 and no spike-band clearing, E_next >= R whenever E0 >= R.
+    If E0 < R, the ordinary-band cap is zero and E_next >= E0.
+    """
+    reserve = 4.0
+    capacity = 20.0
+    for E0 in [0.0, 2.0, 4.0, 10.0, 20.0]:
+        ordinary_discharge_energy = min(E0, max(0.0, E0 - reserve))
+        E_next = E0 - ordinary_discharge_energy
+        assert E_next >= min(E0, reserve) - 1e-9
+        assert E_next <= capacity

@@ -118,7 +118,8 @@ def main():
     para(85, 110, W - 170,
          "Operating value = energy cash + reserve capacity cash − modeled wear + training-median terminal inventory change. "
          "Foundations: Li et al. (2024), arXiv:2402.19110 &amp; 2401.15853; Elmachtoub &amp; Grigas, arXiv:1710.08005. Data: AEMO.", 17, MUTED)
-    text(85, 28, "Interactive results, dispatch replay and audit downloads: solar-battery-research-samir.starrymacaw7.chatgpt.site", 19, INK)
+    text(85, 68, "V21 attribution: deterministic reserve guarantee + six controllers · the reserve dominates stress revenue; learning improves calm/worst-window balance.", 18, INK)
+    text(85, 28, "Interactive results, dispatch replay, reserve selector and audit downloads: solar-battery-research-samir.starrymacaw7.chatgpt.site", 19, INK)
     c.linkURL("https://solar-battery-research-samir.starrymacaw7.chatgpt.site", (85, 22, W - 85, 51))
     c.showPage()
     c.save()

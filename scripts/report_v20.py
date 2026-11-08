@@ -257,6 +257,12 @@ def main():
     policy_summary["calm_cost_vs_fixed0"] = (
         fixed0_calm - policy_summary["calm_total_dec_jul_nov"]
     )
+    fixed0_stress = policy_summary.loc[
+        policy_summary.policy == "fixed0", "stress_gain_oct_jun"
+    ].iloc[0]
+    policy_summary["stress_uplift_vs_fixed0"] = (
+        policy_summary["stress_gain_oct_jun"] - fixed0_stress
+    )
     fig_corrected(accounting, old)
     fig_fixed_grid(policy_summary)
     fig_adaptive_scatter(policy_summary)
@@ -291,8 +297,9 @@ def main():
             f"{row.oct_battery_capture*100:.1f}% | {fmt(val('jun_stress_2025'))} | "
             f"{row.jun_battery_capture*100:.1f}% | {fmt(val('dec_2025'))} | "
             f"{fmt(val('jul_2025'))} | {fmt(val('fresh_nov_2026'))} | "
-            f"{fmt(row.stress_gain_oct_jun)} | {fmt(row.calm_total_dec_jul_nov)} | "
-            f"{fmt(row.calm_cost_vs_fixed0)} | {fmt(row.five_window_mean)} | {fmt(row.worst_window)} |"
+            f"{fmt(row.stress_gain_oct_jun)} | {fmt(row.stress_uplift_vs_fixed0)} | "
+            f"{fmt(row.calm_total_dec_jul_nov)} | {fmt(row.calm_cost_vs_fixed0)} | "
+            f"{fmt(row.five_window_mean)} | {fmt(row.worst_window)} |"
         )
     adaptive_rows = []
     adaptive = policy_summary[
@@ -308,7 +315,8 @@ def main():
             f"| {POLICY_LABELS.get(row.policy, row.policy)} | {fmt(val('oct_stress_2026'))} | "
             f"{row.oct_battery_capture*100:.1f}% | {fmt(val('jun_stress_2025'))} | "
             f"{row.jun_battery_capture*100:.1f}% | {fmt(row.stress_gain_oct_jun)} | "
-            f"{fmt(row.calm_total_dec_jul_nov)} | {fmt(row.calm_cost_vs_fixed0)} | "
+            f"{fmt(row.stress_uplift_vs_fixed0)} | {fmt(row.calm_total_dec_jul_nov)} | "
+            f"{fmt(row.calm_cost_vs_fixed0)} | "
             f"{fmt(row.five_window_mean)} | {fmt(row.worst_window)} | "
             f"{fmt(row.stress_gain_oct_jun - fixed_x.stress_gain_oct_jun)} |"
         )
@@ -329,6 +337,11 @@ def main():
     infeas_total = int(per_window.total_infeasible_intervals.sum())
     readme = f"""# V20: corrected stress accounting and adaptive reserve
 
+> **V21 update:** the adaptive-reserve subsection is superseded by the fair
+> one-step selector and the learning-versus-optimization attribution in
+> `reports/v21_attribution/README.md`. The V20 corrected accounting, fixed
+> reserve grid and fixed-vs-adaptive negative result remain valid.
+
 **Predecessor:** V19 at commit `dcfe897`.
 
 ## 1. P0 accounting correction
@@ -337,8 +350,10 @@ V19 divided hybrid plant revenue (solar + battery) by a battery-only oracle.
 V20 reports two separate quantities:
 
 - **battery discharge capture** against the battery-only oracle;
-- **hybrid incremental spike revenue** against the passive-solar baseline,
-  with a hybrid oracle replayed through the same `execute_joint` physics.
+- **hybrid incremental spike revenue** against the passive-solar baseline.
+  V21 replaces the earlier battery-schedule replay oracle with a true joint
+  battery + solar + connection perfect-foresight LP; the V20
+  spike-incremental values are unchanged.
 
 | Model | Oct battery capture | Oct hybrid capture | June battery capture | June hybrid capture | Infeasible intervals |
 |---|---:|---:|---:|---:|---:|
@@ -361,23 +376,23 @@ infeasible intervals.
 
 All rows use the frozen six-band `qp_grid6` critic. Only the reserve changes.
 
-| Policy | Oct inc | Oct capture | June inc | June capture | Dec | Jul | Nov fresh | Stress gain | Calm revenue | Calm cost vs R=0 | Five-window mean | Worst window |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Policy | Oct inc | Oct capture | June inc | June capture | Dec | Jul | Nov fresh | Stress total | Uplift vs R=0 | Calm revenue | Calm cost vs R=0 | Five-window mean | Worst window |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 {chr(10).join(fixed_rows)}
 
 ![Fixed reserve grid](fig_v20_fixed_grid.png)
 
-The fixed grid traces an efficient frontier: stress gain rises monotonically
+The fixed grid traces an efficient frontier: stress total rises monotonically
 with the reserve, from 38,458 AUD at R=0 to 167,246 AUD at R=8, while the calm
-revenue sacrificed rises from 0 to 8,109 AUD. R=6 is the lower-cost compromise
-(151,325 AUD stress gain for 5,507 AUD calm cost); R=8 has the highest
-five-window mean (40,511 AUD) and the highest stress gain, at the largest calm
-cost.
+revenue sacrificed rises from 0 to 8,109 AUD. R=6 earns **151,325 AUD total
+across the two stress windows**, an **uplift of 112,867 AUD over R=0**, for a
+5,507 AUD calm cost. R=8 has the highest five-window mean (40,511 AUD) and the
+highest stress total (167,246 AUD), with a 128,788 AUD uplift over R=0.
 
 ## 3. Causal adaptive reserve
 
-| Policy | Oct inc | Oct capture | June inc | June capture | Stress gain | Calm revenue | Calm cost vs R=0 | Five-window mean | Worst window | Stress gain vs fixed 4 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Policy | Oct inc | Oct capture | June inc | June capture | Stress total | Uplift vs R=0 | Calm revenue | Calm cost vs R=0 | Five-window mean | Worst window | Stress uplift vs fixed 4 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 {chr(10).join(adaptive_rows)}
 
 ![Adaptive trade-off](fig_v20_adaptive_scatter.png)

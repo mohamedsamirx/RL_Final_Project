@@ -7,7 +7,9 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
-- **[New: V20 corrected stress accounting and adaptive reserve](reports/v20_adaptive_reserve/README.md)** · [protocol](docs/v20_accounting_and_reserve_protocol.md)
+- **[New: V21 conditional reserve guarantee and learning-versus-optimization attribution](reports/v21_attribution/README.md)** · [guarantee proof](docs/v21_reserve_guarantee.md)
+  - Replaces the per-scenario reserve rows with one deterministic row over every ordinary-price band, proves the conditional inventory guarantee \(E_t\ge R \Rightarrow E_{t+1}\ge R\), and replaces the replay hybrid oracle with a true joint battery+solar+connection perfect-foresight LP. The six-controller attribution separates the reserve, scenario optimization, and learned critic: the reserve dominates, while the learned critic adds a modest calm/worst-window benefit over a hand-designed value. A fair one-step selector shows the adaptive-reserve failure is credit assignment, not MLP capacity.
+- **[V20 corrected stress accounting and adaptive reserve](reports/v20_adaptive_reserve/README.md)** · [protocol](docs/v20_accounting_and_reserve_protocol.md)
   - Fixes the V19 capture ratio (hybrid plant revenue was divided by a battery-only oracle), records every infeasible execution, re-evaluates October/June with battery-only capture and hybrid incremental revenue, and compares fixed reserves 0/2/4/6/8 MWh with causal adaptive rules and a battery-matched Spike Guard. Data provenance and a verification script are committed.
 - **[V19 stress-aware bidding — spike-reserve carve-out](reports/v19_stress_dfl/README.md)** · [literature review](docs/v19_literature_review.md) · [protocol](docs/v19_stress_protocol.md)
   - Carves a fraction of stored energy out of normal arbitrage and offers it only in a high-price spike band. On the real October 2026 NEM event, the reserve lifts spike capture from 37% to 94% (4 MWh) or 100% (6 MWh); it also generalizes to the June 2025 NEM event. The synthetic holdout identifies the boundary: when the baseline already has charge, the reserve only costs opportunity. It is a stress hedge, not a universal improvement.
@@ -58,6 +60,7 @@ bidding system or a reproduction of the supplied papers.
 - [V4 primary-source research review](docs/research/v4_mechanism_review.md)
 
 - [Interactive project website](https://solar-battery-research-samir.starrymacaw7.chatgpt.site) (private, owner sign-in required)
+- [V21 interactive reserve selector](website/reserve_selector.html) (static source; precomputed October 2026 trajectories at 0/2/4/6/8 MWh)
 - [A1 research poster](output/pdf/solar-storage-poster.pdf)
 - [Website/poster build instructions and checks](website/README.md)
 
@@ -158,6 +161,26 @@ PYTHONPATH=src:scripts python scripts/verify_economic_consistency_report.py
 
 This post-hoc audit reads existing trajectories only. It fits and selects
 nothing, changes no frozen eight-block result, and requires no new download.
+
+## Reproduce the V21 guarantee and attribution study
+
+```bash
+PYTHONPATH=src:scripts python scripts/v21_attribution_study.py --workers 3
+PYTHONPATH=src:scripts python scripts/v21_train_selector_onestep.py
+PYTHONPATH=src:scripts python scripts/v20_eval_mlp.py --workers 3 \
+  --checkpoint reports/v21_selector/selector_mlp_onestep.pt --prefix v21_mlp_onestep
+PYTHONPATH=src:scripts python scripts/report_v21.py
+PYTHONPATH=src:scripts python scripts/build_reserve_selector_data.py
+```
+
+The attribution uses the existing V19 checkpoints and five windows, so it needs
+no new market download. `tests/test_stress_reserve.py` enumerates every
+ordinary-band clearing subset and checks the conditional transition;
+`tests/test_v21_attribution.py` checks the hand-designed baselines and verifies
+that the joint hybrid oracle dominates the replay schedule with no simultaneous
+charge/discharge. The interactive reserve selector is
+`website/reserve_selector.html`, backed by the precomputed
+`website/reserve_data.json`.
 
 ## Reproduce the V20 accounting and adaptive-reserve study
 

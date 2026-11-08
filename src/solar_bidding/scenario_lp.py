@@ -465,11 +465,12 @@ def solve_hypograph_continuation_scenario_lp_bid(
             row[B_d : B_d + B_c] = -(eta_c * DT) * c_mask
             A_ub.append(row)
             b_ub.append(float(energy))
-            # lower bands must leave the reserve untouched
-            row = np.zeros(n_vars, dtype=np.float64)
-            row[:B_d] = (DT / eta_d) * d_mask * lower_mask_d
-            A_ub.append(row)
-            b_ub.append(float(max(0.0, energy - reserve_mwh)))
+        # Deterministic over every possible clearing outcome: ALL lower-price
+        # bands together cannot consume more than energy - reserve.
+        row = np.zeros(n_vars, dtype=np.float64)
+        row[:B_d] = (DT / eta_d) * lower_mask_d
+        A_ub.append(row)
+        b_ub.append(float(max(0.0, energy - reserve_mwh)))
 
     # Constraint 4: Physical Power Limits
     row_d = np.zeros(n_vars, dtype=np.float64)
