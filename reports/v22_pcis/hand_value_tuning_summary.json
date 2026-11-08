@@ -1,0 +1,58 @@
+{
+  "tuning_windows": [
+    "mar_2026",
+    "aug_2026",
+    "nov_2025"
+  ],
+  "evaluation_windows": [
+    "oct_stress_2026",
+    "jun_stress_2025",
+    "dec_2025",
+    "jul_2025",
+    "fresh_nov_2026"
+  ],
+  "reserve_mwh": 6.0,
+  "best": {
+    "base_value": 80.0,
+    "scarcity_value": 40.0,
+    "tuning_mean": 3864.497092207572,
+    "tuning_min": 930.046736031838
+  },
+  "evaluation": [
+    {
+      "base_value": 80.0,
+      "scarcity_value": 40.0,
+      "window": "oct_stress_2026",
+      "incremental_battery_aud": 60687.82828884266,
+      "infeasible_intervals": 0
+    },
+    {
+      "base_value": 80.0,
+      "scarcity_value": 40.0,
+      "window": "jun_stress_2025",
+      "incremental_battery_aud": 93323.32837316269,
+      "infeasible_intervals": 0
+    },
+    {
+      "base_value": 80.0,
+      "scarcity_value": 40.0,
+      "window": "dec_2025",
+      "incremental_battery_aud": 27396.453765257123,
+      "infeasible_intervals": 0
+    },
+    {
+      "base_value": 80.0,
+      "scarcity_value": 40.0,
+      "window": "jul_2025",
+      "incremental_battery_aud": 8665.243635661427,
+      "infeasible_intervals": 0
+    },
+    {
+      "base_value": 80.0,
+      "scarcity_value": 40.0,
+      "window": "fresh_nov_2026",
+      "incremental_battery_aud": 1557.6753739464493,
+      "infeasible_intervals": 0
+    }
+  ]
+}

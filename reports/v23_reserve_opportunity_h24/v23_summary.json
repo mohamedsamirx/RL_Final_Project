@@ -1,0 +1,120 @@
+{
+  "horizon_steps": 288,
+  "horizon_hours": 24.0,
+  "reserves": [
+    0.0,
+    2.0,
+    4.0,
+    6.0,
+    8.0
+  ],
+  "states": 97,
+  "windows": [
+    "oct_stress_2026",
+    "jun_stress_2025",
+    "dec_2025",
+    "jul_2025",
+    "fresh_nov_2026"
+  ],
+  "folds": [
+    {
+      "test_window": "oct_stress_2026",
+      "train_states": 78,
+      "test_states": 19,
+      "fixed_reserve": 8.0,
+      "fixed_value": 37848.02790248084,
+      "hindsight_value": 38317.69966455698,
+      "opportunity": 469.671762076141,
+      "causal_value": 37908.78637072664,
+      "causal_capture": 0.12936368151497793,
+      "causal_choice_counts": {
+        "0.0": 1,
+        "2.0": 1,
+        "4.0": 0,
+        "6.0": 2,
+        "8.0": 15
+      }
+    },
+    {
+      "test_window": "jun_stress_2025",
+      "train_states": 79,
+      "test_states": 18,
+      "fixed_reserve": 6.0,
+      "fixed_value": 29011.62486253562,
+      "hindsight_value": 32270.496346321346,
+      "opportunity": 3258.871483785726,
+      "causal_value": 29015.92886578232,
+      "causal_capture": 0.0013207035834686858,
+      "causal_choice_counts": {
+        "0.0": 1,
+        "2.0": 0,
+        "4.0": 0,
+        "6.0": 7,
+        "8.0": 10
+      }
+    },
+    {
+      "test_window": "dec_2025",
+      "train_states": 77,
+      "test_states": 20,
+      "fixed_reserve": 8.0,
+      "fixed_value": 6889.484998452759,
+      "hindsight_value": 7346.909804077572,
+      "opportunity": 457.4248056248125,
+      "causal_value": 7196.180065447754,
+      "causal_capture": 0.6704819310707674,
+      "causal_choice_counts": {
+        "0.0": 10,
+        "2.0": 2,
+        "4.0": 1,
+        "6.0": 1,
+        "8.0": 6
+      }
+    },
+    {
+      "test_window": "jul_2025",
+      "train_states": 77,
+      "test_states": 20,
+      "fixed_reserve": 8.0,
+      "fixed_value": 2376.0541291482723,
+      "hindsight_value": 2751.420827037211,
+      "opportunity": 375.3666978889387,
+      "causal_value": 2466.924217485337,
+      "causal_capture": 0.24208351153183783,
+      "causal_choice_counts": {
+        "0.0": 0,
+        "2.0": 0,
+        "4.0": 4,
+        "6.0": 5,
+        "8.0": 11
+      }
+    },
+    {
+      "test_window": "fresh_nov_2026",
+      "train_states": 77,
+      "test_states": 20,
+      "fixed_reserve": 8.0,
+      "fixed_value": 2977.758957753238,
+      "hindsight_value": 2989.956655388775,
+      "opportunity": 12.19769763553677,
+      "causal_value": 2966.989593248335,
+      "causal_capture": -0.8829014152250798,
+      "causal_choice_counts": {
+        "0.0": 1,
+        "2.0": 0,
+        "4.0": 11,
+        "6.0": 6,
+        "8.0": 2
+      }
+    }
+  ],
+  "mean_opportunity": 914.7064894022311,
+  "mean_causal_capture": 0.032069682495194395,
+  "best_reserve_frequency": {
+    "0.0": 51,
+    "2.0": 17,
+    "4.0": 1,
+    "6.0": 16,
+    "8.0": 12
+  }
+}

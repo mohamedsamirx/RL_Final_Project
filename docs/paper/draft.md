@@ -65,7 +65,7 @@ value critic achieves **AUD 153,972.54 $\pm$ 549.89 (97.6% spike capture)** and 
 six regimes with **\$131.12 AUD/MWh** aggregate incremental capital efficiency.
 The contribution is a bounded, reproducible empirical and control-theoretic synthesis of decision
 transferability, concave Bellman co-state grounding, and compliant BDU functional policies in extreme merchant regimes.
-A final controlled attribution separates the reserve constraint, scenario optimization, and the learned inventory value on identical dates and battery limits: the reserve dominates stress revenue, while learning mainly improves calm-period and worst-window behavior. A fair one-step selector shows that the tested adaptive-reserve failure is a credit-assignment problem, not an MLP-capacity limit, and the reserve guarantee is an inventory property rather than a claim about spike participation. A reserve-level sweep shows the learning premium declining from +12,730 AUD at R=0 to +2,006 AUD at R=8, consistent with the reserve substituting for learned inventory protection. The paper also makes the state/action/transition/reward model explicit and adds phase-portrait, value-slice and Bellman-contraction diagnostics.
+A final controlled attribution separates the reserve constraint, scenario optimization, and the learned inventory value on identical dates and battery limits: the reserve dominates stress revenue, while learning mainly improves calm-period and worst-window behavior, although that premium is not robust to tuning the hand-designed value. A fair one-step selector shows that the tested adaptive-reserve failure is a credit-assignment problem, not an MLP-capacity limit, and the reserve guarantee is an inventory property rather than a claim about spike participation. A reserve-level sweep shows the learning premium declining from +12,730 AUD at R=0 to +2,006 AUD at R=8, consistent with the reserve substituting for learned inventory protection. The paper also makes the state/action/transition/reward model explicit and adds phase-portrait, value-slice and Bellman-contraction diagnostics. A multi-threshold certified inventory shield moves the stress/mean frontier beyond a scalar reserve. A paired counterfactual study then shows that most per-state reserve-switching value is explained by choosing a better fixed reserve for the window; residual state-level switching is small and not captured by a causal selector.
 
 ---
 
@@ -1360,8 +1360,13 @@ action space, dates and 6 MWh reserve fixed:
 
 The reserve is the dominant mechanism in every controller. Under the same
 reserve, the learned critic adds +3,695 AUD stress total, +95 AUD calm total
-and +758 AUD five-window mean over the hand-designed inventory value: a
-modest learning contribution. Paired by seed, it gains 619 AUD in October
+and +758 AUD five-window mean over the **default** hand-designed inventory
+value: a modest learning contribution. V22 later tuned the hand value on
+March/August/November 2025, outside these five windows; the tuned hand value at
+R=6 earns 154,011 stress / 37,619 calm / 38,326 mean / 1,558 worst, versus
+151,325 / 37,911 / 37,847 / 1,701 for the learned critic. The learned-critic
+premium is therefore **not robust to tuning the non-neural baseline**; the
++3,695 / +758 numbers are relative to the default 35/85 cuts. Paired by seed, it gains 619 AUD in October
 (5/5 seeds; 95% CI 52–1,186) and 3,076 AUD in June (5/5; 95% CI −495–6,647),
 but loses 326 AUD in December (0/5). The learned value is a real but
 regime-dependent improvement, not a uniform gain. Among the six R=0/R=6
@@ -1485,6 +1490,108 @@ or market clearing.
 | Infinite-horizon MDPs | stylized value iteration, contraction residual and policy map |
 | Approximate Bellman equations | learned concave critic and shadow-price cuts |
 | Monte Carlo / fitted Q | scenario sampling and counterfactual labels |
+
+##### V22: price-contingent inventory shielding
+
+The single reserve asks one binary question: protect \(R\) MWh for prices
+above a threshold. V22 replaces it with a ladder of price-conditioned floors.
+For thresholds \(\tau_1<\cdots<\tau_K\) and nonincreasing reserves
+\(R_1\ge\cdots\ge R_K\), the scenario LP imposes
+
+\[
+\frac{\Delta t}{\eta_d}
+\sum_{b:\,p_b<\tau_k}q_{d,b}
+\le \max(0,E_t-R_k)
+\qquad\text{for every }k.
+\]
+
+If the realized price is below \(\tau_k\), every clearing band is below
+\(\tau_k\), so the row implies \(E_{t+1}\ge R_k\) whenever \(E_t\ge R_k\) and
+charging is nonnegative. This is the same conditional-inventory logic as V21,
+extended to multiple price regions; the full proof is in
+`docs/v22_pcis_guarantee.md`. The rows are linear and were added to the
+existing six-band scenario LP without retraining the critic.
+
+Three ladders were specified before evaluation:
+
+- audit: (500, 8), (5000, 4), (15000, 1) MWh;
+- grid3: (350, 10), (1500, 6), (5000, 3) MWh;
+- grid4: (350, 12), (1500, 8), (5000, 4), (15000, 1) MWh.
+
+All 90 new runs had zero infeasible intervals. The frontier comparison is:
+
+| Controller | Configuration | Stress total | Calm total | Five-window mean | Worst window |
+|---|---|---:|---:|---:|---:|
+| Fixed threshold | scalar R=8 | 183,711 | 26,804 | 42,103 | 646 |
+| Hand value + LP | scalar R=8 | 165,240 | 35,053 | 40,058 | 1,218 |
+| Learned critic + LP | scalar R=8 | 167,246 | 35,309 | 40,511 | 1,340 |
+| Learned critic + LP | PCIS grid4 | **187,284** | 31,982 | **43,853** | 621 |
+| Learned critic + LP | PCIS audit | 174,561 | **36,184** | 42,149 | **1,340** |
+| Learned critic + LP | PCIS grid3 | 160,094 | 34,531 | 38,925 | 881 |
+
+The four-threshold grid4 shield moves the frontier outward: it beats the
+learned scalar R=8 on stress and five-window mean, and it beats the fixed
+threshold R=8 on stress, calm and mean, while being slightly worse on the
+worst window. The hand-designed grid4 is within 0.3% of the learned version
+(186,737 stress / 43,751 mean vs 187,284 / 43,853), so the shield does not
+require the neural critic. The audit ladder is the more balanced point: less stress than
+grid4, but more calm revenue and a much better worst window. This is a
+frontier shift, not universal dominance.
+
+The fixed-threshold rule was also tuned on March 2026, August 2026 and
+November 2025, outside the five evaluation windows. The best tuning
+configuration (charge 20, ordinary 100, spike 1,500 AUD/MWh) earns 130,626
+stress, 38,631 calm, 33,852 mean and 1,940 worst on the evaluation windows. It
+is calm-oriented and does not challenge the PCIS-grid4 frontier; the untuned
+fixed R=8 rule remains the stronger stress-specialized baseline. This confirms
+that the rule baseline is sensitive to the tuning objective and is not merely a
+strawman.
+
+The V22 result is exploratory. The ladders were specified ex ante, but they
+were evaluated on the same five selected windows; this is not an independent
+held-out tuning result. The closest literature is compared in
+`docs/v22_literature.md`: layered bids and risk-aware SOC reserves already
+exist, so the distinctive claim must be the certified multi-threshold shield
+and its empirical interaction with learned valuation, not the existence of
+layers.
+
+![V22 frontier](../../reports/v22_pcis/fig_v22_pcis_frontier.png)
+
+##### V23: counterfactual reserve opportunity
+
+The V22 shield is a structural change. V23 asks a different question: within a
+scalar reserve class, is there enough per-state variation to justify learning a
+causal reserve selector?
+
+For a collection of states, every reserve in {0, 2, 4, 6, 8} MWh is evaluated
+under the same actual future trajectory and the same continuation policy. The
+reserve is held fixed for a 12 h or 24 h rollout; the learned-critic scenario LP
+replans the bid every five minutes. The comparison is paired by state, and the
+future path is used only for evaluation. The fixed reserve is selected on four
+training windows and tested on the held-out window; a RandomForest selector uses
+only causal features.
+
+| Horizon | States | Mean total opportunity | Window-level fixed gap | Per-state switching | Causal capture |
+|---|---:|---:|---:|---:|---:|
+| 12 h | 147 | 404 AUD | 225 AUD | 179 AUD | −0.54 |
+| 24 h | 97 | 915 AUD | 808 AUD | 106 AUD | +0.03 |
+
+Most of the hindsight opportunity is explained by choosing a better fixed
+reserve **for the held-out window**, not by switching reserve **within** the
+window. The residual per-state switching is small and concentrated in a few
+June/October states. The causal RandomForest does not capture it reliably: it
+is positive on some calm windows but strongly negative on June and November.
+
+The conclusion is negative for per-state adaptive reserve learning in this
+scalar class and horizon. It does not prove adaptive reserves impossible; it
+says that a regime-level fixed reserve or a richer structural shield (V22) is
+the higher-value direction. This is why the project prioritizes PCIS and
+long-horizon regret labels over another one-step reserve classifier. The
+V23 decision rule is explicit: we do not train a larger CRIC/Laya model yet.
+The next useful test is a richer action class, not another scalar-reserve
+classifier.
+
+![V23 decomposition](../../reports/v23_reserve_opportunity/fig_v23_decomposition.png)
 
 6. **Zero Physical Infeasibilities Across 36,288 Out-of-Sample Intervals**:
    Across all six out-of-sample regimes and all three seeds (36,288 simulated intervals), `DABNetV2` generated **zero hard simulator infeasibilities** and zero cross-direction convexity clearing violations.

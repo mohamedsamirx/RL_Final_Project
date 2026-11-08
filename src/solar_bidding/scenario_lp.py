@@ -11,6 +11,7 @@ Methodology:
 - Candidate generation price bands {p_{d,b}} and consumption price bands {p_{c,b}}.
 - Scenarios {pi^{(s)}} drawn causally from trailing historical price distribution.
 - Decision variables: offered capacities q_{d,b} >= 0 and q_{c,b} >= 0.
+- Price-contingent reserve ladder: one deterministic inventory row per threshold.
 - Cleared volumes per scenario are linear in q:
     x^{(s)} = sum_{b: p_{d,b} <= pi^{(s)}} q_{d,b}
     y^{(s)} = sum_{b: p_{c,b} >= pi^{(s)}} q_{c,b}
@@ -31,7 +32,7 @@ Architectural Modes Supported:
    - Direct epigraph/hypograph cutting planes: z_s <= a_k * E'_s + b_k
      where E'_s = E_t + (y^{(s)} * eta_c - x^{(s)} / eta_d) * DT is the post-dispatch energy.
 """
-from typing import Optional
+from typing import Optional, Sequence
 import numpy as np
 import pandas as pd
 from scipy.optimize import linprog
@@ -285,6 +286,41 @@ def solve_factorial_scenario_lp_bid(
     return bid
 
 
+def _normalize_reserve_ladder(
+    reserve_ladder: Optional[Sequence[tuple[float, float]]],
+    reserve_mwh: float,
+    reserve_price_threshold: float,
+) -> list[tuple[float, float]]:
+    """Validate and normalize a price-conditioned reserve ladder.
+
+    Thresholds must be strictly increasing and protected reserves must be
+    nonincreasing.  A scalar ``reserve_mwh`` is converted to a one-row ladder.
+    """
+    if reserve_ladder is None:
+        if reserve_mwh <= 0.0:
+            return []
+        return [(float(reserve_price_threshold), float(reserve_mwh))]
+
+    ladder = sorted(
+        [(float(threshold), float(reserve)) for threshold, reserve in reserve_ladder],
+        key=lambda item: item[0],
+    )
+    if not ladder:
+        return []
+    if any(threshold <= 0.0 for threshold, _ in ladder):
+        raise ValueError("reserve thresholds must be positive")
+    if len({threshold for threshold, _ in ladder}) != len(ladder):
+        raise ValueError("reserve thresholds must be unique")
+    for index in range(1, len(ladder)):
+        if ladder[index][0] <= ladder[index - 1][0]:
+            raise ValueError("reserve thresholds must be strictly increasing")
+        if ladder[index][1] > ladder[index - 1][1] + 1e-9:
+            raise ValueError("protected reserves must be nonincreasing")
+    if any(reserve < 0.0 for _, reserve in ladder):
+        raise ValueError("protected reserves must be nonnegative")
+    return ladder
+
+
 def solve_hypograph_continuation_scenario_lp_bid(
     frame: pd.DataFrame,
     t: int,
@@ -304,6 +340,7 @@ def solve_hypograph_continuation_scenario_lp_bid(
     enforce_slice_limits: bool = False,
     reserve_mwh: float = 0.0,
     reserve_price_threshold: float = 5000.0,
+    reserve_ladder: Optional[Sequence[tuple[float, float]]] = None,
 ) -> BDUBid:
     """Exact Piecewise-Linear Concave Continuation Hypograph Scenario LP.
     
@@ -450,11 +487,13 @@ def solve_hypograph_continuation_scenario_lp_bid(
         A_ub.append(row)
         b_ub.append(0.0)
 
-    # Constraint 3: Scenario energy feasibility and optional spike reserve.
-    # The lower-price bands may not consume more than energy - reserve_mwh;
-    # bands at/above the spike threshold may use the reserved energy.
-    if reserve_mwh > 0.0:
-        lower_mask_d = (p_d_grid < reserve_price_threshold).astype(np.float64)
+    # Constraint 3: Scenario energy feasibility and optional reserve ladder.
+    # For each threshold tau_k, all bands priced below tau_k together cannot
+    # consume below R_k.  This is deterministic over every clearing outcome.
+    ladder = _normalize_reserve_ladder(
+        reserve_ladder, reserve_mwh, reserve_price_threshold
+    )
+    if ladder:
         for s in range(S):
             pi = scenarios[s]
             d_mask = (pi >= p_d_grid).astype(np.float64)
@@ -465,12 +504,14 @@ def solve_hypograph_continuation_scenario_lp_bid(
             row[B_d : B_d + B_c] = -(eta_c * DT) * c_mask
             A_ub.append(row)
             b_ub.append(float(energy))
-        # Deterministic over every possible clearing outcome: ALL lower-price
-        # bands together cannot consume more than energy - reserve.
-        row = np.zeros(n_vars, dtype=np.float64)
-        row[:B_d] = (DT / eta_d) * lower_mask_d
-        A_ub.append(row)
-        b_ub.append(float(max(0.0, energy - reserve_mwh)))
+        for threshold, reserve in ladder:
+            if reserve <= 0.0:
+                continue
+            lower_mask_d = (p_d_grid < float(threshold)).astype(np.float64)
+            row = np.zeros(n_vars, dtype=np.float64)
+            row[:B_d] = (DT / eta_d) * lower_mask_d
+            A_ub.append(row)
+            b_ub.append(float(max(0.0, energy - reserve)))
 
     # Constraint 4: Physical Power Limits
     row_d = np.zeros(n_vars, dtype=np.float64)
