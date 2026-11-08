@@ -45,3 +45,33 @@ def test_v23_fold_summary_covers_all_windows():
     )
     assert payload["states"] == 147
     assert payload["horizon_hours"] == 12.0
+
+
+def test_v24_continuous_curve_is_monotone_and_bounded():
+    from v24_continuous_pcis import curve_from_logits, logits_from_reserves
+
+    ladder = curve_from_logits(logits_from_reserves([12.0, 8.0, 4.0, 1.0]))
+    reserves = [reserve for _, reserve in ladder]
+    assert all(0.0 <= reserve <= 20.0 for reserve in reserves)
+    assert all(
+        reserves[index] >= reserves[index + 1] - 1e-9
+        for index in range(len(reserves) - 1)
+    )
+    assert all(threshold > 0 for threshold, _ in ladder)
+
+
+def test_v24_continuous_shield_artifacts_are_complete():
+    payload = json.loads(
+        (ROOT / "reports/v24_continuous_pcis/v24_summary.json").read_text()
+    )
+    test = pd.read_csv(ROOT / "reports/v24_continuous_pcis/v24_test.csv")
+    assert len(test) == 64
+    assert int(test.infeasible_intervals.sum()) == 0
+    reserves = [reserve for _, reserve in payload["chosen_curve"]]
+    assert all(0.0 <= reserve <= 20.0 for reserve in reserves)
+    assert all(
+        reserves[index] >= reserves[index + 1] - 1e-9
+        for index in range(len(reserves) - 1)
+    )
+    assert "apr_2025" in payload["test_events"]
+    assert "feb_2026" in payload["test_events"]

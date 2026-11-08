@@ -13,6 +13,8 @@ bidding system or a reproduction of the supplied papers.
   - Adds a validated multi-threshold reserve ladder to the existing six-band scenario LP. The four-threshold grid-aligned shield moves the stress/mean frontier beyond scalar learned R=8 and beats the fixed-threshold R=8 rule on stress, calm and five-window mean, with a slightly worse worst window. All 90 runs had zero infeasible intervals. The fixed-threshold and hand-designed baselines were tuned on March/August/November 2025; the tuned hand value at R=6 is stress/mean-competitive with the learned critic, so the learning premium is not robust. The PCIS ladders themselves are an exploratory frontier comparison, not a tuned held-out result.
 - **[New: V23 counterfactual reserve opportunity](reports/v23_reserve_opportunity/README.md)**
   - Paired-future study of scalar reserves over 12 h and 24 h. Most of the hindsight switching opportunity is explained by choosing a better fixed reserve for the held-out window; residual per-state switching is small (179 AUD at 12 h, 106 AUD at 24 h) and a causal RandomForest does not capture it. This is a negative result for per-state adaptive reserve learning in the scalar class, and supports the V22 structural shield / regime-level reserve direction. Following the audit's decision rule, we do not train a larger CRIC/Laya model yet.
+- **[New: V24 continuous inventory shield and independent stress events](reports/v24_continuous_pcis/README.md)**
+  - Learns a monotone continuous reserve curve (about 7.2 / 7.2 / 3.4 / 1.1 MWh at 350 / 1,500 / 5,000 / 15,000 AUD/MWh) on older real stress events, validates on newer ones, and tests on the five V21 windows plus two new held-out real stress events (Apr 2025 and Feb 2026) and a calm window. The continuous curve dominates scalar R=8 on stress, calm, mean and worst-window, while remaining a balanced point against the more aggressive grid4 shield. Hand value remains slightly better than the learned critic. All 64 test runs had zero infeasible intervals.
 - **[V20 corrected stress accounting and adaptive reserve](reports/v20_adaptive_reserve/README.md)** · [protocol](docs/v20_accounting_and_reserve_protocol.md)
   - Fixes the V19 capture ratio (hybrid plant revenue was divided by a battery-only oracle), records every infeasible execution, re-evaluates October/June with battery-only capture and hybrid incremental revenue, and compares fixed reserves 0/2/4/6/8 MWh with causal adaptive rules and a battery-matched Spike Guard. Data provenance and a verification script are committed.
 - **[V19 stress-aware bidding — spike-reserve carve-out](reports/v19_stress_dfl/README.md)** · [literature review](docs/v19_literature_review.md) · [protocol](docs/v19_stress_protocol.md)
@@ -179,6 +181,8 @@ PYTHONPATH=src:scripts python scripts/v22_tune_fixed_threshold.py
 PYTHONPATH=src:scripts python scripts/report_v22_pcis.py
 PYTHONPATH=src:scripts python scripts/v23_reserve_opportunity.py --workers 3
 PYTHONPATH=src:scripts python scripts/report_v23.py
+PYTHONPATH=src:scripts python scripts/v24_continuous_pcis.py --workers 3
+PYTHONPATH=src:scripts python scripts/report_v24.py
 PYTHONPATH=src:scripts python scripts/v21_train_selector_onestep.py
 PYTHONPATH=src:scripts python scripts/v20_eval_mlp.py --workers 3 \
   --checkpoint reports/v21_selector/selector_mlp_onestep.pt --prefix v21_mlp_onestep

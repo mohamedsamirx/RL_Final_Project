@@ -80,7 +80,10 @@ presentation build copies both the page and JSON into `dist/`.
 The guarantee text and the V21 attribution findings are in
 `reports/v21_attribution/README.md` and `docs/v21_reserve_guarantee.md` in the
 repository. The reserve-level learning sweep is in
-`reports/v21_reserve_sweep/README.md`.
+`reports/v21_reserve_sweep/README.md`; the V22 shield, V23 opportunity study and
+V24 continuous-shield/independent-event study are linked from the dynamics page
+and live in `reports/v22_pcis/`, `reports/v23_reserve_opportunity/` and
+`reports/v24_continuous_pcis/`.
 
 ## Poster
 
