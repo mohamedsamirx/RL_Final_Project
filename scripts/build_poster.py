@@ -360,8 +360,11 @@ def main():
         "FCAS or hardware compliance; no estimate of a long-run optimal reserve.<br/>"
         "<b>No universal winner:</b> the fixed threshold wins the stress-heavy mean but has ~27k calm and "
         "646 worst; the learned critic is balanced (37.9k calm, 1.7k worst at R=6).<br/>"
+        "<b>V25 strict retest (different battery):</b> the clean chronological ladders did not beat the tuned "
+        "scalar on event mean; the prior V24 curve's gain is exposed by January 2026 validation. The shield "
+        "is a band-conditional guarantee, not a total physical floor.<br/>"
         "<b>Takeaway:</b> learning improves ordinary inventory valuation; explicit protection is what makes "
-        "the policy robust in rare high-consequence events.",
+        "the policy robust in rare high-consequence events, but the protection level is a frontier choice.",
         21,
     )
 
