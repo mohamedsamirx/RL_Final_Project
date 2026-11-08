@@ -1174,38 +1174,50 @@
     "continuous": {
       "intervals": 27648,
       "lp_success_rate": 1.0,
-      "positive_dual_fraction": 0.05128761574074074,
-      "binding_fraction": 0.05128761574074074,
-      "power_limited_fraction": 0.0,
-      "mean_active_dual": 0.6590590046202804,
-      "max_active_dual": 573.9625030625018
+      "positive_dual_fraction": 0.12626591435185186,
+      "binding_fraction": 0.12626591435185186,
+      "tight_fraction": 0.12626591435185186,
+      "power_limited_fraction": 0.8735170717592593,
+      "above_floor_fraction": 0.08138020833333333,
+      "mean_reserve_derivative": 0.8852906178566409,
+      "mean_max_dual": 12.78030327260501,
+      "max_max_dual": 1040.587384990392
     },
     "discrete": {
       "intervals": 27648,
       "lp_success_rate": 1.0,
-      "positive_dual_fraction": 0.026801215277777776,
-      "binding_fraction": 0.026801215277777776,
-      "power_limited_fraction": 0.0,
-      "mean_active_dual": 0.2311802733691335,
-      "max_active_dual": 352.4274997870615
+      "positive_dual_fraction": 0.044741030092592594,
+      "binding_fraction": 0.044741030092592594,
+      "tight_fraction": 0.07425491898148148,
+      "power_limited_fraction": 0.9257450810185185,
+      "above_floor_fraction": 0.003689236111111111,
+      "mean_reserve_derivative": 0.05118439762628122,
+      "mean_max_dual": 3.3289824743843166,
+      "max_max_dual": 539.8064166634383
     },
     "learned_shield": {
       "intervals": 27648,
       "lp_success_rate": 1.0,
-      "positive_dual_fraction": 0.08308015046296297,
-      "binding_fraction": 0.08308015046296297,
-      "power_limited_fraction": 0.0,
-      "mean_active_dual": 0.6224115863020674,
-      "max_active_dual": 503.2622068803379
+      "positive_dual_fraction": 0.17321325231481483,
+      "binding_fraction": 0.17321325231481483,
+      "tight_fraction": 0.20283564814814814,
+      "power_limited_fraction": 0.7971643518518519,
+      "above_floor_fraction": 0.0322265625,
+      "mean_reserve_derivative": 0.24605160238926535,
+      "mean_max_dual": 8.099421022514782,
+      "max_max_dual": 808.2674993544322
     },
     "scalar": {
       "intervals": 27648,
       "lp_success_rate": 1.0,
       "positive_dual_fraction": 0.3430989583333333,
       "binding_fraction": 0.3430989583333333,
-      "power_limited_fraction": 0.0,
-      "mean_active_dual": 63.85488359787628,
-      "max_active_dual": 883.2718252875671
+      "tight_fraction": 0.3430989583333333,
+      "power_limited_fraction": 0.6569010416666666,
+      "above_floor_fraction": 0.015010127314814815,
+      "mean_reserve_derivative": 0.7042253584523377,
+      "mean_max_dual": 63.85488359787628,
+      "max_max_dual": 883.2718252875671
     }
   }
 }
