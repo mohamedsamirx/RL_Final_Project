@@ -1,0 +1,155 @@
+{
+  "thresholds": [
+    350.0,
+    1500.0,
+    5000.0,
+    15000.0
+  ],
+  "train_events": [
+    "jan_2025",
+    "feb_2025",
+    "aug_2026"
+  ],
+  "validation_events": [
+    "jan_2026",
+    "oct_2025",
+    "mar_2026"
+  ],
+  "test_events": [
+    "oct_stress_2026",
+    "jun_stress_2025",
+    "dec_2025",
+    "jul_2025",
+    "fresh_nov_2026",
+    "apr_2025",
+    "feb_2026",
+    "oct_2026"
+  ],
+  "chosen_candidate": "local_1_0",
+  "chosen_logits": [
+    -0.3228664574129195,
+    -9.055691532226241,
+    -1.52985814274268,
+    -2.0401855520545404,
+    -2.7566952286266715
+  ],
+  "chosen_curve": [
+    [
+      350.0,
+      7.232718259820864
+    ],
+    [
+      1500.0,
+      7.23066009239329
+    ],
+    [
+      5000.0,
+      3.4120210057181333
+    ],
+    [
+      15000.0,
+      1.119695768596881
+    ]
+  ],
+  "validation": [
+    {
+      "candidate": "local_1_0",
+      "ladder_json": "[[350.0, 7.232718259820864], [1500.0, 7.23066009239329], [5000.0, 3.4120210057181333], [15000.0, 1.119695768596881]]",
+      "validation_mean": 21462.86562276956,
+      "validation_min": 930.046736031838,
+      "validation_score": 21695.377306777522,
+      "validation_values_json": "[47181.65484890834, 16276.895283368505, 930.046736031838]"
+    },
+    {
+      "candidate": "local_0_0",
+      "ladder_json": "[[350.0, 8.324728194417855], [1500.0, 6.500058222031769], [5000.0, 2.2468240179668406], [15000.0, 0.00029254971371094155]]",
+      "validation_mean": 21361.333552427124,
+      "validation_min": 930.1990500743286,
+      "validation_score": 21593.883314945706,
+      "validation_values_json": "[46862.98485083784, 16290.816756369202, 930.1990500743286]"
+    },
+    {
+      "candidate": "local_2_0",
+      "ladder_json": "[[350.0, 3.735395788203112], [1500.0, 3.733485650350813], [5000.0, 3.7324249222994608], [15000.0, 3.731369425593714]]",
+      "validation_mean": 7432.335420514612,
+      "validation_min": 930.046736031838,
+      "validation_score": 7664.847104522572,
+      "validation_values_json": "[3754.5832496500443, 17612.376275861956, 930.046736031838]"
+    }
+  ],
+  "summary": [
+    {
+      "controller": "audit",
+      "kind": "hand",
+      "stress_total": 246434.28256418504,
+      "calm_total": 9305.05942795528,
+      "mean": 31967.41774901754,
+      "worst": 312.20910552851274,
+      "infeasible": 0
+    },
+    {
+      "controller": "audit",
+      "kind": "learned",
+      "stress_total": 242446.1927972264,
+      "calm_total": 8758.424937694834,
+      "mean": 31400.577216865153,
+      "worst": -118.86617923491212,
+      "infeasible": 0
+    },
+    {
+      "controller": "continuous",
+      "kind": "hand",
+      "stress_total": 241853.46491811387,
+      "calm_total": 10008.965800929667,
+      "mean": 31482.803839880442,
+      "worst": 401.0311828152662,
+      "infeasible": 0
+    },
+    {
+      "controller": "continuous",
+      "kind": "learned",
+      "stress_total": 237335.3257610198,
+      "calm_total": 9546.76200406371,
+      "mean": 30860.260970635438,
+      "worst": -58.905080252039625,
+      "infeasible": 0
+    },
+    {
+      "controller": "grid4",
+      "kind": "hand",
+      "stress_total": 256210.81595665918,
+      "calm_total": 5492.348545411607,
+      "mean": 32712.89556275885,
+      "worst": 77.62359006250335,
+      "infeasible": 0
+    },
+    {
+      "controller": "grid4",
+      "kind": "learned",
+      "stress_total": 255269.67199667598,
+      "calm_total": 5332.479440050682,
+      "mean": 32575.268929590835,
+      "worst": 12.96342211504816,
+      "infeasible": 0
+    },
+    {
+      "controller": "scalar_R8",
+      "kind": "hand",
+      "stress_total": 238332.55985588406,
+      "calm_total": 9305.05942795528,
+      "mean": 30954.702410479917,
+      "worst": 312.20910552851274,
+      "infeasible": 0
+    },
+    {
+      "controller": "scalar_R8",
+      "kind": "learned",
+      "stress_total": 234133.6861780626,
+      "calm_total": 8758.424937694834,
+      "mean": 30361.51388946968,
+      "worst": -118.86617923491212,
+      "infeasible": 0
+    }
+  ],
+  "total_infeasible": 0
+}
