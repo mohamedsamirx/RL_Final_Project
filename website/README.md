@@ -71,7 +71,8 @@ presentation build copies both the page and JSON into `dist/`.
 
 The guarantee text and the V21 attribution findings are in
 `reports/v21_attribution/README.md` and `docs/v21_reserve_guarantee.md` in the
-repository.
+repository. The reserve-level learning sweep is in
+`reports/v21_reserve_sweep/README.md`.
 
 ## Poster
 

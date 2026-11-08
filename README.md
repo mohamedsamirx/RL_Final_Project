@@ -7,8 +7,8 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
-- **[New: V21 conditional reserve guarantee and learning-versus-optimization attribution](reports/v21_attribution/README.md)** · [guarantee proof](docs/v21_reserve_guarantee.md)
-  - Replaces the per-scenario reserve rows with one deterministic row over every ordinary-price band, proves the conditional inventory guarantee \(E_t\ge R \Rightarrow E_{t+1}\ge R\), and replaces the replay hybrid oracle with a true joint battery+solar+connection perfect-foresight LP. The six-controller attribution separates the reserve, scenario optimization, and learned critic: the reserve dominates, while the learned critic adds a modest calm/worst-window benefit over a hand-designed value. A fair one-step selector shows the adaptive-reserve failure is credit assignment, not MLP capacity.
+- **[New: V21 conditional reserve guarantee and learning-versus-optimization attribution](reports/v21_attribution/README.md)** · [guarantee proof](docs/v21_reserve_guarantee.md) · [reserve-level sweep](reports/v21_reserve_sweep/README.md)
+  - Replaces the per-scenario reserve rows with one deterministic row over every ordinary-price band, proves the conditional inventory guarantee \(E_t\ge R \Rightarrow E_{t+1}\ge R\), and replaces the replay hybrid oracle with a true joint battery+solar+connection perfect-foresight LP. The six-controller attribution separates the reserve, scenario optimization, and learned critic: the reserve dominates, while the learned critic adds a modest calm/worst-window benefit over a hand-designed value. A fair one-step selector shows the adaptive-reserve failure is credit assignment, not MLP capacity. A reserve-level sweep (R=0/2/4/6/8) shows the learned-critic stress premium over a hand-designed value falls monotonically as the reserve rises, consistent with the reserve substituting for learned inventory protection.
 - **[V20 corrected stress accounting and adaptive reserve](reports/v20_adaptive_reserve/README.md)** · [protocol](docs/v20_accounting_and_reserve_protocol.md)
   - Fixes the V19 capture ratio (hybrid plant revenue was divided by a battery-only oracle), records every infeasible execution, re-evaluates October/June with battery-only capture and hybrid incremental revenue, and compares fixed reserves 0/2/4/6/8 MWh with causal adaptive rules and a battery-matched Spike Guard. Data provenance and a verification script are committed.
 - **[V19 stress-aware bidding — spike-reserve carve-out](reports/v19_stress_dfl/README.md)** · [literature review](docs/v19_literature_review.md) · [protocol](docs/v19_stress_protocol.md)
@@ -166,6 +166,8 @@ nothing, changes no frozen eight-block result, and requires no new download.
 
 ```bash
 PYTHONPATH=src:scripts python scripts/v21_attribution_study.py --workers 3
+PYTHONPATH=src:scripts python scripts/v21_reserve_sweep.py --workers 3
+PYTHONPATH=src:scripts python scripts/report_v21_reserve_sweep.py
 PYTHONPATH=src:scripts python scripts/v21_train_selector_onestep.py
 PYTHONPATH=src:scripts python scripts/v20_eval_mlp.py --workers 3 \
   --checkpoint reports/v21_selector/selector_mlp_onestep.pt --prefix v21_mlp_onestep

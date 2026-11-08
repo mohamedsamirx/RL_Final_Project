@@ -65,7 +65,7 @@ value critic achieves **AUD 153,972.54 $\pm$ 549.89 (97.6% spike capture)** and 
 six regimes with **\$131.12 AUD/MWh** aggregate incremental capital efficiency.
 The contribution is a bounded, reproducible empirical and control-theoretic synthesis of decision
 transferability, concave Bellman co-state grounding, and compliant BDU functional policies in extreme merchant regimes.
-A final controlled attribution separates the reserve constraint, scenario optimization, and the learned inventory value on identical dates and battery limits: the reserve dominates stress revenue, while learning mainly improves calm-period and worst-window behavior. A fair one-step selector shows that the tested adaptive-reserve failure is a credit-assignment problem, not an MLP-capacity limit, and the reserve guarantee is an inventory property rather than a claim about spike participation.
+A final controlled attribution separates the reserve constraint, scenario optimization, and the learned inventory value on identical dates and battery limits: the reserve dominates stress revenue, while learning mainly improves calm-period and worst-window behavior. A fair one-step selector shows that the tested adaptive-reserve failure is a credit-assignment problem, not an MLP-capacity limit, and the reserve guarantee is an inventory property rather than a claim about spike participation. A reserve-level sweep shows the learning premium declining from +12,730 AUD at R=0 to +2,006 AUD at R=8, consistent with the reserve substituting for learned inventory protection.
 
 ---
 
@@ -1364,11 +1364,42 @@ and +758 AUD five-window mean over the hand-designed inventory value: a
 modest learning contribution. Paired by seed, it gains 619 AUD in October
 (5/5 seeds; 95% CI 52–1,186) and 3,076 AUD in June (5/5; 95% CI −495–6,647),
 but loses 326 AUD in December (0/5). The learned value is a real but
-regime-dependent improvement, not a uniform gain. The simple fixed threshold + R=6 has the
-highest stress total and five-window mean, but the lowest calm revenue and the
-worst worst-window value. The learned critic + R=6 is the more balanced
+regime-dependent improvement, not a uniform gain. Among the six R=0/R=6
+controllers, the simple fixed threshold + R=6 has the highest stress total and
+five-window mean, but the lowest calm revenue and the worst worst-window
+value. The learned critic + R=6 is the more balanced
 policy. On these stress-heavy selected windows, the fixed threshold wins the
 mean; this is a risk-return trade-off, not a universal ranking.
+
+##### Reserve-level robustness: the reserve substitutes for learning
+
+The learning premium is not an R=6 artifact, but it is not constant in the
+reserve either. Repeating the hand-versus-learned comparison at R=2, R=4 and
+R=8 gives:
+
+| R | Stress premium | 95% CI | Calm premium | Mean premium | 95% CI |
+|---:|---:|---|---:|---:|---|
+| 0 | +12,730 | [−11,310, 36,771] | −1,153 | +2,316 | [−2,328, 6,959] |
+| 2 | +11,113 | [−2,186, 24,413] | −584 | +2,106 | [−495, 4,706] |
+| 4 | +7,892 | [−287, 16,072] | −323 | +1,514 | [−26, 3,053] |
+| 6 | +3,695 | [−414, 7,804] | +95 | +758 | [−21, 1,537] |
+| 8 | +2,006 | [−239, 4,251] | +257 | +453 | [10, 895] |
+
+The stress premium falls monotonically from 12,730 AUD at R=0 to 2,006 AUD
+at R=8, while the calm premium rises from −1,153 AUD to +257 AUD (5/5 seeds;
+95% CI 61–453). The five-window mean premium is positive on 5/5 seeds at
+R=4–8, but its 95% CI includes zero at R=4 and R=6 and is positive at R=8.
+This is the clearest evidence that the explicit reserve **substitutes for
+learned inventory protection**: the floor captures most of the scarcity value,
+and the learned critic's remaining advantage is ordinary-period and
+aggregate balance.
+
+At R=8, the hand-designed value earns 165,240 stress / 35,053 calm / 40,058
+mean / 1,218 worst; the learned critic earns 167,246 / 35,309 / 40,511 /
+1,340. The fixed threshold still has the highest stress and five-window mean
+(183,711 / 42,103) but only 26,804 calm and 646 worst. The fixed threshold is
+a stress-specialized rule; the learned critic is the more balanced policy.
+The full sweep is in `reports/v21_reserve_sweep/README.md`.
 
 The fair adaptive selector confirms the difficulty. The V20 36-step
 differentiable-QP selector had 27% validation accuracy. The V21 one-step
