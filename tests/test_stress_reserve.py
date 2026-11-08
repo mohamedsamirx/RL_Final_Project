@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+import pytest
 import torch
 
 from solar_bidding.differentiable_hypograph_lp import (
@@ -185,3 +186,79 @@ def test_conditional_reserve_guarantee():
         E_next = E0 - ordinary_discharge_energy
         assert E_next >= min(E0, reserve) - 1e-9
         assert E_next <= capacity
+
+
+def test_reserve_ladder_guarantees_each_threshold():
+    n = 120
+    frame = pd.DataFrame(
+        {
+            "timestamp": pd.date_range(
+                "2026-10-08 00:05", periods=n, freq="5min", tz="Etc/GMT-10"
+            ),
+            "RRP": np.concatenate([np.full(n - 24, 100.0), np.full(24, 20000.0)]),
+            "solar_mw": np.zeros(n),
+            "RAISE6SECRRP": np.zeros(n),
+        }
+    )
+    battery = Battery(
+        power_mw=5.0,
+        capacity_mwh=20.0,
+        initial_mwh=10.0,
+        eta_charge=ETA,
+        eta_discharge=ETA,
+        degradation_aud_mwh=10.0,
+        connection_mw=5.0,
+    )
+    ladder = [(500.0, 8.0), (5000.0, 4.0), (15000.0, 1.0)]
+    p_d = (85.0, 150.0, 350.0, 1500.0, 5000.0, 15000.0)
+    bid = solve_hypograph_continuation_scenario_lp_bid(
+        frame,
+        t=n - 1,
+        energy=10.0,
+        battery=battery,
+        market_cap_aud=23200.0,
+        slopes=[120.0, 80.0, 50.0, 30.0],
+        intercepts=[0.0, 40.0, 80.0, 120.0],
+        reserve_ladder=ladder,
+        p_d_grid=np.asarray(p_d),
+        num_scenarios=48,
+    )
+    for threshold, reserve in ladder:
+        lower_energy = sum(
+            band.mw * DT / ETA
+            for band in bid.generation_bands
+            if band.price_aud_mwh < threshold
+        )
+        assert lower_energy <= 10.0 - reserve + 1e-6
+
+
+def test_reserve_ladder_rejects_increasing_reserves():
+    with pytest.raises(ValueError):
+        solve_hypograph_continuation_scenario_lp_bid(
+            pd.DataFrame(
+                {
+                    "timestamp": pd.date_range(
+                        "2026-10-08 00:05", periods=10, freq="5min", tz="Etc/GMT-10"
+                    ),
+                    "RRP": np.full(10, 100.0),
+                    "solar_mw": np.zeros(10),
+                    "RAISE6SECRRP": np.zeros(10),
+                }
+            ),
+            t=5,
+            energy=10.0,
+            battery=Battery(
+                power_mw=5.0,
+                capacity_mwh=20.0,
+                initial_mwh=10.0,
+                eta_charge=ETA,
+                eta_discharge=ETA,
+                degradation_aud_mwh=10.0,
+                connection_mw=5.0,
+            ),
+            market_cap_aud=23200.0,
+            slopes=[120.0, 80.0, 50.0, 30.0],
+            intercepts=[0.0, 40.0, 80.0, 120.0],
+            reserve_ladder=[(500.0, 4.0), (5000.0, 8.0)],
+            p_d_grid=(85.0, 150.0, 350.0, 1500.0, 5000.0, 15000.0),
+        )

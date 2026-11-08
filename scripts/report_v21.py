@@ -164,6 +164,19 @@ def main():
             f"{item.window} | {fmt(item.mean)} | [{fmt(item.ci95_low)}, {fmt(item.ci95_high)}] | {item.positive_seeds}/5 |"
         )
     sweep_path = ROOT / "reports/v21_reserve_sweep/v21_learning_premium.csv"
+    tuned_note = ""
+    tuned_path = ROOT / "reports/v22_pcis/hand_value_tuning_summary.json"
+    if tuned_path.exists():
+        tuned_note = (
+            "**Tuned non-neural baseline.** V22 later tuned the hand value on "
+            "March/August/November 2025, outside these five windows. The tuned "
+            "hand value at R=6 earns 154,011 stress / 37,619 calm / 38,326 mean / "
+            "1,558 worst, versus 151,325 / 37,911 / 37,847 / 1,701 for the learned "
+            "critic. The learned-critic premium over the default 35/85 hand cuts is "
+            "therefore **not robust to tuning the non-neural baseline**; the V21 "
+            "+3,695 stress / +758 mean comparison is relative to the default hand "
+            "value. See `reports/v22_pcis/README.md`."
+        )
     sweep_note = ""
     if sweep_path.exists():
         sweep = pd.read_csv(sweep_path)
@@ -257,9 +270,10 @@ Same battery, six-band action space, dates and 6 MWh reserve where applicable.
 - **The reserve is the dominant mechanism.** At the fixed threshold, R=6 adds
   56,532 AUD of stress total over R=0. At the hand-designed value, it adds
   121,902 AUD. At the learned critic, it adds 112,867 AUD.
-- **The learned critic adds a modest amount over the hand-designed value under
-  the same reserve.** Learned R=6 minus hand-value R=6 is +3,695 AUD stress,
-  +95 AUD calm, +758 AUD five-window mean.
+- **The learned critic adds a modest amount over the default hand-designed
+  value under the same reserve.** Learned R=6 minus default hand-value R=6 is
+  +3,695 AUD stress, +95 AUD calm, +758 AUD five-window mean. V22 later shows
+  this is not robust to tuning the hand value on non-evaluation periods.
 - **Among the six R=0/R=6 controllers, the simple fixed threshold + R=6 has
   the highest stress total and five-window mean** (171,537 and 39,723 AUD),
   but the lowest calm revenue
@@ -274,6 +288,8 @@ Same battery, six-band action space, dates and 6 MWh reserve where applicable.
   universal ranking.
 
 {paired_note}
+
+{tuned_note}
 
 {sweep_note}
 
@@ -306,8 +322,9 @@ mismatched rollout.
 - The joint hybrid oracle is a true joint perfect-foresight benchmark.
 - The reserve dominates: fixed, hand-designed and learned policies all gain
   most of their stress performance from the reserve.
-- The learned critic adds a modest value over a hand-designed inventory value
-  under the same reserve, mainly in calm periods and worst-case behavior.
+- The learned critic adds a modest value over the **default** hand-designed
+  inventory value under the same reserve, mainly in calm periods and
+  worst-case behavior; the premium is not robust to tuning the hand value.
 - A reserve-level sweep shows the stress premium falling from +12,730 AUD at
   R=0 to +2,006 AUD at R=8, while the calm premium turns positive. The reserve
   substitutes for learned inventory protection; see

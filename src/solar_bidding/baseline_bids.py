@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import Optional, Sequence
 
 import numpy as np
 import pandas as pd
@@ -62,12 +62,21 @@ def fixed_threshold_bid(
 def heuristic_value_cuts(
     battery: Battery,
     knots: tuple[float, ...] = (0.05, 0.25, 0.50, 0.75, 0.95),
+    *,
+    base_value: float = 35.0,
+    scarcity_value: float = 85.0,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Supporting cuts of the hand-designed SOC value V(E)."""
+    """Supporting cuts of the hand-designed SOC value V(E).
+
+    The two parameters are exposed so the non-neural baseline can be tuned on
+    periods outside the evaluation windows.
+    """
     E = np.asarray(knots, dtype=float) * battery.capacity_mwh
     emax = battery.capacity_mwh
-    slopes = 35.0 + 85.0 * (1.0 - E / emax) ** 2
-    values = 35.0 * E + 85.0 * (E - E**2 / emax + E**3 / (3.0 * emax**2))
+    slopes = base_value + scarcity_value * (1.0 - E / emax) ** 2
+    values = base_value * E + scarcity_value * (
+        E - E**2 / emax + E**3 / (3.0 * emax**2)
+    )
     intercepts = values - slopes * E
     return slopes, intercepts
 
@@ -81,10 +90,15 @@ def heuristic_value_bid(
     *,
     reserve_mwh: float = 6.0,
     reserve_price_threshold: float = 5000.0,
+    reserve_ladder: Optional[Sequence[tuple[float, float]]] = None,
     p_d_grid: Optional[tuple[float, ...]] = GRID6,
+    base_value: float = 35.0,
+    scarcity_value: float = 85.0,
 ) -> BDUBid:
     """Scenario LP grounded by a hand-designed concave inventory value."""
-    slopes, intercepts = heuristic_value_cuts(battery)
+    slopes, intercepts = heuristic_value_cuts(
+        battery, base_value=base_value, scarcity_value=scarcity_value
+    )
     return solve_hypograph_continuation_scenario_lp_bid(
         frame,
         t,
@@ -96,5 +110,6 @@ def heuristic_value_bid(
         beta_cvar=0.05,
         reserve_mwh=reserve_mwh,
         reserve_price_threshold=reserve_price_threshold,
+        reserve_ladder=reserve_ladder,
         p_d_grid=np.asarray(p_d_grid, dtype=float) if p_d_grid else None,
     )

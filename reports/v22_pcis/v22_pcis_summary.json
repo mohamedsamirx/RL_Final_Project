@@ -1,0 +1,139 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "windows": [
+    "oct_stress_2026",
+    "jun_stress_2025",
+    "dec_2025",
+    "jul_2025",
+    "fresh_nov_2026"
+  ],
+  "ladders": {
+    "pcis_audit": [
+      [
+        500.0,
+        8.0
+      ],
+      [
+        5000.0,
+        4.0
+      ],
+      [
+        15000.0,
+        1.0
+      ]
+    ],
+    "pcis_grid3": [
+      [
+        350.0,
+        10.0
+      ],
+      [
+        1500.0,
+        6.0
+      ],
+      [
+        5000.0,
+        3.0
+      ]
+    ],
+    "pcis_grid4": [
+      [
+        350.0,
+        12.0
+      ],
+      [
+        1500.0,
+        8.0
+      ],
+      [
+        5000.0,
+        4.0
+      ],
+      [
+        15000.0,
+        1.0
+      ]
+    ]
+  },
+  "summary": [
+    {
+      "controller": "hand_pcis_pcis_audit",
+      "kind": "hand",
+      "ladder_id": "pcis_audit",
+      "oct_stress": 59911.348703497424,
+      "jun_stress": 112765.85891536783,
+      "stress_total": 172677.20761886524,
+      "calm_total": 35927.677784357846,
+      "five_window_mean": 41720.97708064462,
+      "worst_window": 1218.0093666838948,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "hand_pcis_pcis_grid3",
+      "kind": "hand",
+      "ladder_id": "pcis_grid3",
+      "oct_stress": 62888.972625026945,
+      "jun_stress": 95692.92798967403,
+      "stress_total": 158581.90061470098,
+      "calm_total": 34364.985229865735,
+      "five_window_mean": 38589.37716891334,
+      "worst_window": 858.2615454440347,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "hand_pcis_pcis_grid4",
+      "kind": "hand",
+      "ladder_id": "pcis_grid4",
+      "oct_stress": 62472.367261314124,
+      "jun_stress": 124264.89957911187,
+      "stress_total": 186737.266840426,
+      "calm_total": 32020.187040065583,
+      "five_window_mean": 43751.49077609832,
+      "worst_window": 633.1260436434313,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "learned_pcis_pcis_audit",
+      "kind": "learned",
+      "ladder_id": "pcis_audit",
+      "oct_stress": 60120.1687378378,
+      "jun_stress": 114441.05960533008,
+      "stress_total": 174561.22834316787,
+      "calm_total": 36184.253177004386,
+      "five_window_mean": 42149.09630403445,
+      "worst_window": 1340.1118756147166,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "learned_pcis_pcis_grid3",
+      "kind": "learned",
+      "ladder_id": "pcis_grid3",
+      "oct_stress": 62988.07652553047,
+      "jun_stress": 97105.78391163242,
+      "stress_total": 160093.8604371629,
+      "calm_total": 34531.313825725585,
+      "five_window_mean": 38925.0348525777,
+      "worst_window": 881.3800208232963,
+      "total_infeasible": 0
+    },
+    {
+      "controller": "learned_pcis_pcis_grid4",
+      "kind": "learned",
+      "ladder_id": "pcis_grid4",
+      "oct_stress": 62565.78052262494,
+      "jun_stress": 124718.01788191947,
+      "stress_total": 187283.79840454442,
+      "calm_total": 31982.197749149847,
+      "five_window_mean": 43853.19923073885,
+      "worst_window": 620.5094756692245,
+      "total_infeasible": 0
+    }
+  ],
+  "total_infeasible": 0
+}
