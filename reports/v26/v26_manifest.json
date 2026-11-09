@@ -1,7 +1,14 @@
 {
   "schema_version": 1,
   "split": {
-    "train": [
+    "critic_train_panel": [
+      "2024-09",
+      "2024-10",
+      "2024-11",
+      "2024-12",
+      "2025-01"
+    ],
+    "ranking_train": [
       "jan_2025"
     ],
     "baseline_validation": [
@@ -222,9 +229,9 @@
       "bytes": 102421
     }
   },
-  "code_commit": "b542f7b631567a17f79736c0f478a48bc6c076e7",
-  "dirty_tree": "M README.md\n M docs/paper/draft.md\n M reports/v25_3/README.md\n M reports/v25_3/figures/fig_v25_3_daily.pdf\n M reports/v25_3/figures/fig_v25_3_daily.png\n M reports/v25_3/figures/fig_v25_3_dc_direction.pdf\n M reports/v25_3/figures/fig_v25_3_dc_direction.png\n M reports/v25_3/figures/fig_v25_3_dc_timeline.pdf\n M reports/v25_3/figures/fig_v25_3_event_heatmap.pdf\n M reports/v25_3/figures/fig_v25_3_event_heatmap.png\n M reports/v25_3/figures/fig_v25_3_frontier.pdf\n M reports/v25_3/figures/fig_v25_3_frontier.png\n M reports/v25_3/figures/fig_v25_3_ladder_validation.pdf\n M reports/v25_3/figures/fig_v25_3_protocol.pdf\n M reports/v25_3/figures/fig_v25_3_scalar_tuning.pdf\n M reports/v25_3/v25_3_ablation_paired.csv\n M reports/v25_3/v25_3_daily_summary.csv\n M reports/v25_3/v25_3_dc_diagnostics.json\n M reports/v25_3/v25_3_event_summary.csv\n M reports/v25_3/v25_3_paired_daily.csv\n M reports/v25_3/v25_3_tables.md\n M reports/v25_3/v25_3_test_daily.csv\n M reports/v25_3/v25_3_test_duals.csv.gz\n M reports/v25_3/v25_3_test_events.csv\n M reports/v25_3/v25_3_test_summary.json\n M scripts/report_v25_3.py\n M scripts/v19_stress_dfl.py\n M scripts/v25_3_dc_analysis.py\n M scripts/v25_common.py\n M website/README.md\n M website/assets/v25_3/fig_v25_3_daily.png\n M website/assets/v25_3/fig_v25_3_dc_direction.png\n M website/assets/v25_3/fig_v25_3_event_heatmap.png\n M website/assets/v25_3/fig_v25_3_frontier.png\n M website/theory.html\n?? data/expanded/v26_train_pre_feb_2025/\n?? docs/paper/v26_draft.md\n?? docs/v26_protection_substitution.md\n?? reports/v26/\n?? scripts/report_v26.py\n?? scripts/v26_analysis.py\n?? scripts/v26_bid_invariance.py\n?? scripts/v26_build_training_panel.py\n?? scripts/v26_common.py\n?? scripts/v26_dc_analysis.py\n?? scripts/v26_dc_tune.py\n?? scripts/v26_dual_checks.py\n?? scripts/v26_factorial.py\n?? scripts/v26_information_sweep.py\n?? scripts/v26_loo.py\n?? scripts/v26_manifest.py\n?? scripts/v26_selection_bound.py\n?? scripts/v26_test.py\n?? scripts/v26_train_critic.py\n?? scripts/v26_train_expanded.py\n?? scripts/v26_tune.py\n?? tests/test_v26.py\n?? tests/test_v26_causality.py\n?? website/assets/v26/",
-  "working_tree_diff_sha256": "00d77766ad61c7f75655b9e151b3f8c26972b19629cb73c74e3b8c059bfe03fc",
+  "code_commit": "79497eb037d0bd421724cd737e8a5785463a86b4",
+  "dirty_tree": "",
+  "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-202-generic-x86_64-with-glibc2.35",
   "packages": {
