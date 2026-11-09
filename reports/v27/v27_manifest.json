@@ -284,6 +284,82 @@
       "sha256": "7a2266eeae8c8ca72a295a22426d6aceb552a4469be696481c02650bc37fefb6",
       "bytes": 1491
     },
+    "reports/v29/README.md": {
+      "sha256": "befda7fe532257c6075271726e3226330c5327fadb3549331d464fd8df70bdb5",
+      "bytes": 7791
+    },
+    "reports/v29/v29_tables.md": {
+      "sha256": "14af09317b2681ff3baa358f22e2a94dbc56c3a4816b0b42f6019b470ae1939e",
+      "bytes": 2702
+    },
+    "reports/v29/v29_equivalence_full.json": {
+      "sha256": "353abf4b0735c6e060709e1608e1f524dd3bba9f3925cb7c7c422e3899972445",
+      "bytes": 16810
+    },
+    "reports/v29/v29_equivalence_full_runs.csv": {
+      "sha256": "15ddae989d0bb43b961be4108643b6be7b84ab1a602a8d2791c38aafbaf2dbe8",
+      "bytes": 51094
+    },
+    "reports/v29/v29_duration_selection.csv": {
+      "sha256": "0bb80b45bbde95852bf28d13e0c64c2edf0498822e350c0afeba9ad29d1aa2fb",
+      "bytes": 363
+    },
+    "reports/v29/v29_duration_selection.json": {
+      "sha256": "27a27e56e67c3d959c313eaec1e5dd73e936326d5298c767251a5082902454ae",
+      "bytes": 1596
+    },
+    "reports/v29/v29_duration_returns.csv": {
+      "sha256": "6ac8d4676bd8953ebc530e75a9827ab96e389047a681cf5a44da45764685c72f",
+      "bytes": 22579
+    },
+    "reports/v29/v29_sa1_returns.csv": {
+      "sha256": "9d165d7e0efde910d5d9f6a9be737a5c385fb1e7ded4f3fdcc0f260a18192a36",
+      "bytes": 12318
+    },
+    "reports/v29/v29_sa1_selection.csv": {
+      "sha256": "b01820d3d38999486c266c60d1b4ee77437eea0a25a2d8af373b81a3186b5525",
+      "bytes": 985
+    },
+    "reports/v29/v29_sa1_selection.json": {
+      "sha256": "6a00bc03f8d57afd8f2656f0070834fde2a427e7d8d44070c4d7c088175200ef",
+      "bytes": 3610
+    },
+    "reports/v29/v29_objective_summary.csv": {
+      "sha256": "6cfbf21cfeb0d040569cc6ccd70bcee98ddc7b721d0bda8e7c9861a966397d51",
+      "bytes": 383
+    },
+    "reports/v29/v29_objective_subsets.csv": {
+      "sha256": "d4d3890d49047729da54e709ae436affdfe1edcbc59be81c38e9eae1524278e6",
+      "bytes": 47750
+    },
+    "reports/v29/v29_objective_selection.json": {
+      "sha256": "6ab664ca65dcc20c5cb06d8242cf9b0cfa4b51c547074a573a6c04efbbca5b67",
+      "bytes": 3877
+    },
+    "reports/v29/qld1_catalog.csv": {
+      "sha256": "be8c022e234d2bb18eefac499a319ddd74ce680341f713044018300e9957db7b",
+      "bytes": 22522
+    },
+    "reports/v29/qld1_catalog.json": {
+      "sha256": "56bc6b0de73cf26bd173d423c02161787d2cbfee380694146897f490ecbd50b9",
+      "bytes": 1200
+    },
+    "reports/v29/sa1_catalog.csv": {
+      "sha256": "8df017472abca7ac7e01346be5d3e12a1b52864678f5b6dc865a648b3b19c950",
+      "bytes": 13624
+    },
+    "reports/v29/sa1_catalog.json": {
+      "sha256": "c867c264f5ce129f14205fd9333182c1d754771d4dba0d144ca1350c092534d3",
+      "bytes": 1199
+    },
+    ".github/workflows/tests.yml": {
+      "sha256": "00928193ea360dc74813a53e33fe7cbc819c36aae2d71776704213c25bb46a41",
+      "bytes": 530
+    },
+    "scripts/verify_manifest.py": {
+      "sha256": "8f0eaa1bf59e91397fdca6c5e438ae0def7f84f940735563b19a1b6caa0ba724",
+      "bytes": 1008
+    },
     "reports/v27/v27_frozen_selections.json": {
       "sha256": "2096af5c158e145250b47a6e24f995c942dc156e48a521260a3b2a3f7a0a1802",
       "bytes": 15256
@@ -476,6 +552,150 @@
       "sha256": "d990b4bdff6689d8509176a1d5ce5f5e8d28b3c921595d16b6b6457eaa3be6d4",
       "bytes": 107962
     },
+    "reports/v29/figures/fig_v29_duration.png": {
+      "sha256": "6ebe4f21f6edb526b98acedcb3c7e3656a887e216ccd525998ceee4d3b6ac555",
+      "bytes": 127337
+    },
+    "reports/v29/figures/fig_v29_equivalence.png": {
+      "sha256": "fd759df7d3428fd7f2daeead3e511735e8dcb3943360b78e04fe18345adc1a32",
+      "bytes": 132737
+    },
+    "data/expanded/sa1_test_2026_01_06/quality.json": {
+      "sha256": "5d323d0fe4dab908fc046b40e9939683fb6e88af5d4cef425c462b20b79fc484",
+      "bytes": 560
+    },
+    "data/expanded/sa1_test_2026_01_06/manifest.json": {
+      "sha256": "c63c8835add782f6ed579850626f8b45f4ccdbaaa5846cc011e4762a7f5aa292",
+      "bytes": 4803
+    },
+    "data/expanded/sa1_test_2026_01_18/quality.json": {
+      "sha256": "2b0fc30a2d6b2a2c1e6546e83e9566206512f9de60b23992d51ec9ca1843a0b9",
+      "bytes": 558
+    },
+    "data/expanded/sa1_test_2026_01_18/manifest.json": {
+      "sha256": "6a53d76ecb14e44bd730f65cb337bb0533fa5455eeb59fbac70aa83b704d6811",
+      "bytes": 4803
+    },
+    "data/expanded/sa1_test_2026_01_26/quality.json": {
+      "sha256": "77b02fe8eac1189d9c34221b21143b185768467ab3319b4a3da7680b3089cd41",
+      "bytes": 559
+    },
+    "data/expanded/sa1_test_2026_01_26/manifest.json": {
+      "sha256": "8b4fe5b18e31c6d5c099595b3ef943c46ef970d39275b0e1c2209572b2ac6b46",
+      "bytes": 4803
+    },
+    "data/expanded/sa1_test_2026_02_07/quality.json": {
+      "sha256": "f37685e9e456674210cfd489ab1935fec2844706fb790c3b28e6efe2c338c7b3",
+      "bytes": 556
+    },
+    "data/expanded/sa1_test_2026_02_07/manifest.json": {
+      "sha256": "88a369327335aaecdecfcd4a0a0fb289b5a50cb51679f9ed71a907e820c8f9d9",
+      "bytes": 4803
+    },
+    "data/expanded/sa1_test_2026_03_calm/quality.json": {
+      "sha256": "36f3268e89b6dbc9ae1cde936e538216c835ee9ce24624b853c0ed88bfa616c8",
+      "bytes": 550
+    },
+    "data/expanded/sa1_test_2026_03_calm/manifest.json": {
+      "sha256": "3be9cdf292e1874660dfcaef442be26a7d41eb214afa782ada7b8770597e3a13",
+      "bytes": 4803
+    },
+    "data/expanded/sa1_test_2026_05_calm/quality.json": {
+      "sha256": "039edf2611ef90e2f20b1ebbb520941a12144a61843ca755ad1c4e4b694318c4",
+      "bytes": 559
+    },
+    "data/expanded/sa1_test_2026_05_calm/manifest.json": {
+      "sha256": "103dc37028165dbda56246ba286a3fc14efaddcbcf0cc2e502562289b14d103c",
+      "bytes": 4803
+    },
+    "data/expanded/sa1_test_2026_06_22/quality.json": {
+      "sha256": "52be5677eb6f40b41f6b97687544a77bfcfbf1c00563032f28c133868c4646d9",
+      "bytes": 559
+    },
+    "data/expanded/sa1_test_2026_06_22/manifest.json": {
+      "sha256": "0fccb05ba5683846ba14c4bd478e4b00c4bbfe66b4ce656aeb666dc764e45c95",
+      "bytes": 4803
+    },
+    "data/expanded/sa1_test_2026_07_08/quality.json": {
+      "sha256": "cf9ac39e674be3637c19f545441df07f3b3cfeb73e1d3a7cc828c3740fe822f0",
+      "bytes": 560
+    },
+    "data/expanded/sa1_test_2026_07_08/manifest.json": {
+      "sha256": "01e130b61a1faef1163079123b3b053cf72ab2c80494a066e626e2d66a1b5f70",
+      "bytes": 4803
+    },
+    "data/expanded/sa1_val_2024_02_21/quality.json": {
+      "sha256": "5061cb461807b481645c2b1b102773bf5dea7aa6ecaa8f73dc743d74d92b91cb",
+      "bytes": 572
+    },
+    "data/expanded/sa1_val_2024_02_21/manifest.json": {
+      "sha256": "b14d058fe0f20943ca68dbaa761a9d365b53f8b2dd4d999ae51193a1ac8dc4aa",
+      "bytes": 930
+    },
+    "data/expanded/sa1_val_2024_07_28/quality.json": {
+      "sha256": "b8e0eed89cd1cee58af9c0a4f97f2e53562c0249e90c3829fcecf5dd3e2680c7",
+      "bytes": 574
+    },
+    "data/expanded/sa1_val_2024_07_28/manifest.json": {
+      "sha256": "6b3b08f983475836353f6a37239d48fcbd4fa9369b5434b7e4dbd0de5229d65f",
+      "bytes": 930
+    },
+    "data/expanded/sa1_val_2024_08_05/quality.json": {
+      "sha256": "ea5beaafc0c21a0ded07c847ec24a97bccbf59f7ee2cf2858843b1728618922f",
+      "bytes": 575
+    },
+    "data/expanded/sa1_val_2024_08_05/manifest.json": {
+      "sha256": "692075057b5bb61f577491b076a4edb4299fc170a2c6463f075b575c02a1ae61",
+      "bytes": 1006
+    },
+    "data/expanded/sa1_val_2024_08_06/quality.json": {
+      "sha256": "c6835477af692fc47fbe60445d981f46e0741ecb08cd22225e77f81a9250204a",
+      "bytes": 575
+    },
+    "data/expanded/sa1_val_2024_08_06/manifest.json": {
+      "sha256": "692075057b5bb61f577491b076a4edb4299fc170a2c6463f075b575c02a1ae61",
+      "bytes": 1006
+    },
+    "data/expanded/sa1_val_2024_09_23/quality.json": {
+      "sha256": "3a82ed785c383bab75fae26641424383f34ceac32adc0c1ecc4af3d699499e4d",
+      "bytes": 575
+    },
+    "data/expanded/sa1_val_2024_09_23/manifest.json": {
+      "sha256": "4f0e93b28251433f15f133ff476ce60f940490b7e87d5c23382d2f23f2b29831",
+      "bytes": 1006
+    },
+    "data/expanded/sa1_val_2025_02_12/quality.json": {
+      "sha256": "cb72dcab39a1f6606f87e2d978dd590ddc7fb7b94f5bedeecc0b56edcf507867",
+      "bytes": 570
+    },
+    "data/expanded/sa1_val_2025_02_12/manifest.json": {
+      "sha256": "2190b19e86531160cbd1869ac2291fc79d939118cee5e147281c85e9d4f033bd",
+      "bytes": 1006
+    },
+    "data/expanded/sa1_val_2025_04_calm/quality.json": {
+      "sha256": "dc49d44d859a59c7edb8329dabe6e0ea3860aa6efaeaa0cd097196ee6096a043",
+      "bytes": 573
+    },
+    "data/expanded/sa1_val_2025_04_calm/manifest.json": {
+      "sha256": "cb70a49a248ca809d8dea20f50a9d554e07b66ab53fb8d48504649fafecddc97",
+      "bytes": 1006
+    },
+    "data/expanded/sa1_val_2025_06_12/quality.json": {
+      "sha256": "d158983f0ac9d8f3b45eda6e4841a54813e5e795ac32dcba7ae941676f0c6561",
+      "bytes": 575
+    },
+    "data/expanded/sa1_val_2025_06_12/manifest.json": {
+      "sha256": "13d04142d00dc0555af676dbe1767fe4322d6d0fafe1dee8710be83bc7e224cf",
+      "bytes": 1006
+    },
+    "data/expanded/sa1_val_2025_06_26/quality.json": {
+      "sha256": "efdf93503229ac3ab8183701175141e243aa8f1eb3a1922c458c792dd69691f7",
+      "bytes": 572
+    },
+    "data/expanded/sa1_val_2025_06_26/manifest.json": {
+      "sha256": "13d04142d00dc0555af676dbe1767fe4322d6d0fafe1dee8710be83bc7e224cf",
+      "bytes": 1006
+    },
     "data/expanded/v27_events/v27_val_2024_01_long_moderate/quality.json": {
       "sha256": "1fa838a1741a49a216c0dc4a0f418923e305f5621c012989e5f603c1842a8d2f",
       "bytes": 714
@@ -589,7 +809,7 @@
       "bytes": 952
     }
   },
-  "code_commit": "65cebb1a1e67177c4eb7eacc9c184895545e6cf7",
+  "code_commit": "b48b95d794a29592578f15645032e9cd869c4a95",
   "dirty_tree": "?? website/assets/v26/",
   "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
@@ -612,6 +832,10 @@
     "The ten-event independent block gives rho=0.824, bootstrap median 0.670, 97.3% positive, 4/4/4/0 selected 53.7%.",
     "Normalization is target weighting: ratio selects 4/4/4/0; median scale selects 12/8/4/0.",
     "DASS does not beat random/chronological coverage designs; the missing January-2026 event cannot be manufactured.",
+    "V29: 2024-05 separates all 210 ladders; Jan 2026 collapses them to 155 classes (largest 10).",
+    "V29: duration flips the optimal ladder; 10 MWh loses 3,489 vs scalar, 40 MWh mild is best.",
+    "V29: SA1 scalar dominates every NSW1 ladder; ladder-only loses 29,014 AUD/event.",
+    "V29: sign consistency caps at 0.5; rank stability is negative.",
     "The test panel is reused; this is chronological, not project-blind."
   ]
 }
