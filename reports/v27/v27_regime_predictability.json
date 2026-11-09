@@ -1,0 +1,154 @@
+{
+  "positives": [
+    "jan_2026",
+    "oct_2026_stress"
+  ],
+  "loo_accuracy": 0.5,
+  "loo_balanced_accuracy": 0.2916666666666667,
+  "loo_auc": 0.08333333333333337,
+  "policy_mean": 11106.91618731811,
+  "always_mild_mean": 11215.161762379235,
+  "always_protective_mean": 13105.025474281952,
+  "oracle_mean": 13404.876284783315,
+  "policy_regret_oracle": 2297.960097465205,
+  "always_mild_regret_oracle": 2189.7145224040805,
+  "always_protective_regret_oracle": 299.85081050135966,
+  "coefficients": {
+    "pre_mean": 0.08794005370021682,
+    "pre_max": 0.13251590491894807,
+    "pre_std": -1.2232138822166232,
+    "prev12_mean": 0.14230236815836966,
+    "prev12_max": 0.5235549655886771,
+    "month_sin": -0.11547972704743181,
+    "month_cos": 0.8030687265692544,
+    "dow": -0.4240637849297729
+  },
+  "table": [
+    {
+      "event": "nov_2025_stress",
+      "mild": 15794.808073882312,
+      "protective": 15106.597643861887,
+      "label": 0,
+      "probability": 0.9681941759268283,
+      "predicted": 1,
+      "policy": 15106.597643861887
+    },
+    {
+      "event": "dec_2025_calm",
+      "mild": 4346.836906830324,
+      "protective": 4266.153221557595,
+      "label": 0,
+      "probability": 0.5118112160897144,
+      "predicted": 1,
+      "policy": 4266.153221557595
+    },
+    {
+      "event": "dec_2025_stress",
+      "mild": 28768.814868371766,
+      "protective": 27742.178957190983,
+      "label": 0,
+      "probability": 0.3555112276570839,
+      "predicted": 0,
+      "policy": 28768.814868371766
+    },
+    {
+      "event": "jan_2026",
+      "mild": 25181.392512393,
+      "protective": 44045.84151919642,
+      "label": 1,
+      "probability": 0.0672036217913145,
+      "predicted": 0,
+      "policy": 25181.392512393
+    },
+    {
+      "event": "feb_2026",
+      "mild": 15986.609658640353,
+      "protective": 15580.189940023023,
+      "label": 0,
+      "probability": 0.3874141218925207,
+      "predicted": 0,
+      "policy": 15986.609658640353
+    },
+    {
+      "event": "mar_2026",
+      "mild": 455.5044710514376,
+      "protective": 455.5044710514376,
+      "label": 0,
+      "probability": 0.5794731379279864,
+      "predicted": 1,
+      "policy": 455.5044710514376
+    },
+    {
+      "event": "apr_2026",
+      "mild": 2245.256359559642,
+      "protective": 2059.0952952482075,
+      "label": 0,
+      "probability": 0.22584098041760353,
+      "predicted": 0,
+      "policy": 2245.256359559642
+    },
+    {
+      "event": "jun_2026",
+      "mild": 256.0614670797204,
+      "protective": 256.0614670797204,
+      "label": 0,
+      "probability": 0.18019438761272782,
+      "predicted": 0,
+      "policy": 256.0614670797204
+    },
+    {
+      "event": "jul_2026",
+      "mild": 3300.925958716384,
+      "protective": 2782.104948473996,
+      "label": 0,
+      "probability": 0.11791216387625728,
+      "predicted": 0,
+      "policy": 3300.925958716384
+    },
+    {
+      "event": "aug_2026",
+      "mild": 3064.578594423034,
+      "protective": 2520.143002611676,
+      "label": 0,
+      "probability": 0.04558513651456422,
+      "predicted": 0,
+      "policy": 3064.578594423034
+    },
+    {
+      "event": "sep_2026",
+      "mild": 1581.8655343010505,
+      "protective": 1581.8655343010505,
+      "label": 0,
+      "probability": 0.38005130808165105,
+      "predicted": 0,
+      "policy": 1581.8655343010505
+    },
+    {
+      "event": "oct_2026_stress",
+      "mild": 52566.56273464191,
+      "protective": 64358.117041495614,
+      "label": 1,
+      "probability": 0.06740243729820938,
+      "predicted": 0,
+      "policy": 52566.56273464191
+    },
+    {
+      "event": "oct_2026_calm",
+      "mild": 1821.7716133491413,
+      "protective": 1657.518493248237,
+      "label": 0,
+      "probability": 0.7699380870041955,
+      "predicted": 1,
+      "policy": 1657.518493248237
+    },
+    {
+      "event": "nov_2026",
+      "mild": 1641.2759200691908,
+      "protective": 1058.9851046075055,
+      "label": 0,
+      "probability": 0.7995278075572847,
+      "predicted": 1,
+      "policy": 1058.9851046075055
+    }
+  ]
+}

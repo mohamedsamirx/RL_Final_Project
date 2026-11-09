@@ -1,0 +1,6 @@
+name,window,start,n_episodes,n_5k_intervals,n_15k_intervals,max_price,longest_min,first_event,last_event,pre24_mean_min,pre24_mean_max,morphology
+nov_2025_stress,data/expanded/november_dfl_stress/market.csv,2025-11-20,4,8,5,20300.0,20.0,2025-11-20 13:20:00+10:00,2025-11-26 10:55:00+10:00,41.71445975694444,183.82573743055556,short;single
+dec_2025_stress,data/expanded/december_stress/market.csv,2025-12-18,3,9,0,14001.01,65.0,2025-12-18 18:00:00+10:00,2025-12-19 13:45:00+10:00,74.60303814814814,387.0553031597222,long;short;single
+jan_2026,data/expanded/january/market.csv,2026-01-05,1,10,0,11938.04854,50.0,2026-01-10 18:30:00+10:00,2026-01-10 18:30:00+10:00,103.12914461805556,103.12914461805556,long
+feb_2026,data/expanded/february/market.csv,2026-02-01,5,9,2,20300.0,35.0,2026-02-05 14:25:00+10:00,2026-02-07 16:35:00+10:00,75.50327381944446,401.62801215277784,long;short;single
+oct_2026_stress,data/expanded/october_recent/market.csv,2026-10-08,2,12,4,23200.0,80.0,2026-10-10 07:15:00+10:00,2026-10-12 14:15:00+10:00,106.63797583333333,149.52879409722223,long;single

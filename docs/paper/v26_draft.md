@@ -23,8 +23,22 @@ episodes, and a dual-calibrated fixed point is generically unattainable because
 a positive reserve dual requires the binding row that already prices the lower
 bands. A finite-sample selection bound shows that the
 three-event shield-validation block cannot certify the observed revenue
-advantage. The contribution is a structural cap on what learning can buy under
-a certified shield, not another controller.
+advantage. The selection problem is deeper than the rule: all predeclared
+three-event rules select the mild ladder; paired minimax selects a near-duplicate
+6/2/2/2 that looks 288 AUD better on validation and then loses 40,261 AUD in
+January 2026. A two-point identification bound explains it: with validation
+separation \(\epsilon\) and test separation \(\Delta\), no validation-only rule
+can identify the better ladder. A causal pre-event classifier is no better
+(leave-one-event-out AUC 0.083, accuracy 0.50); always-protective captures 86%
+of the two-ladder oracle gain and perfect regime selection would add only 300
+AUD. A regime-diverse six-event block restores identifiability: scale-normalized
+paired minimax selects 6/4/2/0, which earns +1,432 AUD/event on the frozen test;
+the three-event block selects mild. The deployable conclusion is **protect by
+default, and if a regime-diverse block is available, select protection with a
+normalized robust rule**. The contribution
+is a structural cap on what learning can buy under a certified shield, an
+identification lower bound for shield selection, and the finding that shield
+support, not shield depth or critic quality, is the binding problem.
 
 ## 1. Introduction
 
@@ -220,6 +234,87 @@ arm is a static no-op. The activation rate is a prediction of the identified
 set, not a tuning defect. The frozen test and factorial results are in the
 repository report.
 
+### 5.5 Selection is not identified by three events
+
+We compare six predeclared selection rules on a 14-ladder pool and the three
+shield events. Mean+min, CVaR, minimax regret, paired-mean and regime-weighted
+selection all choose the mild 2/2/1/0; paired minimax chooses
+\(6/2/2/2\). The mild ladder earns 11,215 AUD on the test and loses 457 versus
+the scalar; the paired-minimax ladder earns 9,700 and loses 1,972. The
+hindsight best fixed ladder is 4/4/4/0 at 13,194 (regret 492 against the
+13,686 oracle); the V26 hand 6/4/2/0 is 13,105, only 89 AUD behind. **No
+three-event rule selects either.**
+
+The failure is identification, not variance. An exact linear program minimizes
+the \(L_\infty\) reweighting from the uniform validation mixture subject to a
+candidate being the argmax of the mean+0.25·min score. Only two candidates are
+feasible: the mild 2/2/1/0 (zero reweighting) and the near-duplicate 6/2/2/2
+(\(L_\infty=0.149\)). All nine ladders that beat mild on the test, including
+the good 6/4/2/0, are **infeasible**: no reweighting of the three validation
+events selects them. The flip 0.149 is smaller than the n=3 sampling standard
+error 0.272. The V26 Feb+Oct leave-one-out selected 6/4/2/0 from a
+six-candidate shortlist; in the full 14-ladder pool it selects 6/2/2/2.
+
+The pairwise failure is stark: 6/4/2/0 and 6/2/2/2 have validation returns
+13,899/38,018/17,921 and 14,187/38,018/17,921 — a 288 AUD February difference
+and identical April/October — while their January 2026 returns are 44,046 and
+3,785, a 40,261 AUD gap. The rare-regime bound of
+`docs/v27_selection_identifiability.md` gives 7,857 AUD for \(n=3\),
+\(p=1/14\), \(B=c=20{,}000\), above the 1,432 effect. Adding more events of
+the same regime cannot help; the validation block lacks the support that
+separates the ladders.
+
+### 5.6 The tail is not forecastable: protect, don't predict
+
+A causal logistic classifier uses only the 24 hours before each event to
+predict whether 6/4/2/0 beats 2/2/1/0. Leave-one-event-out: accuracy 0.500,
+balanced accuracy 0.292, AUC 0.083. The two protection-favoring tails (January
+2026 and October 2026 stress) get predicted probability 0.067; several
+mild-favoring events get probabilities above 0.5. The policy earns 11,107, below
+always-mild (11,215) and far below always-protective (13,105). The two-ladder
+oracle is 13,405: always-protective captures 86% of the oracle gain over
+always-mild, and perfect regime selection would add only 300 AUD. The
+protection level dominates; the timing value is small and not forecastable.
+
+Two support failures compound the result. The validation block is all
+severe/moderate, while the test panel is 43% calm; the protective ladder's worst
+test regret (6,829 AUD) is in a calm event, and the density ratio there is
+undefined. And the mean+0.25·min score is not coherent: it is not translation
+invariant (\(\rho(X+c)=\rho(X)+1.25c\)) and is superadditive. At \(n=3\),
+CVaR with \(\alpha\ge2/3\) equals the maximum, so the CVaR rule collapses to
+a mean-max rule. The selection problem is a support and coherence problem, not
+a search over rules.
+
+### 5.7 Regime diversity and normalization restore identification
+
+The negative result is specific to the three-event block. A chronology-clean
+six-event block — February, March, April, May, October 2025 plus September
+calm, all after the critic train and none in the hand-value baseline — raises
+the validation-to-test rank correlation from \(\rho=0.147\) (\(p=0.615\)) to
+\(\rho=0.433\) (\(p=0.122\)). The exact LP makes the good 6/4/2/0 ladder
+feasible at an \(L_\infty\) reweighting of 0.073; on the three-event block it
+was infeasible.
+
+The selection flips. Raw mean+min still selects mild (11,215; -457). But
+**scale-normalized paired minimax** — normalize each event by the scalar, then
+maximize the worst paired gain — selects 6/4/2/0, which earns **+1,432
+AUD/event** on the frozen test. Mild has the higher mean normalized ratio
+(1.571 vs 1.518) but the worse worst case (1.119 vs 1.170); the robust rule
+chooses protection.
+
+Adding the June high-opportunity event (196,702 AUD for the scalar) raises the
+rank correlation to \(\rho=0.754\) (\(p=0.002\)) and makes every candidate
+feasible, but raw rules over-protect to 12/8/4/0 (12,669; +996). Normalizing
+each event by the scalar fixes the level: normalized mean+min and
+mixture-matched selection both return 6/4/2/0 (+1,432).
+
+The deployable protocol is: build a regime-diverse validation block; normalize
+each event by a reference scalar; select with a robust score (paired minimax or
+mixture-matched mean+min); keep the band-conditional guarantee. This is a
+protocol result, not a new theorem. The six-event block was chosen after V26,
+the test panel is reused, and the 2024-01 long-moderate event — the closest
+analogue to January 2026 — is still missing.
+
 ## 6. What the result does and does not say
 
 The band-zero condition is exact for a fixed dual and a stable active set. It is
@@ -234,6 +329,11 @@ The DC non-attainability is a non-genericity argument, not a proof.
 A certified reserve ladder does not merely constrain the battery; it caps what
 a better continuation value can buy. The cap is exact band by band, measurable
 on NEM data, and it explains why a sophisticated critic and a dual-calibrated
-feedback rule can lose to a hand-designed shield. The practical implication is
-to invest in the protection level and the validation design before investing in
-a better forecaster.
+feedback rule can lose to a hand-designed shield. The selection result sharpens
+the practical implication: with a small, regime-incomplete validation block, no
+rule can identify the right shield, and a pre-event classifier cannot find the
+tail. The default is to protect, not to predict. If a regime-diverse block can
+be built, normalize each event by a reference scalar and select with a robust
+score; on the clean six-event block this recovers the protective 6/4/2/0 ladder
+and its +1,432 AUD/event test gain. Invest in validation support before
+investing in a better forecaster or a more elaborate selection rule.

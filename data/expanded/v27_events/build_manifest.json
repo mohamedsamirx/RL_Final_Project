@@ -1,0 +1,93 @@
+{
+  "specs": [
+    {
+      "name": "v27_val_2024_05_long_highopp",
+      "episodes": [
+        98
+      ],
+      "event_date": "2024-05-08",
+      "eval_start": "2024-05-07"
+    },
+    {
+      "name": "v27_val_2024_09_single15k",
+      "episodes": [
+        106
+      ],
+      "event_date": "2024-09-29",
+      "eval_start": "2024-09-28"
+    },
+    {
+      "name": "v27_val_2024_11_long",
+      "episodes": [
+        116
+      ],
+      "event_date": "2024-11-27",
+      "eval_start": "2024-11-26"
+    },
+    {
+      "name": "v27_val_2024_12_short",
+      "episodes": [
+        120
+      ],
+      "event_date": "2024-12-06",
+      "eval_start": "2024-12-05"
+    },
+    {
+      "name": "v27_val_2025_02_short",
+      "episodes": [
+        127,
+        128,
+        129
+      ],
+      "event_date": "2025-02-05",
+      "eval_start": "2025-02-04"
+    },
+    {
+      "name": "v27_val_2025_03_cluster",
+      "episodes": [
+        131,
+        132
+      ],
+      "event_date": "2025-03-15",
+      "eval_start": "2025-03-14"
+    },
+    {
+      "name": "v27_val_2025_04_short",
+      "episodes": [
+        133,
+        134
+      ],
+      "event_date": "2025-04-09",
+      "eval_start": "2025-04-08"
+    },
+    {
+      "name": "v27_val_2025_05_long",
+      "episodes": [
+        135
+      ],
+      "event_date": "2025-05-13",
+      "eval_start": "2025-05-12"
+    },
+    {
+      "name": "v27_val_2025_06_long_highopp",
+      "episodes": [
+        141,
+        142,
+        143,
+        144
+      ],
+      "event_date": "2025-06-12",
+      "eval_start": "2025-06-11"
+    },
+    {
+      "name": "v27_val_2025_10_single20k",
+      "episodes": [
+        146
+      ],
+      "event_date": "2025-10-10",
+      "eval_start": "2025-10-09"
+    }
+  ],
+  "warmup_rows": 288,
+  "eval_rows": 2016
+}

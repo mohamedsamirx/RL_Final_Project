@@ -1,0 +1,37 @@
+event_date,name,role,type_label,max_price,duration_min,cluster_span_min,n_15k,cluster_n_15k,pre24_mean,data_status,path,window_episode_count,notes
+2024-05-08,v27_val_2024_05_long_highopp,validation,long_episode,16600.0,255.0,255.0,20,20,1809.8445680902776,downloaded,data/expanded/v27_events/v27_val_2024_05_long_highopp,3.0,
+2024-09-29,v27_val_2024_09_single15k,validation,single_interval_spike,17307.22843,5.0,5.0,1,1,59.165216770833325,local,data/expanded/v27_events/v27_val_2024_09_single15k,1.0,
+2024-11-27,v27_val_2024_11_long,validation,long_episode,17500.0,70.0,70.0,14,14,334.2062670486111,local,data/expanded/v27_events/v27_val_2024_11_long,4.0,
+2024-12-06,v27_val_2024_12_short,validation,short_cluster,17499.89,30.0,30.0,3,3,149.025040625,local,data/expanded/v27_events/v27_val_2024_12_short,1.0,
+2025-02-05,v27_val_2025_02_short,validation,short_cluster,17500.0,15.0,15.0,2,2,150.05165958333333,local,data/expanded/v27_events/v27_val_2025_02_short,3.0,
+2025-03-15,v27_val_2025_03_cluster,validation,clustered_episode,17480.00045,50.0,95.0,3,4,97.20968100694444,local,data/expanded/v27_events/v27_val_2025_03_cluster,2.0,
+2025-04-09,v27_val_2025_04_short,validation,short_cluster,17498.96,15.0,15.0,2,2,130.62608802083332,local,data/expanded/v27_events/v27_val_2025_04_short,1.0,
+2025-05-13,v27_val_2025_05_long,validation,long_episode,17479.99,60.0,60.0,5,5,121.3758026736111,downloaded,data/expanded/v27_events/v27_val_2025_05_long,5.0,
+2025-06-12,v27_val_2025_06_long_highopp,validation,clustered_episode,17026.17931,205.0,255.0,5,5,601.650045798611,local,data/expanded/v27_events/v27_val_2025_06_long_highopp,4.0,
+2025-10-10,v27_val_2025_10_single20k,validation,single_interval_spike,20300.0,5.0,5.0,1,1,65.79203493055554,local,data/expanded/v27_events/v27_val_2025_10_single20k,1.0,
+2024-08-05,alt_2024_08_long_highopp,retired_alt,long_episode,17500.0,120.0,120.0,7,7,1254.908855347222,not_built,,,high-opportunity-cost long episode; redundant with 2024-05; needs 2024-08 SCADA
+2024-12-03,alt_2024_12_short_highopp,retired_alt,short_cluster,17499.89,20.0,20.0,1,1,658.2150407291666,not_built,,,"short cluster, pre24=658; same month as 2024-12-06"
+2024-12-02,alt_2024_12_long,retired_alt,long_episode,15799.25801,45.0,45.0,5,5,177.0812200347222,not_built,,,45-min long episode; weaker than 2024-11-27
+2025-01-22,alt_2025_01_cluster,train_v26,clustered_episode,15592.52869,10.0,10.0,1,1,131.4720732638889,not_built,,,one 15k member of four episodes within 3 h; inside V26 critic-training panel
+2025-06-26,alt_2025_06_long_lowopp,retired_alt,long_episode,16142.04809,250.0,250.0,2,2,198.3572509375,not_built,,,250-min long episode but only 2 x 15k and low pre24
+2024-02-29,alt_2024_02_cluster,train,clustered_episode,16600.0,100.0,100.0,4,4,194.0860289583333,not_built,,,clustered single + 100-min long; before V27 validation cutoff
+2024-02-29,alt_2024_02_single,train,clustered_episode,16600.0,5.0,5.0,1,1,112.54985798611112,not_built,,,companion single spike to the 2024-02-29 cluster
+2024-11-26,alt_2024_11_short_companion,validation_companion,short_cluster,17500.0,10.0,10.0,2,2,182.9169535069444,not_built,,,10-min 2 x 15k episode inside the 2024-11-27 window
+2025-02-08,alt_2025_02_single_companion,validation_companion,single_interval_spike,17500.0,5.0,5.0,1,1,105.91009100694446,not_built,,,single 17.5k spike inside the 2025-02-05 window
+2025-04-07,alt_2025_04_short_companion,validation_companion,short_cluster,11375.93014,20.0,20.0,0,0,87.81253416666667,not_built,,,11.4k short cluster inside the 2025-04-09 window
+2025-06-11,alt_2025_06_cluster_companion,validation_companion,clustered_episode,10500.56492,30.0,30.0,0,0,175.36139656249998,not_built,,,first episode of the 2025-06-12 cluster
+2025-12-18,dec_2025_stress,test,long_episode,14000.68,65.0,65.0,0,0,102.0021817013889,local,data/expanded/december_stress/market.csv,1.0,post-cutoff local window
+2025-12-19,dec_2025_stress,test,clustered_episode,14000.68,5.0,5.0,0,0,334.61979319444447,local,data/expanded/december_stress/market.csv,2.0,post-cutoff local window
+2025-12-19,dec_2025_stress,test,clustered_episode,14001.01,15.0,15.0,0,0,387.0553031597222,local,data/expanded/december_stress/market.csv,2.0,post-cutoff local window
+2026-02-05,feb_2026,test,clustered_episode,20300.0,25.0,25.0,1,1,119.58903038194444,local,data/expanded/february/market.csv,3.0,post-cutoff local window
+2026-02-05,feb_2026,test,clustered_episode,9240.83,5.0,5.0,0,0,276.1011087152778,local,data/expanded/february/market.csv,3.0,post-cutoff local window
+2026-02-05,feb_2026,test,clustered_episode,9914.02372,15.0,15.0,0,0,318.47680909722226,local,data/expanded/february/market.csv,3.0,post-cutoff local window
+2026-02-06,feb_2026,test,long_episode,19036.53,35.0,35.0,1,1,401.6280121527778,local,data/expanded/february/market.csv,1.0,post-cutoff local window
+2026-02-07,feb_2026,test,single_interval_spike,9199.3,5.0,5.0,0,0,75.50327381944446,local,data/expanded/february/market.csv,1.0,post-cutoff local window
+2026-01-10,jan_2026,test,long_episode,11938.04854,50.0,50.0,0,0,103.12914461805556,local,data/expanded/january/market.csv,1.0,post-cutoff local window
+2025-11-20,nov_2025_stress,test,single_interval_spike,14000.68,5.0,5.0,0,0,82.00382784722223,local,data/expanded/november_dfl_stress/market.csv,1.0,post-cutoff local window
+2025-11-21,nov_2025_stress,test,single_interval_spike,14000.68,5.0,5.0,0,0,102.99291059027776,local,data/expanded/november_dfl_stress/market.csv,1.0,post-cutoff local window
+2025-11-25,nov_2025_stress,test,short_cluster,20300.0,10.0,10.0,1,1,41.71445975694444,local,data/expanded/november_dfl_stress/market.csv,1.0,post-cutoff local window
+2025-11-26,nov_2025_stress,test,short_cluster,20300.0,20.0,20.0,4,4,183.8257374305556,local,data/expanded/november_dfl_stress/market.csv,1.0,post-cutoff local window
+2026-10-10,oct_2026_stress,test,single_interval_spike,23200.0,5.0,5.0,1,1,106.63797583333331,local,data/expanded/october_recent/market.csv,1.0,post-cutoff local window
+2026-10-12,oct_2026_stress,test,long_episode,23107.0,80.0,80.0,3,3,149.52879409722223,local,data/expanded/october_recent/market.csv,1.0,post-cutoff local window

@@ -1,0 +1,510 @@
+{
+  "validation_events": [
+    "feb_2025_long",
+    "apr_2025",
+    "oct_2025"
+  ],
+  "test_events": [
+    "nov_2025_stress",
+    "dec_2025_calm",
+    "dec_2025_stress",
+    "jan_2026",
+    "feb_2026",
+    "mar_2026",
+    "apr_2026",
+    "jun_2026",
+    "jul_2026",
+    "aug_2026",
+    "sep_2026",
+    "oct_2026_stress",
+    "oct_2026_calm",
+    "nov_2026"
+  ],
+  "uniform_winner": "pool_0",
+  "nearest_protective_flip": null,
+  "nearest_protective": null,
+  "protective_candidates": [
+    "pool_10",
+    "pool_11",
+    "pool_13_consensus",
+    "pool_2",
+    "pool_3",
+    "pool_5",
+    "pool_7",
+    "pool_8",
+    "pool_9"
+  ],
+  "sampling_se": 0.2721655269759087,
+  "clopper_pearson": [
+    0.008403758659612636,
+    0.9915962413403874
+  ],
+  "flip_table": [
+    {
+      "candidate": "pool_0",
+      "test_mean": 11215.161762379235,
+      "min_linf": 0.0,
+      "min_l1": 0.0,
+      "example_weights": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "candidate": "pool_4",
+      "test_mean": 9700.216509244392,
+      "min_linf": 0.15166666666666667,
+      "min_l1": 0.3033333333333333,
+      "example_weights": [
+        0.485,
+        0.185,
+        0.33
+      ]
+    },
+    {
+      "candidate": "pool_1",
+      "test_mean": 7048.7739131067065,
+      "min_linf": NaN,
+      "min_l1": NaN,
+      "example_weights": null
+    },
+    {
+      "candidate": "pool_10",
+      "test_mean": 12947.553029927138,
+      "min_linf": NaN,
+      "min_l1": NaN,
+      "example_weights": null
+    },
+    {
+      "candidate": "pool_11",
+      "test_mean": 12668.96782360514,
+      "min_linf": NaN,
+      "min_l1": NaN,
+      "example_weights": null
+    },
+    {
+      "candidate": "pool_12",
+      "test_mean": 9838.725791101675,
+      "min_linf": NaN,
+      "min_l1": NaN,
+      "example_weights": null
+    },
+    {
+      "candidate": "pool_13_consensus",
+      "test_mean": 12445.962613454523,
+      "min_linf": NaN,
+      "min_l1": NaN,
+      "example_weights": null
+    },
+    {
+      "candidate": "pool_2",
+      "test_mean": 13194.03761326838,
+      "min_linf": NaN,
+      "min_l1": NaN,
+      "example_weights": null
+    },
+    {
+      "candidate": "pool_3",
+      "test_mean": 13105.025474281952,
+      "min_linf": NaN,
+      "min_l1": NaN,
+      "example_weights": null
+    },
+    {
+      "candidate": "pool_5",
+      "test_mean": 12287.447855998238,
+      "min_linf": NaN,
+      "min_l1": NaN,
+      "example_weights": null
+    },
+    {
+      "candidate": "pool_6",
+      "test_mean": 5761.900552311503,
+      "min_linf": NaN,
+      "min_l1": NaN,
+      "example_weights": null
+    },
+    {
+      "candidate": "pool_7",
+      "test_mean": 13106.670345936394,
+      "min_linf": NaN,
+      "min_l1": NaN,
+      "example_weights": null
+    },
+    {
+      "candidate": "pool_8",
+      "test_mean": 11321.165407550243,
+      "min_linf": NaN,
+      "min_l1": NaN,
+      "example_weights": null
+    },
+    {
+      "candidate": "pool_9",
+      "test_mean": 13049.470188012969,
+      "min_linf": NaN,
+      "min_l1": NaN,
+      "example_weights": null
+    }
+  ],
+  "frontier": [
+    {
+      "rho": 0.0,
+      "candidate": "pool_0",
+      "worst_validation_return": 27698.462069463905,
+      "test_mean": 11215.161762379235,
+      "test_regret_oracle": 1978.8758508891442
+    },
+    {
+      "rho": 0.01,
+      "candidate": "pool_0",
+      "worst_validation_return": 27466.10917563267,
+      "test_mean": 11215.161762379235,
+      "test_regret_oracle": 1978.8758508891442
+    },
+    {
+      "rho": 0.02,
+      "candidate": "pool_0",
+      "worst_validation_return": 27175.76654595552,
+      "test_mean": 11215.161762379235,
+      "test_regret_oracle": 1978.8758508891442
+    },
+    {
+      "rho": 0.03,
+      "candidate": "pool_0",
+      "worst_validation_return": 26885.423916278374,
+      "test_mean": 11215.161762379235,
+      "test_regret_oracle": 1978.8758508891442
+    },
+    {
+      "rho": 0.04,
+      "candidate": "pool_0",
+      "worst_validation_return": 26595.081286601227,
+      "test_mean": 11215.161762379235,
+      "test_regret_oracle": 1978.8758508891442
+    },
+    {
+      "rho": 0.05,
+      "candidate": "pool_0",
+      "worst_validation_return": 26304.738656924077,
+      "test_mean": 11215.161762379235,
+      "test_regret_oracle": 1978.8758508891442
+    },
+    {
+      "rho": 0.06,
+      "candidate": "pool_0",
+      "worst_validation_return": 26014.396027246927,
+      "test_mean": 11215.161762379235,
+      "test_regret_oracle": 1978.8758508891442
+    },
+    {
+      "rho": 0.07,
+      "candidate": "pool_0",
+      "worst_validation_return": 25724.053397569776,
+      "test_mean": 11215.161762379235,
+      "test_regret_oracle": 1978.8758508891442
+    },
+    {
+      "rho": 0.08,
+      "candidate": "pool_0",
+      "worst_validation_return": 25433.710767892626,
+      "test_mean": 11215.161762379235,
+      "test_regret_oracle": 1978.8758508891442
+    },
+    {
+      "rho": 0.09,
+      "candidate": "pool_0",
+      "worst_validation_return": 25143.36813821548,
+      "test_mean": 11215.161762379235,
+      "test_regret_oracle": 1978.8758508891442
+    },
+    {
+      "rho": 0.1,
+      "candidate": "pool_0",
+      "worst_validation_return": 24853.025508538332,
+      "test_mean": 11215.161762379235,
+      "test_regret_oracle": 1978.8758508891442
+    },
+    {
+      "rho": 0.11,
+      "candidate": "pool_0",
+      "worst_validation_return": 24562.682878861182,
+      "test_mean": 11215.161762379235,
+      "test_regret_oracle": 1978.8758508891442
+    },
+    {
+      "rho": 0.12,
+      "candidate": "pool_0",
+      "worst_validation_return": 24272.34024918403,
+      "test_mean": 11215.161762379235,
+      "test_regret_oracle": 1978.8758508891442
+    },
+    {
+      "rho": 0.13,
+      "candidate": "pool_0",
+      "worst_validation_return": 23981.99761950688,
+      "test_mean": 11215.161762379235,
+      "test_regret_oracle": 1978.8758508891442
+    },
+    {
+      "rho": 0.14,
+      "candidate": "pool_0",
+      "worst_validation_return": 23691.65498982973,
+      "test_mean": 11215.161762379235,
+      "test_regret_oracle": 1978.8758508891442
+    },
+    {
+      "rho": 0.15,
+      "candidate": "pool_0",
+      "worst_validation_return": 23401.31236015258,
+      "test_mean": 11215.161762379235,
+      "test_regret_oracle": 1978.8758508891442
+    },
+    {
+      "rho": 0.16,
+      "candidate": "pool_4",
+      "worst_validation_return": 23155.216305443493,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.17,
+      "candidate": "pool_4",
+      "worst_validation_return": 22916.904659835265,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.18,
+      "candidate": "pool_4",
+      "worst_validation_return": 22678.593014227037,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.19,
+      "candidate": "pool_4",
+      "worst_validation_return": 22440.281368618816,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.2,
+      "candidate": "pool_4",
+      "worst_validation_return": 22201.96972301059,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.21,
+      "candidate": "pool_4",
+      "worst_validation_return": 21963.65807740236,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.22,
+      "candidate": "pool_4",
+      "worst_validation_return": 21725.346431794133,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.23,
+      "candidate": "pool_4",
+      "worst_validation_return": 21487.03478618591,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.24,
+      "candidate": "pool_4",
+      "worst_validation_return": 21248.723140577684,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.25,
+      "candidate": "pool_4",
+      "worst_validation_return": 21010.411494969456,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.26,
+      "candidate": "pool_4",
+      "worst_validation_return": 20772.099849361235,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.27,
+      "candidate": "pool_4",
+      "worst_validation_return": 20533.788203753007,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.28,
+      "candidate": "pool_4",
+      "worst_validation_return": 20295.47655814478,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.29,
+      "candidate": "pool_4",
+      "worst_validation_return": 20057.16491253655,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.3,
+      "candidate": "pool_4",
+      "worst_validation_return": 19818.853266928327,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.31,
+      "candidate": "pool_4",
+      "worst_validation_return": 19580.541621320102,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.32,
+      "candidate": "pool_4",
+      "worst_validation_return": 19342.229975711874,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.33,
+      "candidate": "pool_4",
+      "worst_validation_return": 19103.918330103646,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.34,
+      "candidate": "pool_4",
+      "worst_validation_return": 18966.091281120433,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.35000000000000003,
+      "candidate": "pool_4",
+      "worst_validation_return": 18928.74882876224,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.36,
+      "candidate": "pool_4",
+      "worst_validation_return": 18891.406376404044,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.37,
+      "candidate": "pool_4",
+      "worst_validation_return": 18854.063924045848,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.38,
+      "candidate": "pool_4",
+      "worst_validation_return": 18816.721471687655,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.39,
+      "candidate": "pool_4",
+      "worst_validation_return": 18779.37901932946,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.4,
+      "candidate": "pool_4",
+      "worst_validation_return": 18742.036566971263,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.41000000000000003,
+      "candidate": "pool_4",
+      "worst_validation_return": 18704.694114613067,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.42,
+      "candidate": "pool_4",
+      "worst_validation_return": 18667.35166225487,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.43,
+      "candidate": "pool_4",
+      "worst_validation_return": 18630.009209896678,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.44,
+      "candidate": "pool_4",
+      "worst_validation_return": 18592.666757538478,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.45,
+      "candidate": "pool_4",
+      "worst_validation_return": 18555.324305180286,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.46,
+      "candidate": "pool_4",
+      "worst_validation_return": 18517.981852822086,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.47000000000000003,
+      "candidate": "pool_4",
+      "worst_validation_return": 18480.639400463893,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.48,
+      "candidate": "pool_4",
+      "worst_validation_return": 18443.296948105697,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.49,
+      "candidate": "pool_4",
+      "worst_validation_return": 18405.9544957475,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    },
+    {
+      "rho": 0.5,
+      "candidate": "pool_4",
+      "worst_validation_return": 18368.61204338931,
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3493.8211040239876
+    }
+  ],
+  "note": "The minimum L-infinity reweighting is compared with the n=3 multinomial standard error and the Clopper-Pearson interval for a 1/3 event probability. A flip smaller than the sampling error means the shield choice is not identified."
+}

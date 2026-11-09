@@ -1,0 +1,66 @@
+{
+  "rows": 2304,
+  "first": "2024-12-04 00:05:00+10:00",
+  "last": "2024-12-12 00:00:00+10:00",
+  "warmup_rows": 288,
+  "eval_rows": 2016,
+  "eval_start": "2024-12-05 00:05:00+10:00",
+  "eval_end": "2024-12-12 00:00:00+10:00",
+  "months": [
+    "2024-12"
+  ],
+  "region": "NSW1",
+  "duid": "NYNGAN1",
+  "missing_solar_intervals": 0,
+  "solar_interpolation": "none",
+  "negative_scada_clipped": 0,
+  "event": {
+    "name": "v27_val_2024_12_short",
+    "event_date": "2024-12-06",
+    "primary_episode_id": 120,
+    "primary_start": "2024-12-06 14:25:00",
+    "primary_end": "2024-12-06 14:55:00",
+    "duration_min": 30.0,
+    "n_5k": 4,
+    "n_15k": 3,
+    "max_price": 17499.89,
+    "pre24_mean": 149.025040625,
+    "pre24_max": 671.10169,
+    "post24_mean": 108.28090993055557,
+    "recovery_min_below1000": 5.0,
+    "morphology": "short_cluster",
+    "type_label": "short_cluster",
+    "clustered": false,
+    "cluster_episode_ids": [
+      120
+    ],
+    "cluster_span_min": 30.0,
+    "cluster_n_5k": 4,
+    "cluster_n_15k": 3,
+    "window_episode_ids": [
+      120
+    ],
+    "window_episode_count": 1
+  },
+  "source": "AEMO MMSDM consolidated monthly archives",
+  "week": {
+    "eval_5k_intervals": 4,
+    "eval_15k_intervals": 3,
+    "eval_max_price": 17499.89,
+    "eval_episodes": 1,
+    "warmup_5k_intervals": 0,
+    "warmup_max_price": 270.02543
+  },
+  "sources": {
+    "months": [
+      "2024-12"
+    ],
+    "price_months": [
+      "2024-12"
+    ],
+    "scada_months": [
+      "2024-12"
+    ],
+    "manifest_entries": 2
+  }
+}
