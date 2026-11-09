@@ -36,11 +36,11 @@ AUD. A regime-diverse six-event block raises the rank correlation and selects
 independent block of 2024 events plus March/May 2025 and a 2024 calm week —
 none used in V26 tuning or shield selection — ranks the 14 ladders at
 \(\rho=0.565\) (\(p=0.035\)), and normalized mean+min selects 4/4/4/0, the
-best fixed ladder on the frozen test (13,194; +1,522). The bootstrap selects it
-in 43.6% of resamples and mild in 23.1%; calm support is the stabilizer. A
-predeclared 210-ladder grid selects a different near-tie, 6/6/6/2 (12,942;
-+1,269), only 0.010 below 4/4/4/0 on validation, so the exact ladder is not
-identified; the protection level is. A
+best fixed ladder in the 14-ladder pool on the frozen test (13,194; +1,522).
+The bootstrap selects it in 43.6% of resamples and mild in 23.1%; calm support
+is the stabilizer. A predeclared 210-ladder grid selects a different near-tie,
+6/6/6/2 (12,942; +1,269), 0.010 above 4/4/4/0 on validation but 252 AUD below
+it on the test, so the exact ladder is not identified; the protection level is. A
 same-label 2024-01 long-moderate event is a null separator: no shield, mild, and
 4/4/4/0 all earn exactly 50,981 AUD, so the January-2026 separation is not a
 generic regime effect. The deployable conclusion is **protect by default, and if
