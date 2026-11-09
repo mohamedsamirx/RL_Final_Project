@@ -85,12 +85,12 @@
   ],
   "artifacts": {
     "reports/v27/README.md": {
-      "sha256": "725883a600075d42bd91da37bf193b111c5654324e4feade5b1b11382d7dbd4d",
-      "bytes": 18887
+      "sha256": "73cec945334e53b0aef0949384803df53796a9cb37b5b48534317a3745a37757",
+      "bytes": 21850
     },
     "reports/v27/preregistration.md": {
-      "sha256": "b1f4001151918f57c5f3df6d7eb17c8b35bb866b0bd88d594acebbd88add0ece",
-      "bytes": 6240
+      "sha256": "3e1e2299e705bb05a505222045acf2727af4a39c0db42e8f0d4a0bf822bd8345",
+      "bytes": 7272
     },
     "reports/v27/fresh_acquisition.json": {
       "sha256": "21aa1ae2ee9d1a2644ef8bd614e2bcae07d7a656908b656ca38732752c608cc5",
@@ -204,9 +204,89 @@
       "sha256": "2a01c0f8e5775b8e8cf7d29e2a5c6d96e5ad57458ee44fd66a0383cdc3468e2e",
       "bytes": 1870
     },
+    "reports/v28/README.md": {
+      "sha256": "550119a5e503ef184ce5817a2a354b1b427ee9600797d1407c4d240ebc853da4",
+      "bytes": 10327
+    },
+    "reports/v28/v28_tables.md": {
+      "sha256": "23e9a0bef0acc4f9240cd0fefbd11d2a7a9a44578f12c737070775fa20dd957c",
+      "bytes": 12895
+    },
+    "reports/v28/v28_independent10_pivot.csv": {
+      "sha256": "cc784a5442735ea1832280a2d10f67cf0a40e40388dd63e2ea794abce03b0c5a",
+      "bytes": 8072
+    },
+    "reports/v28/v28_independent10_scalar.csv": {
+      "sha256": "f52941fce9a7ada5dff3ba78bea5853b3d4c93884c968763ba2a352c6ab48e71",
+      "bytes": 1141
+    },
+    "reports/v28/v28_independent10_selection.csv": {
+      "sha256": "1b7e493521e39de300a26f21597574f8ef5618ad94bab8d5678e300b326397fa",
+      "bytes": 1625
+    },
+    "reports/v28/v28_independent10_selection.json": {
+      "sha256": "e79fbb1aadaa6dc9b29cd5381188f66abb7f17e36b673f05a94015061e0636e8",
+      "bytes": 20291
+    },
+    "reports/v28/v28_independent10_loo.csv": {
+      "sha256": "9de56b6d09ccf7cdea54f33afdf7e02a07bac09d3ca17f932dbd62e54a7a0d74",
+      "bytes": 3281
+    },
+    "reports/v28/v28_independent10_bootstrap.csv": {
+      "sha256": "b068abf5e196254c56346fd0310cf35c84cfda396e7211b7eb5ba93ce052956f",
+      "bytes": 520
+    },
+    "reports/v28/v28_independent10_reweighting.csv": {
+      "sha256": "5363772abd26ddcd90c1d88de2de7091440d0273f6cce1557ed2fcd8605c2103",
+      "bytes": 3289
+    },
+    "reports/v28/v28_normalization_robustness.csv": {
+      "sha256": "a2b67bf3fede5d89a6d4b9d5295000b9d6e80b7b5b86fdc8d8d454d74a772ad1",
+      "bytes": 3167
+    },
+    "reports/v28/v28_normalization_robustness.json": {
+      "sha256": "508ab90f1cf157b70306ed126cbb6681eaa8cbceaa1490c5379b23f66103810d",
+      "bytes": 8233
+    },
+    "reports/v28/v28_equivalence.json": {
+      "sha256": "7ff8b46ed55b1dbfb9ddf2b64044ccbe3f267d0b128a72763ddf10983d826f71",
+      "bytes": 5379
+    },
+    "reports/v28/v28_equivalence_runs.csv": {
+      "sha256": "26bd006d4c07b9d1207d8b795f8d6c43bc549b22bbab1af5fd6b786d0f82646e",
+      "bytes": 6144
+    },
+    "reports/v28/v28_dass_subsets.csv": {
+      "sha256": "087b1b3a93f2d643a4b90c51cc69c000e3b45b2d80ed3f1c641528769b81e7b6",
+      "bytes": 170265
+    },
+    "reports/v28/v28_dass_summary.csv": {
+      "sha256": "4dc7a4818efebed0485c33f81e570d85b05e37c59339ac4ec53746548206f52c",
+      "bytes": 1711
+    },
+    "reports/v28/v28_dass_selection.json": {
+      "sha256": "ae8171ce53f32a3512cd3c5c0958833a4c6d71986f2ec865369bf7a8c8f383c7",
+      "bytes": 9819
+    },
+    "reports/v28/v28_new_returns.json": {
+      "sha256": "295bff28962e3781e18750f656ac69fc85e29effdbedc63ae08ebad14725c19f",
+      "bytes": 146
+    },
+    "reports/v28/v28_new_returns_pivot.csv": {
+      "sha256": "0777871fe9b04eb4381a140ecb1bce40408b21c1fac92e2e55ff13af1240cbdf",
+      "bytes": 674
+    },
+    "reports/v28/v28_new_returns_scalar.csv": {
+      "sha256": "9727854749c310eb85c0c165ecf6634e0c7fdc8bc514857897fa2f5803b5911c",
+      "bytes": 113
+    },
+    "reports/v28/v28_new_returns_candidates.csv": {
+      "sha256": "7a2266eeae8c8ca72a295a22426d6aceb552a4469be696481c02650bc37fefb6",
+      "bytes": 1491
+    },
     "reports/v27/v27_frozen_selections.json": {
-      "sha256": "2231e81b41adab23e0b9362e44eae84f2a112d3ac299ed095a2b0fdd9ebdf22c",
-      "bytes": 14936
+      "sha256": "2096af5c158e145250b47a6e24f995c942dc156e48a521260a3b2a3f7a0a1802",
+      "bytes": 15256
     },
     "reports/v27/v27_independent_returns.csv": {
       "sha256": "5a5d2e9d5b1ff563cf02f4783ae41612f0fc61d635ab87209224fe31cc8f56f4",
@@ -309,8 +389,8 @@
       "bytes": 6000
     },
     "data/expanded/v27_events/README.md": {
-      "sha256": "45f7f8ac95ba096f4ba207653c175509dea5f15cd76bea359d0522f61795dd8c",
-      "bytes": 19082
+      "sha256": "4b350531828862a0b42d1f6af93e8847a108dd8c83463cd846616fbb7accc85a",
+      "bytes": 19811
     },
     "data/expanded/v27_events/catalog.csv": {
       "sha256": "b0afdc913922b2b99a2b1c0c0584dec9ee0425e11aedde0b097f567ba0e8c0f0",
@@ -384,12 +464,32 @@
       "sha256": "cb7bf1dbb0d0c53a7a9c5217d2114252c3f53bcdbd18abfc66a2d809d80631dc",
       "bytes": 110138
     },
+    "reports/v28/figures/fig_v28_normalization.png": {
+      "sha256": "1180ba45daef6b4470b7866203f66088c9f6aae87aca664e72a51cff05721f0e",
+      "bytes": 93406
+    },
+    "reports/v28/figures/fig_v28_dass.png": {
+      "sha256": "135a8116941deb00ffd8c36467e4b2e26a4fe40a3f2f8ab49038193668f1594a",
+      "bytes": 118012
+    },
+    "reports/v28/figures/fig_v28_equivalence.png": {
+      "sha256": "d990b4bdff6689d8509176a1d5ce5f5e8d28b3c921595d16b6b6457eaa3be6d4",
+      "bytes": 107962
+    },
     "data/expanded/v27_events/v27_val_2024_01_long_moderate/quality.json": {
       "sha256": "1fa838a1741a49a216c0dc4a0f418923e305f5621c012989e5f603c1842a8d2f",
       "bytes": 714
     },
     "data/expanded/v27_events/v27_val_2024_01_long_moderate/manifest.json": {
       "sha256": "731d643919e4ef594e496fb4a938f01c28120fdce1a4716d0362c2bd2b9918b5",
+      "bytes": 930
+    },
+    "data/expanded/v27_events/v27_val_2024_02_cluster/quality.json": {
+      "sha256": "e2752c5ac3165623ed22a1ac8e909392a96ff8cad0be9e650cd4a43c50f3b41a",
+      "bytes": 712
+    },
+    "data/expanded/v27_events/v27_val_2024_02_cluster/manifest.json": {
+      "sha256": "b14d058fe0f20943ca68dbaa761a9d365b53f8b2dd4d999ae51193a1ac8dc4aa",
       "bytes": 930
     },
     "data/expanded/v27_events/v27_val_2024_05_long_highopp/quality.json": {
@@ -407,6 +507,14 @@
     "data/expanded/v27_events/v27_val_2024_06_calm/manifest.json": {
       "sha256": "8986ffcbf2f6dbfa69fa8d70410a3f690041e9c00c188b89fed80d0fe95e101c",
       "bytes": 930
+    },
+    "data/expanded/v27_events/v27_val_2024_08_highopp/quality.json": {
+      "sha256": "1b5220ff52d2fe2cd377b93b51857e10df8527bfd4e2226c5d762537fb2bd405",
+      "bytes": 707
+    },
+    "data/expanded/v27_events/v27_val_2024_08_highopp/manifest.json": {
+      "sha256": "692075057b5bb61f577491b076a4edb4299fc170a2c6463f075b575c02a1ae61",
+      "bytes": 1006
     },
     "data/expanded/v27_events/v27_val_2024_09_single15k/quality.json": {
       "sha256": "fb771a02dad1c61a08bb262893dff8bf1bded2d6c223a627f32e50d3926e361a",
@@ -481,7 +589,7 @@
       "bytes": 952
     }
   },
-  "code_commit": "1383dd175fa77210fa364554ce43fd9452127e12",
+  "code_commit": "111c2bebc9d5beb5e5fbc4b377fb330c290a8878",
   "dirty_tree": "?? website/assets/v26/",
   "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
@@ -500,6 +608,10 @@
     "The 2024-01 long-moderate event is a null separator.",
     "The rank-correlation event bootstrap is positive in 82.0% of resamples.",
     "The 210-grid selects 6/6/6/2 (+1,269), a near-tie with 4/4/4/0; the exact ladder is not identified.",
+    "V28 corrects the two invalid V27 lower bounds; the realized 288/40,261 pair is a non-certification diagnostic.",
+    "The ten-event independent block gives rho=0.824, bootstrap median 0.670, 97.3% positive, 4/4/4/0 selected 53.7%.",
+    "Normalization is target weighting: ratio selects 4/4/4/0; median scale selects 12/8/4/0.",
+    "DASS does not beat random/chronological coverage designs; the missing January-2026 event cannot be manufactured.",
     "The test panel is reused; this is chronological, not project-blind."
   ]
 }
