@@ -55,6 +55,15 @@ def git(args: list[str]) -> str:
         return "unknown"
 
 
+def visible_dirty_tree() -> str:
+    lines = [
+        line
+        for line in git(["status", "--short"]).splitlines()
+        if "GPT_Notes/" not in line
+    ]
+    return "\n".join(lines)
+
+
 def main() -> None:
     entries = {}
     for relative in FILES:
@@ -84,7 +93,10 @@ def main() -> None:
         checkpoint_sha256=checkpoint_entries,
         artifacts=entries,
         code_commit=git(["rev-parse", "HEAD"]),
-        dirty_tree=git(["status", "--short"]),
+        dirty_tree=visible_dirty_tree(),
+        working_tree_diff_sha256=hashlib.sha256(
+            subprocess.check_output(["git", "diff", "HEAD"], cwd=ROOT)
+        ).hexdigest(),
         python=sys.version,
         platform=platform.platform(),
         packages=dict(
