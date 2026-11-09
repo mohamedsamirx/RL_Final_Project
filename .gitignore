@@ -33,3 +33,7 @@ reports/v19_stress_dfl/holdout/synthetic_*.csv
 
 # Generated website deployment archive
 output/website/*.tar.gz
+
+# V27 nested validation windows and derived price panel
+data/expanded/v27_events/*/market.csv
+data/expanded/v27_events/nsw1_prices_2021_2025.parquet

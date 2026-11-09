@@ -2024,6 +2024,34 @@ V26 is reported in `reports/v26/README.md`, with the theory in
 `docs/v26_protection_substitution.md` and a standalone draft in
 `docs/paper/v26_draft.md`.
 
+##### V27: selection identifiability and the regime-diverse fix
+
+V27 builds a **148-episode NSW1 scarcity catalog** (2021-2025, 543 intervals
+above 5,000 AUD/MWh, 155 above 15,000) and asks whether any selection rule can
+identify the shield that generalizes. On the three V26 events the validation
+score has **no rank information** (Spearman \(\rho=0.147\), \(p=0.615\));
+all predeclared rules select the mild 2/2/1/0, and an exact linear program shows
+that the good 6/4/2/0 is **infeasible under any reweighting** of the three
+events. The nearest flippable alternative is the near-duplicate 6/2/2/2 at
+\(L_\infty=0.149\), which loses 1,515 AUD/event. The three-event block simply
+does not contain the long-moderate or calm support needed to separate the
+ladders.
+
+A chronology-clean, regime-diverse six-event block (Feb, Mar, Apr, May, Oct
+2025 plus September calm) raises the rank correlation to \(\rho=0.433\) and
+makes 6/4/2/0 feasible at \(L_\infty=0.073\). A **scale-normalized paired
+minimax** rule — normalize each event by the scalar, then maximize the worst
+paired gain — selects 6/4/2/0, which earns **+1,432 AUD/event** on the frozen
+test. Raw mean+min on the same block still selects mild and loses 457. Adding
+the June high-opportunity event raises \(\rho=0.754\) (\(p=0.002\)) and makes
+every candidate feasible, but raw rules over-protect to 12/8/4/0 (12,669;
++996); normalizing each event by the scalar returns 6/4/2/0 (+1,432).
+
+The deployable protocol is regime-diverse validation + scalar normalization +
+a robust score. The first full week of December 2026 is pre-registered as a
+genuinely prospective window. V27 is reported in `reports/v27/README.md`; the
+identifiability theory is in `docs/v27_selection_identifiability.md`.
+
 6. **Zero Physical Infeasibilities Across 36,288 Out-of-Sample Intervals**:
    Across all six out-of-sample regimes and all three seeds (36,288 simulated intervals), `DABNetV2` generated **zero hard simulator infeasibilities** and zero cross-direction convexity clearing violations.
 

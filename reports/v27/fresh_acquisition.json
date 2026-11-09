@@ -1,0 +1,32 @@
+{
+  "attempted_at_utc": "2026-11-09T13:04:27.287970+00:00",
+  "purpose": "Acquire genuinely fresh post-2026-11-07 NEM data for V27.",
+  "attempts": [
+    {
+      "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20261108.zip",
+      "status": 404
+    },
+    {
+      "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20261109.zip",
+      "status": 404
+    },
+    {
+      "url": "https://www.nemweb.com.au/Reports/CURRENT/DispatchIS_Reports/PUBLIC_DISPATCHIS_20261108.zip",
+      "status": 404
+    },
+    {
+      "url": "https://www.nemweb.com.au/Reports/CURRENT/DispatchIS_Reports/PUBLIC_DISPATCHIS_20261109.zip",
+      "status": 404
+    },
+    {
+      "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20261108.zip",
+      "status": 404
+    },
+    {
+      "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20261109.zip",
+      "status": 404
+    }
+  ],
+  "latest_available_archive": "2026-11-07",
+  "conclusion": "No post-2026-11-07 window is available. V27 pre-registers the first full week of December 2026 as a genuinely prospective window."
+}

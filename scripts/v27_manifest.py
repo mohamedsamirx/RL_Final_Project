@@ -1,0 +1,194 @@
+"""Write the V27 provenance manifest."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import platform
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import scipy
+import torch
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "reports/v27"
+MANIFEST_RELATIVE = "reports/v27/v27_manifest.json"
+FILES = [
+    "reports/v27/README.md",
+    "reports/v27/preregistration.md",
+    "reports/v27/fresh_acquisition.json",
+    "reports/v27/v27_candidate_returns.csv",
+    "reports/v27/v27_candidate_returns_pivot.csv",
+    "reports/v27/v27_candidate_returns.json",
+    "reports/v27/v27_selection_rules.csv",
+    "reports/v27/v27_selection_rules.json",
+    "reports/v27/v27_selection_bootstrap.csv",
+    "reports/v27/v27_selection_loo.csv",
+    "reports/v27/v27_oracle.json",
+    "reports/v27/v27_rank_information.csv",
+    "reports/v27/v27_rank_information.json",
+    "reports/v27/v27_reweighting.csv",
+    "reports/v27/v27_reweighting.json",
+    "reports/v27/v27_reweighting_lp.csv",
+    "reports/v27/v27_reweighting_lp.json",
+    "reports/v27/v27_regime_pivot.csv",
+    "reports/v27/v27_regime_returns.json",
+    "reports/v27/v27_regime_scalar.csv",
+    "reports/v27/v27_regime_selection.csv",
+    "reports/v27/v27_regime_selection.json",
+    "reports/v27/v27_regime_reweighting_clean6.csv",
+    "reports/v27/v27_regime_reweighting_highopp7.csv",
+    "reports/v27/v27_normalized_selection.csv",
+    "reports/v27/v27_normalized_selection.json",
+    "reports/v27/v27_regime_predictability.csv",
+    "reports/v27/v27_regime_predictability.json",
+    "reports/v27/v27_tables.md",
+    "reports/v27/v27_future_window_status.json",
+    "data/expanded/v27_events/README.md",
+    "data/expanded/v27_events/catalog.csv",
+    "data/expanded/v27_events/catalog_monthly.csv",
+    "data/expanded/v27_events/catalog_monthly_2024_2025.csv",
+    "data/expanded/v27_events/event_table.csv",
+    "data/expanded/v27_events/validation_block.json",
+    "data/expanded/v27_events/validation_candidates.csv",
+    "data/expanded/v27_events/test_catalog.csv",
+    "data/expanded/v27_events/test_candidates.csv",
+    "data/expanded/v27_events/source_inventory.json",
+    "data/expanded/v27_events/build_manifest.json",
+    "data/expanded/v27_events/catalog_metadata.json",
+    "data/expanded/v27_events/price_month_audit.csv",
+]
+FIGURES = [
+    "fig_v27_rank.png",
+    "fig_v27_normalized.png",
+    "fig_v27_selection.png",
+]
+
+
+def sha(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1 << 20), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def git(args: list[str]) -> str:
+    try:
+        return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+    except Exception:
+        return "unknown"
+
+
+def visible_dirty_tree() -> str:
+    return "\n".join(
+        line
+        for line in git(["status", "--short"]).splitlines()
+        if "GPT_Notes/" not in line and MANIFEST_RELATIVE not in line
+    )
+
+
+def main() -> None:
+    artifacts = {}
+    for relative in FILES + [f"reports/v27/figures/{name}" for name in FIGURES]:
+        path = ROOT / relative
+        if path.exists():
+            artifacts[relative] = {"sha256": sha(path), "bytes": path.stat().st_size}
+    for path in sorted((ROOT / "data/expanded/v27_events").glob("v27_val_*/quality.json")):
+        artifacts[str(path.relative_to(ROOT))] = {
+            "sha256": sha(path),
+            "bytes": path.stat().st_size,
+        }
+        manifest = path.parent / "manifest.json"
+        if manifest.exists():
+            artifacts[str(manifest.relative_to(ROOT))] = {
+                "sha256": sha(manifest),
+                "bytes": manifest.stat().st_size,
+            }
+    payload = dict(
+        schema_version=1,
+        catalog=dict(
+            path="data/expanded/v27_events/catalog.csv",
+            episodes=148,
+            severe_5k_intervals=543,
+            severe_15k_intervals=155,
+            period=["2021-01", "2025-10"],
+        ),
+        three_event_block=["feb_2025_long", "apr_2025", "oct_2025"],
+        clean_six=[
+            "v27_val_2025_02_short",
+            "v27_val_2025_03_cluster",
+            "v27_val_2025_04_short",
+            "v27_val_2025_05_long",
+            "v27_val_2025_10_single20k",
+            "sep_2025",
+        ],
+        highopp_seven=[
+            "v27_val_2025_02_short",
+            "v27_val_2025_03_cluster",
+            "v27_val_2025_04_short",
+            "v27_val_2025_05_long",
+            "v27_val_2025_06_long_highopp",
+            "v27_val_2025_10_single20k",
+            "sep_2025",
+        ],
+        test_events=[
+            "nov_2025_stress",
+            "dec_2025_calm",
+            "dec_2025_stress",
+            "jan_2026",
+            "feb_2026",
+            "mar_2026",
+            "apr_2026",
+            "jun_2026",
+            "jul_2026",
+            "aug_2026",
+            "sep_2026",
+            "oct_2026_stress",
+            "oct_2026_calm",
+            "nov_2026",
+        ],
+        artifacts=artifacts,
+        code_commit=git(["rev-parse", "HEAD"]),
+        dirty_tree=visible_dirty_tree(),
+        working_tree_diff_sha256=hashlib.sha256(
+            subprocess.check_output(
+                ["git", "diff", "HEAD", "--", ".", f":(exclude){MANIFEST_RELATIVE}"],
+                cwd=ROOT,
+            )
+        ).hexdigest(),
+        python=sys.version,
+        platform=platform.platform(),
+        packages=dict(
+            numpy=np.__version__,
+            pandas=pd.__version__,
+            scipy=scipy.__version__,
+            torch=torch.__version__,
+        ),
+        notes=[
+            "The 2026-12-01..07 prospective window is pre-registered and not yet published.",
+            "The three-event block has no rank information; the clean six-event block restores it.",
+            "Scale-normalized paired minimax selects 6/4/2/0 on the clean six.",
+            "Raw high-opportunity rules over-protect; normalization returns 6/4/2/0.",
+            "The test panel is reused; this is chronological, not project-blind.",
+        ],
+    )
+    (OUT / "v27_manifest.json").write_text(json.dumps(payload, indent=2) + "\n")
+    print(
+        json.dumps(
+            {
+                "commit": payload["code_commit"],
+                "artifacts": len(artifacts),
+                "catalog_episodes": payload["catalog"]["episodes"],
+            },
+            indent=2,
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()

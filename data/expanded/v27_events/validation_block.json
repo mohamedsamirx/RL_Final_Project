@@ -1,0 +1,217 @@
+{
+  "recommended_training_cutoff": "2024-04-30",
+  "block_size": 10,
+  "blocks": [
+    {
+      "name": "v27_val_2024_05_long_highopp",
+      "path": "data/expanded/v27_events/v27_val_2024_05_long_highopp",
+      "rows": 2304,
+      "warmup_rows": 288,
+      "eval_rows": 2016,
+      "eval_start": "2024-05-07 00:05:00+10:00",
+      "eval_end": "2024-05-14 00:00:00+10:00",
+      "event_date": "2024-05-08",
+      "primary_episode_id": 98,
+      "type_label": "long_episode",
+      "max_price": 16600.0,
+      "duration_min": 255.0,
+      "n_15k": 20,
+      "pre24_mean": 1809.8445680902776,
+      "scada_status": "downloaded",
+      "months": [
+        "2024-05"
+      ]
+    },
+    {
+      "name": "v27_val_2024_09_single15k",
+      "path": "data/expanded/v27_events/v27_val_2024_09_single15k",
+      "rows": 2304,
+      "warmup_rows": 288,
+      "eval_rows": 2016,
+      "eval_start": "2024-09-28 00:05:00+10:00",
+      "eval_end": "2024-10-05 00:00:00+10:00",
+      "event_date": "2024-09-29",
+      "primary_episode_id": 106,
+      "type_label": "single_interval_spike",
+      "max_price": 17307.22843,
+      "duration_min": 5.0,
+      "n_15k": 1,
+      "pre24_mean": 59.165216770833325,
+      "scada_status": "local",
+      "months": [
+        "2024-09",
+        "2024-10"
+      ]
+    },
+    {
+      "name": "v27_val_2024_11_long",
+      "path": "data/expanded/v27_events/v27_val_2024_11_long",
+      "rows": 2304,
+      "warmup_rows": 288,
+      "eval_rows": 2016,
+      "eval_start": "2024-11-26 00:05:00+10:00",
+      "eval_end": "2024-12-03 00:00:00+10:00",
+      "event_date": "2024-11-27",
+      "primary_episode_id": 116,
+      "type_label": "long_episode",
+      "max_price": 17500.0,
+      "duration_min": 70.0,
+      "n_15k": 14,
+      "pre24_mean": 334.2062670486111,
+      "scada_status": "local",
+      "months": [
+        "2024-11",
+        "2024-12"
+      ]
+    },
+    {
+      "name": "v27_val_2024_12_short",
+      "path": "data/expanded/v27_events/v27_val_2024_12_short",
+      "rows": 2304,
+      "warmup_rows": 288,
+      "eval_rows": 2016,
+      "eval_start": "2024-12-05 00:05:00+10:00",
+      "eval_end": "2024-12-12 00:00:00+10:00",
+      "event_date": "2024-12-06",
+      "primary_episode_id": 120,
+      "type_label": "short_cluster",
+      "max_price": 17499.89,
+      "duration_min": 30.0,
+      "n_15k": 3,
+      "pre24_mean": 149.025040625,
+      "scada_status": "local",
+      "months": [
+        "2024-12"
+      ]
+    },
+    {
+      "name": "v27_val_2025_02_short",
+      "path": "data/expanded/v27_events/v27_val_2025_02_short",
+      "rows": 2304,
+      "warmup_rows": 288,
+      "eval_rows": 2016,
+      "eval_start": "2025-02-04 00:05:00+10:00",
+      "eval_end": "2025-02-11 00:00:00+10:00",
+      "event_date": "2025-02-05",
+      "primary_episode_id": 128,
+      "type_label": "short_cluster",
+      "max_price": 17500.0,
+      "duration_min": 15.0,
+      "n_15k": 2,
+      "pre24_mean": 150.05165958333333,
+      "scada_status": "local",
+      "months": [
+        "2025-02"
+      ]
+    },
+    {
+      "name": "v27_val_2025_03_cluster",
+      "path": "data/expanded/v27_events/v27_val_2025_03_cluster",
+      "rows": 2304,
+      "warmup_rows": 288,
+      "eval_rows": 2016,
+      "eval_start": "2025-03-14 00:05:00+10:00",
+      "eval_end": "2025-03-21 00:00:00+10:00",
+      "event_date": "2025-03-15",
+      "primary_episode_id": 131,
+      "type_label": "clustered_episode",
+      "max_price": 17480.00045,
+      "duration_min": 50.0,
+      "n_15k": 3,
+      "pre24_mean": 97.20968100694444,
+      "scada_status": "local",
+      "months": [
+        "2025-03"
+      ]
+    },
+    {
+      "name": "v27_val_2025_04_short",
+      "path": "data/expanded/v27_events/v27_val_2025_04_short",
+      "rows": 2304,
+      "warmup_rows": 288,
+      "eval_rows": 2016,
+      "eval_start": "2025-04-08 00:05:00+10:00",
+      "eval_end": "2025-04-15 00:00:00+10:00",
+      "event_date": "2025-04-09",
+      "primary_episode_id": 134,
+      "type_label": "short_cluster",
+      "max_price": 17498.96,
+      "duration_min": 15.0,
+      "n_15k": 2,
+      "pre24_mean": 130.62608802083332,
+      "scada_status": "local",
+      "months": [
+        "2025-04"
+      ]
+    },
+    {
+      "name": "v27_val_2025_05_long",
+      "path": "data/expanded/v27_events/v27_val_2025_05_long",
+      "rows": 2304,
+      "warmup_rows": 288,
+      "eval_rows": 2016,
+      "eval_start": "2025-05-12 00:05:00+10:00",
+      "eval_end": "2025-05-19 00:00:00+10:00",
+      "event_date": "2025-05-13",
+      "primary_episode_id": 135,
+      "type_label": "long_episode",
+      "max_price": 17479.99,
+      "duration_min": 60.0,
+      "n_15k": 5,
+      "pre24_mean": 121.3758026736111,
+      "scada_status": "downloaded",
+      "months": [
+        "2025-05"
+      ]
+    },
+    {
+      "name": "v27_val_2025_06_long_highopp",
+      "path": "data/expanded/v27_events/v27_val_2025_06_long_highopp",
+      "rows": 2304,
+      "warmup_rows": 288,
+      "eval_rows": 2016,
+      "eval_start": "2025-06-11 00:05:00+10:00",
+      "eval_end": "2025-06-18 00:00:00+10:00",
+      "event_date": "2025-06-12",
+      "primary_episode_id": 143,
+      "type_label": "clustered_episode",
+      "max_price": 17026.17931,
+      "duration_min": 205.0,
+      "n_15k": 5,
+      "pre24_mean": 601.650045798611,
+      "scada_status": "local",
+      "months": [
+        "2025-06"
+      ]
+    },
+    {
+      "name": "v27_val_2025_10_single20k",
+      "path": "data/expanded/v27_events/v27_val_2025_10_single20k",
+      "rows": 2304,
+      "warmup_rows": 288,
+      "eval_rows": 2016,
+      "eval_start": "2025-10-09 00:05:00+10:00",
+      "eval_end": "2025-10-16 00:00:00+10:00",
+      "event_date": "2025-10-10",
+      "primary_episode_id": 146,
+      "type_label": "single_interval_spike",
+      "max_price": 20300.0,
+      "duration_min": 5.0,
+      "n_15k": 1,
+      "pre24_mean": 65.79203493055554,
+      "scada_status": "local",
+      "months": [
+        "2025-10"
+      ]
+    }
+  ],
+  "fallback_six": [
+    "v27_val_2025_02_short",
+    "v27_val_2025_03_cluster",
+    "v27_val_2025_04_short",
+    "v27_val_2025_05_long",
+    "v27_val_2025_06_long_highopp",
+    "v27_val_2025_10_single20k"
+  ],
+  "notes": "All validation events precede 2025-11-01. 10-window block is chronologically clean only if training ends before 2024-05-08."
+}

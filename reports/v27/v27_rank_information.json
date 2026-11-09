@@ -1,0 +1,151 @@
+{
+  "validation_events": [
+    "feb_2025_long",
+    "apr_2025",
+    "oct_2025"
+  ],
+  "test_events": [
+    "nov_2025_stress",
+    "dec_2025_calm",
+    "dec_2025_stress",
+    "jan_2026",
+    "feb_2026",
+    "mar_2026",
+    "apr_2026",
+    "jun_2026",
+    "jul_2026",
+    "aug_2026",
+    "sep_2026",
+    "oct_2026_stress",
+    "oct_2026_calm",
+    "nov_2026"
+  ],
+  "n_candidates": 14,
+  "table": [
+    {
+      "statistic": "mean_plus_min",
+      "spearman": 0.14725274725274726,
+      "spearman_p": 0.6154187624847252,
+      "pearson": 0.3826432089679955,
+      "pearson_p": 0.17691725748738502,
+      "label": "selection score"
+    },
+    {
+      "statistic": "validation_mean",
+      "spearman": 0.015384615384615385,
+      "spearman_p": 0.9583697893719862,
+      "pearson": 0.23654980424556168,
+      "pearson_p": 0.41551780243708225,
+      "label": "validation mean"
+    },
+    {
+      "statistic": "max_regret",
+      "spearman": -0.04419956960878638,
+      "spearman_p": 0.8807390513457442,
+      "pearson": 0.06760966870658977,
+      "pearson_p": 0.818365229812024,
+      "label": "negative max regret"
+    }
+  ],
+  "detail": [
+    {
+      "candidate": "pool_2",
+      "validation_mean": 23080.789405090927,
+      "selection_score": 25877.379524324708,
+      "max_regret": 3000.6718057048565,
+      "test_mean": 13194.03761326838
+    },
+    {
+      "candidate": "pool_7",
+      "validation_mean": 22253.515937179898,
+      "selection_score": 25676.3559015914,
+      "max_regret": 6150.274420010406,
+      "test_mean": 13106.670345936394
+    },
+    {
+      "candidate": "pool_3",
+      "validation_mean": 23279.651271091094,
+      "selection_score": 26754.521133928873,
+      "max_regret": 3896.478044476462,
+      "test_mean": 13105.025474281952
+    },
+    {
+      "candidate": "pool_9",
+      "validation_mean": 22074.237454817456,
+      "selection_score": 25419.306513957265,
+      "max_regret": 6320.611110814512,
+      "test_mean": 13049.470188012969
+    },
+    {
+      "candidate": "pool_10",
+      "validation_mean": 21449.827629956024,
+      "selection_score": 24867.257945134916,
+      "max_regret": 7901.649854347721,
+      "test_mean": 12947.553029927138
+    },
+    {
+      "candidate": "pool_11",
+      "validation_mean": 20461.197951016922,
+      "selection_score": 23726.199970761845,
+      "max_regret": 9377.118141882569,
+      "test_mean": 12668.96782360514
+    },
+    {
+      "candidate": "pool_13_consensus",
+      "validation_mean": 22684.005926636077,
+      "selection_score": 26077.928182367126,
+      "max_regret": 5009.528875219912,
+      "test_mean": 12445.962613454523
+    },
+    {
+      "candidate": "pool_5",
+      "validation_mean": 22349.366880942853,
+      "selection_score": 25844.09505317657,
+      "max_regret": 6150.274420010406,
+      "test_mean": 12287.447855998238
+    },
+    {
+      "candidate": "pool_8",
+      "validation_mean": 23651.321622091626,
+      "selection_score": 26479.86353296051,
+      "max_regret": 2872.864639164458,
+      "test_mean": 11321.165407550243
+    },
+    {
+      "candidate": "pool_0",
+      "validation_mean": 24478.359089407866,
+      "selection_score": 27698.4620694639,
+      "max_regret": 1306.6203624158497,
+      "test_mean": 11215.161762379235
+    },
+    {
+      "candidate": "pool_12",
+      "validation_mean": 17513.286423425085,
+      "selection_score": 20407.98622033387,
+      "max_regret": 15564.799059681474,
+      "test_mean": 9838.725791101675
+    },
+    {
+      "candidate": "pool_4",
+      "validation_mean": 23375.50221485405,
+      "selection_score": 26922.260285514043,
+      "max_regret": 3896.478044476462,
+      "test_mean": 9700.216509244392
+    },
+    {
+      "candidate": "pool_1",
+      "validation_mean": 22531.525332201494,
+      "selection_score": 24916.1673967682,
+      "max_regret": 4648.464024373156,
+      "test_mean": 7048.7739131067065
+    },
+    {
+      "candidate": "pool_6",
+      "validation_mean": 20625.94623826713,
+      "selection_score": 22958.877808906876,
+      "max_regret": 6150.274420010406,
+      "test_mean": 5761.900552311503
+    }
+  ],
+  "conclusion": "If the Spearman correlations are near zero and their p-values are large, the validation block does not rank the candidate ladders."
+}

@@ -1,0 +1,596 @@
+{
+  "catalog_price_months": [
+    "2021-01",
+    "2021-02",
+    "2021-03",
+    "2021-04",
+    "2021-05",
+    "2021-06",
+    "2021-07",
+    "2021-08",
+    "2021-09",
+    "2021-10",
+    "2021-11",
+    "2021-12",
+    "2022-01",
+    "2022-02",
+    "2022-03",
+    "2022-04",
+    "2022-05",
+    "2022-06",
+    "2022-07",
+    "2022-08",
+    "2022-09",
+    "2022-10",
+    "2022-11",
+    "2022-12",
+    "2023-01",
+    "2023-02",
+    "2023-03",
+    "2023-04",
+    "2023-05",
+    "2023-06",
+    "2023-07",
+    "2023-08",
+    "2023-09",
+    "2023-10",
+    "2023-11",
+    "2023-12",
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10"
+  ],
+  "local_scada": [
+    "PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202409.zip",
+    "PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202410.zip",
+    "PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202411.zip",
+    "PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202412.zip",
+    "PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202501.zip",
+    "PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202502.zip",
+    "PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202503.zip",
+    "PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202504.zip",
+    "PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202505.zip",
+    "PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202506.zip",
+    "PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202507.zip",
+    "PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202509.zip",
+    "PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202510.zip",
+    "PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202511.zip",
+    "PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202512.zip",
+    "PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202602.zip",
+    "PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202603.zip",
+    "PUBLIC_DVD_DISPATCH_UNIT_SCADA_202405.zip"
+  ],
+  "new_scada": [
+    {
+      "file": "data/raw/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202405.zip",
+      "bytes": 26290753,
+      "sha256": "741ed97259fcc58a4264fb18540c31926f46a184a170cf401814684411434ff1",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202405010000.zip"
+    },
+    {
+      "file": "data/raw/PUBLIC_ARCHIVE_DISPATCH_UNIT_SCADA_202505.zip",
+      "bytes": 30651298,
+      "sha256": "953f124d766eb0af93e9ee229ef61a6dfdf25c40ee34eb5b15b6a64a7dc2dca1",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCH_UNIT_SCADA%23FILE01%23202505010000.zip"
+    }
+  ],
+  "new_price_downloads": [
+    {
+      "month": "2021-01",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202101.zip",
+      "bytes": 1789458,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202101010000.zip",
+      "sha256": "3fc45899699fd4638a378d64459c18c0d068db2f44e9aedc98616d265a1049c3"
+    },
+    {
+      "month": "2021-02",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202102.zip",
+      "bytes": 1600101,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202102010000.zip",
+      "sha256": "5fbbc85d53d05e986c6b0119e33adc103e52d205c08a0dc117fb2ad52e1498eb"
+    },
+    {
+      "month": "2021-03",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202103.zip",
+      "bytes": 2122061,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202103010000.zip",
+      "sha256": "2b2de7b441a572fb4e93bc73d307c9a8c47bc75e86f545b9c1fc51b562d9bbf3"
+    },
+    {
+      "month": "2021-04",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202104.zip",
+      "bytes": 2054608,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202104010000.zip",
+      "sha256": "5255312ce7fa3403d270d405353e7f7652bd0bf50fda25385cd09d4f930aa7b9"
+    },
+    {
+      "month": "2021-05",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202105.zip",
+      "bytes": 2160977,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202105010000.zip",
+      "sha256": "ada4235a13d94a95d2aae8253bb7674491efd84201d414c3ac9874b76ab5660e"
+    },
+    {
+      "month": "2021-06",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202106.zip",
+      "bytes": 2131978,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202106010000.zip",
+      "sha256": "c7618bc977af3507d998f72b085d4478d34b3a3a3050240b43a1f65bf2988641"
+    },
+    {
+      "month": "2021-07",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202107.zip",
+      "bytes": 2235210,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202107010000.zip",
+      "sha256": "188b95d0f29104a8b396bb0db216ec57c8d8c35986fa7e7dd00107ac14567b4a"
+    },
+    {
+      "month": "2021-08",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202108.zip",
+      "bytes": 2118590,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202108010000.zip",
+      "sha256": "50e385214eeace2656c8f0a9a8210b74cfc04f6855cd5aa936d5e669ce9b7d09"
+    },
+    {
+      "month": "2021-09",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202109.zip",
+      "bytes": 2252979,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202109010000.zip",
+      "sha256": "233b55e728cdfbe8e20811c8ad1cb373695cd277241e070c9c55acb64aefc41f"
+    },
+    {
+      "month": "2021-10",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202110.zip",
+      "bytes": 2142104,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202110010000.zip",
+      "sha256": "d44cd57a25af1a2bccfe61fedcd031ba26ee08f6136d5f950f52f45144c49ea5"
+    },
+    {
+      "month": "2021-11",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202111.zip",
+      "bytes": 2029601,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202111010000.zip",
+      "sha256": "683b2035050a67c2dfe6b88f180518e6381a2d79a30dbcf801d07a6053e9d310"
+    },
+    {
+      "month": "2021-12",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202112.zip",
+      "bytes": 1862571,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2021/MMSDM_2021_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202112010000.zip",
+      "sha256": "159e388acbcc24d9f29e58449eb72ed320b0a2e6e0351ea041981f567216ea7b"
+    },
+    {
+      "month": "2022-01",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202201.zip",
+      "bytes": 1755736,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202201010000.zip",
+      "sha256": "c81dc510b5bdf5cb38289efd8024f267a84e9c68af8fa6f55b5b66ff7aa2bbfb"
+    },
+    {
+      "month": "2022-02",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202202.zip",
+      "bytes": 1725795,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202202010000.zip",
+      "sha256": "c7c2894e2540df09fe76862df89116abe248d3fafef72932ce67edc5b510316f"
+    },
+    {
+      "month": "2022-03",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202203.zip",
+      "bytes": 1904457,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202203010000.zip",
+      "sha256": "39d49675bae47f52911cc42dd26cf2e111a86484d01c6c7db29497110a32ffaf"
+    },
+    {
+      "month": "2022-04",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202204.zip",
+      "bytes": 1847544,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202204010000.zip",
+      "sha256": "da23031c085948d1ca85dfeddd25965e10ad1f8d29f58e74f6029e7c1cc0ddc9"
+    },
+    {
+      "month": "2022-05",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202205.zip",
+      "bytes": 1947459,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202205010000.zip",
+      "sha256": "b068c41e1c35191a631f996529230aa126bcdd67e09eb988ead0c8017257b30f"
+    },
+    {
+      "month": "2022-06",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202206.zip",
+      "bytes": 2420441,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202206010000.zip",
+      "sha256": "f62b069ca97c585b5e36d07570d02a545dfcde201f9e67ce40a38c3b8b345721"
+    },
+    {
+      "month": "2022-07",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202207.zip",
+      "bytes": 2018149,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202207010000.zip",
+      "sha256": "db7c612b734e6bcc27c6dbfaa37d6704a96b1f57997b76b37df5baacdd3b56ea"
+    },
+    {
+      "month": "2022-08",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202208.zip",
+      "bytes": 1973146,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202208010000.zip",
+      "sha256": "c4edce6b1838e8a47a577e6bf2c869ecef9473a9ae4fce0cf165ebdc82d4f1da"
+    },
+    {
+      "month": "2022-09",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202209.zip",
+      "bytes": 1938227,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202209010000.zip",
+      "sha256": "cd1873eb8d4db82183f932411293ec5ab58a0baefb1feee64be5d601cdcd43c9"
+    },
+    {
+      "month": "2022-10",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202210.zip",
+      "bytes": 1692392,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202210010000.zip",
+      "sha256": "376d3c6610a6a68d8c83cccd578b2bf055c48044300c23f8b08bfd0bb0ebd6aa"
+    },
+    {
+      "month": "2022-11",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202211.zip",
+      "bytes": 1958930,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202211010000.zip",
+      "sha256": "58ba5012f2dc725a3102de04a9b571cf324fa4d67c5a90096aa8d6ad52fed4da"
+    },
+    {
+      "month": "2022-12",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202212.zip",
+      "bytes": 1703361,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2022/MMSDM_2022_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202212010000.zip",
+      "sha256": "1cecb5c5acc8adc2d22b6fecc279701e84ea86b506590dab99d381c1678408f5"
+    },
+    {
+      "month": "2023-01",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202301.zip",
+      "bytes": 1708540,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202301010000.zip",
+      "sha256": "31d8f8a61a26810758106276f459bce45aa35e5bbae3f028667dc0f46c3975dc"
+    },
+    {
+      "month": "2023-02",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202302.zip",
+      "bytes": 1516616,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202302010000.zip",
+      "sha256": "03ed17d94d3075ee2f3f4d65d5945c8906a71c3cd9e45b463b5e42020f08f99f"
+    },
+    {
+      "month": "2023-03",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202303.zip",
+      "bytes": 1835877,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202303010000.zip",
+      "sha256": "63c7d2aef6bf9713cc543df7db067148ae4c90832494be650d0fa65a43f4fbd6"
+    },
+    {
+      "month": "2023-04",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202304.zip",
+      "bytes": 1687096,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202304010000.zip",
+      "sha256": "f1c0213d773c39340ca8ebb59d71d24deb5859a10a1813919f40ac7c32c9c8e3"
+    },
+    {
+      "month": "2023-05",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202305.zip",
+      "bytes": 1859167,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202305010000.zip",
+      "sha256": "346e3813d28e451815899428a41abda24a979ec444edcf843470fc8a80fbf4db"
+    },
+    {
+      "month": "2023-06",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202306.zip",
+      "bytes": 1660103,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202306010000.zip",
+      "sha256": "9ce3e538c2810e5208b9e8382e7da952fda5e245f3aa0e67bb164589b9bc62c1"
+    },
+    {
+      "month": "2023-07",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202307.zip",
+      "bytes": 1689853,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202307010000.zip",
+      "sha256": "d79605fdec367fcc09089749a12b824468ef294ec5d00e15fe2d8d08b736e0b1"
+    },
+    {
+      "month": "2023-08",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202308.zip",
+      "bytes": 1795685,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202308010000.zip",
+      "sha256": "0e3b85dfc89e148a93c25eab8e46eff5a4e0a609d6c33621eea0ed903476be88"
+    },
+    {
+      "month": "2023-09",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202309.zip",
+      "bytes": 1753239,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_09/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202309010000.zip",
+      "sha256": "01e96cb913803d96e32cb9e62df3af7a67a59616037e929e7af57596be690c2f"
+    },
+    {
+      "month": "2023-10",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202310.zip",
+      "bytes": 1836728,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_10/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202310010000.zip",
+      "sha256": "bc6f0f749da2d2580935931ff52298ab545ff173afad7710b31f7ed3e5fef339"
+    },
+    {
+      "month": "2023-11",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202311.zip",
+      "bytes": 1681200,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_11/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202311010000.zip",
+      "sha256": "2f403a733486fae3fdd925356186fee8b34dcbd449afab6a4bca6cf313139877"
+    },
+    {
+      "month": "2023-12",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202312.zip",
+      "bytes": 1557674,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2023/MMSDM_2023_12/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202312010000.zip",
+      "sha256": "ca6e897b04b4322be10e9a11c047586738f065b78921040921083f769ffc002c"
+    },
+    {
+      "month": "2024-01",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202401.zip",
+      "bytes": 1584114,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_01/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202401010000.zip",
+      "sha256": "a519ca164ebd25998cd5b7740df3e80f92c938595508d95c7e6c0bcdacaab5ff"
+    },
+    {
+      "month": "2024-02",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202402.zip",
+      "bytes": 1513215,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_02/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202402010000.zip",
+      "sha256": "c523a66c3f68896ea620dd327d71a7b600970bdbcf94a1e1530bb784c5cfed68"
+    },
+    {
+      "month": "2024-03",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202403.zip",
+      "bytes": 1573399,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_03/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202403010000.zip",
+      "sha256": "6b82ab6a0c7524b24efb2b755248ee95176c0f0294ab755637939f15ce7bf768"
+    },
+    {
+      "month": "2024-04",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202404.zip",
+      "bytes": 1531444,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_04/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202404010000.zip",
+      "sha256": "2ebbcba964e8e15442ef86ce583ca726a375c4d757366cb3af91f00a4eb3e4e4"
+    },
+    {
+      "month": "2024-05",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202405.zip",
+      "bytes": 1870067,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202405010000.zip",
+      "sha256": "7f712d805651b6cc7c3142075ccd4e84d91c84d5821a4aaae79dbe9eb3b2e3eb"
+    },
+    {
+      "month": "2024-06",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202406.zip",
+      "bytes": 1809746,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_06/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202406010000.zip",
+      "sha256": "93a778424246491dd482425f8d71470d2a2cd9045e573c800cfb441e05f0c415"
+    },
+    {
+      "month": "2024-07",
+      "status": "downloaded",
+      "file": "PUBLIC_DVD_DISPATCHPRICE_202407.zip",
+      "bytes": 1703588,
+      "kind": "DVD",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202407010000.zip",
+      "sha256": "cad08133808694dde84da237d250c7747d334cd6de1484e1cc225298bace7037"
+    },
+    {
+      "month": "2024-08",
+      "status": "downloaded",
+      "file": "PUBLIC_ARCHIVE_DISPATCHPRICE_202408.zip",
+      "bytes": 2297410,
+      "kind": "ARCHIVE",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202408010000.zip",
+      "sha256": "7066cce8ffc1ba0bfdfaa61d1d0bff3b34100a87df07a3f8b05e23913a57a253"
+    },
+    {
+      "month": "2024-09",
+      "status": "cached",
+      "file": "PUBLIC_ARCHIVE_DISPATCHPRICE_202409.zip",
+      "bytes": 2200223,
+      "kind": "ARCHIVE"
+    },
+    {
+      "month": "2024-10",
+      "status": "cached",
+      "file": "PUBLIC_ARCHIVE_DISPATCHPRICE_202410.zip",
+      "bytes": 2379378,
+      "kind": "ARCHIVE"
+    },
+    {
+      "month": "2024-11",
+      "status": "cached",
+      "file": "PUBLIC_ARCHIVE_DISPATCHPRICE_202411.zip",
+      "bytes": 2240490,
+      "kind": "ARCHIVE"
+    },
+    {
+      "month": "2024-12",
+      "status": "cached",
+      "file": "PUBLIC_ARCHIVE_DISPATCHPRICE_202412.zip",
+      "bytes": 2140354,
+      "kind": "ARCHIVE"
+    },
+    {
+      "month": "2025-01",
+      "status": "cached",
+      "file": "PUBLIC_ARCHIVE_DISPATCHPRICE_202501.zip",
+      "bytes": 2083543,
+      "kind": "ARCHIVE"
+    },
+    {
+      "month": "2025-02",
+      "status": "cached",
+      "file": "PUBLIC_ARCHIVE_DISPATCHPRICE_202502.zip",
+      "bytes": 1832344,
+      "kind": "ARCHIVE"
+    },
+    {
+      "month": "2025-03",
+      "status": "cached",
+      "file": "PUBLIC_ARCHIVE_DISPATCHPRICE_202503.zip",
+      "bytes": 2042616,
+      "kind": "ARCHIVE"
+    },
+    {
+      "month": "2025-04",
+      "status": "cached",
+      "file": "PUBLIC_ARCHIVE_DISPATCHPRICE_202504.zip",
+      "bytes": 1958079,
+      "kind": "ARCHIVE"
+    },
+    {
+      "month": "2025-05",
+      "status": "downloaded",
+      "file": "PUBLIC_ARCHIVE_DISPATCHPRICE_202505.zip",
+      "bytes": 2083697,
+      "kind": "ARCHIVE",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_05/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202505010000.zip",
+      "sha256": "4774497dfc619b6233709cd5d605f9d1cc2c1ff96d3474afa1b4bd410e4632e0"
+    },
+    {
+      "month": "2025-06",
+      "status": "cached",
+      "file": "PUBLIC_ARCHIVE_DISPATCHPRICE_202506.zip",
+      "bytes": 1958539,
+      "kind": "ARCHIVE"
+    },
+    {
+      "month": "2025-07",
+      "status": "cached",
+      "file": "PUBLIC_ARCHIVE_DISPATCHPRICE_202507.zip",
+      "bytes": 2287591,
+      "kind": "ARCHIVE"
+    },
+    {
+      "month": "2025-08",
+      "status": "downloaded",
+      "file": "PUBLIC_ARCHIVE_DISPATCHPRICE_202508.zip",
+      "bytes": 2385052,
+      "kind": "ARCHIVE",
+      "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2025/MMSDM_2025_08/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_ARCHIVE%23DISPATCHPRICE%23FILE01%23202508010000.zip",
+      "sha256": "c0ada57c86cb58fb9078d7a1a95ac8bd7bdb604eda27f59e7f8c718f3396a286"
+    },
+    {
+      "month": "2025-09",
+      "status": "cached",
+      "file": "PUBLIC_ARCHIVE_DISPATCHPRICE_202509.zip",
+      "bytes": 2367457,
+      "kind": "ARCHIVE"
+    },
+    {
+      "month": "2025-10",
+      "status": "cached",
+      "file": "PUBLIC_ARCHIVE_DISPATCHPRICE_202510.zip",
+      "bytes": 2451199,
+      "kind": "ARCHIVE"
+    }
+  ]
+}

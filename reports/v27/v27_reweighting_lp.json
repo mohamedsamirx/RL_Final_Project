@@ -1,0 +1,154 @@
+{
+  "validation_events": [
+    "feb_2025_long",
+    "apr_2025",
+    "oct_2025"
+  ],
+  "uniform_winner": "pool_0",
+  "nearest_protective": null,
+  "protective_candidates": [
+    "pool_10",
+    "pool_11",
+    "pool_13_consensus",
+    "pool_2",
+    "pool_3",
+    "pool_5",
+    "pool_7",
+    "pool_8",
+    "pool_9"
+  ],
+  "protective_never_selectable": [
+    "pool_10",
+    "pool_11",
+    "pool_13_consensus",
+    "pool_2",
+    "pool_3",
+    "pool_5",
+    "pool_7",
+    "pool_8",
+    "pool_9"
+  ],
+  "table": [
+    {
+      "candidate": "pool_0",
+      "test_mean": 11215.161762379235,
+      "validation_score": 27698.4620694639,
+      "feasible": true,
+      "min_linf": 0.0,
+      "weights": [
+        0.3333333333333334,
+        0.3333333333333333,
+        0.3333333333333333
+      ]
+    },
+    {
+      "candidate": "pool_4",
+      "test_mean": 9700.216509244392,
+      "validation_score": 26922.260285514043,
+      "feasible": true,
+      "min_linf": 0.1491806849014538,
+      "weights": [
+        0.4825140182347871,
+        0.1841526484318794,
+        0.33333333333333387
+      ]
+    },
+    {
+      "candidate": "pool_1",
+      "test_mean": 7048.7739131067065,
+      "validation_score": 24916.1673967682,
+      "feasible": false,
+      "min_linf": NaN,
+      "weights": null
+    },
+    {
+      "candidate": "pool_10",
+      "test_mean": 12947.553029927138,
+      "validation_score": 24867.257945134916,
+      "feasible": false,
+      "min_linf": NaN,
+      "weights": null
+    },
+    {
+      "candidate": "pool_11",
+      "test_mean": 12668.96782360514,
+      "validation_score": 23726.199970761845,
+      "feasible": false,
+      "min_linf": NaN,
+      "weights": null
+    },
+    {
+      "candidate": "pool_12",
+      "test_mean": 9838.725791101675,
+      "validation_score": 20407.98622033387,
+      "feasible": false,
+      "min_linf": NaN,
+      "weights": null
+    },
+    {
+      "candidate": "pool_13_consensus",
+      "test_mean": 12445.962613454523,
+      "validation_score": 26077.928182367126,
+      "feasible": false,
+      "min_linf": NaN,
+      "weights": null
+    },
+    {
+      "candidate": "pool_2",
+      "test_mean": 13194.03761326838,
+      "validation_score": 25877.379524324708,
+      "feasible": false,
+      "min_linf": NaN,
+      "weights": null
+    },
+    {
+      "candidate": "pool_3",
+      "test_mean": 13105.025474281952,
+      "validation_score": 26754.521133928873,
+      "feasible": false,
+      "min_linf": NaN,
+      "weights": null
+    },
+    {
+      "candidate": "pool_5",
+      "test_mean": 12287.447855998238,
+      "validation_score": 25844.09505317657,
+      "feasible": false,
+      "min_linf": NaN,
+      "weights": null
+    },
+    {
+      "candidate": "pool_6",
+      "test_mean": 5761.900552311503,
+      "validation_score": 22958.877808906876,
+      "feasible": false,
+      "min_linf": NaN,
+      "weights": null
+    },
+    {
+      "candidate": "pool_7",
+      "test_mean": 13106.670345936394,
+      "validation_score": 25676.3559015914,
+      "feasible": false,
+      "min_linf": NaN,
+      "weights": null
+    },
+    {
+      "candidate": "pool_8",
+      "test_mean": 11321.165407550243,
+      "validation_score": 26479.86353296051,
+      "feasible": false,
+      "min_linf": NaN,
+      "weights": null
+    },
+    {
+      "candidate": "pool_9",
+      "test_mean": 13049.470188012969,
+      "validation_score": 25419.306513957265,
+      "feasible": false,
+      "min_linf": NaN,
+      "weights": null
+    }
+  ],
+  "note": "Infeasible means no weight on the three validation events makes that ladder the argmax of the exact mean+0.25*min score. The protective ladders that are infeasible are outside the validation-implied choice set."
+}
