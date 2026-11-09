@@ -37,3 +37,7 @@ output/website/*.tar.gz
 # V27 nested validation windows and derived price panel
 data/expanded/v27_events/*/market.csv
 data/expanded/v27_events/nsw1_prices_2021_2025.parquet
+
+# V29 derived regional panels and window market data
+reports/v29/*.parquet
+data/expanded/sa1_*/*.csv

@@ -68,6 +68,25 @@ FILES = [
     "reports/v28/v28_new_returns_pivot.csv",
     "reports/v28/v28_new_returns_scalar.csv",
     "reports/v28/v28_new_returns_candidates.csv",
+    "reports/v29/README.md",
+    "reports/v29/v29_tables.md",
+    "reports/v29/v29_equivalence_full.json",
+    "reports/v29/v29_equivalence_full_runs.csv",
+    "reports/v29/v29_duration_selection.csv",
+    "reports/v29/v29_duration_selection.json",
+    "reports/v29/v29_duration_returns.csv",
+    "reports/v29/v29_sa1_returns.csv",
+    "reports/v29/v29_sa1_selection.csv",
+    "reports/v29/v29_sa1_selection.json",
+    "reports/v29/v29_objective_summary.csv",
+    "reports/v29/v29_objective_subsets.csv",
+    "reports/v29/v29_objective_selection.json",
+    "reports/v29/qld1_catalog.csv",
+    "reports/v29/qld1_catalog.json",
+    "reports/v29/sa1_catalog.csv",
+    "reports/v29/sa1_catalog.json",
+    ".github/workflows/tests.yml",
+    "scripts/verify_manifest.py",
     "reports/v27/v27_frozen_selections.json",
     "reports/v27/v27_independent_returns.csv",
     "reports/v27/v27_independent_returns.json",
@@ -121,6 +140,10 @@ V28_FIGURES = [
     "fig_v28_dass.png",
     "fig_v28_equivalence.png",
 ]
+V29_FIGURES = [
+    "fig_v29_duration.png",
+    "fig_v29_equivalence.png",
+]
 
 
 def sha(path: Path) -> str:
@@ -158,6 +181,24 @@ def main() -> None:
             artifacts[str(path.relative_to(ROOT))] = {
                 "sha256": sha(path),
                 "bytes": path.stat().st_size,
+            }
+    for name in V29_FIGURES:
+        path = ROOT / "reports/v29/figures" / name
+        if path.exists():
+            artifacts[str(path.relative_to(ROOT))] = {
+                "sha256": sha(path),
+                "bytes": path.stat().st_size,
+            }
+    for path in sorted((ROOT / "data/expanded").glob("sa1_*/quality.json")):
+        artifacts[str(path.relative_to(ROOT))] = {
+            "sha256": sha(path),
+            "bytes": path.stat().st_size,
+        }
+        manifest_path = path.parent / "manifest.json"
+        if manifest_path.exists():
+            artifacts[str(manifest_path.relative_to(ROOT))] = {
+                "sha256": sha(manifest_path),
+                "bytes": manifest_path.stat().st_size,
             }
     for path in sorted((ROOT / "data/expanded/v27_events").glob("v27_val_*/quality.json")):
         artifacts[str(path.relative_to(ROOT))] = {
@@ -260,6 +301,10 @@ def main() -> None:
             "The ten-event independent block gives rho=0.824, bootstrap median 0.670, 97.3% positive, 4/4/4/0 selected 53.7%.",
             "Normalization is target weighting: ratio selects 4/4/4/0; median scale selects 12/8/4/0.",
             "DASS does not beat random/chronological coverage designs; the missing January-2026 event cannot be manufactured.",
+            "V29: 2024-05 separates all 210 ladders; Jan 2026 collapses them to 155 classes (largest 10).",
+            "V29: duration flips the optimal ladder; 10 MWh loses 3,489 vs scalar, 40 MWh mild is best.",
+            "V29: SA1 scalar dominates every NSW1 ladder; ladder-only loses 29,014 AUD/event.",
+            "V29: sign consistency caps at 0.5; rank stability is negative.",
             "The test panel is reused; this is chronological, not project-blind.",
         ],
     )

@@ -470,6 +470,32 @@ cannot create the missing January-2026 state/price path. This is a negative
 result for DASS as a selector, but a useful diagnostic of why regime-diverse
 validation is necessary and still insufficient.
 
+### 5.11 External validity: duration and region
+
+The 4-hour, 20 MWh NSW1 result is local. Three checks bound it.
+
+A full 210-ladder bid-vector equivalence test gives **210 distinct classes on
+2024-05** but only **155 on January 2026**, where the largest class contains ten
+`12/12/*/*` ladders. The event determines which reserve thresholds are
+decision-relevant; exact-parameter identification is not well-posed without the
+target event class.
+
+Scaling the asset to 10/20/40 MWh flips the optimal ladder. At 10 MWh the
+selection rule picks mild and loses **3,489 AUD/event** versus the scalar
+(best: 12/8/4/0, +367). At 40 MWh it picks 12/8/4/0 (+1,490) while mild is best
+(+2,883). The 4-hour protection benefit is not a universal storage law.
+
+On SA1 the scalar dominates every NSW1 ladder. With scalar in the candidate set
+the rule selects scalar (59,352 AUD/event); ladder-only it selects 4/4/4/0 and
+loses **29,014 AUD/event** with rank correlation ≈ 0. The best NSW1 ladder
+still loses 10,590. The scalar fallback is essential; the protection class is
+region-conditioned.
+
+Sign-consistency event selection caps at **0.500** and rank stability is
+negative, so the validation events disagree about the ranking. No event
+selection heuristic repairs the missing target. The correct object is a
+context-conditioned policy class plus a scalar fallback, not a unique ladder.
+
 ## 6. What the result does and does not say
 
 The band-zero condition is exact for a fixed dual and a stable active set. It is

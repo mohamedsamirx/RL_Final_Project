@@ -2082,6 +2082,24 @@ missing January-2026 event cannot be manufactured by reweighting the catalog.
 The robust conclusion is the protection level, not the exact ladder. V28 is
 reported in `reports/v28/README.md`.
 
+**V29 external validity.** The V28 result is local to a 4-hour, 20 MWh NSW1
+asset. Three V29 checks sharpen the boundary. First, all 210 ladders were run
+with bid-vector recording: 2024-05 separates all 210, while January 2026
+collapses them into 155 classes, the largest containing ten `12/12/*/*`
+ladders. The event determines which reserve thresholds are decision-relevant.
+Second, scaling the asset to 10/20/40 MWh flips the optimal ladder: at 10 MWh
+the selection rule picks mild and loses 3,489 AUD/event versus the scalar
+(best: 12/8/4/0, +367); at 40 MWh it picks 12/8/4/0 (+1,490) while mild is
+best (+2,883). The 4-hour protection benefit is not a storage law. Third, on
+SA1 the scalar dominates every NSW1 ladder: with scalar in the candidate set
+the rule chooses scalar (59,352 AUD/event); ladder-only it selects 4/4/4/0 and
+loses 29,014 AUD/event, with rank correlation ≈ 0. The best NSW1 ladder still
+loses 10,590. The scalar fallback is essential, and the protection class is
+region- and duration-conditioned. Sign-consistency event selection caps at
+0.500 and rank stability is negative, so the validation events disagree about
+the ranking; no event-selection heuristic repairs the missing target.
+
+
 6. **Zero Physical Infeasibilities Across 36,288 Out-of-Sample Intervals**:
    Across all six out-of-sample regimes and all three seeds (36,288 simulated intervals), `DABNetV2` generated **zero hard simulator infeasibilities** and zero cross-direction convexity clearing violations.
 

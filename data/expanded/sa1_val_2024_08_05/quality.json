@@ -1,0 +1,25 @@
+{
+  "rows": 2304,
+  "first": "2024-08-03 00:05:00+10:00",
+  "last": "2024-08-11 00:00:00+10:00",
+  "warmup_rows": 288,
+  "eval_rows": 2016,
+  "eval_start": "2024-08-04 00:05:00+10:00",
+  "eval_end": "2024-08-11 00:00:00+10:00",
+  "months": [
+    "2024-08"
+  ],
+  "region": "SA1",
+  "duid": "CLARESF1",
+  "missing_solar_intervals": 0,
+  "solar_interpolation": "none",
+  "negative_scada_clipped": 0,
+  "event": null,
+  "eval_price": {
+    "n_5k": 39,
+    "n_15k": 8,
+    "max_price": 17206.68093,
+    "mean_price": 429.6406032638889,
+    "pre24_mean": 182.95380274305555
+  }
+}
