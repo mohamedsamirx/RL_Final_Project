@@ -154,6 +154,15 @@ runs the frozen controllers, and writes `v27_future_window_results.json`. If
 they do not exist, it exits with `status: not_yet_available` and does not
 evaluate anything.
 
+## V29 boundary conditions
+
+The December 2026 window evaluates the **20 MWh, 5 MW NSW1** protocol. V29
+showed that the result does not transfer mechanically: at 10 MWh the selected
+ladder loses 3,489 AUD/event versus the scalar, at 40 MWh mild is best, and on
+SA1 every NSW1 ladder loses to the scalar. The prospective test is therefore a
+test of the 4-hour NSW1 protection class, not a universal storage or regional
+claim.
+
 ## Bound on the claim
 
 A single 7-day window, even genuinely prospective, cannot certify a 1,432 AUD
