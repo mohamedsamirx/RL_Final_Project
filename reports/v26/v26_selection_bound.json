@@ -1,0 +1,51 @@
+{
+  "table": [
+    {
+      "setting": "V25.3 two-event shield block",
+      "B_aud": 20000.0,
+      "K": 24,
+      "n": 2,
+      "epsilon_aud": 26204.834066373867,
+      "two_epsilon_aud": 52409.668132747734
+    },
+    {
+      "setting": "V26 three-event shield block",
+      "B_aud": 20000.0,
+      "K": 24,
+      "n": 3,
+      "epsilon_aud": 21396.15741897266,
+      "two_epsilon_aud": 42792.31483794532
+    },
+    {
+      "setting": "V25 14-window test panel",
+      "B_aud": 20000.0,
+      "K": 24,
+      "n": 14,
+      "epsilon_aud": 9904.496298191241,
+      "two_epsilon_aud": 19808.992596382483
+    },
+    {
+      "setting": "V26 paired, wide range",
+      "B_aud": 6000.0,
+      "K": 2,
+      "n": 3,
+      "epsilon_aud": 5127.588108267209,
+      "two_epsilon_aud": 10255.176216534417
+    },
+    {
+      "setting": "V26 paired, narrow range",
+      "B_aud": 2000.0,
+      "K": 2,
+      "n": 3,
+      "epsilon_aud": 1709.1960360890694,
+      "two_epsilon_aud": 3418.3920721781387
+    }
+  ],
+  "observed_v253_effect_aud": 1567.0,
+  "required_events": {
+    "full_range_B20000_K24": 2238,
+    "paired_B6000_K2": 129,
+    "paired_B2000_K2": 15
+  },
+  "note": "The full-range bound is vacuous at n=3: 42,792 AUD for a 1,567 AUD effect. Paired differences and a smaller candidate class are the only paths to a non-vacuous certification without thousands of events."
+}

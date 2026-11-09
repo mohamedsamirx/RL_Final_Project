@@ -1,0 +1,38 @@
+{
+  "shield_events": [
+    "feb_2025_long",
+    "apr_2025",
+    "oct_2025"
+  ],
+  "critic": "expanded ten-critic ensemble",
+  "candidates": {
+    "mild_2_2_1_0": {
+      "values": [
+        12929.3,
+        36244.5,
+        18133.3
+      ],
+      "mean": 22435.7,
+      "min": 12929.3
+    },
+    "hand_6_4_2_0": {
+      "values": [
+        12854.7,
+        32521.2,
+        17004.4
+      ],
+      "mean": 20793.4,
+      "min": 12854.7
+    },
+    "protect_8_6_4_2": {
+      "values": [
+        12190.2,
+        30732.2,
+        16161.1
+      ],
+      "mean": 19694.5,
+      "min": 12190.2
+    }
+  },
+  "conclusion": "The expanded Sep 2024-Jan 2025 critic (44,064 intervals, 13 severe episodes) still selects the mild 2/2/1/0 ladder on the three-event shield block; data-coverage is not the cause of under-protection."
+}

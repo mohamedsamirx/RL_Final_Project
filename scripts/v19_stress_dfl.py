@@ -71,6 +71,9 @@ def train_v19(
     reserve_qp_mwh: float = 0.0,
     reserve_price_threshold: float = 5000.0,
     p_d_grid: tuple[float, ...] | None = None,
+    level_loss: str = "mse",
+    quantile_tau: float = 0.05,
+    valid_range: np.ndarray | None = None,
 ) -> Tuple[ConcaveValueCritic, pd.DataFrame, int]:
     """V18 C1_B0 protocol with optional tail weighting and reserve penalty."""
     torch.manual_seed(seed)
@@ -112,7 +115,8 @@ def train_v19(
     ).unsqueeze(-1)
     K = len(E_knots)
 
-    valid_range = np.arange(48, len(train_frame) - 2)
+    if valid_range is None:
+        valid_range = np.arange(48, len(train_frame) - 2)
     gamma = 0.995
     dt_hours = 5.0 / 60.0
     eta_d = battery.eta_discharge
@@ -202,7 +206,17 @@ def train_v19(
                 critic, feat_t, E_init.unsqueeze(-1)
             )
             v_level_pred = v_base_det + (v_det - v_base_det).detach()
-            loss_level = 0.5 * ((v_level_pred.squeeze(-1) - td_target) / 1000.0) ** 2
+            error = (td_target - v_level_pred.squeeze(-1)) / 1000.0
+            if level_loss == "pinball":
+                loss_level = torch.where(
+                    error >= 0,
+                    quantile_tau * error,
+                    (quantile_tau - 1.0) * error,
+                ).mean()
+            elif level_loss == "mse":
+                loss_level = 0.5 * error**2
+            else:
+                raise ValueError(f"unknown level_loss: {level_loss}")
 
             future = all_prices[idx + 1 : min(len(all_prices), idx + 1 + reserve_horizon)]
             pre_spike = bool(len(future) and float(np.max(future)) >= spike_threshold)

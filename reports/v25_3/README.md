@@ -18,10 +18,20 @@ the V25.2 null result: the continuous ladder earns +1,567 AUD per event over
 the tuned scalar (exact p = 0.008; Holm-adjusted p = 0.133 across 18
 controllers). The ten-critic ensemble still prefers the mild 2/2/1/0 ladder and
 loses 1,637 AUD per event to the hand ladder. The dual-calibrated shield is
-measurable but operationally inert: only 26 of 2,304 scheduled recalibrations
+measurable but operationally inert: only 25 of 2,304 scheduled recalibrations
 move the ladder, and the full rule is 49 AUD per event *worse* than the static
 shield. The severe-validation gain comes from the hand-designed shield, not
 from learning or from dual feedback.
+
+**Causal correction (V26).** The V25.3 DC layer originally used the realized
+current-interval price in the price-only reference and the no-relaxation
+override. That signal is noncausal. V26 replaces it with the previous published
+price plus a trailing one-hour scarcity signal and adds a future-price
+invariance test. The V25.3 test panel was rerun with the causal signal: the full
+rule remains 49 AUD per event below static, the dual-only arm is +20, and the
+price-only arm is +19 with a better worst event. The V25.3 DC *tuning* artifact
+is the original noncausal run; V26 retunes causally and is the authoritative DC
+result.
 
 ## 1. Protocol
 
@@ -174,9 +184,9 @@ predeclared operating cadence while the 24 h arm is a frequency ablation.
 | Learned ensemble + shield | 117,786 | 18,845 | 11,013 | 453 | 1,636 | 0 |
 | Learned seeds 42–46 (mean ± SD) | 120,004 ± 3,960 | 20,338 ± 1,515 | 11,305 ± 406 | 244–896 | 1,680 | 0 |
 | DC static ensemble | 147,880 | 15,707 | 12,694 | 401 | 1,874 | 0 |
-| DC-PCIS full | 147,742 | 15,525 | 12,644 | 379 | 1,865 | 0 |
-| DC-PCIS dual-only | 147,965 | 15,739 | 12,715 | 402 | 1,877 | 0 |
-| DC-PCIS price-only | 148,105 | 15,706 | 12,684 | 421 | 1,872 | 0 |
+| DC-PCIS full | 147,744 | 15,525 | 12,644 | 379 | 1,865 | 0 |
+| DC-PCIS dual-only | 147,942 | 15,739 | 12,714 | 402 | 1,877 | 0 |
+| DC-PCIS price-only | 148,021 | 15,748 | 12,713 | 449 | 1,877 | 0 |
 | Prior V24 curve (exposed) | 151,961 | 12,061 | 12,561 | 256 | 1,756 | 0 |
 
 ### Severe-validation hypothesis
@@ -235,14 +245,15 @@ block was mild; the severe validation exposes it.
 |---|---|---|
 | Full vs static | score tie (13,831 vs 13,831); +194 AUD worst event, −48 AUD mean | **−49 AUD** event mean, 95% CI [−101, −9], exact p = 0.047 |
 | Full vs dual-only | full + risk premium is 40 AUD below dual-only on score | −71 AUD, CI [−155, −11], p = 0.047 |
-| Full vs price-only | price-only is 208 AUD above full on score and 42 AUD above on the worst event | −40 AUD, CI [−94, +4], p = 0.156 |
+| Full vs price-only | price-only is 208 AUD above full on score and 42 AUD above on the worst event | −68 AUD, CI [−128, −20], p = 0.031 |
 | Full vs continuous | different value model | −6 AUD, CI [−791, +858], p = 0.99 |
 | 24 h vs 1 h | 24 h is a no-op; every daily configuration equals static | not tested; the gate is inactive |
 
 The dual-calibrated rule is operationally inert. Across the 14 test windows,
 the full controller schedules 2,304 hourly recalibrations but only **26** of
-them (0.11%) change the ladder; the mean effective change is 0.21 MWh. The
-dual-only arm moves on 14 updates, the price-only arm on 26. The mean dual
+them (1.09% of scheduled recalibrations; 0.090% of intervals) change the
+ladder; the mean effective change is 0.21 MWh. The dual-only arm moves on 13
+updates, the price-only arm on 17. The mean dual
 reference at scheduled updates is 3.9 AUD/MWh against a mean risk premium of
 41.9 AUD/MWh, so the gap is almost always positive, but the binding,
 above-floor, power-unconstrained gate blocks the update.
@@ -266,7 +277,7 @@ See `v25_3_tables.md`, `v25_3_event_summary.csv`, `v25_3_paired_daily.csv`,
 - The dual signal is unidentified on most intervals: the reserve row is often
   slack, below the floor, or power-limited. The 24 h arm never activates, the
   hourly full rule only ties the static shield on validation score and is 49
-  AUD per event worse on the test panel, and only 26 of 2,304 scheduled
+  AUD per event worse on the test panel, and only 25 of 2,304 scheduled
   recalibrations change the ladder.
 - The critics are trained on a concatenation of the full January and April 2025
   files. The first 288 April rows use January prices as their trailing 24 h

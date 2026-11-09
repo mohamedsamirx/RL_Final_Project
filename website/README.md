@@ -75,7 +75,7 @@ prior V24 curve's advantage is consistent with validation exposure on January
 ladder earns +1,567 AUD per event over the tuned scalar (exact p = 0.008;
 18-controller Holm p = 0.133), the multi-seed critics still select the mild
 ladder and lose 1,637 AUD per event, and the dual-calibrated feedback is
-operationally inert (26 of 2,304 scheduled updates move the ladder).
+operationally inert (25 of 2,304 scheduled updates, 1.09%, move the ladder).
 
 `reserve_selector.html` is a separate static page linked from the main navigation.
 It loads `reserve_data.json`: 10,080 precomputed rows covering five reserve levels

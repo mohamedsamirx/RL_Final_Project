@@ -1,0 +1,55 @@
+{
+  "events": [
+    "oct_2026_stress"
+  ],
+  "reserves": [
+    0.0,
+    4.0,
+    8.0,
+    12.0,
+    20.0
+  ],
+  "summary": [
+    {
+      "reserve_mwh": 0.0,
+      "intervals": 246,
+      "binding_fraction": 0.0,
+      "positive_dual_fraction": 0.0,
+      "identical_fraction": 0.7723577235772358,
+      "mean_band_distance": 2.245178132502313
+    },
+    {
+      "reserve_mwh": 4.0,
+      "intervals": 246,
+      "binding_fraction": 0.6951219512195121,
+      "positive_dual_fraction": 0.6951219512195121,
+      "identical_fraction": 0.7560975609756098,
+      "mean_band_distance": 2.4379147305349664
+    },
+    {
+      "reserve_mwh": 8.0,
+      "intervals": 246,
+      "binding_fraction": 0.7154471544715447,
+      "positive_dual_fraction": 0.7154471544715447,
+      "identical_fraction": 0.7032520325203252,
+      "mean_band_distance": 2.9016054403685514
+    },
+    {
+      "reserve_mwh": 12.0,
+      "intervals": 246,
+      "binding_fraction": 0.8130081300813008,
+      "positive_dual_fraction": 0.8130081300813008,
+      "identical_fraction": 0.7682926829268293,
+      "mean_band_distance": 2.0302759835880773
+    },
+    {
+      "reserve_mwh": 20.0,
+      "intervals": 246,
+      "binding_fraction": 1.0,
+      "positive_dual_fraction": 1.0,
+      "identical_fraction": 0.8821138211382114,
+      "mean_band_distance": 0.0
+    }
+  ],
+  "prediction": "binding_fraction rises and identical_fraction rises with R; mean_band_distance falls with R"
+}

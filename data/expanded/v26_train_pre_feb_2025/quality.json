@@ -1,0 +1,48 @@
+{
+  "rows": 44064,
+  "first": "2024-09-01 00:05:00+10:00",
+  "last": "2025-02-01 00:00:00+10:00",
+  "months": [
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-01"
+  ],
+  "region": "NSW1",
+  "duid": "NYNGAN1",
+  "missing_solar_intervals": 13,
+  "solar_interpolation": "linear, both directions, flagged",
+  "price_rows": 44064,
+  "valid_ranges": [
+    [
+      288,
+      8638,
+      "2024-09"
+    ],
+    [
+      8928,
+      17566,
+      "2024-10"
+    ],
+    [
+      17856,
+      26206,
+      "2024-11"
+    ],
+    [
+      26496,
+      35134,
+      "2024-12"
+    ],
+    [
+      35424,
+      44062,
+      "2025-01"
+    ]
+  ],
+  "severe_5k_intervals": 89,
+  "severe_15k_intervals": 44,
+  "max_price": 17500.0,
+  "source": "AEMO MMSDM consolidated monthly archives"
+}

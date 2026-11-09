@@ -1,0 +1,38 @@
+{
+  "checkpoint": "reports/v26/checkpoints/pinball_tail_seed_43.pt",
+  "tag": "pinball_tail",
+  "seed": 43,
+  "epochs": 30,
+  "objective": "pinball",
+  "quantile_tau": 0.05,
+  "spike_weight": 5.0,
+  "augment": false,
+  "train_events": [
+    "jan_2025"
+  ],
+  "validation_events": [
+    "feb_2025",
+    "apr_2025",
+    "oct_2025"
+  ],
+  "rows": 8064,
+  "valid_rows": 8014,
+  "valid_start": 48,
+  "synthetic_days": 0,
+  "data": {
+    "rows": 8064,
+    "synthetic_days": 0,
+    "valid_start": 48,
+    "train_file": {
+      "path": "data/expanded/reserve_validation_2025_01/market.csv",
+      "rows": 8064,
+      "sha256": "1c9b586b686705bc33b1effb70177e0bf01a07b26307bc4f4f7c29eb54576463"
+    }
+  },
+  "timestamp_min": "2024-12-30 00:05:00+10:00",
+  "timestamp_max": "2025-01-27 00:00:00+10:00",
+  "kkt_failures": 0,
+  "code_commit": "b542f7b631567a17f79736c0f478a48bc6c076e7",
+  "code_state": "V26 working tree",
+  "note": "Strict V26 critic: January 2025 only (plus optional synthetic pre-history); February/April/October 2025 are validation and never enter training."
+}

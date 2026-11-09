@@ -1,0 +1,77 @@
+{
+  "dc_static": {
+    "intervals": 27648,
+    "updated_intervals": 0,
+    "update_fraction": 0.0,
+    "effective_updates": 0,
+    "effective_update_fraction": 0.0,
+    "effective_interval_fraction": 0.0,
+    "mean_abs_update": 0.0,
+    "tighten_fraction": 0.0,
+    "relax_fraction": 0.0,
+    "mean_reference": null,
+    "mean_risk_premium": null,
+    "positive_gap_fraction": null,
+    "final_reserves": []
+  },
+  "dc_pcis": {
+    "intervals": 27648,
+    "updated_intervals": 2304,
+    "update_fraction": 0.08333333333333333,
+    "effective_updates": 21,
+    "effective_update_fraction": 0.009114583333333334,
+    "effective_interval_fraction": 0.0007595486111111111,
+    "mean_abs_update": 0.19439123528691143,
+    "tighten_fraction": 0.009114583333333334,
+    "relax_fraction": 0.0,
+    "mean_reference": 4.5506938271785975,
+    "mean_risk_premium": 95.21877637940491,
+    "positive_gap_fraction": 0.9852430555555556,
+    "final_reserves": [
+      6.0,
+      4.0,
+      2.0,
+      0.25
+    ]
+  },
+  "dc_dual_only": {
+    "intervals": 27648,
+    "updated_intervals": 2304,
+    "update_fraction": 0.08333333333333333,
+    "effective_updates": 15,
+    "effective_update_fraction": 0.006510416666666667,
+    "effective_interval_fraction": 0.0005425347222222222,
+    "mean_abs_update": 0.12267014725802326,
+    "tighten_fraction": 0.0,
+    "relax_fraction": 0.006510416666666667,
+    "mean_reference": 4.541526963603442,
+    "mean_risk_premium": 0.0,
+    "positive_gap_fraction": 0.0,
+    "final_reserves": [
+      6.0,
+      4.0,
+      2.0,
+      0.25
+    ]
+  },
+  "dc_price_only": {
+    "intervals": 27648,
+    "updated_intervals": 2304,
+    "update_fraction": 0.08333333333333333,
+    "effective_updates": 19,
+    "effective_update_fraction": 0.008246527777777778,
+    "effective_interval_fraction": 0.0006872106481481482,
+    "mean_abs_update": 0.36777239071887985,
+    "tighten_fraction": 0.004340277777777778,
+    "relax_fraction": 0.00390625,
+    "mean_reference": 85.64020169614167,
+    "mean_risk_premium": 0.0,
+    "positive_gap_fraction": 0.9236111111111112,
+    "final_reserves": [
+      6.0,
+      4.0,
+      2.0,
+      0.25
+    ]
+  }
+}

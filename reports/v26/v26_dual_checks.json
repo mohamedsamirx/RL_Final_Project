@@ -1,0 +1,13 @@
+{
+  "cases": 767,
+  "identified_cases": 448,
+  "stable_cases": 428,
+  "kink_cases": 0,
+  "below_floor_cases": 143,
+  "power_limited_cases": 0,
+  "mean_relative_error": 4.57343284995797e-13,
+  "median_relative_error": 1.1117155562072375e-13,
+  "p95_relative_error": 1.9168090283954827e-12,
+  "max_relative_error": 8.389937841345496e-12,
+  "mean_dual_identified": 52.82512055086914
+}

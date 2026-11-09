@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "split": {
+    "train": [
+      "jan_2025"
+    ],
+    "baseline_validation": [
+      "jun_2025",
+      "jul_2025"
+    ],
+    "shield_validation": [
+      "feb_2025_long",
+      "apr_2025",
+      "oct_2025"
+    ],
+    "test": [
+      "nov_2025_stress",
+      "dec_2025_calm",
+      "dec_2025_stress",
+      "jan_2026",
+      "feb_2026",
+      "mar_2026",
+      "apr_2026",
+      "jun_2026",
+      "jul_2026",
+      "aug_2026",
+      "sep_2026",
+      "oct_2026_stress",
+      "oct_2026_calm",
+      "nov_2026"
+    ]
+  },
+  "training_panel": {
+    "path": "data/expanded/v26_train_pre_feb_2025",
+    "months": [
+      "2024-09",
+      "2024-10",
+      "2024-11",
+      "2024-12",
+      "2025-01"
+    ],
+    "rows": 44064,
+    "severe_5k_intervals": 89,
+    "severe_15k_intervals": 44,
+    "quality_sha256": "72d3aa76b9ac256059b7c7f8364817a0e719655fe997bb3dd1654643a2eb9b48"
+  },
+  "candidate_pool_sha256": "4ca6ec35b6181192e75c906166de1e7a39b18ff5f1d4dc69f98386436248818d",
+  "split_sha256": "a433f52fe7cdeb0ca07b3621cf812168dafb82020515be0100bff6d94ada7d14",
+  "checkpoint_sha256": {
+    "expanded_seed_42.pt": {
+      "sha256": "a558117d8683d8f97a8ecbac42e47f68183fa1ac60ab74b520a92e8eea635739",
+      "bytes": 28857
+    },
+    "expanded_seed_43.pt": {
+      "sha256": "352f3d2f33f2f4672860af40f02bfbb9ee319b85c368445b9d842f7edb5d2cd8",
+      "bytes": 28857
+    },
+    "expanded_seed_44.pt": {
+      "sha256": "427e47ad4b262acfdd5c541ae40f747366a94dffa62682565c41806ef0078485",
+      "bytes": 28857
+    },
+    "expanded_seed_45.pt": {
+      "sha256": "d0cd874d764cd9834d4507d14b6026b8a89aeba3deb103f84cbc05fe2476f16f",
+      "bytes": 28857
+    },
+    "expanded_seed_46.pt": {
+      "sha256": "a3ea13bc18937463e0ff1e27b37c2e7db987b514d881422072eb6c5169ab2aab",
+      "bytes": 28857
+    },
+    "expanded_seed_47.pt": {
+      "sha256": "8a68226eb9a4b611db51c207762a18a11f28363abc071af2b3a469b734449e87",
+      "bytes": 28857
+    },
+    "expanded_seed_48.pt": {
+      "sha256": "b22d86e9930215bd32db3e351a915266e87aff4d9c30d273bd5d609765cc0275",
+      "bytes": 28857
+    },
+    "expanded_seed_49.pt": {
+      "sha256": "c9b247d48839e8f5fc3b0398a6915b2ebbb25f00f52f8dedc156fc2f35fa6e51",
+      "bytes": 28857
+    },
+    "expanded_seed_50.pt": {
+      "sha256": "38658b977002b2a07d66ace4336eb59c302915156ba405ebf8ec41ab8557b4db",
+      "bytes": 28857
+    },
+    "expanded_seed_51.pt": {
+      "sha256": "7a7f2c469d3cf14ca92c38441b487a0e6f72896563107bf8a6fa583a4cb07ded",
+      "bytes": 28857
+    }
+  },
+  "artifacts": {
+    "reports/v26/v26_tuning.json": {
+      "sha256": "3f55e64d20cabb95d16c4d8c3e73bfcaa04535e5f2cf19439eeb6889e2df68b5",
+      "bytes": 6207
+    },
+    "reports/v26/v26_dc_tuning.json": {
+      "sha256": "145b5217e91baa82509fc2a61248fc5c2f11c4f5312c7ee7038c9e606d3723ef",
+      "bytes": 14404
+    },
+    "reports/v26/v26_test_summary.json": {
+      "sha256": "825c13a5d097699f6adc3ae003c87c1a694a0c43286930f18b1bc37eee33e370",
+      "bytes": 64038
+    },
+    "reports/v26/v26_test_events.csv": {
+      "sha256": "5ee8c1d740b2403f382ed3927d65b34274248e9e3b5a4753c3da091747824449",
+      "bytes": 115333
+    },
+    "reports/v26/v26_test_daily.csv": {
+      "sha256": "fe0be57e9b31891281fb8e7e20d25a875da6bd7278b94c829a469c0619f14196",
+      "bytes": 423039
+    },
+    "reports/v26/v26_paired_daily.csv": {
+      "sha256": "32d470cf30aad9910405ff883b3490de94ee0a8edd862de3b5ab882ee4921e12",
+      "bytes": 5813
+    },
+    "reports/v26/v26_ablation_paired.csv": {
+      "sha256": "48366f1639309f37c1693bcda0784555a9f7783f16c334d72de58e80520a2470",
+      "bytes": 1786
+    },
+    "reports/v26/v26_seed_test_summary.csv": {
+      "sha256": "342c05e424f2eb56329524f8487661a88f8556021b6fc4a652038e08ab843ca1",
+      "bytes": 509
+    },
+    "reports/v26/v26_loo.csv": {
+      "sha256": "962bf57d7e3ae4c956513649d08d5d6717bf5a67ec14b20913d0a7d84d8ab3db",
+      "bytes": 738
+    },
+    "reports/v26/v26_loo.json": {
+      "sha256": "9698c7e6783529df9f13cd6a7851d262250783162f685b8e75bbba5e6bbd71b5",
+      "bytes": 3850
+    },
+    "reports/v26/v26_selection_bound.json": {
+      "sha256": "d558cfacd41f289dabf9e1fc3ad4386854bcecec1a1f5c0462dd2bb78535580f",
+      "bytes": 1370
+    },
+    "reports/v26/v26_dual_checks.csv": {
+      "sha256": "f111da513c193c1ca668d72a06180311ae498232b8acec81f76dfe72d0c41b21",
+      "bytes": 81441
+    },
+    "reports/v26/v26_dual_checks.json": {
+      "sha256": "4f6d8c6c9e8440cdf0fbcf73448d216c422b19f5eb5d450d1ff1a030f58da90c",
+      "bytes": 382
+    },
+    "reports/v26/v26_information_sweep.csv": {
+      "sha256": "199a553749def05cb75d3324dfbeca0206d4358cd7aea9731b21e1977bd5bd3e",
+      "bytes": 4672
+    },
+    "reports/v26/v26_information_sweep_summary.csv": {
+      "sha256": "8de76e205b33d4c2d824accf5926e6ef4196ec0f055e2e149839d298512c53e4",
+      "bytes": 1308
+    },
+    "reports/v26/v26_bid_invariance.csv": {
+      "sha256": "cd5dafec47fcb34e75c19c99357340d8ebd572888d28c46f7abd371dde6646a4",
+      "bytes": 78308
+    },
+    "reports/v26/v26_bid_invariance_summary.csv": {
+      "sha256": "6beae9c866dfdd7556247777c51e320934a6f7bc3fd29b05facdbad7652138b0",
+      "bytes": 446
+    },
+    "reports/v26/v26_factorial.csv": {
+      "sha256": "f8ace7dbfd1a886b36ddc68f1d80273cc18ab73582995eb29a3b84882be05f22",
+      "bytes": 1354
+    },
+    "reports/v26/v26_factorial.json": {
+      "sha256": "0db3fb1282bc2e0806d290e2549412ab2f93f75fa5d30c0f06d7041f1eef229b",
+      "bytes": 24219
+    },
+    "reports/v26/v26_analysis.json": {
+      "sha256": "f5afcafc08ffb10d1c7986ca0c6be0971506baecb80c0056f0b2bbc7c1ef3efb",
+      "bytes": 71910
+    },
+    "reports/v26/v26_early_diagnostic.json": {
+      "sha256": "8570e32b3f9b22d39b0f0a8fddeb35af3d830c289f9d82ddee58c8e8a847254d",
+      "bytes": 819
+    },
+    "reports/v26/v26_tables.md": {
+      "sha256": "f4b126639373214225c8f217d63655120d404544af899060e4a9397294e89f44",
+      "bytes": 29316
+    },
+    "reports/v26/v26_dc_diagnostics.json": {
+      "sha256": "5e114298a0bfac4573578367b63bdee00804961b4660e33f03bbc74c246172e1",
+      "bytes": 2148
+    },
+    "data/expanded/v26_train_pre_feb_2025/manifest.json": {
+      "sha256": "468c15d70addf0c0f4a437afed25833a24a4fc3446b3822ea9b2d1ca5bf2c305",
+      "bytes": 4178
+    },
+    "data/expanded/v26_train_pre_feb_2025/quality.json": {
+      "sha256": "72d3aa76b9ac256059b7c7f8364817a0e719655fe997bb3dd1654643a2eb9b48",
+      "bytes": 784
+    },
+    "reports/v26/figures/fig_v26_protocol.png": {
+      "sha256": "15015659ed107649a6077ec914011fbf61e88e079a841d79519d3152f4f7bf7b",
+      "bytes": 303860
+    },
+    "reports/v26/figures/fig_v26_information.png": {
+      "sha256": "0b18dbb87a170d49e7c2ff0d3fc48785cb5b84a8cf76101fb294439199acf4b6",
+      "bytes": 316732
+    },
+    "reports/v26/figures/fig_v26_learned_gap.png": {
+      "sha256": "0d0c2e3369b0a8488a4dece09e3c611108d652c3d46d0591776a40804270b840",
+      "bytes": 128621
+    },
+    "reports/v26/figures/fig_v26_invariance.png": {
+      "sha256": "828996aa3695390b59740561559692721823cda95f5f17846b84acf9dd176e4e",
+      "bytes": 125381
+    },
+    "reports/v26/figures/fig_v26_frontier.png": {
+      "sha256": "95aeec89bc1d231b436fddb878a982d1e8622a713eb4f7047c57922893e5c6b7",
+      "bytes": 178274
+    },
+    "reports/v26/figures/fig_v26_factorial.png": {
+      "sha256": "22066e417ddbd0268d5017a816d8ed26a12b7c00af4fe55bcec6975a3b5e576c",
+      "bytes": 130219
+    },
+    "reports/v26/figures/fig_v26_dc_timeline.png": {
+      "sha256": "e60195ae3596e8c25d85c139108c38b0811b4e25e4b54d447b12503b540873bb",
+      "bytes": 326325
+    },
+    "reports/v26/figures/fig_v26_dc_direction.png": {
+      "sha256": "5a66eb2e788d32561a65dddf8d66c8eefe0cf751b6c770b17aa79ba960234abd",
+      "bytes": 102421
+    }
+  },
+  "code_commit": "b542f7b631567a17f79736c0f478a48bc6c076e7",
+  "dirty_tree": "M README.md\n M docs/paper/draft.md\n M reports/v25_3/README.md\n M reports/v25_3/figures/fig_v25_3_daily.pdf\n M reports/v25_3/figures/fig_v25_3_daily.png\n M reports/v25_3/figures/fig_v25_3_dc_direction.pdf\n M reports/v25_3/figures/fig_v25_3_dc_direction.png\n M reports/v25_3/figures/fig_v25_3_dc_timeline.pdf\n M reports/v25_3/figures/fig_v25_3_event_heatmap.pdf\n M reports/v25_3/figures/fig_v25_3_event_heatmap.png\n M reports/v25_3/figures/fig_v25_3_frontier.pdf\n M reports/v25_3/figures/fig_v25_3_frontier.png\n M reports/v25_3/figures/fig_v25_3_ladder_validation.pdf\n M reports/v25_3/figures/fig_v25_3_protocol.pdf\n M reports/v25_3/figures/fig_v25_3_scalar_tuning.pdf\n M reports/v25_3/v25_3_ablation_paired.csv\n M reports/v25_3/v25_3_daily_summary.csv\n M reports/v25_3/v25_3_dc_diagnostics.json\n M reports/v25_3/v25_3_event_summary.csv\n M reports/v25_3/v25_3_paired_daily.csv\n M reports/v25_3/v25_3_tables.md\n M reports/v25_3/v25_3_test_daily.csv\n M reports/v25_3/v25_3_test_duals.csv.gz\n M reports/v25_3/v25_3_test_events.csv\n M reports/v25_3/v25_3_test_summary.json\n M scripts/report_v25_3.py\n M scripts/v19_stress_dfl.py\n M scripts/v25_3_dc_analysis.py\n M scripts/v25_common.py\n M website/README.md\n M website/assets/v25_3/fig_v25_3_daily.png\n M website/assets/v25_3/fig_v25_3_dc_direction.png\n M website/assets/v25_3/fig_v25_3_event_heatmap.png\n M website/assets/v25_3/fig_v25_3_frontier.png\n M website/theory.html\n?? data/expanded/v26_train_pre_feb_2025/\n?? docs/paper/v26_draft.md\n?? docs/v26_protection_substitution.md\n?? reports/v26/\n?? scripts/report_v26.py\n?? scripts/v26_analysis.py\n?? scripts/v26_bid_invariance.py\n?? scripts/v26_build_training_panel.py\n?? scripts/v26_common.py\n?? scripts/v26_dc_analysis.py\n?? scripts/v26_dc_tune.py\n?? scripts/v26_dual_checks.py\n?? scripts/v26_factorial.py\n?? scripts/v26_information_sweep.py\n?? scripts/v26_loo.py\n?? scripts/v26_manifest.py\n?? scripts/v26_selection_bound.py\n?? scripts/v26_test.py\n?? scripts/v26_train_critic.py\n?? scripts/v26_train_expanded.py\n?? scripts/v26_tune.py\n?? tests/test_v26.py\n?? tests/test_v26_causality.py\n?? website/assets/v26/",
+  "working_tree_diff_sha256": "00d77766ad61c7f75655b9e151b3f8c26972b19629cb73c74e3b8c059bfe03fc",
+  "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
+  "platform": "Linux-5.15.0-202-generic-x86_64-with-glibc2.35",
+  "packages": {
+    "numpy": "2.4.4",
+    "pandas": "2.3.2",
+    "scipy": "1.16.1",
+    "torch": "2.8.0+cu128"
+  },
+  "notes": [
+    "Critic training is strictly before 2025-02-01 (Sep 2024-Jan 2025).",
+    "Shield validation uses Feb 1-9, Apr 5-12 and Oct 5-12 2025.",
+    "The test panel replaces the Nov 1-8 slice with Nov 20-27.",
+    "The dual layer uses a causal previous-price/trailing-hour signal.",
+    "The test panel is reused; this is chronological, not project-blind."
+  ]
+}
