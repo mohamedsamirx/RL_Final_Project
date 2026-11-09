@@ -89,8 +89,8 @@
       "bytes": 21850
     },
     "reports/v27/preregistration.md": {
-      "sha256": "3e1e2299e705bb05a505222045acf2727af4a39c0db42e8f0d4a0bf822bd8345",
-      "bytes": 7272
+      "sha256": "3316248771d607f094600e32825192669d836dddfd1d0745f8301ef7e8431145",
+      "bytes": 7697
     },
     "reports/v27/fresh_acquisition.json": {
       "sha256": "21aa1ae2ee9d1a2644ef8bd614e2bcae07d7a656908b656ca38732752c608cc5",
@@ -809,7 +809,7 @@
       "bytes": 952
     }
   },
-  "code_commit": "b48b95d794a29592578f15645032e9cd869c4a95",
+  "code_commit": "ad45c2acd506814d0dcb2250d8bbf783c97c21b9",
   "dirty_tree": "?? website/assets/v26/",
   "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
