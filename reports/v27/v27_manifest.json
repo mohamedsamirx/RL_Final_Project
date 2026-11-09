@@ -15,6 +15,41 @@
     "apr_2025",
     "oct_2025"
   ],
+  "independent_block": [
+    "v27_val_2024_01_long_moderate",
+    "v27_val_2024_05_long_highopp",
+    "v27_val_2024_06_calm",
+    "v27_val_2024_09_single15k",
+    "v27_val_2024_11_long",
+    "v27_val_2024_12_short",
+    "v27_val_2025_03_cluster",
+    "v27_val_2025_05_long"
+  ],
+  "primary_protocol": {
+    "name": "independent8_normalized_mean_min",
+    "ladder": [
+      [
+        350.0,
+        4.0
+      ],
+      [
+        1500.0,
+        4.0
+      ],
+      [
+        5000.0,
+        4.0
+      ],
+      [
+        15000.0,
+        0.0
+      ]
+    ],
+    "test_mean": 13194.037613,
+    "test_regret_scalar": -1521.548471,
+    "rank_spearman": 0.565,
+    "rank_p": 0.035
+  },
   "clean_six": [
     "v27_val_2025_02_short",
     "v27_val_2025_03_cluster",
@@ -50,12 +85,12 @@
   ],
   "artifacts": {
     "reports/v27/README.md": {
-      "sha256": "43ecd2ba73fa7a365689299f2dfe1dca0659e201768898fdc8ecec61ad9e158d",
-      "bytes": 10996
+      "sha256": "725883a600075d42bd91da37bf193b111c5654324e4feade5b1b11382d7dbd4d",
+      "bytes": 18887
     },
     "reports/v27/preregistration.md": {
-      "sha256": "450ec8ea6ccca9eb589fa4a20b4a333054a0bc600c764cbf3dfb626b67fb0e86",
-      "bytes": 3297
+      "sha256": "b1f4001151918f57c5f3df6d7eb17c8b35bb866b0bd88d594acebbd88add0ece",
+      "bytes": 6240
     },
     "reports/v27/fresh_acquisition.json": {
       "sha256": "21aa1ae2ee9d1a2644ef8bd614e2bcae07d7a656908b656ca38732752c608cc5",
@@ -162,16 +197,120 @@
       "bytes": 4048
     },
     "reports/v27/v27_tables.md": {
-      "sha256": "3f16cd47391fc8ac9ffca7558ef3cbcf49a18dabb5929034bd6666c3d74299ea",
-      "bytes": 16083
+      "sha256": "09df2f1ef93b78bca61397ecbf1f81198902ea6face17a9253ed97593339fe7a",
+      "bytes": 32398
     },
     "reports/v27/v27_future_window_status.json": {
       "sha256": "2a01c0f8e5775b8e8cf7d29e2a5c6d96e5ad57458ee44fd66a0383cdc3468e2e",
       "bytes": 1870
     },
+    "reports/v27/v27_frozen_selections.json": {
+      "sha256": "304bc340e52404f5b1d125d5f6df87e3c76d736def7525a02fff038bc6c14507",
+      "bytes": 14942
+    },
+    "reports/v27/v27_independent_returns.csv": {
+      "sha256": "5a5d2e9d5b1ff563cf02f4783ae41612f0fc61d635ab87209224fe31cc8f56f4",
+      "bytes": 9420
+    },
+    "reports/v27/v27_independent_returns.json": {
+      "sha256": "617407beb9e4834e70d19ab43b63b5f37905a1abe9a1ae975405b203d35bb29a",
+      "bytes": 4655
+    },
+    "reports/v27/v27_independent_pivot.csv": {
+      "sha256": "f962c5701a619579758a713d5fec67b1e81ea8675c5bb0c4f812c4255120a2aa",
+      "bytes": 7524
+    },
+    "reports/v27/v27_independent_scalar.csv": {
+      "sha256": "68121dd339258b31afdae1a0f51b08131260ee939f0641c55a689a3cc8d6aa0a",
+      "bytes": 1057
+    },
+    "reports/v27/v27_independent_scalar_new.csv": {
+      "sha256": "021071d9dc65168c90aa4027a292436076e0162db5f0f44606f7bcb196f9d7fe",
+      "bytes": 257
+    },
+    "reports/v27/v27_calm_returns.csv": {
+      "sha256": "2dc26b9d756f811637f72536ac9c4be5865941591e413e5b948244b8ff095298",
+      "bytes": 1904
+    },
+    "reports/v27/v27_independent_selection.csv": {
+      "sha256": "fe03fd4d9f29b25b887020aa2436e10ddab17684d3d4e18f632c02601ae425dd",
+      "bytes": 6444
+    },
+    "reports/v27/v27_independent_selection.json": {
+      "sha256": "b3e2917d44a47f1937ac38b539e181a830ede18ca5b4b830e2939fa0232cf070",
+      "bytes": 84625
+    },
+    "reports/v27/v27_independent_loo.csv": {
+      "sha256": "98c269b3dd1048793bd8a735aceec896299019a1c62318ed7fce68b9e4ff4d2f",
+      "bytes": 11992
+    },
+    "reports/v27/v27_independent_bootstrap.csv": {
+      "sha256": "aa0e69b4d164465e7aba2d0996c6d0a3ad0d3c09a4a0af758f22439567d10147",
+      "bytes": 1989
+    },
+    "reports/v27/v27_rank_bootstrap.csv": {
+      "sha256": "de3851c91ada478c8b6d7fdb917e71e89ec8313c5854c65bc0f281d5e545cfdd",
+      "bytes": 902
+    },
+    "reports/v27/v27_rank_bootstrap.json": {
+      "sha256": "84bf777a3d9d7f340b1740488e4d6365d6118a8a7716ab8000ac74435fab48f8",
+      "bytes": 2203
+    },
+    "reports/v27/v27_independent_reweighting_indep8.csv": {
+      "sha256": "cd216c5d432e67ebe1e508f9954f345109b5dcb604f8278f5ec18621165d6f99",
+      "bytes": 3167
+    },
+    "reports/v27/v27_independent_reweighting_indep7_nocalm.csv": {
+      "sha256": "da3c5319fd5288bf668fd7dc3c93747e0c22dcbaf2dc86e0c0b79a744661fd10",
+      "bytes": 3086
+    },
+    "reports/v27/v27_independent_reweighting_indep8_plus_oct.csv": {
+      "sha256": "0fe27bb3d36c37ddb4162fa77947fe4f62883cf3af34d9594e7bcf3d7e816efb",
+      "bytes": 3578
+    },
+    "reports/v27/v27_independent_reweighting_ten_plus_2024.csv": {
+      "sha256": "164aa7c238ebc6481c18395e2e5268fe985d24116d57b5f9ecbff47d9d1c0f36",
+      "bytes": 4389
+    },
+    "reports/v27/v27_grid_independent.json": {
+      "sha256": "f8861556b459133242c133538b6dd2187ed14f00e9f03a20c0181eb13e193057",
+      "bytes": 60686
+    },
+    "reports/v27/v27_grid_independent_pivot.csv": {
+      "sha256": "3d7e01b91d44ceb4f0964712ba4e314b308198b6509d26f5a7d6c3dc518b82fc",
+      "bytes": 34113
+    },
+    "reports/v27/v27_grid_independent_returns.csv": {
+      "sha256": "c2a3e33862a0ed66ad46d492dfd323ad79a0242e808145500c39ca51e834fc3d",
+      "bytes": 98834
+    },
+    "reports/v27/v27_grid_selection.json": {
+      "sha256": "075af6628119db2441ef45b3902763f48933ff73baabb860aae3897b323f1b5c",
+      "bytes": 9955
+    },
+    "reports/v27/v27_grid_selection_validation.csv": {
+      "sha256": "c64ee3e85b7cf901619edc9cb3d585204223679ef3809a392a5b60c29f1709ba",
+      "bytes": 2745
+    },
+    "reports/v27/v27_grid_selected_test.csv": {
+      "sha256": "f35c0df8db0785aff9acd280fc302acb5dd19de7fc7346037d1d5ab14f02ea6e",
+      "bytes": 429
+    },
+    "reports/v27/v27_grid_top_test.csv": {
+      "sha256": "f4c623811a1e9cc0a8ed54d2b903a5155ef152dc71f1a36df808fe2ae02860b8",
+      "bytes": 1825
+    },
+    "reports/v27/v27_grid_top_test.json": {
+      "sha256": "07cad924f5d7a9af67266381c314613f65e5c41430979f3b77939bb2af2bd5c9",
+      "bytes": 4599
+    },
+    "reports/v27/v27_grid_top_test_returns.csv": {
+      "sha256": "1184f55645648985b90a22e830e8652639442851503fd96a769c096ff21ac832",
+      "bytes": 6000
+    },
     "data/expanded/v27_events/README.md": {
-      "sha256": "3f73422823f7e1db55387972ff640fc1ea6c90ce7d6627f2caef88280d2060fc",
-      "bytes": 17998
+      "sha256": "45f7f8ac95ba096f4ba207653c175509dea5f15cd76bea359d0522f61795dd8c",
+      "bytes": 19082
     },
     "data/expanded/v27_events/catalog.csv": {
       "sha256": "b0afdc913922b2b99a2b1c0c0584dec9ee0425e11aedde0b097f567ba0e8c0f0",
@@ -222,8 +361,8 @@
       "bytes": 6615
     },
     "reports/v27/figures/fig_v27_rank.png": {
-      "sha256": "cd1ec4eff1ed0809347068b4a861d48221039f7178b2cc8e76b32033b3721ec2",
-      "bytes": 157966
+      "sha256": "92ff8c338b265876b1bd62553a98c680e73739b762053f0ac0e5511cddd86f97",
+      "bytes": 179661
     },
     "reports/v27/figures/fig_v27_normalized.png": {
       "sha256": "4bd6ce8d6b02ba1004dfad19a6e666524dab41f2c22460914a0a003d97a14045",
@@ -233,6 +372,26 @@
       "sha256": "813e4198f5f484495dafdde5d0db85be29e50add513f012942c9da0dbb888720",
       "bytes": 132576
     },
+    "reports/v27/figures/fig_v27_independent.png": {
+      "sha256": "7f94aedde45e21ec66e37b481fd4e2c05aeeac85d0aab652c6219db684c09cb4",
+      "bytes": 249258
+    },
+    "reports/v27/figures/fig_v27_null.png": {
+      "sha256": "72545d05e0293fc479c91f43cb2a198149976ca6013ae7fd163878b3cde25713",
+      "bytes": 155020
+    },
+    "reports/v27/figures/fig_v27_grid.png": {
+      "sha256": "cb7bf1dbb0d0c53a7a9c5217d2114252c3f53bcdbd18abfc66a2d809d80631dc",
+      "bytes": 110138
+    },
+    "data/expanded/v27_events/v27_val_2024_01_long_moderate/quality.json": {
+      "sha256": "1fa838a1741a49a216c0dc4a0f418923e305f5621c012989e5f603c1842a8d2f",
+      "bytes": 714
+    },
+    "data/expanded/v27_events/v27_val_2024_01_long_moderate/manifest.json": {
+      "sha256": "731d643919e4ef594e496fb4a938f01c28120fdce1a4716d0362c2bd2b9918b5",
+      "bytes": 930
+    },
     "data/expanded/v27_events/v27_val_2024_05_long_highopp/quality.json": {
       "sha256": "1d79cc213e738012fcb652953fe8f4a5f19342555d5057e39105c55edf3d430a",
       "bytes": 1574
@@ -240,6 +399,14 @@
     "data/expanded/v27_events/v27_val_2024_05_long_highopp/manifest.json": {
       "sha256": "fc670d1769a83b923101c4e762461e70d1dc4017591037f51ba5c6d4957abb06",
       "bytes": 968
+    },
+    "data/expanded/v27_events/v27_val_2024_06_calm/quality.json": {
+      "sha256": "80f4d467722ddaabaa7bcbb63d74ca0d1ffc3d63eeb1514d2cc05b16ad6e83be",
+      "bytes": 573
+    },
+    "data/expanded/v27_events/v27_val_2024_06_calm/manifest.json": {
+      "sha256": "8986ffcbf2f6dbfa69fa8d70410a3f690041e9c00c188b89fed80d0fe95e101c",
+      "bytes": 930
     },
     "data/expanded/v27_events/v27_val_2024_09_single15k/quality.json": {
       "sha256": "fb771a02dad1c61a08bb262893dff8bf1bded2d6c223a627f32e50d3926e361a",
@@ -314,7 +481,7 @@
       "bytes": 952
     }
   },
-  "code_commit": "55914ad82204d153f1ceb8a9bc3b0a95d1ce0617",
+  "code_commit": "cb33e6cb2a3756c855205f1c30d6352c82396091",
   "dirty_tree": "?? website/assets/v26/",
   "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
@@ -327,9 +494,12 @@
   },
   "notes": [
     "The 2026-12-01..07 prospective window is pre-registered and not yet published.",
-    "The three-event block has no rank information; the clean six-event block restores it.",
-    "Scale-normalized paired minimax selects 6/4/2/0 on the clean six.",
-    "Raw high-opportunity rules over-protect; normalization returns 6/4/2/0.",
+    "The three-event block has no rank information; the clean six-event block restores it but overlaps V26 validation.",
+    "The independent 2024 block ranks the ladders at rho=0.565 and selects 4/4/4/0 (+1,522).",
+    "Calm support is the stabilizer; without it the rule over-protects to 12/8/4/0.",
+    "The 2024-01 long-moderate event is a null separator.",
+    "The rank-correlation event bootstrap is positive in 82.0% of resamples.",
+    "The 210-grid selects 6/6/6/2 (+1,269), a near-tie with 4/4/4/0; the exact ladder is not identified.",
     "The test panel is reused; this is chronological, not project-blind."
   ]
 }
