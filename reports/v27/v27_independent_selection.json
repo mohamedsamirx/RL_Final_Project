@@ -99,7 +99,7 @@
       {
         "block": "indep8",
         "family": "normalized",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "candidate": "pool_2",
         "validation_score": -0.18237109661735673,
         "test_mean": 13194.03761326838,
@@ -400,7 +400,7 @@
     "loo": [
       {
         "block": "indep8",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2024_01_long_moderate",
         "candidate": "pool_2",
         "test_mean": 13194.03761326838,
@@ -409,7 +409,7 @@
       },
       {
         "block": "indep8",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2024_05_long_highopp",
         "candidate": "pool_0",
         "test_mean": 11215.161762379235,
@@ -418,7 +418,7 @@
       },
       {
         "block": "indep8",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2024_06_calm",
         "candidate": "pool_2",
         "test_mean": 13194.03761326838,
@@ -427,7 +427,7 @@
       },
       {
         "block": "indep8",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2024_09_single15k",
         "candidate": "pool_2",
         "test_mean": 13194.03761326838,
@@ -436,7 +436,7 @@
       },
       {
         "block": "indep8",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2024_11_long",
         "candidate": "pool_0",
         "test_mean": 11215.161762379235,
@@ -445,7 +445,7 @@
       },
       {
         "block": "indep8",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2024_12_short",
         "candidate": "pool_2",
         "test_mean": 13194.03761326838,
@@ -454,7 +454,7 @@
       },
       {
         "block": "indep8",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2025_03_cluster",
         "candidate": "pool_2",
         "test_mean": 13194.03761326838,
@@ -463,7 +463,7 @@
       },
       {
         "block": "indep8",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2025_05_long",
         "candidate": "pool_2",
         "test_mean": 13194.03761326838,
@@ -757,7 +757,7 @@
       {
         "block": "indep7_nocalm",
         "family": "normalized",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "candidate": "pool_2",
         "validation_score": -0.1912453908014919,
         "test_mean": 13194.03761326838,
@@ -1045,7 +1045,7 @@
     "loo": [
       {
         "block": "indep7_nocalm",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2024_01_long_moderate",
         "candidate": "pool_2",
         "test_mean": 13194.03761326838,
@@ -1054,7 +1054,7 @@
       },
       {
         "block": "indep7_nocalm",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2024_05_long_highopp",
         "candidate": "pool_0",
         "test_mean": 11215.161762379235,
@@ -1063,7 +1063,7 @@
       },
       {
         "block": "indep7_nocalm",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2024_09_single15k",
         "candidate": "pool_2",
         "test_mean": 13194.03761326838,
@@ -1072,7 +1072,7 @@
       },
       {
         "block": "indep7_nocalm",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2024_11_long",
         "candidate": "pool_0",
         "test_mean": 11215.161762379235,
@@ -1081,7 +1081,7 @@
       },
       {
         "block": "indep7_nocalm",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2024_12_short",
         "candidate": "pool_11",
         "test_mean": 12668.96782360514,
@@ -1090,7 +1090,7 @@
       },
       {
         "block": "indep7_nocalm",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2025_03_cluster",
         "candidate": "pool_2",
         "test_mean": 13194.03761326838,
@@ -1099,7 +1099,7 @@
       },
       {
         "block": "indep7_nocalm",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2025_05_long",
         "candidate": "pool_2",
         "test_mean": 13194.03761326838,
@@ -1372,7 +1372,7 @@
       {
         "block": "indep8_plus_oct",
         "family": "normalized",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "candidate": "pool_0",
         "validation_score": -0.16609704273982862,
         "test_mean": 11215.161762379235,
@@ -1686,7 +1686,7 @@
     "loo": [
       {
         "block": "indep8_plus_oct",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2024_01_long_moderate",
         "candidate": "pool_0",
         "test_mean": 11215.161762379235,
@@ -1695,7 +1695,7 @@
       },
       {
         "block": "indep8_plus_oct",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2024_05_long_highopp",
         "candidate": "pool_0",
         "test_mean": 11215.161762379235,
@@ -1704,7 +1704,7 @@
       },
       {
         "block": "indep8_plus_oct",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2024_06_calm",
         "candidate": "pool_2",
         "test_mean": 13194.03761326838,
@@ -1713,7 +1713,7 @@
       },
       {
         "block": "indep8_plus_oct",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2024_09_single15k",
         "candidate": "pool_0",
         "test_mean": 11215.161762379235,
@@ -1722,7 +1722,7 @@
       },
       {
         "block": "indep8_plus_oct",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2024_11_long",
         "candidate": "pool_0",
         "test_mean": 11215.161762379235,
@@ -1731,7 +1731,7 @@
       },
       {
         "block": "indep8_plus_oct",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2024_12_short",
         "candidate": "pool_2",
         "test_mean": 13194.03761326838,
@@ -1740,7 +1740,7 @@
       },
       {
         "block": "indep8_plus_oct",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2025_03_cluster",
         "candidate": "pool_0",
         "test_mean": 11215.161762379235,
@@ -1749,7 +1749,7 @@
       },
       {
         "block": "indep8_plus_oct",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2025_05_long",
         "candidate": "pool_0",
         "test_mean": 11215.161762379235,
@@ -1758,7 +1758,7 @@
       },
       {
         "block": "indep8_plus_oct",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2025_10_single20k",
         "candidate": "pool_2",
         "test_mean": 13194.03761326838,
@@ -2070,7 +2070,7 @@
       {
         "block": "ten_plus_2024",
         "family": "normalized",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "candidate": "pool_0",
         "validation_score": -0.14116080486341911,
         "test_mean": 11215.161762379235,
@@ -2422,7 +2422,7 @@
     "loo": [
       {
         "block": "ten_plus_2024",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2024_01_long_moderate",
         "candidate": "pool_0",
         "test_mean": 11215.161762379235,
@@ -2431,7 +2431,7 @@
       },
       {
         "block": "ten_plus_2024",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2024_05_long_highopp",
         "candidate": "pool_0",
         "test_mean": 11215.161762379235,
@@ -2440,7 +2440,7 @@
       },
       {
         "block": "ten_plus_2024",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2024_06_calm",
         "candidate": "pool_0",
         "test_mean": 11215.161762379235,
@@ -2449,7 +2449,7 @@
       },
       {
         "block": "ten_plus_2024",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2024_09_single15k",
         "candidate": "pool_0",
         "test_mean": 11215.161762379235,
@@ -2458,7 +2458,7 @@
       },
       {
         "block": "ten_plus_2024",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2024_11_long",
         "candidate": "pool_0",
         "test_mean": 11215.161762379235,
@@ -2467,7 +2467,7 @@
       },
       {
         "block": "ten_plus_2024",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2024_12_short",
         "candidate": "pool_2",
         "test_mean": 13194.03761326838,
@@ -2476,7 +2476,7 @@
       },
       {
         "block": "ten_plus_2024",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2025_02_short",
         "candidate": "pool_0",
         "test_mean": 11215.161762379235,
@@ -2485,7 +2485,7 @@
       },
       {
         "block": "ten_plus_2024",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2025_03_cluster",
         "candidate": "pool_0",
         "test_mean": 11215.161762379235,
@@ -2494,7 +2494,7 @@
       },
       {
         "block": "ten_plus_2024",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2025_04_short",
         "candidate": "pool_0",
         "test_mean": 11215.161762379235,
@@ -2503,7 +2503,7 @@
       },
       {
         "block": "ten_plus_2024",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2025_05_long",
         "candidate": "pool_0",
         "test_mean": 11215.161762379235,
@@ -2512,7 +2512,7 @@
       },
       {
         "block": "ten_plus_2024",
-        "rule": "minimax_regret",
+        "rule": "mean_regret",
         "heldout": "v27_val_2025_10_single20k",
         "candidate": "pool_0",
         "test_mean": 11215.161762379235,

@@ -42,7 +42,7 @@ def test_independent_selection_picks_the_best_fixed_ladder():
     assert block["rank_normalized_p"] < 0.05
     table = pd.DataFrame(block["table"])
     normalized = table[table.family == "normalized"].set_index("rule")
-    for rule in ("mean_min", "cvar", "minimax_regret", "paired", "mixture_matched"):
+    for rule in ("mean_min", "cvar", "mean_regret", "paired", "mixture_matched"):
         assert normalized.loc[rule, "candidate"] == "pool_2"
         assert normalized.loc[rule, "test_mean"] > 13_000
     assert normalized.loc["paired_minimax", "candidate"] == "pool_11"
