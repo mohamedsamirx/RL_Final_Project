@@ -1,0 +1,21 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  data-free:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install data-free test dependencies
+        run: pip install numpy pandas scipy pytest
+      - name: Run data-free artifact tests
+        run: pytest -q tests/test_v27.py tests/test_v28.py
+      - name: Verify provenance manifest
+        run: python scripts/verify_manifest.py

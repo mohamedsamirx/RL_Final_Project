@@ -7,6 +7,12 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
+- **[New: V29 decision-identifiable shielding at scale — equivalence, duration, region](reports/v29/README.md)**
+  - **Full 210-ladder equivalence:** 2024-05 separates all **210** ladders into 210 bid-vector classes; January 2026 collapses them into **155** classes, with a largest class of **10** high-protection ladders (`12/12/*/*`). The event determines which reserve thresholds are decision-relevant.
+  - **Duration flips the answer:** at 10 MWh the rule selects mild but loses **3,489 AUD/event** vs scalar (best 12/8/4/0, +367); at 20 MWh it selects 6/6/6/2 (+1,269; best 4/4/4/0, +1,522); at 40 MWh it selects 12/8/4/0 (+1,490; best mild, +2,883). The 4-hour result is local.
+  - **SA1 does not transfer:** with scalar in the candidate set the rule selects scalar (59,352 AUD/event); ladder-only it selects 4/4/4/0 and loses **29,014** vs scalar, with rank rho ≈ 0. The best NSW1 ladder still loses **10,590**. The scalar fallback is essential.
+  - **Event selection cannot repair the target:** max-min sign consistency caps at **0.500**, rank stability is **negative** (−0.387 at size 6, −0.646 at size 8), and DASS/coverage heuristics do not beat random/chronological designs. The events disagree, not just sparse.
+  - CI now runs the data-free artifact tests and verifies the provenance manifest. The correct object is a **context-conditioned policy class plus a scalar fallback**, not a unique ladder.
 - **[New: V28 decision-identifiable shielding — corrected bounds and the limits of event selection](reports/v28/README.md)** · [corrected theory](docs/v27_selection_identifiability.md)
   - **Corrects two invalid V27 lower bounds.** The realized 288/40,261 AUD pair is an observational-equivalence diagnostic, not a universal regret bound; the 20,130 AUD claim is withdrawn. The rare-regime bound requires **pB > (1-p)c**; at B=c=20,000, p=1/14 it is zero, and a bound above 1,432 AUD needs B≈311,000. The valid statement is a two-point minimax bound over constructed worlds, plus an exact LP tightening certificate.
   - **Ten-event independent block** (adds 2024-02 and 2024-08): rank rho=0.824 (naive p=0.00029; event-bootstrap median 0.670, 5th-95th 0.090-0.916, positive in 97.3%); normalized mean+min selects **4/4/4/0**, test 13,194 (**+1,522**), selected in 53.7% of bootstraps, 8/10 leave-one-out. The eight-event version remains the frozen primary; the ten-event version is a stronger secondary.

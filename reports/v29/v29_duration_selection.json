@@ -1,0 +1,63 @@
+{
+  "capacities": [
+    10.0,
+    20.0,
+    40.0
+  ],
+  "events": [
+    "v27_val_2024_01_long_moderate",
+    "v27_val_2024_02_cluster",
+    "v27_val_2024_05_long_highopp",
+    "v27_val_2024_06_calm",
+    "v27_val_2024_08_highopp",
+    "v27_val_2024_09_single15k",
+    "v27_val_2024_11_long",
+    "v27_val_2024_12_short",
+    "v27_val_2025_03_cluster",
+    "v27_val_2025_05_long",
+    "nov_2025_stress",
+    "dec_2025_calm",
+    "dec_2025_stress",
+    "jan_2026",
+    "feb_2026",
+    "mar_2026",
+    "apr_2026",
+    "jun_2026",
+    "jul_2026",
+    "aug_2026",
+    "sep_2026",
+    "oct_2026_stress",
+    "oct_2026_calm",
+    "nov_2026"
+  ],
+  "table": [
+    {
+      "capacity": 10.0,
+      "selected": "mild",
+      "score": 1.769213212643533,
+      "test_mean": 7564.962684389012,
+      "test_gain_scalar": -3488.8563142284247,
+      "scalar_test_mean": 11053.818998617437,
+      "ladder_scale": 0.5
+    },
+    {
+      "capacity": 20.0,
+      "selected": "def_6_6_6_2",
+      "score": 1.5782758393935987,
+      "test_mean": 12941.874960973006,
+      "test_gain_scalar": 1269.385818729239,
+      "scalar_test_mean": 11672.489142243767,
+      "ladder_scale": 1.0
+    },
+    {
+      "capacity": 40.0,
+      "selected": "def_12_8_4_0",
+      "score": 1.4204609385460072,
+      "test_mean": 14258.585128416706,
+      "test_gain_scalar": 1490.0280737423764,
+      "scalar_test_mean": 12768.55705467433,
+      "ladder_scale": 2.0
+    }
+  ],
+  "note": "Reserves and the scalar are scaled by capacity/20 so the protected fraction of capacity is held fixed. The hand value scales linearly with capacity."
+}

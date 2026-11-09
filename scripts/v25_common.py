@@ -399,11 +399,16 @@ EVENT_EXPOSURE = {
 }
 
 
-def battery() -> Battery:
+def battery(
+    capacity_mwh: float = CAPACITY,
+    initial_mwh: float | None = None,
+) -> Battery:
+    if initial_mwh is None:
+        initial_mwh = 0.5 * float(capacity_mwh)
     return Battery(
         power_mw=POWER_MW,
-        capacity_mwh=CAPACITY,
-        initial_mwh=10.0,
+        capacity_mwh=float(capacity_mwh),
+        initial_mwh=float(initial_mwh),
         eta_charge=0.94868,
         eta_discharge=0.94868,
         degradation_aud_mwh=10.0,
@@ -434,23 +439,37 @@ def load_event(name: str):
     return frame, start, steps, terminal, spec
 
 
-def hand_value(E: float | np.ndarray, base: float, scarcity: float) -> float | np.ndarray:
+def hand_value(
+    E: float | np.ndarray,
+    base: float,
+    scarcity: float,
+    capacity: float = CAPACITY,
+) -> float | np.ndarray:
     E = np.asarray(E, dtype=float)
     value = base * E + scarcity * (
-        E - E**2 / CAPACITY + E**3 / (3.0 * CAPACITY**2)
+        E - E**2 / capacity + E**3 / (3.0 * capacity**2)
     )
     return float(value) if value.ndim == 0 else value
 
 
-def hand_marginal(E: float | np.ndarray, base: float, scarcity: float):
+def hand_marginal(
+    E: float | np.ndarray,
+    base: float,
+    scarcity: float,
+    capacity: float = CAPACITY,
+):
     E = np.asarray(E, dtype=float)
-    marginal = base + scarcity * (1.0 - E / CAPACITY) ** 2
+    marginal = base + scarcity * (1.0 - E / capacity) ** 2
     return float(marginal) if marginal.ndim == 0 else marginal
 
 
-def hand_cuts(base: float, scarcity: float) -> tuple[np.ndarray, np.ndarray]:
+def hand_cuts(
+    base: float,
+    scarcity: float,
+    capacity: float = CAPACITY,
+) -> tuple[np.ndarray, np.ndarray]:
     return heuristic_value_cuts(
-        battery(), base_value=base, scarcity_value=scarcity
+        battery(capacity_mwh=capacity), base_value=base, scarcity_value=scarcity
     )
 
 
@@ -875,7 +894,9 @@ def _controller_bid(
     else:
         critic = None
         slopes, intercepts = hand_cuts(
-            float(controller["base_value"]), float(controller["scarcity_value"])
+            float(controller["base_value"]),
+            float(controller["scarcity_value"]),
+            capacity=float(bat.capacity_mwh),
         )
 
     sink = [] if diag is not None else None
@@ -911,6 +932,7 @@ def _controller_bid(
                     level,
                     float(controller["base_value"]),
                     float(controller["scarcity_value"]),
+                    capacity=float(bat.capacity_mwh),
                 )
                 for level in levels
             ]
@@ -926,6 +948,7 @@ def evaluate_event(
     *,
     collect_diagnostics: bool = False,
     return_trajectory: bool = False,
+    battery_config: dict | None = None,
 ):
     """Evaluate one controller on one event and return event/daily/interval data."""
     os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -933,7 +956,7 @@ def evaluate_event(
     os.environ.setdefault("MKL_NUM_THREADS", "1")
 
     frame, start, steps, terminal, spec = load_event(name)
-    bat = battery()
+    bat = battery(**(battery_config or {}))
     controller = dict(controller)
     if controller.get("value") == "critic" and "_critic" not in controller:
         controller["_critic"] = load_critic(

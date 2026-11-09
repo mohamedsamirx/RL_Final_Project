@@ -96,12 +96,15 @@ def build(
     name: str,
     eval_start: str,
     event: dict | None,
+    region: str = "NSW1",
+    duid: str = "NYNGAN1",
+    allow_missing_solar: bool = False,
 ) -> dict:
     target = ROOT / "data/expanded/v27_events" / name
     price_path, price_manifest = _download(month, "DISPATCHPRICE")
     scada_path, scada_manifest = _download(month, "DISPATCH_UNIT_SCADA")
-    prices = pd.DataFrame(parse_prices(price_path.read_bytes(), "NSW1"))
-    solar = pd.DataFrame(_scada(scada_path))
+    prices = pd.DataFrame(parse_prices(price_path.read_bytes(), region))
+    solar = pd.DataFrame(_scada(scada_path, duid))
     solar["timestamp"] = pd.to_datetime(solar.SETTLEMENTDATE).dt.tz_localize(
         "Etc/GMT-10"
     )
@@ -113,8 +116,13 @@ def build(
         how="left",
         validate="one_to_one",
     )
-    if frame.SCADAVALUE.isna().any():
-        raise ValueError("missing solar telemetry")
+    missing_solar = int(frame.SCADAVALUE.isna().sum())
+    if missing_solar:
+        if not allow_missing_solar:
+            raise ValueError("missing solar telemetry")
+        frame["SCADAVALUE"] = (
+            frame.SCADAVALUE.interpolate(limit_direction="both").fillna(0.0)
+        )
     frame["solar_mw"] = frame.SCADAVALUE.clip(lower=0) * 20 / 102
     frame = frame.sort_values("timestamp").reset_index(drop=True)
     start_ts = pd.Timestamp(eval_start, tz="Etc/GMT-10")
@@ -149,10 +157,10 @@ def build(
         eval_start=str(window.timestamp.iloc[WARMUP]),
         eval_end=str(window.timestamp.iloc[-1]),
         months=[month],
-        region="NSW1",
-        duid="NYNGAN1",
-        missing_solar_intervals=0,
-        solar_interpolation="none",
+        region=region,
+        duid=duid,
+        missing_solar_intervals=missing_solar,
+        solar_interpolation="linear" if missing_solar else "none",
         negative_scada_clipped=int((window.SCADAVALUE < 0).sum()),
         event=event,
         eval_price=dict(
@@ -175,6 +183,9 @@ def main() -> None:
     parser.add_argument("--event-date", default="")
     parser.add_argument("--episode-id", type=int, default=-1)
     parser.add_argument("--label", default="")
+    parser.add_argument("--region", default="NSW1")
+    parser.add_argument("--duid", default="NYNGAN1")
+    parser.add_argument("--allow-missing-solar", action="store_true")
     args = parser.parse_args()
     event = None
     if args.event_date:
@@ -184,7 +195,7 @@ def main() -> None:
             primary_episode_id=args.episode_id,
             type_label=args.label or "validation",
         )
-    print(json.dumps(build(args.month, args.name, args.eval_start, event), indent=2))
+    print(json.dumps(build(args.month, args.name, args.eval_start, event, args.region, args.duid, args.allow_missing_solar), indent=2))
 
 
 if __name__ == "__main__":

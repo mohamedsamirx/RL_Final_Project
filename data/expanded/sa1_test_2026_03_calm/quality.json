@@ -1,0 +1,24 @@
+{
+  "rows": 2304,
+  "first": "2026-02-28 00:05:00+10:00",
+  "last": "2026-03-08 00:00:00+10:00",
+  "warmup_rows": 288,
+  "eval_rows": 2016,
+  "eval_start": "2026-03-01T00:05",
+  "region": "SA1",
+  "duid": "CLARESF1",
+  "missing_solar_intervals": 0,
+  "negative_scada_clipped": 0,
+  "event": {
+    "name": "sa1_test_2026_03_calm",
+    "eval_start": "2026-03-01T00:05",
+    "type_label": "validation"
+  },
+  "eval_price": {
+    "n_5k": 0,
+    "n_15k": 0,
+    "max_price": 980.89,
+    "mean_price": 57.90065796875,
+    "pre24_mean": 87.8071646875
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "rows": 2304,
+  "first": "2025-02-10 00:05:00+10:00",
+  "last": "2025-02-18 00:00:00+10:00",
+  "warmup_rows": 288,
+  "eval_rows": 2016,
+  "eval_start": "2025-02-11 00:05:00+10:00",
+  "eval_end": "2025-02-18 00:00:00+10:00",
+  "months": [
+    "2025-02"
+  ],
+  "region": "SA1",
+  "duid": "CLARESF1",
+  "missing_solar_intervals": 0,
+  "solar_interpolation": "none",
+  "negative_scada_clipped": 0,
+  "event": null,
+  "eval_price": {
+    "n_5k": 7,
+    "n_15k": 3,
+    "max_price": 17500.0,
+    "mean_price": 93.14503082465278,
+    "pre24_mean": 26.861319375000004
+  }
+}

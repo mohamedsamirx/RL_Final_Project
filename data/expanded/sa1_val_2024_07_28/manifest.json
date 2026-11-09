@@ -1,0 +1,20 @@
+[
+  {
+    "table": "DISPATCHPRICE",
+    "month": "2024-07",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCHPRICE_202407010000.zip",
+    "file": "data/raw/PUBLIC_DVD_DISPATCHPRICE_202407010000.zip",
+    "bytes": 1703588,
+    "sha256": "cad08133808694dde84da237d250c7747d334cd6de1484e1cc225298bace7037",
+    "source_kind": "consolidated_monthly_dvd"
+  },
+  {
+    "table": "DISPATCH_UNIT_SCADA",
+    "month": "2024-07",
+    "url": "https://nemweb.com.au/Data_Archive/Wholesale_Electricity/MMSDM/2024/MMSDM_2024_07/MMSDM_Historical_Data_SQLLoader/DATA/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202407010000.zip",
+    "file": "data/raw/PUBLIC_DVD_DISPATCH_UNIT_SCADA_202407010000.zip",
+    "bytes": 27095474,
+    "sha256": "31804ec05289f3f2292191de8aab8c2aaed0d4881baa871478ab3bcdfcc426b2",
+    "source_kind": "consolidated_monthly_dvd"
+  }
+]
