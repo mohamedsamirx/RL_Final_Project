@@ -75,13 +75,13 @@ def visible_dirty_tree() -> str:
     return "\n".join(
         line
         for line in git(["status", "--short"]).splitlines()
-        if "GPT_Notes/" not in line and MANIFEST_RELATIVE not in line
+        if "GPT_Notes/" not in line and MANIFEST_RELATIVE not in line and "reports/v25_3/v25_3_manifest.json" not in line and "reports/v26/v26_manifest.json" not in line
     )
 
 
 def working_tree_diff_hash() -> str:
     diff = subprocess.check_output(
-        ["git", "diff", "HEAD", "--", ".", f":(exclude){MANIFEST_RELATIVE}"],
+        ["git", "diff", "HEAD", "--", ".", f":(exclude){MANIFEST_RELATIVE}", ":(exclude)reports/v25_3/v25_3_manifest.json", ":(exclude)reports/v26/v26_manifest.json"],
         cwd=ROOT,
     )
     return hashlib.sha256(diff).hexdigest()
