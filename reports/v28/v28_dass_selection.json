@@ -1,0 +1,340 @@
+{
+  "events": [
+    "v27_val_2024_01_long_moderate",
+    "v27_val_2024_02_cluster",
+    "v27_val_2024_05_long_highopp",
+    "v27_val_2024_06_calm",
+    "v27_val_2024_08_highopp",
+    "v27_val_2024_09_single15k",
+    "v27_val_2024_11_long",
+    "v27_val_2024_12_short",
+    "v27_val_2025_03_cluster",
+    "v27_val_2025_05_long"
+  ],
+  "n_distinct_pairs": 91,
+  "summary": [
+    {
+      "design": "chronological",
+      "size": 6,
+      "n": 1,
+      "test_mean": 13194.03761326838,
+      "test_p05": 13194.03761326838,
+      "test_p50": 13194.03761326838,
+      "test_p95": 13194.03761326838,
+      "dass_mean": 0.034503696120414665,
+      "dass_max": 0.034503696120414665,
+      "top_candidate": "pool_2",
+      "top_frequency": 1.0,
+      "rank_rho_mean": 0.8461538461538461
+    },
+    {
+      "design": "chronological",
+      "size": 8,
+      "n": 1,
+      "test_mean": 13194.03761326838,
+      "test_p05": 13194.03761326838,
+      "test_p50": 13194.03761326838,
+      "test_p95": 13194.03761326838,
+      "dass_mean": 0.059962222722603584,
+      "dass_max": 0.059962222722603584,
+      "top_candidate": "pool_2",
+      "top_frequency": 1.0,
+      "rank_rho_mean": 0.7538461538461538
+    },
+    {
+      "design": "dass",
+      "size": 6,
+      "n": 124,
+      "test_mean": 12693.944274947711,
+      "test_p05": 11215.161762379235,
+      "test_p50": 13194.03761326838,
+      "test_p95": 13194.03761326838,
+      "dass_mean": 0.0457846320615718,
+      "dass_max": 0.059962222722603584,
+      "top_candidate": "pool_2",
+      "top_frequency": 0.6854838709677419,
+      "rank_rho_mean": 0.5355547678128324
+    },
+    {
+      "design": "dass",
+      "size": 8,
+      "n": 36,
+      "test_mean": 13155.357770457389,
+      "test_p05": 13049.47018801297,
+      "test_p50": 13194.03761326838,
+      "test_p95": 13194.03761326838,
+      "dass_mean": 0.05452875728416254,
+      "dass_max": 0.059962222722603584,
+      "top_candidate": "pool_2",
+      "top_frequency": 0.8055555555555556,
+      "rank_rho_mean": 0.6445665445665445
+    },
+    {
+      "design": "random",
+      "size": 6,
+      "n": 200,
+      "test_mean": 12619.42201199063,
+      "test_p05": 7048.7739131067065,
+      "test_p50": 13194.03761326838,
+      "test_p95": 13194.03761326838,
+      "dass_mean": 0.043184594245530075,
+      "dass_max": 0.059962222722603584,
+      "top_candidate": "pool_2",
+      "top_frequency": 0.65,
+      "rank_rho_mean": 0.5638461538461539
+    },
+    {
+      "design": "random",
+      "size": 8,
+      "n": 200,
+      "test_mean": 13152.911058614687,
+      "test_p05": 13049.47018801297,
+      "test_p50": 13194.03761326838,
+      "test_p95": 13194.03761326838,
+      "dass_mean": 0.05360794796571101,
+      "dass_max": 0.059962222722603584,
+      "top_candidate": "pool_2",
+      "top_frequency": 0.755,
+      "rank_rho_mean": 0.6457582417582418
+    },
+    {
+      "design": "regime",
+      "size": 6,
+      "n": 1,
+      "test_mean": 13049.47018801297,
+      "test_p05": 13049.47018801297,
+      "test_p50": 13049.47018801297,
+      "test_p95": 13049.47018801297,
+      "dass_mean": 0.03565561855379093,
+      "dass_max": 0.03565561855379093,
+      "top_candidate": "pool_9",
+      "top_frequency": 1.0,
+      "rank_rho_mean": 0.8153846153846154
+    },
+    {
+      "design": "regime",
+      "size": 8,
+      "n": 1,
+      "test_mean": 13049.47018801297,
+      "test_p05": 13049.47018801297,
+      "test_p50": 13049.47018801297,
+      "test_p95": 13049.47018801297,
+      "dass_mean": 0.03565561855379093,
+      "dass_max": 0.03565561855379093,
+      "top_candidate": "pool_9",
+      "top_frequency": 1.0,
+      "rank_rho_mean": 0.8241758241758241
+    },
+    {
+      "design": "severity",
+      "size": 6,
+      "n": 1,
+      "test_mean": 12668.96782360514,
+      "test_p05": 12668.96782360514,
+      "test_p50": 12668.96782360514,
+      "test_p95": 12668.96782360514,
+      "dass_mean": 0.03565561855379093,
+      "dass_max": 0.03565561855379093,
+      "top_candidate": "pool_11",
+      "top_frequency": 1.0,
+      "rank_rho_mean": 0.6263736263736264
+    },
+    {
+      "design": "severity",
+      "size": 8,
+      "n": 1,
+      "test_mean": 12668.96782360514,
+      "test_p05": 12668.96782360514,
+      "test_p50": 12668.96782360514,
+      "test_p95": 12668.96782360514,
+      "dass_mean": 0.03565561855379093,
+      "dass_max": 0.03565561855379093,
+      "top_candidate": "pool_11",
+      "top_frequency": 1.0,
+      "rank_rho_mean": 0.7054945054945055
+    }
+  ],
+  "dass_best": [
+    {
+      "design": "dass",
+      "size": 6,
+      "events": [
+        "v27_val_2024_01_long_moderate",
+        "v27_val_2024_02_cluster",
+        "v27_val_2024_05_long_highopp",
+        "v27_val_2024_06_calm",
+        "v27_val_2024_08_highopp",
+        "v27_val_2024_12_short"
+      ],
+      "dass": 0.059962222722603584,
+      "candidate": "pool_2",
+      "test_mean": 13194.03761326838,
+      "test_gain_scalar": 1521.548471024613,
+      "rank_rho": 0.3098901098901099,
+      "rank_p": 0.2809332808692584
+    },
+    {
+      "design": "dass",
+      "size": 6,
+      "events": [
+        "v27_val_2024_01_long_moderate",
+        "v27_val_2024_02_cluster",
+        "v27_val_2024_05_long_highopp",
+        "v27_val_2024_06_calm",
+        "v27_val_2024_09_single15k",
+        "v27_val_2024_12_short"
+      ],
+      "dass": 0.059962222722603584,
+      "candidate": "pool_2",
+      "test_mean": 13194.03761326838,
+      "test_gain_scalar": 1521.548471024613,
+      "rank_rho": 0.23956043956043957,
+      "rank_p": 0.4094298928517326
+    },
+    {
+      "design": "dass",
+      "size": 6,
+      "events": [
+        "v27_val_2024_01_long_moderate",
+        "v27_val_2024_02_cluster",
+        "v27_val_2024_05_long_highopp",
+        "v27_val_2024_06_calm",
+        "v27_val_2024_12_short",
+        "v27_val_2025_03_cluster"
+      ],
+      "dass": 0.059962222722603584,
+      "candidate": "pool_8",
+      "test_mean": 11321.165407550245,
+      "test_gain_scalar": -351.32373469352376,
+      "rank_rho": 0.2043956043956044,
+      "rank_p": 0.4833462230422234
+    },
+    {
+      "design": "dass",
+      "size": 6,
+      "events": [
+        "v27_val_2024_01_long_moderate",
+        "v27_val_2024_02_cluster",
+        "v27_val_2024_05_long_highopp",
+        "v27_val_2024_06_calm",
+        "v27_val_2024_11_long",
+        "v27_val_2024_12_short"
+      ],
+      "dass": 0.059962222722603584,
+      "candidate": "pool_2",
+      "test_mean": 13194.03761326838,
+      "test_gain_scalar": 1521.548471024613,
+      "rank_rho": 0.6175824175824175,
+      "rank_p": 0.018604674280708423
+    },
+    {
+      "design": "dass",
+      "size": 6,
+      "events": [
+        "v27_val_2024_01_long_moderate",
+        "v27_val_2024_02_cluster",
+        "v27_val_2024_05_long_highopp",
+        "v27_val_2024_06_calm",
+        "v27_val_2024_12_short",
+        "v27_val_2025_05_long"
+      ],
+      "dass": 0.059962222722603584,
+      "candidate": "pool_8",
+      "test_mean": 11321.165407550245,
+      "test_gain_scalar": -351.32373469352376,
+      "rank_rho": 0.410989010989011,
+      "rank_p": 0.14433266812460507
+    },
+    {
+      "design": "dass",
+      "size": 6,
+      "events": [
+        "v27_val_2024_01_long_moderate",
+        "v27_val_2024_02_cluster",
+        "v27_val_2024_06_calm",
+        "v27_val_2024_08_highopp",
+        "v27_val_2024_12_short",
+        "v27_val_2025_03_cluster"
+      ],
+      "dass": 0.059962222722603584,
+      "candidate": "pool_2",
+      "test_mean": 13194.03761326838,
+      "test_gain_scalar": 1521.548471024613,
+      "rank_rho": 0.2879120879120879,
+      "rank_p": 0.3181928710258003
+    },
+    {
+      "design": "dass",
+      "size": 6,
+      "events": [
+        "v27_val_2024_01_long_moderate",
+        "v27_val_2024_02_cluster",
+        "v27_val_2024_06_calm",
+        "v27_val_2024_08_highopp",
+        "v27_val_2024_11_long",
+        "v27_val_2024_12_short"
+      ],
+      "dass": 0.059962222722603584,
+      "candidate": "pool_2",
+      "test_mean": 13194.03761326838,
+      "test_gain_scalar": 1521.548471024613,
+      "rank_rho": 0.6,
+      "rank_p": 0.023308410879999977
+    },
+    {
+      "design": "dass",
+      "size": 6,
+      "events": [
+        "v27_val_2024_01_long_moderate",
+        "v27_val_2024_02_cluster",
+        "v27_val_2024_06_calm",
+        "v27_val_2024_08_highopp",
+        "v27_val_2024_09_single15k",
+        "v27_val_2024_12_short"
+      ],
+      "dass": 0.059962222722603584,
+      "candidate": "pool_2",
+      "test_mean": 13194.03761326838,
+      "test_gain_scalar": 1521.548471024613,
+      "rank_rho": 0.2879120879120879,
+      "rank_p": 0.3181928710258003
+    },
+    {
+      "design": "dass",
+      "size": 6,
+      "events": [
+        "v27_val_2024_01_long_moderate",
+        "v27_val_2024_02_cluster",
+        "v27_val_2024_06_calm",
+        "v27_val_2024_09_single15k",
+        "v27_val_2024_11_long",
+        "v27_val_2024_12_short"
+      ],
+      "dass": 0.059962222722603584,
+      "candidate": "pool_2",
+      "test_mean": 13194.03761326838,
+      "test_gain_scalar": 1521.548471024613,
+      "rank_rho": 0.6087912087912088,
+      "rank_p": 0.02085661601722322
+    },
+    {
+      "design": "dass",
+      "size": 6,
+      "events": [
+        "v27_val_2024_01_long_moderate",
+        "v27_val_2024_02_cluster",
+        "v27_val_2024_06_calm",
+        "v27_val_2024_11_long",
+        "v27_val_2024_12_short",
+        "v27_val_2025_05_long"
+      ],
+      "dass": 0.059962222722603584,
+      "candidate": "pool_2",
+      "test_mean": 13194.03761326838,
+      "test_gain_scalar": 1521.548471024613,
+      "rank_rho": 0.6483516483516484,
+      "rank_p": 0.012144222573105724
+    }
+  ],
+  "note": "DASS is the max-min pairwise separation objective. DASS subsets are constrained to include calm, short and long coverage. Test means are the selected 14-pool ladder on the frozen 14-window panel."
+}

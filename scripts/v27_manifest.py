@@ -48,6 +48,26 @@ FILES = [
     "reports/v27/v27_regime_predictability.json",
     "reports/v27/v27_tables.md",
     "reports/v27/v27_future_window_status.json",
+    "reports/v28/README.md",
+    "reports/v28/v28_tables.md",
+    "reports/v28/v28_independent10_pivot.csv",
+    "reports/v28/v28_independent10_scalar.csv",
+    "reports/v28/v28_independent10_selection.csv",
+    "reports/v28/v28_independent10_selection.json",
+    "reports/v28/v28_independent10_loo.csv",
+    "reports/v28/v28_independent10_bootstrap.csv",
+    "reports/v28/v28_independent10_reweighting.csv",
+    "reports/v28/v28_normalization_robustness.csv",
+    "reports/v28/v28_normalization_robustness.json",
+    "reports/v28/v28_equivalence.json",
+    "reports/v28/v28_equivalence_runs.csv",
+    "reports/v28/v28_dass_subsets.csv",
+    "reports/v28/v28_dass_summary.csv",
+    "reports/v28/v28_dass_selection.json",
+    "reports/v28/v28_new_returns.json",
+    "reports/v28/v28_new_returns_pivot.csv",
+    "reports/v28/v28_new_returns_scalar.csv",
+    "reports/v28/v28_new_returns_candidates.csv",
     "reports/v27/v27_frozen_selections.json",
     "reports/v27/v27_independent_returns.csv",
     "reports/v27/v27_independent_returns.json",
@@ -96,6 +116,11 @@ FIGURES = [
     "fig_v27_null.png",
     "fig_v27_grid.png",
 ]
+V28_FIGURES = [
+    "fig_v28_normalization.png",
+    "fig_v28_dass.png",
+    "fig_v28_equivalence.png",
+]
 
 
 def sha(path: Path) -> str:
@@ -127,6 +152,13 @@ def main() -> None:
         path = ROOT / relative
         if path.exists():
             artifacts[relative] = {"sha256": sha(path), "bytes": path.stat().st_size}
+    for name in V28_FIGURES:
+        path = ROOT / "reports/v28/figures" / name
+        if path.exists():
+            artifacts[str(path.relative_to(ROOT))] = {
+                "sha256": sha(path),
+                "bytes": path.stat().st_size,
+            }
     for path in sorted((ROOT / "data/expanded/v27_events").glob("v27_val_*/quality.json")):
         artifacts[str(path.relative_to(ROOT))] = {
             "sha256": sha(path),
@@ -224,6 +256,10 @@ def main() -> None:
             "The 2024-01 long-moderate event is a null separator.",
             "The rank-correlation event bootstrap is positive in 82.0% of resamples.",
             "The 210-grid selects 6/6/6/2 (+1,269), a near-tie with 4/4/4/0; the exact ladder is not identified.",
+            "V28 corrects the two invalid V27 lower bounds; the realized 288/40,261 pair is a non-certification diagnostic.",
+            "The ten-event independent block gives rho=0.824, bootstrap median 0.670, 97.3% positive, 4/4/4/0 selected 53.7%.",
+            "Normalization is target weighting: ratio selects 4/4/4/0; median scale selects 12/8/4/0.",
+            "DASS does not beat random/chronological coverage designs; the missing January-2026 event cannot be manufactured.",
             "The test panel is reused; this is chronological, not project-blind.",
         ],
     )

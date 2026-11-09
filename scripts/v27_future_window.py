@@ -77,6 +77,22 @@ def _build() -> dict:
         how="left",
         validate="one_to_one",
     )
+    expected = pd.date_range(
+        WARMUP + pd.Timedelta(minutes=5), periods=STEPS + 288, freq="5min",
+        tz="Etc/GMT-10",
+    )
+    if len(frame) != len(expected) or not (
+        pd.DatetimeIndex(frame.timestamp) == expected
+    ).all():
+        raise ValueError(
+            f"incomplete or non-contiguous window: {len(frame)} rows, "
+            f"expected {len(expected)}"
+        )
+    missing = int(frame.SCADAVALUE.isna().sum())
+    if missing:
+        raise ValueError(f"missing solar telemetry in {missing} intervals")
+    if frame.RRP.isna().any():
+        raise ValueError("missing RRP observations")
     frame["solar_mw"] = frame.SCADAVALUE.clip(lower=0) * 20 / 102
     TARGET.mkdir(parents=True, exist_ok=True)
     frame.to_csv(TARGET / "market.csv", index=False)
@@ -84,7 +100,7 @@ def _build() -> dict:
         rows=len(frame),
         first=str(frame.timestamp.iloc[0]),
         last=str(frame.timestamp.iloc[-1]),
-        missing_solar=int(frame.SCADAVALUE.isna().sum()),
+        missing_solar=missing,
         manifest=manifest,
     )
     (TARGET / "quality.json").write_text(json.dumps(quality, indent=2) + "\n")

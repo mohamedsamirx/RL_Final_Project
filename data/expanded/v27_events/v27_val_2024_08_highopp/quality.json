@@ -1,0 +1,30 @@
+{
+  "rows": 2304,
+  "first": "2024-08-03 00:05:00+10:00",
+  "last": "2024-08-11 00:00:00+10:00",
+  "warmup_rows": 288,
+  "eval_rows": 2016,
+  "eval_start": "2024-08-04 00:05:00+10:00",
+  "eval_end": "2024-08-11 00:00:00+10:00",
+  "months": [
+    "2024-08"
+  ],
+  "region": "NSW1",
+  "duid": "NYNGAN1",
+  "missing_solar_intervals": 0,
+  "solar_interpolation": "none",
+  "negative_scada_clipped": 0,
+  "event": {
+    "name": "v27_val_2024_08_highopp",
+    "event_date": "2024-08-05",
+    "primary_episode_id": 103,
+    "type_label": "long_episode"
+  },
+  "eval_price": {
+    "n_5k": 34,
+    "n_15k": 10,
+    "max_price": 17500.0,
+    "mean_price": 398.7022980946181,
+    "pre24_mean": 168.4525392013889
+  }
+}
