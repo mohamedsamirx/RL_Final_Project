@@ -314,9 +314,9 @@
       "bytes": 952
     }
   },
-  "code_commit": "f5ba51a548a4c85f7c2d8feff2ec8362530071f8",
-  "dirty_tree": "M .gitignore\n M README.md\n M docs/paper/draft.md\n M docs/paper/v26_draft.md\n M scripts/v25_common.py\n?? data/expanded/v27_events/\n?? docs/v27_selection_identifiability.md\n?? reports/v27/\n?? scripts/report_v27.py\n?? scripts/v27_candidate_returns.py\n?? scripts/v27_candidate_returns_regime.py\n?? scripts/v27_future_window.py\n?? scripts/v27_manifest.py\n?? scripts/v27_normalized_selection.py\n?? scripts/v27_rank_information.py\n?? scripts/v27_regime_predictability.py\n?? scripts/v27_regime_scalar.py\n?? scripts/v27_regime_selection.py\n?? scripts/v27_reweighting.py\n?? scripts/v27_reweighting_lp.py\n?? scripts/v27_scalar_returns.py\n?? scripts/v27_selection_rules.py\n?? tests/test_v27.py\n?? tests/test_v27_regime.py\n?? tests/test_v27_selection.py\n?? website/assets/v26/",
-  "working_tree_diff_sha256": "33d7489410f0e2590ad8ec1d9b58e49ba1907a2bd5d8f1c3fe79bfa1d2d7965e",
+  "code_commit": "55914ad82204d153f1ceb8a9bc3b0a95d1ce0617",
+  "dirty_tree": "?? website/assets/v26/",
+  "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-202-generic-x86_64-with-glibc2.35",
   "packages": {
