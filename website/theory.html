@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The reserve–learning substitution theorem for price-contingent battery inventory shielding: derivation, proof, KKT interpretation and empirical illustration.">
+<meta name="description" content="Reserve–learning substitution and dual-calibrated battery inventory shielding: derivation, proof, KKT interpretation, full-LP duals and the V25.3 severe-validation retest.">
 <title>Theory — reserve–learning substitution</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23162c36'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23b96a19' stroke-width='5'/%3E%3Cpath d='M32 12v8M32 44v8M12 32h8M44 32h8' stroke='%23f7f5ee' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -49,7 +49,7 @@
 </header>
 <main>
 <section class="hero theory-hero">
-  <p class="eyebrow">V25 · Theory</p>
+  <p class="eyebrow">V25–V25.3 · Theory</p>
   <h1>Protection can substitute<br><em>for learning.</em></h1>
   <div class="intro">
     <p>The empirical result is simple: once a hard inventory floor binds, the learned inventory value stops setting ordinary discharge. This page derives that statement, identifies the shadow price of protection, and shows when the learned value still matters.</p>
@@ -171,7 +171,31 @@
 </section>
 
 <section>
-  <p class="eyebrow">07 / Scope</p>
+  <p class="eyebrow">07 / Dual-calibrated shield</p>
+  <h2>Price the floor.<br>Don't double-count the critic.</h2>
+  <p>V25.3 adds a dual-calibrated price-contingent shield. At each calibration time it solves the scenario LP, reads the reserve-row dual π<sub>k</sub>, and compares it with the ensemble risk premium:</p>
+  <div class="eq">g<sub>k</sub> = κσ<sub>k</sub> − π<sub>k</sub> − γ(R<sub>k</sub> − R<sup>0</sup><sub>k</sub>)</div>
+  <p>The reserve moves in the direction of the gap, is projected onto the monotone ladder, is gated to binding and above-floor rows, and is frozen against relaxation during a spike. The full-LP dual already contains the critic mean, so comparing it with λ + κσ would double-count λ; the full method uses the risk premium only, while the price-only ablation compares λ + κσ with the market opportunity.</p>
+  <div class="theorem">
+    <h3>Fixed point is a calibration condition</h3>
+    <p>At an interior fixed point, π<sub>k</sub> = κσ<sub>k</sub> (full-LP accounting) or λ<sub>k</sub> + κσ<sub>k</sub> = A<sub>k</sub> (price accounting). This is a value-matching condition, not a global optimality theorem. It says the marginal cost of protection equals the risk-adjusted marginal value of protected inventory.</p>
+  </div>
+  <p>The band-conditional inventory guarantee is preserved by the monotone projection. The ensemble σ is seed dispersion, not a calibrated probability. The update is a tracking calibration, not a convergent optimal-control algorithm.</p>
+  <p>The shield-validation block makes the identification problem concrete. The full hourly rule ties the static shield on the selection score (13,831 vs 13,831 AUD) while improving the worst event by 194 AUD at a 48 AUD mean cost; the price-opportunity arm is the only one that improves both mean and minimum. The 24-hour arm is a no-op: every daily configuration reproduces the static score exactly because no reserve row is power-unconstrained at the daily sampling times. That is the theory's prediction, not a tuning accident.</p>
+  <p>On the frozen 14-window panel the hand ladder earns <strong>+1,567 AUD per event</strong> over the tuned scalar (exact p = 0.008; event bootstrap CI [591, 2,629]; 18-controller Holm p = 0.133). The ten-critic ensemble loses 1,637 AUD per event to it, with the loss concentrated in January 2026 and October 2026 stress. The DC rule changed the ladder on only <strong>26 of 2,304</strong> scheduled recalibrations and is 49 AUD per event worse than the static shield (p = 0.047). The static hand-designed shield, not the dual feedback, carries the result.</p>
+  <figure class="figure">
+    <img src="assets/v25_3/fig_v25_3_frontier.png" alt="V25.3 event mean versus worst event and stress versus calm revenue.">
+    <figcaption>V25.3 out-of-sample frontier. The hand continuous ladder (green) sits on the high-mean side with the exposed prior V24 curve (gold); the DC variants (purple) cluster tightly around the static shield (orange); the learned ensemble (red) is high-calm and low-stress.</figcaption>
+  </figure>
+  <figure class="figure">
+    <img src="assets/v25_3/fig_v25_3_dc_timeline.png" alt="V25.3 DC-PCIS update timeline for the December 2025 stress window.">
+    <figcaption>The DC-PCIS timeline on the December 2025 stress window: price, stored energy, the dynamic reserve ladder, and the effective update marks. Only five of 168 hourly recalibrations actually moved the ladder, and the ladder stays within about 0.3 MWh of the validated baseline.</figcaption>
+  </figure>
+  <p><a href="https://github.com/mohamedsamirx/RL_Final_Project/blob/main/docs/v25_3_dc_pcis.md">Full DC-PCIS derivation and scope</a> · <a href="https://github.com/mohamedsamirx/RL_Final_Project/blob/main/reports/v25_3/README.md">V25.3 report</a></p>
+</section>
+
+<section>
+  <p class="eyebrow">08 / Scope</p>
   <h2>What the theorem<br>does and does not say.</h2>
   <div class="two-up">
     <div>

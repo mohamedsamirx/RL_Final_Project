@@ -1,0 +1,25 @@
+{
+  "checkpoint": "reports/v25_3/checkpoints/critic_seed_50.pt",
+  "seed": 50,
+  "epochs": 30,
+  "rows": 16128,
+  "train_files": [
+    {
+      "path": "data/expanded/reserve_validation_2025_01/market.csv",
+      "rows": 8064,
+      "sha256": "1c9b586b686705bc33b1effb70177e0bf01a07b26307bc4f4f7c29eb54576463"
+    },
+    {
+      "path": "data/expanded/reserve_validation_2025_04/market.csv",
+      "rows": 8064,
+      "sha256": "30242be19db5aea8a5e673d36e6fcc4b8e50327c61fc1d753234747a50c0a1cd"
+    }
+  ],
+  "timestamp_min": "2024-12-30 00:05:00+10:00",
+  "timestamp_max": "2025-04-28 00:00:00+10:00",
+  "synthetic_stress_days": 0,
+  "kkt_failures": 0,
+  "code_commit": "6af4a7994c144e18de8c53f9a521e67baac31846",
+  "code_state": "V25.3 working tree",
+  "note": "V25.3 pre-cutoff critic. Real Jan/Apr 2025 only; February 2025 is the severe shield-validation event and is excluded."
+}

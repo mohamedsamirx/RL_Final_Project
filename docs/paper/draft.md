@@ -65,7 +65,7 @@ value critic achieves **AUD 153,972.54 $\pm$ 549.89 (97.6% spike capture)** and 
 six regimes with **\$131.12 AUD/MWh** aggregate incremental capital efficiency.
 The contribution is a bounded, reproducible empirical and control-theoretic synthesis of decision
 transferability, concave Bellman co-state grounding, and compliant BDU functional policies in extreme merchant regimes.
-A final controlled attribution separates the reserve constraint, scenario optimization, and the learned inventory value on identical dates and battery limits: the reserve dominates stress revenue, while learning mainly improves calm-period and worst-window behavior, although that premium is not robust to tuning the hand-designed value. A fair one-step selector shows that the tested adaptive-reserve failure is a credit-assignment problem, not an MLP-capacity limit, and the reserve guarantee is an inventory property rather than a claim about spike participation. A reserve-level sweep shows the learning premium declining from +12,730 AUD at R=0 to +2,006 AUD at R=8, consistent with the reserve substituting for learned inventory protection. The paper also makes the state/action/transition/reward model explicit and adds phase-portrait, value-slice and Bellman-contraction diagnostics. A multi-threshold certified inventory shield moves the stress/mean frontier beyond a scalar reserve. A continuous monotone shield generalizes to two new held-out real stress events and dominates scalar R=8 on stress, calm, mean and worst-window, while remaining a balanced point against more aggressive ladders. The learned critic does not add value over the tuned hand value on these shields. The proposed methods combine a learned value/policy-search layer with constrained scenario control; rule-only and hand-value variants are treated as baselines/ablations, not as pure neural policies. A one-step KKT theorem explains the substitution: when the shield binds, the reserve shadow price is (A−λ(R))₊ and ordinary discharge is fixed by R, so the learned value can only value the protected inventory. A paired counterfactual study then shows that most per-state reserve-switching value is explained by choosing a better fixed reserve for the window; residual state-level switching is small and not captured by a causal selector. V25 re-tunes the full pipeline on pre-cutoff data, trains a fresh pre-cutoff critic, evaluates a multi-month post-cutoff panel per event/day/interval, and extracts reserve-row duals from the actual scenario LP. The full-LP dual is not the one-step illustrative number: when the battery power limit binds first, the shield is slack even if the one-step gap is positive. The strict V25 test does not reproduce the V24 dominance claim: the clean continuous and discrete ladders are slightly worse than the tuned scalar on event mean and trade severe-stress revenue for calm-period revenue; the prior V24 curve's advantage is consistent with validation exposure on January 2026, one of the V25 test stress events. The V25 results are a reused-period chronological evaluation, not a project-level blind holdout.
+A final controlled attribution separates the reserve constraint, scenario optimization, and the learned inventory value on identical dates and battery limits: the reserve dominates stress revenue, while learning mainly improves calm-period and worst-window behavior, although that premium is not robust to tuning the hand-designed value. A fair one-step selector shows that the tested adaptive-reserve failure is a credit-assignment problem, not an MLP-capacity limit, and the reserve guarantee is an inventory property rather than a claim about spike participation. A reserve-level sweep shows the learning premium declining from +12,730 AUD at R=0 to +2,006 AUD at R=8, consistent with the reserve substituting for learned inventory protection. The paper also makes the state/action/transition/reward model explicit and adds phase-portrait, value-slice and Bellman-contraction diagnostics. A multi-threshold certified inventory shield moves the stress/mean frontier beyond a scalar reserve. A continuous monotone shield generalizes to two new held-out real stress events and dominates scalar R=8 on stress, calm, mean and worst-window, while remaining a balanced point against more aggressive ladders. The learned critic does not add value over the tuned hand value on these shields. The proposed methods combine a learned value/policy-search layer with constrained scenario control; rule-only and hand-value variants are treated as baselines/ablations, not as pure neural policies. A one-step KKT theorem explains the substitution: when the shield binds, the reserve shadow price is (A−λ(R))₊ and ordinary discharge is fixed by R, so the learned value can only value the protected inventory. A paired counterfactual study then shows that most per-state reserve-switching value is explained by choosing a better fixed reserve for the window; residual state-level switching is small and not captured by a causal selector. V25 re-tunes the full pipeline on pre-cutoff data, trains a fresh pre-cutoff critic, evaluates a multi-month post-cutoff panel per event/day/interval, and extracts reserve-row duals from the actual scenario LP. The full-LP dual is not the one-step illustrative number: when the battery power limit binds first, the shield is slack even if the one-step gap is positive. The strict V25 test does not reproduce the V24 dominance claim: the clean continuous and discrete ladders are slightly worse than the tuned scalar on event mean and trade severe-stress revenue for calm-period revenue; the prior V24 curve's advantage is consistent with validation exposure on January 2026, one of the V25 test stress events. The V25 results are a reused-period chronological evaluation, not a project-level blind holdout. V25.3 then moves a severe pre-cutoff block (February 2025, with intervals above 15,000 AUD/MWh) into shield validation and retrains ten critics on January/April 2025 only. The hand continuous ladder turns the V25 null into +1,567 AUD per event over the tuned scalar (exact p = 0.008; 18-controller Holm p = 0.133), while the ten-critic ensemble still prefers the mild 2/2/1/0 ladder and loses 1,637 AUD per event to the hand ladder. The dual-calibrated shield is measurable but operationally inert: only 26 of 2,304 scheduled recalibrations move the ladder, and the full rule is 49 AUD per event worse than the static shield. The gain comes from the hand-designed shield selected on the severe block, not from the learned critic or the dual feedback.
 
 ---
 
@@ -1888,7 +1888,97 @@ aggressive scalar and the exposed prior V24 curve sit on the stress side; the
 fixed-threshold rule is the most extreme stress specialist; the mild V25
 ladders and the fresh critic sit on the calm side; the quantile rule is
 intermediate. The V24 dominance claim does not survive the strict chronological
-protocol.
+protocol. V25.3 executes the protocol change identified above: it moves a
+severe pre-cutoff block into shield validation and retrains the critic across
+seeds.
+
+##### V25.3: severe validation, multi-seed critics, and DC-PCIS
+
+V25.2's shield-validation block (Sep/Oct 2025) contained no spike above 15,000
+AUD/MWh and selected a very mild ladder. V25.3 moves February 2025 — two
+intervals above 15,000 AUD/MWh, maximum 17,500 — into shield validation. The
+critic is trained only on January/April 2025; June/July remain baseline
+validation; February/October select the shield. The test panel is unchanged.
+
+Ten critics are trained with seeds 42–51 on real January/April 2025 data, with
+no synthetic stress days. Five seeds select per-seed learned shields; all ten
+form the ensemble mean and the ensemble standard deviation
+\(\sigma_k\). February is excluded from every critic training run.
+
+The severe block changes the selected continuous ladder from V25.2's
+2.73/2.61/2.22/0.51 MWh to **6/4/2/0 MWh**. On the block itself, the new ladder
+earns 7,586 AUD in February and 17,921 in October; the V25.2 ladder earns
+4,910 in February and 18,398 in October. The severe validation buys February
+protection at a small October cost.
+
+The learned critics do not follow the hand value to the protective ladder. All
+five per-seed selections and the ten-critic ensemble choose the mild 2/2/1/0
+ladder; their Feb/Oct validation scores are 14,409–14,859 AUD, versus 13,831
+for the hand 6/4/2/0 ladder in the repaired ensemble pool. The severe block
+changes the control baseline but not the learned critic's preference.
+
+The dual-calibrated shield (DC-PCIS) uses the full-LP reserve-row dual
+\(\pi_k\) and the ensemble risk premium only:
+
+\[
+g_k=\kappa\sigma_k-\pi_k-\gamma(R_k-R^0_k),
+\qquad
+R^{n+1}=P_C\!\left(R^n+\eta\,\Delta R\tanh(g_k/\varsigma)\right).
+\]
+
+The critic mean already enters the LP dual, so comparing the full-LP dual with
+\(\lambda_k+\kappa\sigma_k\) would double-count \(\lambda_k\); the intended
+market-only version compares \(\pi^m_k=\pi_k+\lambda_k\) with
+\(\lambda_k+\kappa\sigma_k\), which reduces to the same risk-only gap. The
+price-only ablation compares \(\lambda_k+\kappa\sigma_k\) with the current
+market opportunity. The update is gated to binding, above-floor, power-unconstrained
+reserve rows, recalibrates hourly (the 24 h arm is a frequency ablation), never
+relaxes protection during a >5,000 AUD/MWh interval, and is bounded by a trust
+region around the validated ladder. The fixed point
+\(\pi_k=\kappa\sigma_k\) (full-LP accounting) or
+\(\lambda_k+\kappa\sigma_k=A_k\) (price accounting) is a value-matching
+condition, not a global optimality theorem. The band-conditional guarantee is
+preserved by the monotone projection.
+
+On the shield-validation block, the full hourly DC-PCIS rule ties the static
+ensemble shield on the selection score (13,830.96 vs 13,830.56 AUD) while
+improving the worst event by 194 AUD at a 48 AUD mean cost. The dual-only arm
+is approximately static (13,871), and the price-opportunity arm is the only one
+that improves both mean and minimum (14,039). The 24 h arm is a proved no-op:
+every daily configuration reproduces the static score exactly because no
+reserve row is power-unconstrained at the daily sampling times. This is the
+identification failure predicted by the theory note, and it is why the paper
+reports the dual-calibrated rule as a diagnostic result rather than a
+dominant controller.
+
+On the frozen 14-window panel, the continuous ladder earns **+1,567 AUD per
+event** over the tuned scalar (78.6% of events; exact paired sign-flip
+\(p=0.008\); event bootstrap CI \([591,2629]\); day-cluster CI \([56,457]\)).
+The gain is broad: +6,028 AUD in November 2025, +4,409 in October 2026 stress,
++3,768 in December 2025 stress, +2,190 in December calm; the one large loss is
+January 2026 (−1,863), the window used to select the exposed V24 curve. Across
+the 18-controller family the Holm-adjusted p is 0.133, so the result is
+significant under the predeclared primary contrast but not family-wise.
+
+The ten-critic ensemble does not follow the hand ladder. Its seed-mean event
+revenue is **11,305 ± 406 AUD**, 1,345 AUD below the continuous ladder
+(1,637 for the ensemble), and its stress total is 120,004 ± 3,960 versus
+151,726. The failure is concentrated in January 2026 (−20,750 vs scalar) and
+October 2026 stress (−12,864). The learned critic's mild 2/2/1/0 preference is
+a stress-period failure, not a calm-period advantage.
+
+The dual-calibrated rule is measurable but operationally inert. Of 2,304
+scheduled hourly recalibrations, only 26 (0.11%) change the ladder, with a mean
+effective change of 0.21 MWh. The mean dual reference at scheduled updates is
+3.9 AUD/MWh against a 41.9 AUD/MWh risk premium, so the gap is almost always
+positive, but the binding, above-floor, power-unconstrained gate blocks the
+update. The full DC-PCIS is 49 AUD per event *worse* than the static shield
+(95% CI \([−101,−9]\), exact \(p=0.047\)); the dual-only and price-only arms
+are within about 20 AUD per event of static and are best read as ties. The
+static hand-designed shield, not the dual feedback, carries the performance.
+
+The V25.3 results are reported in `reports/v25_3/README.md`; the derivation and
+scope are in `docs/v25_3_dc_pcis.md`.
 
 6. **Zero Physical Infeasibilities Across 36,288 Out-of-Sample Intervals**:
    Across all six out-of-sample regimes and all three seeds (36,288 simulated intervals), `DABNetV2` generated **zero hard simulator infeasibilities** and zero cross-direction convexity clearing violations.
@@ -2076,6 +2166,7 @@ Additional primary sources and access notes are in
 | V11 DAB-Net V2 & RL Post-Training | Concave Critic & Mean-CVaR Post-Training | Resolves falsification gap: 141.9k in Dec spikes (83.2% spike capture, +13.9k over chronological V1); true SOC-adaptive curve; 0 infeasibilities across 18,144 intervals. |
 | V12 Mathematical Rigor, Tail-Preserving Simplex & Benchmark Ablations | Strict State Gradient Fix, Tail-Preserving Simplex, Concave-Critic Scenario LP, and Ablations | Disentangled critic context ($x_{\text{context}} \in \mathbb{R}^9$) proves $\frac{d V_\phi}{d E} \equiv \lambda_\phi$ ($<10^{-4}$ autograd error) and $\frac{d^2 V_\phi}{d E^2} \le 0$; Tail-Preserving Simplex Allocation ($\tilde{w}_c = \alpha w_c + (1-\alpha)e_1$, $\tilde{w}_d = (1-\alpha)w_d + \alpha e_{10}$) + Scarcity Ceiling achieves **AUD 155,337.12 $\pm$ 1,442.69** in Dec (**98.0% spike capture**) and **AUD 241,105.87** 3-regime total, strictly beating Trailing-Quantile Heuristic (+AUD 14,074 total, +AUD 6,687 in Dec) and No-Critic (+AUD 25,559 in Dec); Concave-Critic Scenario LP rescues linear-terminal Scenario LP from AUD 74.8k (0% capture) to **AUD 153,214.59 $\pm$ 229.54 (94.4% capture)**; 0 infeasibilities across all 18,144 intervals. |
 | V25 Strict Chronological Validation & Full-LP Duals | Pre-cutoff tuning, fresh critic, 14-window post-cutoff panel, HiGHS reserve-row duals | The clean V25 continuous/discrete ladders do **not** beat the tuned scalar on event mean; the point estimates are −264/−392 AUD with zero inside the bootstrap interval. The exposed prior V24 curve gains +1,483 AUD but was selected on a validation set containing January 2026, a V25 test stress event. Full-LP duals validate to \(8.3\times10^{-12}\) relative error; the current-price one-step correlates only 0.09–0.11 with the dual while the scenario-average diagnostic correlates 0.66–0.93. The shield is power-limited in 66–93% of intervals and the ladder is band-conditional, not a physical state floor. |
+| V25.3 Severe-Validation Shield, Multi-Seed Critics & DC-PCIS | Feb 2025 severe shield validation; ten Jan/Apr critics; dual-calibrated feedback | The severe block moves the hand continuous ladder to 6/4/2/0 MWh and turns the V25.2 null into **+1,567 AUD per event** over the tuned scalar (exact p = 0.008; 18-controller Holm p = 0.133). All five learned critics and the ten-critic ensemble still select 2/2/1/0; their seed-mean test revenue is 11,305 ± 406 AUD, 1,637 below the hand ladder, with the failure concentrated in January 2026 and October 2026 stress. DC-PCIS is measurable but operationally inert: 26 of 2,304 scheduled recalibrations move the ladder, and the full rule is −49 AUD per event versus the static shield (exact p = 0.047). The fixed point is a calibration condition, not a global optimality theorem. |
 | V17/V18 Differentiable Hypograph Scenario Optimization & 5-Seed Loss Ablation | Certified regularized QP, KKT residual validation, independent Clarabel matrix, initialization-matched deltas, and 2x2x2 causal factorial | Forward QP is KKT-certified to $10^{-6}$ with no LP-as-gradient path; the independent nine-family, 38-case matrix agrees to $2\times10^{-5}$ in primal and $2\times10^{-4}$ in gradients (the earlier $10^{-7}$ claim is withdrawn). At 71% of sampled training states the active set is rank-deficient (mean deficiency 12.1), so the backward returns a minimum-norm generalized VJP. The 20% active-cut figure is $1/K$ by construction; direct $\partial q^*/\partial a$ is nonzero on 12.5% of sampled states. Initialization-matched training improves on its own start for 5/5 seeds (A $+1,154\pm698$, B $+1,843\pm611$, C $+2,102\pm459$ AUD). On Dec+Jul, Method C reaches **AUD 89,251.09 $\pm$ 329.58** (+AUD 947.68 over Method A on 5/5 seeds; +AUD 258.90 over Method B on 3/5 seeds, CI includes zero; +AUD 1,717.29 over the mismatched random critic). These weeks are reused development periods, not untouched holdouts. |
 
 ## Appendix B. Claim boundaries

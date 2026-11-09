@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "split": {
+    "train": [
+      "jan_2025",
+      "apr_2025"
+    ],
+    "baseline_validation": [
+      "jun_2025",
+      "jul_2025"
+    ],
+    "shield_validation": [
+      "feb_2025",
+      "oct_2025"
+    ],
+    "test": [
+      "nov_2025",
+      "dec_2025_calm",
+      "dec_2025_stress",
+      "jan_2026",
+      "feb_2026",
+      "mar_2026",
+      "apr_2026",
+      "jun_2026",
+      "jul_2026",
+      "aug_2026",
+      "sep_2026",
+      "oct_2026_stress",
+      "oct_2026_calm",
+      "nov_2026"
+    ]
+  },
+  "candidate_pool_sha256": "4945e6643a45de8de834e1bf926ea4e40911fbcdceab010e789359a2aa89ab4f",
+  "split_sha256": "5aa12f2fa9858a1200d9f7b325fe37260a63d13643fff04b625909d5ece27020",
+  "checkpoint_sha256": {
+    "critic_seed_42.pt": {
+      "sha256": "1c6134e6c81364aba2f296543e2cc8b9ce1da8d3f5dd20d52cb417a6014967ad",
+      "bytes": 28813
+    },
+    "critic_seed_43.pt": {
+      "sha256": "6dbc93b365bf6cf9aac8cff407f3d3448334d4eecf03b10e07e05620741a8946",
+      "bytes": 28813
+    },
+    "critic_seed_44.pt": {
+      "sha256": "a5923036db5c4e92c2d2b7d2bc3d15bc2c587aa0ae1a8cd1e996f162fdc169ca",
+      "bytes": 28813
+    },
+    "critic_seed_45.pt": {
+      "sha256": "520805e767c7137389abf312db22de181f82120d0b0a79d38674bd65424131ae",
+      "bytes": 28813
+    },
+    "critic_seed_46.pt": {
+      "sha256": "cba8190a05a679726f0607f8431027d162279e236319a0d4d016479e73176640",
+      "bytes": 28813
+    },
+    "critic_seed_47.pt": {
+      "sha256": "be361b827034db4145f0ba5b71bc030bba25cb49cf29fc42d40214563ff31592",
+      "bytes": 28813
+    },
+    "critic_seed_48.pt": {
+      "sha256": "64c2acce6d6c85d0bb0c26ff536882270d5f3059a7f69b8db4ca21e0541ef302",
+      "bytes": 28813
+    },
+    "critic_seed_49.pt": {
+      "sha256": "3ad7132e64564bc75babe5ea69f27f0ced890a7248abb26c0be5afd0b0ba05a3",
+      "bytes": 28813
+    },
+    "critic_seed_50.pt": {
+      "sha256": "c853d9638f393ad2f93add0760b576db09130ef2d740be2dfd30dc0e47683df2",
+      "bytes": 28813
+    },
+    "critic_seed_51.pt": {
+      "sha256": "25b00b41b05b3b8a30d5a5809d8eb0049c832968da1db462f2af21622c4b01eb",
+      "bytes": 28813
+    }
+  },
+  "artifacts": {
+    "reports/v25_3/v25_3_tuning.json": {
+      "sha256": "182414c649f2067260fd3c2bbc45e29fdc8a36a43677b522a228d233909f7347",
+      "bytes": 6022
+    },
+    "reports/v25_3/v25_3_dc_tuning.json": {
+      "sha256": "ae86a4102fe6f86b7f2da8d46c803dc643a28d5ad3d0d3446bb59821c094d02b",
+      "bytes": 17970
+    },
+    "reports/v25_3/v25_3_test_summary.json": {
+      "sha256": "9474bfca08fcdbd0673f04a67f72b3d53a0d740a976c40558a1eb001c27c3f3f",
+      "bytes": 73012
+    },
+    "reports/v25_3/v25_3_test_events.csv": {
+      "sha256": "94390222d890641768b1babda3778660d0d1c02787cb6ee4df041790f1684890",
+      "bytes": 98034
+    },
+    "reports/v25_3/v25_3_test_daily.csv": {
+      "sha256": "bf6a93127529b88c1d10d831e81af1f5bc537435e6026594a59fe003b2c10c21",
+      "bytes": 363671
+    },
+    "reports/v25_3/v25_3_paired_daily.csv": {
+      "sha256": "b228abee59fbe3a460e875d9a8a083ab5e26dce13b06a3e26d2a1be36aecc224",
+      "bytes": 5100
+    },
+    "reports/v25_3/v25_3_ablation_paired.csv": {
+      "sha256": "eea15a2d77c6864a7e381b520fd3c2cea18a3e08279a6c051954dc9d6e5552e7",
+      "bytes": 1521
+    },
+    "reports/v25_3/v25_3_seed_test_summary.csv": {
+      "sha256": "c6fb5c4f5796d21000ff93388787a862df4b6ee4a862a82d8a718ee300728697",
+      "bytes": 504
+    },
+    "reports/v25_3/v25_3_learned_seeds.csv": {
+      "sha256": "c519f902dfe270b253d93dac4f02e691f5dbd39460206e62a1bd5310f244cfa0",
+      "bytes": 886
+    },
+    "reports/v25_3/v25_3_learned_ensemble_repaired.csv": {
+      "sha256": "5834affaacc704018e9188d0e2a6fc27ca361e0e54832a32098d874861f96d3a",
+      "bytes": 2672
+    },
+    "reports/v25_3/v25_3_dc_diagnostics.json": {
+      "sha256": "32ca14963bc72d6d27776e30c6d7889d5cba9c2f2355652ff5dc0b2a41ed71bf",
+      "bytes": 1964
+    },
+    "reports/v25_3/v25_3_exposure_ledger.csv": {
+      "sha256": "a880a0eb2d4a7d04d225b2f56b8f493cabf0b90cdf4c19ed17b07c6f1243bb94",
+      "bytes": 3932
+    },
+    "reports/v25_3/figures/fig_v25_3_frontier.png": {
+      "sha256": "d3396643871c5d638e903a4225e66a6610ab5c33742229e7666d6653676a1206",
+      "bytes": 241061
+    },
+    "reports/v25_3/figures/fig_v25_3_dc_timeline.png": {
+      "sha256": "934fb1e7ffd41e506eeb73682cf8080104997e60a3cec6c796f035048b61d04a",
+      "bytes": 327805
+    },
+    "reports/v25_3/checkpoints/critic_seed_42.pt": {
+      "sha256": "1c6134e6c81364aba2f296543e2cc8b9ce1da8d3f5dd20d52cb417a6014967ad",
+      "bytes": 28813
+    },
+    "reports/v25_3/checkpoints/critic_seed_51.pt": {
+      "sha256": "25b00b41b05b3b8a30d5a5809d8eb0049c832968da1db462f2af21622c4b01eb",
+      "bytes": 28813
+    },
+    "data/expanded/reserve_validation_2025_01/market.csv": {
+      "sha256": "1c9b586b686705bc33b1effb70177e0bf01a07b26307bc4f4f7c29eb54576463",
+      "bytes": 3276936
+    },
+    "data/expanded/reserve_validation_2025_04/market.csv": {
+      "sha256": "30242be19db5aea8a5e673d36e6fcc4b8e50327c61fc1d753234747a50c0a1cd",
+      "bytes": 3376716
+    },
+    "data/expanded/inventory_february_2025/market.csv": {
+      "sha256": "9ed1bf52f35af2b8867cba7b51167f2c5f60855fd675d711671ac792b223fafc",
+      "bytes": 3261514
+    },
+    "data/expanded/october_fcas_fresh/market.csv": {
+      "sha256": "941dcde53c41b1e4f07db26e353b2a2af17352245ab9602b65b56cc777f6bdd5",
+      "bytes": 4996188
+    }
+  },
+  "code_commit": "6af4a7994c144e18de8c53f9a521e67baac31846",
+  "dirty_tree": "M README.md\n M docs/paper/draft.md\n M output/pdf/solar-storage-poster.pdf\n M scripts/build_poster.py\n M scripts/v25_common.py\n M scripts/v25_tune.py\n M website/DEPLOY.md\n M website/README.md\n M website/theory.html\n?? GPT_Notes/Jev/\n?? GPT_Notes/v22.md\n?? docs/v25_3_dc_pcis.md\n?? reports/v25_3/\n?? scripts/report_v25_3.py\n?? scripts/v25_3_dc_analysis.py\n?? scripts/v25_3_dc_tune.py\n?? scripts/v25_3_fix_ensemble.py\n?? scripts/v25_3_manifest.py\n?? scripts/v25_3_patch_seed_scores.py\n?? scripts/v25_3_test.py\n?? scripts/v25_3_train_critic.py\n?? scripts/v25_3_tune.py\n?? tests/test_v25_3.py\n?? website/assets/v25_3/",
+  "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
+  "platform": "Linux-5.15.0-202-generic-x86_64-with-glibc2.35",
+  "packages": {
+    "numpy": "2.4.4",
+    "pandas": "2.3.2",
+    "scipy": "1.16.1",
+    "torch": "2.8.0+cu128"
+  },
+  "notes": [
+    "No genuinely fresh post-2026-11-07 data was available.",
+    "The test panel is reused; this is a chronological-with-respect-to-selection evaluation.",
+    "February 2025 is excluded from critic training and baseline tuning.",
+    "V25.3 uses ten critic seeds; five per-seed shields plus a ten-member ensemble."
+  ]
+}

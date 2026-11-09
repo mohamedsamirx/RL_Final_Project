@@ -16,7 +16,7 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
-from typing import Optional
+from typing import Optional, Sequence
 
 import numpy as np
 import pandas as pd
@@ -322,6 +322,128 @@ def load_critic(path: Path | str = CHECKPOINT):
     return critic
 
 
+class EnsembleCritic:
+    """Mean of several concave critics, callable like one critic."""
+
+    def __init__(self, critics):
+        self.critics = list(critics)
+
+    def eval(self):
+        for critic in self.critics:
+            critic.eval()
+        return self
+
+    def __call__(self, context, energy):
+        import torch
+
+        values = []
+        marginals = []
+        for critic in self.critics:
+            value, marginal = critic(context, energy)
+            values.append(value)
+            marginals.append(marginal)
+        return torch.stack(values).mean(dim=0), torch.stack(marginals).mean(dim=0)
+
+
+def ensemble_marginals(
+    critics, frame: pd.DataFrame, t: int, levels: list[float]
+) -> tuple[np.ndarray, np.ndarray]:
+    """Return mean and standard deviation of critic marginals at ``levels``."""
+    import torch
+
+    feat = extract_causal_features(frame, t)
+    context = torch.tensor(feat[1:], dtype=torch.float32).unsqueeze(0)
+    context = context.repeat(len(levels), 1)
+    energy = torch.tensor(levels, dtype=torch.float32).unsqueeze(-1)
+    samples = []
+    for critic in critics:
+        with torch.no_grad():
+            _, marginal = critic(context, energy)
+        samples.append(marginal.squeeze(-1).cpu().numpy().astype(float))
+    array = np.stack(samples)
+    return array.mean(axis=0), array.std(axis=0, ddof=0)
+
+
+def project_reserves(reserves: Sequence[float], cap: float = CAPACITY) -> list[float]:
+    """Exact L2 projection onto 0 <= R_K <= ... <= R_1 <= cap.
+
+    This is bounded isotonic regression.  Reverse the sequence, run
+    pool-adjacent-violators for a nondecreasing fit, then reverse back.
+    """
+    values = np.clip(np.asarray(reserves, dtype=float), 0.0, float(cap))
+    blocks: list[list[float]] = []
+    for value in values[::-1]:
+        blocks.append([float(value), 1.0])
+        while len(blocks) > 1 and (
+            blocks[-2][0] / blocks[-2][1] > blocks[-1][0] / blocks[-1][1]
+        ):
+            total, count = blocks.pop()
+            blocks[-1][0] += total
+            blocks[-1][1] += count
+    fitted: list[float] = []
+    for total, count in blocks:
+        fitted.extend([total / count] * int(count))
+    return fitted[::-1]
+
+
+def dc_pcis_update(
+    reserves: Sequence[float],
+    reference: Sequence[float],
+    marginal_mean: Sequence[float],
+    marginal_std: Sequence[float],
+    *,
+    kappa: float,
+    eta: float,
+    step_cap: float,
+    scale: float,
+    price: float,
+    baseline: Optional[Sequence[float]] = None,
+    gamma: float = 0.0,
+    max_delta: Optional[float] = None,
+    active: Optional[Sequence[bool]] = None,
+    value_mode: str = "risk_only",
+    spike_threshold: float = SPIKE_THRESHOLD,
+) -> list[float]:
+    """One projected dual-calibrated reserve update.
+
+    ``reference`` is the LP reserve-row dual in the full method, or the
+    current-price market opportunity in the price-only ablation.  The update
+    increases protection when the risk-adjusted marginal value of protected
+    inventory exceeds the reference, and decreases it otherwise.  During a
+    high-price interval the update is one-sided: protection may be increased
+    or frozen, never relaxed.
+    """
+    reserves = np.asarray(reserves, dtype=float)
+    reference = np.asarray(reference, dtype=float)
+    if value_mode == "risk_only":
+        # The full-LP dual already contains the critic mean.  Comparing it with
+        # lambda + kappa*sigma would double-count lambda; use the risk premium.
+        value = float(kappa) * np.asarray(marginal_std, dtype=float)
+    elif value_mode == "mean":
+        value = np.asarray(marginal_mean, dtype=float) + float(kappa) * np.asarray(
+            marginal_std, dtype=float
+        )
+    else:
+        raise ValueError(f"unknown value_mode: {value_mode}")
+    if baseline is None:
+        baseline = reserves
+    baseline = np.asarray(baseline, dtype=float)
+    gap = value - reference - float(gamma) * (reserves - baseline)
+    delta = float(eta) * float(step_cap) * np.tanh(gap / max(float(scale), 1e-9))
+    if active is not None:
+        delta = np.where(np.asarray(active, dtype=bool), delta, 0.0)
+    if price >= float(spike_threshold):
+        delta = np.maximum(delta, 0.0)
+    updated = reserves + delta
+    if max_delta is not None:
+        updated = np.clip(
+            updated,
+            np.maximum(0.0, baseline - float(max_delta)),
+            baseline + float(max_delta),
+        )
+    return project_reserves(updated)
+
+
 def critic_marginals(
     critic, frame: pd.DataFrame, t: int, levels: list[float]
 ) -> list[float]:
@@ -404,6 +526,137 @@ def score(values) -> float:
     return float(array.mean() + 0.25 * array.min())
 
 
+def _dc_pcis_solve(
+    controller: dict,
+    frame: pd.DataFrame,
+    t: int,
+    energy: float,
+    bat: Battery,
+    cap: float,
+    ladder: list[tuple[float, float]],
+    diagnostics_sink: Optional[list] = None,
+):
+    return solve_hypograph_continuation_scenario_lp_bid(
+        frame,
+        t,
+        energy,
+        bat,
+        cap,
+        critic=controller.get("_critic"),
+        device=None,
+        beta_cvar=float(controller.get("beta_cvar", 0.05)),
+        reserve_ladder=ladder,
+        reserve_price_threshold=SPIKE_THRESHOLD,
+        p_d_grid=np.asarray(GRID6, dtype=float),
+        diagnostics_sink=diagnostics_sink,
+    )
+
+
+def _dc_pcis_bid(
+    controller: dict,
+    frame: pd.DataFrame,
+    t: int,
+    energy: float,
+    bat: Battery,
+    cap: float,
+    diag: Optional[dict] = None,
+):
+    state = controller["_state"]
+    ladder = [(float(threshold), float(reserve)) for threshold, reserve in state["ladder"]]
+    update_info = dict(dc_updated=False)
+    cadence = max(1, int(controller.get("dc_cadence", 288)))
+    if t - int(state["last_update_t"]) >= cadence:
+        base_sink = []
+        _dc_pcis_solve(
+            controller, frame, t, energy, bat, cap, ladder, diagnostics_sink=base_sink
+        )
+        base = base_sink[0] if base_sink else {}
+        rows = base.get("reserve_duals", [])
+        if rows:
+            levels = [float(row["reserve_mwh"]) for row in rows]
+            critics = controller.get("_critics", [controller["_critic"]])
+            means, stds = ensemble_marginals(critics, frame, t, levels)
+            price = float(frame.RRP.iloc[t])
+            if controller.get("dc_mode", "dual") == "price":
+                opportunity = 0.94868 * (price - 10.0)
+                reference = np.full(len(rows), opportunity, dtype=float)
+            else:
+                reference = np.array(
+                    [float(row["shadow_price_aud_mwh"]) for row in rows],
+                    dtype=float,
+                )
+            current = np.array(
+                [float(row["reserve_mwh"]) for row in rows], dtype=float
+            )
+            baseline_map = {
+                float(threshold): float(reserve)
+                for threshold, reserve in controller["baseline_ladder"]
+            }
+            baseline_for_rows = [
+                baseline_map[float(row["threshold"])] for row in rows
+            ]
+            active = [
+                bool(row.get("binding", False))
+                and energy > float(row["reserve_mwh"])
+                and (energy - float(row["reserve_mwh"]))
+                * bat.eta_discharge
+                / DT
+                < bat.power_mw
+                for row in rows
+            ]
+            updated = dc_pcis_update(
+                current,
+                reference,
+                means,
+                stds,
+                kappa=float(controller.get("dc_kappa", 1.0)),
+                eta=float(controller.get("dc_eta", 0.5)),
+                step_cap=float(controller.get("dc_step_cap", 1.0)),
+                scale=float(controller.get("dc_scale", 50.0)),
+                price=price,
+                baseline=baseline_for_rows,
+                gamma=float(controller.get("dc_gamma", 0.0)),
+                max_delta=float(controller.get("dc_max_delta", 3.0)),
+                active=active,
+                value_mode=controller.get("dc_value_mode", "risk_only"),
+            )
+            updated_map = {
+                float(row["threshold"]): float(reserve)
+                for row, reserve in zip(rows, updated)
+            }
+            new_ladder = []
+            for threshold, reserve in ladder:
+                value = updated_map.get(float(threshold), 0.0)
+                new_ladder.append((float(threshold), float(value)))
+            projected = project_reserves([reserve for _, reserve in new_ladder])
+            ladder = [
+                (float(threshold), float(reserve))
+                for (threshold, _), reserve in zip(new_ladder, projected)
+            ]
+            state["ladder"] = ladder
+            state["last_update_t"] = int(t)
+            update_info = dict(
+                dc_updated=True,
+                dc_reference=[float(value) for value in reference],
+                dc_mean=[float(value) for value in means],
+                dc_std=[float(value) for value in stds],
+                dc_reserves=[float(value) for value in projected],
+            )
+        else:
+            state["last_update_t"] = int(t)
+    sink = [] if diag is not None else None
+    bid = _dc_pcis_solve(
+        controller, frame, t, energy, bat, cap, ladder, diagnostics_sink=sink
+    )
+    if diag is not None:
+        record = sink[0] if sink else {}
+        record["dc_ladder"] = [[float(a), float(b)] for a, b in ladder]
+        record["reserve_mwh_requested"] = float(ladder[0][1]) if ladder else 0.0
+        record.update(update_info)
+        diag.update(record)
+    return bid
+
+
 def _controller_bid(
     controller: dict,
     frame: pd.DataFrame,
@@ -414,6 +667,8 @@ def _controller_bid(
     diag: Optional[dict] = None,
 ):
     kind = controller.get("kind", "lp")
+    if kind == "dc_pcis":
+        return _dc_pcis_bid(controller, frame, t, energy, bat, cap, diag=diag)
     if kind == "fixed":
         return fixed_threshold_bid(
             frame,
@@ -436,7 +691,7 @@ def _controller_bid(
     if ladder is not None:
         ladder = [(float(a), float(b)) for a, b in ladder]
 
-    if controller.get("value", "hand") == "critic":
+    if controller.get("value", "hand") in {"critic", "critic_ensemble"}:
         critic = controller["_critic"]
         slopes = intercepts = None
     else:
@@ -470,7 +725,7 @@ def _controller_bid(
         levels = [float(r) for _, r in (ladder or []) if float(r) > 0.0]
         if not levels and reserve > 0.0:
             levels = [reserve]
-        if controller.get("value", "hand") == "critic":
+        if controller.get("value", "hand") in {"critic", "critic_ensemble"}:
             marginals = critic_marginals(controller["_critic"], frame, t, levels)
         else:
             marginals = [
@@ -505,6 +760,19 @@ def evaluate_event(
     if controller.get("value") == "critic" and "_critic" not in controller:
         controller["_critic"] = load_critic(
             controller.get("critic_path", CHECKPOINT)
+        )
+    if controller.get("value") == "critic_ensemble" or controller.get("kind") == "dc_pcis":
+        paths = controller.get("critic_paths", [])
+        critics = [load_critic(path) for path in paths]
+        controller["_critics"] = critics
+        controller["_critic"] = EnsembleCritic(critics)
+    if controller.get("kind") == "dc_pcis":
+        baseline = controller.get("baseline_ladder")
+        if not baseline:
+            raise ValueError("dc_pcis requires a non-empty baseline_ladder")
+        controller["_state"] = dict(
+            ladder=[[float(a), float(b)] for a, b in baseline],
+            last_update_t=-10**9,
         )
 
     reserve_cache: dict[int, float] = {}
@@ -720,6 +988,24 @@ def _interval_table(
         row["active_lambda_aud_mwh"] = float(
             value_marginals.get(price_r, np.nan) if price_r > 0.0 else np.nan
         )
+        dc_ladder = diag.get("dc_ladder", [])
+        for index in range(len(THRESHOLDS)):
+            row[f"dc_r{index + 1}"] = (
+                float(dc_ladder[index][1]) if index < len(dc_ladder) else np.nan
+            )
+        dc_tau, dc_reserve = active_reserve(
+            [(float(a), float(b)) for a, b in dc_ladder], price
+        )
+        row["dc_active_threshold"] = dc_tau
+        row["dc_active_reserve_mwh"] = dc_reserve
+        row["dc_updated"] = bool(diag.get("dc_updated", False))
+        for name, key in (
+            ("dc_reference_mean", "dc_reference"),
+            ("dc_mean_mean", "dc_mean"),
+            ("dc_std_mean", "dc_std"),
+        ):
+            values = diag.get(key, [])
+            row[name] = float(np.mean(values)) if len(values) else np.nan
         rows.append(row)
     return pd.DataFrame(rows)
 
