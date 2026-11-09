@@ -156,8 +156,9 @@
       "bytes": 4996188
     }
   },
-  "code_commit": "6af4a7994c144e18de8c53f9a521e67baac31846",
-  "dirty_tree": "M README.md\n M docs/paper/draft.md\n M output/pdf/solar-storage-poster.pdf\n M scripts/build_poster.py\n M scripts/v25_common.py\n M scripts/v25_tune.py\n M website/DEPLOY.md\n M website/README.md\n M website/theory.html\n?? GPT_Notes/Jev/\n?? GPT_Notes/v22.md\n?? docs/v25_3_dc_pcis.md\n?? reports/v25_3/\n?? scripts/report_v25_3.py\n?? scripts/v25_3_dc_analysis.py\n?? scripts/v25_3_dc_tune.py\n?? scripts/v25_3_fix_ensemble.py\n?? scripts/v25_3_manifest.py\n?? scripts/v25_3_patch_seed_scores.py\n?? scripts/v25_3_test.py\n?? scripts/v25_3_train_critic.py\n?? scripts/v25_3_tune.py\n?? tests/test_v25_3.py\n?? website/assets/v25_3/",
+  "code_commit": "50defb4bf7962f7c78208856567772067e3a4eef",
+  "dirty_tree": "",
+  "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-202-generic-x86_64-with-glibc2.35",
   "packages": {
