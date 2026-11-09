@@ -1,0 +1,30 @@
+{
+  "rows": 2304,
+  "first": "2024-01-19 00:05:00+10:00",
+  "last": "2024-01-27 00:00:00+10:00",
+  "warmup_rows": 288,
+  "eval_rows": 2016,
+  "eval_start": "2024-01-20 00:05:00+10:00",
+  "eval_end": "2024-01-27 00:00:00+10:00",
+  "months": [
+    "2024-01"
+  ],
+  "region": "NSW1",
+  "duid": "NYNGAN1",
+  "missing_solar_intervals": 0,
+  "solar_interpolation": "none",
+  "negative_scada_clipped": 0,
+  "event": {
+    "name": "v27_val_2024_01_long_moderate",
+    "event_date": "2024-01-21",
+    "primary_episode_id": 89,
+    "type_label": "long_episode"
+  },
+  "eval_price": {
+    "n_5k": 12,
+    "n_15k": 0,
+    "max_price": 9569.7574,
+    "mean_price": 116.80796707031249,
+    "pre24_mean": 71.09036913194444
+  }
+}

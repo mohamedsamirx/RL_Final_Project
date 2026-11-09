@@ -2024,7 +2024,7 @@ V26 is reported in `reports/v26/README.md`, with the theory in
 `docs/v26_protection_substitution.md` and a standalone draft in
 `docs/paper/v26_draft.md`.
 
-##### V27: selection identifiability and the regime-diverse fix
+##### V27: selection identifiability, calm support and the long-moderate null
 
 V27 builds a **148-episode NSW1 scarcity catalog** (2021-2025, 543 intervals
 above 5,000 AUD/MWh, 155 above 15,000) and asks whether any selection rule can
@@ -2033,24 +2033,35 @@ score has **no rank information** (Spearman \(\rho=0.147\), \(p=0.615\));
 all predeclared rules select the mild 2/2/1/0, and an exact linear program shows
 that the good 6/4/2/0 is **infeasible under any reweighting** of the three
 events. The nearest flippable alternative is the near-duplicate 6/2/2/2 at
-\(L_\infty=0.149\), which loses 1,515 AUD/event. The three-event block simply
-does not contain the long-moderate or calm support needed to separate the
-ladders.
+\(L_\infty=0.149\), which loses 1,515 AUD/event.
 
-A chronology-clean, regime-diverse six-event block (Feb, Mar, Apr, May, Oct
-2025 plus September calm) raises the rank correlation to \(\rho=0.433\) and
-makes 6/4/2/0 feasible at \(L_\infty=0.073\). A **scale-normalized paired
-minimax** rule — normalize each event by the scalar, then maximize the worst
-paired gain — selects 6/4/2/0, which earns **+1,432 AUD/event** on the frozen
-test. Raw mean+min on the same block still selects mild and loses 457. Adding
-the June high-opportunity event raises \(\rho=0.754\) (\(p=0.002\)) and makes
-every candidate feasible, but raw rules over-protect to 12/8/4/0 (12,669;
-+996); normalizing each event by the scalar returns 6/4/2/0 (+1,432).
+A six-event 2025 block (Feb, Mar, Apr, May, Oct plus September calm) raises the
+rank correlation to \(\rho=0.433\) and selects 6/4/2/0 (+1,432), but four of
+its six events overlap V26 validation. The independent block uses eight events
+that predate the V26 hand-value tuning and shield validation: 2024-01 (long
+moderate), 2024-05 (long high-opportunity), 2024-06 (calm), 2024-09 (single
+15k), 2024-11 (long), 2024-12 (short), 2025-03 (clustered), and 2025-05 (long).
+It ranks the 14 ladders at \(\rho=0.565\) (\(p=0.035\)); normalized mean+min
+selects **4/4/4/0**, the best fixed ladder, earning **+1,522 AUD/event** on the
+frozen test (regret 492 against the 13,686 oracle). Five of seven normalized
+rules select it; raw rules over-protect to 12/8/4/0 (+996). The bootstrap
+selects 4/4/4/0 in 43.6% of resamples, mild in 23.1%, and 12/8/4/0 in 19.9%;
+calm support is the stabilizer. Without the 2024-06 week, mean+min selects
+12/8/4/0; with it, 4/4/4/0.
 
-The deployable protocol is regime-diverse validation + scalar normalization +
-a robust score. The first full week of December 2026 is pre-registered as a
-genuinely prospective window. V27 is reported in `reports/v27/README.md`; the
-identifiability theory is in `docs/v27_selection_identifiability.md`.
+The long-moderate label is a **null separator**. The 2024-01-21 window has the
+January-2026 shape (105 minutes, 12 intervals above 5k, none above 15k, max
+9,570), yet no shield, mild 2/2/1/0, and 4/4/4/0 all earn exactly 50,980.56 AUD;
+only extreme protection loses. The January-2026 separation (44,046 vs 25,181)
+is therefore not a generic long-moderate regime effect; it is specific to the
+state/price path. Identification comes from a sustained high-opportunity event
+plus a calm event, not from the regime label.
+
+The first full week of December 2026 is pre-registered. The three-event,
+clean-six, and independent-block protocols disagree (mild 2/2/1/0, 6/4/2/0, and
+4/4/4/0), so the prospective window can discriminate among them. V27 is
+reported in `reports/v27/README.md`; the identifiability theory is in
+`docs/v27_selection_identifiability.md`.
 
 6. **Zero Physical Infeasibilities Across 36,288 Out-of-Sample Intervals**:
    Across all six out-of-sample regimes and all three seeds (36,288 simulated intervals), `DABNetV2` generated **zero hard simulator infeasibilities** and zero cross-direction convexity clearing violations.

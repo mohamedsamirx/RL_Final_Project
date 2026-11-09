@@ -121,6 +121,20 @@ def _evaluate() -> dict:
                 scarcity=scarcity,
                 ladder=[tuple(item) for item in pool[candidate]],
             )
+    frozen_path = OUT / "v27_frozen_selections.json"
+    if frozen_path.exists():
+        frozen = json.loads(frozen_path.read_text())
+        base = float(tuning["hand_value"]["base_value"])
+        scarcity = float(tuning["hand_value"]["scarcity_value"])
+        entries = [frozen["primary"], *frozen["secondary"]]
+        for entry in entries:
+            name = f"protocol_{entry['name']}"
+            controllers[name] = _controller(
+                name,
+                base=base,
+                scarcity=scarcity,
+                ladder=[tuple(item) for item in entry["ladder"]],
+            )
     rows = []
     for name, controller in controllers.items():
         event_row, daily, _ = evaluate_event(

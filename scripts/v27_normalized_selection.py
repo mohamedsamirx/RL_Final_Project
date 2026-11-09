@@ -42,6 +42,9 @@ def _score(
     if rule == "minimax_regret":
         regret = all_values.max(axis=0) - values
         return float(-regret.mean())
+    if rule == "max_regret":
+        regret = all_values.max(axis=0) - values
+        return float(-regret.max())
     if rule == "paired":
         diff = values - 1.0
         return float(diff.mean() + 0.5 * cvar_lower(diff, 0.5))

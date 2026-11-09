@@ -249,3 +249,23 @@ Candidate tables:
 - The windows use consolidated monthly archives, not publication vintages.
   They are event-time observations, suitable for economic evaluation, not for
   reconstructing real-time forecast availability.
+
+## 10. Independent-block additions (2024-01 and 2024-06)
+
+Two windows were added after the original 10-window build for the independent
+selection check:
+
+- `v27_val_2024_01_long_moderate` — built around the 2024-01-21 17:55-19:40
+  episode (105 min, 12 intervals >=5k, zero >=15k, max 9,570). It is the
+  closest same-label analogue to January 2026, but it is a **null separator**:
+  no shield, mild 2/2/1/0 and 4/4/4/0 all earn exactly 50,980.56 AUD. The
+  window is built from `PUBLIC_DVD_DISPATCHPRICE_202401010000.zip` and
+  `PUBLIC_DVD_DISPATCH_UNIT_SCADA_202401010000.zip`.
+- `v27_val_2024_06_calm` — a calm week (2024-06-03..10, zero intervals >=5k,
+  max 432 AUD/MWh), added to give the independent block calm support. It is
+  built from the matching 2024-06 DVD archives.
+
+Both are 2,304 rows (288 warm-up + 2,016 evaluation), complete SCADA, zero
+infeasible intervals. Their `market.csv` files are gitignored; `manifest.json`
+and `quality.json` are tracked. The independent selection block is:
+2024-01, 2024-05, 2024-06, 2024-09, 2024-11, 2024-12, 2025-03 and 2025-05.
