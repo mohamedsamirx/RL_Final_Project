@@ -45,13 +45,13 @@
 |:---------|:----------------|:------------|------------:|---------------------:|---------------------:|-----------------------:|
 | clean6   | mean_min        | pool_0      |     11215.2 |             2471.1   |              457.327 |                1.74019 |
 | clean6   | cvar            | pool_0      |     11215.2 |             2471.1   |              457.327 |                1.74019 |
-| clean6   | minimax_regret  | pool_0      |     11215.2 |             2471.1   |              457.327 |                1.74019 |
+| clean6   | mean_regret     | pool_0      |     11215.2 |             2471.1   |              457.327 |                1.74019 |
 | clean6   | paired          | pool_0      |     11215.2 |             2471.1   |              457.327 |                1.74019 |
 | clean6   | paired_minimax  | pool_3      |     13105   |              581.231 |            -1432.54  |                1.58639 |
 | clean6   | mixture_matched | pool_0      |     11215.2 |             2471.1   |              457.327 |                1.74019 |
 | highopp7 | mean_min        | pool_3      |     13105   |              581.231 |            -1432.54  |                1.58639 |
 | highopp7 | cvar            | pool_0      |     11215.2 |             2471.1   |              457.327 |                1.74019 |
-| highopp7 | minimax_regret  | pool_0      |     11215.2 |             2471.1   |              457.327 |                1.74019 |
+| highopp7 | mean_regret     | pool_0      |     11215.2 |             2471.1   |              457.327 |                1.74019 |
 | highopp7 | paired          | pool_0      |     11215.2 |             2471.1   |              457.327 |                1.74019 |
 | highopp7 | paired_minimax  | pool_11     |     12669   |             1017.29  |             -996.479 |                1.23781 |
 | highopp7 | mixture_matched | pool_3      |     13105   |              581.231 |            -1432.54  |                1.58639 |
@@ -124,7 +124,7 @@
 | indep8        | raw        | paired_minimax  | pool_11     |      -20993.9      |    12669    |    256.061 |             1017.29  |             -996.479 |
 | indep8        | normalized | mean_min        | pool_2      |           1.73208  |    13194    |    256.061 |              492.219 |            -1521.55  |
 | indep8        | normalized | cvar            | pool_2      |           2.05714  |    13194    |    256.061 |              492.219 |            -1521.55  |
-| indep8        | normalized | minimax_regret  | pool_2      |          -0.182371 |    13194    |    256.061 |              492.219 |            -1521.55  |
+| indep8        | normalized | mean_regret     | pool_2      |          -0.182371 |    13194    |    256.061 |              492.219 |            -1521.55  |
 | indep8        | normalized | max_regret      | pool_4      |          -0.623844 |     9700.22 |    256.061 |             3986.04  |             1972.27  |
 | indep8        | normalized | paired          | pool_2      |           0.557138 |    13194    |    256.061 |              492.219 |            -1521.55  |
 | indep8        | normalized | paired_minimax  | pool_11     |          -0.130711 |    12669    |    256.061 |             1017.29  |             -996.479 |
@@ -136,20 +136,20 @@
 | indep7_nocalm | raw        | paired_minimax  | pool_11     |      -20993.9      |    12669    |    256.061 |             1017.29  |             -996.479 |
 | indep7_nocalm | normalized | mean_min        | pool_11     |           1.45633  |    12669    |    256.061 |             1017.29  |             -996.479 |
 | indep7_nocalm | normalized | cvar            | pool_9      |           1.76946  |    13049.5  |    256.061 |              636.787 |            -1376.98  |
-| indep7_nocalm | normalized | minimax_regret  | pool_2      |          -0.191245 |    13194    |    256.061 |              492.219 |            -1521.55  |
+| indep7_nocalm | normalized | mean_regret     | pool_2      |          -0.191245 |    13194    |    256.061 |              492.219 |            -1521.55  |
 
 ## Independent-block leave-one-out
 
 | block   | rule           | heldout                       | candidate   |   test_mean |   test_regret_oracle |   test_regret_scalar |
 |:--------|:---------------|:------------------------------|:------------|------------:|---------------------:|---------------------:|
-| indep8  | minimax_regret | v27_val_2024_01_long_moderate | pool_2      |    13194    |              492.219 |            -1521.55  |
-| indep8  | minimax_regret | v27_val_2024_05_long_highopp  | pool_0      |    11215.2  |             2471.1   |              457.327 |
-| indep8  | minimax_regret | v27_val_2024_06_calm          | pool_2      |    13194    |              492.219 |            -1521.55  |
-| indep8  | minimax_regret | v27_val_2024_09_single15k     | pool_2      |    13194    |              492.219 |            -1521.55  |
-| indep8  | minimax_regret | v27_val_2024_11_long          | pool_0      |    11215.2  |             2471.1   |              457.327 |
-| indep8  | minimax_regret | v27_val_2024_12_short         | pool_2      |    13194    |              492.219 |            -1521.55  |
-| indep8  | minimax_regret | v27_val_2025_03_cluster       | pool_2      |    13194    |              492.219 |            -1521.55  |
-| indep8  | minimax_regret | v27_val_2025_05_long          | pool_2      |    13194    |              492.219 |            -1521.55  |
+| indep8  | mean_regret    | v27_val_2024_01_long_moderate | pool_2      |    13194    |              492.219 |            -1521.55  |
+| indep8  | mean_regret    | v27_val_2024_05_long_highopp  | pool_0      |    11215.2  |             2471.1   |              457.327 |
+| indep8  | mean_regret    | v27_val_2024_06_calm          | pool_2      |    13194    |              492.219 |            -1521.55  |
+| indep8  | mean_regret    | v27_val_2024_09_single15k     | pool_2      |    13194    |              492.219 |            -1521.55  |
+| indep8  | mean_regret    | v27_val_2024_11_long          | pool_0      |    11215.2  |             2471.1   |              457.327 |
+| indep8  | mean_regret    | v27_val_2024_12_short         | pool_2      |    13194    |              492.219 |            -1521.55  |
+| indep8  | mean_regret    | v27_val_2025_03_cluster       | pool_2      |    13194    |              492.219 |            -1521.55  |
+| indep8  | mean_regret    | v27_val_2025_05_long          | pool_2      |    13194    |              492.219 |            -1521.55  |
 | indep8  | paired_minimax | v27_val_2024_01_long_moderate | pool_11     |    12669    |             1017.29  |             -996.479 |
 | indep8  | paired_minimax | v27_val_2024_05_long_highopp  | pool_11     |    12669    |             1017.29  |             -996.479 |
 | indep8  | paired_minimax | v27_val_2024_06_calm          | pool_11     |    12669    |             1017.29  |             -996.479 |

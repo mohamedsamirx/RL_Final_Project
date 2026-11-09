@@ -23,7 +23,7 @@ OUT = Path(__file__).resolve().parents[1] / "reports/v27"
 RULES = (
     "mean_min",
     "cvar",
-    "minimax_regret",
+    "mean_regret",
     "max_regret",
     "paired",
     "paired_minimax",
@@ -150,7 +150,7 @@ def _analyze(pivot: pd.DataFrame, scalar: pd.Series, block: str, events: list[st
     ]
     # LOO for the two headline rules.
     loo = []
-    for rule in ("minimax_regret", "paired_minimax", "mean_min"):
+    for rule in ("mean_regret", "paired_minimax", "mean_min"):
         for heldout in events:
             keep = [event for event in events if event != heldout]
             sample = pivot[keep].to_numpy(float) / scalar.loc[keep].to_numpy(float)[

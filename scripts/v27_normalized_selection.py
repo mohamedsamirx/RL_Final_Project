@@ -21,7 +21,7 @@ OUT = Path(__file__).resolve().parents[1] / "reports/v27"
 RULES = [
     "mean_min",
     "cvar",
-    "minimax_regret",
+    "mean_regret",
     "paired",
     "paired_minimax",
     "mixture_matched",
@@ -39,7 +39,7 @@ def _score(
         return float(values.mean() + 0.25 * values.min())
     if rule == "cvar":
         return float(values.mean() + 0.5 * cvar_lower(values, 0.5))
-    if rule == "minimax_regret":
+    if rule == "mean_regret":
         regret = all_values.max(axis=0) - values
         return float(-regret.mean())
     if rule == "max_regret":

@@ -20,7 +20,7 @@
     },
     {
       "block": "clean6",
-      "rule": "minimax_regret",
+      "rule": "mean_regret",
       "candidate": "pool_0",
       "test_mean": 11215.161762379235,
       "test_regret_oracle": 2471.0951928460095,
@@ -74,7 +74,7 @@
     },
     {
       "block": "highopp7",
-      "rule": "minimax_regret",
+      "rule": "mean_regret",
       "candidate": "pool_0",
       "test_mean": 11215.161762379235,
       "test_regret_oracle": 2471.0951928460095,

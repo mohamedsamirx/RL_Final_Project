@@ -584,7 +584,7 @@
           ]
         ]
       },
-      "minimax_regret": {
+      "mean_regret": {
         "candidate": "pool_0",
         "ladder": [
           [
@@ -715,7 +715,7 @@
       ],
       "test_mean": 13194.03761326838
     },
-    "minimax_regret": {
+    "mean_regret": {
       "candidate": "pool_2",
       "ladder": [
         [
