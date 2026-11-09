@@ -81,7 +81,10 @@ def main() -> None:
             updated_intervals=int(updated.sum()),
             update_fraction=float(updated.mean()),
             effective_updates=int(effective_rows.sum()),
-            effective_update_fraction=float(effective_rows.mean()),
+            effective_update_fraction=float(
+                effective_rows.sum() / max(1, update_rows.sum())
+            ),
+            effective_interval_fraction=float(effective_rows.mean()),
             mean_abs_update=float(delta_size[effective_rows].mean())
             if effective_rows.any()
             else 0.0,

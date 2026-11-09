@@ -63,6 +63,13 @@ EVENTS: dict[str, dict] = {
         role="train",
         label="Apr 2025",
     ),
+    "feb_2025_long": dict(
+        path="data/expanded/inventory_february_2025/market.csv",
+        start="2025-02-01",
+        steps=2592,
+        role="v26_shield",
+        label="Feb 2025 (9 days)",
+    ),
     "jun_2025": dict(
         path="data/expanded/inventory_june_2025/market.csv",
         start="2025-06-10",
@@ -97,6 +104,13 @@ EVENTS: dict[str, dict] = {
         steps=2016,
         role="test",
         label="Nov 2025",
+    ),
+    "nov_2025_stress": dict(
+        path="data/expanded/november_dfl_stress/market.csv",
+        start="2025-11-20",
+        steps=2016,
+        role="v26_test",
+        label="Nov 2025 stress",
     ),
     "dec_2025_calm": dict(
         path="data/expanded/december_confirmatory/market.csv",
@@ -209,6 +223,8 @@ EVENT_REGIME = {
     "jan_2025": "train",
     "feb_2025": "train",
     "apr_2025": "train",
+    "feb_2025_long": "stress",
+    "nov_2025_stress": "stress",
     "jun_2025": "validation",
     "jul_2025": "validation",
     "sep_2025": "validation",
@@ -233,6 +249,8 @@ EVENT_EXPOSURE = {
     "jan_2025": "V14/V19 critic training; V22/V24 train",
     "feb_2025": "V24 train",
     "apr_2025": "V19 critic training; V24 test; V25 train",
+    "feb_2025_long": "V26 severe shield validation (Feb 1-10)",
+    "nov_2025_stress": "V26 severe test window (Nov 20-27)",
     "jun_2025": "V19 stress holdout; V22 evaluation; V25 baseline validation",
     "jul_2025": "V19 benchmark; V22 evaluation; V25 baseline validation",
     "sep_2025": "unused pre-cutoff slice of the October fresh file; V25 shield validation",
@@ -402,16 +420,18 @@ def dc_pcis_update(
     max_delta: Optional[float] = None,
     active: Optional[Sequence[bool]] = None,
     value_mode: str = "risk_only",
+    scarcity_price: Optional[float] = None,
     spike_threshold: float = SPIKE_THRESHOLD,
 ) -> list[float]:
     """One projected dual-calibrated reserve update.
 
     ``reference`` is the LP reserve-row dual in the full method, or the
-    current-price market opportunity in the price-only ablation.  The update
-    increases protection when the risk-adjusted marginal value of protected
-    inventory exceeds the reference, and decreases it otherwise.  During a
-    high-price interval the update is one-sided: protection may be increased
-    or frozen, never relaxed.
+    causal previous-price market opportunity in the price-only ablation.  The
+    update increases protection when the risk-adjusted marginal value of
+    protected inventory exceeds the reference, and decreases it otherwise.
+    ``price`` is the causal price signal used for the one-sided scarcity
+    override; ``scarcity_price`` allows a trailing scarcity signal to be used
+    instead.  Neither may be the realized price of the interval being bid.
     """
     reserves = np.asarray(reserves, dtype=float)
     reference = np.asarray(reference, dtype=float)
@@ -432,7 +452,8 @@ def dc_pcis_update(
     delta = float(eta) * float(step_cap) * np.tanh(gap / max(float(scale), 1e-9))
     if active is not None:
         delta = np.where(np.asarray(active, dtype=bool), delta, 0.0)
-    if price >= float(spike_threshold):
+    scarcity = float(price if scarcity_price is None else scarcity_price)
+    if scarcity >= float(spike_threshold):
         delta = np.maximum(delta, 0.0)
     updated = reserves + delta
     if max_delta is not None:
@@ -518,7 +539,36 @@ def quantile_reserve(frame: pd.DataFrame, t: int, spec: dict) -> float:
     if len(history) == 0:
         return float(spec["r_low"])
     q = float(np.quantile(history, float(spec["q_level"])))
-    return float(spec["r_high"] if q >= float(spec["trigger"]) else spec["r_low"])
+    if spec.get("mode", "absolute") == "relative":
+        long_window = int(spec.get("long_window", 864))
+        long_history = frame.RRP.iloc[max(0, t - long_window) : t].to_numpy(
+            dtype=float
+        )
+        if len(long_history) == 0:
+            return float(spec["r_low"])
+        baseline_q = max(
+            float(np.quantile(long_history, float(spec["q_level"]))), 10.0
+        )
+        fire = q >= float(spec.get("ratio", 1.0)) * baseline_q
+    else:
+        fire = q >= float(spec["trigger"])
+    return float(spec["r_high"] if fire else spec["r_low"])
+
+
+def causal_price_signals(
+    frame: pd.DataFrame, t: int, scarcity_window: int = 12
+) -> tuple[float, float]:
+    """Return (previous price, trailing scarcity signal) strictly before t.
+
+    The realized price of interval ``t`` is not available when the bid for
+    ``t`` is submitted.  The price-only opportunity uses the previous published
+    price; the no-relaxation override uses the maximum of the trailing hour.
+    Both are causal and invariant to perturbations of ``RRP[t:]``.
+    """
+    previous = float(frame.RRP.iloc[max(0, t - 1)])
+    window = frame.RRP.iloc[max(0, t - scarcity_window) : t].to_numpy(dtype=float)
+    scarcity = float(np.max(window)) if len(window) else previous
+    return previous, scarcity
 
 
 def score(values) -> float:
@@ -576,9 +626,9 @@ def _dc_pcis_bid(
             levels = [float(row["reserve_mwh"]) for row in rows]
             critics = controller.get("_critics", [controller["_critic"]])
             means, stds = ensemble_marginals(critics, frame, t, levels)
-            price = float(frame.RRP.iloc[t])
+            price_prev, scarcity_signal = causal_price_signals(frame, t)
             if controller.get("dc_mode", "dual") == "price":
-                opportunity = 0.94868 * (price - 10.0)
+                opportunity = 0.94868 * (price_prev - 10.0)
                 reference = np.full(len(rows), opportunity, dtype=float)
             else:
                 reference = np.array(
@@ -613,7 +663,8 @@ def _dc_pcis_bid(
                 eta=float(controller.get("dc_eta", 0.5)),
                 step_cap=float(controller.get("dc_step_cap", 1.0)),
                 scale=float(controller.get("dc_scale", 50.0)),
-                price=price,
+                price=price_prev,
+                scarcity_price=scarcity_signal,
                 baseline=baseline_for_rows,
                 gamma=float(controller.get("dc_gamma", 0.0)),
                 max_delta=float(controller.get("dc_max_delta", 3.0)),

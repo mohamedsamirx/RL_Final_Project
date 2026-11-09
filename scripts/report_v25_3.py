@@ -413,6 +413,7 @@ def write_tables(events: pd.DataFrame, daily: pd.DataFrame, paired: pd.DataFrame
                     updated_fraction=item["update_fraction"],
                     effective_updates=item["effective_updates"],
                     effective_update_fraction=item["effective_update_fraction"],
+                    effective_interval_fraction=item["effective_interval_fraction"],
                     mean_abs_update=item["mean_abs_update"],
                     tighten_fraction=item["tighten_fraction"],
                     relax_fraction=item["relax_fraction"],

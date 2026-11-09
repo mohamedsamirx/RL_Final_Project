@@ -1,0 +1,50 @@
+{
+  "checkpoint": "reports/v26/checkpoints/expanded_seed_50.pt",
+  "tag": "expanded",
+  "seed": 50,
+  "epochs": 30,
+  "objective": "mse",
+  "quantile_tau": 0.05,
+  "spike_weight": 0.0,
+  "augment": false,
+  "train_panel": "v26_train_pre_feb_2025",
+  "rows": 44064,
+  "valid_rows": 42619,
+  "valid_ranges": [
+    [
+      288,
+      8638,
+      "2024-09"
+    ],
+    [
+      8928,
+      17566,
+      "2024-10"
+    ],
+    [
+      17856,
+      26206,
+      "2024-11"
+    ],
+    [
+      26496,
+      35134,
+      "2024-12"
+    ],
+    [
+      35424,
+      44062,
+      "2025-01"
+    ]
+  ],
+  "severe_5k_intervals": 89,
+  "severe_15k_intervals": 44,
+  "timestamp_min": "2024-09-01 00:05:00+10:00",
+  "timestamp_max": "2025-02-01 00:00:00+10:00",
+  "kkt_failures": 0,
+  "code_commit": "b542f7b631567a17f79736c0f478a48bc6c076e7",
+  "code_state": "V26 working tree",
+  "panel_quality_sha256": "72d3aa76b9ac256059b7c7f8364817a0e719655fe997bb3dd1654643a2eb9b48",
+  "panel_market_sha256": "f44219c5f92e3d3dadbb1b6df555040b300fd225c231ffd5f655d067a2f95f1d",
+  "note": "Strictly pre-February 2025 critic. September 2024 through January 2025 only; February/April/October 2025 never enter training."
+}
