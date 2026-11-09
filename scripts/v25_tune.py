@@ -200,6 +200,7 @@ def _select_ladder(
     scarcity: float,
     workers: int,
     validation_events: tuple[str, ...],
+    train_events: tuple[str, ...] = TRAIN_EVENTS,
 ) -> tuple[dict, pd.DataFrame, pd.DataFrame]:
     controllers = {
         candidate["candidate"]: _hand_controller(
@@ -207,7 +208,7 @@ def _select_ladder(
         )
         for candidate in pool
     }
-    train_scores = _candidate_scores(pool, controllers, TRAIN_EVENTS, workers)
+    train_scores = _candidate_scores(pool, controllers, train_events, workers)
     top_names = train_scores.head(N_TOP).candidate.tolist()
     top_pool = [candidate for candidate in pool if candidate["candidate"] in top_names]
     validation_scores = _candidate_scores(

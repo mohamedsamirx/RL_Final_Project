@@ -1,0 +1,28 @@
+{
+  "attempted_at_utc": "2026-11-08T23:39:44.660308+00:00",
+  "purpose": "Acquire genuinely fresh post-2026-11-07 NEM data for V25.3.",
+  "attempts": [
+    {
+      "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20261108.zip",
+      "status": 404
+    },
+    {
+      "url": "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20261108.zip",
+      "status": 404
+    },
+    {
+      "url": "https://www.nemweb.com.au/Reports/CURRENT/DispatchIS_Reports/PUBLIC_DISPATCHIS_20261108.zip",
+      "status": 404
+    },
+    {
+      "url": "https://www.nemweb.com.au/Reports/CURRENT/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20261108.zip",
+      "status": 404
+    },
+    {
+      "url": "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20261107.zip",
+      "status": 200
+    }
+  ],
+  "latest_available_archive": "2026-11-07",
+  "conclusion": "No genuinely fresh post-2026-11-07 window is available from the AEMO NEMWeb archive snapshot. V25.3 therefore remains a reused-period chronological evaluation; the November 2026 window is the latest available, not a blind post-freeze holdout."
+}

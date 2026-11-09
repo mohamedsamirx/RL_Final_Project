@@ -7,6 +7,8 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
+- **[New: V25.3 severe-validation shield, multi-seed critics and DC-PCIS](reports/v25_3/README.md)** · [DC-PCIS derivation](docs/v25_3_dc_pcis.md)
+  - Moves February 2025 — two intervals above 15,000 AUD/MWh, maximum 17,500 — into shield validation, excludes it from critic training and baseline tuning, and retrains ten critics (seeds 42–51) on real January/April 2025 data. The severe block moves the hand continuous ladder from V25.2's 2.73/2.61/2.22/0.51 MWh to **6/4/2/0 MWh**, and the frozen test turns the V25.2 null into **+1,567 AUD per event** over the tuned scalar (exact paired sign-flip p = 0.008; event bootstrap CI [591, 2,629]; 18-controller Holm p = 0.133). All five per-seed critics and the ten-critic ensemble still select the mild 2/2/1/0 ladder; their seed-mean test revenue is 11,305 ± 406 AUD, 1,637 below the hand ladder, with the loss concentrated in January 2026 and October 2026 stress. The dual-calibrated shield (DC-PCIS) prices the reserve row against the ensemble risk premium with a trust region and a no-relaxation spike override, but it is **operationally inert**: only 26 of 2,304 scheduled recalibrations move the ladder, and the full rule is −49 AUD per event versus the static shield (p = 0.047). The 24 h recalibration arm is a proved no-op. No genuinely fresh post-2026-11-07 NEM data is available (AEMO archive 404 for 2026-11-08/09); the test panel is reused.
 - **[New: V25 chronological validation and full-LP dual sensitivity](reports/v25_chronological/README.md)** · [dual derivation](docs/v25_full_lp_duals.md) · [theory page](website/theory.html)
   - Replaces V24's retrospective split with a strict pre-cutoff protocol: train Jan/Feb/Apr 2025, tune baselines on Jun/Jul 2025, select the shield on Sep/Oct 2025, then freeze everything and test every window from Nov 2025 onward. A fresh critic is trained only on real Jan/Feb/Apr 2025 data. The test panel is evaluated per event, per day and per interval, with paired day/event bootstrap intervals. **The strict test does not reproduce V24's dominance claim.** The clean V25 continuous/discrete ladders are slightly worse than the tuned scalar on event mean (paired event-bootstrap intervals include zero) and trade severe-stress revenue for calm-period revenue. The positive event-mean gains are confined to exposed prior baselines (V24 curve, audit ladder, grid4, prior critic + prior curve); none of the V25-clean controllers has an event-mean interval that excludes zero. V24 selected the prior curve on a validation set that included January 2026, a V25 test stress event; its advantage is consistent with validation leakage, not forward-time generalization. The fixed-threshold and quantile baselines are competitive but not dominant. The study also extracts reserve-row duals from the actual scenario LP, validates the HiGHS sign convention against finite differences (mean relative error \(8.3\times10^{-12}\)), and shows why the one-step illustrative shadow price is not the full-LP dual: the current-price one-step correlates only 0.09–0.11 with the actual dual, while the scenario-average diagnostic correlates 0.66–0.93; with a 5 MW battery and five-minute intervals, the shield is power-limited in 66–93% of intervals. The test windows are a reused-period chronological evaluation, not a project-level blind holdout; the exposure ledger is committed.
 - **[New: V21 conditional reserve guarantee and learning-versus-optimization attribution](reports/v21_attribution/README.md)** · [guarantee proof](docs/v21_reserve_guarantee.md) · [reserve-level sweep](reports/v21_reserve_sweep/README.md)
@@ -197,6 +199,17 @@ PYTHONPATH=src:scripts python scripts/v25_extend_scalar.py --workers 4
 PYTHONPATH=src:scripts python scripts/v25_test.py --workers 4
 PYTHONPATH=src:scripts python scripts/v25_dual_study.py
 PYTHONPATH=src:scripts python scripts/report_v25.py
+
+# V25.3: severe validation, ten critics, and DC-PCIS
+PYTHONPATH=src:scripts python scripts/v25_3_train_critic.py --seeds 42 43 44 45 46 47 48 49 50 51 --epochs 30
+PYTHONPATH=src:scripts python scripts/v25_3_tune.py --workers 4
+PYTHONPATH=src:scripts python scripts/v25_3_fix_ensemble.py --workers 4
+PYTHONPATH=src:scripts python scripts/v25_3_patch_seed_scores.py --workers 4
+PYTHONPATH=src:scripts python scripts/v25_3_dc_tune.py --workers 4
+PYTHONPATH=src:scripts python scripts/v25_3_test.py --workers 4
+PYTHONPATH=src:scripts python scripts/v25_3_dc_analysis.py
+PYTHONPATH=src:scripts python scripts/report_v25_3.py
+PYTHONPATH=src:scripts python scripts/v25_3_manifest.py
 PYTHONPATH=src:scripts python scripts/v21_train_selector_onestep.py
 PYTHONPATH=src:scripts python scripts/v20_eval_mlp.py --workers 3 \
   --checkpoint reports/v21_selector/selector_mlp_onestep.pt --prefix v21_mlp_onestep

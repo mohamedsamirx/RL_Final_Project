@@ -36,6 +36,7 @@ This writes the complete static site to `website/dist/`, including:
 - `reserve_data.json`
 - `assets/v21_dynamics/` figures
 - `assets/v25_chronological/` V25 dual and chronological figures
+- `assets/v25_3/` V25.3 DC-PCIS and severe-validation figures
 - `style.css`, `app.js`
 - `data/` replay JSON files
 - `downloads/` CSVs, poster and audit JSON
