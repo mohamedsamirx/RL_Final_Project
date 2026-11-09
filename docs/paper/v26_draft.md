@@ -26,28 +26,33 @@ three-event shield-validation block cannot certify the observed revenue
 advantage. The selection problem is deeper than the rule: all predeclared
 three-event rules select the mild ladder; paired minimax selects a near-duplicate
 6/2/2/2 that looks 288 AUD better on validation and then loses 40,261 AUD in
-January 2026. A two-point identification bound explains it: with validation
-separation \(\epsilon\) and test separation \(\Delta\), no validation-only rule
-can identify the better ladder. A causal pre-event classifier is no better
+January 2026. The validation data are consistent with both ladders, so no
+validation-only rule can certify the better one. This is an
+observational-equivalence statement, not a universal regret lower bound: the
+realized 40,261 AUD gap does not imply that every rule must regret 20,130 AUD. A causal pre-event classifier is no better
 (leave-one-event-out AUC 0.083, accuracy 0.50); always-protective captures 86%
 of the two-ladder oracle gain and perfect regime selection would add only 300
 AUD. A regime-diverse six-event block raises the rank correlation and selects
 6/4/2/0 (+1,432), but four of its six events overlap V26 validation. An
 independent block of 2024 events plus March/May 2025 and a 2024 calm week —
 none used in V26 tuning or shield selection — ranks the 14 ladders at
-\(\rho=0.565\) (\(p=0.035\)), and normalized mean+min selects 4/4/4/0, the
+\(\rho=0.565\) (naive \(p=0.035\); the event bootstrap is the relevant inference), and normalized mean+min selects 4/4/4/0, the
 best fixed ladder in the 14-ladder pool on the frozen test (13,194; +1,522).
 The bootstrap selects it in 43.6% of resamples and mild in 23.1%; calm support
 is the stabilizer. A predeclared 210-ladder grid selects a different near-tie,
 6/6/6/2 (12,942; +1,269), 0.010 above 4/4/4/0 on validation but 252 AUD below
-it on the test, so the exact ladder is not identified; the protection level is. A
-same-label 2024-01 long-moderate event is a null separator: no shield, mild, and
-4/4/4/0 all earn exactly 50,981 AUD, so the January-2026 separation is not a
-generic regime effect. The deployable conclusion is **protect by default, and if
+it on the test, so the exact ladder is not identified; the protection level is.
+Adding the 2024-02 and 2024-08 windows strengthens the block: ρ=0.824, bootstrap
+median 0.670, positive in 97.3%, and 4/4/4/0 selected in 53.7% of resamples. A
+decision-aware event-selection prototype does not beat random or chronological
+coverage designs, so the missing January-2026 event cannot be manufactured by
+reweighting the catalog. A same-label 2024-01 long-moderate event is a null
+separator: no shield, mild, and 4/4/4/0 all earn exactly 50,981 AUD, so the
+January-2026 separation is not a generic regime effect. The deployable conclusion is **protect by default, and if
 calm-supported regime-diverse validation is available, select the protective
 level with a scalar-normalized mean+min rule**. The contribution
 is a structural cap on what learning can buy under a certified shield, an
-identification lower bound for shield selection, and the finding that shield
+observational-equivalence argument (with a correct constructed-world minimax bound) for shield selection, and the finding that shield
 support, not shield depth or critic quality, is the binding problem.
 
 ## 1. Introduction
@@ -268,11 +273,13 @@ six-candidate shortlist; in the full 14-ladder pool it selects 6/2/2/2.
 The pairwise failure is stark: 6/4/2/0 and 6/2/2/2 have validation returns
 13,899/38,018/17,921 and 14,187/38,018/17,921 — a 288 AUD February difference
 and identical April/October — while their January 2026 returns are 44,046 and
-3,785, a 40,261 AUD gap. The rare-regime bound of
-`docs/v27_selection_identifiability.md` gives 7,857 AUD for \(n=3\),
-\(p=1/14\), \(B=c=20{,}000\), above the 1,432 effect. Adding more events of
-the same regime cannot help; the validation block lacks the support that
-separates the ladders.
+3,785, a 40,261 AUD gap. This is a diagnostic of non-certification, not a
+regret lower bound. Under the corrected rare-regime construction, the safe
+ladder is optimal only if \(pB>(1-p)c\); at \(B=c=20{,}000\), \(p=1/14\)
+the condition fails and the bound is zero. A bound above the 1,432 effect
+requires \(B\approx311{,}000\). The earlier 7,857 AUD claim is withdrawn.
+Adding more events of the same regime cannot help; the validation block lacks
+the support that separates the ladders.
 
 ### 5.6 The tail is not forecastable: protect, don't predict
 
@@ -341,7 +348,7 @@ the V26 shield validation (Feb/Apr/Oct 2025): 2024-01-21 (long moderate),
 2025-05-13 (long).
 
 On this block the scalar-normalized mean+min score ranks the 14 ladders at
-\(\rho=0.565\) (\(p=0.035\)); the raw score ranks them at \(\rho=0.336\)
+\(\rho=0.565\) (naive \(p=0.035\); the event bootstrap is the relevant inference); the raw score ranks them at \(\rho=0.336\)
 (\(p=0.240\)). The event bootstrap of the normalized rank correlation has
 median 0.398 (5th-95th -0.218 to 0.904) and is positive in 82.0% of resamples;
 the point estimate is positive but not tightly identified. Five of seven normalized rules — mean+min, CVaR, mean-regret,
@@ -377,7 +384,7 @@ correlation across the 14 shared pool ladders is \(\rho=0.679\)
 
 The top-10 grid ladders are near-duplicates on validation (scores within
 0.0239), but their test performance is **negatively ranked** by the validation
-score: Spearman **-0.904** (\(p=0.0003\)). The selected 6/6/6/2 is the
+score: Spearman **-0.904** (descriptive; the top-10 are selected near-ties). The selected 6/6/6/2 is the
 **worst** of the top-10 on the test (12,942), while 6/6/0/0 is the best
 (13,208; +1,535) and 4/4/4/0 is sixth (13,194). The test spread is 266
 AUD/event, about 2% of scalar revenue. This is a sharp negative result for
@@ -394,6 +401,25 @@ decision is protection versus under-protection; the exact ladder within the
 protective family is a near-tie. The December 2026 window is pre-registered
 with both 4/4/4/0 and 6/6/6/2.
 
+### 5.8.2 Normalization is a target-weighting choice
+
+The 4/4/4/0 selection depends on the event scale. On the independent block:
+
+| Normalization | Selected ladder | Test mean | Gain vs scalar |
+|---|---|---:|---:|
+| \(G/S\) | 4/4/4/0 | 13,194 | +1,522 |
+| \((G-S)/\max(S,1000)\) | 4/4/4/0 | 13,194 | +1,522 |
+| \((G-S)/\mathrm{median}(S)\) | 12/8/4/0 | 12,669 | +996 |
+| \(\log((G+1)/(|S|+1))\) | 12/8/4/0 | 12,669 | +996 |
+
+The ratio and gain-with-floor rules weight low-revenue events more heavily;
+the common median scale and log ratio weight the high-opportunity events more
+heavily. The first selects 4/4/4/0, the second over-protects to 12/8/4/0. Both
+are protective and both beat the scalar, but they are not the same policy.
+Normalization is not neutral preprocessing: it encodes the target event
+mixture. The exact ladder is identified only after the event weighting is
+predeclared; the protection level is the robust conclusion.
+
 ### 5.9 The long-moderate label is a null separator
 
 The V27 hypothesis was that the missing regime was a January-2026-like
@@ -407,6 +433,42 @@ reserves. The January-2026 separation
 label does not identify the mechanism; the separation is specific to the
 state/price path. Identification comes from the combination of a sustained
 high-opportunity event and a calm event, not from the long-moderate label.
+
+### 5.10 Ten-event block, behavioral equivalence and the DASS negative result
+
+Two clean windows, 2024-02-29 (clustered) and 2024-08-05 (long
+high-opportunity), extend the independent block to ten events. The
+scalar-normalized mean+min score now ranks the 14 pool ladders at
+\(\rho=0.824\) (naive \(p=0.00029\)); the event bootstrap median is
+**0.670**, 5th-95th **0.090-0.916**, positive in **97.3%** of resamples. The
+selected ladder remains 4/4/4/0 (13,194; +1,522), chosen in **53.7%** of
+bootstrap resamples and kept in **8/10** leave-one-out selections. The ten-event
+block is a stronger retrospective check, not a confirmatory test.
+
+The exact ladder is still not identified. Re-running the selection under four
+normalizations gives 4/4/4/0 for \(G/S\) and \((G-S)/\max(S,1000)\), but
+12/8/4/0 (+996) for \((G-S)/\mathrm{median}(S)\) and the log ratio.
+Normalization encodes the target event mixture: the per-event ratio weights the
+calm week heavily, while a common scale weights the high-opportunity events
+heavily. The protection level is robust; the exact split is not.
+
+A bid-vector equivalence test sharpens the point. On January 2026, 2024-05 and
+2024-11, all top-10 grid ladders produce distinct bids; on the calm week and
+2025-03 they collapse into four classes. 4/4/4/0 and 4/4/0/0 have identical
+test revenue (13,194.04) but distinct bids on all five events, so revenue
+equality is not behavioral equivalence. 6/6/6/2 and 6/6/0/0 are identical on
+the calm week and 2025-03, but differ on January 2026 by 3,722.52 AUD — the
+entire 265.9 AUD/event near-tie is a one-event phenomenon.
+
+Finally, a DASS prototype selects validation subsets to maximize the minimum
+pairwise separation. On the ten-event block it does **not** beat simple
+baselines: at size 6 the mean test is 12,694 for DASS versus 12,619 for random
+coverage-matched subsets; at size 8 it is 13,155 versus 13,153. Chronological
+coverage is 13,194 at both sizes. The max-min objective saturates, and the
+coverage constraint does most of the work. Decision-aware event selection
+cannot create the missing January-2026 state/price path. This is a negative
+result for DASS as a selector, but a useful diagnostic of why regime-diverse
+validation is necessary and still insufficient.
 
 ## 6. What the result does and does not say
 

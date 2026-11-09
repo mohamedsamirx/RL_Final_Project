@@ -43,7 +43,7 @@ def _urls(month: str, table: str) -> tuple[str, str]:
         name = f"PUBLIC_DVD_{table}_{stamp}010000.zip"
         kind = "consolidated_monthly_dvd"
     else:
-        name = f"PUBLIC_ARCHIVE#{table}#FILE01#{stamp}010000.zip"
+        name = f"PUBLIC_ARCHIVE%23{table}%23FILE01%23{stamp}010000.zip"
         kind = "consolidated_monthly_archive"
     return base + name, kind
 

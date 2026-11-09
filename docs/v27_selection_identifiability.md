@@ -1,11 +1,22 @@
-# V27: Why scarcity validation cannot identify the right shield
+# V27: Why scarcity validation cannot certify the right shield
 
-**Status:** theory note. This note proves a two-point identification lower bound
-for reserve-ladder selection. It explains the V27 empirical result: two ladders
-with a 288 AUD validation difference produce a 40,261 AUD January-2026
-difference, and every three-event rule selects the wrong one. The bound is a
-standard minimax lower bound; the project-specific content is the
-**validation-consistent ladder set** and the measured instance.
+**Status:** corrected theory note (V27.2). The earlier version contained two
+invalid lower-bound claims; both are withdrawn and replaced. The corrected
+content is:
+
+1. a definition of **observational equivalence** on a validation block;
+2. a correct **two-point minimax lower bound** over explicitly constructed
+   worlds, with a total-variation penalty;
+3. a correct **rare-regime bound**, including the sign-flip condition, and a
+   demonstration that it is vacuous for the V27 payoff scale;
+4. an exact **LP invariance certificate** for tightening a reserve;
+5. a **behavioral-equivalence** definition that separates harmless parameter
+   non-identification from economically meaningful non-identification.
+
+The empirical V27 instance remains: two ladders with a 288 AUD validation
+difference have a 40,261 AUD January-2026 difference. That is a diagnostic of
+**non-certification**, not a universal regret lower bound. A rule that happens
+to choose the better ladder has zero regret on that event.
 
 ## 1. Setup
 
@@ -20,7 +31,7 @@ For a tolerance \(\epsilon\ge0\), define the **validation-consistent set**
 \mathcal L_\epsilon
 =
 \left\{
-\ell\in\mathcal L:\ 
+\ell\in\mathcal L:\
 \|V(\ell)-V(\ell^\star)\|_\infty\le\epsilon
 \right\},
 \qquad
@@ -28,161 +39,290 @@ For a tolerance \(\epsilon\ge0\), define the **validation-consistent set**
 \]
 
 These are the ladders that cannot be separated from the validation winner by
-more than \(\epsilon\) on any validation event.
+more than \(\epsilon\) on any validation event. Membership in
+\(\mathcal L_\epsilon\) is a statement about the data, not about regret.
 
-## 2. Two-point lower bound
+## 2. What the 288/40,261 pair does and does not show
 
-**Proposition 1 (binary choice).** Fix a test event \(j\). Suppose two
-ladders \(\ell_1,\ell_2\in\mathcal L_\epsilon\) have test returns
-\(T_j(\ell_1),T_j(\ell_2)\) with
-\(\Delta=|T_j(\ell_1)-T_j(\ell_2)|\). Restrict the rule to choose one of
-these two ladders (or assume no third candidate dominates both on event \(j\)).
-Then any deterministic rule \(\hat\ell\in\{\ell_1,\ell_2\}\) has
+The V27 pair is:
+
+- \(\ell_A=6/4/2/0\): validation Feb/Apr/Oct
+  \(13{,}899/38{,}018/17{,}921\); test January 2026 \(44{,}046\).
+- \(\ell_B=6/2/2/2\): validation \(14{,}187/38{,}018/17{,}921\); test
+  January 2026 \(3{,}785\).
+
+The validation difference is 288 AUD on February and zero on April and
+October; the January test difference is 40,261 AUD. Therefore
+\(\ell_A,\ell_B\in\mathcal L_{288}\): the validation block does not certify
+which is better.
+
+This is **not** a lower bound on the regret of a particular rule. If a
+selector chooses \(\ell_A\), its January regret is zero. The correct statement
+is:
+
+> The validation data are consistent with both ladders. No rule that sees only
+> these validation returns can certify that it has chosen the better one. A
+> rule can be lucky; it cannot be certified.
+
+The earlier claim that a deterministic rule must incur regret at least
+\(\Delta=40{,}261\) (and a randomized rule at least \(\Delta/2\)) is false as
+written. It assumed two worlds with opposite optimal ladders were both
+consistent with the data, but did not construct them, and it applied a
+worst-case-over-worlds bound to a single realized pair. The 3,986 AUD regret of
+the paired-minimax rule is not bounded below by 20,130 AUD. That number is
+withdrawn.
+
+## 3. Correct two-point minimax bound
+
+The valid lower bound is over two **constructed distributions** \(P_0,P_1\),
+not over a realized pair.
+
+**Proposition 1 (two-point bound).** Let
+\(\mathcal L=\{\ell_0,\ell_1\}\). Suppose
 
 \[
-\boxed{
-\max_{b\in\{1,2\}}
-\left[
-T_j(\ell_b)-T_j(\hat\ell)
-\right]
-\ge
-\Delta .
-}
+G_0(\ell_0)-G_0(\ell_1)=\Delta_0>0,
+\qquad
+G_1(\ell_1)-G_1(\ell_0)=\Delta_1>0,
 \]
 
-A randomized rule has expected worst-case regret at least \(\Delta/2\).
-
-*Proof.* If the rule selects \(\ell_1\), the regret in the
-\(\ell_2\)-world is \(\Delta\); if it selects \(\ell_2\), the regret in
-the \(\ell_1\)-world is \(\Delta\). The validation data are consistent with
-both worlds up to \(\epsilon\), so neither can be excluded. A randomized
-rule mixing the two actions pays \(\Delta/2\) in each world. \(\square\)
-
-The restriction matters: with a richer candidate set, a third ladder could
-dominate both on event \(j\) and avoid the bound. In V27 the three-event rules
-selected \(\ell_1\) or \(\ell_2\), not a dominating third; the identification
-failure is therefore realized, not hypothetical. The lower bound is a
-two-point statement, not a global minimax theorem over the full candidate set.
-
-The bound is a standard two-point minimax argument (Savage; Le Cam). It is not
-a new general theorem. Its content here is the **object**: the
-validation-consistent set of price-contingent reserve ladders.
-
-**Corollary 1 (support condition).** To identify the better of
-\(\ell_1,\ell_2\) with worst-case regret at most \(\rho\), the validation block
-must contain an event on which their returns differ by more than
-\(\Delta-2\rho\). If no validation event exercises the state/price combination
-that separates the ladders, no selection rule can certify the choice.
-
-**Corollary 2 (more events of the same type do not help).** If all validation
-events are drawn from a regime that leaves \(V(\ell_1)-V(\ell_2)\) within
-\(\epsilon\), the lower bound is unchanged by adding more such events. The
-missing ingredient is **support**, not sample size.
-
-**Proposition 2 (rare-regime lower bound).** Let \(\mathcal L=\{\ell_s,\ell_r\}\).
-Let \(P_0\) have no rare regime and \(P_1\) a rare regime of probability
-\(p\). In the ordinary regime \(G(\ell_s)=0\), \(G(\ell_r)=c>0\); in the
-rare regime \(G(\ell_s)=0\), \(G(\ell_r)=-B<0\). For any selector
-\(\hat\ell\) based on \(n\) i.i.d. validation events,
+where \(G_h(\ell)=\mathbb E_{P_h}[G(\ell,\omega)]\). Let \(\hat\ell\) be any
+selector based on \(n\) validation events. Then
 
 \[
 \boxed{
 \max_{h\in\{0,1\}}
-\mathbb E_{P_h}[r(\hat\ell,\omega)]
+\mathbb E_{P_h}\!\left[r(\hat\ell,\omega)\right]
 \ge
-\frac{\min(B,c)}{2}\,(1-np)_+ .
+\frac{\Delta_0\Delta_1}{\Delta_0+\Delta_1}
+\left(1-\mathrm{TV}(P_0^n,P_1^n)\right)
+\ge
+\frac{\min(\Delta_0,\Delta_1)}{2}
+\left(1-\mathrm{TV}(P_0^n,P_1^n)\right),
 }
 \]
 
-*Proof sketch.* The probability that either sample contains a rare event is at
-most \(np\), so the total variation between \(P_0^n\) and \(P_1^n\) is at
-most \(np\). Le Cam's two-point inequality on losses truncated at
-\(\min(B,c)\) gives the bound. \(\square\)
+where \(r(\ell,\omega)=\max_{\ell'}G(\ell',\omega)-G(\ell,\omega)\).
 
-For \(B=c=20{,}000\), \(n=3\), \(p=1/14\), the bound is **7,857 AUD**,
-above the 1,432 AUD effect. This is the sharpest general statement: a rare
-regime that appears in the test but not in validation makes any selector's
-minimax regret large, regardless of the rule. The V26 January event has a
-20,728 AUD difference between the mild ladder and the scalar, so the condition
-is empirically plausible.
+*Proof.* Let \(q=P_0^n(\hat\ell=\ell_0)\). Under \(P_0\), the expected regret is
+\(\Delta_0(1-q)\). Under \(P_1\), the expected regret is at least
+\(\Delta_1 P_1^n(\hat\ell=\ell_0)\). By the definition of total variation,
+\(P_1^n(\hat\ell=\ell_0)\ge q-\mathrm{TV}(P_0^n,P_1^n)\). Therefore
 
-## 3. The V27 instance
+\[
+\max_h \mathbb E_{P_h}[r]
+\ge
+\max\{\Delta_0(1-q),\ \Delta_1(q-\mathrm{TV})\}.
+\]
 
-The candidate pool contains two protective ladders:
+Minimizing the right-hand side over \(q\) gives the first bound; the second
+follows from \(\Delta_0\Delta_1/(\Delta_0+\Delta_1)\ge
+\min(\Delta_0,\Delta_1)/2\). \(\square\)
 
-- \(\ell_A=6/4/2/0\) (continuous): validation Feb/Apr/Oct
-  \(13{,}899/38{,}018/17{,}921\); test Jan 2026 \(44{,}046\).
-- \(\ell_B=6/2/2/2\) (paired-minimax pick): validation
-  \(14{,}187/38{,}018/17{,}921\); test Jan 2026 \(3{,}785\).
+This is the standard Le Cam two-point argument. It is classical; the
+project-specific object is the pair of ladders and the validation design. The
+bound is only as strong as the constructed worlds: if no pair of worlds has
+opposite optimal actions and small total variation, the bound is weak or
+vacuous.
 
-The validation difference is \(288\) AUD on February and zero on April and
-October. The January test difference is \(40{,}261\) AUD. Under the binary
-choice, the deterministic lower bound is \(40{,}261\) AUD and the randomized
-lower bound is \(20{,}130.5\) AUD. Even the weaker randomized bound is far
-above the observed 3,986 AUD regret of the paired-minimax rule.
+## 4. Correct rare-regime bound
 
-Every three-event rule in V27 selected \(\ell_B\) or the mild ladder, not
-\(\ell_A\). The observed test regret of the paired-minimax rule is 3,986 AUD
-against the oracle; the lower bound says no rule could have guaranteed better
-than about 20k AUD on the January event from this validation block. The
-validation block does not identify the right protective ladder.
+The earlier rare-regime claim used \(B=c=20{,}000\), \(n=3\), \(p=1/14\) and
+reported 7,857 AUD. That claim is false because the risky ladder remains better
+under the rare-regime distribution: its expected value is
+\((1-p)c-pB=17{,}142.86>0\). A selector that always chooses it has zero
+expected regret in both worlds. The sign of the optimal action does not flip.
 
-### 3.1 The exact full-pool LP
+The corrected construction is:
+
+- ordinary event: \(G(\ell_s)=0\), \(G(\ell_r)=c>0\);
+- rare event: \(G(\ell_s)=0\), \(G(\ell_r)=-B<0\);
+- \(P_0\): ordinary always;
+- \(P_1\): ordinary with probability \(1-p\), rare with probability \(p\).
+
+Under \(P_0\), \(\ell_r\) is optimal and \(\Delta_0=c\). Under \(P_1\),
+
+\[
+G_1(\ell_r)-G_1(\ell_s)=(1-p)c-pB.
+\]
+
+The safe ladder is optimal only if
+
+\[
+\boxed{pB>(1-p)c}
+\qquad\Longleftrightarrow\qquad
+p>\frac{c}{c+B}.
+\]
+
+When this holds, \(\Delta_1=pB-(1-p)c\) and Proposition 1 gives
+
+\[
+\boxed{
+\max_h \mathbb E_{P_h}[r(\hat\ell)]
+\ge
+\frac{\min(c,\Delta_1)}{2}
+\left(1-\mathrm{TV}(P_0^n,P_1^n)\right),
+\qquad
+\mathrm{TV}(P_0^n,P_1^n)=1-(1-p)^n.
+}
+\]
+
+For \(c=B=20{,}000\), \(p=1/14\), the sign-flip condition fails
+(\(pB=1{,}429<13{,}571=(1-p)c\)), so the bound is **zero**. To make the bound
+exceed the V27 1,432 AUD effect with \(n=3,p=1/14\), one needs
+\(B\approx311{,}000\) AUD, about 15.5 times the 20,000 AUD payoff scale. At the
+V27 scale the rare-regime bound is therefore vacuous. The earlier 7,857 AUD
+number is withdrawn.
+
+This is the honest conclusion: a rare test regime does not by itself create a
+large minimax regret. The rare event must be large enough, relative to the
+ordinary payoff, to flip the optimal action, and the sample must be small
+enough that the flip is hard to detect. The V27 January-2026 event is a
+realized 40,261 AUD difference, but it is not a constructed rare-regime world
+with those properties.
+
+## 5. Exact LP invariance certificate
+
+The following result is standard optimization theory, but it is the useful
+object for shield equivalence.
+
+Let \(\mathcal F(R)\) be the feasible set of the bidding LP under reserve
+configuration \(R\). Suppose \(R'\) is a **tightening**:
+\(\mathcal F(R')\subseteq\mathcal F(R)\). Let \(x_R^*\) be an optimal solution
+under \(R\).
+
+**Proposition 2 (tightening certificate).** If
+\(x_R^*\in\mathcal F(R')\), then \(x_R^*\) is optimal under \(R'\) and the
+optimal value is unchanged:
+
+\[
+\min_{x\in\mathcal F(R')}c^\top x
+=
+\min_{x\in\mathcal F(R)}c^\top x
+=
+c^\top x_R^*.
+\]
+
+If the optimum is unique, the bid is unchanged.
+
+*Proof.* Since \(\mathcal F(R')\subseteq\mathcal F(R)\),
+
+\[
+c^\top x_R^*
+\ge
+\min_{x\in\mathcal F(R')}c^\top x
+\ge
+\min_{x\in\mathcal F(R)}c^\top x
+=
+c^\top x_R^*.
+\]
+
+Both inequalities are equalities. \(\square\)
+
+The certificate is one-sided: it certifies that **tightening** a reserve cannot
+change the immediate bid when the old optimum remains feasible. It does not
+certify that relaxing a reserve is harmless. For a closed-loop trajectory,
+apply the certificate recursively: if at every visited state the previous
+optimal action remains feasible under the tightened reserve, the trajectory and
+the bid sequence are unchanged. This yields a state-by-state sufficient
+condition for behavioral equivalence.
+
+## 6. Behavioral equivalence
+
+**Definition.** For a data set \(\mathcal D\) of events and states, write
+\(\ell_i\sim_{\mathcal D}\ell_j\) if the two ladders produce identical bid
+vectors at every state in \(\mathcal D\). This is stronger than equal revenue:
+different bids can occasionally earn the same revenue.
+
+If \(\ell_i\sim_{\mathcal D}\ell_j\), then on \(\mathcal D\) the selector
+cannot distinguish the two ladders, but the choice between them is also
+economically irrelevant. The exact reserve parameter is **not identified**;
+the **equivalence class** is. This distinction matters:
+
+- non-identification of a parameter inside an equivalence class is harmless;
+- non-identification of the class itself is the economically meaningful
+  failure.
+
+The V27 grid gives direct evidence of equivalence classes. On the frozen test
+panel:
+
+| Ladder | Test mean (AUD/event) |
+|---|---:|
+| 4/4/4/0 | 13,194.04 |
+| 4/4/2/0 | 13,194.04 |
+| 4/4/0/0 | 13,194.04 |
+| 6/6/0/0 | 13,207.77 |
+| 6/6/2/0 | 13,207.77 |
+| 6/6/4/0 | 13,207.77 |
+
+The equalities are consistent with behavioral equivalence, but equality of
+revenue is not proof; the bid vectors must be compared. The V28 experiment
+does that comparison.
+
+The top-10 grid near-tie is also concentrated in a single test event. The
+6/6/6/2 and 6/6/0/0 ladders differ on **January 2026 only** (3,722.52 AUD);
+on the other 13 test events they earn identical revenue. The 266 AUD/event
+"anti-ranking" is therefore a one-event phenomenon, not a broad ranking
+failure. This is the same January-2026 event that drives the three-event
+identification failure.
+
+## 7. The V27 instance
+
+The candidate pool contains the two protective ladders above. Under the
+validation block they are within 288 AUD; under the test panel their January
+values differ by 40,261 AUD. The exact LP of §8 shows that no reweighting of
+the three events makes 6/4/2/0 the winner; only the mild ladder and the
+near-duplicate 6/2/2/2 are feasible. That is a **candidate-pool geometry**
+failure on top of the event-support failure.
+
+The correct summary is:
+
+- the validation block does not certify the choice;
+- the realized difference is large, but a lucky rule can avoid it;
+- the event bootstrap, not the Spearman p-value, is the relevant uncertainty
+  statement.
+
+## 8. The exact full-pool LP
 
 A linear program minimizes the \(L_\infty\) reweighting from the uniform
 validation mixture subject to a candidate being the argmax of the exact
 mean+0.25·min score. Only two candidates are feasible: the mild 2/2/1/0
 (\(t=0\)) and the near-duplicate 6/2/2/2 (\(t=0.149\), weights
-0.483/0.184/0.333). All nine ladders that beat mild on the test — including the
-good 6/4/2/0, 4/4/4/0 and the 15k-floor ladders — are **infeasible**: no
+0.483/0.184/0.333). All nine ladders that beat mild on the test — including
+6/4/2/0, 4/4/4/0 and the 15k-floor ladders — are **infeasible**: no
 reweighting of the three validation events selects them. The nearest flippable
 alternative loses 1,515 AUD/event. The flip 0.149 is smaller than the n=3
-sampling standard error 0.272. This is a **candidate-pool geometry** failure on
-top of the event-support failure. The V26 Feb+Oct LOO selected 6/4/2/0 from a
-six-candidate shortlist; in the full 14-ladder pool it selects 6/2/2/2.
+sampling standard error 0.272.
 
-### 3.2 Mean+0.25·min is not coherent
+This LP is a finite-sample statement about the candidate geometry; it is not a
+regret lower bound. It says which candidates the validation score can select,
+not how much regret every rule must incur.
 
-For \(\rho(X)=\mathbb E X+0.25\inf X\), \(\rho(X+c)=\rho(X)+1.25c\),
-not \(\rho(X)+c\), so \(\rho\) is not translation invariant. It is
-superadditive: \(X=(0,10)\), \(Y=(10,0)\) give
-\(\rho(X)=\rho(Y)=5\) but \(\rho(X+Y)=12.5>10\). The minimum is an order
-statistic with breakdown point \(1/n\) and no asymptotic normality. The 0.25
-weight is arbitrary. The V26 flip is exactly the mean term beating the weighted
-minimum by 943 AUD. A coherent risk measure would use CVaR, but at \(n=3\)
-\(\mathrm{CVaR}_\alpha\) equals the maximum for \(\alpha\ge2/3\), so the
-CVaR rule collapses to a mean-max rule.
+## 9. Mean+0.25·min is not coherent
 
-### 3.3 The calm-support failure
+For \(\rho(X)=\mathbb E X+0.25\inf X\), \(\rho(X+c)=\rho(X)+1.25c\), not
+\(\rho(X)+c\), so \(\rho\) is not translation invariant. It is superadditive:
+\(X=(0,10)\), \(Y=(10,0)\) give \(\rho(X)=\rho(Y)=5\) but
+\(\rho(X+Y)=12.5>10\). The minimum is an order statistic with breakdown point
+\(1/n\) and no asymptotic normality. The 0.25 weight is arbitrary. A coherent
+risk measure would use CVaR, but at \(n=3\), \(\mathrm{CVaR}_\alpha\) equals the
+maximum for \(\alpha\ge2/3\), so the CVaR rule collapses to a mean-max rule.
 
-The validation block is all severe/moderate; the test panel is 43% calm. The
-protective ladder's worst test regret (6,829 AUD) is in a calm event. The
-density ratio at a calm event is undefined because validation has no calm
-support. No importance weighting can fix a zero-support stratum. The validation
-block must include calm events if the test mixture contains them.
+## 10. Calm support and the null separator
 
-### 3.4 Paired variance and power
+The V26 three-event block is all severe/moderate; the test panel is 43% calm.
+The protective ladder's worst test regret is in a calm event. The density ratio
+at a calm event is undefined because validation has no calm support. No
+importance weighting can fix a zero-support stratum.
 
-The continuous-vs-scalar test difference has standard deviation 1,747 and
-correlation 0.9963; the paired/unpaired variance ratio is 0.0080, a 125-fold
-reduction. This is why the paired contrast is powerful, but it does not fix
-bias from a missing regime. Required \(n\) for the 1,432 effect at
-\(\delta=0.05\): 18/27 for \(B_d=2{,}000\) with \(K=2/24\) and 154/242 for
-\(B_d=6{,}000\). A normal approximation gives \(n\approx24\); an
-empirical-Bernstein calculation gives \(n\approx200\). Three events is 8-25x
-short.
-
-## 4. What fixes it
-
-The bound shrinks only if a validation event separates the ladders:
-\(\Delta_{\text{val}}(\ell_A,\ell_B)>\epsilon\). The original V27 hypothesis
-was that the missing event is a long episode with many intervals above 5,000
-AUD/MWh but few above 15,000 — the January-2026 type. The 2024-01-21 window is
-exactly that shape: 105 minutes, 12 intervals above 5k, zero above 15k, max
-9,570. **It is a null separator.** No shield, mild 2/2/1/0, and 4/4/4/0 all
-earn exactly 50,980.56 AUD; only an extreme 12/12/12/12 ladder loses
-(48,176.65). The ladder is non-binding for the moderate reserves, so the event
-does not exercise the state/price combination that separates the candidates.
+The original V27 hypothesis was that the missing event is a long episode with
+many intervals above 5,000 AUD/MWh but few above 15,000 — the January-2026
+type. The 2024-01-21 window is exactly that shape: 105 minutes, 12 intervals
+above 5k, zero above 15k, max 9,570. **It is a null separator.** No shield,
+mild 2/2/1/0, and 4/4/4/0 all earn exactly 50,980.56 AUD; the heavier
+12/8/4/0 loses 104 AUD and the extreme 12/12/12/12 ladder loses 3,804 AUD.
+The ladder is non-binding for the moderate reserves, so the event does not
+exercise the state/price combination that separates the candidates.
 
 This falsifies the regime-label prescription. The condition for identification
 is not that the validation feature distribution matches the test; it is that
@@ -195,54 +335,70 @@ high-opportunity event and a calm event. On 2024-05-08 (255 minutes, 20
 intervals above 15k, pre-event 24 h mean 1,810 AUD/MWh), mild earns 0.197 of
 the scalar and 4/4/4/0 earns 0.362; under-protection is expensive. On the
 2024-06 calm week mild earns 3.785 of the scalar and 12/8/4/0 earns 2.321;
-over-protection is expensive. A block with both supports identifies 4/4/4/0 at
-\(\rho=0.565\) (\(p=0.035\)), the best fixed ladder on the frozen test. A
-block without calm over-protects to 12/8/4/0. Support is about the return
-function, not the feature label.
+over-protection is expensive. A block with both supports selects 4/4/4/0 on
+the 14-ladder pool. The event bootstrap of the rank correlation is positive in
+82.0% of resamples (median 0.398, 5th-95th -0.218 to 0.904); the point estimate
+is descriptive, not a significance claim.
 
-## 4.1 Relation to feature-shift bounds
+## 11. Rank-correlation inference
 
-An IPM or Wasserstein bound between validation and test **features** cannot
-certify identification when the return difference is zero on the validation
-support but nonzero on test events with the same features. The relevant
-quantity is the conditional return difference
-\(\mathbb E[G(\ell_A)-G(\ell_B)\mid\phi]\), which is not identified from
-validation returns alone. This is why a feature-matching or regime-weighted
-rule can fail even when the feature distributions match: it reweights events,
-but it cannot create a return difference that the events do not contain. The
-V27 exact LP is the finite-sample version of this statement.
+The usual Spearman p-value treats the 14 candidate ladders as independent
+pairs. They are not: they share the same events, bidding model and physical
+constraints, and several produce identical returns. The p-value is therefore
+optimistic. The appropriate uncertainty statement is the **event bootstrap**
+over validation events, which gives the distribution of the rank correlation
+and the selection frequency. The V27.1 numbers are:
 
-## 5. Relation to the selection bound
+- independent block, normalized rank correlation: point 0.565, bootstrap
+  median 0.398, 5th-95th -0.218 to 0.904, positive in 82.0% of resamples;
+- selection of 4/4/4/0: 43.6% of bootstrap resamples; mild 23.1%, 12/8/4/0
+  19.9%.
 
-The uniform-convergence bound in `reports/v26/v26_selection_bound.json` is an
-**upper** bound on the regret of the validation winner; at \(n=3\) it is
-vacuous (42,792 AUD for a 1,432 AUD effect). Proposition 1 is a **lower** bound
-on what any rule can guarantee. Together they bracket the problem:
+The correct language is “positive but not tightly identified,” not
+“statistically significant ranking.”
 
-- the upper bound says the validation winner's regret is at most something
-  huge;
-- the lower bound says it is at least half the validation-consistent test
-  separation.
+## 12. What fixes it
 
-The lower bound is the operative one in V27: the ladders are not separated by
-the validation support, so the choice is not identified.
+The bound shrinks only if the validation support separates the ladders. Adding
+events of the same regime reduces variance but does not create a difference
+that the events do not contain. The practical prescription is:
 
-## 6. Limits
+1. include **calm** and **sustained high-opportunity** events, not just short
+   spikes;
+2. compare **bid vectors**, not only revenues, to identify behavioral
+   equivalence classes;
+3. use a **positive, predeclared scale** for normalization (see below);
+4. report the event bootstrap, not the Spearman p-value;
+5. pre-register the protocol before the prospective window.
 
-- The bound is for a fixed test event and a two-point alternative. It is a
-  worst-case statement, not a claim about the realized V27 test panel.
-- It assumes the rule sees only validation returns. A rule that uses
-  pre-cutoff event features (regime matching) can shrink the effective set, but
-  only if the features predict the test separation.
-- It does not say the protective ladder is always better; it says the
-  validation block cannot tell which protective ladder is better when their
-  validation values coincide.
-- The bound is classical. The contribution is the shield-specific
-  validation-consistent set, the measured 288 vs 40,261 AUD instance, the
-  2024-01 null separator, and the calm-plus-high-opportunity support
-  prescription.
-- Same-label events can be null separators; feature matching does not imply
-  return separation.
+### 12.1 Normalization safeguards
+
+The current rule uses \(r_i(\ell)=G_i(\ell)/S_i\), where \(S_i\) is the scalar
+baseline revenue. All eight independent-block baselines are positive and
+nonzero, so the reported calculations are defined. But dividing by a negative
+or near-zero baseline can reverse the ranking. A safer family is
+
+\[
+r_i(\ell)=\frac{G_i(\ell)-S_i}{c_i},
+\qquad c_i>0,
+\]
+
+with \(c_i\) a predeclared robust scale, for example
+\(c_i=\max(S_i,\underline{S})\) or the median scalar revenue across events.
+The V28 experiment compares ratio, gain-with-floor, and gain-over-median
+normalizations.
+
+## 13. Limits
+
+- The two-point bound is over constructed worlds; it does not apply to a
+  realized pair. The 288/40,261 instance is a diagnostic, not a theorem.
+- The rare-regime bound is vacuous at the V27 payoff scale; it becomes
+  operative only with a much larger rare-event loss.
+- Behavioral equivalence is data-dependent. Identical bids on the observed
+  events do not prove global equivalence.
+- The LP certificate is one-sided (tightening only) and state-by-state.
+- The V27 test panel is reused; the December 2026 window is the only
+  prospective test.
 
 ## References
 
@@ -257,3 +413,7 @@ the validation support, so the choice is not identified.
    52(1):35–53, 2004.
 6. A. Shapiro. “Distributionally robust stochastic programming.” *SIAM
    Journal on Optimization* 27(4):2258–2275, 2017.
+7. R. T. Rockafellar and S. Uryasev. “Optimization of conditional
+   value-at-risk.” *Journal of Risk* 2(3):21–41, 2000.
+8. A. Ben-Tal, L. El Ghaoui and A. Nemirovski. *Robust Optimization*.
+   Princeton University Press, 2009.

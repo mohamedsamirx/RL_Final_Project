@@ -1,0 +1,275 @@
+{
+  "block": "indep8",
+  "normalizations": [
+    "ratio: G/S",
+    "gain_floor: (G-S)/max(S,1000)",
+    "gain_median: (G-S)/median(S)",
+    "log_ratio: log((G+1)/(|S|+1))"
+  ],
+  "table": [
+    {
+      "block": "indep8",
+      "normalization": "ratio",
+      "rule": "mean_min",
+      "candidate": "pool_2",
+      "test_mean": 13194.03761326838,
+      "test_regret_oracle": 492.2193419568609,
+      "test_gain_scalar": 1521.548471024613,
+      "rank_rho": 0.5648351648351648,
+      "rank_p": 0.03533018486755279
+    },
+    {
+      "block": "indep8",
+      "normalization": "ratio",
+      "rule": "cvar",
+      "candidate": "pool_2",
+      "test_mean": 13194.03761326838,
+      "test_regret_oracle": 492.2193419568609,
+      "test_gain_scalar": 1521.548471024613,
+      "rank_rho": 0.5648351648351648,
+      "rank_p": 0.03533018486755279
+    },
+    {
+      "block": "indep8",
+      "normalization": "ratio",
+      "rule": "mean_regret",
+      "candidate": "pool_2",
+      "test_mean": 13194.03761326838,
+      "test_regret_oracle": 492.2193419568609,
+      "test_gain_scalar": 1521.548471024613,
+      "rank_rho": 0.5648351648351648,
+      "rank_p": 0.03533018486755279
+    },
+    {
+      "block": "indep8",
+      "normalization": "ratio",
+      "rule": "max_regret",
+      "candidate": "pool_4",
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3986.0404459808487,
+      "test_gain_scalar": -1972.2726329993743,
+      "rank_rho": 0.5648351648351648,
+      "rank_p": 0.03533018486755279
+    },
+    {
+      "block": "indep8",
+      "normalization": "ratio",
+      "rule": "paired",
+      "candidate": "pool_2",
+      "test_mean": 13194.03761326838,
+      "test_regret_oracle": 492.2193419568609,
+      "test_gain_scalar": 1521.548471024613,
+      "rank_rho": 0.5648351648351648,
+      "rank_p": 0.03533018486755279
+    },
+    {
+      "block": "indep8",
+      "normalization": "ratio",
+      "rule": "paired_minimax",
+      "candidate": "pool_11",
+      "test_mean": 12668.96782360514,
+      "test_regret_oracle": 1017.2891316201033,
+      "test_gain_scalar": 996.4786813613708,
+      "rank_rho": 0.5648351648351648,
+      "rank_p": 0.03533018486755279
+    },
+    {
+      "block": "indep8",
+      "normalization": "gain_floor",
+      "rule": "mean_min",
+      "candidate": "pool_2",
+      "test_mean": 13194.03761326838,
+      "test_regret_oracle": 492.2193419568609,
+      "test_gain_scalar": 1521.548471024613,
+      "rank_rho": 0.5648351648351648,
+      "rank_p": 0.03533018486755279
+    },
+    {
+      "block": "indep8",
+      "normalization": "gain_floor",
+      "rule": "cvar",
+      "candidate": "pool_2",
+      "test_mean": 13194.03761326838,
+      "test_regret_oracle": 492.2193419568609,
+      "test_gain_scalar": 1521.548471024613,
+      "rank_rho": 0.5648351648351648,
+      "rank_p": 0.03533018486755279
+    },
+    {
+      "block": "indep8",
+      "normalization": "gain_floor",
+      "rule": "mean_regret",
+      "candidate": "pool_2",
+      "test_mean": 13194.03761326838,
+      "test_regret_oracle": 492.2193419568609,
+      "test_gain_scalar": 1521.548471024613,
+      "rank_rho": 0.5648351648351648,
+      "rank_p": 0.03533018486755279
+    },
+    {
+      "block": "indep8",
+      "normalization": "gain_floor",
+      "rule": "max_regret",
+      "candidate": "pool_4",
+      "test_mean": 9700.216509244392,
+      "test_regret_oracle": 3986.0404459808487,
+      "test_gain_scalar": -1972.2726329993743,
+      "rank_rho": 0.5648351648351648,
+      "rank_p": 0.03533018486755279
+    },
+    {
+      "block": "indep8",
+      "normalization": "gain_floor",
+      "rule": "paired",
+      "candidate": "pool_2",
+      "test_mean": 13194.03761326838,
+      "test_regret_oracle": 492.2193419568609,
+      "test_gain_scalar": 1521.548471024613,
+      "rank_rho": 0.5648351648351648,
+      "rank_p": 0.03533018486755279
+    },
+    {
+      "block": "indep8",
+      "normalization": "gain_floor",
+      "rule": "paired_minimax",
+      "candidate": "pool_11",
+      "test_mean": 12668.96782360514,
+      "test_regret_oracle": 1017.2891316201033,
+      "test_gain_scalar": 996.4786813613708,
+      "rank_rho": 0.5648351648351648,
+      "rank_p": 0.03533018486755279
+    },
+    {
+      "block": "indep8",
+      "normalization": "gain_median",
+      "rule": "mean_min",
+      "candidate": "pool_11",
+      "test_mean": 12668.96782360514,
+      "test_regret_oracle": 1017.2891316201033,
+      "test_gain_scalar": 996.4786813613708,
+      "rank_rho": 0.16483516483516483,
+      "rank_p": 0.5733464050131383
+    },
+    {
+      "block": "indep8",
+      "normalization": "gain_median",
+      "rule": "cvar",
+      "candidate": "pool_11",
+      "test_mean": 12668.96782360514,
+      "test_regret_oracle": 1017.2891316201033,
+      "test_gain_scalar": 996.4786813613708,
+      "rank_rho": 0.16483516483516483,
+      "rank_p": 0.5733464050131383
+    },
+    {
+      "block": "indep8",
+      "normalization": "gain_median",
+      "rule": "mean_regret",
+      "candidate": "pool_11",
+      "test_mean": 12668.96782360514,
+      "test_regret_oracle": 1017.2891316201033,
+      "test_gain_scalar": 996.4786813613708,
+      "rank_rho": 0.16483516483516483,
+      "rank_p": 0.5733464050131383
+    },
+    {
+      "block": "indep8",
+      "normalization": "gain_median",
+      "rule": "max_regret",
+      "candidate": "pool_11",
+      "test_mean": 12668.96782360514,
+      "test_regret_oracle": 1017.2891316201033,
+      "test_gain_scalar": 996.4786813613708,
+      "rank_rho": 0.16483516483516483,
+      "rank_p": 0.5733464050131383
+    },
+    {
+      "block": "indep8",
+      "normalization": "gain_median",
+      "rule": "paired",
+      "candidate": "pool_11",
+      "test_mean": 12668.96782360514,
+      "test_regret_oracle": 1017.2891316201033,
+      "test_gain_scalar": 996.4786813613708,
+      "rank_rho": 0.16483516483516483,
+      "rank_p": 0.5733464050131383
+    },
+    {
+      "block": "indep8",
+      "normalization": "gain_median",
+      "rule": "paired_minimax",
+      "candidate": "pool_11",
+      "test_mean": 12668.96782360514,
+      "test_regret_oracle": 1017.2891316201033,
+      "test_gain_scalar": 996.4786813613708,
+      "rank_rho": 0.16483516483516483,
+      "rank_p": 0.5733464050131383
+    },
+    {
+      "block": "indep8",
+      "normalization": "log_ratio",
+      "rule": "mean_min",
+      "candidate": "pool_11",
+      "test_mean": 12668.96782360514,
+      "test_regret_oracle": 1017.2891316201033,
+      "test_gain_scalar": 996.4786813613708,
+      "rank_rho": 0.4461538461538462,
+      "rank_p": 0.10980712780122508
+    },
+    {
+      "block": "indep8",
+      "normalization": "log_ratio",
+      "rule": "cvar",
+      "candidate": "pool_11",
+      "test_mean": 12668.96782360514,
+      "test_regret_oracle": 1017.2891316201033,
+      "test_gain_scalar": 996.4786813613708,
+      "rank_rho": 0.4461538461538462,
+      "rank_p": 0.10980712780122508
+    },
+    {
+      "block": "indep8",
+      "normalization": "log_ratio",
+      "rule": "mean_regret",
+      "candidate": "pool_9",
+      "test_mean": 13049.47018801297,
+      "test_regret_oracle": 636.786767212272,
+      "test_gain_scalar": 1376.981045769202,
+      "rank_rho": 0.4461538461538462,
+      "rank_p": 0.10980712780122508
+    },
+    {
+      "block": "indep8",
+      "normalization": "log_ratio",
+      "rule": "max_regret",
+      "candidate": "pool_10",
+      "test_mean": 12947.553029927136,
+      "test_regret_oracle": 738.7039252981052,
+      "test_gain_scalar": 1275.0638876833689,
+      "rank_rho": 0.4461538461538462,
+      "rank_p": 0.10980712780122508
+    },
+    {
+      "block": "indep8",
+      "normalization": "log_ratio",
+      "rule": "paired",
+      "candidate": "pool_11",
+      "test_mean": 12668.96782360514,
+      "test_regret_oracle": 1017.2891316201033,
+      "test_gain_scalar": 996.4786813613708,
+      "rank_rho": 0.4461538461538462,
+      "rank_p": 0.10980712780122508
+    },
+    {
+      "block": "indep8",
+      "normalization": "log_ratio",
+      "rule": "paired_minimax",
+      "candidate": "pool_11",
+      "test_mean": 12668.96782360514,
+      "test_regret_oracle": 1017.2891316201033,
+      "test_gain_scalar": 996.4786813613708,
+      "rank_rho": 0.4461538461538462,
+      "rank_p": 0.10980712780122508
+    }
+  ]
+}

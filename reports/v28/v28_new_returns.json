@@ -1,0 +1,9 @@
+{
+  "events": [
+    "v27_val_2024_02_cluster",
+    "v27_val_2024_08_highopp"
+  ],
+  "n_candidates": 14,
+  "n_runs": 28,
+  "total_infeasible": 0
+}

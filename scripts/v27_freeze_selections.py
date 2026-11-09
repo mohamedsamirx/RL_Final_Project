@@ -96,6 +96,13 @@ def main() -> None:
                 ladder=selected["ladder"],
             )
         )
+        selections["secondary"].append(
+            dict(
+                name="ten_event_gain_median",
+                candidate="pool_11",
+                ladder=pool["pool_11"],
+            )
+        )
         selections["grid210"] = dict(
             candidate=selected["candidate"],
             ladder=selected["ladder"],

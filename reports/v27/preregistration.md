@@ -72,8 +72,7 @@ selects 6/4/2/0; the independent 2024 block selects 4/4/4/0. The December 2026
 window is the first window that can discriminate among them. The primary
 protocol is the independent-block normalized mean+min because its events
 predate both the V26 hand-value tuning and the V26 shield validation, and
-because its test ranking is the strongest of the three (Spearman rho = 0.565,
-p = 0.035). **The choice of primary among the three protocols uses the reused
+because its test ranking is the strongest of the three (Spearman rho = 0.565; naive p = 0.035; event bootstrap positive in 82%). **The choice of primary among the three protocols uses the reused
 test panel.** The December window therefore tests the frozen protocol; it does
 not validate the choice of primary. The 210-ladder grid is the candidate-pool
 robustness check.
@@ -97,6 +96,26 @@ The selected ladder is \(\arg\max_\ell \mathrm{SN\text{-}MM}(\ell)\):
 2025-03-15 (clustered), and 2025-05-13 (long). The event list and the 14-ladder
 pool are frozen in `v27_frozen_selections.json`. The scalar is the tuned R=16
 hand-value controller with base 110 and scarcity 40.
+
+## V28 addendum: ten-event block and normalization secondaries
+
+Frozen on the same date, before the December 2026 window exists. The primary
+protocol remains the eight-event 4/4/4/0 rule. The addendum adds two secondary
+protocols:
+
+| Protocol | Validation block | Normalization | Selected ladder | Frozen test mean |
+|---|---|---|---|---:|
+| ten-event ratio | 2024-01, 02, 05, 06, 08, 09, 11, 12; 2025-03, 05 | G/S | 4/4/4/0 | 13,194 |
+| ten-event gain-median | same | (G-S)/median(S) | 12/8/4/0 | 12,669 |
+
+The ten-event block raises the rank correlation to 0.824 and the bootstrap
+selection frequency of 4/4/4/0 to 53.7% (8/10 leave-one-out). The gain-median
+normalization selects 12/8/4/0 (+996). Both are protective; they are distinct
+policies. The DASS event-selection prototype did not beat random/chronological
+coverage designs, so it is not a frozen controller.
+
+These are secondaries, not a revision of the primary. The December window can
+discriminate between 4/4/4/0 and 12/8/4/0.
 
 ## Primary endpoint
 

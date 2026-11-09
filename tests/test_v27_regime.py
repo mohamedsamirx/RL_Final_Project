@@ -20,7 +20,7 @@ def test_catalog_and_windows():
     assert len(catalog) == 148
     assert (catalog.n_15k > 0).sum() == 56
     windows = sorted((ROOT / "data/expanded/v27_events").glob("v27_val_*"))
-    assert len(windows) == 12
+    assert len(windows) == 14
     for path in windows:
         market = pd.read_csv(path / "market.csv")
         assert len(market) == 2304

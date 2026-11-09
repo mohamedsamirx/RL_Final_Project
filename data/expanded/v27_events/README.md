@@ -269,3 +269,18 @@ Both are 2,304 rows (288 warm-up + 2,016 evaluation), complete SCADA, zero
 infeasible intervals. Their `market.csv` files are gitignored; `manifest.json`
 and `quality.json` are tracked. The independent selection block is:
 2024-01, 2024-05, 2024-06, 2024-09, 2024-11, 2024-12, 2025-03 and 2025-05.
+
+### 10.1 V28 additions (2024-02 and 2024-08)
+
+Two further clean windows were added for the ten-event V28 block:
+
+- `v27_val_2024_02_cluster` — 2024-02-29 16:20-18:00 cluster (100 min,
+  12 intervals >=5k, 4 >=15k, max 16,600). Built from the 2024-02 DVD
+  archives; evaluation starts 2024-02-23 so the event is inside the week.
+- `v27_val_2024_08_highopp` — 2024-08-05 17:10-19:10 long high-opportunity
+  event (120 min, 15 intervals >=5k, 7 >=15k, max 17,500, pre-event 24 h mean
+  1,255). Built from the 2024-08 ARCHIVE archives (the `#` separators are
+  percent-encoded as `%23`).
+
+Both are 2,304 rows and complete. They are used only in the V28 ten-event
+robustness block; the eight-event V27 primary remains unchanged.

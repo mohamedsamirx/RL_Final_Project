@@ -2063,6 +2063,25 @@ clean-six, and independent-block protocols disagree (mild 2/2/1/0, 6/4/2/0, and
 reported in `reports/v27/README.md`; the identifiability theory is in
 `docs/v27_selection_identifiability.md`.
 
+**V28 correction and extension.** The V27 note's deterministic two-ladder and
+rare-regime lower bounds were invalid and are withdrawn. The realized
+288/40,261 AUD pair is an observational-equivalence diagnostic, not a universal
+regret bound; the rare-regime bound requires \(pB>(1-p)c\) and is vacuous at
+\(B=c=20{,}000\), \(p=1/14\). A valid two-point minimax bound over
+constructed worlds replaces it, and the exact LP tightening certificate is
+retained. Adding 2024-02 and 2024-08 extends the independent block to ten
+events: \(\rho=0.824\), event-bootstrap median 0.670 (97.3% positive), and
+4/4/4/0 selected in 53.7% of resamples with 8/10 leave-one-out support. The
+exact ladder remains unidentified: per-event ratio normalization selects
+4/4/4/0, while a common median scale selects 12/8/4/0 (+996); bid-vector
+comparison shows the top-10 ladders are distinct on the stress events but
+collapse into four classes on the calm week and 2025-03. A decision-aware
+event-selection prototype does not beat random or chronological coverage
+designs (12,694 vs 12,619 at size 6; 13,155 vs 13,153 at size 8), so the
+missing January-2026 event cannot be manufactured by reweighting the catalog.
+The robust conclusion is the protection level, not the exact ladder. V28 is
+reported in `reports/v28/README.md`.
+
 6. **Zero Physical Infeasibilities Across 36,288 Out-of-Sample Intervals**:
    Across all six out-of-sample regimes and all three seeds (36,288 simulated intervals), `DABNetV2` generated **zero hard simulator infeasibilities** and zero cross-direction convexity clearing violations.
 
