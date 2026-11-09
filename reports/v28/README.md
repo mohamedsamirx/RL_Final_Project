@@ -224,3 +224,37 @@ regime labels yet fail to rank the policies.
 - `reports/v28/v28_dass_summary.csv` — DASS vs baselines.
 - `scripts/v28_*.py` — builders and experiments.
 - `docs/v27_selection_identifiability.md` — corrected theory note.
+
+## 8. V29 plan
+
+The V28 result is deliberately scoped to one 20 MWh / 5 MW NSW1 asset. The
+following are the next experiments, in priority order.
+
+1. **Full 210-ladder behavioral-equivalence matrix.** The V28 equivalence test
+   uses the top-10 grid ladders. Run all 210 on the ten validation events and
+   the ten stress test events with bid-vector recording, and count the distinct
+   behavioral classes. The hypothesis is that the 210 parameter vectors collapse
+   to far fewer classes; if so, the effective policy space is smaller than the
+   parameter space and exact-parameter selection is the wrong object.
+2. **Battery durations 10, 20 and 40 MWh.** Scale the hand value and the ladder
+   reserves with capacity, and test whether the protection-learning
+   substitution and the 4/4/4/0 selection survive. This is the main external
+   validity check for the single-asset result.
+3. **Second NEM region (QLD1 or SA1).** Rebuild the event catalog and run the
+   same ten-event protocol. The NSW1 catalog is not evidence of regional
+   generality.
+4. **Decision-aware selection beyond max-min.** The V28 DASS objective
+   saturates. Test sign-consistency and rank-stability objectives, and compare
+   them against the coverage-matched random baseline. Pre-register the objective
+   before looking at test outcomes.
+5. **Automated reproduction.** Add a CI workflow that runs the data-free tests
+   and verifies the provenance manifest; document which tests require the
+   gitignored market windows.
+6. **December 2026 prospective run.** Execute `scripts/v27_future_window.py`
+   when AEMO publishes 2026-12-01..07. The frozen controllers include
+   4/4/4/0, 6/4/2/0, 2/2/1/0, 6/2/2/2, 6/6/6/2 and 12/8/4/0.
+
+The V29 success criterion is not a better ladder on the reused panel. It is a
+pre-registered, multi-asset or multi-region result showing whether the
+protection class is identifiable and whether the exact ladder remains a
+near-tie.
