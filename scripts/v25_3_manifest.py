@@ -55,13 +55,24 @@ def git(args: list[str]) -> str:
         return "unknown"
 
 
+MANIFEST_RELATIVE = "reports/v25_3/v25_3_manifest.json"
+
+
 def visible_dirty_tree() -> str:
     lines = [
         line
         for line in git(["status", "--short"]).splitlines()
-        if "GPT_Notes/" not in line
+        if "GPT_Notes/" not in line and MANIFEST_RELATIVE not in line
     ]
     return "\n".join(lines)
+
+
+def working_tree_diff_hash() -> str:
+    diff = subprocess.check_output(
+        ["git", "diff", "HEAD", "--", ".", f":(exclude){MANIFEST_RELATIVE}"],
+        cwd=ROOT,
+    )
+    return hashlib.sha256(diff).hexdigest()
 
 
 def main() -> None:
@@ -94,9 +105,7 @@ def main() -> None:
         artifacts=entries,
         code_commit=git(["rev-parse", "HEAD"]),
         dirty_tree=visible_dirty_tree(),
-        working_tree_diff_sha256=hashlib.sha256(
-            subprocess.check_output(["git", "diff", "HEAD"], cwd=ROOT)
-        ).hexdigest(),
+        working_tree_diff_sha256=working_tree_diff_hash(),
         python=sys.version,
         platform=platform.platform(),
         packages=dict(
