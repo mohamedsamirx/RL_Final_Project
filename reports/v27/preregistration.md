@@ -14,8 +14,9 @@ file is committed.
 
 ## Frozen objects
 
-- Candidate pool: the 17 ladders in `reports/v27/v27_candidate_returns.json`
-  (top-8 discrete + top-8 continuous + consensus from the V26 hand pool).
+- Candidate pool: the 14 unique ladders in `reports/v27/v27_candidate_returns.json`
+  (top-8 discrete + top-8 continuous + consensus from the V26 hand pool,
+  deduplicated).
 - Hand value: base 110, scarcity 40; scalar reserve 16 MWh.
 - Learned ensemble: ten `expanded_seed_*` critics, ladder 2/2/1/0.
 - DC static/full/price: the V26 causal configurations.
@@ -38,6 +39,64 @@ Frozen selections on the V26 three-event block:
 The V26 hand 6/4/2/0 is included as a reference controller even though no
 three-event rule selects it; the prospective window is a test of both the
 rules and the identification argument, not a rescue of the V26 result.
+
+Frozen selections on the scalar-normalized independent 2024 block (2024-01,
+2024-05, 2024-06 calm, 2024-09, 2024-11, 2024-12, 2025-03, 2025-05):
+
+| Rule | Candidate | Ladder | Frozen test mean |
+|---|---|---|---:|
+| mean+min (primary) | pool_2 | 4/4/4/0 | 13,194 |
+| CVaR | pool_2 | 4/4/4/0 | 13,194 |
+| mean-regret | pool_2 | 4/4/4/0 | 13,194 |
+| paired mean | pool_2 | 4/4/4/0 | 13,194 |
+| mixture-matched | pool_2 | 4/4/4/0 | 13,194 |
+| max-regret | pool_4 | 6/2/2/2 | 9,700 |
+| paired minimax | pool_11 | 12/8/4/0 | 12,669 |
+
+The 210-ladder monotone grid (independent of the V26 search) selects
+**6/6/6/2** at validation score 1.7423, only 0.0102 above 4/4/4/0; its frozen
+test mean is 12,942 (+1,269 vs the scalar), 252 below 4/4/4/0. The exact
+ladder is a near-tie; the grid is a robustness check, not a replacement for the
+primary.
+
+Frozen selections on the (not independent) clean-six block:
+
+| Rule | Candidate | Ladder | Frozen test mean |
+|---|---|---|---:|
+| normalized paired minimax | pool_3 | 6/4/2/0 | 13,105 |
+| raw mean+min | pool_0 | 2/2/1/0 | 11,215 |
+
+The protocols **disagree**. The three-event block selects the mild 2/2/1/0
+(mean+min) or the near-duplicate 6/2/2/2 (paired minimax); the clean-six block
+selects 6/4/2/0; the independent 2024 block selects 4/4/4/0. The December 2026
+window is the first window that can discriminate among them. The primary
+protocol is the independent-block normalized mean+min because its events
+predate both the V26 hand-value tuning and the V26 shield validation, and
+because its test ranking is the strongest of the three (Spearman rho = 0.565,
+p = 0.035). **The choice of primary among the three protocols uses the reused
+test panel.** The December window therefore tests the frozen protocol; it does
+not validate the choice of primary. The 210-ladder grid is the candidate-pool
+robustness check.
+
+## Frozen primary protocol
+
+For validation event \(i=1,\dots,8\) and candidate ladder \(\ell\), let
+\(G(\ell,i)\) be the incremental battery revenue and \(S_i\) the tuned
+scalar's revenue on the same event. Define the normalized return
+\(r(\ell,i)=G(\ell,i)/S_i\) and the score
+
+\[
+\mathrm{SN\text{-}MM}(\ell)=\frac{1}{8}\sum_{i=1}^{8} r(\ell,i)
++0.25\min_{i=1,\dots,8} r(\ell,i).
+\]
+
+The selected ladder is \(\arg\max_\ell \mathrm{SN\text{-}MM}(\ell)\):
+**4/4/4/0** at thresholds 350/1500/5000/15000 AUD/MWh. The eight events are
+2024-01-21 (long moderate), 2024-05-08 (long high-opportunity), 2024-06-03..10
+(calm), 2024-09-29 (single 15k), 2024-11-27 (long), 2024-12-06 (short cluster),
+2025-03-15 (clustered), and 2025-05-13 (long). The event list and the 14-ladder
+pool are frozen in `v27_frozen_selections.json`. The scalar is the tuned R=16
+hand-value controller with base 110 and scarcity 40.
 
 ## Primary endpoint
 
@@ -63,7 +122,9 @@ full uncertainty, not as a confirmatory p-value.
 4. Relative quantile q95/9/1.1.
 5. Learned ensemble (expanded, 2/2/1/0).
 6. DC static, DC full, DC dual-only, DC price-only.
-7. The six selection-rule ladders.
+7. The six three-event selection-rule ladders.
+8. The independent-block primary protocol (4/4/4/0), the clean-six secondary
+   protocol (6/4/2/0), and the 210-grid robustness protocol (6/6/6/2).
 
 ## Acquisition
 

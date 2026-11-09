@@ -7,7 +7,11 @@ paired-minimax, and regime-weighted selection on the same 14-ladder candidate
 pool.
 
 **Status.** Frozen V26 panel and candidate pool; 14 unique ladders, 238
-candidate-event runs, zero infeasible intervals. The V27 prospective window
+candidate-event runs, zero infeasible intervals. The three-event block has no
+rank information. The independent 2024 block (eight events, including a calm
+week) ranks the ladders at rho=0.565 (p=0.035) and normalized mean+min selects
+4/4/4/0, the best fixed ladder (+1,522 AUD/event). A same-label 2024-01
+long-moderate event is a null separator. The V27 prospective window
 (2026-12-01..12-07) is pre-registered but not yet published.
 
 ## 1. Candidate pool and validation
@@ -137,8 +141,10 @@ as a calm control. They cover short clusters (Feb/Apr), a 1.5 h cluster (Mar),
 long episodes (May/Jun), a single 20,300 spike (Oct), and calm (Sep). June is a
 high-opportunity-cost long episode but is also in the V26 hand-value baseline;
 the clean-six block excludes it. The full 10-window block (adding 2024-05,
-2024-09, 2024-11, 2024-12) is clean only with a critic trained before
-2024-05-08, which is a V28 experiment.
+2024-09, 2024-11, 2024-12) is clean for **shield selection** because the
+candidate ladders are evaluated with the frozen hand value; the critic-training
+chronology caveat applies to learned critics, not to this hand-value selection
+experiment. The V28 experiment would retrain critics before 2024-05-08.
 
 All windows are 2,304 rows (288 warm-up + 2,016 evaluation), complete SCADA,
 zero infeasible intervals. Paths are under `data/expanded/v27_events/`.
@@ -146,10 +152,16 @@ zero infeasible intervals. Paths are under `data/expanded/v27_events/`.
 ## 6. Regime diversity and scale normalization restore identification
 
 Adding the V27 event catalog changes the result. The validation block is now
-**Feb, Mar, Apr, May, Oct 2025 plus September calm** (six events, all after the
-V26 critic train; none in the hand-value baseline). The rank correlation between
-validation score and test mean rises from **ρ=0.147 (p=0.615)** on the three V26
-events to **ρ=0.433 (p=0.122)** on the six-event block. The exact LP now makes
+**Feb, Mar, Apr, May, Oct 2025 plus September calm** (six events). **This block
+is not independent of V26.** The February, April, and October windows contain
+the same catalog episodes as the V26 shield-validation windows (the V27 windows
+are shifted by one day), and September is the exact `sep_2025` window used in
+V26 validation. Only March and May 2025 are new. The block is therefore a
+retrospective consistency check: it tests whether adding long and calm support
+makes the V26 hand ladder feasible, not whether the protocol would have selected
+it blind. The rank correlation between validation score and test mean rises
+from **ρ=0.147 (p=0.615)** on the three V26 events to **ρ=0.433 (p=0.122)** on
+the six-event block. The exact LP now makes
 the good 6/4/2/0 ladder feasible at an \(L_\infty\) reweighting of only
 **0.073**; on the three-event block it was infeasible.
 
@@ -178,9 +190,123 @@ The deployable recipe is therefore:
 4. keep the band-conditional guarantee at the selected ladder.
 
 This is a positive protocol result, not a new general theorem. The six-event
-block was chosen after V26 and the test panel is reused; the 2024-01
-long-moderate event (the closest analogue to January 2026) is still missing and
-is the next support gap.
+block was chosen after V26 and the test panel is reused; because four of its six
+events overlap V26 validation, it cannot confirm the V26 ladder independently.
+
+## 6.1 The independent 2024 block: calm support identifies the best fixed ladder
+
+The cleaner test uses eight events that predate the V26 hand-value tuning
+(Jan/Jun/Jul 2025) and the V26 shield validation (Feb/Apr/Oct 2025):
+
+| Window | Regime | Why it is independent |
+|---|---|---|
+| 2024-01-21 | long moderate | before hand tuning and V26 selection |
+| 2024-05-08 | long high-opportunity | before hand tuning and V26 selection |
+| 2024-06 | calm | before hand tuning and V26 selection |
+| 2024-09-29 | single 15k | before hand tuning and V26 selection |
+| 2024-11-27 | long | before hand tuning and V26 selection |
+| 2024-12-06 | short cluster | before hand tuning and V26 selection |
+| 2025-03-15 | clustered | not in V26 tuning or shield validation |
+| 2025-05-13 | long | not in V26 tuning or shield validation |
+
+On this block the scalar-normalized mean+min score ranks the 14 ladders with
+**Spearman ρ=0.565 (p=0.035)**; the raw score ranks them at ρ=0.336 (p=0.240).
+The event bootstrap is less precise: the normalized rank correlation has median
+0.398, 5th-95th -0.218 to 0.904, and is positive in 82.0% of resamples. The
+point estimate is positive; the rank information is not tightly identified.
+Five of the seven normalized rules — mean+min, CVaR, mean-regret, paired mean,
+and mixture-matched — select **pool_2 = 4/4/4/0**, the best fixed ladder on the
+frozen test (13,194 AUD/event, **+1,522 vs the scalar**, regret 492 against the
+13,686 oracle). The support, not the rule, determines the winner: on the
+clean-six block 4/4/4/0 is feasible only at an extreme L-infinity reweighting
+of 0.833, while on the independent block it is the uniform winner at 0.000. The V26 hand 6/4/2/0 is second at 13,105 (+1,432). Raw rules
+all select pool_11 = 12/8/4/0 (12,669; +996) because the 2024-05
+high-opportunity event dominates raw returns; normalization is what fixes the
+level. Two normalized rules fail: max-regret selects the near-duplicate
+6/2/2/2 (9,700) and paired minimax selects 12/8/4/0 (12,669).
+
+Leave-one-event-out is stable in the point estimate: **6 of 8** held-out
+selections keep 4/4/4/0. Dropping the calm week flips to 12/8/4/0; dropping the
+2024-11 long event flips to mild 2/2/1/0; dropping the 2024-12 short cluster
+flips to 8/6/4/1. The event bootstrap is less reassuring: 4/4/4/0 is selected
+in **43.6%** of resamples, mild in 23.1%, 12/8/4/0 in 19.9%; the median
+bootstrap test mean is 12,669 (5th-95th: 7,049-13,194). The point selection is
+the best fixed ladder; the selection uncertainty is real and is driven by
+whether the block contains a calm event.
+
+The calm week is the stabilizer. Without 2024-06, the normalized mean+min
+selects 12/8/4/0 (12,669; +996); with it, 4/4/4/0 (13,194; +1,522). The
+mechanism is visible in the normalized ratios. On the 2024-05 high-opportunity
+event, mild earns 0.197 of the scalar and 4/4/4/0 earns 0.362; under-protection
+is expensive. On the 2024-06 calm week, mild earns 3.785 and 12/8/4/0 earns
+2.321; over-protection is expensive. Mean+min balances the two and selects
+4/4/4/0. The three-event V26 block had neither a calm event nor this kind of
+high-opportunity event, so it could not identify the balance.
+
+### 6.1.1 The long-moderate label is a null separator
+
+The V27 hypothesis was that the missing regime was a January-2026-like
+long-moderate event (many intervals above 5k, none above 15k). The 2024-01-21
+window is exactly that shape: 105 minutes, 12 intervals above 5k, zero above
+15k, max 9,570. On this window **no shield, mild 2/2/1/0, and 4/4/4/0 all earn
+exactly 50,980.56 AUD**; the heavier 12/8/4/0 loses 104 AUD and the extreme
+12/12/12/12 ladder loses 3,804 AUD. The ladder is non-binding for the moderate
+reserves. The January-2026
+separation (44,046 vs 25,181) is therefore **not reproduced by a same-label
+event**. The regime label does not identify the mechanism; the separation is
+specific to the state/price path of that event. Identification comes from the
+combination of high-opportunity and calm support, not from the long-moderate
+label.
+
+This also corrects the V27 prescription: adding a 2024-01 long-moderate window
+would not have fixed the three-event block. Adding a calm week and a sustained
+high-opportunity event does.
+
+## 6.2 What the independent result changes
+
+The deployable ladder is **4/4/4/0**, not 6/4/2/0. The difference is 89
+AUD/event (0.7%): both are protective, both beat the scalar by more than 1,400
+AUD/event, and both are far above the mild 2/2/1/0. The important decision is
+protection versus under-protection, not the exact 350/1500 split.
+
+The selection result is still retrospective: the test panel is reused, the
+event catalog was built after V26, and the candidate pool is the V26 shortlist.
+A 210-ladder predeclared grid is the robustness check against the candidate-pool
+circularity; its result is reported in §6.3. The first full week of December
+2026 is the only genuinely prospective test, and the protocols now disagree,
+so that window can discriminate among them.
+
+## 6.3 Predeclared grid robustness: the exact ladder is not identified
+
+The 210-ladder robustness check uses the monotone reserve tuples in
+{0,2,...,12} at 350/1500/5000/15000, defined independently of the V26 search.
+On the independent block, normalized mean+min selects **6/6/6/2** with
+validation score 1.7423, only **0.0102** above 4/4/4/0 (rank 4). On the frozen
+test 6/6/6/2 earns **12,942 AUD/event (+1,269 vs the scalar)**, which is
+**252 AUD/event below 4/4/4/0** (13,194; +1,522). The grid's rank correlation
+across the 14 shared pool ladders is ρ=0.679 (p=0.094).
+
+The top-10 grid ladders are near-duplicates on validation (scores within
+0.0239), but their test performance is **negatively ranked** by the validation
+score: Spearman **-0.904 (p=0.0003)**. The selected 6/6/6/2 is the **worst** of
+the top-10 on the test (12,942), while 6/6/0/0 is the best (13,208; +1,535) and
+4/4/4/0 is sixth (13,194). The test spread is 266 AUD/event, about 2% of the
+scalar revenue. This is a sharp negative result for exact-ladder selection:
+within a near-tie band, the validation score does not rank the test, and can
+anti-rank it. It also shows that the 14-pool "best fixed" 4/4/4/0 is not the
+best tested ladder; 6/6/0/0 is 14 AUD better. We do not promote 6/6/0/0 because
+it was chosen by looking at the test.
+
+The broad grid therefore does **not** reproduce the exact 4/4/4/0 choice. The
+top of the grid is a near-tie, and the exact ladder is not identified by this
+evidence. The qualitative protection result survives: the selected grid ladder
+still beats the scalar by 1,269 AUD/event and is far above the mild 2/2/1/0
+(-457). The decision that is identified is **protection versus
+under-protection**; the exact 350/1500/5000 split is a near-tie within the
+protective family. The December 2026 window is pre-registered with both the
+pool-based 4/4/4/0 and the grid-based 6/6/6/2 so it can discriminate.
+
+The Dec 2026 window is the only genuinely prospective test.
 
 ## 7. Consequence: protect, don't predict
 

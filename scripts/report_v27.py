@@ -13,6 +13,17 @@ import pandas as pd
 
 from v27_regime_selection import CLEAN6, HIGHOPP7, TEST
 
+INDEP = [
+    "v27_val_2024_01_long_moderate",
+    "v27_val_2024_05_long_highopp",
+    "v27_val_2024_06_calm",
+    "v27_val_2024_09_single15k",
+    "v27_val_2024_11_long",
+    "v27_val_2024_12_short",
+    "v27_val_2025_03_cluster",
+    "v27_val_2025_05_long",
+]
+
 OUT = Path(__file__).resolve().parents[1] / "reports/v27"
 FIG = OUT / "figures"
 
@@ -44,12 +55,14 @@ def rank_figure() -> None:
     base = pd.read_csv(OUT / "v27_candidate_returns_pivot.csv", index_col=0)
     regime = pd.read_csv(OUT / "v27_regime_pivot.csv", index_col=0)
     test = base[list(TEST)].mean(axis=1)
+    independent = pd.read_csv(OUT / "v27_independent_pivot.csv", index_col=0)
     blocks = {
         "three events": (base, ["feb_2025_long", "apr_2025", "oct_2025"]),
         "clean six": (regime, list(CLEAN6)),
         "high-opportunity seven": (regime, list(HIGHOPP7)),
+        "independent eight": (independent, INDEP),
     }
-    fig, axes = plt.subplots(1, 3, figsize=(11.0, 3.5), constrained_layout=True)
+    fig, axes = plt.subplots(1, 4, figsize=(14.0, 3.5), constrained_layout=True)
     for ax, (name, (pivot, events)) in zip(axes, blocks.items()):
         values = pivot[events].mean(axis=1) + 0.25 * pivot[events].min(axis=1)
         ax.scatter(values, test, s=40, color="#226b91")
@@ -133,6 +146,90 @@ def selection_figure() -> None:
     save(fig, "fig_v27_selection")
 
 
+def independent_figure() -> None:
+    pivot = pd.read_csv(OUT / "v27_independent_pivot.csv", index_col=0)
+    scalar = pd.read_csv(OUT / "v27_independent_scalar.csv").set_index("event").revenue
+    labels = [
+        event.replace("v27_val_", "").replace("_", " ") for event in INDEP
+    ]
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 3.7), constrained_layout=True)
+    x = np.arange(len(INDEP))
+    width = 0.2
+    for offset, candidate, color, label in (
+        (-1.5 * width, "pool_0", "#226b91", "mild 2/2/1/0"),
+        (-0.5 * width, "pool_2", "#267a62", "4/4/4/0"),
+        (0.5 * width, "pool_3", "#c58b2a", "6/4/2/0"),
+        (1.5 * width, "pool_11", "#ae4937", "12/8/4/0"),
+    ):
+        ratios = (pivot.loc[candidate, INDEP] / scalar.loc[INDEP]).to_numpy(float)
+        axes[0].bar(x + offset, ratios, width, color=color, label=label)
+    axes[0].axhline(1.0, color="#162c36", linewidth=0.7)
+    axes[0].set_xticks(x, labels, rotation=30, fontsize=6)
+    axes[0].set_ylabel("fraction of scalar revenue")
+    axes[0].set_title("(a) Independent-block normalized ratios")
+    axes[0].legend(frameon=False, fontsize=6)
+    frame = pd.read_csv(OUT / "v27_independent_selection.csv")
+    subset = frame[(frame.block == "indep8") & (frame.family == "normalized")]
+    axes[1].bar(np.arange(len(subset)), subset.test_mean, color="#226b91")
+    axes[1].set_xticks(np.arange(len(subset)), subset.rule, rotation=25, fontsize=6)
+    axes[1].set_ylabel("test mean (AUD)")
+    axes[1].set_title("(b) Independent-block selection rules")
+    axes[1].axhline(13194.0, color="#267a62", linestyle="--", linewidth=0.8)
+    save(fig, "fig_v27_independent")
+
+
+def null_figure() -> None:
+    pivot = pd.read_csv(OUT / "v27_independent_pivot.csv", index_col=0)
+    scalar = pd.read_csv(OUT / "v27_independent_scalar.csv").set_index("event").revenue
+    candidates = ["pool_0", "pool_2", "pool_3", "pool_9", "pool_11", "pool_12"]
+    names = ["mild", "4/4/4/0", "6/4/2/0", "8/6/4/1", "12/8/4/0", "13/13/11/11"]
+    fig, axes = plt.subplots(1, 2, figsize=(10.0, 3.5), constrained_layout=True)
+    for ax, event, title in (
+        (axes[0], "v27_val_2024_01_long_moderate", "(a) 2024-01 long moderate: null separator"),
+        (axes[1], "v27_val_2024_06_calm", "(b) 2024-06 calm: over-protection penalty"),
+    ):
+        values = [float(pivot.loc[candidate, event]) for candidate in candidates]
+        values.append(float(scalar[event]))
+        ax.bar(np.arange(len(values)), values, color="#226b91")
+        ax.set_xticks(
+            np.arange(len(values)), names + ["scalar"], rotation=30, fontsize=7
+        )
+        ax.set_ylabel("event revenue (AUD)")
+        ax.set_title(title)
+    save(fig, "fig_v27_null")
+
+
+def grid_figure() -> None:
+    frame = pd.read_csv(OUT / "v27_grid_top_test.csv")
+    fig, ax = plt.subplots(figsize=(7.2, 4.0))
+    colors = [
+        "#ae4937" if row.candidate == "grid_6_6_6_2" else
+        "#267a62" if row.candidate == "grid_6_6_0_0" else
+        "#226b91"
+        for row in frame.itertuples(index=False)
+    ]
+    ax.scatter(frame.score, frame.test_mean, s=55, c=colors)
+    for row in frame.itertuples(index=False):
+        if row.candidate not in {
+            "grid_6_6_6_2",
+            "grid_6_6_0_0",
+            "grid_4_4_4_0",
+            "grid_6_6_4_2",
+        }:
+            continue
+        ax.annotate(
+            row.candidate.replace("grid_", ""),
+            (row.score, row.test_mean),
+            textcoords="offset points",
+            xytext=(5, 5),
+            fontsize=7,
+        )
+    ax.set_xlabel("validation SN-MM score")
+    ax.set_ylabel("test mean (AUD)")
+    ax.set_title("210-grid top-10: validation anti-ranks test (rho = -0.904)")
+    save(fig, "fig_v27_grid")
+
+
 def tables() -> None:
     lines = ["# V27 generated tables\n"]
     for name, title in (
@@ -143,6 +240,12 @@ def tables() -> None:
         ("v27_reweighting_lp.csv", "Three-event exact reweighting"),
         ("v27_regime_reweighting_clean6.csv", "Clean-six exact reweighting"),
         ("v27_regime_reweighting_highopp7.csv", "High-opportunity exact reweighting"),
+        ("v27_independent_selection.csv", "Independent-block selection"),
+        ("v27_independent_loo.csv", "Independent-block leave-one-out"),
+        ("v27_independent_bootstrap.csv", "Independent-block bootstrap"),
+        ("v27_rank_bootstrap.csv", "Rank-correlation event bootstrap"),
+        ("v27_grid_selection_validation.csv", "210-grid top validation candidates"),
+        ("v27_grid_top_test.csv", "210-grid top-10 test performance"),
     ):
         path = OUT / name
         if path.exists():
@@ -156,6 +259,9 @@ def main() -> None:
     rank_figure()
     normalized_figure()
     selection_figure()
+    independent_figure()
+    null_figure()
+    grid_figure()
     tables()
     print("wrote V27 figures and tables")
 

@@ -175,12 +175,42 @@ short.
 ## 4. What fixes it
 
 The bound shrinks only if a validation event separates the ladders:
-\(\Delta_{\text{val}}(\ell_A,\ell_B)>\epsilon\). The missing regime is a long
-episode with many intervals above 5,000 AUD/MWh but few above 15,000 — the
-January-2026 type. A regime-diverse validation block that includes such an
-event can, in principle, separate the 1500/15000 reserve choices. Whether it
-does is an empirical question; V27 tests it by adding pre-cutoff long-moderate
-events (Dec 2024, Mar 2025, May 2025) to validation.
+\(\Delta_{\text{val}}(\ell_A,\ell_B)>\epsilon\). The original V27 hypothesis
+was that the missing event is a long episode with many intervals above 5,000
+AUD/MWh but few above 15,000 — the January-2026 type. The 2024-01-21 window is
+exactly that shape: 105 minutes, 12 intervals above 5k, zero above 15k, max
+9,570. **It is a null separator.** No shield, mild 2/2/1/0, and 4/4/4/0 all
+earn exactly 50,980.56 AUD; only an extreme 12/12/12/12 ladder loses
+(48,176.65). The ladder is non-binding for the moderate reserves, so the event
+does not exercise the state/price combination that separates the candidates.
+
+This falsifies the regime-label prescription. The condition for identification
+is not that the validation feature distribution matches the test; it is that
+the validation events **actually exercise the return difference**. A same-label
+event with the same duration, spike count and price cap can be a null
+separator.
+
+What does separate the ladders is the combination of a sustained
+high-opportunity event and a calm event. On 2024-05-08 (255 minutes, 20
+intervals above 15k, pre-event 24 h mean 1,810 AUD/MWh), mild earns 0.197 of
+the scalar and 4/4/4/0 earns 0.362; under-protection is expensive. On the
+2024-06 calm week mild earns 3.785 of the scalar and 12/8/4/0 earns 2.321;
+over-protection is expensive. A block with both supports identifies 4/4/4/0 at
+\(\rho=0.565\) (\(p=0.035\)), the best fixed ladder on the frozen test. A
+block without calm over-protects to 12/8/4/0. Support is about the return
+function, not the feature label.
+
+## 4.1 Relation to feature-shift bounds
+
+An IPM or Wasserstein bound between validation and test **features** cannot
+certify identification when the return difference is zero on the validation
+support but nonzero on test events with the same features. The relevant
+quantity is the conditional return difference
+\(\mathbb E[G(\ell_A)-G(\ell_B)\mid\phi]\), which is not identified from
+validation returns alone. This is why a feature-matching or regime-weighted
+rule can fail even when the feature distributions match: it reweights events,
+but it cannot create a return difference that the events do not contain. The
+V27 exact LP is the finite-sample version of this statement.
 
 ## 5. Relation to the selection bound
 
@@ -208,8 +238,11 @@ the validation support, so the choice is not identified.
   validation block cannot tell which protective ladder is better when their
   validation values coincide.
 - The bound is classical. The contribution is the shield-specific
-  validation-consistent set, the measured 288 vs 40,261 AUD instance, and the
-  regime-support prescription.
+  validation-consistent set, the measured 288 vs 40,261 AUD instance, the
+  2024-01 null separator, and the calm-plus-high-opportunity support
+  prescription.
+- Same-label events can be null separators; feature matching does not imply
+  return separation.
 
 ## References
 
