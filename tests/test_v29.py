@@ -49,10 +49,11 @@ def test_sa1_transfer_fails_ladder_only():
     assert ladder["best_ladder_gain_scalar"] < 0
 
 
-def test_event_sign_consistency_caps():
+def test_event_consistency_is_corrected_not_capped():
     frame = pd.read_csv(OUT / "v29_objective_summary.csv").set_index("size")
-    assert frame.loc[6, "consistency_max"] <= 0.5
-    assert frame.loc[8, "consistency_max"] <= 0.5
+    assert frame.loc[6, "consistency_max"] > 0.6
+    assert frame.loc[8, "consistency_max"] >= 0.5
+    assert frame.loc[6, "identifiability_max"] > 0.8
     assert frame.loc[6, "stability_max"] < 0
     assert frame.loc[8, "stability_max"] < 0
 

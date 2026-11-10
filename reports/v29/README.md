@@ -84,8 +84,10 @@ ladder design are required; the scalar fallback is not optional.
 Sign-consistency and rank-stability objectives were added to the V28 DASS
 comparison on the ten NSW1 events.
 
-- The maximum achievable minimum pairwise sign consistency is **0.500**. No
-  subset of the ten events gives all pairs the same ranking direction.
+- After correcting for ties, the maximum minimum pairwise sign consistency
+  among informative events is **0.667** at size 6 and **0.500** at size 8;
+  the identifiable fraction is 0.833 and 0.625. The earlier "0.500 cap" was a
+  tie-counting artifact.
 - The maximum minimum rank correlation between events is **−0.387** at size 6
   and **−0.646** at size 8. The event rankings are actively anti-correlated.
 - The best sign-consistency subset selects 4/4/4/0 (13,194) at both sizes; the
@@ -118,7 +120,7 @@ the DASS saturation alone.
    selection rule is safe only because it can choose scalar when scalar is in
    the candidate set.
 4. **Event selection cannot repair a missing or contradictory target.** Sign
-   consistency caps at 0.5 and rank stability is negative. DASS/coverage
+   corrected consistency is 0.667 (size 6) and 0.5 (size 8); the earlier 0.5 cap was a tie-counting artifact, and rank stability is negative. DASS/coverage
    heuristics do not beat random or chronological designs.
 5. **The correct object is a context-conditioned policy class plus a scalar
    fallback**, not a unique ladder.

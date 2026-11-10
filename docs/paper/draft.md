@@ -2095,9 +2095,33 @@ SA1 the scalar dominates every NSW1 ladder: with scalar in the candidate set
 the rule chooses scalar (59,352 AUD/event); ladder-only it selects 4/4/4/0 and
 loses 29,014 AUD/event, with rank correlation ≈ 0. The best NSW1 ladder still
 loses 10,590. The scalar fallback is essential, and the protection class is
-region- and duration-conditioned. Sign-consistency event selection caps at
-0.500 and rank stability is negative, so the validation events disagree about
+region- and duration-conditioned. Sign-consistency event selection (corrected for ties, 0.667 at size 6) and rank stability is negative, so the validation events disagree about
 the ranking; no event-selection heuristic repairs the missing target.
+
+**V30 advantage certification and its failure.** CABS selects a reserve ladder
+only when a contamination-robust, baseline-relative scenario advantage is
+positive, with the scalar as an explicit fallback. Over 41 NSW1/SA1 events it
+averages 24,597 AUD/event against 57,106 for the scalar and wins only 23/41;
+the robust correction adds 2,758 AUD/event over the mean-only ablation, but the
+losses concentrate at onsets (SA1 2026-01-26: −270,123; NSW1 2024-05:
+−156,383). The mechanism is measured: 61.4% of 2-hour onsets in the 2021-2025
+catalog begin from a zero-severity trailing day, where the hazard is 0.44%
+versus 8.28% in the highest severe bin. A causal abstention rule can see at
+most the 39% of onsets with recent severity; the scalar is insurance against
+the rest. A scalar option is not a safety guarantee: CABS had the baseline
+available and still lost 32,509 AUD/event on average.
+
+The accompanying representation result characterizes when a reserve ladder can
+be replaced by a state-only continuation value. A reserve ladder adds a
+band-conditional step to the reduced cost, while a state-only value adds a
+common marginal; if the step differs across active bands, no state-only value
+can reproduce the local first-order conditions. The obstruction was not
+observed in 1,836 sampled states (the active set was one-sided), so the
+practical critic–shield failure is global and temporal, not a local dual
+identity. V29's 0.500 sign-consistency cap was withdrawn as a tie-counting
+artifact; corrected values are 0.667 and 0.500. V30 is reported in
+`reports/v30/README.md`; the theory is in
+`docs/v30_advantage_equivalence.md`.
 
 
 6. **Zero Physical Infeasibilities Across 36,288 Out-of-Sample Intervals**:

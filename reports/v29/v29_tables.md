@@ -20,10 +20,10 @@
 
 ## Sign and rank-stability objectives
 
-|   size |   n |   consistency_max |   stability_max |   consistency_top_test |   stability_top_test |   best_test |   median_test | consistency_top_candidate   | stability_top_candidate   |
-|-------:|----:|------------------:|----------------:|-----------------------:|---------------------:|------------:|--------------:|:----------------------------|:--------------------------|
-|      6 | 124 |             0.5   |       -0.387177 |                  13194 |              11215.2 |       13194 |         13194 | pool_2                      | pool_0                    |
-|      8 |  36 |             0.375 |       -0.645901 |                  13194 |              13194   |       13194 |         13194 | pool_2                      | pool_2                    |
+|   size |   n |   consistency_max |   identifiability_max |   stability_max |   consistency_top_test |   stability_top_test |   best_test |   median_test | consistency_top_candidate   | stability_top_candidate   |
+|-------:|----:|------------------:|----------------------:|----------------:|-----------------------:|---------------------:|------------:|--------------:|:----------------------------|:--------------------------|
+|      6 | 124 |          0.666667 |              0.833333 |       -0.387177 |                  13194 |              11215.2 |       13194 |         13194 | pool_2                      | pool_0                    |
+|      8 |  36 |          0.5      |              0.625    |       -0.645901 |                  13194 |              13194   |       13194 |         13194 | pool_2                      | pool_2                    |
 
 ## SA1 replication
 
