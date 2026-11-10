@@ -373,8 +373,8 @@
       "bytes": 2393
     },
     "docs/v30_advantage_equivalence.md": {
-      "sha256": "6a9296c60ae1d7d817e995d1fcd7e109e3685df508a325280c25fe3c0883fa8c",
-      "bytes": 7802
+      "sha256": "ffd788b51f4f8ed10f8ae4bb9b307b88d84c627a8f04856e1f292be725fe9372",
+      "bytes": 8455
     },
     "scripts/v30_cabs_run.py": {
       "sha256": "4a100abf201e10dbc018b8642e538fd19bb4835019bd06d7bce8834982667b84",
@@ -397,8 +397,8 @@
       "bytes": 2814
     },
     "reports/v31/README.md": {
-      "sha256": "994444962e58857bc0beb042f71980c5a8e5356b7e980ce393953d0dcd0c179d",
-      "bytes": 2633
+      "sha256": "c079473c4df89a7a4ff864106b4d3c82fe4f926c843fae860312bd701f7a9f1c",
+      "bytes": 2754
     },
     "reports/v31/v31_search.json": {
       "sha256": "d5f00b69a7d0374693d8a03732044459c18888eb1dae6f680301c14a9f521355",
@@ -445,8 +445,8 @@
       "bytes": 2484
     },
     "reports/v32/README.md": {
-      "sha256": "a145eb8d440ab5f65e9c408b275c77e9c22beacf7883b620c89e2dc847af8210",
-      "bytes": 5967
+      "sha256": "c54787ae81369ed43c137e695d98f3279271945ee78bb14a7a240d955327b6c2",
+      "bytes": 6355
     },
     "reports/v32/v32_realizable_search.csv": {
       "sha256": "3800a1ce582be5ec6a50ebb63c59d53b23d842bdf87a5b99518341d4319af954",
@@ -471,6 +471,62 @@
     "tests/test_v32.py": {
       "sha256": "a9cb2ec2876f9e6f6bba843b6aa3b41b035f9535e5057af1439794d0de4e5da5",
       "bytes": 1204
+    },
+    "reports/v33/README.md": {
+      "sha256": "a55cb8d2c5fbe3dff181d40b778ff4e99c74723877c34c78a506e0b8402c560c",
+      "bytes": 5815
+    },
+    "reports/v33/v33_three_band_certificate.json": {
+      "sha256": "46c7529bd7b1217d5f33486e8dbd2da8224b04d387f4c65ba144087fb94a2d63",
+      "bytes": 1232
+    },
+    "reports/v33/v33_gap_scan.csv": {
+      "sha256": "b1c1fda8ca6cf6855d306186a0294e51b82884a13d75c49d65dde289ef27c8fc",
+      "bytes": 665451
+    },
+    "reports/v33/v33_gap_scan.json": {
+      "sha256": "ec32b7fd7694aef72ac93f2e4c1307e84194a9e4218d6c17b77b78ad2fe8ff48",
+      "bytes": 5902
+    },
+    "reports/v33/v33_gap_scan_summary.csv": {
+      "sha256": "d5bf771b991c06560a31d63562e1105494c81cffdfefdcde942574a64129bcf2",
+      "bytes": 1501
+    },
+    "reports/v33/v33_fixed_ladder_scan.csv": {
+      "sha256": "ba13db61e03a33e0e1fe73fde7a25008e6929b82a087e29650290de60d249452",
+      "bytes": 517278
+    },
+    "reports/v33/v33_fixed_ladder_scan.json": {
+      "sha256": "e97f9295fe215d9b7067d5cc871be790067484043dbe38b60ecff5baa48bf871",
+      "bytes": 193
+    },
+    "reports/v33/v33_minimal_shielding.csv": {
+      "sha256": "1360313f0b38b46ff81ce25aa28dc0218c0f89f901ccd795c0b6d35eb76cecb3",
+      "bytes": 863
+    },
+    "reports/v33/v33_minimal_shielding.json": {
+      "sha256": "65b2af32c7c86e9cfabf4da6023c6f93daa062bab0abcc5fb7bf0d71de33a469",
+      "bytes": 3712
+    },
+    "scripts/v33_three_band_counterexample.py": {
+      "sha256": "2c98237452fb8f5deda392a45047c7107e22f863c34b936becf3bd3832e0669e",
+      "bytes": 3099
+    },
+    "scripts/v33_gap_scan.py": {
+      "sha256": "18d01b887feefeee99f699f9daf3120e5289518da3519cfbb67a19067dad07af",
+      "bytes": 4366
+    },
+    "scripts/v33_fixed_ladder_scan.py": {
+      "sha256": "ffcfd479834aa91572913f7a18c0b9aa52558551389e3d30a4b74edecb76c546",
+      "bytes": 4497
+    },
+    "scripts/v33_minimal_shielding.py": {
+      "sha256": "c52c519c26ce7af0f8e31b7c3a0c851bb1c8415a8f764147d74cee56a75eaac8",
+      "bytes": 3019
+    },
+    "tests/test_v33.py": {
+      "sha256": "71e623eaf7df41487328a4928850f8fb9b6d3cafa931b9f2fed8656b923213d5",
+      "bytes": 1387
     },
     "tests/test_v31.py": {
       "sha256": "fd2f5558c6d394d26220c3d171ee514ab6725f6052a6094f777ea8b75ab8b78b",
@@ -969,7 +1025,7 @@
       "bytes": 952
     }
   },
-  "code_commit": "129325fd7f3dc81d61811d959031650909e31266",
+  "code_commit": "bcc426967a7ebf76d3b47abfc8069dd9fc4a9d4e",
   "dirty_tree": "?? website/assets/v26/",
   "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
@@ -1000,7 +1056,8 @@
     "V30: 61.4% of onsets begin from a zero-severity trailing day; causal abstention cannot cover them.",
     "V30: the reserve-dual-step representation claim was invalid; the step test is withdrawn.",
     "V31: the one-sided 650 vs -20.58 pair is not jointly shield-realizable; V32 two-sided test finds 0 genuine gaps in 22,734 pairs.",
-    "V32: bounded admissible classes [0,20300], [0,10000], [-1000,20300] also find 0 genuine gaps.",
+    "V32: bounded admissible classes [0,20300], [0,10000], [-1000,20300] also find 0 genuine gaps in the two-band class.",
+    "V33: a genuine three-band state-dependent shield gap exists (750 vs 1750); fixed reserve ladders show 0 gaps in 2,458 cells.",
     "The test panel is reused; this is chronological, not project-blind."
   ]
 }
