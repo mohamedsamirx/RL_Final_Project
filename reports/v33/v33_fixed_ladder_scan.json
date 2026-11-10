@@ -1,0 +1,7 @@
+{
+  "tested": 2458,
+  "shielded": 2458,
+  "gaps": 0,
+  "gap_fraction": 0.0,
+  "note": "Same reserve ladder R at both states; caps E-R_k; targets from the linear value V0=0 under the shield."
+}

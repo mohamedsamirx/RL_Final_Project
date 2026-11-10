@@ -1,0 +1,62 @@
+{
+  "bands": [
+    100.0,
+    300.0,
+    500.0
+  ],
+  "prices": [
+    150.0,
+    350.0,
+    650.0
+  ],
+  "weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "qmax": 5.0,
+  "states": {
+    "low": {
+      "energy": 6.0,
+      "shield": "none",
+      "q": [
+        5.0,
+        0.0,
+        0.0
+      ]
+    },
+    "high": {
+      "energy": 15.0,
+      "shield": "q1+q2<=0",
+      "q": [
+        0.0,
+        0.0,
+        5.0
+      ]
+    }
+  },
+  "shielded_common_feasible": true,
+  "unshielded_common_feasible": false,
+  "analytic": {
+    "low_bound_aud": 750.0,
+    "high_bound_aud": 1750.0,
+    "low_interval": [
+      1.0,
+      6.0
+    ],
+    "high_interval": [
+      10.0,
+      15.0
+    ],
+    "low_inequality": "V(6)-V(1) <= 750",
+    "high_inequality": "V(15)-V(10) >= 1750",
+    "concavity": "V(6)-V(1) >= V(15)-V(10)",
+    "contradiction": "750 >= 1750",
+    "farkas_multipliers": {
+      "low_support_of_q2_at_low_state": 1.0,
+      "high_support_of_q2_at_high_state": 1.0,
+      "concavity_on_equal_intervals": 1.0
+    }
+  },
+  "conclusion": "A state-dependent price-contingent shield can implement bids that no common concave continuation value can reproduce without the shield."
+}

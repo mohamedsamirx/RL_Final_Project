@@ -516,8 +516,11 @@ continuation term is weighted by each band's clearing mask, so a state-only
 value does not add a common marginal to every band. Exact representability is
 an inverse-optimization feasibility problem over a concave value function. V31
 finds no genuine gap once the target pair is required to be jointly
-shield-realizable: 22,734 pairs, zero unshielded-infeasible cases, including
-bounded marginal-value classes. The structural-shielding branch is closed.
+shield-realizable: 22,734 two-band pairs, zero unshielded-infeasible cases.
+V33 finds a genuine three-band gap for state-dependent protection (V(6)−V(1)≤750
+and V(15)−V(10)≥1750 contradict concavity) but **zero gaps in 2,458 fixed-R
+ladder cells**. The structural branch is closed for the deployed fixed ladder
+and open for adaptive state-dependent protection.
 
 ## 6. What the result does and does not say
 

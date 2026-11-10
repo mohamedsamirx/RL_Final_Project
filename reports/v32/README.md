@@ -1,12 +1,13 @@
-# V32: The genuine shield-gap test — no gap, and the decision-margin agenda
+# V32: A two-band shield-gap test — no gap in that class, and the decision-margin agenda
 
 **Status:** V32 report. The V31 one-sided inverse test produced an apparent
 nonrepresentable shield; that pair is not jointly realizable under the shield.
 The correct two-sided test — **shielded-common-feasible and
-unshielded-common-infeasible** — finds **no genuine gap in 22,734
+unshielded-common-infeasible** — finds **no genuine gap in 22,734 two-band
 shield-realizable pairs**, including under bounded, economically admissible
-marginal values. The structural-shielding branch is closed. The next question
-is which value errors move the bid.
+marginal values. That class is closed. V33 then found a genuine three-band
+gap for **state-dependent** protection, while fixed reserve ladders showed no
+gap in 2,458 cells. See `reports/v33/README.md`.
 
 ## 1. The correct two-sided test
 
@@ -53,8 +54,10 @@ The corrected result is now a **proper** negative:
 
 - The V30 reserve-dual-step test was the wrong object.
 - The V31 one-sided test produced a pair that no common shield value generates.
-- The two-sided test finds no genuine structural gap in the restricted LP,
-  even under tight marginal-value bounds.
+- The two-sided test finds no genuine gap in the two-band fixed-feasible-set
+  class, even under tight marginal-value bounds. V33 extends the search to
+  three bands and finds a state-dependent-shield gap; fixed reserve ladders
+  remain gap-free in the scanned cells.
 
 Therefore the critic–shield gap observed in V26–V30 is **not** explained by a
 local representational impossibility in this LP class. The likely explanations
@@ -65,8 +68,9 @@ are:
 3. the economics of holding inventory across onsets, which a one-step value
    representation may fail to capture over a full trajectory.
 
-This points to **decision-sensitive Bellman learning**, not minimal structural
-shielding.
+This points to **decision-sensitive Bellman learning** for the fixed-ladder
+problem, while state-dependent adaptive shields have a genuine structural gap
+(V33).
 
 ## 4. Decision-margin Bellman learning
 
@@ -118,7 +122,7 @@ The required V33 contribution is a specialized **bid-stability bound** using
 the clearing matrix \(M\) and reserve incidence \(H\), plus an efficient margin
 computation. A new loss alone would not be enough.
 
-## 5. V33 plan
+## 5. V33 plan (historical; V33 pursued the structural branch instead)
 
 1. **Margin computation on the real LP.** For each state, compute the vertex
    margins and the minimum projected error that changes the bid. Report the
