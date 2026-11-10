@@ -577,16 +577,16 @@
       "bytes": 980
     },
     "reports/v35/README.md": {
-      "sha256": "3f74df2403044f19e23acbbc8256e8ca819c5661b41a417c0502139c2827249b",
-      "bytes": 7727
+      "sha256": "6f3fc419884db8840f996df40e7338a1528aedf364b592587003d0df0940b95f",
+      "bytes": 8365
     },
     "reports/v35/literature_review.md": {
       "sha256": "254f3bd11ef92bf2ac84f26b7ed390dbac0c27e6817c15469317e142eeac8fda",
       "bytes": 114191
     },
     "reports/v35/experiments.md": {
-      "sha256": "11d898a23113ff0844f6ba6cd9c807ebb32b0b3115d68ed5eecf0d1f648dd2cb",
-      "bytes": 17117
+      "sha256": "d7c876ffb69a5c5d1e7bdc2e0c41a1dc8d3e966613f1909df760161c774742c8",
+      "bytes": 20287
     },
     "docs/paper/related_work_v35.md": {
       "sha256": "28a09d41666341fc5a20f694686a7a080c89cc4541102a4200e54f6103bff2ca",
@@ -609,8 +609,8 @@
       "bytes": 5679
     },
     "scripts/v35_e4_full_lp.py": {
-      "sha256": "6eb4210fc7c7be375073a353d8dda3574e8b4454b0bc15490b27611dc9dad8d7",
-      "bytes": 16381
+      "sha256": "eabc0010a001f1be07dd7266b17a811cdf3a25c96c00a0ebbc389f14ce477e34",
+      "bytes": 16421
     },
     "scripts/v35_e5_economic.py": {
       "sha256": "1d1d33648f495ba234417c0c2929f16ca1fe0387332ae8d04dfd1b3061b513ed",
@@ -625,8 +625,8 @@
       "bytes": 3784
     },
     "tests/test_v35.py": {
-      "sha256": "163cdbda1e435a0b13d9e47a1ae0f785f00494cf1f920c1df23d255b4184acfb",
-      "bytes": 3363
+      "sha256": "929a537d093ada7e0343b6e25b9e80bc48359f7674b7f0a96f7903f83ce45c18",
+      "bytes": 4160
     },
     "src/solar_bidding/scenario_lp.py": {
       "sha256": "1df20dbd224597ce4a808d52a76e12e6aa98f5862b158faa36f53ad4e13e53f9",
@@ -703,6 +703,46 @@
     "reports/v35/v35_e7_minimal_shield.json": {
       "sha256": "3bd9a63e0bc658530debff3230d2aa5475c13ac2902fd6f3d62ad75a60512b6c",
       "bytes": 1057
+    },
+    "docs/v35_prefix_ladder_theorem.md": {
+      "sha256": "be4b5ba277e98b36cdf300fddd6dcdb0cbae3488a9a35bd16b76cc264b51a0b3",
+      "bytes": 7280
+    },
+    "scripts/v35_e8_prefix_search.py": {
+      "sha256": "aaa7573ea6896b7884923ae0a47343ddb917c98eeab9e9f4abcf56d56cd7c222",
+      "bytes": 4812
+    },
+    "scripts/v35_e9_cvar_inverse.py": {
+      "sha256": "3081dbbe217ca5294776d502ccc26502d0a6aec7752b6f12a9b38c876d90c39c",
+      "bytes": 9125
+    },
+    "scripts/v35_e10_dabnet_curve.py": {
+      "sha256": "ce553d42123aab8ec0de941c9d25803e05265f084f91d2a4b368fa84cf4b20de",
+      "bytes": 5290
+    },
+    "reports/v35/v35_e8_prefix_search.csv": {
+      "sha256": "3d7655bcc968bbb099a119144675ab5ea0ad0dbe1ebf251a787d62ab889e5b97",
+      "bytes": 3182984
+    },
+    "reports/v35/v35_e8_prefix_search.json": {
+      "sha256": "512c569019501c567ca439b376d013eb602ef4cbbf45829b6a3e43850ba0c513",
+      "bytes": 333
+    },
+    "reports/v35/v35_e9_cvar_inverse.csv": {
+      "sha256": "ab39d9223f8b4e22e438365e8c3e23bc27b9c762addbb8087fc005118f4753dc",
+      "bytes": 37916
+    },
+    "reports/v35/v35_e9_cvar_inverse.json": {
+      "sha256": "e2aee911144c030ad80fd785e435828125f454920816e94f4896cde6f1505fec",
+      "bytes": 459
+    },
+    "reports/v35/v35_e9_cvar_inverse_summary.csv": {
+      "sha256": "751cafb2297daf8b1c61bab1a7dca780d99c7646f2891e337ef41e07a1f00849",
+      "bytes": 71
+    },
+    "reports/v35/v35_e10_dabnet_curve.json": {
+      "sha256": "6798626c2654fb3cab2243c423fb014b4da52951c0a42c39a11c1c66d66b1854",
+      "bytes": 6004
     },
     "tests/test_v31.py": {
       "sha256": "fd2f5558c6d394d26220c3d171ee514ab6725f6052a6094f777ea8b75ab8b78b",
@@ -1201,7 +1241,7 @@
       "bytes": 952
     }
   },
-  "code_commit": "ae15c40cc8ce57cb019af828d2408aa9adfe7c1f",
+  "code_commit": "414c9ad9cce46a59f9f5f9b9f8bba633ea380d5c",
   "dirty_tree": "?? website/assets/v26/",
   "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
@@ -1237,7 +1277,7 @@
     "V33: the best common concave value incurs 166.67 AUD objective regret at each state; monotone adaptive shields still gap 3000/3000.",
     "V34: exact c<5 theorem; fixed reserve ladders show 0 gaps in 2,877 sampled cells (conjecture, not theorem).",
     "V35: wide literature review; qualitative constraints-vs-values claim is owned by revealed preference, reward expressivity and feasible-region IO; the exact battery separation, 166.67 objective regret and fixed-vs-adaptive principle remain ours.",
-    "V35 experiments: corrected the V32/V33 finite-point concavity LP; analytic V33 certificate reproduced (166.67 AUD). Directed 20-band/10-scenario gap 100/100; fixed ladders 0 genuine gaps in 311+588 cells; charging can absorb the gap; adaptive absolute cap economically dominated on five frozen V27 events; PEAR local projection zero at the gap-exposing perturbation; minimal shield is one row q1+q2<=c.",
+    "V35 experiments: corrected the V32/V33 finite-point concavity LP; analytic V33 certificate reproduced (166.67 AUD). Directed 20-band/10-scenario gap 100/100; fixed ladders 0 genuine gaps in 311+588+4603 cells; charging can absorb the gap; full CVaR inverse test 0/111; adaptive absolute cap economically dominated on five frozen V27 events; PEAR local projection zero at the gap-exposing perturbation; minimal shield is one row q1+q2<=c; DAB-Net shape is state-invariant (not the V33 object); all-binding prefix-ladder theorem proven in docs/v35_prefix_ladder_theorem.md.",
     "The test panel is reused; this is chronological, not project-blind."
   ]
 }
