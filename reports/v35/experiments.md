@@ -404,9 +404,78 @@ alternatives.
 
 ---
 
-## 8. What survives, what changes
+## 8. E8–E10: theorem search, CVaR, and the deployed curve
 
-### 8.1 Survives
+### 8.1 E8 — targeted prefix-ladder search
+
+The E2 random scan was broad but not adversarial. E8 concentrates on the
+mechanism that could break absorption: a fixed prefix ladder whose active set
+changes across states, with a concave generating value.
+
+| Run | Cells | Genuine gaps |
+|---|---:|---:|
+| 3,000-trial pilot | 1,343 | **0** |
+| 10,000-trial run | 4,603 | **0** |
+
+The theorem note `docs/v35_prefix_ladder_theorem.md` proves the **all-binding,
+constant-active-set** case:
+
+1. if all prefixes bind, \(q_{i,1}=E_i-R_1\) and
+   \(q_{i,b}=R_{b-1}-R_b\) for \(b\ge2\), so only \(q_1\) depends on \(E\);
+2. the last band solves a state-independent one-dimensional problem;
+3. every post-energy is a fixed reserve level;
+4. a common concave value exists by the finite support LP.
+
+The general active-set-changing case remains a conjecture. E8 is evidence, not
+a proof of the general theorem.
+
+### 8.2 E9 — full CVaR inverse test
+
+E4 was mean-objective. E9 implements the actual CVaR inverse LP with epigraph
+variables for every candidate action:
+
+\[
+\zeta+\frac{1}{\alpha S}\sum_s u_s\le C_i,\qquad
+u_s\ge -\text{cash}_s(q)-V(e_s(q))-\zeta,\qquad u_s\ge0.
+\]
+
+| Family | Cells | CVaR-infeasible | Gap rate |
+|---|---:|---:|---:|
+| directed | 80 | 0 | 0.00 |
+| random | 31 | 0 | 0.00 |
+
+The CVaR-optimal targets are charge-active (the directed low state discharges
+mid and charges low; the high state discharges top and charges low), and the
+charging degree of freedom absorbs the gap. Under the full CVaR objective, the
+adaptive cap is **not** structurally exposed in these cells. The mean-objective
+discharge-only gap (E4) remains, but it does not survive the CVaR + charging
+combination.
+
+### 8.3 E10 — the deployed DAB-Net curve
+
+The deployed DAB-Net checkpoint (`reports/dab_net_benchmark/dab_net_weights.pt`)
+was loaded and evaluated over a SOC grid from 2 to 18 MWh on a real event.
+
+| Quantity | Value |
+|---|---:|
+| Normalized shape max abs deviation across SOC | **0.0** |
+| Shape range | **0.0** |
+| Common-concave representable | **False** |
+
+The shape is exactly constant because the softmax volume head does not see SOC;
+only the headroom scales the bid, and at 2–18 MWh the bid is power-limited, so
+the quantity vector is identical at every SOC. The curve therefore does **not**
+contain the V33 capped-low/uncapped-high substructure.
+
+The separate `representable=False` result is a neural-policy artifact: an
+arbitrary softmax allocation need not be optimal for any concave value. It is
+**not** evidence for the V33 shield gap. The V33 gap is a property of an
+explicit state-dependent cap on a value-based controller, not of the DAB-Net
+softmax curve.
+
+## 9. What survives, what changes
+
+### 9.1 Survives
 
 - The analytic V33 theorem: \(c<5\), 150 vs 250 secant contradiction.
 - The 166.67 AUD objective-regret bound, now reproduced by the corrected LP.
@@ -414,7 +483,7 @@ alternatives.
 - The CABS negative result and the onset mechanism.
 - The V27 identification result.
 
-### 8.2 Changes
+### 9.2 Changes
 
 - The numerical V33/V34 scans are **superseded** by the corrected LP. The
   fixed-ladder evidence is now 0/311 (E2) plus 0/588 (E3), not 0/2,877.
@@ -426,7 +495,7 @@ alternatives.
   inverse certificate is the right global object.
 - The minimal shield in the V33 family is one row (E7), not a ladder.
 
-### 8.3 Still open
+### 9.3 Still open
 
 - A proof of the prefix-ladder absorption theorem (E2 evidence, not theorem).
 - A full CVaR inverse test (E4 is mean-objective).
@@ -437,7 +506,7 @@ alternatives.
 
 ---
 
-## 9. Files
+## 10. Files
 
 - `scripts/v35_common.py` — corrected finite-point rationalizability LP.
 - `scripts/v35_e1_band_gap.py` — E1, 3–20 bands, 3–10 scenarios.
@@ -454,3 +523,10 @@ alternatives.
 - `reports/v35/v35_e5_economic.json`, `v35_e5_summary.csv` (pending).
 - `reports/v35/v35_e6_pear.json`.
 - `reports/v35/v35_e7_minimal_shield.json`, `v35_e7_minimal_shield.csv`.
+- `scripts/v35_e8_prefix_search.py` — E8 targeted search.
+- `scripts/v35_e9_cvar_inverse.py` — E9 full CVaR inverse LP.
+- `scripts/v35_e10_dabnet_curve.py` — E10 deployed DAB-Net curve.
+- `reports/v35/v35_e8_prefix_search.json`, `.csv`.
+- `reports/v35/v35_e9_cvar_inverse.json`, `.csv`, `_summary.csv`.
+- `reports/v35/v35_e10_dabnet_curve.json`.
+- `docs/v35_prefix_ladder_theorem.md` — all-binding theorem and open case.

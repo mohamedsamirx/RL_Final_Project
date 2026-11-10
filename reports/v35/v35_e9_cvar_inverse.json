@@ -1,0 +1,19 @@
+{
+  "alpha": 0.2,
+  "beta": 0.5,
+  "summary": [
+    {
+      "family": "directed",
+      "cells": 80,
+      "infeasible": 0,
+      "gap_fraction": 0.0
+    },
+    {
+      "family": "random",
+      "cells": 31,
+      "infeasible": 0,
+      "gap_fraction": 0.0
+    }
+  ],
+  "note": "Full CVaR inverse LP: CVaR epigraph for every candidate action. Infeasibility is a genuine CVaR representability gap; feasibility is a diagnostic over the finite candidate set."
+}

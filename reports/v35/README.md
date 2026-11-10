@@ -26,6 +26,9 @@ certificate: unshielded infeasible, **166.67 AUD** at each state.
 | E5 | Five frozen V27 events | Adaptive absolute cap is **economically dominated**: mean 13.5k vs 96.0k for scalar; fixed 4/4/4/0 is 51.0k. Non-representability is not value. |
 | E6 | PEAR local projection vs global certificate | The gap-exposing cost perturbation is orthogonal to the active tangent space: projection **5.7e-14**, global regret **166.67 AUD**. |
 | E7 | Minimal structural shielding | The minimal shield is the single V33 constraint \(q_1+q_2\le c\); single-band caps fail. |
+| E8 | Targeted prefix-ladder search | **0 gaps in 4,603** adversarial cells; the all-binding, constant-active-set case is **proven** in `docs/v35_prefix_ladder_theorem.md`; the general active-set case remains a conjecture. |
+| E9 | Full CVaR inverse test | **0 CVaR-infeasible cells in 111**; the CVaR-optimal targets are charge-active and charging absorbs the gap. |
+| E10 | Deployed DAB-Net curve | Normalized shape is **exactly constant** across SOC (max deviation 0.0); the curve does **not** contain the V33 capped-low/uncapped-high substructure. Its separate non-representability is a neural-policy artifact, not the shield gap. |
 
 **What this changes.** The analytic V33 theorem, the 166.67 AUD bound and the
 fixed-versus-adaptive distinction survive. The numerical V33/V34 scans are
