@@ -42,7 +42,8 @@ def main() -> None:
         np.array([0, 0, qmax]),
     ]
     rows = []
-    for cap in np.arange(0.0, 5.01, 0.25):
+    caps = sorted(set([*np.arange(0.0, 5.01, 0.25).tolist(), 4.9, 4.99, 4.999, 5.0]))
+    for cap in caps:
         # low state: no shield, target q=(5,0,0)
         # high state: q1+q2<=cap, target from linear V0=0 under the shield
         res = linprog(

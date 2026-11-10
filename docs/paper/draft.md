@@ -2119,10 +2119,12 @@ tests it on small scenario LPs after correcting a concavity-indexing bug. A
 one-sided test produced an apparent 650 vs −20.58 counterexample, but that pair
 is not jointly shield-realizable. The two-band two-sided test finds no genuine
 gap in 22,734 shield-realizable pairs. V33 resolves the scope: a three-band,
-three-scenario **state-dependent** shield has a genuine gap (low state
-unshielded q=(5,0,0); high state q1+q2≤0 target q=(0,0,5); V(6)−V(1)≤750 and
-V(15)−V(10)≥1750 contradict concavity), while **fixed reserve ladders** show
-0 gaps in 2,458 scanned cells. The structural branch is closed for the deployed
+three-scenario **state-dependent** shield has a genuine gap for every cap
+\(c<5\) (low state unshielded q=(5,0,0); high state q1+q2≤0 target q=(0,0,5);
+V(6)−V(1)≤750 and V(15)−V(10)≥1750 contradict concavity). The best common
+concave value incurs at least 166.67 AUD objective regret at one state. The gap
+survives monotone adaptive protection (3,000/3,000), while **fixed reserve
+ladders** show 0 gaps in 2,458 scanned cells. The structural branch is closed for the deployed
 fixed ladder and open for adaptive state-dependent protection. V29's 0.500 sign-consistency cap was withdrawn
 as a tie-counting artifact; corrected values are 0.667 and 0.500. V30 is
 reported in `reports/v30/README.md`; the corrected theory is in

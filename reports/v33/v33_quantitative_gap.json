@@ -1,0 +1,12 @@
+{
+  "best_max_objective_regret": 166.6666666666664,
+  "v_values": [
+    -2249.9999999999995,
+    -1000.0000000000007,
+    0.0,
+    1250.0000000000007
+  ],
+  "lower_bound_sum": 333.3333333333333,
+  "lower_bound_max": 166.66666666666666,
+  "note": "Objective regret in the scenario-LP objective, not market revenue. The LP minimizes the maximum regret over all common concave values on the four sampled energy points."
+}

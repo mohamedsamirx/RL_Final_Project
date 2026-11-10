@@ -35,6 +35,20 @@ def test_minimal_shielding_cap():
     frame = pd.read_csv(OUT / "v33_minimal_shielding.csv")
     assert frame[frame.cap < 5.0].gap.all()
     assert not frame[frame.cap == 5.0].gap.iloc[0]
+    assert frame[frame.cap == 4.999].gap.iloc[0]
+
+
+def test_quantitative_regret_bound_is_attained():
+    payload = json.loads((OUT / "v33_quantitative_gap.json").read_text())
+    assert abs(payload["best_max_objective_regret"] - 500.0 / 3.0) < 1e-6
+    assert abs(payload["lower_bound_max"] - 500.0 / 3.0) < 1e-9
+
+
+def test_monotone_adaptive_shield_still_has_gap():
+    payload = json.loads((OUT / "v33_monotone_scan.json").read_text())
+    summary = {row["mode"]: row for row in payload["summary"]}
+    assert summary["monotone"]["gaps"] == 3000
+    assert summary["nonmonotone"]["gaps"] == 3000
 
 
 def test_v32_two_band_result_still_holds():
