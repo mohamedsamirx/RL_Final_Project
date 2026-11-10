@@ -325,8 +325,8 @@
       "bytes": 3610
     },
     "reports/v30/README.md": {
-      "sha256": "ee64fa6add801a665077aa8ea8e40c60a2e1c401c8469b27e22b2d1afaf2b156",
-      "bytes": 9625
+      "sha256": "a959c8af45ce3ae7289aa878caa7db1b6e8f2d3c68ddd44c0931459f8a1ffa29",
+      "bytes": 9664
     },
     "reports/v30/v30_cabs_returns.csv": {
       "sha256": "33b5ebc72a9e45b6f3c70adfb044a706016c0001a5b821977741e3b929e32f5c",
@@ -373,8 +373,8 @@
       "bytes": 2393
     },
     "docs/v30_advantage_equivalence.md": {
-      "sha256": "4339eb886306538f2c18d5b14712728b990ad4e212bcf2ae3fb5322d58308f79",
-      "bytes": 7644
+      "sha256": "6a9296c60ae1d7d817e995d1fcd7e109e3685df508a325280c25fe3c0883fa8c",
+      "bytes": 7802
     },
     "scripts/v30_cabs_run.py": {
       "sha256": "4a100abf201e10dbc018b8642e538fd19bb4835019bd06d7bce8834982667b84",
@@ -397,8 +397,8 @@
       "bytes": 2814
     },
     "reports/v31/README.md": {
-      "sha256": "28f85d1dd5acb37ed8319f303e0ec8132059974763e735e20dc1d51f7ba93be7",
-      "bytes": 5507
+      "sha256": "994444962e58857bc0beb042f71980c5a8e5356b7e980ce393953d0dcd0c179d",
+      "bytes": 2633
     },
     "reports/v31/v31_search.json": {
       "sha256": "d5f00b69a7d0374693d8a03732044459c18888eb1dae6f680301c14a9f521355",
@@ -443,6 +443,34 @@
     "scripts/v31_minimal_certificate.py": {
       "sha256": "f410142f4c2830574bd1df8216d40db88f455378606961609173bcefd8ce4d15",
       "bytes": 2484
+    },
+    "reports/v32/README.md": {
+      "sha256": "a145eb8d440ab5f65e9c408b275c77e9c22beacf7883b620c89e2dc847af8210",
+      "bytes": 5967
+    },
+    "reports/v32/v32_realizable_search.csv": {
+      "sha256": "3800a1ce582be5ec6a50ebb63c59d53b23d842bdf87a5b99518341d4319af954",
+      "bytes": 4004669
+    },
+    "reports/v32/v32_realizable_search.json": {
+      "sha256": "7e644983bd83b406ed01a78e2335f734762411476bebcb08e1b405646d745570",
+      "bytes": 239
+    },
+    "reports/v32/v32_bounded_gap.json": {
+      "sha256": "e88f322f6a64d60f32e674f8f4a3401a44ecc50716be96c544e12b9820b40928",
+      "bytes": 597
+    },
+    "scripts/v32_realizable_gap.py": {
+      "sha256": "98d1faf58f0c45e5cfdf2ec6d6505e776ed672642244fc0c688185b0c39ef868",
+      "bytes": 5568
+    },
+    "scripts/v32_bounded_gap.py": {
+      "sha256": "2242be23d9238445c5a645f8edc5ba26df10c902bd257691b25e5809e6a3ec66",
+      "bytes": 2453
+    },
+    "tests/test_v32.py": {
+      "sha256": "a9cb2ec2876f9e6f6bba843b6aa3b41b035f9535e5057af1439794d0de4e5da5",
+      "bytes": 1204
     },
     "tests/test_v31.py": {
       "sha256": "fd2f5558c6d394d26220c3d171ee514ab6725f6052a6094f777ea8b75ab8b78b",
@@ -941,7 +969,7 @@
       "bytes": 952
     }
   },
-  "code_commit": "9b9688159c2a8f36960048630c2514b9161e4e29",
+  "code_commit": "129325fd7f3dc81d61811d959031650909e31266",
   "dirty_tree": "?? website/assets/v26/",
   "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
@@ -971,7 +999,8 @@
     "V30: CABS averages 24,597 vs 57,106 for scalar over 41 events and wins 23/41.",
     "V30: 61.4% of onsets begin from a zero-severity trailing day; causal abstention cannot cover them.",
     "V30: the reserve-dual-step representation claim was invalid; the step test is withdrawn.",
-    "V31: corrected inverse test finds a minimal two-band/two-state nonrepresentable shield (650 vs -20.58); the earlier zero-gap result was an indexing bug.",
+    "V31: the one-sided 650 vs -20.58 pair is not jointly shield-realizable; V32 two-sided test finds 0 genuine gaps in 22,734 pairs.",
+    "V32: bounded admissible classes [0,20300], [0,10000], [-1000,20300] also find 0 genuine gaps.",
     "The test panel is reused; this is chronological, not project-blind."
   ]
 }
