@@ -552,6 +552,30 @@
       "sha256": "f595f8243a85331266ae47e49d976622f2e2d65182fb1ea9680be9c088b7a518",
       "bytes": 1984
     },
+    "reports/v34/README.md": {
+      "sha256": "1050845ac9246d0fd667e1de7f1d48525a48ec93c46bf7da4592d8f7269d3efb",
+      "bytes": 5204
+    },
+    "reports/v34/v34_fixed_ladder_search.csv": {
+      "sha256": "3cc6033411619c329207197a17cea72f98e865b1dfe4e20cbdef97e8b7a223f4",
+      "bytes": 186350
+    },
+    "reports/v34/v34_fixed_ladder_search.json": {
+      "sha256": "9876845b58bf0514485f5bf52eaded11ad39aa10ab8ce2c97eb3b91467a0cc7c",
+      "bytes": 233
+    },
+    "docs/v34_shield_representability.md": {
+      "sha256": "a23f79f90ac7a47b3b0e7ee3355f9f2ac0273082d71933bc26e03d027352bfb3",
+      "bytes": 4990
+    },
+    "scripts/v34_fixed_ladder_search.py": {
+      "sha256": "121b30d58d512c4e5419cdbbf1652ca79376b011a5b681635b99afa996c037af",
+      "bytes": 5217
+    },
+    "tests/test_v34.py": {
+      "sha256": "8f9efbba62d0d8658abc4fd788bc83807c6835f97cda02191d504cc49df95e2b",
+      "bytes": 980
+    },
     "tests/test_v31.py": {
       "sha256": "fd2f5558c6d394d26220c3d171ee514ab6725f6052a6094f777ea8b75ab8b78b",
       "bytes": 1737
@@ -1049,7 +1073,7 @@
       "bytes": 952
     }
   },
-  "code_commit": "bae524822eab462e90196860425b72a44b6a60d3",
+  "code_commit": "2bf76d7a881c711143dbd437f60748fa944f6f80",
   "dirty_tree": "?? website/assets/v26/",
   "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
@@ -1083,6 +1107,7 @@
     "V32: bounded admissible classes [0,20300], [0,10000], [-1000,20300] also find 0 genuine gaps in the two-band class.",
     "V33: a genuine three-band state-dependent shield gap exists for every cap c<5 (750 vs 1750); fixed reserve ladders show 0 gaps in 2,458 cells.",
     "V33: the best common concave value incurs 166.67 AUD objective regret at each state; monotone adaptive shields still gap 3000/3000.",
+    "V34: exact c<5 theorem; fixed reserve ladders show 0 gaps in 2,877 sampled cells (conjecture, not theorem).",
     "The test panel is reused; this is chronological, not project-blind."
   ]
 }
