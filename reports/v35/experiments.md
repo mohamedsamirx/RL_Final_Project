@@ -404,7 +404,7 @@ alternatives.
 
 ---
 
-## 8. E8–E10: theorem search, CVaR, and the deployed curve
+## 8. E8–E13: theorem search, CVaR, deployed curves, and the frozen window
 
 ### 8.1 E8 — targeted prefix-ladder search
 
@@ -473,6 +473,55 @@ arbitrary softmax allocation need not be optimal for any concave value. It is
 explicit state-dependent cap on a value-based controller, not of the DAB-Net
 softmax curve.
 
+### 8.4 E11 — active-set boundary
+
+E8 was multi-band but random. E11 targets the exact boundary the all-binding
+theorem does not cover: two bands, two scenarios, two states, one prefix
+constraint, and exactly **one state binding and one not**.
+
+| Quantity | Value |
+|---|---:|
+| Valid boundary cells | **5,420** |
+| Genuine gaps | **0** |
+| Gap rate | 0.00 |
+
+The two-state, one-prefix boundary case is supported. The general
+active-set-changing theorem remains open; E11 is evidence, not a proof.
+
+### 8.5 E12 — the real 20-band value-based curve
+
+E10 tested the DAB-Net softmax curve, which is not the V33 object. E12 tests
+the actual exposed object: the real hypograph scenario LP with a 20-band
+discharge grid, a hand continuation value, and either an explicit absolute cap
+or the fixed 4/4/4/0 ladder.
+
+| Controller | Event-controller cells | Non-representable |
+|---|---:|---:|
+| adaptive cap 2 MWh | 4 | **0** |
+| fixed 4/4/4/0 | 4 | **0** |
+
+The real 20-band value-based curve is **common-concave representable** in all
+eight event-controller cells. The smooth value-based curve does not produce the
+sharp capped-low/uncapped-high target that the synthetic V33 construction
+produces. The structural gap is a minimal-model phenomenon, not a deployed
+20-band curve phenomenon in this sample.
+
+### 8.6 E13 — December 2026 provenance
+
+The window is still frozen and no data exists.
+
+| Field | Value |
+|---|---|
+| Window | 2026-12-01 00:05 through 2026-12-07 24:00 |
+| Frozen | 2026-11-09 |
+| Pre-registration SHA-256 | `3316248771d607f094600e32825192669d836dddfd1d0745f8301ef7e8431145` |
+| Data available | **False** (window is in the future) |
+| FWER claim | **False** |
+| Panel label | reused V26 test panel; December is the only prospective test |
+
+No parameter, candidate, or rule changed. The check is provenance only; it
+does not fetch or modify data.
+
 ## 9. What survives, what changes
 
 ### 9.1 Survives
@@ -497,11 +546,11 @@ softmax curve.
 
 ### 9.3 Still open
 
-- A proof of the prefix-ladder absorption theorem (E2 evidence, not theorem).
+- A proof of the general active-set-changing prefix-ladder theorem (E2/E8/E11 evidence, all-binding case proven).
 - A full CVaR inverse test (E4 is mean-objective).
 - The real-event economic value (E5, running).
-- The 20-band DAB-Net curve’s actual exposure: does the learned curve contain
-  the capped-low / uncapped-high substructure?
+- The 20-band DAB-Net curve’s actual exposure: E10/E12 find no exposure; a
+  sharper real cap/event could still produce one.
 - The December 2026 prospective window.
 
 ---

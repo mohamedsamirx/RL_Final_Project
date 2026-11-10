@@ -119,3 +119,22 @@ def test_december_2026_window_is_still_preregistered():
     assert "2026-12-01 00:05" in text
     assert "2026-12-07 24:00" in text
     assert "FROZEN: 2026-11-09" in text
+
+
+def test_e11_active_set_boundary_no_gap():
+    payload = json.loads((OUT / "v35_e11_active_set.json").read_text())
+    assert payload["valid_boundary_cells"] >= 5000
+    assert payload["gaps"] == 0
+
+
+def test_e12_real_20band_curve_representable():
+    payload = json.loads((OUT / "v35_e12_real_20band_grid.json").read_text())
+    assert all(row["non_representable"] == 0 for row in payload["summary"])
+
+
+def test_e13_december_provenance():
+    payload = json.loads((OUT / "v35_e13_december_check.json").read_text())
+    assert payload["data_available"] is False
+    assert payload["fwer_claim"] is False
+    assert len(payload["preregistration_sha256"]) == 64
+    assert payload["frozen"] == "2026-11-09"

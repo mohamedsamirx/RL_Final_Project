@@ -1,0 +1,10 @@
+{
+  "window": "2026-12-01 00:05 through 2026-12-07 24:00 (Etc/GMT-10)",
+  "frozen": "2026-11-09",
+  "preregistration_sha256": "3316248771d607f094600e32825192669d836dddfd1d0745f8301ef7e8431145",
+  "data_available": false,
+  "reason": "window is in the future; no AEMO archive data exists at check time",
+  "fwer_claim": false,
+  "panel_label": "reused V26 test panel; December window is the only prospective test",
+  "note": "No parameter, candidate, or rule may change after the freeze. This script only records provenance; it does not fetch or modify data."
+}

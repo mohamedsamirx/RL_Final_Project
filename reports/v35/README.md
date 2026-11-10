@@ -29,6 +29,9 @@ certificate: unshielded infeasible, **166.67 AUD** at each state.
 | E8 | Targeted prefix-ladder search | **0 gaps in 4,603** adversarial cells; the all-binding, constant-active-set case is **proven** in `docs/v35_prefix_ladder_theorem.md`; the general active-set case remains a conjecture. |
 | E9 | Full CVaR inverse test | **0 CVaR-infeasible cells in 111**; the CVaR-optimal targets are charge-active and charging absorbs the gap. |
 | E10 | Deployed DAB-Net curve | Normalized shape is **exactly constant** across SOC (max deviation 0.0); the curve does **not** contain the V33 capped-low/uncapped-high substructure. Its separate non-representability is a neural-policy artifact, not the shield gap. |
+| E11 | Active-set boundary | **0 gaps in 5,420** one-binding/one-nonbinding cells; the two-state boundary case is supported, the general theorem remains open. |
+| E12 | Real 20-band value-based curve | **0 non-representable cells in 8** event-controller cells; the smooth value-based curve does not produce the sharp V33 target. |
+| E13 | December 2026 provenance | Window frozen at 2026-11-09; no data; no FWER claim; pre-registration hash recorded. |
 
 **What this changes.** The analytic V33 theorem, the 166.67 AUD bound and the
 fixed-versus-adaptive distinction survive. The numerical V33/V34 scans are
