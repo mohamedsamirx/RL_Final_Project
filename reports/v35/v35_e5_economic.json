@@ -1,0 +1,65 @@
+{
+  "events": [
+    "v27_val_2024_05_long_highopp",
+    "v27_val_2024_06_calm",
+    "v27_val_2024_09_single15k",
+    "v27_val_2024_11_long",
+    "v27_val_2025_06_long_highopp"
+  ],
+  "controllers": [
+    "scalar_r16",
+    "fixed_4_4_4_0",
+    "absolute_cap_2",
+    "absolute_cap_4",
+    "conservative_hand"
+  ],
+  "panel": "reused V27 validation events; not a fresh holdout",
+  "summary": [
+    {
+      "controller": "absolute_cap_2",
+      "mean_revenue": 13534.40372677274,
+      "min_revenue": 1367.5091602558095,
+      "mean_gain_vs_scalar": -82497.161642426,
+      "min_gain_vs_scalar": -158630.57155892256,
+      "wins_vs_scalar": 2,
+      "events": 5
+    },
+    {
+      "controller": "absolute_cap_4",
+      "mean_revenue": 13534.40372677274,
+      "min_revenue": 1367.5091602558095,
+      "mean_gain_vs_scalar": -82497.161642426,
+      "min_gain_vs_scalar": -158630.57155892256,
+      "wins_vs_scalar": 2,
+      "events": 5
+    },
+    {
+      "controller": "conservative_hand",
+      "mean_revenue": 96031.56536919874,
+      "min_revenue": 2355.236988108045,
+      "mean_gain_vs_scalar": 0.0,
+      "min_gain_vs_scalar": 0.0,
+      "wins_vs_scalar": 0,
+      "events": 5
+    },
+    {
+      "controller": "fixed_4_4_4_0",
+      "mean_revenue": 51049.803840052555,
+      "min_revenue": 8631.358187798327,
+      "mean_gain_vs_scalar": -44981.761529146184,
+      "min_gain_vs_scalar": -115314.52507065257,
+      "wins_vs_scalar": 2,
+      "events": 5
+    },
+    {
+      "controller": "scalar_r16",
+      "mean_revenue": 96031.56536919874,
+      "min_revenue": 2355.236988108045,
+      "mean_gain_vs_scalar": 0.0,
+      "min_gain_vs_scalar": 0.0,
+      "wins_vs_scalar": 0,
+      "events": 5
+    }
+  ],
+  "note": "Adaptive absolute caps do not co-move with stored energy. The fixed ladder is the V27 winner. Reused panel; no FWER claim."
+}

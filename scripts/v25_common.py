@@ -1110,6 +1110,8 @@ def _controller_bid(
         reserve_mwh=reserve,
         reserve_price_threshold=SPIKE_THRESHOLD,
         reserve_ladder=ladder,
+        absolute_cap_mwh=controller.get("absolute_cap_mwh"),
+        absolute_cap_threshold=float(controller.get("absolute_cap_threshold", SPIKE_THRESHOLD)),
         p_d_grid=np.asarray(GRID6, dtype=float),
         diagnostics_sink=sink,
     )

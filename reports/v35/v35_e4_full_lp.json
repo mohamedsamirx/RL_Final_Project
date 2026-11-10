@@ -1,0 +1,23 @@
+{
+  "trials": 80,
+  "summary": [
+    {
+      "family": "charge_active",
+      "cells": 4,
+      "gaps": 0,
+      "gap_fraction": 0.0,
+      "median_regret": 1.7490144728071755e-06
+    },
+    {
+      "family": "standard",
+      "cells": 37,
+      "gaps": 13,
+      "gap_fraction": 0.35135135135135137,
+      "median_regret": 29.780094320361457
+    }
+  ],
+  "cells": 41,
+  "gaps": 13,
+  "gap_fraction": 0.3170731707317073,
+  "note": "Reduced full LP with charging and a 0/qmax candidate set. The inverse test is a sufficient certificate over the candidate set; feasibility over the subset is only a diagnostic."
+}

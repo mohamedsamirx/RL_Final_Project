@@ -1,0 +1,97 @@
+"""V35: corrected rationalizability, E1-E7 regression tests."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from v35_common import best_max_regret, feasible, simplex_vertices
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "reports/v35"
+
+
+def _v33_states():
+    prices = np.array([150.0, 350.0, 650.0])
+    bands = np.array([100.0, 300.0, 500.0])
+    weights = np.ones(3) / 3.0
+    masks = (prices[:, None] >= bands[None, :]).astype(float)
+    coeff = (weights[:, None] * masks * prices[:, None]).sum(axis=0)
+    states = [
+        dict(energy=6.0, q=np.array([5.0, 0.0, 0.0]), c=coeff),
+        dict(energy=15.0, q=np.array([0.0, 0.0, 5.0]), c=coeff),
+    ]
+    vertices = [simplex_vertices(3, 5.0)] * 2
+    return states, vertices, masks, prices, weights
+
+
+def test_corrected_v33_certificate():
+    states, vertices, masks, prices, weights = _v33_states()
+    assert not feasible(states, vertices, masks, prices, weights, monotone=True)
+    payload = best_max_regret(states, vertices, masks, prices, weights, monotone=True)
+    assert payload["success"]
+    assert abs(payload["best_max_regret"] - 500.0 / 3.0) < 1e-6
+    assert all(abs(r - 500.0 / 3.0) < 1e-6 for r in payload["state_regrets"])
+
+
+def test_e1_20_band_directed_gap():
+    frame = pd.read_csv(OUT / "v35_e1_band_gap.csv")
+    cell = frame[
+        (frame.family == "directed")
+        & (frame.n_bands == 20)
+        & (frame.n_scen == 10)
+    ]
+    assert len(cell) == 100
+    assert bool(cell.gap_monotone.all())
+
+
+def test_e2_fixed_ladder_no_genuine_gap():
+    frame = pd.read_csv(OUT / "v35_e2_fixed_ladder.csv")
+    assert len(frame) >= 300
+    assert int(frame.gap_monotone.sum()) == 0
+
+
+def test_e3_general_and_prefix_fixed_ladder_no_genuine_gap():
+    frame = pd.read_csv(OUT / "v35_e3_general_ladder.csv")
+    assert len(frame) >= 580
+    assert int(frame.gap_monotone.sum()) == 0
+
+
+def test_e4_charging_standard_gap_and_charge_active_absence():
+    frame = pd.read_csv(OUT / "v35_e4_full_lp.csv")
+    standard = frame[frame.family == "standard"]
+    charge_active = frame[frame.family == "charge_active"]
+    assert len(standard) > 0
+    assert int(standard.gap.sum()) >= 1
+    assert len(charge_active) > 0
+    assert int(charge_active.gap.sum()) == 0
+
+
+def test_e5_adaptive_absolute_cap_is_dominated():
+    summary = pd.read_csv(OUT / "v35_e5_summary.csv").set_index("controller")
+    scalar = float(summary.loc["scalar_r16", "mean_revenue"])
+    fixed = float(summary.loc["fixed_4_4_4_0", "mean_revenue"])
+    adaptive = float(summary.loc["absolute_cap_2", "mean_revenue"])
+    assert scalar > fixed > adaptive
+    assert adaptive < 0.5 * scalar
+
+
+def test_e6_pear_normal_projection_is_zero():
+    payload = json.loads((OUT / "v35_e6_pear.json").read_text())
+    assert payload["inverse_feasible"] is False
+    assert abs(payload["best_max_regret"] - 500.0 / 3.0) < 1e-6
+    assert payload["projection_normal_norm"] < 1e-9
+    assert payload["projection_tangent_norm"] > 0.1
+
+
+def test_e7_minimal_shield_is_single_prefix_cap():
+    payload = json.loads((OUT / "v35_e7_minimal_shield.json").read_text())
+    minimal = payload["minimal"]
+    assert len(minimal) == 3
+    for row in minimal:
+        assert row["subset"] == [0, 1]
+        assert row["n_constraints"] == 1
+        assert row["gap"] is True

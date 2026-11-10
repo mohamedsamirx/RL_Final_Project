@@ -1,0 +1,85 @@
+{
+  "prices": [
+    150.0,
+    350.0,
+    650.0
+  ],
+  "bands": [
+    100.0,
+    300.0,
+    500.0
+  ],
+  "weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "coeff": [
+    383.3333333333333,
+    333.3333333333333,
+    216.66666666666666
+  ],
+  "q_low": [
+    5.0,
+    0.0,
+    0.0
+  ],
+  "q_high": [
+    0.0,
+    0.0,
+    5.0
+  ],
+  "q_alt": [
+    5.0,
+    0.0,
+    0.0
+  ],
+  "active_normal": [
+    1.0,
+    1.0,
+    0.0
+  ],
+  "tangent_basis": [
+    [
+      0.7071067811865477,
+      0.0
+    ],
+    [
+      -0.7071067811865474,
+      0.0
+    ],
+    [
+      0.0,
+      1.0
+    ]
+  ],
+  "inverse_feasible": false,
+  "best_max_regret": 166.66666666666663,
+  "state_regrets": [
+    166.66666666666663,
+    166.66666666666663
+  ],
+  "delta_normal": [
+    166.66666666666666,
+    166.66666666666666,
+    0.0
+  ],
+  "projection_normal": [
+    4.019436694230465e-14,
+    -4.019436694230463e-14,
+    0.0
+  ],
+  "projection_normal_norm": 5.684341886080802e-14,
+  "delta_tangent": [
+    1.0,
+    -1.0,
+    0.0
+  ],
+  "projection_tangent": [
+    1.0000000000000002,
+    -0.9999999999999997,
+    0.0
+  ],
+  "projection_tangent_norm": 1.414213562373095,
+  "conclusion": "The cost perturbation that exposes the global gap is orthogonal to the active-constraint tangent space. PEAR's local projected error is zero; the inverse problem is infeasible with 166.67 AUD regret."
+}

@@ -1,0 +1,23 @@
+{
+  "bands": 5,
+  "scenarios": 3,
+  "states": 4,
+  "trials": 1500,
+  "summary": [
+    {
+      "family": "general",
+      "cells": 300,
+      "gaps_unrestricted": 2,
+      "gaps_monotone": 0,
+      "gap_fraction": 0.0
+    },
+    {
+      "family": "prefix",
+      "cells": 288,
+      "gaps_unrestricted": 0,
+      "gaps_monotone": 0,
+      "gap_fraction": 0.0
+    }
+  ],
+  "note": "General lower-triangular H with unit diagonal and random positive off-diagonal coefficients, compared with the prefix ladder H[k,:k+1]=1. Same R at every state; targets from a common linear V0 under the shield; corrected finite-point inverse LP."
+}

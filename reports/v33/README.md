@@ -1,5 +1,14 @@
 # V33: The shield gap is real for state-dependent protection; no fixed-ladder gap demonstrated
 
+> **Correction (V35, 2026-11-10).** The analytic three-band theorem and the
+> 166.67 AUD objective-regret bound stand and are reproduced by the corrected
+> LP. The **numerical** scans in this report used a V32 `feasible` LP that was
+> not a concavity test: it carried values only at the target points and
+> linearised the alternatives. Those scan counts are superseded by the
+> corrected V35 scans. See [`reports/v35/experiments.md`](../v35/experiments.md):
+> the directed 20-band/10-scenario gap is 100/100; fixed ladders show 0 genuine
+> gaps in 311 (E2) + 588 (E3) cells.
+
 **Status:** V33 report. v28's three-band counterexample is verified: a
 state-dependent price-contingent shield can implement a bid pair that no common
 concave continuation value can reproduce without the shield. But the gap does

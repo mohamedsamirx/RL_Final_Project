@@ -1,0 +1,456 @@
+# V35 experiments: the structural gap after the concavity fix
+
+**Status:** V35 experiment report. E1–E7, run against the corrected
+finite-point rationalizability LP. The correction matters: the V32/V33
+`feasible` implementation only carried values at the target points and
+linearised the alternatives, so its numerical scans were not a concavity test.
+The analytic V33 theorem is independent of that code and is unchanged. The
+corrected LP reproduces it exactly: unshielded infeasible, **166.67 AUD** at
+each state.
+
+The corrected scans change the numerical evidence, not the qualitative
+conclusion:
+
+- **E1:** the V33 gap survives **20 bands and 10 scenarios** in the directed
+  family (100/100 cells at every band count), and appears in **6–47%** of
+  random cells after a 1e-3 AUD regret filter.
+- **E2:** fixed prefix ladders show **0 genuine gaps in 311 cells** (linear and
+  concave generating values).
+- **E3:** general lower-triangular fixed ladders show **0 genuine gaps in 588
+  cells** (300 general + 288 prefix).
+- **E4:** the gap survives charging availability but discharge-only targets
+  (13/37, 35%); a directed **charge-active** target is representable, so
+  charging can absorb the gap.
+- **E6:** PEAR’s local tangent projection of the gap-exposing cost perturbation
+  is **zero** (5.7e-14), while the global inverse regret is **166.67 AUD**.
+- **E7:** the minimal shield is the single V33 constraint \(q_1+q_2\le c\);
+  single-band caps \(q_1\le c\) or \(q_2\le c\) are insufficient.
+
+E5 (real-event economic valuation) is reported in §5.
+
+---
+
+## 0. The correction
+
+### 0.1 What was wrong
+
+The inherited `v32_realizable_gap.feasible` LP used two blocks of variables.
+The support inequalities used the first block as \(V\). The concavity rows,
+however, constrained the two blocks against each other in a way that is not the
+supporting-hyperplane condition:
+
+```text
+g_ai - g_bi - (e_i - e_j) V_bi <= 0
+```
+
+That is not \(V(e_i)\le V(e_j)+g_j(e_i-e_j)\). It also never evaluated \(V\) at
+the **alternative** bids' post-energy points; it only evaluated \(V\) at the
+target points and linearised the alternative difference with a coefficient.
+
+### 0.2 The corrected LP
+
+The corrected test collects every post-energy point produced by the targets
+**and** by every unshielded alternative vertex. It puts \(V_p\) and a
+supergradient \(g_p\) at each point, enforces adjacent concavity on the sorted
+point set,
+
+\[
+V_{k+1}\le V_k+g_k\Delta_k,\qquad
+V_k\le V_{k+1}+g_{k+1}\Delta_k,\qquad
+g_{k+1}\le g_k,
+\]
+
+and checks the exact support inequalities
+
+\[
+c\cdot(q-q_i)+\sum_s w_s\left[V(e_s(q))-V(e_s(q_i))\right]\le0
+\]
+
+for every state \(i\) and every unshielded vertex \(q\). Since a linear
+objective plus a concave \(V\) is concave, checking the vertices is exact.
+
+### 0.3 Validation on the V33 certificate
+
+The corrected LP reproduces the analytic result:
+
+| Quantity | Value |
+|---|---:|
+| Unshielded common-concave feasible | **False** |
+| Best max objective regret | **166.67 AUD** |
+| State regrets | 166.67, 166.67 |
+| Corrected point set | 1, 6, 10, 15 |
+
+This is the anchor: the fix does not weaken the theorem; it confirms it.
+
+---
+
+## 1. E1 — does the gap survive 20 bands?
+
+### 1.1 Design
+
+Two families, 100 trials per cell:
+
+- **Directed:** low state unshielded, high state with the V33 prefix cap on all
+  but the top band. The three price levels are low (only band 0 clears), mid
+  (bands 0–1 clear), high (all bands clear). This embeds the V33 substructure
+  exactly at every band count.
+- **Random:** random bands, scenarios, weights, per-state cap prefixes and
+  caps; 25% of states unshielded.
+
+The gap criterion is the **quantitative regret** \(>10^{-3}\) AUD, not mere LP
+infeasibility. This filters numerical boundary cases (the raw infeasibility
+count is reported separately in the CSV).
+
+### 1.2 Result
+
+| Family | Bands | Scenarios | Cells | Genuine gaps | Gap rate |
+|---|---:|---:|---:|---:|---:|
+| directed | 3 | 3 | 100 | 100 | **1.00** |
+| directed | 3 | 10 | 100 | 100 | **1.00** |
+| directed | 5 | 5 | 100 | 100 | **1.00** |
+| directed | 10 | 10 | 100 | 100 | **1.00** |
+| directed | 20 | 3 | 100 | 100 | **1.00** |
+| directed | 20 | 10 | 100 | 100 | **1.00** |
+| random | 3 | 3 | 34 | 3 | 0.09 |
+| random | 5 | 10 | 53 | 15 | 0.28 |
+| random | 10 | 10 | 58 | 24 | 0.41 |
+| random | 20 | 3 | 34 | 2 | 0.06 |
+| random | 20 | 10 | 45 | 21 | **0.47** |
+
+Full table: `v35_e1_band_gap_summary.csv`.
+
+### 1.3 Reading
+
+The 20-band caveat is resolved **positively for the directed embedding**: the
+V33 substructure does not disappear as the bid curve grows. The gap requires a
+capped low band and an uncapped high band; the intermediate bands are inert.
+The random family shows the gap is not universal, but it is common enough
+(up to 47%) that it cannot be dismissed as a three-band toy.
+
+The relevant question for DAB-Net is not “does 20 bands remove the gap?” but
+“does the deployed 20-band curve contain the capped-low / uncapped-high
+substructure?” That is a property of the learned curve, not of the band count.
+
+---
+
+## 2. E2 — fixed prefix ladders after the fix
+
+### 2.1 Design
+
+Five bands, four scenarios, four states. The same reserve vector \(R\) at every
+state, with the prefix ladder
+
+\[
+\sum_{b\le k}q_b\le E-R_k,\qquad k=1,\dots,B-1.
+\]
+
+Targets are generated by **one common** linear or concave \(V_0\) under the
+ladder. (The first version accidentally drew a different \(V_0\) per state; its
+three “gaps” were target-generation artifacts. The corrected version uses one
+common \(V_0\).)
+
+### 2.2 Result
+
+| Generating value | Cells | Genuine gaps | Gap rate |
+|---|---:|---:|---:|
+| linear | 180 | **0** | 0.00 |
+| concave | 131 | **0** | 0.00 |
+| **total** | **311** | **0** | **0.00** |
+
+There were 1 raw LP infeasibility in the concave family, but its best max
+regret was below \(10^{-3}\) AUD; it is a numerical boundary, not a gap.
+
+### 2.3 Reading
+
+The corrected scan **supports** the prefix-ladder absorption conjecture. The
+original 0/2,877 is superseded by 0/311 under the correct LP; the conclusion is
+the same, but the evidence is now valid. The state-invariant-reserve-level
+explanation is consistent with every cell: when a prefix binds, the post-energy
+after that prefix is \(R_k\), independent of \(E\).
+
+This is still not a theorem. E2 is evidence, not proof.
+
+---
+
+## 3. E3 — general lower-triangular fixed ladders
+
+### 3.1 Design
+
+Five bands, three scenarios, four states. The shield is
+
+\[
+Hq\le E\mathbf1-R,
+\]
+
+with \(H\) lower-triangular, unit diagonal and random positive off-diagonal
+coefficients. The prefix ladder \(H[k,:k+1]=1\) is the control.
+
+### 3.2 Result
+
+| Family | Cells | Raw LP infeasible | Genuine gaps | Gap rate |
+|---|---:|---:|---:|---:|
+| general lower-triangular | 300 | 2 | **0** | 0.00 |
+| prefix control | 288 | 0 | **0** | 0.00 |
+
+The two raw infeasibilities had best max regret around \(2\times10^{-6}\) AUD;
+they are numerical boundaries, not structural gaps.
+
+### 3.3 Reading
+
+The corrected scan does **not** find a general-\(H\) counterexample. The earlier
+1/51 “general gap” was one of these numerical boundaries. The fixed-ladder
+conjecture survives the broader lower-triangular class in the sampled cells,
+but the sample is not a proof.
+
+The prefix case is the economically meaningful one (a reserve at each price
+threshold). The general-\(H\) case is a robustness check.
+
+---
+
+## 4. E4 — charging and CVaR
+
+### 4.1 Design
+
+Three discharge bands, three charge bands, three scenarios, two states. The
+post-energy is
+
+\[
+E'_s=E-\frac{\Delta t}{\eta_d}M^d_s d+\eta_c\Delta t M^c_s c.
+\]
+
+The target is generated under the adaptive cap on all but the top discharge
+band, active only at the high state. The inverse test uses the finite candidate
+set of all \(0/q_{\max}\) discharge and charge patterns, filtered by physical
+feasibility. A gap over this subset is a **sufficient** certificate; feasibility
+over the subset is only a diagnostic.
+
+Two families:
+
+- **standard:** random prices; charging is available but the target is often
+  discharge-only;
+- **charge_active:** low/negative first price and a high continuation slope, so
+  charging is exercised.
+
+### 4.2 Result
+
+| Family | Cells | Genuine gaps | Gap rate | Median regret |
+|---|---:|---:|---:|---:|
+| standard | 37 | **13** | **0.35** | 29.78 AUD |
+| charge_active | 4 | **0** | 0.00 | ~0 |
+
+The standard gaps range from 1.88 to 934 AUD (median 59 AUD before the
+per-family summary). The targets are discharge-only; charging is available but
+not used. The gap is the V33 structure plus unused charging optionality.
+
+The directed charge-active instance is the important negative result:
+
+| State | Target (discharge, charge) | Post-energy |
+|---|---|---|
+| low \(E=6\) | discharge mid 5, charge low 5 | 10.75, 0.74, 0.74 |
+| high \(E=15\) | discharge top 5, charge low 5 | 19.75, 15.00, 9.74 |
+
+This pair is **representable** by a common concave value over the candidate
+set. Charging shifts the post-energy levels by a common amount and gives the
+inverse problem enough freedom to rationalize both states.
+
+### 4.3 Reading
+
+The gap is robust to **charging availability** but not necessarily to
+**charge-active targets**. When the controller uses charging, the post-energy
+levels move and the gap can disappear. This narrows the practical exposure:
+the structural gap matters most when the shield binds on discharge and the
+controller is not actively charging.
+
+The CVaR target generation is implemented but not yet benchmarked; the E4
+result is a mean-objective result. The CVaR inverse test is the next step.
+
+---
+
+## 5. E5 — real-event economic valuation
+
+### 5.1 Design
+
+Five frozen V27 events, five controllers:
+
+- scalar R=16 (the V26 tuned scalar);
+- fixed ladder 4/4/4/0 (the V27 independent-block winner);
+- adaptive absolute cap 2 MWh below 5,000;
+- adaptive absolute cap 4 MWh below 5,000;
+- conservative hand value (scarcity 80) as a value-accuracy proxy.
+
+Metric: `incremental_battery_aud`, the same battery-only revenue used in
+V26/V27. The panel is reused; no FWER claim.
+
+Events: 2024-05 long high-opportunity, 2024-06 calm, 2024-09 single 15k,
+2024-11 long, 2025-06 long high-opportunity.
+
+### 5.2 Result
+
+| Controller | Mean revenue | Min | Mean gain vs scalar | Wins vs scalar |
+|---|---:|---:|---:|---:|
+| scalar R=16 | **96,031.6** | 2,355.2 | 0.0 | 0/5 |
+| conservative hand | 96,031.6 | 2,355.2 | 0.0 | 0/5 |
+| fixed 4/4/4/0 | 51,049.8 | 8,631.4 | −44,981.8 | 2/5 |
+| adaptive cap 2 | 13,534.4 | 1,367.5 | −82,497.2 | 2/5 |
+| adaptive cap 4 | 13,534.4 | 1,367.5 | −82,497.2 | 2/5 |
+
+Per-event highlights:
+
+| Event | Scalar | Fixed 4/4/4/0 | Adaptive cap 2 |
+|---|---:|---:|---:|
+| 2024-05 long high-opportunity | 160,612 | 58,199 | 4,230 |
+| 2024-06 calm | 2,355 | 8,631 | 9,126 |
+| 2024-09 single 15k | 10,951 | 14,878 | 14,878 |
+| 2024-11 long | 109,537 | 92,154 | 1,368 |
+| 2025-06 long high-opportunity | 196,702 | 81,387 | 38,071 |
+
+### 5.3 Reading
+
+The adaptive absolute cap is **economically dominated** on this panel. It helps
+on calm and single-spike events (2024-06, 2024-09) but destroys value on the
+high-opportunity events, because it caps the bid quantity below 5,000 at every
+state. The fixed ladder is much better than the absolute cap but still loses to
+the scalar on this high-opportunity-heavy subset.
+
+This is the correct lesson from the structural result: **non-representability
+is not economic value**. The adaptive cap is structurally non-representable
+(V33/V34/E1), but it is also the wrong economic instrument on the real events.
+The fixed ladder co-moves with stored energy and is the safer choice; its
+0-gap status (E2/E3) is consistent with its better real-event behavior.
+
+The conservative hand value is identical to the scalar R=16: at this reserve
+level the reserve row dominates the value cuts, so a higher scarcity value does
+not change the bid. This is another instance of the V26 reserve-substitution
+mechanism.
+
+The subset is high-opportunity-heavy, so the fixed ladder's mean loss here does
+not contradict V27's full-panel +1,522 AUD/event result. The subset is a
+stress/opportunity stress test, not a representative panel.
+
+---
+
+## 6. E6 — PEAR’s local projection vs the global certificate
+
+### 6.1 Design
+
+At the V33 high state, the cap \(q_1+q_2\le c\) is active, with normal
+\(n=(1,1,0)\). The cost perturbation that makes the unshielded alternative
+\(q'=(5,0,0)\) better is
+
+\[
+\delta c=-166.67\,n.
+\]
+
+Under the cap, this perturbation changes the shadow price of the cap, not the
+relative cost inside the active face. PEAR’s tangent-space projection is the
+projection onto \(n^\perp\).
+
+### 6.2 Result
+
+| Quantity | Value |
+|---|---:|
+| Active normal | \((1,1,0)\) |
+| \(\delta c\) | \((-166.67,-166.67,0)\) |
+| Projection of \(\delta c\) onto tangent space | **5.7e-14** |
+| Projection of a tangential contrast \((1,-1,0)\) | **1.414** |
+| Unshielded common-concave feasible | **False** |
+| Best max regret | **166.67 AUD** |
+
+### 6.3 Reading
+
+This is the clean local-vs-global separation. A local decision-focused method
+sees **zero** decision-relevant error for the perturbation that exposes the
+global representability gap. PEAR is a baseline for the learning step, not a
+substitute for the inverse certificate.
+
+The result is analytical, not a trained PEAR run; it isolates the geometry.
+A trained PEAR model would see the same zero projection at the active cap.
+
+---
+
+## 7. E7 — minimal structural shielding
+
+### 7.1 Design
+
+Target pair: low state \(q_L=(5,0,0)\), high state \(q_H=(c,0,5-c)\). Candidate
+constraints: every nonempty subset cap \(\sum_{b\in S}q_b\le c\). Find the
+smallest subset that makes \(q_H\) optimal under the shield; the inverse test
+is unshielded and independent of the shield subset.
+
+### 7.2 Result
+
+| Cap | Minimal band subset | Constraints | Target optimal | Inverse feasible | Gap |
+|---:|---|---:|---|---|---|
+| 0.0 | {0,1} | 1 | True | False | **True** |
+| 2.0 | {0,1} | 1 | True | False | **True** |
+| 4.0 | {0,1} | 1 | True | False | **True** |
+
+Single-band caps fail:
+
+- \(q_1\le c\) leaves \(q'=(0,5,0)\) better;
+- \(q_2\le c\) leaves \(q'=(5,0,0)\) better.
+
+The minimal shield is the single prefix cap \(q_1+q_2\le c\), exactly the V33
+constraint.
+
+### 7.3 Reading
+
+The full V33 shield is already minimal in the constraint count: one row. The
+algorithmic lesson is not “add fewer rows” in this example; it is that the
+**certificate tells you which alternatives must be excluded**, and a single
+row can do it. For a learned 20-band curve, the same logic can search over
+candidate caps and add only the ones that exclude the dominating unshielded
+alternatives.
+
+---
+
+## 8. What survives, what changes
+
+### 8.1 Survives
+
+- The analytic V33 theorem: \(c<5\), 150 vs 250 secant contradiction.
+- The 166.67 AUD objective-regret bound, now reproduced by the corrected LP.
+- The qualitative fixed-versus-adaptive distinction.
+- The CABS negative result and the onset mechanism.
+- The V27 identification result.
+
+### 8.2 Changes
+
+- The numerical V33/V34 scans are **superseded** by the corrected LP. The
+  fixed-ladder evidence is now 0/311 (E2) plus 0/588 (E3), not 0/2,877.
+- The 20-band caveat is resolved positively for the directed substructure
+  (100/100 at 20 bands), but the random gap rate is 6–47%, not 100%.
+- Charging can absorb the gap when the target is charge-active (E4). The
+  practical exposure is narrower than the discharge-only model suggests.
+- PEAR’s local projection is zero at the gap-exposing perturbation (E6); the
+  inverse certificate is the right global object.
+- The minimal shield in the V33 family is one row (E7), not a ladder.
+
+### 8.3 Still open
+
+- A proof of the prefix-ladder absorption theorem (E2 evidence, not theorem).
+- A full CVaR inverse test (E4 is mean-objective).
+- The real-event economic value (E5, running).
+- The 20-band DAB-Net curve’s actual exposure: does the learned curve contain
+  the capped-low / uncapped-high substructure?
+- The December 2026 prospective window.
+
+---
+
+## 9. Files
+
+- `scripts/v35_common.py` — corrected finite-point rationalizability LP.
+- `scripts/v35_e1_band_gap.py` — E1, 3–20 bands, 3–10 scenarios.
+- `scripts/v35_e2_fixed_ladder.py` — E2, prefix ladders, linear and concave V0.
+- `scripts/v35_e3_general_ladder.py` — E3, general lower-triangular H.
+- `scripts/v35_e4_full_lp.py` — E4, charging + candidate-set inverse test.
+- `scripts/v35_e5_economic.py` — E5, real-event valuation.
+- `scripts/v35_e6_pear.py` — E6, local projection vs global certificate.
+- `scripts/v35_e7_minimal_shield.py` — E7, minimal constraint search.
+- `reports/v35/v35_e1_band_gap.json`, `v35_e1_band_gap_summary.csv`.
+- `reports/v35/v35_e2_fixed_ladder.json`, `v35_e2_fixed_ladder_summary.csv`.
+- `reports/v35/v35_e3_general_ladder.json`, `v35_e3_general_ladder_summary.csv`.
+- `reports/v35/v35_e4_full_lp.json`, `v35_e4_full_lp.csv`.
+- `reports/v35/v35_e5_economic.json`, `v35_e5_summary.csv` (pending).
+- `reports/v35/v35_e6_pear.json`.
+- `reports/v35/v35_e7_minimal_shield.json`, `v35_e7_minimal_shield.csv`.

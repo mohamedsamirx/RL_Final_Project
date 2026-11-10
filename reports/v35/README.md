@@ -6,6 +6,35 @@ research, and energy-market venues, mirrored against V26–V34.
 **Full review:** [`reports/v35/literature_review.md`](literature_review.md)
 (~16k words, ~100-paper annotated bibliography, 14-experiment reuse plan).
 
+**Experiments:** [`reports/v35/experiments.md`](experiments.md) — E1–E7, run
+against a corrected finite-point rationalizability LP.
+
+## Experiments at a glance
+
+The inherited V32/V33 `feasible` LP was **not** a concavity test: it carried
+values only at the target points and linearised the alternatives. The corrected
+LP collects every target and alternative post-energy point and enforces the
+supporting-hyperplane inequalities exactly. It reproduces the analytic V33
+certificate: unshielded infeasible, **166.67 AUD** at each state.
+
+| ID | Experiment | Result |
+|---|---|---|
+| E1 | 3–20 bands, 3–10 scenarios | Directed V33 substructure gaps **100/100 at 20 bands and 10 scenarios**; random cells gap **6–47%** after a 1e-3 AUD filter. |
+| E2 | Fixed prefix ladders, linear and concave V0 | **0 genuine gaps in 311 cells**. The 0/2,877 is superseded by 0/311 under the corrected LP; the conclusion is unchanged. |
+| E3 | General lower-triangular fixed ladders | **0 genuine gaps in 588 cells** (300 general + 288 prefix). |
+| E4 | Reduced full LP with charging | **13/37 (35%)** gaps when the target is discharge-only; a directed **charge-active** target is representable, so charging can absorb the gap. |
+| E5 | Five frozen V27 events | Adaptive absolute cap is **economically dominated**: mean 13.5k vs 96.0k for scalar; fixed 4/4/4/0 is 51.0k. Non-representability is not value. |
+| E6 | PEAR local projection vs global certificate | The gap-exposing cost perturbation is orthogonal to the active tangent space: projection **5.7e-14**, global regret **166.67 AUD**. |
+| E7 | Minimal structural shielding | The minimal shield is the single V33 constraint \(q_1+q_2\le c\); single-band caps fail. |
+
+**What this changes.** The analytic V33 theorem, the 166.67 AUD bound and the
+fixed-versus-adaptive distinction survive. The numerical V33/V34 scans are
+superseded by the corrected LP. The 20-band caveat is resolved positively for
+the directed substructure, but the random gap rate is not 100%. Charging and
+economic valuation both narrow the practical exposure: the adaptive absolute
+cap is structurally non-representable **and** economically worse on the real
+events.
+
 ## The one-paragraph verdict
 
 The qualitative claim “a state-dependent constraint can encode a policy that no
