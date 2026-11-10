@@ -198,9 +198,12 @@ full CVaR LP.
 ## 5. Empirical status of the corrected test
 
 The earlier 1,836-state step-range test is **not evidence** for or against
-representability, because it measured the wrong object. The V31 script tests the
-exact linear system above on small scenario LPs and searches for a minimal
-nonrepresentable shield. The result is reported in `reports/v31/README.md`.
+representability, because it measured the wrong object. V31 fixed a concavity
+indexing bug and produced an apparent one-sided counterexample; V32 showed that
+pair is not jointly shield-realizable. The correct two-sided test
+(shielded-common-feasible and unshielded-infeasible) finds **0 genuine gaps in
+22,734 pairs**, including bounded marginal-value classes. See
+`reports/v32/README.md`.
 
 ## 6. Limits
 

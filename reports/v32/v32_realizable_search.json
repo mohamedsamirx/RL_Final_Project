@@ -1,0 +1,7 @@
+{
+  "tested": 22734,
+  "shielded_feasible": 22734,
+  "genuine_gaps": 0,
+  "first_gap": null,
+  "note": "A genuine gap must be shielded-common-feasible and unshielded-common-infeasible. The V31 counterexample failed the first condition."
+}

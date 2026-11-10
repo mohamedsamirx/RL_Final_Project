@@ -515,10 +515,9 @@ The first V30 representation claim was invalid and is withdrawn: the
 continuation term is weighted by each band's clearing mask, so a state-only
 value does not add a common marginal to every band. Exact representability is
 an inverse-optimization feasibility problem over a concave value function. V31
-finds a minimal nonrepresentable shield (two bands, two scenarios, two states)
-requiring \(g(10.142)\ge650\) and \(g(3.434)\le-20.58\), impossible under
-concavity. The structural-shielding premise is supported; the earlier zero-gap
-result was an indexing bug.
+finds no genuine gap once the target pair is required to be jointly
+shield-realizable: 22,734 pairs, zero unshielded-infeasible cases, including
+bounded marginal-value classes. The structural-shielding branch is closed.
 
 ## 6. What the result does and does not say
 

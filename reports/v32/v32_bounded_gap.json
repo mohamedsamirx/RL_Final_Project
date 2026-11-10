@@ -1,0 +1,37 @@
+{
+  "results": [
+    {
+      "bounds": [
+        null,
+        null
+      ],
+      "shielded_tested": 22734,
+      "genuine_gaps": 0
+    },
+    {
+      "bounds": [
+        0.0,
+        20300.0
+      ],
+      "shielded_tested": 22734,
+      "genuine_gaps": 0
+    },
+    {
+      "bounds": [
+        0.0,
+        10000.0
+      ],
+      "shielded_tested": 22734,
+      "genuine_gaps": 0
+    },
+    {
+      "bounds": [
+        -1000.0,
+        20300.0
+      ],
+      "shielded_tested": 22734,
+      "genuine_gaps": 0
+    }
+  ],
+  "note": "Bounded supergradients restrict the admissible value class."
+}
