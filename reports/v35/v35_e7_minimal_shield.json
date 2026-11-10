@@ -1,0 +1,47 @@
+{
+  "candidate_constraints": "sum_{b in S} q_b <= c for all nonempty S",
+  "caps": [
+    0.0,
+    2.0,
+    4.0
+  ],
+  "minimal": [
+    {
+      "cap": 0.0,
+      "subset": [
+        0,
+        1
+      ],
+      "n_bands": 2,
+      "n_constraints": 1,
+      "target_optimal": true,
+      "inverse_feasible": false,
+      "gap": true
+    },
+    {
+      "cap": 2.0,
+      "subset": [
+        0,
+        1
+      ],
+      "n_bands": 2,
+      "n_constraints": 1,
+      "target_optimal": true,
+      "inverse_feasible": false,
+      "gap": true
+    },
+    {
+      "cap": 4.0,
+      "subset": [
+        0,
+        1
+      ],
+      "n_bands": 2,
+      "n_constraints": 1,
+      "target_optimal": true,
+      "inverse_feasible": false,
+      "gap": true
+    }
+  ],
+  "note": "The inverse test is unshielded and independent of the shield subset.  The minimal shield is the smallest subset that makes the target optimal under the shield.  V33's q_1+q_2<=c is expected to be the minimal single constraint; q_1<=c and q_2<=c alone leave a better unshielded alternative."
+}

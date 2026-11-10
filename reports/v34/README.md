@@ -1,5 +1,12 @@
 # V34: Exact separation, quantitative regret, and the fixed-ladder conjecture
 
+> **Correction (V35, 2026-11-10).** The exact \(c<5\) theorem and the 166.67
+> AUD bound stand and are reproduced by the corrected LP. The **numerical**
+> fixed-ladder scan here (419/0) used the V32 `feasible` LP, which was not a
+> concavity test; it is superseded by the corrected V35 scans. See
+> [`reports/v35/experiments.md`](../v35/experiments.md): 0 genuine fixed-ladder
+> gaps in 311 (E2) + 588 (E3) cells, and the 20-band directed gap is 100/100.
+
 **Status:** V34 report. The three-band state-dependent shield has an exact
 representability gap for every cap \(c<5\), with a 166.67 AUD objective-regret
 lower bound. The gap survives monotone adaptive protection. Fixed reserve

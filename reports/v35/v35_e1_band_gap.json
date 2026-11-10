@@ -1,0 +1,277 @@
+{
+  "trials_per_cell": 100,
+  "quick": false,
+  "summary": [
+    {
+      "family": "directed",
+      "n_bands": 3,
+      "n_scen": 3,
+      "cells": 100,
+      "gaps_unrestricted": 100,
+      "gaps_monotone": 100,
+      "gap_fraction_monotone": 1.0
+    },
+    {
+      "family": "directed",
+      "n_bands": 3,
+      "n_scen": 5,
+      "cells": 100,
+      "gaps_unrestricted": 100,
+      "gaps_monotone": 100,
+      "gap_fraction_monotone": 1.0
+    },
+    {
+      "family": "directed",
+      "n_bands": 3,
+      "n_scen": 10,
+      "cells": 100,
+      "gaps_unrestricted": 100,
+      "gaps_monotone": 100,
+      "gap_fraction_monotone": 1.0
+    },
+    {
+      "family": "directed",
+      "n_bands": 4,
+      "n_scen": 3,
+      "cells": 100,
+      "gaps_unrestricted": 100,
+      "gaps_monotone": 100,
+      "gap_fraction_monotone": 1.0
+    },
+    {
+      "family": "directed",
+      "n_bands": 4,
+      "n_scen": 5,
+      "cells": 100,
+      "gaps_unrestricted": 100,
+      "gaps_monotone": 100,
+      "gap_fraction_monotone": 1.0
+    },
+    {
+      "family": "directed",
+      "n_bands": 4,
+      "n_scen": 10,
+      "cells": 100,
+      "gaps_unrestricted": 100,
+      "gaps_monotone": 100,
+      "gap_fraction_monotone": 1.0
+    },
+    {
+      "family": "directed",
+      "n_bands": 5,
+      "n_scen": 3,
+      "cells": 100,
+      "gaps_unrestricted": 100,
+      "gaps_monotone": 100,
+      "gap_fraction_monotone": 1.0
+    },
+    {
+      "family": "directed",
+      "n_bands": 5,
+      "n_scen": 5,
+      "cells": 100,
+      "gaps_unrestricted": 100,
+      "gaps_monotone": 100,
+      "gap_fraction_monotone": 1.0
+    },
+    {
+      "family": "directed",
+      "n_bands": 5,
+      "n_scen": 10,
+      "cells": 100,
+      "gaps_unrestricted": 100,
+      "gaps_monotone": 100,
+      "gap_fraction_monotone": 1.0
+    },
+    {
+      "family": "directed",
+      "n_bands": 10,
+      "n_scen": 3,
+      "cells": 100,
+      "gaps_unrestricted": 100,
+      "gaps_monotone": 100,
+      "gap_fraction_monotone": 1.0
+    },
+    {
+      "family": "directed",
+      "n_bands": 10,
+      "n_scen": 5,
+      "cells": 100,
+      "gaps_unrestricted": 100,
+      "gaps_monotone": 100,
+      "gap_fraction_monotone": 1.0
+    },
+    {
+      "family": "directed",
+      "n_bands": 10,
+      "n_scen": 10,
+      "cells": 100,
+      "gaps_unrestricted": 100,
+      "gaps_monotone": 100,
+      "gap_fraction_monotone": 1.0
+    },
+    {
+      "family": "directed",
+      "n_bands": 20,
+      "n_scen": 3,
+      "cells": 100,
+      "gaps_unrestricted": 100,
+      "gaps_monotone": 100,
+      "gap_fraction_monotone": 1.0
+    },
+    {
+      "family": "directed",
+      "n_bands": 20,
+      "n_scen": 5,
+      "cells": 100,
+      "gaps_unrestricted": 100,
+      "gaps_monotone": 100,
+      "gap_fraction_monotone": 1.0
+    },
+    {
+      "family": "directed",
+      "n_bands": 20,
+      "n_scen": 10,
+      "cells": 100,
+      "gaps_unrestricted": 100,
+      "gaps_monotone": 100,
+      "gap_fraction_monotone": 1.0
+    },
+    {
+      "family": "random",
+      "n_bands": 3,
+      "n_scen": 3,
+      "cells": 34,
+      "gaps_unrestricted": 15,
+      "gaps_monotone": 3,
+      "gap_fraction_monotone": 0.08823529411764706
+    },
+    {
+      "family": "random",
+      "n_bands": 3,
+      "n_scen": 5,
+      "cells": 46,
+      "gaps_unrestricted": 25,
+      "gaps_monotone": 6,
+      "gap_fraction_monotone": 0.13043478260869565
+    },
+    {
+      "family": "random",
+      "n_bands": 3,
+      "n_scen": 10,
+      "cells": 51,
+      "gaps_unrestricted": 26,
+      "gaps_monotone": 13,
+      "gap_fraction_monotone": 0.2549019607843137
+    },
+    {
+      "family": "random",
+      "n_bands": 4,
+      "n_scen": 3,
+      "cells": 43,
+      "gaps_unrestricted": 21,
+      "gaps_monotone": 7,
+      "gap_fraction_monotone": 0.16279069767441862
+    },
+    {
+      "family": "random",
+      "n_bands": 4,
+      "n_scen": 5,
+      "cells": 44,
+      "gaps_unrestricted": 17,
+      "gaps_monotone": 6,
+      "gap_fraction_monotone": 0.13636363636363635
+    },
+    {
+      "family": "random",
+      "n_bands": 4,
+      "n_scen": 10,
+      "cells": 55,
+      "gaps_unrestricted": 27,
+      "gaps_monotone": 14,
+      "gap_fraction_monotone": 0.2545454545454545
+    },
+    {
+      "family": "random",
+      "n_bands": 5,
+      "n_scen": 3,
+      "cells": 38,
+      "gaps_unrestricted": 14,
+      "gaps_monotone": 4,
+      "gap_fraction_monotone": 0.10526315789473684
+    },
+    {
+      "family": "random",
+      "n_bands": 5,
+      "n_scen": 5,
+      "cells": 50,
+      "gaps_unrestricted": 20,
+      "gaps_monotone": 11,
+      "gap_fraction_monotone": 0.22
+    },
+    {
+      "family": "random",
+      "n_bands": 5,
+      "n_scen": 10,
+      "cells": 53,
+      "gaps_unrestricted": 26,
+      "gaps_monotone": 15,
+      "gap_fraction_monotone": 0.2830188679245283
+    },
+    {
+      "family": "random",
+      "n_bands": 10,
+      "n_scen": 3,
+      "cells": 33,
+      "gaps_unrestricted": 13,
+      "gaps_monotone": 7,
+      "gap_fraction_monotone": 0.21212121212121213
+    },
+    {
+      "family": "random",
+      "n_bands": 10,
+      "n_scen": 5,
+      "cells": 45,
+      "gaps_unrestricted": 14,
+      "gaps_monotone": 9,
+      "gap_fraction_monotone": 0.2
+    },
+    {
+      "family": "random",
+      "n_bands": 10,
+      "n_scen": 10,
+      "cells": 58,
+      "gaps_unrestricted": 32,
+      "gaps_monotone": 24,
+      "gap_fraction_monotone": 0.41379310344827586
+    },
+    {
+      "family": "random",
+      "n_bands": 20,
+      "n_scen": 3,
+      "cells": 34,
+      "gaps_unrestricted": 12,
+      "gaps_monotone": 2,
+      "gap_fraction_monotone": 0.058823529411764705
+    },
+    {
+      "family": "random",
+      "n_bands": 20,
+      "n_scen": 5,
+      "cells": 40,
+      "gaps_unrestricted": 17,
+      "gaps_monotone": 10,
+      "gap_fraction_monotone": 0.25
+    },
+    {
+      "family": "random",
+      "n_bands": 20,
+      "n_scen": 10,
+      "cells": 45,
+      "gaps_unrestricted": 23,
+      "gaps_monotone": 21,
+      "gap_fraction_monotone": 0.4666666666666667
+    }
+  ],
+  "note": "Directed: low state unshielded, high state q_1<=c. Random: per-state cap prefixes and caps, 25% unshielded states. Monotone is the stronger inverse test (g>=0)."
+}

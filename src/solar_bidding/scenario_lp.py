@@ -341,6 +341,8 @@ def solve_hypograph_continuation_scenario_lp_bid(
     reserve_mwh: float = 0.0,
     reserve_price_threshold: float = 5000.0,
     reserve_ladder: Optional[Sequence[tuple[float, float]]] = None,
+    absolute_cap_mwh: Optional[float] = None,
+    absolute_cap_threshold: float = 5000.0,
     diagnostics_sink: Optional[list] = None,
 ) -> BDUBid:
     """Exact Piecewise-Linear Concave Continuation Hypograph Scenario LP.
@@ -513,6 +515,16 @@ def solve_hypograph_continuation_scenario_lp_bid(
             row[:B_d] = (DT / eta_d) * lower_mask_d
             A_ub.append(row)
             b_ub.append(float(max(0.0, energy - reserve)))
+
+    # Optional absolute cap on the bid quantity offered below a price
+    # threshold.  This is the state-independent adaptive cap used by V35 E5:
+    # it does not co-move with stored energy, unlike the fixed reserve ladder.
+    if absolute_cap_mwh is not None and float(absolute_cap_mwh) > 0.0:
+        lower_mask = (p_d_grid < float(absolute_cap_threshold)).astype(np.float64)
+        row_cap = np.zeros(n_vars, dtype=np.float64)
+        row_cap[:B_d] = (DT / eta_d) * lower_mask
+        A_ub.append(row_cap)
+        b_ub.append(float(absolute_cap_mwh))
 
     # Constraint 4: Physical Power Limits
     row_d = np.zeros(n_vars, dtype=np.float64)
