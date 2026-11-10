@@ -285,12 +285,12 @@
       "bytes": 1491
     },
     "reports/v29/README.md": {
-      "sha256": "befda7fe532257c6075271726e3226330c5327fadb3549331d464fd8df70bdb5",
-      "bytes": 7791
+      "sha256": "47e2267b77d5b3d41e8178409c94fd5fb12f7244ad1e4cf0b10fbdb7c092c8b0",
+      "bytes": 7980
     },
     "reports/v29/v29_tables.md": {
-      "sha256": "14af09317b2681ff3baa358f22e2a94dbc56c3a4816b0b42f6019b470ae1939e",
-      "bytes": 2702
+      "sha256": "9e1c7fceddbb7f47b3b2309093465fe3d1858e74346104358c76cbd7d3e4d15e",
+      "bytes": 2798
     },
     "reports/v29/v29_equivalence_full.json": {
       "sha256": "353abf4b0735c6e060709e1608e1f524dd3bba9f3925cb7c7c422e3899972445",
@@ -324,17 +324,89 @@
       "sha256": "6a00bc03f8d57afd8f2656f0070834fde2a427e7d8d44070c4d7c088175200ef",
       "bytes": 3610
     },
+    "reports/v30/README.md": {
+      "sha256": "5a5692ab8e9ef95ae4726e304a6a7a3316ca00e87a9a4c407445de50a9cb3e2d",
+      "bytes": 9159
+    },
+    "reports/v30/v30_cabs_returns.csv": {
+      "sha256": "33b5ebc72a9e45b6f3c70adfb044a706016c0001a5b821977741e3b929e32f5c",
+      "bytes": 10033
+    },
+    "reports/v30/v30_cabs_choices.csv": {
+      "sha256": "83c0742eaa9906473e5a47578ed5318802e9e136145fa771e08629e870dc13b3",
+      "bytes": 5150
+    },
+    "reports/v30/v30_cabs_empirical_v1_returns.csv": {
+      "sha256": "bc520745ecaa940310aa8349a93361a19bf733c15388a2fee991c4229e1724ba",
+      "bytes": 7279
+    },
+    "reports/v30/v30_cabs_empirical_v1_choices.csv": {
+      "sha256": "ab45f9b1949cef0cb0c6a76a08f621007b8fb869da4fae9ce2fc919f09c05b3e",
+      "bytes": 1953
+    },
+    "reports/v30/v30_cabs_v2_prior_returns.csv": {
+      "sha256": "679584f721f9b40ba9aad10531090ac13530e14e65004c3692394e4c3358452a",
+      "bytes": 10034
+    },
+    "reports/v30/v30_cabs_run.json": {
+      "sha256": "5247d62cf8af4eb740f72b89a161435ca3772a3b5413ff523b0a153246d4dae0",
+      "bytes": 128
+    },
+    "reports/v30/v30_onset_hazard.csv": {
+      "sha256": "d1795d5161a6d627cf313bccc31f1537a77306ff85e121443b7d53acd3b36b58",
+      "bytes": 213
+    },
+    "reports/v30/v30_onset_hazard.json": {
+      "sha256": "a4f6cfdd441908a951caf5901a7ef20c34065d003a89f6f51626b2cf9c47d218",
+      "bytes": 1016
+    },
+    "reports/v30/v30_representation_gap.csv": {
+      "sha256": "b4d6fc5b371208129b8ba385b706839b505780c4b54ad53be124b051f771a99e",
+      "bytes": 81944
+    },
+    "reports/v30/v30_representation_gap_summary.csv": {
+      "sha256": "30ef848bc8dedf549662325e9f7bfe0be1e130832eef5ac9735988e04394690b",
+      "bytes": 569
+    },
+    "reports/v30/v30_representation_gap.json": {
+      "sha256": "c327e9e5205159466f708440dcb9d77f1d7569d7bc9df267c8abc30102cc47bc",
+      "bytes": 2393
+    },
+    "docs/v30_advantage_equivalence.md": {
+      "sha256": "5ca627545407c7d942b1f5106b8a6e77490134e7fab31b0de7117cfa8bde485b",
+      "bytes": 8510
+    },
+    "scripts/v30_cabs_run.py": {
+      "sha256": "4a100abf201e10dbc018b8642e538fd19bb4835019bd06d7bce8834982667b84",
+      "bytes": 4230
+    },
+    "scripts/v30_onset_hazard.py": {
+      "sha256": "8d3d5b6cfe3cc70e7a90bdd96a65a784fe2265ee865dcfb32e811cecd0bbadb2",
+      "bytes": 2650
+    },
+    "scripts/v30_representation_gap.py": {
+      "sha256": "ae7eec4419ce7fbececb7832a549533fdfc2435da53415846b79224b05277f99",
+      "bytes": 4499
+    },
+    "tests/test_v30.py": {
+      "sha256": "bb6e2ebebe4951ee3eaa668b524fc6afa8132815fb4aceefdc762ac8cc018894",
+      "bytes": 3225
+    },
+    "scripts/report_v30.py": {
+      "sha256": "900ee760e9205bd23a3b96c58327457f64eb0f50148547ca55fc959412ee73e5",
+      "bytes": 2814
+    },
     "reports/v29/v29_objective_summary.csv": {
-      "sha256": "6cfbf21cfeb0d040569cc6ccd70bcee98ddc7b721d0bda8e7c9861a966397d51",
-      "bytes": 383
+      "sha256": "fa4d33cabdfe8ef1b69a8338a471da55ac841a91a55c789ff8dbfb33f7741fb3",
+      "bytes": 441
     },
     "reports/v29/v29_objective_subsets.csv": {
-      "sha256": "d4d3890d49047729da54e709ae436affdfe1edcbc59be81c38e9eae1524278e6",
-      "bytes": 47750
+      "sha256": "6672a1e64921c2bff003d50a37347d5df3d7762e039fc42b00af56a74cca3ad8",
+      "bytes": 47613
     },
     "reports/v29/v29_objective_selection.json": {
-      "sha256": "6ab664ca65dcc20c5cb06d8242cf9b0cfa4b51c547074a573a6c04efbbca5b67",
-      "bytes": 3877
+      "sha256": "2e8ce67085eb265418fb329038def8cd267fe916add01bfbadf066bac1082c9e",
+      "bytes": 4166
     },
     "reports/v29/qld1_catalog.csv": {
       "sha256": "be8c022e234d2bb18eefac499a319ddd74ce680341f713044018300e9957db7b",
@@ -559,6 +631,14 @@
     "reports/v29/figures/fig_v29_equivalence.png": {
       "sha256": "fd759df7d3428fd7f2daeead3e511735e8dcb3943360b78e04fe18345adc1a32",
       "bytes": 132737
+    },
+    "reports/v30/figures/fig_v30_cabs.png": {
+      "sha256": "ad8510d9bc247efc12dd3cd122f6a44115ed35037e2384473620a5092dd78058",
+      "bytes": 307269
+    },
+    "reports/v30/figures/fig_v30_onset.png": {
+      "sha256": "daa570e5bafc6cd10e359251142a3e5dcd31ba234592e7622f9972b72900ce3e",
+      "bytes": 131402
     },
     "data/expanded/sa1_test_2026_01_06/quality.json": {
       "sha256": "5d323d0fe4dab908fc046b40e9939683fb6e88af5d4cef425c462b20b79fc484",
@@ -809,7 +889,7 @@
       "bytes": 952
     }
   },
-  "code_commit": "ad45c2acd506814d0dcb2250d8bbf783c97c21b9",
+  "code_commit": "4379b1a8a75d297fe43f6b804d7d1bb66de5b9a4",
   "dirty_tree": "?? website/assets/v26/",
   "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
@@ -835,7 +915,10 @@
     "V29: 2024-05 separates all 210 ladders; Jan 2026 collapses them to 155 classes (largest 10).",
     "V29: duration flips the optimal ladder; 10 MWh loses 3,489 vs scalar, 40 MWh mild is best.",
     "V29: SA1 scalar dominates every NSW1 ladder; ladder-only loses 29,014 AUD/event.",
-    "V29: sign consistency caps at 0.5; rank stability is negative.",
+    "V29: corrected sign consistency is 0.667 (size 6) and 0.5 (size 8); rank stability is negative.",
+    "V30: CABS averages 24,597 vs 57,106 for scalar over 41 events and wins 23/41.",
+    "V30: 61.4% of onsets begin from a zero-severity trailing day; causal abstention cannot cover them.",
+    "V30: local representation gap not observed in 1,836 sampled states; critic-shield failure is global/temporal.",
     "The test panel is reused; this is chronological, not project-blind."
   ]
 }
