@@ -325,8 +325,8 @@
       "bytes": 3610
     },
     "reports/v30/README.md": {
-      "sha256": "5a5692ab8e9ef95ae4726e304a6a7a3316ca00e87a9a4c407445de50a9cb3e2d",
-      "bytes": 9159
+      "sha256": "0972138a8dcf1868c8dd6a7ecbbf80fa783ba70cf632fec0d936f4eaa42740f8",
+      "bytes": 9627
     },
     "reports/v30/v30_cabs_returns.csv": {
       "sha256": "33b5ebc72a9e45b6f3c70adfb044a706016c0001a5b821977741e3b929e32f5c",
@@ -353,12 +353,12 @@
       "bytes": 128
     },
     "reports/v30/v30_onset_hazard.csv": {
-      "sha256": "d1795d5161a6d627cf313bccc31f1537a77306ff85e121443b7d53acd3b36b58",
-      "bytes": 213
+      "sha256": "efbb1413afb11391c7d8f9e8f186b8ad856bba5eaa78b1bcbe69f37cbfb7c0b5",
+      "bytes": 359
     },
     "reports/v30/v30_onset_hazard.json": {
-      "sha256": "a4f6cfdd441908a951caf5901a7ef20c34065d003a89f6f51626b2cf9c47d218",
-      "bytes": 1016
+      "sha256": "edb1713e21b13b6d5f8b1db1c34b46ba7cdff29b5bfbd6ee1db493bb60f77c06",
+      "bytes": 1781
     },
     "reports/v30/v30_representation_gap.csv": {
       "sha256": "b4d6fc5b371208129b8ba385b706839b505780c4b54ad53be124b051f771a99e",
@@ -373,28 +373,72 @@
       "bytes": 2393
     },
     "docs/v30_advantage_equivalence.md": {
-      "sha256": "5ca627545407c7d942b1f5106b8a6e77490134e7fab31b0de7117cfa8bde485b",
-      "bytes": 8510
+      "sha256": "4339eb886306538f2c18d5b14712728b990ad4e212bcf2ae3fb5322d58308f79",
+      "bytes": 7644
     },
     "scripts/v30_cabs_run.py": {
       "sha256": "4a100abf201e10dbc018b8642e538fd19bb4835019bd06d7bce8834982667b84",
       "bytes": 4230
     },
     "scripts/v30_onset_hazard.py": {
-      "sha256": "8d3d5b6cfe3cc70e7a90bdd96a65a784fe2265ee865dcfb32e811cecd0bbadb2",
-      "bytes": 2650
+      "sha256": "18f5c0e2eef7c4bfd55087e00cc2ca96a52ac786b0f0a6bb00f7e129395d10e0",
+      "bytes": 3997
     },
     "scripts/v30_representation_gap.py": {
       "sha256": "ae7eec4419ce7fbececb7832a549533fdfc2435da53415846b79224b05277f99",
       "bytes": 4499
     },
     "tests/test_v30.py": {
-      "sha256": "bb6e2ebebe4951ee3eaa668b524fc6afa8132815fb4aceefdc762ac8cc018894",
-      "bytes": 3225
+      "sha256": "e839959b28bd7d327c578d5dbe64ee2f16f321d321710c5754f6451224cd575e",
+      "bytes": 3299
     },
     "scripts/report_v30.py": {
       "sha256": "900ee760e9205bd23a3b96c58327457f64eb0f50148547ca55fc959412ee73e5",
       "bytes": 2814
+    },
+    "reports/v31/README.md": {
+      "sha256": "d548219923604c53866a9a6767d4e10396e4a18852b6a12d5ba62206db10df81",
+      "bytes": 5793
+    },
+    "reports/v31/v31_search.json": {
+      "sha256": "d5f00b69a7d0374693d8a03732044459c18888eb1dae6f680301c14a9f521355",
+      "bytes": 245
+    },
+    "reports/v31/v31_search.csv.gz": {
+      "sha256": "1aee79ea6d911288dda6195f43f345eb3e12991697786511742d9d63f8525614",
+      "bytes": 327581
+    },
+    "reports/v31/v31_search_general.json": {
+      "sha256": "f988f0ab029f52888ea5270cabc99ab9d75d66195b4cd04fd0f4ddb7cc790831",
+      "bytes": 283
+    },
+    "reports/v31/v31_search_general.csv.gz": {
+      "sha256": "1c891f19cbc92573e49c1faf3487811a0f9b553a38eb538baee56c661332b664",
+      "bytes": 416936
+    },
+    "reports/v31/v31_vertex_search.json": {
+      "sha256": "2d894f5c28fbb2c09a99eb486b125a338bce4a786fe77e4a9695d3a5862246f2",
+      "bytes": 213
+    },
+    "reports/v31/v31_vertex_search.csv.gz": {
+      "sha256": "bc21fe8ee578daede9f9349727eaa883906ab86c62d9bf7f18a8ca5b56dc2631",
+      "bytes": 500324
+    },
+    "scripts/v31_representability.py": {
+      "sha256": "9bcdc99ee1e973b488bc7a0a087ca42a5349b829f291cea460e0e38dd6ca8312",
+      "bytes": 6830
+    },
+    "scripts/v31_representability_general.py": {
+      "sha256": "1e204fc6667a7f50b641de3f51eb9bc04617338640601d798f3236ec5a2795ab",
+      "bytes": 5473
+    },
+    "scripts/v31_counterexample_enum.py": {
+      "sha256": "2925f0f444b630a970d5996074c53dbd4f17b49e2cae94737f318ab294a70457",
+      "bytes": 5679
+    },
+    "tests/test_v31.py": {
+      "sha256": "dfd26a378cfdb501c11595432d1bcc0a326040bd4bd8429025548a06b314ad4e",
+      "bytes": 1453
     },
     "reports/v29/v29_objective_summary.csv": {
       "sha256": "fa4d33cabdfe8ef1b69a8338a471da55ac841a91a55c789ff8dbfb33f7741fb3",
@@ -889,7 +933,7 @@
       "bytes": 952
     }
   },
-  "code_commit": "4379b1a8a75d297fe43f6b804d7d1bb66de5b9a4",
+  "code_commit": "8c52f839bf7f4030afa53f7239633d68f81465da",
   "dirty_tree": "?? website/assets/v26/",
   "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
@@ -918,7 +962,8 @@
     "V29: corrected sign consistency is 0.667 (size 6) and 0.5 (size 8); rank stability is negative.",
     "V30: CABS averages 24,597 vs 57,106 for scalar over 41 events and wins 23/41.",
     "V30: 61.4% of onsets begin from a zero-severity trailing day; causal abstention cannot cover them.",
-    "V30: local representation gap not observed in 1,836 sampled states; critic-shield failure is global/temporal.",
+    "V30: the reserve-dual-step representation claim was invalid; the step test is withdrawn.",
+    "V31: exact inverse-optimization test finds no nonrepresentable shield in 72,262 cases.",
     "The test panel is reused; this is chronological, not project-blind."
   ]
 }
