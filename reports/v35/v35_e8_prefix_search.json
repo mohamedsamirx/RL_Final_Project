@@ -1,0 +1,11 @@
+{
+  "trials": 10000,
+  "bands": 4,
+  "scenarios": 4,
+  "states": 3,
+  "cells": 4603,
+  "gaps": 0,
+  "gap_fraction": 0.0,
+  "first_gap": null,
+  "note": "Targeted fixed-prefix-ladder search with a concave generating V0 and an active set that can change across states. Gap = quantitative regret > 1e-3 AUD under monotone concavity."
+}

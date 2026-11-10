@@ -95,3 +95,27 @@ def test_e7_minimal_shield_is_single_prefix_cap():
         assert row["subset"] == [0, 1]
         assert row["n_constraints"] == 1
         assert row["gap"] is True
+
+
+def test_e8_targeted_prefix_search_no_gap():
+    payload = json.loads((OUT / "v35_e8_prefix_search.json").read_text())
+    assert payload["cells"] >= 4000
+    assert payload["gaps"] == 0
+
+
+def test_e9_cvar_inverse_no_gap():
+    summary = pd.read_csv(OUT / "v35_e9_cvar_inverse_summary.csv")
+    assert int(summary["infeasible"].sum()) == 0
+
+
+def test_e10_dabnet_shape_is_state_invariant():
+    payload = json.loads((OUT / "v35_e10_dabnet_curve.json").read_text())
+    assert payload["shape_max_abs_dev"] == 0.0
+    assert payload["representable"] is False
+
+
+def test_december_2026_window_is_still_preregistered():
+    text = (ROOT / "reports/v27/preregistration.md").read_text()
+    assert "2026-12-01 00:05" in text
+    assert "2026-12-07 24:00" in text
+    assert "FROZEN: 2026-11-09" in text

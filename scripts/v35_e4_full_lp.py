@@ -184,13 +184,13 @@ def target_cvar(
         row[z0 + s] = 1.0
         rows.append(row)
         rhs.append(slope * energy)
-    # u_s >= -(cash_s + z_s) - zeta
+    # u_s >= -(cash_s + z_s) - zeta  <=>  -cash_s - z_s - zeta - u_s <= 0
     for s in range(n_scen):
         row = np.zeros(n_vars)
-        row[:b] = masks_d[s] * prices[s]
-        row[b:n] = -masks_c[s] * prices[s]
-        row[z0 + s] = 1.0
-        row[zeta] = 1.0
+        row[:b] = -masks_d[s] * prices[s]
+        row[b:n] = masks_c[s] * prices[s]
+        row[z0 + s] = -1.0
+        row[zeta] = -1.0
         row[u0 + s] = -1.0
         rows.append(row)
         rhs.append(0.0)
