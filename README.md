@@ -7,6 +7,11 @@ bidding system or a reproduction of the supplied papers.
 
 ## Start here
 
+- **[New: V35 wide literature review — what is ours, what is already owned, and what to reuse](reports/v35/README.md)** · [full review](reports/v35/literature_review.md) · [paper-ready related work](docs/paper/related_work_v35.md)
+  - The qualitative claim “state-dependent constraints can encode what no concave value can” is **already owned** by revealed preference on nonlinear budgets (Forges & Minelli 2009; Cherchye et al. 2014), Markov-reward expressivity (Abel et al. 2021; Skalse & Abate 2023), and feasible-region inverse optimization (Ren et al., ICML 2025). Generic projected-error learning is owned by PEAR (ICML 2026).
+  - **What is ours:** the exact minimal 3-band/3-scenario price-contingent separation for every \(c<5\), the 166.67 AUD objective-regret bound, and the **fixed-versus-adaptive principle**: fixed prefix ladders pin post-energy to state-invariant reserves \(R_k\), while adaptive absolute caps pin post-energy to \(E-c\), which moves with the state.
+  - **What to reuse:** robust satisficing for shield selection, SPIBB/conformal diagnostics for the CABS fallback, terminal-value \(\kappa\)/CVaR for the duration flip, and concave-value storage DP/GPU DP as the economic baselines.
+  - **Next six experiments:** 20-band gap persistence, prefix-ladder theorem, full LP with charging/CVaR, economic valuation of 166.67, PEAR vs inverse certificate, minimal structural shielding.
 - **[New: V34 exact shield separation, quantitative gap, and the fixed-ladder conjecture](reports/v34/README.md)** · [theory](docs/v34_shield_representability.md)
   - **Exact theorem:** for shield \(q_1+q_2\le c\), the three-band state-dependent gap holds for every real \(c<5\). Low state requires average slope \(\le150\); high state requires \(\ge250\); concavity forbids \(250\le150\). At \(c=5\) the restriction vanishes.
   - **Quantitative:** the best common concave value incurs **166.67 AUD objective regret at each state** (sum 333.33), attained by an explicit LP; this is not market revenue.

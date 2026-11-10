@@ -141,6 +141,9 @@ FILES = [
     "docs/v34_shield_representability.md",
     "scripts/v34_fixed_ladder_search.py",
     "tests/test_v34.py",
+    "reports/v35/README.md",
+    "reports/v35/literature_review.md",
+    "docs/paper/related_work_v35.md",
     "tests/test_v31.py",
     "reports/v29/v29_objective_summary.csv",
     "reports/v29/v29_objective_subsets.csv",
@@ -388,6 +391,7 @@ def main() -> None:
             "V33: a genuine three-band state-dependent shield gap exists for every cap c<5 (750 vs 1750); fixed reserve ladders show 0 gaps in 2,458 cells.",
             "V33: the best common concave value incurs 166.67 AUD objective regret at each state; monotone adaptive shields still gap 3000/3000.",
             "V34: exact c<5 theorem; fixed reserve ladders show 0 gaps in 2,877 sampled cells (conjecture, not theorem).",
+            "V35: wide literature review; qualitative constraints-vs-values claim is owned by revealed preference, reward expressivity and feasible-region IO; the exact battery separation, 166.67 objective regret and fixed-vs-adaptive principle remain ours.",
             "The test panel is reused; this is chronological, not project-blind.",
         ],
     )
