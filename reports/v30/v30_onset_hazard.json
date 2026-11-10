@@ -1,39 +1,57 @@
 {
-  "intervals": 507465,
-  "base_onset_rate_2h": 0.0066901165597627425,
+  "warning_intervals": 507465,
+  "warning_base_onset_rate_2h": 0.0066901165597627425,
+  "unique_onsets": 148,
   "bins": [
     {
       "trailing_bin": "0",
-      "intervals": 474327,
-      "onset_rate_2h": 0.004397809949676068
+      "warning_intervals": 474327,
+      "warning_onset_rate_2h": 0.004397809949676068,
+      "unique_onsets": 87,
+      "unique_onset_share": 0.5878378378378378
     },
     {
       "trailing_bin": "(0,1%]",
-      "intervals": 21534,
-      "onset_rate_2h": 0.025866072257824835
+      "warning_intervals": 21534,
+      "warning_onset_rate_2h": 0.025866072257824835,
+      "unique_onsets": 27,
+      "unique_onset_share": 0.18243243243243243
     },
     {
       "trailing_bin": "(1%,5%]",
-      "intervals": 9872,
-      "onset_rate_2h": 0.06270259319286872
+      "warning_intervals": 9872,
+      "warning_onset_rate_2h": 0.06270259319286872,
+      "unique_onsets": 29,
+      "unique_onset_share": 0.19594594594594594
     },
     {
       "trailing_bin": "(5%,20%]",
-      "intervals": 1595,
-      "onset_rate_2h": 0.08275862068965517
+      "warning_intervals": 1595,
+      "warning_onset_rate_2h": 0.08275862068965517,
+      "unique_onsets": 5,
+      "unique_onset_share": 0.033783783783783786
     },
     {
       "trailing_bin": "(20%,100%]",
-      "intervals": 137,
-      "onset_rate_2h": 0.0072992700729927005
+      "warning_intervals": 137,
+      "warning_onset_rate_2h": 0.0072992700729927005,
+      "unique_onsets": 0,
+      "unique_onset_share": 0.0
     }
   ],
-  "onset_share_by_trailing_bin": {
+  "warning_share_by_trailing_bin": {
     "0": 0.6144329896907217,
     "(0,1%]": 0.16406480117820324,
     "(1%,5%]": 0.18232695139911634,
     "(5%,20%]": 0.038880706921944036,
     "(20%,100%]": 0.0002945508100147275
   },
-  "note": "Calm intervals only. Onset = any severe interval in the next 24 intervals (2 h). Trailing window = 288 intervals before t."
+  "unique_onset_share_by_trailing_bin": {
+    "0": 0.5878378378378378,
+    "(0,1%]": 0.18243243243243243,
+    "(1%,5%]": 0.19594594594594594,
+    "(5%,20%]": 0.033783783783783786,
+    "(20%,100%]": 0.0
+  },
+  "note": "Warning rows count calm intervals; a single episode can contribute many warnings. Unique onsets count the first severe interval of each catalog episode and use the trailing 24 h before that start."
 }

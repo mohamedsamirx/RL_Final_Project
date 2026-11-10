@@ -2099,28 +2099,28 @@ region- and duration-conditioned. Sign-consistency event selection (corrected fo
 the ranking; no event-selection heuristic repairs the missing target.
 
 **V30 advantage certification and its failure.** CABS selects a reserve ladder
-only when a contamination-robust, baseline-relative scenario advantage is
+only when a contamination-weighted, baseline-relative scenario advantage score (not a lower bound) is
 positive, with the scalar as an explicit fallback. Over 41 NSW1/SA1 events it
 averages 24,597 AUD/event against 57,106 for the scalar and wins only 23/41;
 the robust correction adds 2,758 AUD/event over the mean-only ablation, but the
 losses concentrate at onsets (SA1 2026-01-26: −270,123; NSW1 2024-05:
-−156,383). The mechanism is measured: 61.4% of 2-hour onsets in the 2021-2025
+−156,383). The mechanism is measured: 58.8% of distinct onsets in the 2021-2025
 catalog begin from a zero-severity trailing day, where the hazard is 0.44%
 versus 8.28% in the highest severe bin. A causal abstention rule can see at
-most the 39% of onsets with recent severity; the scalar is insurance against
+most the 41.2% of onsets with recent severity; the scalar is insurance against
 the rest. A scalar option is not a safety guarantee: CABS had the baseline
 available and still lost 32,509 AUD/event on average.
 
-The accompanying representation result characterizes when a reserve ladder can
-be replaced by a state-only continuation value. A reserve ladder adds a
-band-conditional step to the reduced cost, while a state-only value adds a
-common marginal; if the step differs across active bands, no state-only value
-can reproduce the local first-order conditions. The obstruction was not
-observed in 1,836 sampled states (the active set was one-sided), so the
-practical critic–shield failure is global and temporal, not a local dual
-identity. V29's 0.500 sign-consistency cap was withdrawn as a tie-counting
-artifact; corrected values are 0.667 and 0.500. V30 is reported in
-`reports/v30/README.md`; the theory is in
+The V30 representation claim was corrected: a state-only value does not add a
+common marginal to every band, because the continuation term is weighted by
+each band's clearing mask. Exact representability is therefore an
+inverse-optimization feasibility problem over a concave value function. V31
+tests it on small scenario LPs and finds no nonrepresentable case in 72,262
+tests (64,000 shield-vertex pairs plus random two/three-band LPs); the
+structural-shielding premise is unsupported, pointing instead to multi-period
+continuation accuracy. V29's 0.500 sign-consistency cap was withdrawn
+as a tie-counting artifact; corrected values are 0.667 and 0.500. V30 is
+reported in `reports/v30/README.md`; the corrected theory is in
 `docs/v30_advantage_equivalence.md`.
 
 

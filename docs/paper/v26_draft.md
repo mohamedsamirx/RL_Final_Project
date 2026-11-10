@@ -499,25 +499,25 @@ context-conditioned policy class plus a scalar fallback, not a unique ladder.
 
 ### 5.12 Advantage-certified protection fails at onsets
 
-CABS chooses a reserve ladder only when a contamination-robust, baseline-relative
-scenario advantage is positive, with the scalar as an explicit fallback. Over 41
+CABS chooses a reserve ladder only when a contamination-weighted, baseline-relative
+scenario advantage score (not a lower bound) is positive, with the scalar as an explicit fallback. Over 41
 NSW1/SA1 events it averages 24,597 AUD/event versus 57,106 for the scalar and
 wins only 23/41; the robust correction adds 2,758 AUD/event over the mean-only
 ablation, but the losses concentrate at onsets (SA1 2026-01-26: −270,123; NSW1
-2024-05: −156,383). The mechanism is measured: 61.4% of 2-hour onsets in the
+2024-05: −156,383). The mechanism is measured: 58.8% of distinct onsets in the
 2021–2025 catalog begin from a zero-severity trailing day, where the hazard is
 0.44% versus 8.28% in the highest severe bin. A causal abstention rule can see at
-most 39% of onsets; the scalar is insurance against the rest. A scalar option is
+most 41.2% of onsets; the scalar is insurance against the rest. A scalar option is
 not a safety guarantee: CABS had the baseline available and still lost 32,509
 AUD/event on average.
 
-The companion representation result characterizes when a reserve ladder can be
-replaced by a state-only continuation value. The ladder adds a band-conditional
-step to the reduced cost; a state-only value adds a common marginal. If the step
-differs across active bands, no state-only value reproduces the local
-first-order conditions. That obstruction was not observed in 1,836 sampled
-states, so the practical critic–shield failure is global and temporal, not a
-local dual identity.
+The first V30 representation claim was invalid and is withdrawn: the
+continuation term is weighted by each band's clearing mask, so a state-only
+value does not add a common marginal to every band. Exact representability is
+an inverse-optimization feasibility problem over a concave value function. V31
+finds no nonrepresentable case in 72,262 tests, so the structural-shielding
+premise is unsupported; the likely bottleneck is multi-period continuation
+accuracy.
 
 ## 6. What the result does and does not say
 

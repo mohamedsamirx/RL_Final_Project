@@ -1,0 +1,11 @@
+{
+  "trials": 3262,
+  "infeasible": 0,
+  "first_counterexample": null,
+  "parameters": {
+    "n_bands": 3,
+    "n_states": 2,
+    "thresholds": 2
+  },
+  "note": "Exact linear feasibility test for a common concave value. Infeasible is a structural nonrepresentability certificate."
+}

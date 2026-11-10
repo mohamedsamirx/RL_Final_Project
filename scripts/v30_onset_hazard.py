@@ -1,10 +1,13 @@
 """V30: is scarcity onset predictable from causal trailing history?
 
-Pre-test catalog (NSW1 2021-2025).  For every interval t that is calm (RRP < 5,000),
-compute the trailing 24h severe fraction and whether a severe interval (RRP >= 5,000)
-occurs within the next 2 h.  If the onset hazard is flat across trailing-severity
-bins, abstention rules that condition only on trailing history cannot identify
-the onsets that protection is meant to cover.
+Two measurements on the pre-test NSW1 catalog:
+
+* warning observations: every calm interval, and whether a severe interval
+  occurs in the next 2 h.  One episode can contribute many warnings.
+* unique onsets: the first severe interval of each catalog episode; the
+  trailing 24 h before that start.
+
+The second is the policy-relevant quantity for abstention rules.
 """
 
 from __future__ import annotations
@@ -20,6 +23,16 @@ OUT = ROOT / "reports/v30"
 SEVERE = 5000.0
 WINDOW = 288
 HORIZON = 24
+BINS = [-0.001, 0.0, 0.01, 0.05, 0.2, 1.0]
+LABELS = ["0", "(0,1%]", "(1%,5%]", "(5%,20%]", "(20%,100%]"]
+
+
+def _bin(frame: pd.DataFrame) -> pd.Series:
+    return pd.cut(
+        frame.trailing_severe_fraction,
+        BINS,
+        labels=LABELS,
+    )
 
 
 def main() -> None:
@@ -29,6 +42,7 @@ def main() -> None:
     severe = (price >= SEVERE).astype(float)
     csum = np.concatenate([[0.0], np.cumsum(severe)])
     n = len(price)
+
     rows = []
     for t in range(WINDOW, n - HORIZON):
         if severe[t] > 0:
@@ -36,35 +50,63 @@ def main() -> None:
         trailing = (csum[t] - csum[t - WINDOW]) / WINDOW
         onset = severe[t + 1 : t + 1 + HORIZON].any()
         rows.append((trailing, float(onset)))
-    frame = pd.DataFrame(rows, columns=["trailing_severe_fraction", "onset_2h"])
-    frame["bin"] = pd.cut(
-        frame.trailing_severe_fraction,
-        [-0.001, 0.0, 0.01, 0.05, 0.2, 1.0],
-        labels=["0", "(0,1%]", "(1%,5%]", "(5%,20%]", "(20%,100%]"],
+    warnings = pd.DataFrame(rows, columns=["trailing_severe_fraction", "onset_2h"])
+    warnings["bin"] = _bin(warnings)
+    warning_table = (
+        warnings.groupby("bin", observed=False)
+        .onset_2h.agg(["count", "mean"])
+        .reset_index()
     )
-    table = frame.groupby("bin", observed=False).onset_2h.agg(["count", "mean"]).reset_index()
-    table.columns = ["trailing_bin", "intervals", "onset_rate_2h"]
+    warning_table.columns = ["trailing_bin", "warning_intervals", "warning_onset_rate_2h"]
+
+    catalog = pd.read_csv(ROOT / "data/expanded/v27_events/catalog.csv")
+    catalog["start_ts"] = pd.to_datetime(catalog.start)
+    timestamps = panel.ts.to_numpy()
+    onset_rows = []
+    for start in catalog.start_ts:
+        t0 = int(np.searchsorted(timestamps, np.datetime64(start)))
+        if t0 < WINDOW or t0 >= n:
+            continue
+        onset_rows.append((csum[t0] - csum[t0 - WINDOW]) / WINDOW)
+    onsets = pd.DataFrame({"trailing_severe_fraction": onset_rows})
+    onsets["bin"] = _bin(onsets)
+    onset_table = (
+        onsets.groupby("bin", observed=False)
+        .size()
+        .rename("unique_onsets")
+        .reset_index()
+    )
+    total = int(onset_table.unique_onsets.sum())
+    onset_table["unique_onset_share"] = onset_table.unique_onsets / max(1, total)
+    onset_table = onset_table.rename(columns={"bin": "trailing_bin"})
+    table = warning_table.merge(onset_table, on="trailing_bin", how="left")
     table.to_csv(OUT / "v30_onset_hazard.csv", index=False)
-    base = float(frame.onset_2h.mean())
-    onsets = frame[frame.onset_2h > 0]
-    onset_share = (
-        onsets.bin.value_counts(normalize=True).sort_index().astype(float).to_dict()
+
+    warning_share = (
+        warnings[warnings.onset_2h > 0].bin.value_counts(normalize=True).sort_index()
     )
-    onset_share = {str(k): float(v) for k, v in onset_share.items()}
     payload = dict(
-        intervals=int(len(frame)),
-        base_onset_rate_2h=base,
+        warning_intervals=int(len(warnings)),
+        warning_base_onset_rate_2h=float(warnings.onset_2h.mean()),
+        unique_onsets=total,
         bins=table.to_dict("records"),
-        onset_share_by_trailing_bin=onset_share,
+        warning_share_by_trailing_bin={
+            str(k): float(v) for k, v in warning_share.items()
+        },
+        unique_onset_share_by_trailing_bin={
+            str(row.trailing_bin): float(row.unique_onset_share)
+            for row in onset_table.itertuples(index=False)
+        },
         note=(
-            "Calm intervals only. Onset = any severe interval in the next 24 "
-            "intervals (2 h). Trailing window = 288 intervals before t."
+            "Warning rows count calm intervals; a single episode can contribute "
+            "many warnings. Unique onsets count the first severe interval of "
+            "each catalog episode and use the trailing 24 h before that start."
         ),
     )
     (OUT / "v30_onset_hazard.json").write_text(json.dumps(payload, indent=2) + "\n")
     print(table.to_string(index=False))
-    print("base", round(base, 5))
-    print("onset share by trailing bin", {k: round(v, 3) for k, v in onset_share.items()})
+    print("unique onsets", total)
+    print("warning base", round(payload["warning_base_onset_rate_2h"], 5))
 
 
 if __name__ == "__main__":

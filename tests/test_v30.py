@@ -55,11 +55,12 @@ def test_post_energy_matches_band_clearing():
 
 def test_onset_hazard_table():
     payload = json.loads((OUT / "v30_onset_hazard.json").read_text())
-    assert payload["base_onset_rate_2h"] < 0.01
-    shares = payload["onset_share_by_trailing_bin"]
+    assert payload["warning_base_onset_rate_2h"] < 0.01
+    assert payload["unique_onsets"] == 148
+    shares = payload["unique_onset_share_by_trailing_bin"]
     assert shares["0"] > 0.5
     bins = {row["trailing_bin"]: row for row in payload["bins"]}
-    assert bins["(5%,20%]"]["onset_rate_2h"] > bins["0"]["onset_rate_2h"] * 10
+    assert bins["(5%,20%]"]["warning_onset_rate_2h"] > bins["0"]["warning_onset_rate_2h"] * 10
 
 
 def test_v29_consistency_is_corrected_for_ties():
