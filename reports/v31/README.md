@@ -1,41 +1,16 @@
-# V31: Structural representability of price-contingent battery bids
+# V31: A minimal nonrepresentability certificate for price-contingent shields
 
-**Status:** V31 report. A focused mathematical test of the V30 representation
-claim. Result: **the correction is real, and the structural-shielding premise is
-not supported.** In 72,262 exact tests on small scenario LPs, every
-shield-achievable bid was representable by a concave continuation value. The
-next bottleneck is multi-period continuation accuracy, not a representational
-impossibility.
+**Status:** V31 report, corrected after the v27 audit. The first implementation
+of the inverse-optimization test had a concavity indexing bug; its zero-gap
+result was invalid. With the corrected test, a minimal two-band, two-scenario,
+two-state shield is **not representable** by any concave continuation value.
+This is the structural gap the V30 step test failed to find.
 
-## 1. The error being corrected
+## 1. The corrected inverse test
 
-V30 claimed that a state-only continuation value contributes a common marginal
-to every active bid band, so a nonconstant reserve-dual step would make the
-shield nonrepresentable. That is false for the implemented LP. With clearing
-mask \(M_{sb}=\mathbf 1[\pi_s\ge p_b]\),
-
-\[
-\frac{\partial J}{\partial q_b}
-=
-\Delta t\sum_s w_s M_{sb}
-\left[(\pi_s-w)-\frac{V'(E'_s)}{\eta_d}\right].
-\]
-
-The continuation term is a scenario-weighted average over the scenarios in
-which band \(b\) clears. Bands with different clearing sets can therefore have
-different effective continuation costs without any reserve ladder. The
-reserve-dual step \(s_b\) is not the relevant object; the interaction of
-\(M_{sb}\) and the reserve incidence matrix \(H_{kb}\) is.
-
-## 2. Exact representability test
-
-At a state \(i\), let \(q_i^R\) be the shielded bid and \(E'_{i,s}\) the
-post-interval energy under scenario \(s\). We ask whether a concave \(V\)
-exists such that \(q_i^R\) is optimal in the unshielded feasible set
-\(\mathcal Q_0\).
-
-For a subgradient \(g_{i,s}\in\partial V(E'_{i,s})\), concavity gives the
-support inequality
+For a shielded bid \(q_i^R\) at state \(i\), a concave value \(V\) supports it
+without the shield iff there are subgradients \(g_{i,s}\) at the post-interval
+energies \(E'_{i,s}\) such that
 
 \[
 c^\top(q-q_i^R)
@@ -43,92 +18,130 @@ c^\top(q-q_i^R)
 \sum_s w_s g_{i,s}
 \left(E'_{i,s}(q)-E'_{i,s}(q_i^R)\right)
 \le 0
-\qquad \forall q\in\mathcal Q_0,
+\qquad\forall q\in\mathcal Q_0,
 \]
 
-and concavity across all sampled points is imposed by
+and
 
 \[
 V_{i,s}\le V_{j,t}+g_{j,t}(E'_{i,s}-E'_{j,t})
 \qquad\forall (i,s),(j,t).
 \]
 
-The support condition is checked at the vertices of \(\mathcal Q_0\), which is
-exact because the expression is linear in \(q\). The whole system is a linear
-feasibility problem in \((g,V)\). Feasibility is necessary and sufficient for a
-piecewise-linear concave value on the sampled points; infeasibility is a
-structural nonrepresentability certificate.
+The variables are \(g\) then \(V\). The V31 implementation had
 
-The test is for the restricted LP: fixed scenarios, discharge only, no CVaR.
-It is exact within that class.
+```python
+row[a_index] = 1.0   # wrong: this is g_a, not V_a
+```
 
-## 3. Search results
+instead of
 
-| Search | Instances / pairs | Nonrepresentable |
+```python
+row[n + a_index] = 1.0
+```
+
+so the value variables were unconstrained and concavity was not enforced. All
+three V31 scripts are fixed. An explicit test now checks that decreasing slopes
+are feasible and increasing slopes are infeasible.
+
+## 2. Minimal counterexample
+
+Parameters:
+
+- bands \(p=(150,450)\) AUD/MWh;
+- scenarios \(\pi=(175,650)\), weights \(w=(0.70560,0.29440)\);
+- state 1: \(E_1=10.142\), shield cap \(q_1\le 2.027\), target \(q^R_1=(0,0)\);
+- state 2: \(E_2=6.377\), shield cap \(q_1\le 2.943\), target \(q^R_2=(2.943,0)\).
+
+At state 1, comparing \(q^R_1=(0,0)\) with the unshielded vertex \((0,5)\)
+requires the marginal value at \(E=10.142\) to satisfy
+
+\[
+g(10.142)\ge \frac{c_2}{w_2}=650.
+\]
+
+At state 2, comparing \(q^R_2=(2.943,0)\) with \((0,5)\) requires
+
+\[
+30.3+1.471\,g(3.434)\le0
+\qquad\Longrightarrow\qquad
+g(3.434)\le -20.58.
+\]
+
+But \(3.434<10.142\), and concavity requires the marginal at the lower energy
+to be at least the marginal at the higher energy:
+
+\[
+g(3.434)\ge g(10.142)\ge650.
+\]
+
+Contradiction. No concave continuation value can reproduce both shielded bids.
+Certificate: `reports/v31/v31_minimal_certificate.json`.
+
+This is a genuine structural nonrepresentability result for the restricted LP
+(two discharge bands, two scenarios, two states, no CVaR, no charging).
+
+## 3. Search results after the fix
+
+| Search | Cases | Counterexamples |
 |---|---:|---:|
-| Two bands, two scenarios, two states, random shield | 5,000 | **0** |
-| Three bands, two/three scenarios, two thresholds, two states | 3,262 | **0** |
-| Shield-vertex enumeration, two bands, two states, 64,000 pairs | 64,000 | **0** |
-| **Total** | **72,262** | **0** |
+| Two-band random, targets from a linear value | 5,000 | 0 |
+| Three-band random, two thresholds | 67 (stopped at first) | **1** |
+| Shield-vertex enumeration, two bands, two states | 3 (stopped at first) | **1** |
 
-The vertex search is the strongest test: for every random problem it enumerates
-the vertices of the shielded feasible set, checks that each target is
-shielded-achievable by some concave value, then tests whether one common
-concave value reproduces both targets without the shield. Every pair passed.
+The two-band random search still finds no counterexample because it samples
+shielded optima of a linear value, not the shield-vertex boundary. The vertex
+enumeration starts from the boundary and finds the minimal case immediately.
+The three-band search finds a second, richer counterexample at trial 84.
 
-The V30 "0 of 1,836 step ranges" observation is not evidence for this result;
-it measured the wrong object. V31 replaces it with the exact inverse test.
+The earlier “72,262 tests, zero nonrepresentable” result is withdrawn. It was
+produced by the indexing bug.
 
-## 4. Interpretation
+## 4. Why the V30 step test missed it
 
-Within the restricted LP, **shielded bids are consistently representable by
-concave continuation values.** The structural-shielding hypothesis — that a
-meaningful part of protection cannot be expressed by a value function — is not
-supported by these tests.
+V30 looked for a nonconstant reserve-dual step **within one state's active
+bands**. The minimal counterexample has a single active band at each state; the
+conflict is **across states**, through the concavity requirement. The local step
+is constant at both states, yet no common value exists. This is exactly why the
+inverse-optimization formulation, not the dual-step count, is the right object.
 
-This has two consequences:
+## 5. What this reopens
 
-1. The V26–V30 critic–shield gap is more likely a **multi-period continuation
-   accuracy** problem than a representational impossibility. A shield can be
-   mimicked by a sufficiently flexible value on the tested states; the learned
-   critics fail because their values are inaccurate, not because the class is
-   structurally too small.
-2. The proposed "minimal structural shielding" algorithm has no demonstrated
-   gap to fill. Building it now would be a solution in search of a problem.
+The structural-shielding premise is supported, but the gap is not yet shown to
+be common or economically large. The next questions are:
 
-This is a negative result, but a decisive one for the research direction: it
-closes the representability branch and redirects effort to the multi-period
-value model and onset-aware protection.
+1. **Prevalence.** Sample shield-vertex pairs systematically and estimate how
+   often the common-value system is infeasible. The first vertex instance being
+   infeasible suggests the gap may not be exotic.
+2. **Admissible value classes.** The current test allows unbounded gradients.
+   Impose economically defensible bounds (e.g., marginal value between 0 and
+   the market cap) and see whether the gap grows.
+3. **Minimal structural shielding.** For an infeasible target, find the smallest
+   set of reserve constraints that restores representability; this is the
+   algorithmic goal proposed in v25/v26.
+4. **Economic significance.** A nonrepresentable bid is not automatically
+   valuable. Compare the target shield's revenue with the best admissible
+   value-only bid on the frozen panel.
 
-## 5. Limits
+## 6. Limits
 
-- The test covers small LPs: two or three bands, two states, two or three
-  scenarios, no CVaR, no charging, fixed scenario grids. It is not a proof for
-  the full trading LP.
-- The search is random/exhaustive over a restricted parameter grid, not a
-  general theorem.
-- Feasibility means a concave value exists at the sampled points; it does not
-  guarantee a simple, low-complexity, or learnable representation.
-- The result does not say every shield is economically useful; it says the
-  decision is not ruled out by value-function representability in this class.
-
-## 6. What V31 establishes
-
-1. **The V30 representation proposition is invalid** and is withdrawn.
-2. **No structural gap was found** in 72,262 exact tests on small scenario LPs.
-3. **The likely bottleneck is multi-period continuation accuracy**, not the
-   expressive class of state-only values.
-4. **The next step is not minimal structural shielding.** It is a better
-   multi-period value model, evaluated on onsets, with the scalar fallback.
+- The counterexample is for the restricted LP (two bands, two scenarios, two
+  states, no CVaR, no charging).
+- Infeasibility is a statement about exact reproduction, not about approximate
+  or learnable reproduction.
+- Unbounded gradients make representability easier, not harder; the gap is
+  therefore a lower bound on the admissible-class gap.
+- The search is not a prevalence estimate; the vertex search stops at the first
+  counterexample.
 
 ## 7. Files
 
-- `scripts/v31_representability.py` — exact two-band feasibility test and
-  random search.
-- `scripts/v31_representability_general.py` — three-band generalization.
-- `scripts/v31_counterexample_enum.py` — 64,000-pair shield-vertex search.
-- `reports/v31/v31_search.json` and `v31_search.csv.gz` — two-band results.
-- `reports/v31/v31_search_general.json` and `.csv.gz` — three-band results.
-- `reports/v31/v31_vertex_search.json` and `.csv.gz` — vertex enumeration.
-- `docs/v30_advantage_equivalence.md` — corrected theory note with the exact
-  test and the withdrawn step condition.
+- `scripts/v31_representability.py` — fixed two-band exact test and
+  `concavity_feasible` check.
+- `scripts/v31_representability_general.py` — fixed three-band search.
+- `scripts/v31_counterexample_enum.py` — fixed shield-vertex search.
+- `scripts/v31_minimal_certificate.py` — minimal certificate.
+- `reports/v31/v31_search.json`, `v31_search_general.json`,
+  `v31_vertex_search.json` — corrected search outputs.
+- `reports/v31/v31_minimal_certificate.json` — the 650 vs −20.58 certificate.
+- Compressed raw search CSVs in `reports/v31/*.csv.gz`.

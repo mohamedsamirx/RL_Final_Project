@@ -126,13 +126,13 @@ critic–shield difference is global or temporal.
 
 The correct question is an inverse-optimization feasibility problem: does there
 exist a concave \(V\) for which the shielded bid is optimal in the unshielded
-LP? V31 tests this exactly on small scenario LPs. It finds **no
-nonrepresentable case in 72,262 tests** (5,000 two-band random instances, 3,262
-three-band instances, and 64,000 shielded-vertex pairs). The structural-shielding
-premise is therefore unsupported in the restricted LP; the likely bottleneck is
-multi-period continuation accuracy, not representational impossibility. V30
-therefore establishes the CABS failure and the onset mechanism, not a
-representation theorem.
+LP? V31 tests this exactly on small scenario LPs. After correcting a concavity
+indexing bug, it finds a **minimal nonrepresentable shield**: a two-band,
+two-scenario, two-state case requiring \(g(10.142)\ge650\) and
+\(g(3.434)\le-20.58\), which concavity forbids. The V30 step test is still
+withdrawn; the exact inverse test replaces it and supports the structural
+direction. V30 therefore establishes the CABS failure and the onset mechanism,
+not a representation theorem.
 
 ## 6. Consequences for the research programme## 6. Consequences for the research programme
 

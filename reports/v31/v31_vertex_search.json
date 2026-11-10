@@ -1,6 +1,28 @@
 {
-  "tested": 64000,
-  "infeasible": 0,
-  "first_counterexample": null,
+  "tested": 3,
+  "infeasible": 1,
+  "first_counterexample": {
+    "trial": 0,
+    "feasible": false,
+    "q1": [
+      0.0,
+      0.0
+    ],
+    "q2": [
+      2.942863638256423,
+      0.0
+    ],
+    "e1": 10.142309837152363,
+    "e2": 6.377406424928427,
+    "reserves": [
+      8.114843163196891,
+      3.4345427866720044
+    ],
+    "p1": 150.0,
+    "p2": 450.0,
+    "pi1": 175.0,
+    "pi2": 650.0,
+    "w1": 0.705595874023573
+  },
   "note": "Targets are vertices of the shielded feasible set and are checked to be shielded-achievable before the common unshielded test."
 }
