@@ -1,9 +1,11 @@
 # V30: Certified Advantage Bid Shielding — a negative result, and why
 
 **Status:** V30 report. Implements the V30 prototype proposed in v25: a
-baseline-relative, contamination-robust advantage rule that synthesizes a bid
+baseline-relative, contamination-weighted advantage score that synthesizes a bid
 and keeps the scalar baseline as an explicit option. It is evaluated on the same
-frozen panels as V26–V29. **The method fails.** The failure is informative: it
+frozen panels as V26–V29. **The method fails.** The name “certified” is a
+project label; the implemented score is an economic mixture, **not** a
+mathematical lower bound or safety certificate. The failure is informative: it
 locates exactly where a causal, baseline-relative certificate loses its
 protection value.
 
@@ -17,8 +19,10 @@ baseline b with candidate reserve ladders c on the same 48 trailing scenarios.
 - **Option advantage.** A candidate's post-interval energy E'_s in each scenario
   determines the revenue a spike episode could extract: `min(P·T, η_d·E')·(p* − w)`,
   with p* = 15,000 AUD/MWh.
-- **Robust advantage** over an ε-contamination set around the empirical
-  mixture: `A = (1−ε)·mean(D_LP) + ε·mean(D_option)`.
+- **Robust advantage score.** The implemented score is
+  `A = (1−ε)·mean(D_LP) + ε·mean(D_option)`. This is an economic mixture of two
+  different functions, not the infimum of one return over a contamination set;
+  it is not a lower bound on the counterfactual advantage.
 - **Choice.** The candidate with the largest positive A; otherwise the baseline.
 
 Every parameter is predeclared from the 2021–2025 catalog, not tuned on outcomes:
@@ -59,19 +63,19 @@ history can see. The 2021–2025 NSW1 catalog measures how much it can see
 (`reports/v30/v30_onset_hazard.json`, calm intervals only, onset = a severe
 interval within 2 hours):
 
-| Trailing 24 h severe fraction | Intervals | Onset rate (2 h) | Share of onsets |
-|---|---:|---:|---:|
-| 0 | 474,327 | **0.44%** | **61.4%** |
-| (0, 1%] | 21,534 | 2.59% | 16.4% |
-| (1%, 5%] | 9,872 | 6.27% | 18.2% |
-| (5%, 20%] | 1,595 | 8.28% | 3.9% |
-| (20%, 100%] | 137 | 0.73% | 0.0% |
+| Trailing 24 h severe fraction | Warning intervals | Warning onset rate (2 h) | Unique onsets | Unique-onset share |
+|---|---:|---:|---:|---:|
+| 0 | 474,327 | **0.44%** | 87 | **58.8%** |
+| (0, 1%] | 21,534 | 2.59% | 27 | 18.2% |
+| (1%, 5%] | 9,872 | 6.27% | 29 | 19.6% |
+| (5%, 20%] | 1,595 | 8.28% | 5 | 3.4% |
+| (20%, 100%] | 137 | 0.73% | 0 | 0.0% |
 
-Base rate 0.67%. Trailing history is genuinely informative, and the hazard rises
-roughly 20-fold from the zero-severity state to the 5%–20% state. But **61% of
-onsets begin from a zero-severity state**, where the hazard is below the base
-rate. A causal rule that abstains from protection in calm states gives up
-protection exactly where most onsets arrive. The 2024-05 event is such an onset:
+The warning base rate is 0.67%; 61.4% of warning observations come from the
+zero-severity bin. **58.8% of the 148 distinct catalog onsets** begin from a
+zero-severity trailing day, where the hazard is below the base rate. A causal
+rule that abstains from protection in calm states gives up protection exactly
+where most unique onsets arrive. The 2024-05 event is such an onset:
 its trailing day was calm, so the option term correctly sees no state-specific
 risk, and the controller abstains into the mild-reserve bid.
 
@@ -85,7 +89,7 @@ the regime, which the trailing window cannot supply at onset.
 ## 4. What this implies (accounting, not a theorem)
 
 Let a causal abstention rule protect only when the trailing history is severe.
-It can recover at most the 39% of onsets with nonzero trailing severity, and
+It can recover at most the 41.2% of onsets with nonzero trailing severity, and
 only at the hazard it observes there. The remaining 61% of onsets are
 unprotected by construction. Any abstention rule that conditions only on the
 past therefore trades a small, observable gain in calm states against an
@@ -100,29 +104,37 @@ It is a heuristic necessary condition, not a proof: it assumes the 61% onset
 share is representative of the policy-relevant onsets, and it does not model
 how a protected state changes later prices.
 
-## 5. The representation gap is not observed locally
+## 5. The reserve-dual step test is withdrawn
 
-The V30 theory note gives a sufficient condition for a reserve ladder *not* to be
-representable by a state-only continuation value: the reserve-dual step
-`s_b = sum_{tau > p_b} mu_tau` must differ across active bid bands. The
-empirical test samples 1,836 states across January 2026, 2024-05 and SA1
-2026-01-26, at four energy levels and 50 offsets per event, for the 4/4/4/0,
-6/4/2/0 and 12/8/4/0 ladders.
+The first V30 note claimed that a state-only value contributes a common
+marginal to every active band, so a nonconstant reserve-dual step would rule out
+representation. **That is false for the implemented LP.** The continuation term
+in the band derivative is weighted by the clearing mask \(M_{sb}\):
 
-**The step range is zero in all 1,836 states.** Multiple reserve rows bind in
-18%–50% of states, but the active generation set is one-sided: either all active
-bands lie below all binding thresholds or all lie above them, so the step is
-constant on the active set. A state-only value can match the local first-order
-conditions. The local representation obstruction is therefore **not** the
-mechanism behind critic–shield non-equivalence in this sample.
+\[
+rac{\partial J}{\partial q_b}
+=
+\Delta t\sum_s w_s M_{sb}
+\left[(\pi_s-w)-rac{V'(E'_s)}{\eta_d}
+ight].
+\]
 
-What remains is global and temporal: the same value function must reproduce the
-ladder's behaviour across states, and the ladder changes the active set and the
-state of charge over time. That is consistent with V29's behavioral classes and
-with V26's band-zero result. The representation question is not a local dual
-identity; it is a global policy-equivalence question.
+Bands with different clearing sets therefore have different effective
+continuation costs even under a state-only value. The 1,836-state step-range
+test measured the wrong object; its zero result is not evidence that the
+critic–shield difference is global or temporal.
 
-## 6. Consequences for the research programme
+The correct question is an inverse-optimization feasibility problem: does there
+exist a concave \(V\) for which the shielded bid is optimal in the unshielded
+LP? V31 tests this exactly on small scenario LPs. It finds **no
+nonrepresentable case in 72,262 tests** (5,000 two-band random instances, 3,262
+three-band instances, and 64,000 shielded-vertex pairs). The structural-shielding
+premise is therefore unsupported in the restricted LP; the likely bottleneck is
+multi-period continuation accuracy, not representational impossibility. V30
+therefore establishes the CABS failure and the onset mechanism, not a
+representation theorem.
+
+## 6. Consequences for the research programme## 6. Consequences for the research programme
 
 1. **The scalar fallback is not a safety guarantee.** This is the point raised in
    the V25 review, and CABS tests it directly: with the baseline as an explicit

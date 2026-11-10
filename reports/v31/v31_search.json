@@ -1,0 +1,6 @@
+{
+  "trials": 5000,
+  "infeasible": 0,
+  "first_counterexample": null,
+  "note": "Feasible means a common concave value reproduces both shielded bids. Infeasible is a structural nonrepresentability certificate for the restricted two-band LP."
+}

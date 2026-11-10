@@ -1,0 +1,6 @@
+{
+  "tested": 64000,
+  "infeasible": 0,
+  "first_counterexample": null,
+  "note": "Targets are vertices of the shielded feasible set and are checked to be shielded-achievable before the common unshielded test."
+}
