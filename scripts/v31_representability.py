@@ -23,6 +23,34 @@ from scipy.optimize import linprog
 OUT = Path(__file__).resolve().parents[1] / "reports/v31"
 
 
+def concavity_feasible(energies: list[float], gradients: list[float]) -> bool:
+    """Feasibility of a concave V with fixed supergradients at the points.
+
+    Solves V_a - V_b <= g_b(E_a - E_b) for all ordered pairs.  This is the
+    explicit regression check for the concavity inequality.
+    """
+    n = len(energies)
+    a_ub = []
+    b_ub = []
+    for a in range(n):
+        for b in range(n):
+            if a == b:
+                continue
+            row = [0.0] * n
+            row[a] = 1.0
+            row[b] = -1.0
+            a_ub.append(row)
+            b_ub.append(gradients[b] * (energies[a] - energies[b]))
+    res = linprog(
+        [0.0] * n,
+        A_ub=np.array(a_ub),
+        b_ub=np.array(b_ub),
+        bounds=[(None, None)] * n,
+        method="highs",
+    )
+    return bool(res.success)
+
+
 def _vertices(qmax: float) -> list[np.ndarray]:
     return [
         np.array([0.0, 0.0]),
@@ -102,7 +130,7 @@ def _feasible(
                     eb = float(_energies(sj["q"], sj["energy"], masks, dt, eta)[t])
                     b_index = j * len(prices) + t
                     row = np.zeros(2 * n)
-                    row[a_index] = 1.0       # V_a
+                    row[n + a_index] = 1.0   # V_a
                     row[n + b_index] = -1.0  # -V_b
                     row[b_index] = -(ea - eb)  # -g_b (E_a-E_b)
                     a_ub.append(row)

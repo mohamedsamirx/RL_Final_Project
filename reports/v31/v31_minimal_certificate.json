@@ -1,0 +1,52 @@
+{
+  "parameters": {
+    "p1": 150.0,
+    "p2": 450.0,
+    "prices": [
+      175.0,
+      650.0
+    ],
+    "weights": [
+      0.705595874023573,
+      0.294404125976427
+    ],
+    "energies": [
+      10.142309837152363,
+      6.377406424928427
+    ],
+    "reserves": [
+      8.114843163196891,
+      3.4345427866720044
+    ],
+    "q1": [
+      0.0,
+      0.0
+    ],
+    "q2": [
+      2.942863638256423,
+      0.0
+    ],
+    "qmax": 5.0
+  },
+  "masks": [
+    [
+      1.0,
+      0.0
+    ],
+    [
+      1.0,
+      1.0
+    ]
+  ],
+  "immediate_coefficients": [
+    314.84195983880284,
+    191.36268188467756
+  ],
+  "certificate": {
+    "state1_requires_g_high_at_least": 650.0000000000001,
+    "state2_requires_g_low_at_most": -20.58442256855836,
+    "concavity_requires_g_low_at_least_g_high": true,
+    "contradiction": "-20.584 < 650.000"
+  },
+  "note": "State 1 compares the zero bid with (0,5); state 2 compares the shielded bid (2.943,0) with (0,5). Concavity needs the marginal at the lower energy to be at least the marginal at the higher energy."
+}

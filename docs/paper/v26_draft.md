@@ -515,9 +515,10 @@ The first V30 representation claim was invalid and is withdrawn: the
 continuation term is weighted by each band's clearing mask, so a state-only
 value does not add a common marginal to every band. Exact representability is
 an inverse-optimization feasibility problem over a concave value function. V31
-finds no nonrepresentable case in 72,262 tests, so the structural-shielding
-premise is unsupported; the likely bottleneck is multi-period continuation
-accuracy.
+finds a minimal nonrepresentable shield (two bands, two scenarios, two states)
+requiring \(g(10.142)\ge650\) and \(g(3.434)\le-20.58\), impossible under
+concavity. The structural-shielding premise is supported; the earlier zero-gap
+result was an indexing bug.
 
 ## 6. What the result does and does not say
 

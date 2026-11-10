@@ -43,7 +43,7 @@ def support_feasible(states, vertices, masks, prices, weights, dt, eta):
                         continue
                     b_idx = j * n_scen + t
                     row = np.zeros(2 * n_points)
-                    row[a_idx] = 1.0
+                    row[n_points + a_idx] = 1.0
                     row[n_points + b_idx] = -1.0
                     row[b_idx] = -(ei[s] - ej[t])
                     a_ub.append(row)

@@ -2115,10 +2115,11 @@ The V30 representation claim was corrected: a state-only value does not add a
 common marginal to every band, because the continuation term is weighted by
 each band's clearing mask. Exact representability is therefore an
 inverse-optimization feasibility problem over a concave value function. V31
-tests it on small scenario LPs and finds no nonrepresentable case in 72,262
-tests (64,000 shield-vertex pairs plus random two/three-band LPs); the
-structural-shielding premise is unsupported, pointing instead to multi-period
-continuation accuracy. V29's 0.500 sign-consistency cap was withdrawn
+tests it on small scenario LPs after correcting a concavity-indexing bug and
+finds a minimal nonrepresentable shield: a two-band, two-scenario, two-state
+case requiring \(g(10.142)\ge650\) and \(g(3.434)\le-20.58\), impossible under
+concavity. The structural-shielding premise is supported; the earlier zero-gap
+result was an implementation bug. V29's 0.500 sign-consistency cap was withdrawn
 as a tie-counting artifact; corrected values are 0.667 and 0.500. V30 is
 reported in `reports/v30/README.md`; the corrected theory is in
 `docs/v30_advantage_equivalence.md`.
