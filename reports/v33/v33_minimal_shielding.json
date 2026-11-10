@@ -1,0 +1,238 @@
+{
+  "rows": [
+    {
+      "cap": 0.0,
+      "q_high": [
+        0.0,
+        0.0,
+        5.0
+      ],
+      "shielded": true,
+      "unshielded": false,
+      "gap": true
+    },
+    {
+      "cap": 0.25,
+      "q_high": [
+        0.25,
+        0.0,
+        4.75
+      ],
+      "shielded": true,
+      "unshielded": false,
+      "gap": true
+    },
+    {
+      "cap": 0.5,
+      "q_high": [
+        0.5,
+        0.0,
+        4.5
+      ],
+      "shielded": true,
+      "unshielded": false,
+      "gap": true
+    },
+    {
+      "cap": 0.75,
+      "q_high": [
+        0.75,
+        0.0,
+        4.25
+      ],
+      "shielded": true,
+      "unshielded": false,
+      "gap": true
+    },
+    {
+      "cap": 1.0,
+      "q_high": [
+        1.0,
+        0.0,
+        4.0
+      ],
+      "shielded": true,
+      "unshielded": false,
+      "gap": true
+    },
+    {
+      "cap": 1.25,
+      "q_high": [
+        1.25,
+        0.0,
+        3.75
+      ],
+      "shielded": true,
+      "unshielded": false,
+      "gap": true
+    },
+    {
+      "cap": 1.5,
+      "q_high": [
+        1.5,
+        0.0,
+        3.5
+      ],
+      "shielded": true,
+      "unshielded": false,
+      "gap": true
+    },
+    {
+      "cap": 1.75,
+      "q_high": [
+        1.75,
+        0.0,
+        3.25
+      ],
+      "shielded": true,
+      "unshielded": false,
+      "gap": true
+    },
+    {
+      "cap": 2.0,
+      "q_high": [
+        2.0,
+        0.0,
+        3.0
+      ],
+      "shielded": true,
+      "unshielded": false,
+      "gap": true
+    },
+    {
+      "cap": 2.25,
+      "q_high": [
+        2.25,
+        0.0,
+        2.75
+      ],
+      "shielded": true,
+      "unshielded": false,
+      "gap": true
+    },
+    {
+      "cap": 2.5,
+      "q_high": [
+        2.5,
+        0.0,
+        2.5
+      ],
+      "shielded": true,
+      "unshielded": false,
+      "gap": true
+    },
+    {
+      "cap": 2.75,
+      "q_high": [
+        2.75,
+        0.0,
+        2.25
+      ],
+      "shielded": true,
+      "unshielded": false,
+      "gap": true
+    },
+    {
+      "cap": 3.0,
+      "q_high": [
+        3.0,
+        0.0,
+        2.0
+      ],
+      "shielded": true,
+      "unshielded": false,
+      "gap": true
+    },
+    {
+      "cap": 3.25,
+      "q_high": [
+        3.25,
+        0.0,
+        1.75
+      ],
+      "shielded": true,
+      "unshielded": false,
+      "gap": true
+    },
+    {
+      "cap": 3.5,
+      "q_high": [
+        3.5,
+        0.0,
+        1.5
+      ],
+      "shielded": true,
+      "unshielded": false,
+      "gap": true
+    },
+    {
+      "cap": 3.75,
+      "q_high": [
+        3.75,
+        0.0,
+        1.25
+      ],
+      "shielded": true,
+      "unshielded": false,
+      "gap": true
+    },
+    {
+      "cap": 4.0,
+      "q_high": [
+        4.0,
+        0.0,
+        1.0
+      ],
+      "shielded": true,
+      "unshielded": false,
+      "gap": true
+    },
+    {
+      "cap": 4.25,
+      "q_high": [
+        4.25,
+        0.0,
+        0.75
+      ],
+      "shielded": true,
+      "unshielded": false,
+      "gap": true
+    },
+    {
+      "cap": 4.5,
+      "q_high": [
+        4.5,
+        0.0,
+        0.5
+      ],
+      "shielded": true,
+      "unshielded": false,
+      "gap": true
+    },
+    {
+      "cap": 4.75,
+      "q_high": [
+        4.75,
+        0.0,
+        0.25
+      ],
+      "shielded": true,
+      "unshielded": false,
+      "gap": true
+    },
+    {
+      "cap": 5.0,
+      "q_high": [
+        5.0,
+        0.0,
+        0.0
+      ],
+      "shielded": true,
+      "unshielded": true,
+      "gap": false
+    }
+  ],
+  "max_gap_cap": 4.75,
+  "min_nogap_cap": 5.0,
+  "note": "Low state unshielded q=(5,0,0); high state q1+q2<=cap with target from V0=0. A gap is shielded-common-feasible and unshielded-infeasible."
+}

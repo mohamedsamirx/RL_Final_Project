@@ -4,8 +4,9 @@
 bug. After fixing it, a one-sided test produced an apparent nonrepresentable
 pair (marginal 650 vs −20.58). That pair is **not jointly realizable under the
 shield by any common concave value**, so it is not a valid shield policy. The
-genuine two-sided test is in `reports/v32/README.md`: **0 genuine gaps in 22,734
-shield-realizable pairs**.
+two-band two-sided test is in `reports/v32/README.md`: **0 genuine gaps in
+22,734 shield-realizable pairs**. V33 finds a genuine three-band gap for
+state-dependent shields, while fixed reserve ladders show 0 gaps in 2,458 cells.
 
 ## 1. The indexing bug
 
