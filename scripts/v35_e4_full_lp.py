@@ -137,6 +137,7 @@ def target_cvar(
     dt: float = 1.0,
     eta_d: float = 0.95,
     eta_c: float = 0.95,
+    charge_max: float | None = None,
 ) -> np.ndarray:
     b = masks_d.shape[1]
     n_scen = len(prices)
