@@ -473,8 +473,8 @@
       "bytes": 1204
     },
     "reports/v33/README.md": {
-      "sha256": "7da4721fb9dca9df66e78478095c03a53aa15d2b7ec523cb9461f91ed8308991",
-      "bytes": 7828
+      "sha256": "3f4f7af650b28a08513ec223c616acd2e0542db52aa208206e61f926d9210c72",
+      "bytes": 8404
     },
     "reports/v33/v33_three_band_certificate.json": {
       "sha256": "46c7529bd7b1217d5f33486e8dbd2da8224b04d387f4c65ba144087fb94a2d63",
@@ -553,8 +553,8 @@
       "bytes": 1984
     },
     "reports/v34/README.md": {
-      "sha256": "1050845ac9246d0fd667e1de7f1d48525a48ec93c46bf7da4592d8f7269d3efb",
-      "bytes": 5204
+      "sha256": "2e5ba207c586a953cd3c429d189973165b62103791ffc2ebfa4fdfee7545809f",
+      "bytes": 5660
     },
     "reports/v34/v34_fixed_ladder_search.csv": {
       "sha256": "3cc6033411619c329207197a17cea72f98e865b1dfe4e20cbdef97e8b7a223f4",
@@ -577,16 +577,132 @@
       "bytes": 980
     },
     "reports/v35/README.md": {
-      "sha256": "ae07470bd457ad3dea2ceb7d5b697bab0075d6d941f5e0f1db52761415cf3018",
-      "bytes": 5540
+      "sha256": "3f74df2403044f19e23acbbc8256e8ca819c5661b41a417c0502139c2827249b",
+      "bytes": 7727
     },
     "reports/v35/literature_review.md": {
       "sha256": "254f3bd11ef92bf2ac84f26b7ed390dbac0c27e6817c15469317e142eeac8fda",
       "bytes": 114191
     },
+    "reports/v35/experiments.md": {
+      "sha256": "11d898a23113ff0844f6ba6cd9c807ebb32b0b3115d68ed5eecf0d1f648dd2cb",
+      "bytes": 17117
+    },
     "docs/paper/related_work_v35.md": {
       "sha256": "28a09d41666341fc5a20f694686a7a080c89cc4541102a4200e54f6103bff2ca",
       "bytes": 10758
+    },
+    "scripts/v35_common.py": {
+      "sha256": "5df5d33ab561a190270df5d3414b7bee97c6df08293c039b3eefd856d40a09d1",
+      "bytes": 16383
+    },
+    "scripts/v35_e1_band_gap.py": {
+      "sha256": "361ec12c5dcc1851c65fc948b2a6775080f4a3b2293a8504cca11593ec63d393",
+      "bytes": 7899
+    },
+    "scripts/v35_e2_fixed_ladder.py": {
+      "sha256": "7291569dfccbdbd10ff0c9026548ea4a08cd78ced29add0fb03c3f48fb9a7ac3",
+      "bytes": 6734
+    },
+    "scripts/v35_e3_general_ladder.py": {
+      "sha256": "97f2d2785f6a864f587e6578cdac8c1c345399b146e258c3430fb635100643ab",
+      "bytes": 5679
+    },
+    "scripts/v35_e4_full_lp.py": {
+      "sha256": "6eb4210fc7c7be375073a353d8dda3574e8b4454b0bc15490b27611dc9dad8d7",
+      "bytes": 16381
+    },
+    "scripts/v35_e5_economic.py": {
+      "sha256": "1d1d33648f495ba234417c0c2929f16ca1fe0387332ae8d04dfd1b3061b513ed",
+      "bytes": 3642
+    },
+    "scripts/v35_e6_pear.py": {
+      "sha256": "500484db0b7474fcb2dc0491958a379386881dd2fbb435ecb140dd4ad07918c9",
+      "bytes": 4386
+    },
+    "scripts/v35_e7_minimal_shield.py": {
+      "sha256": "27e657328ccfb56eeb962dfafeaeb840e6bb642fe7ca3335ae5054571f7d7300",
+      "bytes": 3784
+    },
+    "tests/test_v35.py": {
+      "sha256": "163cdbda1e435a0b13d9e47a1ae0f785f00494cf1f920c1df23d255b4184acfb",
+      "bytes": 3363
+    },
+    "src/solar_bidding/scenario_lp.py": {
+      "sha256": "1df20dbd224597ce4a808d52a76e12e6aa98f5862b158faa36f53ad4e13e53f9",
+      "bytes": 31042
+    },
+    "scripts/v25_common.py": {
+      "sha256": "56b743cea5546c8343da89e95ba696db5a949c7bc814245626ea3a17084fe417",
+      "bytes": 54344
+    },
+    "reports/v35/v35_e1_band_gap.csv": {
+      "sha256": "4d8ad2d08430831f01a2cebe985cc86247a46bd99f0356b096c91f2194d34b81",
+      "bytes": 1403461
+    },
+    "reports/v35/v35_e1_band_gap.json": {
+      "sha256": "4a83b9888c6a2489376cc0801df0756ac02e27a0c915c7f494e32805a9489ab1",
+      "bytes": 6220
+    },
+    "reports/v35/v35_e1_band_gap_summary.csv": {
+      "sha256": "f084924666b3f1da13264fa1f2ecef9b65823a3c2cbedb2c12dba47b7a42b654",
+      "bytes": 1082
+    },
+    "reports/v35/v35_e2_fixed_ladder.csv": {
+      "sha256": "5552703d4be0cf96e41b25d7c18e805ec5ecd579c188fb4b0e81fba8a18100ae",
+      "bytes": 220697
+    },
+    "reports/v35/v35_e2_fixed_ladder.json": {
+      "sha256": "522d3bc5bc092c4f5f8f85f2d8b53c85fb4b639a8e5cdadd02dac7083009289d",
+      "bytes": 601
+    },
+    "reports/v35/v35_e2_fixed_ladder_summary.csv": {
+      "sha256": "e39abd006f2744062891538ff14cdc0caf77e4e854f950266b46adba65783cd5",
+      "bytes": 97
+    },
+    "reports/v35/v35_e3_general_ladder.csv": {
+      "sha256": "95e7925053d210884e429b18105fa550d7a550db94ead2289614222d214fd24c",
+      "bytes": 453262
+    },
+    "reports/v35/v35_e3_general_ladder.json": {
+      "sha256": "498b95e9c856c9b31b42574ce54f7001c0f3d3c8d01d35a81eb489a70be9e63d",
+      "bytes": 629
+    },
+    "reports/v35/v35_e3_general_ladder_summary.csv": {
+      "sha256": "f428a8545c669ce0d4857689350cc61e41464e9d32237e26b8d75fb36febfcf7",
+      "bytes": 97
+    },
+    "reports/v35/v35_e4_full_lp.csv": {
+      "sha256": "f7c9188b6672c860c9bc6d8d1f5c9ffc472ac6a03a236791b48ab13150202e94",
+      "bytes": 14632
+    },
+    "reports/v35/v35_e4_full_lp.json": {
+      "sha256": "fc437cea4d6425d2df71b39f78f73032dd403dce047f866d1bd9b78f641c44a1",
+      "bytes": 612
+    },
+    "reports/v35/v35_e5_economic.csv": {
+      "sha256": "49e1be2bf110361308cb1384c3ea8b872964f5678f3d36cb0f77ea7b2d721166",
+      "bytes": 2790
+    },
+    "reports/v35/v35_e5_economic.json": {
+      "sha256": "cab27dfc2940d7441ba5f5b92d6e967e994ab4310b4fc364021aadb44a8f237f",
+      "bytes": 1843
+    },
+    "reports/v35/v35_e5_summary.csv": {
+      "sha256": "ce5915e2713c0c9e02634cd52b49fd5d839437bd041a24e13412aa0213e1beaa",
+      "bytes": 503
+    },
+    "reports/v35/v35_e6_pear.json": {
+      "sha256": "9515e3a2e1c69f8016dda17c95a3a7fef5f99546eaa0f7e6fdc4b159f720e168",
+      "bytes": 1401
+    },
+    "reports/v35/v35_e7_minimal_shield.csv": {
+      "sha256": "ad01ddc8e1faa86d02ba24c435f2cace055ee642ebc2823b0b1ce7184cd68478",
+      "bytes": 762
+    },
+    "reports/v35/v35_e7_minimal_shield.json": {
+      "sha256": "3bd9a63e0bc658530debff3230d2aa5475c13ac2902fd6f3d62ad75a60512b6c",
+      "bytes": 1057
     },
     "tests/test_v31.py": {
       "sha256": "fd2f5558c6d394d26220c3d171ee514ab6725f6052a6094f777ea8b75ab8b78b",
@@ -1085,7 +1201,7 @@
       "bytes": 952
     }
   },
-  "code_commit": "8f322ee172b8d1ce5d6dee6ed4f419129181493f",
+  "code_commit": "ae15c40cc8ce57cb019af828d2408aa9adfe7c1f",
   "dirty_tree": "?? website/assets/v26/",
   "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
@@ -1121,6 +1237,7 @@
     "V33: the best common concave value incurs 166.67 AUD objective regret at each state; monotone adaptive shields still gap 3000/3000.",
     "V34: exact c<5 theorem; fixed reserve ladders show 0 gaps in 2,877 sampled cells (conjecture, not theorem).",
     "V35: wide literature review; qualitative constraints-vs-values claim is owned by revealed preference, reward expressivity and feasible-region IO; the exact battery separation, 166.67 objective regret and fixed-vs-adaptive principle remain ours.",
+    "V35 experiments: corrected the V32/V33 finite-point concavity LP; analytic V33 certificate reproduced (166.67 AUD). Directed 20-band/10-scenario gap 100/100; fixed ladders 0 genuine gaps in 311+588 cells; charging can absorb the gap; adaptive absolute cap economically dominated on five frozen V27 events; PEAR local projection zero at the gap-exposing perturbation; minimal shield is one row q1+q2<=c.",
     "The test panel is reused; this is chronological, not project-blind."
   ]
 }
