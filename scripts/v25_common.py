@@ -22,9 +22,10 @@ import numpy as np
 import pandas as pd
 
 from solar_bidding.baseline_bids import GRID6, fixed_threshold_bid, heuristic_value_cuts
+from solar_bidding.bdu_bidding import BDUBid
 from solar_bidding.dab_net import extract_causal_features
 from solar_bidding.model import Battery, DT
-from solar_bidding.scenario_lp import solve_hypograph_continuation_scenario_lp_bid
+from solar_bidding.scenario_lp import extract_trailing_scenarios, solve_hypograph_continuation_scenario_lp_bid
 
 from v19_evaluation import evaluate_with_trajectory, stress_metrics
 
@@ -854,6 +855,199 @@ def _dc_pcis_bid(
     return bid
 
 
+CABS_LADDERS = (
+    ("no_shield", ()),
+    ("mild", ((350.0, 2.0), (1500.0, 2.0), (5000.0, 1.0), (15000.0, 0.0))),
+    ("moderate", ((350.0, 4.0), (1500.0, 4.0), (5000.0, 4.0), (15000.0, 0.0))),
+    ("protective", ((350.0, 6.0), (1500.0, 4.0), (5000.0, 2.0), (15000.0, 0.0))),
+    ("deep", ((350.0, 12.0), (1500.0, 8.0), (5000.0, 4.0), (15000.0, 0.0))),
+)
+CABS_SPIKE_PRICE = 15000.0
+
+
+def _cabs_post_energy(
+    bid: BDUBid, energy: float, bat: Battery, price: float
+) -> float:
+    """Post-interval energy of a bid if the interval clears at ``price``."""
+    cleared_d = 0.0
+    cleared_c = 0.0
+    for band in bid.generation_bands:
+        if price >= band.price_aud_mwh - 1e-9:
+            cleared_d += band.mw
+    for band in bid.consumption_bands:
+        if price <= band.price_aud_mwh + 1e-9:
+            cleared_c += band.mw
+    return float(
+        energy + (cleared_c * bat.eta_charge - cleared_d / bat.eta_discharge) * DT
+    )
+
+
+# Predeclared from the 2021-2025 NSW1 catalog (pre-test): a spike episode lasts
+# its 90th-percentile duration (61.5 min); contamination eps is the rate of
+# severe (>= 5,000 AUD/MWh) intervals (1.07e-3).  Neither is tuned on outcomes.
+CABS_SPIKE_EPISODE_H = 61.5 / 60.0
+CABS_EPSILON = 0.00107
+
+
+def _cabs_option_value(
+    energy_after: np.ndarray,
+    bat: Battery,
+    spike_price: float,
+    episode_hours: float = CABS_SPIKE_EPISODE_H,
+) -> np.ndarray:
+    """Revenue of a predeclared one-hour spike episode from the energy held.
+
+    A spike episode of length ``CABS_SPIKE_EPISODE_H`` can be served at most at
+    inverter power for its duration, and only from the energy held.  The option
+    value is therefore energy-limited whenever the battery holds less than
+    P * T_spike; retained energy is what the state-only continuation omits.
+    """
+    deliverable = np.minimum(
+        float(bat.power_mw) * float(episode_hours),
+        np.maximum(energy_after, 0.0) * bat.eta_discharge,
+    )
+    return (spike_price - float(bat.degradation_aud_mwh)) * deliverable
+
+
+def _cabs_bid(
+    controller: dict,
+    frame: pd.DataFrame,
+    t: int,
+    energy: float,
+    bat: Battery,
+    cap: float,
+    diag: Optional[dict] = None,
+) -> BDUBid:
+    """Contamination-robust baseline-relative bid synthesis (CABS).
+
+    For candidate c and baseline b, the LP advantage D_s is the difference of
+    scenario values on the trailing scenarios.  The option advantage measures the
+    revenue a spike interval at ``CABS_SPIKE_PRICE`` could extract from the energy
+    each bid leaves behind under scenario s.  The robust advantage over the
+    epsilon-contamination set is
+
+        A = (1 - eps) * mean_s(D_s) + eps * min_s(option_s),
+
+    so the controller prices the spike option that a state-only continuation
+    value omits.  The candidate with the largest positive A is chosen; otherwise
+    the scalar baseline is kept.  eps = 0 is the empirical-mean ablation.  This
+    is a model-relative certificate and does not certify real-world outcomes.
+    """
+    scale = float(bat.capacity_mwh) / CAPACITY
+    baseline_reserve = float(controller.get("baseline_reserve_mwh", 16.0 * scale))
+    trailing = frame.RRP.iloc[max(0, t - 288) : t].to_numpy(float)
+    severe_fraction = float((trailing >= SPIKE_THRESHOLD).mean()) if len(trailing) else 0.0
+    longest_run = 0
+    run = 0
+    for value in trailing:
+        run = run + 1 if value >= SPIKE_THRESHOLD else 0
+        longest_run = max(longest_run, run)
+    episode_hours = max(CABS_SPIKE_EPISODE_H, longest_run * DT)
+    if controller.get("cabs_state_conditional", True):
+        eps = max(float(controller.get("cabs_epsilon", CABS_EPSILON)), severe_fraction)
+    else:
+        eps = float(controller.get("cabs_epsilon", CABS_EPSILON))
+    base_value = float(controller.get("base_value", 110.0))
+    scarcity_value = float(controller.get("scarcity_value", 40.0))
+    slopes, intercepts = hand_cuts(base_value, scarcity_value, capacity=float(bat.capacity_mwh))
+    beta = float(controller.get("beta_cvar", 0.05))
+    baseline_sink: list[dict] = []
+    baseline_bid = solve_hypograph_continuation_scenario_lp_bid(
+        frame,
+        t,
+        energy,
+        bat,
+        cap,
+        slopes=slopes,
+        intercepts=intercepts,
+        beta_cvar=beta,
+        reserve_mwh=baseline_reserve,
+        reserve_price_threshold=SPIKE_THRESHOLD,
+        p_d_grid=np.asarray(GRID6, dtype=float),
+        diagnostics_sink=baseline_sink,
+    )
+    baseline_values = np.asarray(
+        baseline_sink[0].get("scenario_values_aud", []), dtype=float
+    )
+    if len(baseline_values) == 0:
+        if diag is not None:
+            diag["cabs"] = dict(chosen="baseline", reason="baseline_evaluation_failed")
+        return baseline_bid
+    scenarios = extract_trailing_scenarios(
+        frame=frame, t=t, num_scenarios=48, include_tail_anchors=True
+    )
+    baseline_after = np.array(
+        [_cabs_post_energy(baseline_bid, energy, bat, price) for price in scenarios]
+    )
+    chosen_bid = baseline_bid
+    chosen = "baseline"
+    best_score = 0.0
+    records = []
+    for name, ladder in CABS_LADDERS:
+        scaled = [(price, reserve * scale) for price, reserve in ladder]
+        sink: list[dict] = []
+        bid = solve_hypograph_continuation_scenario_lp_bid(
+            frame,
+            t,
+            energy,
+            bat,
+            cap,
+            slopes=slopes,
+            intercepts=intercepts,
+            beta_cvar=beta,
+            reserve_ladder=scaled,
+            reserve_price_threshold=SPIKE_THRESHOLD,
+            p_d_grid=np.asarray(GRID6, dtype=float),
+            diagnostics_sink=sink,
+        )
+        values = np.asarray(sink[0].get("scenario_values_aud", []), dtype=float)
+        if len(values) != len(baseline_values):
+            records.append(dict(candidate=name, feasible=False))
+            continue
+        advantage = values - baseline_values
+        candidate_after = np.array(
+            [_cabs_post_energy(bid, energy, bat, price) for price in scenarios]
+        )
+        option_adv = (
+            _cabs_option_value(candidate_after, bat, CABS_SPIKE_PRICE, episode_hours)
+            - _cabs_option_value(baseline_after, bat, CABS_SPIKE_PRICE, episode_hours)
+        )
+        mean = float(advantage.mean())
+        if controller.get("cabs_objective", "mean") == "min":
+            tail = float(option_adv.min())
+        else:
+            tail = float(option_adv.mean())
+        score = (1.0 - eps) * mean + eps * tail
+        records.append(
+            dict(
+                candidate=name,
+                feasible=True,
+                mean_advantage=mean,
+                empirical_min_advantage=float(advantage.min()),
+                option_advantage_mean=float(option_adv.mean()),
+                option_advantage_min=float(option_adv.min()),
+                robust_advantage=float(score),
+            )
+        )
+        if score > best_score:
+            best_score = score
+            chosen = name
+            chosen_bid = bid
+    if diag is not None:
+        diag["cabs"] = dict(
+            chosen=chosen,
+            best_robust_advantage=float(best_score),
+            baseline_reserve_mwh=baseline_reserve,
+            epsilon=eps,
+            severe_fraction_trailing=severe_fraction,
+            episode_hours=float(episode_hours),
+            spike_price=CABS_SPIKE_PRICE,
+            candidates=records,
+            guarantee="model-relative contamination-robust advantage; not a real-world certificate",
+        )
+    return chosen_bid
+
+
 def _controller_bid(
     controller: dict,
     frame: pd.DataFrame,
@@ -864,6 +1058,8 @@ def _controller_bid(
     diag: Optional[dict] = None,
 ):
     kind = controller.get("kind", "lp")
+    if kind == "cabs":
+        return _cabs_bid(controller, frame, t, energy, bat, cap, diag=diag)
     if kind == "dc_pcis":
         return _dc_pcis_bid(controller, frame, t, energy, bat, cap, diag=diag)
     if kind == "fixed":
@@ -1121,6 +1317,10 @@ def _interval_table(
             price_band_reserve_mwh=price_r,
             active_threshold=price_tau,
             active_reserve_mwh=price_r,
+            cabs_chosen=diag.get("cabs", {}).get("chosen", ""),
+            cabs_best_robust_advantage_aud=float(
+                diag.get("cabs", {}).get("best_robust_advantage", np.nan)
+            ),
         )
         for threshold in THRESHOLDS:
             detail = duals.get(float(threshold), {})

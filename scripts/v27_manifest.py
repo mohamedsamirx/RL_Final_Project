@@ -78,6 +78,24 @@ FILES = [
     "reports/v29/v29_sa1_returns.csv",
     "reports/v29/v29_sa1_selection.csv",
     "reports/v29/v29_sa1_selection.json",
+    "reports/v30/README.md",
+    "reports/v30/v30_cabs_returns.csv",
+    "reports/v30/v30_cabs_choices.csv",
+    "reports/v30/v30_cabs_empirical_v1_returns.csv",
+    "reports/v30/v30_cabs_empirical_v1_choices.csv",
+    "reports/v30/v30_cabs_v2_prior_returns.csv",
+    "reports/v30/v30_cabs_run.json",
+    "reports/v30/v30_onset_hazard.csv",
+    "reports/v30/v30_onset_hazard.json",
+    "reports/v30/v30_representation_gap.csv",
+    "reports/v30/v30_representation_gap_summary.csv",
+    "reports/v30/v30_representation_gap.json",
+    "docs/v30_advantage_equivalence.md",
+    "scripts/v30_cabs_run.py",
+    "scripts/v30_onset_hazard.py",
+    "scripts/v30_representation_gap.py",
+    "tests/test_v30.py",
+    "scripts/report_v30.py",
     "reports/v29/v29_objective_summary.csv",
     "reports/v29/v29_objective_subsets.csv",
     "reports/v29/v29_objective_selection.json",
@@ -144,6 +162,10 @@ V29_FIGURES = [
     "fig_v29_duration.png",
     "fig_v29_equivalence.png",
 ]
+V30_FIGURES = [
+    "fig_v30_cabs.png",
+    "fig_v30_onset.png",
+]
 
 
 def sha(path: Path) -> str:
@@ -184,6 +206,13 @@ def main() -> None:
             }
     for name in V29_FIGURES:
         path = ROOT / "reports/v29/figures" / name
+        if path.exists():
+            artifacts[str(path.relative_to(ROOT))] = {
+                "sha256": sha(path),
+                "bytes": path.stat().st_size,
+            }
+    for name in V30_FIGURES:
+        path = ROOT / "reports/v30/figures" / name
         if path.exists():
             artifacts[str(path.relative_to(ROOT))] = {
                 "sha256": sha(path),
@@ -304,7 +333,10 @@ def main() -> None:
             "V29: 2024-05 separates all 210 ladders; Jan 2026 collapses them to 155 classes (largest 10).",
             "V29: duration flips the optimal ladder; 10 MWh loses 3,489 vs scalar, 40 MWh mild is best.",
             "V29: SA1 scalar dominates every NSW1 ladder; ladder-only loses 29,014 AUD/event.",
-            "V29: sign consistency caps at 0.5; rank stability is negative.",
+            "V29: corrected sign consistency is 0.667 (size 6) and 0.5 (size 8); rank stability is negative.",
+            "V30: CABS averages 24,597 vs 57,106 for scalar over 41 events and wins 23/41.",
+            "V30: 61.4% of onsets begin from a zero-severity trailing day; causal abstention cannot cover them.",
+            "V30: local representation gap not observed in 1,836 sampled states; critic-shield failure is global/temporal.",
             "The test panel is reused; this is chronological, not project-blind.",
         ],
     )

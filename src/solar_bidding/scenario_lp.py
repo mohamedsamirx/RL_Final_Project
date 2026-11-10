@@ -592,6 +592,14 @@ def solve_hypograph_continuation_scenario_lp_bid(
         if res.success:
             diagnostics["lp_cost_aud"] = float(res.fun)
             diagnostics["lp_profit_aud"] = float(-res.fun)
+            diagnostics["scenario_values_aud"] = [
+                float(
+                    np.dot(cash_d[s], res.x[:B_d])
+                    + np.dot(cash_c[s], res.x[B_d : B_d + B_c])
+                    + res.x[B_d + B_c + s]
+                )
+                for s in range(S)
+            ]
             if getattr(res, "ineqlin", None) is not None:
                 marginals = np.asarray(res.ineqlin.marginals, dtype=np.float64)
                 for spec in reserve_row_specs:

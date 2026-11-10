@@ -1,0 +1,104 @@
+{
+  "events": [
+    "jan_2026",
+    "v27_val_2024_05_long_highopp",
+    "sa1_test_2026_01_26"
+  ],
+  "ladders": [
+    "4_4_4_0",
+    "6_4_2_0",
+    "12_8_4_0"
+  ],
+  "energies": [
+    4.0,
+    8.0,
+    12.0,
+    16.0
+  ],
+  "stride": 40,
+  "summary": [
+    {
+      "event": "jan_2026",
+      "ladder": "12_8_4_0",
+      "n": 204,
+      "nonzero_fraction": 0.0,
+      "mean_range": 0.0,
+      "max_range": 0.0,
+      "multi_dual_fraction": 0.4264705882352941
+    },
+    {
+      "event": "jan_2026",
+      "ladder": "4_4_4_0",
+      "n": 204,
+      "nonzero_fraction": 0.0,
+      "mean_range": 0.0,
+      "max_range": 0.0,
+      "multi_dual_fraction": 0.25
+    },
+    {
+      "event": "jan_2026",
+      "ladder": "6_4_2_0",
+      "n": 204,
+      "nonzero_fraction": 0.0,
+      "mean_range": 0.0,
+      "max_range": 0.0,
+      "multi_dual_fraction": 0.17647058823529413
+    },
+    {
+      "event": "sa1_test_2026_01_26",
+      "ladder": "12_8_4_0",
+      "n": 204,
+      "nonzero_fraction": 0.0,
+      "mean_range": 0.0,
+      "max_range": 0.0,
+      "multi_dual_fraction": 0.44607843137254904
+    },
+    {
+      "event": "sa1_test_2026_01_26",
+      "ladder": "4_4_4_0",
+      "n": 204,
+      "nonzero_fraction": 0.0,
+      "mean_range": 0.0,
+      "max_range": 0.0,
+      "multi_dual_fraction": 0.25
+    },
+    {
+      "event": "sa1_test_2026_01_26",
+      "ladder": "6_4_2_0",
+      "n": 204,
+      "nonzero_fraction": 0.0,
+      "mean_range": 0.0,
+      "max_range": 0.0,
+      "multi_dual_fraction": 0.19607843137254902
+    },
+    {
+      "event": "v27_val_2024_05_long_highopp",
+      "ladder": "12_8_4_0",
+      "n": 204,
+      "nonzero_fraction": 0.0,
+      "mean_range": 0.0,
+      "max_range": 0.0,
+      "multi_dual_fraction": 0.5
+    },
+    {
+      "event": "v27_val_2024_05_long_highopp",
+      "ladder": "4_4_4_0",
+      "n": 204,
+      "nonzero_fraction": 0.0,
+      "mean_range": 0.0,
+      "max_range": 0.0,
+      "multi_dual_fraction": 0.25
+    },
+    {
+      "event": "v27_val_2024_05_long_highopp",
+      "ladder": "6_4_2_0",
+      "n": 204,
+      "nonzero_fraction": 0.0,
+      "mean_range": 0.0,
+      "max_range": 0.0,
+      "multi_dual_fraction": 0.25
+    }
+  ],
+  "overall_nonzero_fraction": 0.0,
+  "note": "step_range > 0 means the reserve-dual step differs across active bid bands; a state-only value model cannot reproduce the first-order conditions at that state."
+}

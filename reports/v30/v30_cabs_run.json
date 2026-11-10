@@ -1,0 +1,9 @@
+{
+  "n_jobs": 164,
+  "panels": {
+    "nsw_test": 14,
+    "nsw_validation": 10,
+    "sa1_test": 8,
+    "sa1_validation": 9
+  }
+}

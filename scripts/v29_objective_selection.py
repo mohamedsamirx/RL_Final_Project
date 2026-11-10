@@ -34,15 +34,17 @@ def main() -> None:
         TEST
     ]
     values = pivot[EVENTS]
-    # Pairwise sign consistency: fraction of events agreeing with the majority
-    # sign. Pairs that never differ are excluded.
-    signs = {}
+    # For each pair, classify events by the sign of the paired difference.
+    # Ties (zero difference) are uninformative and are not counted as
+    # disagreements.  C_ij = max(n+, n-)/(n+ + n-) among informative events;
+    # I_ij = (n+ + n-)/n is the identifiable fraction.
+    pair_signs = {}
     for i in range(len(pivot)):
         for j in range(i + 1, len(pivot)):
-            diff = values.iloc[i] - values.iloc[j]
-            if (diff.abs() < 1e-9).all():
+            diff = values.iloc[i].to_numpy(float) - values.iloc[j].to_numpy(float)
+            if (np.abs(diff) < 1e-9).all():
                 continue
-            signs[(i, j)] = np.sign(diff.to_numpy(float))
+            pair_signs[(i, j)] = np.sign(np.where(np.abs(diff) < 1e-9, 0.0, diff))
     # Rank stability: Spearman correlation between event rankings of ladders.
     ranks = np.vstack(
         [values[event].rank().to_numpy(float) for event in EVENTS]
@@ -60,13 +62,18 @@ def main() -> None:
             if not _covered(events):
                 continue
             indices = [EVENTS.index(event) for event in events]
-            consistency = min(
-                max(
-                    float((signs[pair][indices] > 0).mean()),
-                    float((signs[pair][indices] < 0).mean()),
-                )
-                for pair in signs
-            )
+            consistencies = []
+            identifiable = []
+            for pair, signs_pair in pair_signs.items():
+                subset_signs = signs_pair[indices]
+                n_pos = int((subset_signs > 0).sum())
+                n_neg = int((subset_signs < 0).sum())
+                n_inf = n_pos + n_neg
+                identifiable.append(n_inf / len(indices))
+                if n_inf > 0:
+                    consistencies.append(max(n_pos, n_neg) / n_inf)
+            consistency = float(min(consistencies)) if consistencies else float("nan")
+            identifiability = float(min(identifiable)) if identifiable else float("nan")
             stability = float(
                 rank_corr[np.ix_(indices, indices)][
                     np.triu_indices(len(indices), 1)
@@ -78,6 +85,7 @@ def main() -> None:
                     size=size,
                     events=events,
                     consistency=consistency,
+                    identifiability=identifiability,
                     stability=stability,
                     **selected,
                 )
@@ -91,6 +99,7 @@ def main() -> None:
                 {
                     "n": len(group),
                     "consistency_max": group.consistency.max(),
+                    "identifiability_max": group.identifiability.max(),
                     "stability_max": group.stability.max(),
                     "consistency_top_test": group.sort_values(
                         "consistency", ascending=False
@@ -117,7 +126,7 @@ def main() -> None:
         events=EVENTS,
         summary=summary.to_dict("records"),
         consistency_best=frame.sort_values("consistency", ascending=False)
-        .head(8)[["size", "consistency", "stability", "candidate", "test_mean"]]
+        .head(8)[["size", "consistency", "identifiability", "stability", "candidate", "test_mean"]]
         .to_dict("records"),
         stability_best=frame.sort_values("stability", ascending=False)
         .head(8)[["size", "consistency", "stability", "candidate", "test_mean"]]

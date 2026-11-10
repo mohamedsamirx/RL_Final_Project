@@ -1,0 +1,39 @@
+{
+  "intervals": 507465,
+  "base_onset_rate_2h": 0.0066901165597627425,
+  "bins": [
+    {
+      "trailing_bin": "0",
+      "intervals": 474327,
+      "onset_rate_2h": 0.004397809949676068
+    },
+    {
+      "trailing_bin": "(0,1%]",
+      "intervals": 21534,
+      "onset_rate_2h": 0.025866072257824835
+    },
+    {
+      "trailing_bin": "(1%,5%]",
+      "intervals": 9872,
+      "onset_rate_2h": 0.06270259319286872
+    },
+    {
+      "trailing_bin": "(5%,20%]",
+      "intervals": 1595,
+      "onset_rate_2h": 0.08275862068965517
+    },
+    {
+      "trailing_bin": "(20%,100%]",
+      "intervals": 137,
+      "onset_rate_2h": 0.0072992700729927005
+    }
+  ],
+  "onset_share_by_trailing_bin": {
+    "0": 0.6144329896907217,
+    "(0,1%]": 0.16406480117820324,
+    "(1%,5%]": 0.18232695139911634,
+    "(5%,20%]": 0.038880706921944036,
+    "(20%,100%]": 0.0002945508100147275
+  },
+  "note": "Calm intervals only. Onset = any severe interval in the next 24 intervals (2 h). Trailing window = 288 intervals before t."
+}
