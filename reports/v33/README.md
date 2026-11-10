@@ -1,11 +1,12 @@
-# V33: The shield gap is real for state-dependent protection, not for fixed ladders
+# V33: The shield gap is real for state-dependent protection; no fixed-ladder gap demonstrated
 
 **Status:** V33 report. v28's three-band counterexample is verified: a
 state-dependent price-contingent shield can implement a bid pair that no common
 concave continuation value can reproduce without the shield. But the gap does
-**not** appear for fixed reserve ladders in 2,458 scanned cells. This narrows
-the structural claim to adaptive/state-dependent protection and keeps the
-practical DAB-Net question open.
+**not** appear for fixed reserve ladders in 2,458 scanned cells. That is a
+numerical observation, not a theorem; it narrows the structural claim to
+adaptive/state-dependent protection and keeps the practical DAB-Net question
+open.
 
 ## 1. The three-band counterexample
 
@@ -66,7 +67,8 @@ mode.
 
 The fixed-reserve-ladder scan is the practical one: DAB-Net uses the same
 reserve ladder at every state, with caps that move with \(E\). In that class no
-gap was found. The gap is specific to **state-dependent absolute protection**,
+gap was found in 2,458 sampled cells; this is not a proof of general
+absorbability. The gap is specific to **state-dependent absolute protection**,
 where the cap does not co-move with energy. It survives the economically
 plausible restriction that available discharge \(d(E)\) is nondecreasing in
 \(E\): 3,000/3,000 monotone cells have a gap. The problem is not that protection
