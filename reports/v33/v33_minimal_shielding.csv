@@ -19,4 +19,7 @@ cap,q_high,shielded,unshielded,gap
 4.25,"[4.25, 0.0, 0.75]",True,False,True
 4.5,"[4.5, 0.0, 0.5]",True,False,True
 4.75,"[4.75, 0.0, 0.25]",True,False,True
+4.9,"[4.9, 0.0, 0.09999999999999964]",True,False,True
+4.99,"[4.99, 0.0, 0.009999999999999787]",True,False,True
+4.999,"[4.999, 0.0, 0.001000000000000334]",True,False,True
 5.0,"[5.0, 0.0, 0.0]",True,True,False

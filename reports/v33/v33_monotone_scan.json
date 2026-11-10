@@ -1,0 +1,17 @@
+{
+  "summary": [
+    {
+      "mode": "monotone",
+      "cells": 3000,
+      "gaps": 3000,
+      "gap_fraction": 1.0
+    },
+    {
+      "mode": "nonmonotone",
+      "cells": 3000,
+      "gaps": 3000,
+      "gap_fraction": 1.0
+    }
+  ],
+  "note": "d(E) is the available discharge cap q1+q2<=d below the top band. Monotone requires d_high >= d_low; nonmonotone reverses it."
+}

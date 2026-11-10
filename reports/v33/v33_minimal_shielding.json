@@ -221,6 +221,39 @@
       "gap": true
     },
     {
+      "cap": 4.9,
+      "q_high": [
+        4.9,
+        0.0,
+        0.09999999999999964
+      ],
+      "shielded": true,
+      "unshielded": false,
+      "gap": true
+    },
+    {
+      "cap": 4.99,
+      "q_high": [
+        4.99,
+        0.0,
+        0.009999999999999787
+      ],
+      "shielded": true,
+      "unshielded": false,
+      "gap": true
+    },
+    {
+      "cap": 4.999,
+      "q_high": [
+        4.999,
+        0.0,
+        0.001000000000000334
+      ],
+      "shielded": true,
+      "unshielded": false,
+      "gap": true
+    },
+    {
       "cap": 5.0,
       "q_high": [
         5.0,
@@ -232,7 +265,7 @@
       "gap": false
     }
   ],
-  "max_gap_cap": 4.75,
+  "max_gap_cap": 4.999,
   "min_nogap_cap": 5.0,
   "note": "Low state unshielded q=(5,0,0); high state q1+q2<=cap with target from V0=0. A gap is shielded-common-feasible and unshielded-infeasible."
 }

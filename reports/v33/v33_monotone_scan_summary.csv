@@ -1,0 +1,3 @@
+mode,cells,gaps,gap_fraction
+monotone,3000,3000,1.0
+nonmonotone,3000,3000,1.0
