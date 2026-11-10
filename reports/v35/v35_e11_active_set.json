@@ -1,0 +1,8 @@
+{
+  "trials": 30000,
+  "valid_boundary_cells": 5420,
+  "gaps": 0,
+  "gap_fraction": 0.0,
+  "first_gap": null,
+  "note": "Two-band, two-scenario, two-state one-prefix search; exactly one state binds and one does not. Gap = quantitative regret > 1e-3 AUD."
+}

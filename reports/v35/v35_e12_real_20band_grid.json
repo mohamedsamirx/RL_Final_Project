@@ -1,0 +1,21 @@
+{
+  "events": [
+    "v27_val_2024_05_long_highopp",
+    "v27_val_2024_06_calm",
+    "v27_val_2024_09_single15k",
+    "v27_val_2025_06_long_highopp"
+  ],
+  "summary": [
+    {
+      "controller": "absolute_cap_2",
+      "cells": 4,
+      "non_representable": 0
+    },
+    {
+      "controller": "fixed_4_4_4_0",
+      "cells": 4,
+      "non_representable": 0
+    }
+  ],
+  "note": "Real 20-band value-based LP on frozen events. Non-representable cells would be genuine structural exposures; representable cells are the expected result for a value-based LP."
+}

@@ -146,11 +146,16 @@ def main() -> None:
     beta = 0.5
     rows = []
 
-    for family in ("directed", "random"):
+    for family in ("directed", "random", "cvar_discharge_only"):
         for trial in range(80):
             if family == "directed":
                 bands = np.array([50.0, 150.0, 500.0])
                 prices = np.array([-100.0, 200.0, 700.0])
+                slope = 100.0
+                cap = 0.0
+            elif family == "cvar_discharge_only":
+                bands = np.array([50.0, 150.0, 500.0])
+                prices = np.array([50.0, 200.0, 700.0])
                 slope = 100.0
                 cap = 0.0
             else:
@@ -177,6 +182,7 @@ def main() -> None:
                     energy, prices, masks_d, masks_c, weights, slope,
                     shield_rows, shield_rhs, qmax, cap_energy,
                     beta, alpha, eta_d=eta_d, eta_c=eta_c,
+                    charge_max=0.0 if family == "cvar_discharge_only" else None,
                 )
                 targets.append(q)
                 eprime = post_energy(q, energy, masks_d, masks_c, eta_d=eta_d, eta_c=eta_c)

@@ -3,6 +3,12 @@
   "beta": 0.5,
   "summary": [
     {
+      "family": "cvar_discharge_only",
+      "cells": 80,
+      "infeasible": 0,
+      "gap_fraction": 0.0
+    },
+    {
       "family": "directed",
       "cells": 80,
       "infeasible": 0,
