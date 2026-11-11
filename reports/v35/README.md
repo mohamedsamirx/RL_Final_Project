@@ -33,7 +33,7 @@ certificate: unshielded infeasible, **166.67 AUD** at each state.
 | E12 | Real 20-band curve, non-binding caps | 0/8; the 2/4 MWh caps never bound (max lower-band discharge is 0.4386 MWh), so this is the no-reserve curve. |
 | E15 | Real 20-band curve, binding caps | **30/30 non-representable** at caps 0.05–0.40 MWh, median regret 1.2–4.3 AUD; fixed ladder 0/5. The adaptive cap is a genuine but small real exposure. |
 | E13 | December 2026 provenance | Window frozen at 2026-11-09; no data; no FWER claim; pre-registration hash recorded. |
-| E14 | Post-energy monotonicity | **0 violations in 10,622 prefix-ladder cells**; 17/300 general-\(H\) violations. The general prefix-ladder theorem is conditional on this lemma; the all-binding case is unconditional. |
+| E14 | Post-energy monotonicity | **0 violations in 10,622 prefix-ladder cells**; 17/300 general-\(H\) violations. The all-binding case is unconditional; **B=2 is proven** for strictly concave \(V_0\); general \(B\) is the remaining conditional step. |
 | E17 | Smooth-\(V_0\) stress test | **176 boundary cells, 0 monotonicity violations, 0 gaps** with a smooth strictly concave quadratic \(V_0\). The apparent SLSQP counterexamples were solver failures. |
 
 **What this changes.** The analytic V33 theorem, the 166.67 AUD bound and the
