@@ -36,6 +36,8 @@ def test_mean_objective_certificate_is_valid():
     assert status["mean_objective"]["slack"] > 15.0
     assert payload["mean_full_candidate_set"]["min_max_slack"] > 15.0
     assert payload["mean_minimal_zero_mid"]["min_max_slack"] == pytest.approx(0.0, abs=1e-9)
+    assert payload["minimal_mean_pair"]["slack"] == pytest.approx(18.41474295206485, abs=1e-6)
+    assert payload["minimal_mean_pair"]["labels"] == ["d005c005", "d050c000"]
 
 
 def test_audit_v1000e_witness_reproduces():

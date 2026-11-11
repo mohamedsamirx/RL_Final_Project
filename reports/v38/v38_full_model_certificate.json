@@ -315,6 +315,38 @@
       8.0
     ]
   },
+  "minimal_mean_pair": {
+    "labels": [
+      "d005c005",
+      "d050c000"
+    ],
+    "description": "top-band discharge plus top-band charge; mid-only discharge",
+    "slack": 18.41474295206485,
+    "best_combo": [
+      0,
+      0
+    ],
+    "points": [
+      3.561403509,
+      3.95,
+      4.0,
+      4.395833333,
+      7.561403509,
+      7.95,
+      8.0,
+      8.395833333
+    ],
+    "v_values": [
+      -1359.2032407301172,
+      -1224.8946201675506,
+      -1209.583437415456,
+      -1088.3699073967837,
+      -118.9974378104721,
+      -0.0,
+      0.0,
+      0.0
+    ]
+  },
   "v1000e_witness": {
     "4.0": {
       "target": {
@@ -365,7 +397,7 @@
     "mean_objective": {
       "status": "certified",
       "slack": 18.414742952064728,
-      "note": "Correct-sign max-slack over the 17-candidate set with beta=0: the cap target is not representable by any common concave V.  This is the valid full-model impossibility certificate."
+      "note": "Correct-sign max-slack over the 17-candidate set with beta=0: the cap target is not representable by any common concave V.  The same 18.41 AUD slack is already attained by the two-candidate pair d005c005 (top+charge) and d050c000 (mid-only), so the certificate has a compact witness."
     },
     "cvar": {
       "status": "open",
