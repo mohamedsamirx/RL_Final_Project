@@ -201,8 +201,8 @@
       "bytes": 32398
     },
     "reports/v27/v27_future_window_status.json": {
-      "sha256": "2a01c0f8e5775b8e8cf7d29e2a5c6d96e5ad57458ee44fd66a0383cdc3468e2e",
-      "bytes": 1870
+      "sha256": "723149a899ae1ab307f43c0f5c007d7d476ae4947293faf5d4e85d6eb69409ba",
+      "bytes": 2397
     },
     "reports/v28/README.md": {
       "sha256": "67c717927a6ab28f027c8251f24fae26202bf4f0d468533798aebbb614cbea31",
@@ -593,8 +593,8 @@
       "bytes": 10758
     },
     "scripts/v35_common.py": {
-      "sha256": "5b6066e64f446949e5d5e599eed14930ee0e7aeed60ceec9d4bf7958b7c5b7f7",
-      "bytes": 29467
+      "sha256": "ef58b29c55876c695e8a5c1f4d55540851ab8bdbc87d5a5d69203b0f60afb7b0",
+      "bytes": 29740
     },
     "scripts/v35_e1_band_gap.py": {
       "sha256": "361ec12c5dcc1851c65fc948b2a6775080f4a3b2293a8504cca11593ec63d393",
@@ -631,6 +631,14 @@
     "tests/test_v37.py": {
       "sha256": "2ea7bf7818dcc97a44d52d6aedc472fda2e26f155624f63bda1933f8da456045",
       "bytes": 2398
+    },
+    "tests/test_v38.py": {
+      "sha256": "0dbd0361d9783fd73ebb6875fff6047a016d3737705bbea6380fd4c9251f9464",
+      "bytes": 1643
+    },
+    "tests/test_v39.py": {
+      "sha256": "fbc139df96e002402d62ad0d740a82e77891a0fdddfc02ab8e5fa5768943178d",
+      "bytes": 2427
     },
     "src/solar_bidding/scenario_lp.py": {
       "sha256": "1df20dbd224597ce4a808d52a76e12e6aa98f5862b158faa36f53ad4e13e53f9",
@@ -709,8 +717,8 @@
       "bytes": 1057
     },
     "docs/v35_prefix_ladder_theorem.md": {
-      "sha256": "fa0fac4cb2008a2a97d2c09d681cf8bf5ffc2fbb89e711319313c5efffdc3a72",
-      "bytes": 15596
+      "sha256": "62cbf80c9c0d4e3c49811a6f0fb20c8f8880c185046fbd6cce62893895e14b56",
+      "bytes": 17393
     },
     "scripts/v35_e8_prefix_search.py": {
       "sha256": "aaa7573ea6896b7884923ae0a47343ddb917c98eeab9e9f4abcf56d56cd7c222",
@@ -859,6 +867,46 @@
     "reports/v37/v37_cap_certificate.json": {
       "sha256": "474368f0210505d5bef7f7152bee6bfdc91fa4649ab8e98fba01a2d4f8002887",
       "bytes": 2479
+    },
+    "reports/v38/README.md": {
+      "sha256": "9b40a77362f47a1ecead4e525a75b20b65ca4123d707dc6bc00df6eb28ac750c",
+      "bytes": 5255
+    },
+    "scripts/v38_full_model_certificate.py": {
+      "sha256": "d12eb8848f80a05a04a4edc98c9071d807f6d5280343b9364e0e734e1f33daf4",
+      "bytes": 13302
+    },
+    "reports/v38/v38_full_model_certificate.json": {
+      "sha256": "8b16d3257514b6e221a8152ee0f0a74304808f801d50d0ec8b8a11abc46cfe69",
+      "bytes": 5449
+    },
+    "reports/v39/README.md": {
+      "sha256": "9f1f488f438114a27ef79fe6fedf039ec3a318a78146934a5534c6b74d701269",
+      "bytes": 5986
+    },
+    "scripts/v39_certificate_guided_cap.py": {
+      "sha256": "b50268608b029f0280a3b1a7bf37ee749a1dae1db3139574389673bdbe35ebf8",
+      "bytes": 6635
+    },
+    "reports/v39/v39_certificate_guided_cap.csv": {
+      "sha256": "5b73d4ad13e00b0743a008f5536fcf7191fd93d2621c647fce7efc30e157ea28",
+      "bytes": 1218
+    },
+    "reports/v39/v39_certificate_guided_cap_summary.csv": {
+      "sha256": "19dea1612ca812c1c4c788ae2a0972c2cbd413416f1a6f065b47ec1abec2f3c4",
+      "bytes": 679
+    },
+    "reports/v39/v39_certificate_guided_cap.json": {
+      "sha256": "66592e0e9b6a77884e5b54fc2c6a8d8ef74acbabe30468beb3a8c1747640e85d",
+      "bytes": 6309
+    },
+    "scripts/v39_single15k_exception.py": {
+      "sha256": "de0dbe7fcb598b0e7151cb5a40705e93cf80eb12ed65ca141261126c1079400e",
+      "bytes": 6130
+    },
+    "reports/v39/v39_single15k_exception.json": {
+      "sha256": "0c4b1c3481f857dc467fcdb8ef536dbc39c4f54264ddb1ae77a254474cdd6422",
+      "bytes": 6032
     },
     "scripts/v35_e17_smooth_v0.py": {
       "sha256": "91fbd815d08b4c960194ce5ad24c4b4447fa4aad2c0f47834fc881851e9eac2c",
@@ -1369,7 +1417,7 @@
       "bytes": 952
     }
   },
-  "code_commit": "fe03e71c1c4976455faa4311a067461c7b96df63",
+  "code_commit": "af0481c3d000e4af7d82e58af88f230c6d0a239a",
   "dirty_tree": "?? website/assets/v26/",
   "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
@@ -1405,7 +1453,7 @@
     "V33: the best common concave value incurs 166.67 AUD objective regret at each state; monotone adaptive shields still gap 3000/3000.",
     "V34: exact c<5 theorem; fixed reserve ladders show 0 gaps in 2,877 sampled cells (conjecture, not theorem).",
     "V35: wide literature review; qualitative constraints-vs-values claim is owned by revealed preference, reward expressivity and feasible-region IO; the exact battery separation, 166.67 objective regret and fixed-vs-adaptive principle remain ours.",
-    "V35 experiments: corrected the V32/V33 finite-point concavity LP; analytic V33 certificate reproduced (166.67 AUD). Directed 20-band/10-scenario gap 100/100; fixed ladders 0 genuine gaps in 311+588+4603+5420 cells; all-binding theorem proven and general prefix-ladder theorem conditional on Lemma 3 (post-energy monotonicity, 0/10,622 piecewise-linear + 0/176 smooth-V0 boundary cells); charging can absorb the gap; full CVaR inverse test 0/111 (0/80 discharge-only); real 20-band curve: V35 30/30 model mismatch; V36 fixes MW/MWh, occurrence supergradients, and production cash in both target and inverse; production-consistent same-model exact test 24/30 binding caps non-representable, fixed ladder 0/5, caps bind exactly, single15k representable exception; V37 minimal 3-band production-consistent certificate: explicit contradiction with 57.48 AUD margin, Phase-I slack 4.87, max-regret LP 4.91; general-H 0/300 robust (three raw cases at HiGHS floor, 0/30 perturbations survive); corrected cap units: 2/4 MWh caps were non-binding (max lower-band discharge 0.4386 MWh), best binding cap 0.05 MWh earns 80,933 AUD/event vs 51,050 fixed and 96,032 scalar; PEAR local projection zero at the gap-exposing perturbation; minimal shield is one row q1+q2<=c; DAB-Net shape is state-invariant (not the V33 object); December window frozen and provenance-checked. All-binding prefix-ladder theorem proven in docs/v35_prefix_ladder_theorem.md.",
+    "V35 experiments: corrected the V32/V33 finite-point concavity LP; analytic V33 certificate reproduced (166.67 AUD). Directed 20-band/10-scenario gap 100/100; fixed ladders 0 genuine gaps in 311+588+4603+5420 cells; all-binding theorem proven and general prefix-ladder theorem conditional on Lemma 3 (post-energy monotonicity, 0/10,622 piecewise-linear + 0/176 smooth-V0 boundary cells); charging can absorb the gap; full CVaR inverse test 0/111 (0/80 discharge-only); real 20-band curve: V35 30/30 model mismatch; V36 fixes MW/MWh, occurrence supergradients, and production cash in both target and inverse; production-consistent same-model exact test 24/30 binding caps non-representable, fixed ladder 0/5, caps bind exactly, single15k representable exception; V37 minimal 3-band production-consistent certificate: explicit contradiction with 57.48 AUD margin, Phase-I slack 4.87, max-regret LP 4.91; V38 reduced full model with production cash, charging, degradation, and mean-CVaR: cap target qd=(0.57,0,4.43), qc=0 is nonrepresentable over the 17-candidate set (min max slack 1875.91 AUD), minimal zero+mid 800.00 AUD even at one state, mean-objective 1614.08/1039.87, top+mid V37 pair representable 0.0; V39 certificate-guided cap: only single15k has representable caps, largest-representable filter earns 96,420 vs 96,032 scalar (+0.4%, one event), smallest filter 95,548, unfiltered cap 80,933, 2025-06 cap edge +750 is nonrepresentable; single15k exact slack 0 with near-linear V (max residual 7.60 vs 37.77); prefix cross-coordinate proof insufficient (within-state kink superposition and cross-state nonbinding effects), general prefix conjecture open, all-binding theorem and 0/10,622 exact scans stand; general-H 0/300 robust (three raw cases at HiGHS floor, 0/30 perturbations survive); corrected cap units: 2/4 MWh caps were non-binding (max lower-band discharge 0.4386 MWh), best binding cap 0.05 MWh earns 80,933 AUD/event vs 51,050 fixed and 96,032 scalar; PEAR local projection zero at the gap-exposing perturbation; minimal shield is one row q1+q2<=c; DAB-Net shape is state-invariant (not the V33 object); December window frozen and provenance-checked. All-binding prefix-ladder theorem proven in docs/v35_prefix_ladder_theorem.md.",
     "The test panel is reused; this is chronological, not project-blind."
   ]
 }
