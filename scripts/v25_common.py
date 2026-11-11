@@ -1095,6 +1095,9 @@ def _controller_bid(
             capacity=float(bat.capacity_mwh),
         )
 
+    cap_setting = controller.get("absolute_cap_mwh")
+    if callable(cap_setting):
+        cap_setting = cap_setting(frame, t, energy, bat, controller)
     sink = [] if diag is not None else None
     bid = solve_hypograph_continuation_scenario_lp_bid(
         frame,
@@ -1110,7 +1113,7 @@ def _controller_bid(
         reserve_mwh=reserve,
         reserve_price_threshold=SPIKE_THRESHOLD,
         reserve_ladder=ladder,
-        absolute_cap_mwh=controller.get("absolute_cap_mwh"),
+        absolute_cap_mwh=cap_setting,
         absolute_cap_threshold=float(controller.get("absolute_cap_threshold", SPIKE_THRESHOLD)),
         p_d_grid=np.asarray(GRID6, dtype=float),
         diagnostics_sink=sink,

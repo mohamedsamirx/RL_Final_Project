@@ -1,0 +1,92 @@
+{
+  "events": [
+    "v27_val_2024_05_long_highopp",
+    "v27_val_2024_06_calm",
+    "v27_val_2024_09_single15k",
+    "v27_val_2024_11_long",
+    "v27_val_2025_06_long_highopp"
+  ],
+  "panel": "reused V27 validation events; not a fresh holdout",
+  "rules": [
+    "dyn_soc",
+    "dyn_spike",
+    "dyn_soc_spike",
+    "dyn_vol",
+    "dyn_soc_vol"
+  ],
+  "summary": [
+    {
+      "controller": "dyn_soc",
+      "mean_revenue": 51752.4453745384,
+      "min_revenue": 8960.305038838302,
+      "mean_gain_vs_scalar": -44279.11999466033,
+      "min_gain_vs_scalar": -99438.80218936694,
+      "wins_vs_scalar": 2,
+      "events": 5
+    },
+    {
+      "controller": "dyn_soc_spike",
+      "mean_revenue": 52701.39720631486,
+      "min_revenue": 8960.305038838302,
+      "mean_gain_vs_scalar": -43330.16816288388,
+      "min_gain_vs_scalar": -94388.25742129688,
+      "wins_vs_scalar": 2,
+      "events": 5
+    },
+    {
+      "controller": "dyn_soc_vol",
+      "mean_revenue": 63795.426715380316,
+      "min_revenue": 7941.0903559463,
+      "mean_gain_vs_scalar": -32236.138653818423,
+      "min_gain_vs_scalar": -79548.21506911884,
+      "wins_vs_scalar": 1,
+      "events": 5
+    },
+    {
+      "controller": "dyn_spike",
+      "mean_revenue": 33548.04902875596,
+      "min_revenue": 4661.311098032878,
+      "mean_gain_vs_scalar": -62483.51634044278,
+      "min_gain_vs_scalar": -155951.11734251882,
+      "wins_vs_scalar": 2,
+      "events": 5
+    },
+    {
+      "controller": "dyn_vol",
+      "mean_revenue": 43282.268733325654,
+      "min_revenue": 8976.958084814712,
+      "mean_gain_vs_scalar": -52749.29663587308,
+      "min_gain_vs_scalar": -113919.74811530639,
+      "wins_vs_scalar": 1,
+      "events": 5
+    },
+    {
+      "controller": "fixed_4_4_4_0",
+      "mean_revenue": 51049.803840052555,
+      "min_revenue": 8631.358187798327,
+      "mean_gain_vs_scalar": -44981.761529146184,
+      "min_gain_vs_scalar": -115314.52507065257,
+      "wins_vs_scalar": 2,
+      "events": 5
+    },
+    {
+      "controller": "fixed_cap_0.05",
+      "mean_revenue": 80932.9345970675,
+      "min_revenue": 5744.08950890656,
+      "mean_gain_vs_scalar": -15098.630772131237,
+      "min_gain_vs_scalar": -71031.96243246154,
+      "wins_vs_scalar": 2,
+      "events": 5
+    },
+    {
+      "controller": "scalar_r16",
+      "mean_revenue": 96031.56536919874,
+      "min_revenue": 2355.236988108045,
+      "mean_gain_vs_scalar": 0.0,
+      "min_gain_vs_scalar": 0.0,
+      "wins_vs_scalar": 0,
+      "events": 5
+    }
+  ],
+  "note": "Causal dynamic cap rules use only trailing prices and current SOC. They are a first multi-period target-generation experiment, not a trained RL controller. The panel is reused; no FWER claim."
+}
