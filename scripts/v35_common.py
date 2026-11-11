@@ -484,6 +484,112 @@ def feasible_exact(
     return bool(res.success)
 
 
+def feasible_exact_occ(
+    states: Sequence[dict],
+    vertices_per_state: Sequence[Sequence[np.ndarray]],
+    masks: np.ndarray,
+    prices: np.ndarray,
+    weights: np.ndarray,
+    *,
+    monotone: bool = False,
+    dt: float = 1.0,
+    eta: float = 1.0,
+    tol: float = 1e-6,
+) -> bool:
+    """Nonsmooth-exact KKT test with one supergradient per occurrence.
+
+    Distinct state-scenario occurrences at the same post-energy may select
+    different members of the superdifferential of the same concave value.  The
+    common value is enforced by supporting-hyperplane inequalities for every
+    occurrence against every distinct energy point:
+
+        V(e_p) <= V(e_occ) + g_occ (e_p - e_occ).
+
+    Equal energies share V but not g.  The normal-cone condition for each state
+    uses the target occurrences' g.
+    """
+    n_scen = len(prices)
+    occurrence_energy: list[float] = []
+    target_occ: list[list[int]] = []
+    alt_occ: list[list[list[int]]] = []
+    for i, state in enumerate(states):
+        target = energies(np.asarray(state["q"], dtype=float), float(state["energy"]), masks, dt, eta)
+        target_occ.append([])
+        for value in target:
+            target_occ[i].append(len(occurrence_energy))
+            occurrence_energy.append(float(value))
+        alt_occ.append([])
+        for q in vertices_per_state[i]:
+            e = energies(np.asarray(q, dtype=float), float(state["energy"]), masks, dt, eta)
+            row = []
+            for value in e:
+                row.append(len(occurrence_energy))
+                occurrence_energy.append(float(value))
+            alt_occ[i].append(row)
+
+    distinct = np.array(sorted(set(round(x, 9) for x in occurrence_energy)), dtype=float)
+    point_index = {round(float(x), 9): j for j, x in enumerate(distinct)}
+    occ_point = np.array([point_index[round(x, 9)] for x in occurrence_energy], dtype=int)
+    n_points = len(distinct)
+    n_occ = len(occurrence_energy)
+    n_vars = n_points + n_occ  # V, g
+
+    rows: list[dict[int, float]] = []
+    rhs: list[float] = []
+    # Supporting hyperplanes: for every occurrence and every distinct point.
+    for o, e_o in enumerate(occurrence_energy):
+        for p, e_p in enumerate(distinct):
+            if abs(e_p - e_o) < 1e-12:
+                continue
+            if p == occ_point[o]:
+                continue
+            row: dict[int, float] = {
+                p: 1.0,
+                int(occ_point[o]): -1.0,
+                n_points + o: -(e_p - e_o),
+            }
+            rows.append(row)
+            rhs.append(0.0)
+    # Normal-cone rows.
+    for i, state in enumerate(states):
+        qr = np.asarray(state["q"], dtype=float)
+        for q in vertices_per_state[i]:
+            q = np.asarray(q, dtype=float)
+            row: dict[int, float] = {}
+            for s in range(n_scen):
+                coeff = -(dt / eta) * weights[s] * float(masks[s] @ (q - qr))
+                o = target_occ[i][s]
+                row[n_points + o] = row.get(n_points + o, 0.0) + coeff
+            rows.append(row)
+            rhs.append(-float(np.dot(state["c"], q - qr)) + tol)
+
+    # Build sparse matrix.
+    try:
+        from scipy.sparse import csr_matrix
+    except Exception as exc:  # pragma: no cover
+        raise RuntimeError("scipy.sparse is required") from exc
+    data: list[float] = []
+    row_idx: list[int] = []
+    col_idx: list[int] = []
+    for i, row in enumerate(rows):
+        for j, value in row.items():
+            if abs(value) > 1e-15:
+                row_idx.append(i)
+                col_idx.append(j)
+                data.append(value)
+    matrix = csr_matrix((data, (row_idx, col_idx)), shape=(len(rows), n_vars))
+    bounds: list[tuple[float | None, float | None]] = [(None, None)] * n_points
+    bounds.extend([(0.0 if monotone else None, None)] * n_occ)
+    res = linprog(
+        np.zeros(n_vars),
+        A_ub=matrix,
+        b_ub=np.array(rhs),
+        bounds=bounds,
+        method="highs",
+    )
+    return bool(res.success)
+
+
 def exact_slack(
     states: Sequence[dict],
     vertices_per_state: Sequence[Sequence[np.ndarray]],

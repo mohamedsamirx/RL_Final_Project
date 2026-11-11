@@ -1,0 +1,52 @@
+{
+  "results": {
+    "e2": {
+      "cells": 311,
+      "exact_infeasible": 0,
+      "hidden_gaps": []
+    },
+    "e8": {
+      "cells": 4603,
+      "exact_infeasible": 0,
+      "hidden_gaps": []
+    },
+    "e11": {
+      "cells": 5420,
+      "exact_infeasible": 0,
+      "hidden_gaps": []
+    },
+    "e3_prefix": {
+      "cells": 288,
+      "exact_infeasible": 0,
+      "hidden_gaps": []
+    },
+    "e3_general": {
+      "cells": 300,
+      "exact_infeasible": 3,
+      "hidden_gaps": [
+        {
+          "file": "v35_e3_general_ladder.csv",
+          "family": "general",
+          "trial": 819,
+          "exact_feasible": false,
+          "vertex_gap": false
+        },
+        {
+          "file": "v35_e3_general_ladder.csv",
+          "family": "general",
+          "trial": 832,
+          "exact_feasible": false,
+          "vertex_gap": false
+        },
+        {
+          "file": "v35_e3_general_ladder.csv",
+          "family": "general",
+          "trial": 1067,
+          "exact_feasible": false,
+          "vertex_gap": false
+        }
+      ]
+    }
+  },
+  "note": "Exact KKT/normal-cone re-test. Exact-infeasible cells are hidden gaps relative to the V35 vertex-value test. Exact feasibility is a positive certificate for a piecewise-linear concave V."
+}

@@ -18,38 +18,38 @@
     {
       "controller": "cap_0.05",
       "cells": 5,
-      "non_representable": 0,
-      "median_slack": NaN
+      "non_representable": 5,
+      "median_slack": 86.57423665714367
     },
     {
       "controller": "cap_0.10",
       "cells": 5,
-      "non_representable": 0,
-      "median_slack": NaN
+      "non_representable": 5,
+      "median_slack": 152.6095557142855
     },
     {
       "controller": "cap_0.15",
       "cells": 5,
-      "non_representable": 0,
-      "median_slack": NaN
+      "non_representable": 5,
+      "median_slack": 173.3615558971425
     },
     {
       "controller": "cap_0.20",
       "cells": 5,
-      "non_representable": 0,
-      "median_slack": NaN
+      "non_representable": 5,
+      "median_slack": 173.75290210285823
     },
     {
       "controller": "cap_0.30",
       "cells": 5,
-      "non_representable": 0,
-      "median_slack": NaN
+      "non_representable": 5,
+      "median_slack": 116.88527209714314
     },
     {
       "controller": "cap_0.40",
       "cells": 5,
-      "non_representable": 0,
-      "median_slack": NaN
+      "non_representable": 5,
+      "median_slack": 35.007055348571804
     },
     {
       "controller": "fixed_4_4_4_0",
