@@ -163,8 +163,10 @@ The cap is the structural completion, not something to filter out. The V40
 proof of concept implements this on the corrected V38 instance: the certificate
 identifies 9 blocking alternatives, the minimal completion is the discharge cap
 plus the top-band cap, and the completed candidate set admits the target with
-mean-objective slack 0. The remaining work is to make the completion
-constructive for the 20-band model and to evaluate it causally. V39’s
+mean-objective slack 0. V41 extends the completion to the 20-band model: 24/24 nonrepresentable E15
+cells are completed by raising the cap threshold from 5000 to 5732.3 AUD/MWh,
+keeping the same cap level. The remaining work is to evaluate the completed
+policy causally. V39’s
 retrospective table is a diagnostic input, not the algorithm.
 
 ## 8. Files
