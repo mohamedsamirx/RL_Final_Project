@@ -83,6 +83,25 @@ def test_lower_threshold_level_sweep_finds_nothing():
     assert all(not row["lower_threshold_level_works"] for row in rows)
 
 
+def test_capped_vertices_match_generic_active_set_enumeration():
+    from v35_common import _constraint_vertices, capped_simplex_vertices
+    for n, capped, level, qmax in [
+        (3, [0, 1], 2.0, 5.0),
+        (3, [0, 1, 2], 2.0, 5.0),
+        (3, [0], 0.0, 5.0),
+        (4, [0, 2], 1.5, 5.0),
+    ]:
+        rows = [np.ones(n)]
+        row = np.zeros(n)
+        row[list(capped)] = 1.0
+        rows.append(row)
+        generic = _constraint_vertices(rows, [qmax, level], n, qmax)
+        formula = capped_simplex_vertices(n, qmax, capped, level)
+        assert len(generic) == len(formula)
+        assert all(any(np.allclose(v, g, atol=1e-8) for g in generic) for v in formula)
+        assert all(any(np.allclose(v, c, atol=1e-8) for c in formula) for v in generic)
+
+
 def test_nonbinding_cap_vertices_include_all_bands():
     from v35_common import capped_simplex_vertices
     verts = capped_simplex_vertices(20, 5.0, list(range(7)), 5.0)
