@@ -649,8 +649,8 @@
       "bytes": 578
     },
     "tests/test_v42.py": {
-      "sha256": "802e98416cbcc69daaed0368486abe13b6568af60aff078f70034fe14a03e46f",
-      "bytes": 3620
+      "sha256": "a38de9976a714fc3a83db8ee591748dc01043de5cbfa369a30a63435f9482c21",
+      "bytes": 4393
     },
     "tests/test_v43.py": {
       "sha256": "d4fcbb026033016240b44d0efd7965d1cd03d0988da38fe38a7d785a6d2fa82c",
@@ -1505,7 +1505,7 @@
       "bytes": 952
     }
   },
-  "code_commit": "a75c334bae64a370909e800088db608566cd5a30",
+  "code_commit": "1093541fc014ba22754ee4ad40260a13c0a8c9e1",
   "dirty_tree": "?? website/assets/v26/",
   "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
