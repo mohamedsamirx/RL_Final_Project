@@ -159,11 +159,10 @@ Conceptually:
 \pi_{V,R}\text{ causally implementable}.
 \]
 
-The cap is the structural completion, not something to filter out. The V40
-proof of concept implements this on the corrected V38 instance: the certificate
-identifies 9 blocking alternatives, the minimal completion is the discharge cap
-plus the top-band cap, and the completed candidate set admits the target with
-mean-objective slack 0. V42 replaces the invalid V41 threshold adjustment with an exact separation
+The cap is the structural completion, not something to filter out. The corrected
+V40 joint check shows the original cap \(C_1\) alone implements the target; the
+fixed-value \(C_1+C_2\) set cover is not globally minimal. V42 replaces the
+invalid V41 threshold adjustment with an exact separation
 oracle over the full capped polytope: under the **original cap**, 30/30 E15
 cells are capped-optimal in 1–3 iterations. The original cap is the minimal
 completion; no threshold change is needed. V41 is withdrawn. The remaining work
