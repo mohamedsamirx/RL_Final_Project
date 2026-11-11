@@ -809,8 +809,8 @@
       "bytes": 1514
     },
     "reports/v36/README.md": {
-      "sha256": "af9b2e058dcabf5dd563d17fc77cd2e9c721e222b29d8782b8d44e32f1ecf8c1",
-      "bytes": 13248
+      "sha256": "729783d33c6a15d3783103b50d9ee4aa2a21bae2672f9185c2adb5532f60977d",
+      "bytes": 13251
     },
     "scripts/v36_exact_check.py": {
       "sha256": "beca38d70bfb5743bf40d760558e00cfba843c4012214c74a39e49cbd1c0b976",
@@ -849,8 +849,8 @@
       "bytes": 3902
     },
     "reports/v37/README.md": {
-      "sha256": "d867a55f0d4b6ef5686a65810a4a73882ed9adf594de70b40bc87c829150b40a",
-      "bytes": 5717
+      "sha256": "8b1a6735e947a7417ea4307026fb63697b828e24f4cd15f209bb9132228f7e92",
+      "bytes": 5739
     },
     "scripts/v37_cap_certificate.py": {
       "sha256": "8c8c1a19a3b1f686e9b90a1f496d486474d505d3c49fca5532f7319e5b34517e",
@@ -1369,7 +1369,7 @@
       "bytes": 952
     }
   },
-  "code_commit": "278444c2ecb20df731a7a9ebf760b1713de6962b",
+  "code_commit": "fe03e71c1c4976455faa4311a067461c7b96df63",
   "dirty_tree": "?? website/assets/v26/",
   "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
