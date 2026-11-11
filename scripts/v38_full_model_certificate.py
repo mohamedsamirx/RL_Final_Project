@@ -251,12 +251,13 @@ def max_slack_inverse(
             for q in actions:
                 row = np.zeros(n_vars)
                 for s in range(len(SCENARIOS)):
-                    row[target_idx[s]] += a[s]
-                    row[point_index[round(float(post_energy(q, energy)[s]), 9)]] -= a[s]
+                    # Correct optimality direction: U(q) - U(q*) <= t.
+                    row[target_idx[s]] -= a[s]
+                    row[point_index[round(float(post_energy(q, energy)[s]), 9)]] += a[s]
                 row[t_index] = -1.0
                 rows.append(row)
                 rhs.append(float(
-                    np.sum(a * (cash_by_scenario(q) - target_cash))
+                    np.sum(a * (target_cash - cash_by_scenario(q)))
                 ))
         res = linprog(
             np.eye(1, n_vars, t_index).ravel(),
@@ -277,6 +278,18 @@ def max_slack_inverse(
     )
 
 
+def linear_value_witness(q: np.ndarray, energy: float, slope: float = 1000.0) -> dict:
+    """Evaluate the audit's V(E)=1000E witness under mean-CVaR."""
+    payoff = cash_by_scenario(q) + slope * post_energy(q, energy)
+    mean = float(np.mean(payoff))
+    worst = float(np.min(payoff))
+    return dict(
+        mean=mean,
+        min_payoff=worst,
+        mean_cvar=float(mean + BETA * worst),
+    )
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     # Generate the cap-optimal and unshielded full-model targets.
@@ -292,6 +305,13 @@ def main() -> None:
     mid = dict(all_candidates)["d050c000"]
     zero = dict(all_candidates)["d000c000"]
     top = dict(all_candidates)["d005c000"]
+    witness = {
+        str(E): {
+            label: linear_value_witness(q, E)
+            for label, q in (("target", targets[0]), ("zero", zero), ("mid", mid), ("top", top))
+        }
+        for E in ENERGIES
+    }
 
     full = max_slack_inverse(targets, actions)
     minimal = max_slack_inverse(targets, [zero, mid])
@@ -337,14 +357,52 @@ def main() -> None:
         mean_minimal_zero_mid=mean_minimal,
         mean_minimal_zero_mid_single_state=mean_minimal_single,
         top_mid_pair=top_mid,
+        v1000e_witness=witness,
+        certificate_status=dict(
+            mean_objective=dict(
+                status="certified",
+                slack=mean_full["min_max_slack"],
+                note=(
+                    "Correct-sign max-slack over the 17-candidate set with "
+                    "beta=0: the cap target is not representable by any common "
+                    "concave V.  This is the valid full-model impossibility "
+                    "certificate."
+                ),
+            ),
+            cvar=dict(
+                status="open",
+                extreme_slack=full["min_max_slack"],
+                mixed_weight_grid_min=full["min_max_slack"],
+                note=(
+                    "The earlier 800/1875 figures were produced by the reversed "
+                    "inequality and are withdrawn.  With the correct sign the "
+                    "zero+mid pair is feasible (slack 0; V(E)=1000E is a "
+                    "witness).  The full extreme-weight CVaR slack is 14.82, "
+                    "and a simplex grid over mixed risk weights finds no lower "
+                    "value, but mixed CVaR duals are not enumerated exactly, so "
+                    "this is numerical evidence, not a proof."
+                ),
+            ),
+            minimal_zero_mid=dict(
+                status="feasible",
+                slack=minimal["min_max_slack"],
+                note=(
+                    "V(E)=1000E makes the target beat both the zero and mid "
+                    "alternatives; the zero+mid pair is not an impossibility "
+                    "certificate."
+                ),
+            ),
+        ),
         conclusion=(
             "The cap target q_d=(0.57,0,4.43), q_c=0 is cap-optimal in the "
             "reduced full model with production cash, charging, degradation, "
-            "and mean-CVaR.  It is not representable by any common concave V "
-            "over the full 0/qmax discharge/charge candidate set: the minimum "
-            "uniform violation is positive (full set 1875.9 AUD; zero+mid "
-            "minimal pair 800.0 AUD).  The top+mid V37 pair alone is "
-            "representable; the zero bid is essential in the full model."
+            "and mean-CVaR.  The valid corrected-sign result is the mean-objective "
+            "certificate: the target is not representable over the 17-candidate "
+            "set with slack 18.41 AUD.  The earlier CVaR claims (full 1875.9, "
+            "zero+mid 800.0) are withdrawn: the zero+mid pair is feasible with "
+            "V(E)=1000E.  The CVaR impossibility certificate remains open because "
+            "mixed risk weights are not enumerated exactly; the extreme-weight "
+            "slack is 14.82 and a mixed-weight grid finds no lower value."
         ),
     )
     (OUT / "v38_full_model_certificate.json").write_text(
@@ -361,6 +419,8 @@ def main() -> None:
         "mean_minimal_slack": mean_minimal["min_max_slack"],
         "mean_minimal_single_state_slack": mean_minimal_single["min_max_slack"],
         "top_mid_slack": top_mid["min_max_slack"],
+        "certificate_status": payload["certificate_status"]["mean_objective"]["status"],
+        "cvar_status": payload["certificate_status"]["cvar"]["status"],
         "n_candidates": len(actions),
     }, indent=2))
 

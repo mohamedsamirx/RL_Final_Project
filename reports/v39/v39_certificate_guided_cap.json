@@ -168,6 +168,95 @@
       "total_revenue": 412782.41844735877
     }
   ],
+  "causal_leave_one_event_out": {
+    "rows": [
+      {
+        "event": "v27_val_2024_05_long_highopp",
+        "selected": "scalar_r16",
+        "revenue": 160612.42844055168,
+        "scalar": 160612.42844055168
+      },
+      {
+        "event": "v27_val_2024_06_calm",
+        "selected": "scalar_r16",
+        "revenue": 2355.236988108045,
+        "scalar": 2355.236988108045
+      },
+      {
+        "event": "v27_val_2024_09_single15k",
+        "selected": "scalar_r16",
+        "revenue": 10951.490780689324,
+        "scalar": 10951.490780689324
+      },
+      {
+        "event": "v27_val_2024_11_long",
+        "selected": "scalar_r16",
+        "revenue": 109536.71181318436,
+        "scalar": 109536.71181318436
+      },
+      {
+        "event": "v27_val_2025_06_long_highopp",
+        "selected": "scalar_r16",
+        "revenue": 196701.95882346027,
+        "scalar": 196701.95882346027
+      }
+    ],
+    "summary": {
+      "mean_revenue": 96031.56536919874,
+      "scalar_mean": 96031.56536919874,
+      "wins_vs_scalar": 0,
+      "selected_counts": {
+        "scalar_r16": 5
+      }
+    }
+  },
+  "causal_expanding_window": {
+    "rows": [
+      {
+        "event": "v27_val_2024_05_long_highopp",
+        "selected": "scalar_r16",
+        "revenue": 160612.42844055168,
+        "scalar": 160612.42844055168,
+        "n_train": 0
+      },
+      {
+        "event": "v27_val_2024_06_calm",
+        "selected": "scalar_r16",
+        "revenue": 2355.236988108045,
+        "scalar": 2355.236988108045,
+        "n_train": 1
+      },
+      {
+        "event": "v27_val_2024_09_single15k",
+        "selected": "scalar_r16",
+        "revenue": 10951.490780689324,
+        "scalar": 10951.490780689324,
+        "n_train": 2
+      },
+      {
+        "event": "v27_val_2024_11_long",
+        "selected": "scalar_r16",
+        "revenue": 109536.71181318436,
+        "scalar": 109536.71181318436,
+        "n_train": 3
+      },
+      {
+        "event": "v27_val_2025_06_long_highopp",
+        "selected": "scalar_r16",
+        "revenue": 196701.95882346027,
+        "scalar": 196701.95882346027,
+        "n_train": 4
+      }
+    ],
+    "summary": {
+      "mean_revenue": 96031.56536919874,
+      "scalar_mean": 96031.56536919874,
+      "wins_vs_scalar": 0,
+      "selected_counts": {
+        "scalar_r16": 5
+      }
+    }
+  },
   "key_findings": [
     "Only the single15k event has representable caps (all five tested).",
     "On single15k the fixed ladder (14,878) beats the best representable cap (12,894).",
@@ -175,7 +264,10 @@
     "The smallest-cap filter uses cap 0.05 on single15k and the scalar elsewhere; its mean is below the scalar.",
     "The largest-representable-cap filter uses cap 0.30 on single15k and the scalar elsewhere; its mean is 96,420, a +388 AUD (+0.4%) improvement over the scalar, driven by one reused event.",
     "The fixed ladder beats the best representable cap on single15k (14,878 vs 12,894), so a portfolio with the fixed ladder would do slightly better still.",
-    "The target LP objective increases with the cap and cannot rank caps economically; the smallest-cap rule is conservative, not an oracle."
+    "The target LP objective increases with the cap and cannot rank caps economically; the smallest-cap rule is conservative, not an oracle.",
+    "The leave-one-event-out causal selector chooses the scalar in every fold; the cap is never selected on this panel.",
+    "The chronological expanding-window selector also chooses the scalar at every event; the cap is never selected by a causal economic rule.",
+    "The representability filter is a diagnostic, not a deployment rule: an explicit cap is implementable with the shield, so nonrepresentability without the shield is not a reason to reject it."
   ],
-  "conclusion": "The absolute cap is economically valuable but not deployable by a common-concave value-based controller on four of five reused events. The certificate filter prevents using unearnable cap revenue.  The largest-representable-cap rule gives a small +0.4% mean gain over the scalar, driven by one event and not statistically robust; the smallest-cap rule is worse.  The cap's large gains remain nonrepresentable.  The cap needs an explicit shield or a non-concave controller, not a larger value function."
+  "conclusion": "The retrospective representability filter gives a small +0.4% mean gain over the scalar, driven by one event, but it is not a causal controller.  A leave-one-event-out causal selector chooses the scalar in every fold; the cap is never selected.  The cap remains an explicit constraint that can implement a nonrepresentable bid; the correct research direction is certificate-guided structural completion, not automatic rejection of nonrepresentable caps."
 }

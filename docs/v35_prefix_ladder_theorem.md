@@ -117,9 +117,18 @@ multipliers \(\lambda_k\). The unshielded KKT conditions are the same system
 with the multipliers absorbed into the marginal values. Because the levels and
 multipliers are state-invariant, one finite linear system is shared by all
 states. Its solution gives slopes at the fixed levels; a piecewise-linear
-concave interpolation between the sorted levels gives \(V\). The support
-inequalities at every unshielded vertex then hold by the KKT conditions, and a
-linear objective plus a concave \(V\) attains its maximum at a vertex.
+concave interpolation between the sorted levels gives \(V\). At each state the
+unshielded KKT conditions then hold: the normal-cone condition is satisfied
+with the total-capacity multiplier adjusted by the common marginal-value shift,
+and the last band is interior so its nonnegativity multiplier is zero.
+
+The objective \(J(q)=c\cdot q+\sum_s w_sV(E_s(q))\) is concave in \(q\)
+(linear plus a concave function of linear maps). For a concave objective over
+the convex unshielded simplex, the KKT/normal-cone condition at \(q_i\) is
+sufficient for global optimality; equivalently, the supporting-hyperplane
+inequalities hold at every unshielded vertex. The vertex enumeration in the
+finite-point LP is a computational device for checking those inequalities, not
+an assertion that a concave objective attains its maximum at a vertex.
 \(\square\)
 
 ## 4. Theorem: all-binding absorption
@@ -130,7 +139,9 @@ the target is value-representable.
 
 **Proof.** Lemma 1 gives state-invariant post-energy levels and a state-
 independent last-band quantity. The active set is constant, so the shielded KKT
-multipliers are state-invariant. Lemma 2 then gives a common concave \(V\).
+multipliers are state-invariant. Lemma 2 then gives a common concave \(V\) and
+verifies the unshielded KKT/normal-cone conditions at every state. Concavity of
+the objective makes those conditions sufficient for global optimality.
 \(\square\)
 
 ## 5. The general prefix-ladder problem (absorption unproven)

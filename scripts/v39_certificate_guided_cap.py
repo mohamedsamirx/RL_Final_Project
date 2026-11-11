@@ -1,21 +1,24 @@
-"""V39: certificate-guided absolute-cap selection.
+"""V39: retrospective cap diagnostics and causal economic checks.
 
 The E5 economic frontier and the V36 exact inverse test are combined into a
-deployment rule:
+retrospective diagnostic:
 
   - for each event, test the cap targets for common-concave representability;
-  - among representable caps, choose the smallest cap (the conservative rule);
-  - if no cap is representable, fall back to the scalar reserve R=16.
+  - report the representable caps and the retrospective controller selection.
 
-This is a causal rule: it uses the event's trailing scenarios, the target LP,
-and the exact inverse test, not the realized event revenue.  The realized
-revenue is only used for ex-post evaluation on the reused panel.
+This is NOT a causal controller.  The representability test uses information
+ten hours into the event, while the E5 revenue is a full-event simulation from
+the event start.  The selection is a post-event diagnostic.
 
-The result is a negative deployment result.  The cap is economically valuable
-on some events, but it is nonrepresentable on four of five events.  The one
-representable event (single15k) is better served by the fixed ladder.  The cap's
-economic edge over the scalar on the 2025-06 event is exactly in a
-nonrepresentable cell, so a concave value-based controller cannot capture it.
+The causal checks are a leave-one-event-out selector and a chronological
+expanding-window selector.  Both use only prior events and both choose the
+scalar reserve at every event on this panel.
+
+The conceptual correction is that an explicit cap is itself implementable with
+the shield.  Nonrepresentability without a shield is not non-deployability.
+The constructive direction is V40: use the inverse certificate to identify the
+blocking alternatives and build the smallest price-contingent constraints that
+exclude them while preserving the target.
 """
 
 from __future__ import annotations
@@ -111,12 +114,69 @@ def main() -> None:
     summary = pd.DataFrame(summary)
     summary.to_csv(OUT / "v39_certificate_guided_cap_summary.csv", index=False)
 
+    # Correct causal check: leave-one-event-out controller selection using only
+    # the other four events.  No held-out revenue or 10-hour-ahead information.
+    controllers = [
+        "scalar_r16", "fixed_4_4_4_0", "no_reserve",
+    ] + [f"absolute_cap_{cap:.2f}" for cap in CAPS]
+    loeo_rows = []
+    for event in EVENTS:
+        train = revenue.drop(index=event)[controllers]
+        selected = train.mean().idxmax()
+        loeo_rows.append(dict(
+            event=event,
+            selected=selected,
+            revenue=float(revenue.loc[event, selected]),
+            scalar=float(revenue.loc[event, "scalar_r16"]),
+        ))
+    loeo = pd.DataFrame(loeo_rows)
+    loeo.to_csv(OUT / "v39_loeo_selection.csv", index=False)
+    loeo_summary = dict(
+        mean_revenue=float(loeo.revenue.mean()),
+        scalar_mean=float(loeo.scalar.mean()),
+        wins_vs_scalar=int((loeo.revenue > loeo.scalar).sum()),
+        selected_counts={str(k): int(v) for k, v in loeo.selected.value_counts().items()},
+    )
+
+    # Chronological expanding-window selector: at each event, use only prior
+    # events.  The first event has no history and falls back to the scalar.
+    expanding_rows = []
+    for k, event in enumerate(EVENTS):
+        if k == 0:
+            selected = "scalar_r16"
+        else:
+            train = revenue.loc[EVENTS[:k]][controllers]
+            selected = train.mean().idxmax()
+        expanding_rows.append(dict(
+            event=event,
+            selected=selected,
+            revenue=float(revenue.loc[event, selected]),
+            scalar=float(revenue.loc[event, "scalar_r16"]),
+            n_train=k,
+        ))
+    expanding = pd.DataFrame(expanding_rows)
+    expanding.to_csv(OUT / "v39_expanding_window_selection.csv", index=False)
+    expanding_summary = dict(
+        mean_revenue=float(expanding.revenue.mean()),
+        scalar_mean=float(expanding.scalar.mean()),
+        wins_vs_scalar=int((expanding.revenue > expanding.scalar).sum()),
+        selected_counts={str(k): int(v) for k, v in expanding.selected.value_counts().items()},
+    )
+
     payload = dict(
         events=EVENTS,
         caps=CAPS,
         panel="reused V27 validation events; not a fresh holdout",
         rows=frame.to_dict("records"),
         summary=summary.to_dict("records"),
+        causal_leave_one_event_out=dict(
+            rows=loeo.to_dict("records"),
+            summary=loeo_summary,
+        ),
+        causal_expanding_window=dict(
+            rows=expanding.to_dict("records"),
+            summary=expanding_summary,
+        ),
         key_findings=[
             "Only the single15k event has representable caps (all five tested).",
             "On single15k the fixed ladder (14,878) beats the best representable cap (12,894).",
@@ -125,15 +185,18 @@ def main() -> None:
             "The largest-representable-cap filter uses cap 0.30 on single15k and the scalar elsewhere; its mean is 96,420, a +388 AUD (+0.4%) improvement over the scalar, driven by one reused event.",
             "The fixed ladder beats the best representable cap on single15k (14,878 vs 12,894), so a portfolio with the fixed ladder would do slightly better still.",
             "The target LP objective increases with the cap and cannot rank caps economically; the smallest-cap rule is conservative, not an oracle.",
+            "The leave-one-event-out causal selector chooses the scalar in every fold; the cap is never selected on this panel.",
+            "The chronological expanding-window selector also chooses the scalar at every event; the cap is never selected by a causal economic rule.",
+            "The representability filter is a diagnostic, not a deployment rule: an explicit cap is implementable with the shield, so nonrepresentability without the shield is not a reason to reject it.",
         ],
         conclusion=(
-            "The absolute cap is economically valuable but not deployable by a "
-            "common-concave value-based controller on four of five reused events. "
-            "The certificate filter prevents using unearnable cap revenue.  The "
-            "largest-representable-cap rule gives a small +0.4% mean gain over the "
-            "scalar, driven by one event and not statistically robust; the smallest-cap "
-            "rule is worse.  The cap's large gains remain nonrepresentable.  The cap "
-            "needs an explicit shield or a non-concave controller, not a larger value function."
+            "The retrospective representability filter gives a small +0.4% mean "
+            "gain over the scalar, driven by one event, but it is not a causal "
+            "controller.  A leave-one-event-out causal selector chooses the scalar "
+            "in every fold; the cap is never selected.  The cap remains an explicit "
+            "constraint that can implement a nonrepresentable bid; the correct "
+            "research direction is certificate-guided structural completion, not "
+            "automatic rejection of nonrepresentable caps."
         ),
     )
     (OUT / "v39_certificate_guided_cap.json").write_text(

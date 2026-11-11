@@ -1,4 +1,4 @@
-"""V38: reduced full-model certificate with charging and CVaR."""
+"""V38: corrected reduced full-model certificate with charging and degradation."""
 
 from __future__ import annotations
 
@@ -29,19 +29,37 @@ def test_cap_target_is_cap_optimal_in_full_model():
     )
 
 
-def test_full_model_is_not_representable():
+def test_mean_objective_certificate_is_valid():
     payload = _payload()
-    assert payload["full_candidate_set"]["min_max_slack"] > 1000.0
-    assert payload["minimal_zero_mid"]["min_max_slack"] > 700.0
-    assert payload["minimal_zero_mid_single_state"]["min_max_slack"] > 700.0
-    assert payload["mean_full_candidate_set"]["min_max_slack"] > 1000.0
-    assert payload["mean_minimal_zero_mid"]["min_max_slack"] > 900.0
+    status = payload["certificate_status"]
+    assert status["mean_objective"]["status"] == "certified"
+    assert status["mean_objective"]["slack"] > 15.0
+    assert payload["mean_full_candidate_set"]["min_max_slack"] > 15.0
+    assert payload["mean_minimal_zero_mid"]["min_max_slack"] == pytest.approx(0.0, abs=1e-9)
 
 
-def test_v37_top_mid_pair_is_representable_but_zero_mid_is_not():
+def test_audit_v1000e_witness_reproduces():
     payload = _payload()
-    assert abs(payload["top_mid_pair"]["min_max_slack"]) < 1e-6
-    assert payload["minimal_zero_mid"]["min_max_slack"] > 700.0
+    witness = payload["v1000e_witness"]
+    for energy in ("4.0", "8.0"):
+        rows = witness[energy]
+        assert rows["target"]["mean_cvar"] > rows["zero"]["mean_cvar"]
+        assert rows["target"]["mean_cvar"] > rows["mid"]["mean_cvar"]
+        assert rows["top"]["mean_cvar"] > rows["target"]["mean_cvar"]
+    assert witness["4.0"]["target"]["mean_cvar"] == pytest.approx(
+        8585.156725146198, abs=1e-6
+    )
+    assert witness["4.0"]["zero"]["mean_cvar"] == pytest.approx(6000.0, abs=1e-6)
+    assert witness["4.0"]["mid"]["mean_cvar"] == pytest.approx(
+        8434.831871345028, abs=1e-6
+    )
+
+
+def test_cvar_impossibility_is_not_claimed():
+    payload = _payload()
+    status = payload["certificate_status"]
+    assert status["cvar"]["status"] == "open"
+    assert status["minimal_zero_mid"]["status"] == "feasible"
+    assert payload["minimal_zero_mid"]["min_max_slack"] == pytest.approx(0.0, abs=1e-9)
+    assert payload["top_mid_pair"]["min_max_slack"] > 2.0
     assert len(payload["candidate_labels"]) == 17
-    assert "d000c000" in payload["candidate_labels"]
-    assert "d050c000" in payload["candidate_labels"]
