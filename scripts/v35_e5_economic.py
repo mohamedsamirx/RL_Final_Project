@@ -3,8 +3,11 @@
 Controllers:
   - scalar reserve R=16 (the V26 tuned scalar);
   - fixed ladder 4/4/4/0 (the V27 independent-block winner);
-  - adaptive absolute caps of 2 and 4 MWh on discharge offered below 5,000;
-  - a conservative hand value (scarcity 80) as a robust-value proxy.
+  - no reserve (the unconstrained LP);
+  - adaptive absolute caps of 0.05, 0.10, 0.15, 0.20 and 0.30 MWh on
+    discharge offered below 5,000.  The cap is in MWh per 5-minute interval;
+    the maximum lower-band discharge is 0.4386 MWh, so the earlier 1-6 MWh
+    caps were non-binding.  This is the corrected unit convention.
 
 The metric is ``incremental_battery_aud`` from the existing event runner, the
 same battery-only revenue used in V26/V27.  The event panel is reused; this is
@@ -38,9 +41,12 @@ CONTROLLERS = {
         BASE,
         ladder=[[350.0, 4.0], [1500.0, 4.0], [5000.0, 4.0], [15000.0, 0.0]],
     ),
-    "absolute_cap_2": dict(BASE, absolute_cap_mwh=2.0, absolute_cap_threshold=5000.0),
-    "absolute_cap_4": dict(BASE, absolute_cap_mwh=4.0, absolute_cap_threshold=5000.0),
-    "conservative_hand": dict(BASE, reserve_mwh=16.0, scarcity_value=80.0),
+    "no_reserve": dict(BASE),
+    "absolute_cap_0.05": dict(BASE, absolute_cap_mwh=0.05, absolute_cap_threshold=5000.0),
+    "absolute_cap_0.10": dict(BASE, absolute_cap_mwh=0.10, absolute_cap_threshold=5000.0),
+    "absolute_cap_0.15": dict(BASE, absolute_cap_mwh=0.15, absolute_cap_threshold=5000.0),
+    "absolute_cap_0.20": dict(BASE, absolute_cap_mwh=0.20, absolute_cap_threshold=5000.0),
+    "absolute_cap_0.30": dict(BASE, absolute_cap_mwh=0.30, absolute_cap_threshold=5000.0),
 }
 
 
@@ -92,7 +98,9 @@ def main() -> None:
         summary=summary.reset_index().to_dict("records"),
         note=(
             "Adaptive absolute caps do not co-move with stored energy. "
-            "The fixed ladder is the V27 winner. Reused panel; no FWER claim."
+            "The fixed ladder is the V27 winner. Reused panel; no FWER claim. "
+            "Caps are MWh per 5-minute interval; the maximum lower-band "
+            "discharge is 0.4386 MWh, so 1-6 MWh caps were non-binding."
         ),
     )
     (OUT / "v35_e5_economic.json").write_text(json.dumps(payload, indent=2) + "\n")

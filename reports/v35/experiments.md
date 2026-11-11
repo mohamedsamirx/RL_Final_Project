@@ -268,15 +268,25 @@ result is a mean-objective result. The CVaR inverse test is the next step.
 
 ## 5. E5 — real-event economic valuation
 
-### 5.1 Design
+### 5.1 Units correction
 
-Five frozen V27 events, five controllers:
+The cap is in **MWh per 5-minute interval**. The maximum lower-band discharge
+is \(5 \times (1/12)/0.95 = 0.4386\) MWh. The original E5 caps of 2 and 4 MWh
+were therefore **non-binding**: the 13,534 AUD row was the **no-reserve** LP,
+not an adaptive cap. The corrected sweep uses 0.05–0.30 MWh.
+
+This correction matters. On 2024-05, the no-reserve LP earns 4,230 AUD, the
+fixed ladder 58,199 AUD, and a **0.10 MWh cap 83,352 AUD**. A binding cap is a
+real policy, not a no-op.
+
+### 5.2 Design
+
+Five frozen V27 events, eight controllers:
 
 - scalar R=16 (the V26 tuned scalar);
 - fixed ladder 4/4/4/0 (the V27 independent-block winner);
-- adaptive absolute cap 2 MWh below 5,000;
-- adaptive absolute cap 4 MWh below 5,000;
-- conservative hand value (scarcity 80) as a value-accuracy proxy.
+- no reserve (the unconstrained LP);
+- adaptive absolute caps 0.05, 0.10, 0.15, 0.20, 0.30 MWh below 5,000.
 
 Metric: `incremental_battery_aud`, the same battery-only revenue used in
 V26/V27. The panel is reused; no FWER claim.
@@ -284,48 +294,58 @@ V26/V27. The panel is reused; no FWER claim.
 Events: 2024-05 long high-opportunity, 2024-06 calm, 2024-09 single 15k,
 2024-11 long, 2025-06 long high-opportunity.
 
-### 5.2 Result
+### 5.3 Result
 
 | Controller | Mean revenue | Min | Mean gain vs scalar | Wins vs scalar |
 |---|---:|---:|---:|---:|
 | scalar R=16 | **96,031.6** | 2,355.2 | 0.0 | 0/5 |
-| conservative hand | 96,031.6 | 2,355.2 | 0.0 | 0/5 |
+| cap 0.05 | **80,932.9** | 5,744.1 | −15,098.6 | 2/5 |
+| cap 0.10 | 53,852.3 | 8,218.6 | −42,179.2 | 1/5 |
 | fixed 4/4/4/0 | 51,049.8 | 8,631.4 | −44,981.8 | 2/5 |
-| adaptive cap 2 | 13,534.4 | 1,367.5 | −82,497.2 | 2/5 |
-| adaptive cap 4 | 13,534.4 | 1,367.5 | −82,497.2 | 2/5 |
+| cap 0.15 | 43,275.2 | 8,976.4 | −52,756.3 | 1/5 |
+| cap 0.20 | 31,497.5 | 4,661.3 | −64,534.1 | 2/5 |
+| cap 0.30 | 16,493.5 | 4,648.8 | −79,538.0 | 2/5 |
+| no reserve | 13,534.4 | 1,367.5 | −82,497.2 | 2/5 |
 
 Per-event highlights:
 
-| Event | Scalar | Fixed 4/4/4/0 | Adaptive cap 2 |
-|---|---:|---:|---:|
-| 2024-05 long high-opportunity | 160,612 | 58,199 | 4,230 |
-| 2024-06 calm | 2,355 | 8,631 | 9,126 |
-| 2024-09 single 15k | 10,951 | 14,878 | 14,878 |
-| 2024-11 long | 109,537 | 92,154 | 1,368 |
-| 2025-06 long high-opportunity | 196,702 | 81,387 | 38,071 |
+| Event | Scalar | Cap 0.05 | Cap 0.10 | Fixed | No reserve |
+|---|---:|---:|---:|---:|---:|
+| 2024-05 long high-opportunity | 160,612 | 89,580 | 83,352 | 58,199 | 4,230 |
+| 2024-06 calm | 2,355 | 5,744 | 8,219 | 8,631 | 9,126 |
+| 2024-09 single 15k | 10,951 | 8,533 | 9,477 | 14,878 | 14,878 |
+| 2024-11 long | 109,537 | 103,356 | 67,808 | 92,153 | 1,368 |
+| 2025-06 long high-opportunity | 196,702 | 197,452 | 100,406 | 81,387 | 38,071 |
 
-### 5.3 Reading
+### 5.4 Reading
 
-The adaptive absolute cap is **economically dominated** on this panel. It helps
-on calm and single-spike events (2024-06, 2024-09) but destroys value on the
-high-opportunity events, because it caps the bid quantity below 5,000 at every
-state. The fixed ladder is much better than the absolute cap but still loses to
-the scalar on this high-opportunity-heavy subset.
+The corrected economic result is **not** “the cap is dominated.” The
+non-binding-cap artifact is retracted. The best binding cap (0.05 MWh) earns
+**80,933 AUD/event**, 58% above the fixed ladder (51,050) and 84% of the scalar
+(96,032). The 0.10 MWh cap (53,852) is slightly above the fixed ladder. The cap
+level is event-sensitive: 0.05 is best on the high-opportunity events, 0.10 is
+best on 2024-06 calm, and 0.30 is close to no-reserve.
 
-This is the correct lesson from the structural result: **non-representability
-is not economic value**. The adaptive cap is structurally non-representable
-(V33/V34/E1), but it is also the wrong economic instrument on the real events.
-The fixed ladder co-moves with stored energy and is the safer choice; its
-0-gap status (E2/E3) is consistent with its better real-event behavior.
+The structural result and the economic result are separate:
 
-The conservative hand value is identical to the scalar R=16: at this reserve
-level the reserve row dominates the value cuts, so a higher scarcity value does
-not change the bid. This is another instance of the V26 reserve-substitution
-mechanism.
+- E15 shows the binding cap is **non-representable** in 30/30 real 20-band
+  cells, with 1.2–4.3 AUD objective regret. The fixed ladder is representable
+  in 5/5.
+- E5 shows the cap can be **economically valuable**: a non-representable
+  policy is not a bad policy. Representability is not value.
+- The gap magnitude (1–4 AUD) is tiny relative to the economic differences
+  (tens of thousands). The cap's value is a **policy effect** — protecting
+  energy for high-price intervals — not the representability gap itself.
 
-The subset is high-opportunity-heavy, so the fixed ladder's mean loss here does
-not contradict V27's full-panel +1,522 AUD/event result. The subset is a
-stress/opportunity stress test, not a representative panel.
+The honest applied claim is: the adaptive cap is a genuine control capability
+with a small but real representability gap; the fixed ladder is absorbable and
+safer, but leaves substantial revenue on the table in high-opportunity events.
+The cap level is an identification problem, exactly like V27's exact-ladder
+selection.
+
+The subset is high-opportunity-heavy, so these means do not contradict V27’s
+full-panel +1,522 AUD/event result. The subset is a stress/opportunity stress
+test, not a representative panel.
 
 ---
 
@@ -488,23 +508,39 @@ constraint, and exactly **one state binding and one not**.
 The two-state, one-prefix boundary case is supported. The general
 active-set-changing theorem remains open; E11 is evidence, not a proof.
 
-### 8.5 E12 — the real 20-band value-based curve
+### 8.5 E12/E15 — the real 20-band value-based curve
 
-E10 tested the DAB-Net softmax curve, which is not the V33 object. E12 tests
+E10 tested the DAB-Net softmax curve, which is not the V33 object. E12/E15 test
 the actual exposed object: the real hypograph scenario LP with a 20-band
 discharge grid, a hand continuation value, and either an explicit absolute cap
 or the fixed 4/4/4/0 ladder.
 
-| Controller | Event-controller cells | Non-representable |
-|---|---:|---:|
-| adaptive cap 2 MWh | 4 | **0** |
-| fixed 4/4/4/0 | 4 | **0** |
+**Units correction.** The cap is in MWh per 5-minute interval. The maximum
+lower-band discharge is \(5 \times (1/12)/0.95 = 0.4386\) MWh. The E12/E12b
+caps of 2 and 4 MWh were therefore **non-binding**: those cells were the
+no-reserve LP, not an adaptive cap. Their 0/8 result applies to the
+unconstrained smooth curve, not to a binding cap.
 
-The real 20-band value-based curve is **common-concave representable** in all
-eight event-controller cells. The smooth value-based curve does not produce the
-sharp capped-low/uncapped-high target that the synthetic V33 construction
-produces. The structural gap is a minimal-model phenomenon, not a deployed
-20-band curve phenomenon in this sample.
+E15 uses binding caps from 0.05 to 0.40 MWh:
+
+| Controller | Event cells | Non-representable | Median regret |
+|---|---:|---:|---:|
+| cap 0.05 | 5 | **5** | 1.47 AUD |
+| cap 0.10 | 5 | **5** | 2.78 AUD |
+| cap 0.15 | 5 | **5** | 3.74 AUD |
+| cap 0.20 | 5 | **5** | 4.25 AUD |
+| cap 0.30 | 5 | **5** | 3.55 AUD |
+| cap 0.40 | 5 | **5** | 1.16 AUD |
+| fixed 4/4/4/0 | 5 | **0** | — |
+
+The binding cap **is** structurally exposed in every event/cap cell, while the
+fixed ladder is representable in all five. This is the correct applied point:
+the adaptive absolute cap is a genuine representability gap, not just a
+minimal-model artifact.
+
+The magnitude is small: 1.2–4.3 AUD objective regret, versus revenue
+differences in the thousands. The cap's economic value (if any) is a policy
+effect — protecting energy for spikes — not the representability gap itself.
 
 ### 8.6 E13 — December 2026 provenance
 
@@ -568,7 +604,8 @@ clean scope boundary, not a failure of the prefix result.
 
 - A proof of Lemma 3 (post-energy monotonicity) for general \(B\). The general prefix-ladder theorem is conditional on it; the all-binding case is unconditional. General lower-triangular \(H\) is separate (17/300 monotonicity violations).
 - A CVaR gap outside the tested candidate sets; E9 finds 0/111 (including 0/80 discharge-only).
-- E5 is done: the adaptive absolute cap is economically dominated; the fixed ladder is better but subset-sensitive.
+- E5 is done: the binding cap is a **real, economically valuable policy** — best cap 0.05 MWh earns 80,933 AUD/event vs 51,050 for the fixed ladder and 96,032 for the scalar. The old “dominated” result was the non-binding-cap artifact. The representability gap is small (1–4 AUD); the economic value is the policy effect, not the gap.
+- The binding adaptive cap is **structurally exposed** in the real 20-band LP (30/30 cells, E15), while the fixed ladder is representable (0/5). The structural and economic results are separate: a non-representable policy can be a good policy.
 - The 20-band DAB-Net curve’s actual exposure: E10/E12 find no exposure; a
   sharper real cap/event could still produce one.
 - The December 2026 prospective window.

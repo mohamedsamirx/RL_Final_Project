@@ -70,13 +70,15 @@ def test_e4_charging_standard_gap_and_charge_active_absence():
     assert int(charge_active.gap.sum()) == 0
 
 
-def test_e5_adaptive_absolute_cap_is_dominated():
+def test_e5_corrected_cap_frontier_exists():
     summary = pd.read_csv(OUT / "v35_e5_summary.csv").set_index("controller")
-    scalar = float(summary.loc["scalar_r16", "mean_revenue"])
-    fixed = float(summary.loc["fixed_4_4_4_0", "mean_revenue"])
-    adaptive = float(summary.loc["absolute_cap_2", "mean_revenue"])
-    assert scalar > fixed > adaptive
-    assert adaptive < 0.5 * scalar
+    for name in ("scalar_r16", "fixed_4_4_4_0", "no_reserve", "absolute_cap_0.10"):
+        assert name in summary.index
+    # The original 2/4 MWh caps were non-binding; the no-reserve row is the
+    # correct comparison, and it is much worse than the scalar.
+    assert float(summary.loc["no_reserve", "mean_revenue"]) < float(
+        summary.loc["scalar_r16", "mean_revenue"]
+    )
 
 
 def test_e6_pear_normal_projection_is_zero():
@@ -145,3 +147,15 @@ def test_e14_prefix_post_energy_monotonicity():
     assert payload["prefix_violations"] == 0
     assert payload["prefix_cells"] >= 10000
     assert payload["results"]["e3_general"]["violations"] > 0
+
+
+def test_e15_binding_cap_is_structurally_exposed():
+    payload = json.loads((OUT / "v35_e15_cap_grid.json").read_text())
+    summary = {row["controller"]: row for row in payload["summary"]}
+    cap_cells = sum(
+        row["non_representable"]
+        for name, row in summary.items()
+        if name.startswith("absolute_cap")
+    )
+    assert cap_cells == 30
+    assert summary["fixed_4_4_4_0"]["non_representable"] == 0

@@ -9,37 +9,58 @@
   "controllers": [
     "scalar_r16",
     "fixed_4_4_4_0",
-    "absolute_cap_2",
-    "absolute_cap_4",
-    "conservative_hand"
+    "no_reserve",
+    "absolute_cap_0.05",
+    "absolute_cap_0.10",
+    "absolute_cap_0.15",
+    "absolute_cap_0.20",
+    "absolute_cap_0.30"
   ],
   "panel": "reused V27 validation events; not a fresh holdout",
   "summary": [
     {
-      "controller": "absolute_cap_2",
-      "mean_revenue": 13534.40372677274,
-      "min_revenue": 1367.5091602558095,
-      "mean_gain_vs_scalar": -82497.161642426,
-      "min_gain_vs_scalar": -158630.57155892256,
+      "controller": "absolute_cap_0.05",
+      "mean_revenue": 80932.9345970675,
+      "min_revenue": 5744.08950890656,
+      "mean_gain_vs_scalar": -15098.630772131237,
+      "min_gain_vs_scalar": -71031.96243246154,
       "wins_vs_scalar": 2,
       "events": 5
     },
     {
-      "controller": "absolute_cap_4",
-      "mean_revenue": 13534.40372677274,
-      "min_revenue": 1367.5091602558095,
-      "mean_gain_vs_scalar": -82497.161642426,
-      "min_gain_vs_scalar": -158630.57155892256,
+      "controller": "absolute_cap_0.10",
+      "mean_revenue": 53852.3317808947,
+      "min_revenue": 8218.637919384539,
+      "mean_gain_vs_scalar": -42179.233588304036,
+      "min_gain_vs_scalar": -96296.0872746549,
+      "wins_vs_scalar": 1,
+      "events": 5
+    },
+    {
+      "controller": "absolute_cap_0.15",
+      "mean_revenue": 43275.234782636,
+      "min_revenue": 8976.436886854113,
+      "mean_gain_vs_scalar": -52756.33058656273,
+      "min_gain_vs_scalar": -113919.74811530639,
+      "wins_vs_scalar": 1,
+      "events": 5
+    },
+    {
+      "controller": "absolute_cap_0.20",
+      "mean_revenue": 31497.458796527477,
+      "min_revenue": 4661.311098032864,
+      "mean_gain_vs_scalar": -64534.106572671255,
+      "min_gain_vs_scalar": -155951.11734251882,
       "wins_vs_scalar": 2,
       "events": 5
     },
     {
-      "controller": "conservative_hand",
-      "mean_revenue": 96031.56536919874,
-      "min_revenue": 2355.236988108045,
-      "mean_gain_vs_scalar": 0.0,
-      "min_gain_vs_scalar": 0.0,
-      "wins_vs_scalar": 0,
+      "controller": "absolute_cap_0.30",
+      "mean_revenue": 16493.532421012576,
+      "min_revenue": 4648.83119938086,
+      "mean_gain_vs_scalar": -79538.03294818616,
+      "min_gain_vs_scalar": -155963.59724117082,
+      "wins_vs_scalar": 2,
       "events": 5
     },
     {
@@ -48,6 +69,15 @@
       "min_revenue": 8631.358187798327,
       "mean_gain_vs_scalar": -44981.761529146184,
       "min_gain_vs_scalar": -115314.52507065257,
+      "wins_vs_scalar": 2,
+      "events": 5
+    },
+    {
+      "controller": "no_reserve",
+      "mean_revenue": 13534.40372677274,
+      "min_revenue": 1367.5091602558095,
+      "mean_gain_vs_scalar": -82497.161642426,
+      "min_gain_vs_scalar": -158630.57155892256,
       "wins_vs_scalar": 2,
       "events": 5
     },
@@ -61,5 +91,5 @@
       "events": 5
     }
   ],
-  "note": "Adaptive absolute caps do not co-move with stored energy. The fixed ladder is the V27 winner. Reused panel; no FWER claim."
+  "note": "Adaptive absolute caps do not co-move with stored energy. The fixed ladder is the V27 winner. Reused panel; no FWER claim. Caps are MWh per 5-minute interval; the maximum lower-band discharge is 0.4386 MWh, so 1-6 MWh caps were non-binding."
 }

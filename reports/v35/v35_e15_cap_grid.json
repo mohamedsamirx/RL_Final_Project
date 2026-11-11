@@ -1,0 +1,62 @@
+{
+  "events": [
+    "v27_val_2024_05_long_highopp",
+    "v27_val_2024_06_calm",
+    "v27_val_2024_09_single15k",
+    "v27_val_2024_11_long",
+    "v27_val_2025_06_long_highopp"
+  ],
+  "caps": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.4
+  ],
+  "summary": [
+    {
+      "controller": "absolute_cap_0.05",
+      "cells": 5,
+      "non_representable": 5,
+      "median_regret": 1.4712671809373044
+    },
+    {
+      "controller": "absolute_cap_0.10",
+      "cells": 5,
+      "non_representable": 5,
+      "median_regret": 2.776127051522698
+    },
+    {
+      "controller": "absolute_cap_0.15",
+      "cells": 5,
+      "non_representable": 5,
+      "median_regret": 3.736931205669645
+    },
+    {
+      "controller": "absolute_cap_0.20",
+      "cells": 5,
+      "non_representable": 5,
+      "median_regret": 4.245486797591595
+    },
+    {
+      "controller": "absolute_cap_0.30",
+      "cells": 5,
+      "non_representable": 5,
+      "median_regret": 3.5485547930415544
+    },
+    {
+      "controller": "absolute_cap_0.40",
+      "cells": 5,
+      "non_representable": 5,
+      "median_regret": 1.1645675726698714
+    },
+    {
+      "controller": "fixed_4_4_4_0",
+      "cells": 5,
+      "non_representable": 0,
+      "median_regret": NaN
+    }
+  ],
+  "note": "Sharper real-event/cap grid for the 20-band value-based curve. A non-representable cell is a genuine exposure; zero is the expected result for a smooth value-based LP."
+}
