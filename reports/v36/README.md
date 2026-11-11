@@ -1,154 +1,133 @@
 # V36: correctness pass on the inverse test, the fixed-ladder theorem, and E15
 
-**Status:** V36 correction report. It responds to the V35 audit. The three
-headline corrections are:
+**Status:** V36 correction report. The three audit blockers are resolved:
 
-1. the V35 vertex-value inverse test is only **necessary**, not sufficient; the
-   exact test is the KKT/normal-cone condition;
-2. the general fixed-ladder absorption theorem is **not proven** — the kink
-   step has a cross-coordinate gap, and the exact test finds candidate
-   counterexamples;
-3. the V35 30/30 real 20-band exposure is **retracted**: it compared a
-   full-LP target to a reduced inverse model. A same-model exact test finds
-   **0/30** non-representable cells.
+1. the vertex enumeration nonnegativity sign is fixed;
+2. the inverse test now uses one supergradient **per state–scenario
+   occurrence**, so nonsmooth value-function kinks are handled correctly;
+3. the 20-band experiment now uses consistent MW variables and truly binding
+   caps.
+
+The headline results after the repair:
+
+- **Prefix-ladder exact scans: 0/10,622** failures (E2 0/311, E8 0/4,603,
+  E11 0/5,420, E3 prefix 0/288). The 29 E8 “failures” were **false positives**
+  of the deduplicated test.
+- **General lower-triangular \(H\): 3/300** exact failures. The prefix proof
+  does not cover this family.
+- **Real 20-band binding caps: 30/30 non-representable**, median normal-cone
+  slack 35–177; **fixed 4/4/4/0: 0/5**.
+- The general prefix-ladder absorption theorem remains **unproven** (the kink
+  step has a cross-coordinate gap), but the exact numerical evidence is now
+  clean. The all-binding theorem stands.
 
 ## 1. Vertex enumeration bug (fixed)
 
-`_constraint_vertices()` encoded nonnegativity as
+`_constraint_vertices()` encoded nonnegativity as \(q_i\le0\), collapsing the
+ladder polytope to zero. The corrected constraint is \(-q_i\le0\). The
+prefix/general vertex functions now also include the total-capacity row. Tests
+confirm the simple ladder returns the correct nonzero vertices.
+
+## 2. Exact inverse test, with nonsmooth supergradients
+
+The V35 vertex-value test is only necessary. The exact test is the
+KKT/normal-cone condition: for each state \(i\),
 
 \[
-q_i\le0
+c-\frac{\Delta t}{\eta_d}M^\top Wg_i\in N_{\mathcal Q_i}(q_i),
 \]
 
-instead of \(q_i\ge0\), collapsing the feasible set to \(q=0\). The corrected
-constraint is
+equivalently, for every unshielded vertex \(q\),
 
 \[
--q_i\le0.
+\left(c-\frac{\Delta t}{\eta_d}M^\top Wg_i\right)\cdot(q-q_i)\le0,
 \]
 
-The prefix/general ladder vertex functions also now include the total capacity
-row. The simple ladder
+plus supporting-hyperplane inequalities for a common concave value.
+
+### 2.1 The nonsmooth correction
+
+The first exact implementation deduplicated equal post-energy values and forced
+one supergradient per distinct energy. That is too strong when \(V\) has a kink:
+two scenarios with the same post-energy may select different members of the same
+superdifferential.
+
+The corrected implementation (`feasible_exact_occ`) uses one supergradient per
+**state–scenario occurrence** and enforces the common value through
 
 \[
-q_1\le E-R_1,\quad q_1+q_2\le E-R_2,\quad q_1+q_2+q_3\le q_{\max}
+V(e_p)\le V(e_{\text{occ}})+g_{\text{occ}}(e_p-e_{\text{occ}})
+\qquad\forall p,\text{occ}.
 \]
 
-now returns the correct vertices (e.g. 0 and \(q_{\max}e_i\) when the prefix
-constraints are slack).
-
-## 2. The vertex-value test is not exact
-
-A linear objective plus a concave value is concave, and a concave function can
-attain its maximum in the interior of a polytope. Checking only vertices is
-therefore **necessary but not sufficient**. The V33 negative results survive
-because they are impossibility certificates, but the V35 **positive**
-fixed-ladder and 20-band claims do not.
-
-The exact test is the KKT/normal-cone condition: for each state \(i\), there
-must be a supergradient \(g_i\) of the common concave value at the target
-post-energy vector such that
-
-\[
-c-\frac{\Delta t}{\eta_d}M^\top Wg_i\in N_{\mathcal Q_i}(q_i).
-\]
-
-Equivalently, for every unshielded vertex \(q\),
-
-\[
-\left(c-\frac{\Delta t}{\eta_d}M^\top Wg_i\right)\cdot(q-q_i)\le0.
-\]
-
-This is linear in \(g\), and the concavity of the piecewise-linear value is the
-supporting-hyperplane system. The implementation is `feasible_exact()` in
-`scripts/v35_common.py`; `exact_slack()` returns the minimum uniform
-normal-cone violation.
+Equal energies share \(V\) but not \(g\). This retains linear feasibility and
+is exact for piecewise-linear concave values with kinks.
 
 Validation:
 
-| Case | Vertex test | Exact test |
+| Case | Dedup test | Occurrence test |
 |---|---|---|
 | V33 certificate | infeasible | **infeasible** |
-| Linear-\(V_0\) target under a shield | feasible | **feasible** |
+| Linear-\(V_0\) target | feasible | **feasible** |
+| E8 trial 229 (no binding reserve) | infeasible | **feasible** |
+| E8 trial 1003 (binding reserve) | infeasible | **feasible** |
 
-## 3. The general fixed-ladder theorem is not proven
+Trials 229 and 1003 are confirmed false positives of the deduplicated test, as
+the audit found.
 
-The post-energy transformation is correct and useful:
-
-\[
-y_k=E-s_k(q),\qquad q_b=y_{b-1}-y_b.
-\]
-
-It makes the objective independent of \(E\) (up to a constant) and the feasible
-set an ascending sublattice. Topkis' theorem then proves that the maximal and
-minimal optimal post-energy vectors are nondecreasing in \(E\).
-
-That is **monotonicity**, not absorption. The V35 kink construction
-
-\[
-g_{i,k}(E)=\lambda_{i,k}\min(E,PE_{i,k})
-\]
-
-needs the kink at \(PE_{i,k}\) to be inactive at every higher-energy state. The
-audit's counterexample is decisive:
-
-\[
-y_i=(8,7,6),\qquad y_j=(9,8,7)
-\]
-
-is coordinatewise nondecreasing, but \(y_{j,3}=7<8=y_{i,1}\). A kink at 8 can
-therefore affect the higher state's third scenario. Coordinatewise monotonicity
-does not give the needed cross-coordinate ordering.
-
-The exact re-check of the V35 fixed-ladder scans:
+## 3. Fixed-ladder exact scans after the repair
 
 | Scan | Cells | Exact-infeasible |
 |---|---:|---:|
 | E2 fixed ladders | 311 | 0 |
-| E8 targeted | 4,603 | **29** |
+| E8 targeted | 4,603 | **0** |
 | E11 active-set boundary | 5,420 | 0 |
 | E3 prefix control | 288 | 0 |
-| E3 general \(H\) | 300 | 0 |
+| **Prefix total** | **10,622** | **0** |
+| E3 general lower-triangular \(H\) | 300 | **3** |
 
-The 29 E8 cells have minimum normal-cone slack 0.11–57.86 (median 12.75).
-They are candidate counterexamples to the general absorption theorem, not
-numerical noise at the \(10^{-6}\) tolerance. At least one (trial 9931) has no
-binding prefix and appears to be a nonsmooth/tie-break case; it needs
-independent verification. The correct status is therefore:
+The 29 E8 failures are retracted. The prefix-ladder scans are clean under the
+nonsmooth-exact test. The general \(H\) family has three genuine exact failures,
+so the prefix proof does not extend to it.
 
-- **all-binding, constant-active-set case: proven;**
-- **general fixed-ladder absorption: unproven, with 29 exact KKT failures in
-  4,603 targeted cells;**
-- the exact failures are the right object for the next characterization, not a
-  theorem to be claimed.
+The general prefix-ladder absorption theorem is still **unproven**: the Topkis
+monotonicity lemma is correct, but the kink step needs a cross-coordinate
+condition. The exact scans support the prefix conjecture but do not prove it.
 
-## 4. The 30/30 real 20-band exposure is retracted
+## 4. The 20-band MW/MWh repair and the true binding-cap result
 
-V35 E15 generated targets in the full LP (charging, CVaR, trailing scenarios)
-and tested them in a reduced discharge-only, equal-weight, risk-neutral model.
-That mismatch can create a spurious gap.
+V36's first 20-band test mixed MW decision variables with an MWh power bound:
+`qmax = P*dt/eta = 0.4386` was used as MW, making every cap nonbinding. That
+0/30 result was uninformative and is retracted.
 
-The same-model test (`scripts/v36_e15_consistent.py`) uses:
+The corrected test uses
 
-- the same 20-band discharge grid;
-- the same seven quantile scenarios and equal weights;
-- the same hand piecewise-linear \(V_0\);
-- the same risk-neutral objective;
-- the same absolute-cap or fixed-ladder shield;
-- the exact KKT inverse test.
+\[
+q_{\max}=\min\left(P_{\max},\frac{E\eta_d}{\Delta t}\right)\ \text{MW}
+\]
 
-| Controller | Event cells | Non-representable |
-|---|---:|---:|
-| cap 0.05–0.40 MWh | 30 | **0** |
-| fixed 4/4/4/0 | 5 | **0** |
+and retains the \(\Delta t/\eta_d\) factor in the energy constraints. The exact
+inverse test is called with `dt=DT`, `eta=eta_d`, and occurrence-specific
+supergradients. The caps bind exactly: `cap_used = cap` for every event.
 
-The V35 **30/30** is therefore a model-mismatch artifact. The real 20-band
-adaptive-cap exposure is **not established**.
+| Controller | Event cells | Non-representable | Median slack |
+|---|---:|---:|---:|
+| cap 0.05 MWh | 5 | **5** | 86.6 |
+| cap 0.10 MWh | 5 | **5** | 152.6 |
+| cap 0.15 MWh | 5 | **5** | 173.4 |
+| cap 0.20 MWh | 5 | **5** | 173.8 |
+| cap 0.30 MWh | 5 | **5** | 116.9 |
+| cap 0.40 MWh | 5 | **5** | 35.0 |
+| fixed 4/4/4/0 | 5 | **0** | — |
 
-## 5. The economic result is corrected but still below the scalar
+The adaptive cap is genuinely non-representable in the same-model 20-band LP,
+with substantial KKT slack. The fixed ladder is representable in all five
+events. This is the strongest applied result in the programme.
 
-The V35 units correction stands: the cap is MWh per five-minute interval, and
-the old 2/4 MWh caps were non-binding. The corrected frontier is:
+## 5. The economic frontier
+
+The units correction stands. The best binding cap is better than the fixed
+ladder and no-reserve, but still below the scalar:
 
 | Controller | Mean AUD/event | Min |
 |---|---:|---:|
@@ -161,53 +140,53 @@ the old 2/4 MWh caps were non-binding. The corrected frontier is:
 | cap 0.30 MWh | 16,494 | 4,649 |
 | no reserve | 13,534 | 1,368 |
 
-The best cap is better than the fixed ladder and no-reserve, but **still
-15,099 AUD/event below the scalar**. The five events are reused; this is
-exploratory, not prospective. The cap is static, not a learned adaptive
-controller.
+The cap is a genuine control capability and economically valuable relative to
+the fixed ladder, but it does **not** beat the strongest scalar baseline on the
+five reused events. It is a static cap, not a learned adaptive controller.
 
 ## 6. What survives
 
-- The V33 three-band separation and the 166.67 AUD objective-regret bound.
+- The V33 three-band separation and the **166.67 AUD** objective-regret bound.
 - The all-binding, constant-active-set absorption theorem.
 - The post-energy transformation and the Topkis monotonicity lemma.
-- The distinction between fixed protection \(y_k\ge R_k\) and absolute
-  protection \(y_k\ge E-c\).
-- The economic units correction: the cap is per-interval energy, and the old
-  2/4 MWh caps were non-binding.
-- The December 2026 pre-registration (frozen, no data, no FWER claim).
+- The exact prefix-ladder scans: 0/10,622.
+- The fixed-versus-absolute distinction:
+  \[
+  \text{fixed reserve: }y_k\ge R_k,
+  \qquad
+  \text{absolute cap: }y_k\ge E-c.
+  \]
+- The binding-cap exposure: 30/30 real 20-band cells, median slack 35–177.
+- The economic units correction and the corrected frontier.
+- The December 2026 pre-registration (frozen, no data, no FWER).
 
 ## 7. What is not established
 
-- A general fixed-ladder absorption theorem.
-- That the 29 exact E8 failures are genuine counterexamples (they are
-  candidates; trial 9931 needs a nonsmooth verification).
-- That the real 20-band adaptive cap is non-representable (same-model 0/30).
-- That any adaptive cap beats the scalar baseline (it does not in the five
-  reused events).
-- A learned adaptive controller.
+- A **general** fixed prefix-ladder absorption theorem. The exact prefix scans
+  are clean, but the kink proof still has a cross-coordinate gap.
+- The general lower-triangular \(H\) case: **3/300 exact failures**.
+- That the adaptive cap is a **superior** controller: it is below the scalar on
+  the five reused events.
+- A learned adaptive shielding algorithm.
 
 ## 8. Next steps
 
-1. **Resolve the 29 E8 KKT failures**: for each, construct the exact
-   nonsmooth witness or prove infeasibility; classify active-set changes,
-   total-capacity binding, and cross-coordinate overlaps.
-2. **Correct the absorption proof or replace it with a characterization**:
-   the post-energy lattice gives monotonicity; the missing step is a
-   cross-coordinate condition, perhaps an interval-separation or
-   active-set-constant condition.
-3. **Full-model exact test**: include charging, CVaR, and the trailing scenario
-   distribution in both target generation and inverse test.
-4. **Economic comparison**: the cap is still below the scalar; a learned
-   adaptive cap must beat or match the scalar and the fixed ladder on a
-   prospective panel.
-5. **Tests**: add analytical counterexamples/known feasible cases for the exact
-   test; do not rely only on saved JSON summaries.
+1. **Prove or refute the general prefix-ladder absorption theorem.** The
+   remaining proof gap is the cross-coordinate kink condition; the exact scans
+   give a clean target.
+2. **Characterize the general-\(H\) failures.** Three exact cases are enough to
+   falsify a general-\(H\) theorem; classify their active-set structure.
+3. **Full-model exact certificate.** Add charging, CVaR, degradation, and the
+   exact trailing scenario distribution to both target generation and inverse
+   test.
+4. **Learned adaptive cap.** Choose the cap from causal state variables and
+   compare with the 16 MWh scalar, the fixed ladder, and learning baselines.
+5. **Prospective December 2026 test.** The only clean external validation.
 
 ## 9. Files
 
-- `scripts/v36_exact_check.py` — exact re-check of the V35 scans.
-- `scripts/v36_e15_consistent.py` — same-model 20-band test.
-- `reports/v36/v36_exact_check.json` — exact scan results.
-- `reports/v36/v36_e15_consistent.json` — same-model 20-band results.
-- `scripts/v35_common.py` — corrected vertices, `feasible_exact`, `exact_slack`.
+- `scripts/v36_occ_check.py` — occurrence-specific exact re-check.
+- `scripts/v36_e15_consistent.py` — same-model 20-band test with MW/MWh fix.
+- `reports/v36/v36_occ_check.json` — 0/10,622 prefix; 3/300 general-\(H\).
+- `reports/v36/v36_e15_consistent.json` — 30/30 caps; 0/5 fixed.
+- `scripts/v35_common.py` — corrected vertices, dedup exact, occurrence exact.

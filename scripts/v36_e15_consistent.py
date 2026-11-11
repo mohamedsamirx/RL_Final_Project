@@ -28,7 +28,7 @@ from scipy.optimize import linprog
 from solar_bidding.model import DT, Battery
 from solar_bidding.scenario_lp import extract_trailing_scenarios
 from v25_common import hand_cuts, load_event
-from v35_common import exact_slack, feasible_exact, simplex_vertices
+from v35_common import exact_slack, feasible_exact_occ, simplex_vertices
 
 OUT = Path(__file__).resolve().parents[1] / "reports/v36"
 EVENTS = [
@@ -139,9 +139,11 @@ def main() -> None:
         for name, cap, ladder in controllers:
             targets = []
             for energy in energies:
+                # Decision variables are MW; maximum discharge power is
+                # min(P_max, E * eta / dt).
                 qmax_i = min(
-                    battery.power_mw * DT / battery.eta_discharge,
-                    energy,
+                    battery.power_mw,
+                    energy * battery.eta_discharge / DT,
                 )
                 targets.append(
                     target_same_model(
@@ -154,11 +156,19 @@ def main() -> None:
                 dict(energy=float(e), q=q, c=c) for e, q in zip(energies, targets)
             ]
             vertices = [
-                simplex_vertices(len(grid), min(battery.power_mw * DT / battery.eta_discharge, e))
+                simplex_vertices(
+                    len(grid),
+                    min(battery.power_mw, e * battery.eta_discharge / DT),
+                )
                 for e in energies
             ]
-            feasible = feasible_exact(
-                states, vertices, masks, scenarios, weights, monotone=True, tol=1e-6
+            cap_used = max(
+                float((DT / battery.eta_discharge) * np.sum(q[grid < 5000.0]))
+                for q in targets
+            ) if cap is not None else None
+            feasible = feasible_exact_occ(
+                states, vertices, masks, scenarios, weights, monotone=True,
+                dt=DT, eta=battery.eta_discharge, tol=1e-6,
             )
             slack = None
             if not feasible:
@@ -167,7 +177,7 @@ def main() -> None:
                 )["slack"]
             rows.append(
                 dict(event=event, controller=name, representable=bool(feasible),
-                     slack=slack)
+                     slack=slack, cap_used=cap_used)
             )
     frame = pd.DataFrame(rows)
     frame.to_csv(OUT / "v36_e15_consistent.csv", index=False)

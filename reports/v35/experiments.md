@@ -1,12 +1,14 @@
 # V35 experiments: the structural gap after the concavity fix
 
-> **Correction (V36, 2026-11-11).** The vertex-value test used in
-> E2/E3/E8/E11/E15 is only **necessary**, not sufficient. The exact
-> KKT/normal-cone re-check finds **29/4,603** exact-infeasible E8 cells (0/311
-> E2, 0/5,420 E11, 0/588 E3). The general fixed-ladder absorption theorem is
-> **unproven**. The E15 30/30 real-20-band result was a **model mismatch** and
-> is retracted; the same-model exact test is **0/30**. The vertex enumeration
-> nonnegativity bug is fixed. See `reports/v36/README.md`.
+> **Correction (V36, 2026-11-11).** The vertex-value test is only **necessary**,
+> not sufficient. The first exact implementation found 29/4,603 E8 failures,
+> but they were **nonsmooth false positives**. The occurrence-specific exact
+> test gives **0/4,603 E8** and **0/10,622 prefix-ladder** failures; the
+> general-\(H\) family has **3/300** exact failures. The general prefix
+> absorption theorem remains **unproven** (kink proof gap). The E15 30/30 is
+> **restored** after fixing the MW/MWh units and using occurrence-specific
+> supergradients: **30/30** binding caps, **0/5** fixed ladder. The vertex
+> enumeration nonnegativity bug is fixed. See `reports/v36/README.md`.
 
 **Status:** V35 experiment report. E1–E7, run against the corrected
 finite-point rationalizability LP. The correction matters: the V32/V33

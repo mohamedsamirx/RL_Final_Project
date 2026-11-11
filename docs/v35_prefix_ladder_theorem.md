@@ -4,11 +4,15 @@
 > **withdrawn**. The post-energy transformation and the Topkis monotonicity
 > lemma are correct, but monotonicity does not imply absorption: a kink at
 > \(PE_{i,k}\) can affect a higher-energy state's *different* post-energy
-> coordinate. The exact KKT re-check finds **29 exact-infeasible cells in
-> 4,603** targeted fixed-ladder cells. The all-binding, constant-active-set
-> theorem (§4) remains proven. The V35 30/30 real 20-band exposure is also
-> retracted as a model-mismatch artifact; the same-model exact test is 0/30.
-> See `reports/v36/README.md`.
+> coordinate. The first exact implementation found 29 failures in 4,603 E8
+> cells, but those were **nonsmooth false positives** caused by forcing one
+> supergradient per distinct energy. The occurrence-specific exact test gives
+> **0/4,603 E8** and **0/10,622 prefix-ladder** failures. The general prefix
+> theorem remains **unproven** (the kink proof gap), strongly supported by the
+> corrected scans. The general lower-triangular \(H\) family has **3/300
+> exact failures**. The V35 E15 30/30 is **restored** after fixing the MW/MWh
+> units and using occurrence-specific supergradients: 30/30 binding caps,
+> 0/5 fixed ladder. See `reports/v36/README.md`.
 
 **Status:** theory note. It proves the general fixed prefix-ladder absorption
 theorem for ladders with a total capacity constraint, via a change of variables
@@ -284,8 +288,12 @@ The gap is the kink step. Coordinatewise monotonicity gives
 violates the needed cross-coordinate ordering. A second issue is that the kink
 changes the value derivative at every clearing scenario below its threshold,
 not only at the reserve row whose multiplier it was intended to reproduce.
-The exact KKT test finds 29 such failures in 4,603 E8 cells (normal-cone slack
-0.11–57.86), so the general theorem is **unproven**. The all-binding,
+The first exact implementation found 29 such failures in 4,603 E8 cells, but
+they were nonsmooth false positives: the test forced one supergradient per
+distinct energy. The occurrence-specific test gives **0/4,603 E8** and
+**0/10,622 prefix-ladder** failures. The general theorem remains **unproven**
+because the kink step still needs a cross-coordinate condition; the corrected
+scans support the prefix conjecture but do not prove it. The all-binding,
 constant-active-set case (§4) remains a genuine theorem.
 
 ## 6. What is not covered
@@ -322,8 +330,8 @@ fixed, so the lattice proof works.
 | State-invariant levels + multipliers ⇒ common concave \(V\) | **Proven** (Lemma 2) |
 | All-binding, constant-active-set absorption | **Proven** |
 | Post-energy monotonicity for general \(B\), total-capacity prefix ladder | **Proven** (Lemma 3, Topkis) |
-| General total-capacity prefix-ladder absorption | **Unproven**; 29 exact KKT failures in 4,603 targeted cells |
-| General lower-triangular \(H\) | **Conjecture**; 0 gaps in 300 cells, 17/300 monotonicity violations |
+| General total-capacity prefix-ladder absorption | **Unproven** (kink proof gap); occurrence-exact **0/10,622 prefix cells** |
+| General lower-triangular \(H\) | **False in the sampled class**: 3/300 exact failures; 17/300 monotonicity violations |
 | Individual band caps | **Not covered**; lattice proof fails |
 | Non-maximal/non-minimal optimal selections | **Caveat**; choose maximal selection |
 

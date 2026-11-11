@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import json
 from pathlib import Path
 
@@ -10,8 +11,10 @@ import pandas as pd
 
 from v35_common import (
     best_max_regret,
+    build_masks,
     feasible,
     feasible_exact,
+    feasible_exact_occ,
     prefix_ladder_vertices,
     simplex_vertices,
 )
@@ -283,6 +286,46 @@ def test_exact_linear_witness_is_feasible():
     )
 
 
-def test_same_model_e15_has_no_exposure():
+def test_same_model_e15_binding_caps_are_exposed():
     payload = json.loads((OUT.parent / "v36/v36_e15_consistent.json").read_text())
-    assert all(row["non_representable"] == 0 for row in payload["summary"])
+    summary = {row["controller"]: row for row in payload["summary"]}
+    cap_cells = sum(
+        row["non_representable"]
+        for name, row in summary.items()
+        if name.startswith("cap_")
+    )
+    assert cap_cells == 30
+    assert summary["fixed_4_4_4_0"]["non_representable"] == 0
+    frame = pd.read_csv(OUT.parent / "v36/v36_e15_consistent.csv")
+    caps = frame[frame.controller.str.startswith("cap_")]
+    assert (caps.cap_used > 0).all()
+    for _, row in caps.iterrows():
+        assert abs(row.cap_used - float(row.controller.split("_")[1])) < 1e-9
+
+
+def test_occurrence_test_handles_nonsmooth_kinks():
+    frame = pd.read_csv(OUT / "v35_e8_prefix_search.csv")
+    for trial in (229, 1003):
+        row = frame[frame.trial == trial].iloc[0]
+        energies = np.array(ast.literal_eval(row.energies))
+        targets = np.array(ast.literal_eval(row.targets))
+        bands = np.array(ast.literal_eval(row.bands))
+        prices = np.array(ast.literal_eval(row.prices))
+        weights = np.array(ast.literal_eval(row.weights))
+        masks = build_masks(prices, bands)
+        c = (weights[:, None] * masks * prices[:, None]).sum(axis=0)
+        states = [
+            dict(energy=float(e), q=q, c=c)
+            for e, q in zip(energies, targets)
+        ]
+        vertices = [simplex_vertices(targets.shape[1], 5.0)] * len(states)
+        assert feasible_exact_occ(
+            states, vertices, masks, prices, weights, monotone=False
+        )
+
+
+def test_occurrence_test_rejects_v33():
+    states, vertices, masks, prices, weights = _v33_states()
+    assert not feasible_exact_occ(
+        states, vertices, masks, prices, weights, monotone=False
+    )
