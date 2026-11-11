@@ -164,9 +164,10 @@ V40 joint check shows the original cap \(C_1\) alone implements the target; the
 fixed-value \(C_1+C_2\) set cover is not globally minimal. V42 replaces the
 invalid V41 threshold adjustment with an exact separation
 oracle over the full capped polytope: under the **original cap**, 30/30 E15
-cells are capped-optimal in 1–3 iterations. The original cap is the minimal
-completion; no threshold change is needed. V41 is withdrawn. The remaining work
-is to evaluate the completed policy causally. V39’s
+cells are capped-optimal in 1–3 iterations. The original cap is sufficient but
+not minimal; the minimal cap threshold is 333.21 AUD/MWh on most cells and
+627.04 on 2024-11 long. V41’s threshold increase is withdrawn. The remaining
+work is to evaluate the completed policy causally. V39’s
 retrospective table is a diagnostic input, not the algorithm.
 
 ## 8. Files
