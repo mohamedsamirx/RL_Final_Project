@@ -6,7 +6,7 @@ research, and energy-market venues, mirrored against V26–V34.
 **Full review:** [`reports/v35/literature_review.md`](literature_review.md)
 (~16k words, ~100-paper annotated bibliography, 14-experiment reuse plan).
 
-**Experiments:** [`reports/v35/experiments.md`](experiments.md) — E1–E7, run
+**Experiments:** [`reports/v35/experiments.md`](experiments.md) — E1–E14, run
 against a corrected finite-point rationalizability LP.
 
 ## Experiments at a glance
@@ -32,6 +32,7 @@ certificate: unshielded infeasible, **166.67 AUD** at each state.
 | E11 | Active-set boundary | **0 gaps in 5,420** one-binding/one-nonbinding cells; the two-state boundary case is supported, the general theorem remains open. |
 | E12 | Real 20-band value-based curve | **0 non-representable cells in 8** event-controller cells; the smooth value-based curve does not produce the sharp V33 target. |
 | E13 | December 2026 provenance | Window frozen at 2026-11-09; no data; no FWER claim; pre-registration hash recorded. |
+| E14 | Post-energy monotonicity | **0 violations in 10,622 prefix-ladder cells**; 17/300 general-\(H\) violations. The general prefix-ladder theorem is conditional on this lemma; the all-binding case is unconditional. |
 
 **What this changes.** The analytic V33 theorem, the 166.67 AUD bound and the
 fixed-versus-adaptive distinction survive. The numerical V33/V34 scans are

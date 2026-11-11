@@ -404,7 +404,7 @@ alternatives.
 
 ---
 
-## 8. E8–E13: theorem search, CVaR, deployed curves, and the frozen window
+## 8. E8–E14: theorem search, CVaR, deployed curves, and the frozen window
 
 ### 8.1 E8 — targeted prefix-ladder search
 
@@ -522,6 +522,25 @@ The window is still frozen and no data exists.
 No parameter, candidate, or rule changed. The check is provenance only; it
 does not fetch or modify data.
 
+### 8.7 E14 — post-energy monotonicity
+
+The general prefix-ladder theorem is conditional on Lemma 3: the post-energy
+after every prefix must be nondecreasing in \(E\). E14 checks this across all
+corrected prefix-ladder scans.
+
+| Scan | Cells | Violations |
+|---|---:|---:|
+| E2 fixed ladders | 311 | **0** |
+| E8 targeted | 4,603 | **0** |
+| E11 active-set boundary | 5,420 | **0** |
+| E3 prefix control | 288 | **0** |
+| **Prefix total** | **10,622** | **0** |
+| E3 general lower-triangular \(H\) | 300 | 17 |
+
+The prefix-ladder monotonicity holds in every cell. The general-\(H\) family is
+different: 17/300 violations, so the prefix proof does not cover it. This is a
+clean scope boundary, not a failure of the prefix result.
+
 ## 9. What survives, what changes
 
 ### 9.1 Survives
@@ -535,7 +554,8 @@ does not fetch or modify data.
 ### 9.2 Changes
 
 - The numerical V33/V34 scans are **superseded** by the corrected LP. The
-  fixed-ladder evidence is now 0/311 (E2) plus 0/588 (E3), not 0/2,877.
+  fixed-ladder evidence is now **0/10,922** corrected cells (E2 + E3 + E8 +
+  E11), not 0/2,877.
 - The 20-band caveat is resolved positively for the directed substructure
   (100/100 at 20 bands), but the random gap rate is 6–47%, not 100%.
 - Charging can absorb the gap when the target is charge-active (E4). The
@@ -546,9 +566,9 @@ does not fetch or modify data.
 
 ### 9.3 Still open
 
-- A proof of the general active-set-changing prefix-ladder theorem (E2/E8/E11 evidence, all-binding case proven).
-- A full CVaR inverse test (E4 is mean-objective).
-- The real-event economic value (E5, running).
+- A proof of Lemma 3 (post-energy monotonicity) for general \(B\). The general prefix-ladder theorem is conditional on it; the all-binding case is unconditional. General lower-triangular \(H\) is separate (17/300 monotonicity violations).
+- A CVaR gap outside the tested candidate sets; E9 finds 0/111 (including 0/80 discharge-only).
+- E5 is done: the adaptive absolute cap is economically dominated; the fixed ladder is better but subset-sensitive.
 - The 20-band DAB-Net curve’s actual exposure: E10/E12 find no exposure; a
   sharper real cap/event could still produce one.
 - The December 2026 prospective window.
