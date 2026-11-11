@@ -8,7 +8,13 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from v35_common import best_max_regret, feasible, simplex_vertices
+from v35_common import (
+    best_max_regret,
+    feasible,
+    feasible_exact,
+    prefix_ladder_vertices,
+    simplex_vertices,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports/v35"
@@ -241,3 +247,42 @@ def test_prefix_feasible_set_is_ascending_lattice():
     assert feasible(y0, E0)
     assert feasible(np.minimum(y0, y2), E0)
     assert feasible(np.maximum(y0, y2), E2)
+
+
+def test_prefix_vertex_enumeration_nonnegative():
+    verts = prefix_ladder_vertices(3, 10.0, [5.0, 2.0], 5.0)
+    assert len(verts) >= 4
+    for q in verts:
+        assert np.all(q >= -1e-9)
+        assert q.sum() <= 5.0 + 1e-9
+    for i in range(3):
+        target = np.zeros(3)
+        target[i] = 5.0
+        assert any(np.allclose(q, target, atol=1e-8) for q in verts)
+
+
+def test_exact_v33_certificate_is_infeasible():
+    states, vertices, masks, prices, weights = _v33_states()
+    assert not feasible(states, vertices, masks, prices, weights, monotone=True)
+    assert not feasible_exact(
+        states, vertices, masks, prices, weights, monotone=True
+    )
+
+
+def test_exact_linear_witness_is_feasible():
+    prices = np.array([150.0, 350.0])
+    bands = np.array([100.0, 300.0])
+    weights = np.array([0.5, 0.5])
+    masks = (prices[:, None] >= bands[None, :]).astype(float)
+    c = (weights[:, None] * masks * prices[:, None]).sum(axis=0)
+    q = np.array([3.0, 2.0])
+    states = [dict(energy=6.0, q=q, c=c)]
+    vertices = [prefix_ladder_vertices(2, 6.0, [3.0], 5.0)]
+    assert feasible_exact(
+        states, vertices, masks, prices, weights, monotone=False
+    )
+
+
+def test_same_model_e15_has_no_exposure():
+    payload = json.loads((OUT.parent / "v36/v36_e15_consistent.json").read_text())
+    assert all(row["non_representable"] == 0 for row in payload["summary"])

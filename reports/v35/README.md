@@ -1,5 +1,12 @@
 # V35: Literature review — price-contingent battery shields between learning and control
 
+> **Correction (V36, 2026-11-11).** The V35 positive fixed-ladder and 20-band
+> results used a vertex-value test that is only necessary, not sufficient.
+> The exact KKT re-check finds **29/4,603** exact-infeasible E8 cells; the
+> general absorption theorem is **unproven**. The E15 30/30 real-20-band
+> exposure is **retracted** (same-model exact test **0/30**). The vertex
+> enumeration nonnegativity bug is fixed. See `reports/v36/README.md`.
+
 **Status:** V35 review. Wide scan across top RL, control-mathematics, operations
 research, and energy-market venues, mirrored against V26–V34.
 
@@ -20,29 +27,30 @@ certificate: unshielded infeasible, **166.67 AUD** at each state.
 | ID | Experiment | Result |
 |---|---|---|
 | E1 | 3–20 bands, 3–10 scenarios | Directed V33 substructure gaps **100/100 at 20 bands and 10 scenarios**; random cells gap **6–47%** after a 1e-3 AUD filter. |
-| E2 | Fixed prefix ladders, linear and concave V0 | **0 genuine gaps in 311 cells**. The 0/2,877 is superseded by 0/311 under the corrected LP; the conclusion is unchanged. |
-| E3 | General lower-triangular fixed ladders | **0 genuine gaps in 588 cells** (300 general + 288 prefix). |
+| E2 | Fixed prefix ladders, linear and concave V0 | Vertex-test 0/311; exact KKT 0/311. |
+| E3 | General lower-triangular fixed ladders | Vertex-test 0/588; exact KKT 0/588. |
 | E4 | Reduced full LP with charging | **13/37 (35%)** gaps when the target is discharge-only; a directed **charge-active** target is representable, so charging can absorb the gap. |
 | E5 | Five frozen V27 events | **Units-corrected:** the old 2/4 MWh caps were non-binding; those rows were the no-reserve LP. The best binding cap (0.05 MWh) earns **80,933 AUD/event** vs 51,050 for the fixed ladder and 96,032 for the scalar. The cap is economically valuable, not dominated. |
 | E6 | PEAR local projection vs global certificate | The gap-exposing cost perturbation is orthogonal to the active tangent space: projection **5.7e-14**, global regret **166.67 AUD**. |
 | E7 | Minimal structural shielding | The minimal shield is the single V33 constraint \(q_1+q_2\le c\); single-band caps fail. |
-| E8 | Targeted prefix-ladder search | **0 gaps in 4,603** adversarial cells; the all-binding, constant-active-set case is **proven** in `docs/v35_prefix_ladder_theorem.md`; the general active-set case remains a conjecture. |
+| E8 | Targeted prefix-ladder search | Vertex-test 0/4,603; **exact KKT 29/4,603** exact-infeasible. The all-binding case is proven; the general absorption theorem is **unproven**. |
 | E9 | Full CVaR inverse test | **0 CVaR-infeasible cells in 111**; the CVaR-optimal targets are charge-active and charging absorbs the gap. |
 | E10 | Deployed DAB-Net curve | Normalized shape is **exactly constant** across SOC (max deviation 0.0); the curve does **not** contain the V33 capped-low/uncapped-high substructure. Its separate non-representability is a neural-policy artifact, not the shield gap. |
 | E11 | Active-set boundary | **0 gaps in 5,420** one-binding/one-nonbinding cells; the two-state boundary case is supported, the general theorem remains open. |
 | E12 | Real 20-band curve, non-binding caps | 0/8; the 2/4 MWh caps never bound (max lower-band discharge is 0.4386 MWh), so this is the no-reserve curve. |
-| E15 | Real 20-band curve, binding caps | **30/30 non-representable** at caps 0.05–0.40 MWh, median regret 1.2–4.3 AUD; fixed ladder 0/5. The adaptive cap is a genuine but small real exposure. |
+| E15 | Real 20-band curve, binding caps | **Retracted:** 30/30 was a model mismatch. Same-model exact test: **0/30** non-representable. |
 | E13 | December 2026 provenance | Window frozen at 2026-11-09; no data; no FWER claim; pre-registration hash recorded. |
-| E14 | Post-energy monotonicity | **0 violations in 10,622 prefix-ladder cells**; 17/300 general-\(H\) violations. The general prefix-ladder theorem is **proven** via post-energy variables + Topkis; general-\(H\) is separate. |
+| E14 | Post-energy monotonicity | **0 violations in 10,622 prefix-ladder cells**; 17/300 general-\(H\) violations. Monotonicity is **proven** via Topkis; absorption is **unproven**. |
 | E17 | Smooth-\(V_0\) stress test | **176 boundary cells, 0 monotonicity violations, 0 gaps** with a smooth strictly concave quadratic \(V_0\). The apparent SLSQP counterexamples were solver failures. |
 
-**What this changes.** The analytic V33 theorem, the 166.67 AUD bound and the
-fixed-versus-adaptive distinction survive. The numerical V33/V34 scans are
-superseded by the corrected LP. The 20-band caveat is resolved positively for
-the directed substructure, but the random gap rate is not 100%. Charging and
-economic valuation both narrow the practical exposure: the adaptive absolute
-cap is structurally non-representable **and** economically worse on the real
-events.
+**What survives.** The analytic V33 theorem, the 166.67 AUD bound, the
+post-energy transformation, the Topkis monotonicity lemma, and the
+all-binding, constant-active-set absorption theorem survive. The general
+fixed-ladder absorption theorem is **unproven** (29 exact KKT failures in
+4,603 cells), and the real 20-band adaptive-cap exposure is **not established**
+(same-model 0/30). The best binding cap (0.05 MWh) earns 80,933 AUD/event vs
+51,050 for the fixed ladder and 96,032 for the scalar: better than the fixed
+ladder, still below the scalar.
 
 ## The one-paragraph verdict
 

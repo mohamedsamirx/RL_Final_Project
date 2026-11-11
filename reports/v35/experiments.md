@@ -1,5 +1,13 @@
 # V35 experiments: the structural gap after the concavity fix
 
+> **Correction (V36, 2026-11-11).** The vertex-value test used in
+> E2/E3/E8/E11/E15 is only **necessary**, not sufficient. The exact
+> KKT/normal-cone re-check finds **29/4,603** exact-infeasible E8 cells (0/311
+> E2, 0/5,420 E11, 0/588 E3). The general fixed-ladder absorption theorem is
+> **unproven**. The E15 30/30 real-20-band result was a **model mismatch** and
+> is retracted; the same-model exact test is **0/30**. The vertex enumeration
+> nonnegativity bug is fixed. See `reports/v36/README.md`.
+
 **Status:** V35 experiment report. E1–E7, run against the corrected
 finite-point rationalizability LP. The correction matters: the V32/V33
 `feasible` implementation only carried values at the target points and
@@ -14,10 +22,10 @@ conclusion:
 - **E1:** the V33 gap survives **20 bands and 10 scenarios** in the directed
   family (100/100 cells at every band count), and appears in **6–47%** of
   random cells after a 1e-3 AUD regret filter.
-- **E2:** fixed prefix ladders show **0 genuine gaps in 311 cells** (linear and
-  concave generating values).
-- **E3:** general lower-triangular fixed ladders show **0 genuine gaps in 588
-  cells** (300 general + 288 prefix).
+- **E2:** fixed prefix ladders show **0 vertex-test gaps in 311 cells**; the
+  exact KKT re-check is also 0/311.
+- **E3:** general lower-triangular fixed ladders show **0 vertex-test gaps in
+  588 cells**; the exact re-check is 0/588.
 - **E4:** the gap survives charging availability but discharge-only targets
   (13/37, 35%); a directed **charge-active** target is representable, so
   charging can absorb the gap.

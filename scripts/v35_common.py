@@ -62,10 +62,12 @@ def _constraint_vertices(
     """
     constraints: list[tuple[np.ndarray, float]] = []
     for i in range(n):
-        row = np.zeros(n)
-        row[i] = 1.0
-        constraints.append((row, 0.0))
-        constraints.append((row.copy(), qmax))
+        row_lo = np.zeros(n)
+        row_lo[i] = -1.0
+        constraints.append((row_lo, 0.0))  # -q_i <= 0  <=>  q_i >= 0
+        row_hi = np.zeros(n)
+        row_hi[i] = 1.0
+        constraints.append((row_hi, qmax))
     for row, b in zip(rows, rhs):
         constraints.append((np.asarray(row, dtype=float), float(b)))
 
@@ -111,6 +113,8 @@ def prefix_ladder_vertices(
             break
         rows.append(prefix.copy())
         rhs.append(float(max(0.0, energy - reserve)))
+    rows.append(np.ones(n))
+    rhs.append(qmax)
     return _constraint_vertices(rows, rhs, n, qmax)
 
 
@@ -122,7 +126,9 @@ def general_ladder_vertices(
 ) -> list[np.ndarray]:
     """Vertices of {H q <= E - R, q>=0, sum(q)<=qmax}."""
     rhs = [float(max(0.0, energy - r)) for r in reserves]
-    return _constraint_vertices([H[i] for i in range(H.shape[0])], rhs, H.shape[1], qmax)
+    rows = [H[i] for i in range(H.shape[0])] + [np.ones(H.shape[1])]
+    rhs = rhs + [qmax]
+    return _constraint_vertices(rows, rhs, H.shape[1], qmax)
 
 
 def target_linear(
@@ -357,6 +363,7 @@ def feasible(
     g_bounds: tuple[float | None, float | None] | None = None,
     monotone: bool = False,
     value_bounds: tuple[float | None, float | None] | None = None,
+    tol: float = 0.0,
 ) -> bool:
     """Is there one common concave V that makes every target optimal?"""
     points, target_idx, alt_idx = _point_set(states, vertices_per_state, masks)
@@ -374,11 +381,11 @@ def feasible(
                 row[alt_idx[i][k][s]] += weights[s]
                 row[target_idx[i][s]] -= weights[s]
             a_ub.append(row)
-            b_ub.append(-float(np.dot(state["c"], q - qr)))
+            b_ub.append(-float(np.dot(state["c"], q - qr)) + tol)
 
     conc_rows, conc_rhs = _concavity_rows(points)
     a_ub.extend(conc_rows)
-    b_ub.extend(conc_rhs)
+    b_ub.extend(float(x) + tol for x in conc_rhs)
 
     bounds: list[tuple[float | None, float | None]] = [(None, None)] * (2 * p)
     if value_bounds is not None:
@@ -403,6 +410,135 @@ def feasible(
     return bool(res.success)
 
 
+def feasible_exact(
+    states: Sequence[dict],
+    vertices_per_state: Sequence[Sequence[np.ndarray]],
+    masks: np.ndarray,
+    prices: np.ndarray,
+    weights: np.ndarray,
+    *,
+    g_bounds: tuple[float | None, float | None] | None = None,
+    monotone: bool = False,
+    value_bounds: tuple[float | None, float | None] | None = None,
+    dt: float = 1.0,
+    eta: float = 1.0,
+    tol: float = 1e-6,
+) -> bool:
+    """Exact KKT/normal-cone representability test for a concave value.
+
+    For each state i, the target q_i is optimal in the unshielded polytope Q_i
+    iff there is a supergradient g_i of V at the target post-energy vector such
+    that
+
+        (c - (dt/eta) M^T W g_i) . (q - q_i) <= 0   for all q in Q_i.
+
+    The expression is linear in q, so checking the vertices of Q_i is exact.
+    Concavity of the piecewise-linear V is enforced on the finite point set.
+
+    This is strictly stronger than the vertex-value comparison in ``feasible``:
+    the latter checks necessary global value inequalities but does not require a
+    consistent supergradient at the target.
+    """
+    points, target_idx, alt_idx = _point_set(states, vertices_per_state, masks)
+    p = len(points)
+    a_ub: list[np.ndarray] = []
+    b_ub: list[float] = []
+
+    # Concavity: V_p <= V_q + g_q (e_p - e_q).
+    conc_rows, conc_rhs = _concavity_rows(points)
+    a_ub.extend(conc_rows)
+    b_ub.extend(float(x) + tol for x in conc_rhs)
+
+    # Normal-cone / supergradient optimality at every state.
+    for i, state in enumerate(states):
+        qr = np.asarray(state["q"], dtype=float)
+        for q in vertices_per_state[i]:
+            q = np.asarray(q, dtype=float)
+            row = np.zeros(2 * p)
+            for s in range(len(prices)):
+                coeff = -(dt / eta) * weights[s] * float(masks[s] @ (q - qr))
+                row[p + target_idx[i][s]] += coeff
+            a_ub.append(row)
+            b_ub.append(-float(np.dot(state["c"], q - qr)) + tol)
+
+    bounds: list[tuple[float | None, float | None]] = [(None, None)] * (2 * p)
+    if value_bounds is not None:
+        lo, hi = value_bounds
+        for index in range(p):
+            bounds[index] = (lo, hi)
+    for index in range(p, 2 * p):
+        if monotone:
+            lo = 0.0 if g_bounds is None else max(0.0, g_bounds[0] or 0.0)
+            hi = None if g_bounds is None else g_bounds[1]
+            bounds[index] = (lo, hi)
+        elif g_bounds is not None:
+            bounds[index] = g_bounds
+
+    res = linprog(
+        np.zeros(2 * p),
+        A_ub=np.array(a_ub),
+        b_ub=np.array(b_ub),
+        bounds=bounds,
+        method="highs",
+    )
+    return bool(res.success)
+
+
+def exact_slack(
+    states: Sequence[dict],
+    vertices_per_state: Sequence[Sequence[np.ndarray]],
+    masks: np.ndarray,
+    prices: np.ndarray,
+    weights: np.ndarray,
+    *,
+    monotone: bool = False,
+    dt: float = 1.0,
+    eta: float = 1.0,
+) -> dict:
+    """Minimum uniform normal-cone violation over common concave V.
+
+    Minimizes t subject to
+        (c - (dt/eta) M^T W g_i) . (q - q_i) <= t
+    for every state and unshielded vertex q, plus concavity.  t=0 is exact
+    representability; t>0 quantifies the KKT violation.
+    """
+    points, target_idx, _alt_idx = _point_set(states, vertices_per_state, masks)
+    p = len(points)
+    n_vars = 2 * p + 1
+    t_index = n_vars - 1
+    a_ub: list[np.ndarray] = []
+    b_ub: list[float] = []
+    conc_rows, conc_rhs = _concavity_rows(points)
+    for row in conc_rows:
+        full = np.zeros(n_vars)
+        full[: 2 * p] = row
+        a_ub.append(full)
+    b_ub.extend(conc_rhs)
+    for i, state in enumerate(states):
+        qr = np.asarray(state["q"], dtype=float)
+        for q in vertices_per_state[i]:
+            q = np.asarray(q, dtype=float)
+            row = np.zeros(n_vars)
+            for s in range(len(prices)):
+                coeff = -(dt / eta) * weights[s] * float(masks[s] @ (q - qr))
+                row[p + target_idx[i][s]] += coeff
+            row[t_index] = -1.0
+            a_ub.append(row)
+            b_ub.append(-float(np.dot(state["c"], q - qr)))
+    c = np.zeros(n_vars)
+    c[t_index] = 1.0
+    bounds: list[tuple[float | None, float | None]] = [(None, None)] * n_vars
+    bounds[t_index] = (0.0, None)
+    for j in range(p, 2 * p):
+        bounds[j] = (0.0, None) if monotone else (None, None)
+    res = linprog(c, A_ub=np.array(a_ub), b_ub=np.array(b_ub), bounds=bounds, method="highs")
+    return dict(
+        success=bool(res.success),
+        slack=float(res.x[t_index]) if res.success else None,
+        message=str(res.message),
+    )
+
+
 def best_max_regret(
     states: Sequence[dict],
     vertices_per_state: Sequence[Sequence[np.ndarray]],
@@ -412,6 +548,7 @@ def best_max_regret(
     *,
     monotone: bool = False,
     g_bounds: tuple[float | None, float | None] | None = None,
+    tol: float = 0.0,
 ) -> dict:
     """Minimum over common concave V of the maximum per-state objective regret."""
     points, target_idx, alt_idx = _point_set(states, vertices_per_state, masks)
@@ -431,7 +568,7 @@ def best_max_regret(
                 row[target_idx[i][s]] -= weights[s]
             row[2 * p + i] = -1.0
             a_ub.append(row)
-            b_ub.append(-float(np.dot(state["c"], q - qr)))
+            b_ub.append(-float(np.dot(state["c"], q - qr)) + tol)
         row = np.zeros(n_vars)
         row[2 * p + i] = 1.0
         row[-1] = -1.0

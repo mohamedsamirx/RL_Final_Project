@@ -1,5 +1,15 @@
 # V35: fixed prefix ladders and state-invariant reserve levels
 
+> **Correction (V36, 2026-11-11).** The general absorption proof below is
+> **withdrawn**. The post-energy transformation and the Topkis monotonicity
+> lemma are correct, but monotonicity does not imply absorption: a kink at
+> \(PE_{i,k}\) can affect a higher-energy state's *different* post-energy
+> coordinate. The exact KKT re-check finds **29 exact-infeasible cells in
+> 4,603** targeted fixed-ladder cells. The all-binding, constant-active-set
+> theorem (§4) remains proven. The V35 30/30 real 20-band exposure is also
+> retracted as a model-mismatch artifact; the same-model exact test is 0/30.
+> See `reports/v36/README.md`.
+
 **Status:** theory note. It proves the general fixed prefix-ladder absorption
 theorem for ladders with a total capacity constraint, via a change of variables
 to post-energy levels and Topkis' monotone comparative statics theorem. The
@@ -116,7 +126,7 @@ independent last-band quantity. The active set is constant, so the shielded KKT
 multipliers are state-invariant. Lemma 2 then gives a common concave \(V\).
 \(\square\)
 
-## 5. The general prefix-ladder theorem
+## 5. The general prefix-ladder problem (absorption unproven)
 
 ### 5.1 Change of variables
 
@@ -227,13 +237,15 @@ nondecreasing.
 The original B=2 active-set case analysis and the smooth-\(V_0\) test in E17 are
 sanity checks for this lemma, not its proof.
 
-### 5.5 General absorption theorem
+### 5.5 The absorption step (gap identified)
 
-**Theorem.** For a fixed prefix ladder with total capacity only, let \(q_i\) be
-the maximal (or minimal, or unique) optimal target at state \(E_i\) for a common
-concave \(V_0\). Then the targets are value-representable.
+**Proposed theorem (not proven).** For a fixed prefix ladder with total
+capacity only, let \(q_i\) be the maximal (or minimal, or unique) optimal target
+at state \(E_i\) for a common concave \(V_0\). Then the targets are
+value-representable.
 
-**Proof.** Order the states \(E_1<\cdots<E_N\). By Lemma 3, for every prefix
+**Proposed proof (the last bullet is the gap).** Order the states
+\(E_1<\cdots<E_N\). By Lemma 3, for every prefix
 \(k\), \(PE_{i,k}=E_i-s_k(q_i)\) is nondecreasing in \(i\). For each binding
 prefix, define the concave kink
 
@@ -261,11 +273,20 @@ A sum of concave functions is concave.
 - As a constraint becomes inactive, \(\lambda_{i,k}\to0\), so its kink vanishes
   continuously. The active-set boundary is seamless.
 
-By induction over the energy-ordered states, \(V\) rationalizes every target.
-\(\square\)
+By induction over the energy-ordered states, \(V\) would rationalize every
+target. This would complete the proof if the last bullet held.
 
-This is an **unconditional general theorem** for total-capacity prefix ladders.
-The all-binding case is the special case where Lemma 3 is trivial.
+The gap is the kink step. Coordinatewise monotonicity gives
+\(PE_{j,k}\ge PE_{i,k}\) for each fixed \(k\), but the kink at
+\(PE_{i,k}\) can still affect a higher state's different coordinate
+\(\ell\) if \(PE_{j,\ell}<PE_{i,k}\). The audit's example
+\(y_i=(8,7,6)\), \(y_j=(9,8,7)\) satisfies coordinatewise monotonicity but
+violates the needed cross-coordinate ordering. A second issue is that the kink
+changes the value derivative at every clearing scenario below its threshold,
+not only at the reserve row whose multiplier it was intended to reproduce.
+The exact KKT test finds 29 such failures in 4,603 E8 cells (normal-cone slack
+0.11–57.86), so the general theorem is **unproven**. The all-binding,
+constant-active-set case (§4) remains a genuine theorem.
 
 ## 6. What is not covered
 
@@ -301,7 +322,7 @@ fixed, so the lattice proof works.
 | State-invariant levels + multipliers ⇒ common concave \(V\) | **Proven** (Lemma 2) |
 | All-binding, constant-active-set absorption | **Proven** |
 | Post-energy monotonicity for general \(B\), total-capacity prefix ladder | **Proven** (Lemma 3, Topkis) |
-| General total-capacity prefix-ladder absorption | **Proven** (Theorem 5.5) |
+| General total-capacity prefix-ladder absorption | **Unproven**; 29 exact KKT failures in 4,603 targeted cells |
 | General lower-triangular \(H\) | **Conjecture**; 0 gaps in 300 cells, 17/300 monotonicity violations |
 | Individual band caps | **Not covered**; lattice proof fails |
 | Non-maximal/non-minimal optimal selections | **Caveat**; choose maximal selection |
