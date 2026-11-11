@@ -1,0 +1,62 @@
+{
+  "events": [
+    "v27_val_2024_05_long_highopp",
+    "v27_val_2024_06_calm",
+    "v27_val_2024_09_single15k",
+    "v27_val_2024_11_long",
+    "v27_val_2025_06_long_highopp"
+  ],
+  "caps": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.4
+  ],
+  "summary": [
+    {
+      "controller": "cap_0.05",
+      "cells": 5,
+      "non_representable": 0,
+      "median_slack": NaN
+    },
+    {
+      "controller": "cap_0.10",
+      "cells": 5,
+      "non_representable": 0,
+      "median_slack": NaN
+    },
+    {
+      "controller": "cap_0.15",
+      "cells": 5,
+      "non_representable": 0,
+      "median_slack": NaN
+    },
+    {
+      "controller": "cap_0.20",
+      "cells": 5,
+      "non_representable": 0,
+      "median_slack": NaN
+    },
+    {
+      "controller": "cap_0.30",
+      "cells": 5,
+      "non_representable": 0,
+      "median_slack": NaN
+    },
+    {
+      "controller": "cap_0.40",
+      "cells": 5,
+      "non_representable": 0,
+      "median_slack": NaN
+    },
+    {
+      "controller": "fixed_4_4_4_0",
+      "cells": 5,
+      "non_representable": 0,
+      "median_slack": NaN
+    }
+  ],
+  "note": "Same-model target generation and exact KKT inverse test; discharge-only, risk-neutral, seven quantile scenarios, hand V0. This removes the V35 model mismatch."
+}

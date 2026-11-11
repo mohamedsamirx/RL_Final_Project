@@ -1,0 +1,171 @@
+{
+  "results": {
+    "e2": {
+      "cells": 311,
+      "exact_infeasible": 0,
+      "hidden_gaps": []
+    },
+    "e8": {
+      "cells": 4603,
+      "exact_infeasible": 29,
+      "hidden_gaps": [
+        {
+          "file": "v35_e8_prefix_search.csv",
+          "family": "",
+          "trial": 229,
+          "exact_feasible": false,
+          "vertex_gap": null
+        },
+        {
+          "file": "v35_e8_prefix_search.csv",
+          "family": "",
+          "trial": 430,
+          "exact_feasible": false,
+          "vertex_gap": null
+        },
+        {
+          "file": "v35_e8_prefix_search.csv",
+          "family": "",
+          "trial": 935,
+          "exact_feasible": false,
+          "vertex_gap": null
+        },
+        {
+          "file": "v35_e8_prefix_search.csv",
+          "family": "",
+          "trial": 984,
+          "exact_feasible": false,
+          "vertex_gap": null
+        },
+        {
+          "file": "v35_e8_prefix_search.csv",
+          "family": "",
+          "trial": 1003,
+          "exact_feasible": false,
+          "vertex_gap": null
+        },
+        {
+          "file": "v35_e8_prefix_search.csv",
+          "family": "",
+          "trial": 1201,
+          "exact_feasible": false,
+          "vertex_gap": null
+        },
+        {
+          "file": "v35_e8_prefix_search.csv",
+          "family": "",
+          "trial": 2100,
+          "exact_feasible": false,
+          "vertex_gap": null
+        },
+        {
+          "file": "v35_e8_prefix_search.csv",
+          "family": "",
+          "trial": 2191,
+          "exact_feasible": false,
+          "vertex_gap": null
+        },
+        {
+          "file": "v35_e8_prefix_search.csv",
+          "family": "",
+          "trial": 3430,
+          "exact_feasible": false,
+          "vertex_gap": null
+        },
+        {
+          "file": "v35_e8_prefix_search.csv",
+          "family": "",
+          "trial": 3563,
+          "exact_feasible": false,
+          "vertex_gap": null
+        },
+        {
+          "file": "v35_e8_prefix_search.csv",
+          "family": "",
+          "trial": 4325,
+          "exact_feasible": false,
+          "vertex_gap": null
+        },
+        {
+          "file": "v35_e8_prefix_search.csv",
+          "family": "",
+          "trial": 4384,
+          "exact_feasible": false,
+          "vertex_gap": null
+        },
+        {
+          "file": "v35_e8_prefix_search.csv",
+          "family": "",
+          "trial": 4551,
+          "exact_feasible": false,
+          "vertex_gap": null
+        },
+        {
+          "file": "v35_e8_prefix_search.csv",
+          "family": "",
+          "trial": 5040,
+          "exact_feasible": false,
+          "vertex_gap": null
+        },
+        {
+          "file": "v35_e8_prefix_search.csv",
+          "family": "",
+          "trial": 5577,
+          "exact_feasible": false,
+          "vertex_gap": null
+        },
+        {
+          "file": "v35_e8_prefix_search.csv",
+          "family": "",
+          "trial": 5822,
+          "exact_feasible": false,
+          "vertex_gap": null
+        },
+        {
+          "file": "v35_e8_prefix_search.csv",
+          "family": "",
+          "trial": 6229,
+          "exact_feasible": false,
+          "vertex_gap": null
+        },
+        {
+          "file": "v35_e8_prefix_search.csv",
+          "family": "",
+          "trial": 6546,
+          "exact_feasible": false,
+          "vertex_gap": null
+        },
+        {
+          "file": "v35_e8_prefix_search.csv",
+          "family": "",
+          "trial": 6695,
+          "exact_feasible": false,
+          "vertex_gap": null
+        },
+        {
+          "file": "v35_e8_prefix_search.csv",
+          "family": "",
+          "trial": 7498,
+          "exact_feasible": false,
+          "vertex_gap": null
+        }
+      ]
+    },
+    "e11": {
+      "cells": 5420,
+      "exact_infeasible": 0,
+      "hidden_gaps": []
+    },
+    "e3_prefix": {
+      "cells": 288,
+      "exact_infeasible": 0,
+      "hidden_gaps": []
+    },
+    "e3_general": {
+      "cells": 300,
+      "exact_infeasible": 0,
+      "hidden_gaps": []
+    }
+  },
+  "note": "Exact KKT/normal-cone re-test. Exact-infeasible cells are hidden gaps relative to the V35 vertex-value test. Exact feasibility is a positive certificate for a piecewise-linear concave V."
+}
