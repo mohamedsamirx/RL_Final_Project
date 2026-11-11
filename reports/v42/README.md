@@ -116,7 +116,8 @@ The JSON fields are `certificate.points`, `certificate.v_values`,
 The cap level is the target’s tight usage, so it is minimal for the threshold.
 The threshold search takes the first grid value whose exact normal-cone slack
 is zero; the immediately lower threshold has positive slack. A **level sweep**
-at that lower threshold, up to 0.40 MWh, finds no completion in **24/24** cells,
+at that lower threshold, from the tight level to just below the nonbinding
+0.4386 MWh, finds no completion in **24/24** cells,
 so the minimal threshold is robust to level relaxation within the grid family.
 This is a finite, certified minimality result **within the grid threshold
 family**, not a claim over all possible constraint shapes.

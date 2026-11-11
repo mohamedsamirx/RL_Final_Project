@@ -147,7 +147,9 @@ def solve_cell(event: str, cap: float, data: dict) -> dict:
                     [float(prev_level)]
                     + [0.05 * k for k in range(1, 9)
                        if 0.05 * k >= prev_level - 1e-9 and 0.05 * k < 0.43859]
+                    + [0.41, 0.42, 0.43, 0.435, 0.438, 0.4385, 0.43859]
                 ))
+                levels = [x for x in levels if x >= prev_level - 1e-9 and x < 0.43859]
                 for level in levels:
                     level_mw = level * eta / DT
                     verts = [
