@@ -38,6 +38,10 @@ def test_mean_objective_certificate_is_valid():
     assert payload["mean_minimal_zero_mid"]["min_max_slack"] == pytest.approx(0.0, abs=1e-9)
     assert payload["minimal_mean_pair"]["slack"] == pytest.approx(18.41474295206485, abs=1e-6)
     assert payload["minimal_mean_pair"]["labels"] == ["d005c005", "d050c000"]
+    dual = payload["minimal_mean_pair"]["dual"]
+    opt_rows = [row for row in dual if row["row"][0] == "opt"]
+    assert len(opt_rows) == 2
+    assert abs(sum(-row["marginal"] for row in opt_rows) - 1.0) < 1e-6
 
 
 def test_audit_v1000e_witness_reproduces():

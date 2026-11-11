@@ -221,11 +221,14 @@ def max_slack_inverse(
     best_slack = np.inf
     best_combo = None
     best_x = None
+    best_res = None
+    best_desc = None
     extremes = cvar_extreme_points()
     for combo in itertools.product(range(len(extremes)), repeat=len(energies)):
         weights = [extremes[k] for k in combo]
         rows: list[np.ndarray] = []
         rhs: list[float] = []
+        desc: list[tuple] = []
         # Concavity: V_p <= V_q + g_q(e_p-e_q).
         for q in range(p):
             for r in range(p):
@@ -237,6 +240,7 @@ def max_slack_inverse(
                 row[p + q] = -(distinct[r] - distinct[q])
                 rows.append(row)
                 rhs.append(0.0)
+                desc.append(("conc", q, r))
         # Target optimality against every action at every state.
         for i, energy in enumerate(energies):
             a = np.array([
@@ -248,7 +252,7 @@ def max_slack_inverse(
                 point_index[round(float(x), 9)]
                 for x in post_energy(targets[i], energy)
             ]
-            for q in actions:
+            for k, q in enumerate(actions):
                 row = np.zeros(n_vars)
                 for s in range(len(SCENARIOS)):
                     # Correct optimality direction: U(q) - U(q*) <= t.
@@ -259,6 +263,7 @@ def max_slack_inverse(
                 rhs.append(float(
                     np.sum(a * (target_cash - cash_by_scenario(q)))
                 ))
+                desc.append(("opt", i, k))
         res = linprog(
             np.eye(1, n_vars, t_index).ravel(),
             A_ub=csr_matrix(np.array(rows)),
@@ -270,11 +275,19 @@ def max_slack_inverse(
             best_slack = float(res.x[t_index])
             best_combo = combo
             best_x = res.x
+            best_res = res
+            best_desc = desc
+    dual = []
+    if best_res is not None and getattr(best_res, "ineqlin", None) is not None:
+        for marginal, row_desc in zip(best_res.ineqlin.marginals, best_desc):
+            if abs(float(marginal)) > 1e-7:
+                dual.append(dict(marginal=float(marginal), row=list(row_desc)))
     return dict(
         min_max_slack=best_slack,
         best_combo=best_combo,
         v_values=best_x[:p].tolist() if best_x is not None else None,
         points=distinct.tolist(),
+        dual=dual,
     )
 
 
@@ -366,6 +379,7 @@ def main() -> None:
             best_combo=mean_pair["best_combo"],
             points=mean_pair["points"],
             v_values=mean_pair["v_values"],
+            dual=mean_pair["dual"],
         ),
         v1000e_witness=witness,
         certificate_status=dict(
