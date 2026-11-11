@@ -307,6 +307,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     # Generate the cap-optimal and unshielded full-model targets.
     cap_solutions = [solve_full_lp(E, cap=True) for E in ENERGIES]
+    mean_cap_solutions = [solve_full_lp(E, cap=True, beta=0.0) for E in ENERGIES]
     unshielded = [solve_full_lp(E, cap=False) for E in ENERGIES]
     targets = [sol["q"] for sol in cap_solutions]
     if not all(np.allclose(targets[0], q, atol=1e-7) for q in targets[1:]):
@@ -359,6 +360,11 @@ def main() -> None:
                  objective=sol["objective"], post=sol["post"])
             for sol in cap_solutions
         ],
+        mean_cap_solutions=[
+            dict(q_d=sol["q_d"].tolist(), q_c=sol["q_c"].tolist(),
+                 objective=sol["objective"], post=sol["post"])
+            for sol in mean_cap_solutions
+        ],
         unshielded_solutions=[
             dict(q_d=sol["q_d"].tolist(), q_c=sol["q_c"].tolist(),
                  objective=sol["objective"], post=sol["post"])
@@ -386,6 +392,10 @@ def main() -> None:
             mean_objective=dict(
                 status="certified",
                 slack=mean_full["min_max_slack"],
+                target_aligned=bool(
+                    np.allclose(mean_cap_solutions[0]["q"], targets[0], atol=1e-7)
+                    and np.allclose(mean_cap_solutions[1]["q"], targets[1], atol=1e-7)
+                ),
                 note=(
                     "Correct-sign max-slack over the 17-candidate set with "
                     "beta=0: the cap target is not representable by any common "
@@ -436,6 +446,7 @@ def main() -> None:
     print(json.dumps({
         "cap_target": payload["cap_target"],
         "cap_objectives": [s["objective"] for s in cap_solutions],
+        "mean_cap_objectives": [s["objective"] for s in mean_cap_solutions],
         "unshielded_targets": [s["q_d"].tolist() for s in unshielded],
         "full_min_max_slack": full["min_max_slack"],
         "minimal_zero_mid_slack": minimal["min_max_slack"],

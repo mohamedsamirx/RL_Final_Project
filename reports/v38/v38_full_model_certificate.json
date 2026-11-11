@@ -95,6 +95,44 @@
       ]
     }
   ],
+  "mean_cap_solutions": [
+    {
+      "q_d": [
+        0.5700000000000001,
+        0.0,
+        4.43
+      ],
+      "q_c": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "objective": 2786.363888888888,
+      "post": [
+        3.95,
+        3.95,
+        3.56140350877193
+      ]
+    },
+    {
+      "q_d": [
+        0.5700000000000001,
+        0.0,
+        4.43
+      ],
+      "q_c": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "objective": 2786.363888888888,
+      "post": [
+        7.95,
+        7.95,
+        7.56140350877193
+      ]
+    }
+  ],
   "unshielded_solutions": [
     {
       "q_d": [
@@ -681,6 +719,7 @@
     "mean_objective": {
       "status": "certified",
       "slack": 18.414742952064728,
+      "target_aligned": true,
       "note": "Correct-sign max-slack over the 17-candidate set with beta=0: the cap target is not representable by any common concave V.  The same 18.41 AUD slack is already attained by the two-candidate pair d005c005 (top+charge) and d050c000 (mid-only), so the certificate has a compact witness."
     },
     "cvar": {
