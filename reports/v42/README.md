@@ -1,34 +1,39 @@
-# V42: exact separation-oracle structural completion
+# V42: exact separation-oracle joint value–constraint synthesis
 
-**Status:** corrected 20-band result. The V41 threshold completion is withdrawn.
-Under the **original cap**, the target is optimal over the full capped polytope
-in **30/30 E15 cells**, in at most **3 separation-oracle iterations**. The cap
-itself is the minimal structural completion; no threshold change is needed.
+**Status:** corrected 20-band result and minimal-shield synthesis. The V41
+threshold completion is withdrawn. Under the **original cap**, the target is
+optimal over the full capped polytope in **30/30 E15 cells**. The original cap
+is sufficient but **not minimal**: the exact separation oracle finds minimal
+cap thresholds of **333.21 AUD/MWh** on most nonrepresentable cells and
+**627.04 AUD/MWh** on 2024-11 long, with the target's tight cap level.
+Single15k needs no shield.
 
 ## 1. The right problem
 
-Given a constraint set \(R\), define the capped feasible set
+Given a constraint set \(R\), define
 
 \[
 \mathcal Q(R)=\left\{q\ge0:\ \sum_b q_b\le q_{\max},\quad
 \operatorname{cap}_R(q)\le \ell_R\right\}.
 \]
 
-The structural-completion question is:
+The joint value–constraint synthesis problem is
 
 \[
-\text{Is }q_i^\star\in\arg\max_{q\in\mathcal Q(R)}J(q;V,E_i)
-\quad\text{for a common concave }V?
+\min_{V,R}\ \Omega(R)\quad\text{subject to}\quad
+q_i^\star\in\arg\max_{q\in\mathcal Q(R)}J(q;V,E_i).
 \]
 
-V41 instead tried to make the target optimal **without** the cap by adding a
-new cap. That is the wrong problem. The original cap is an implementable
-constraint; the target is cap-optimal by construction. The correct test is over
-the full capped set.
+V41 instead tried to make the target optimal **without** the cap by raising
+the cap threshold. That is the wrong problem. The original cap is an
+implementable constraint; the correct test is over the full capped set, and the
+correct direction is to find the **smallest** cap that still implements the
+target.
 
 ## 2. Separation-oracle algorithm
 
-The finite-point inverse master and the exact separation problem alternate:
+For each candidate threshold \(t\) and tight level
+\(\ell_t=\max_i\operatorname{cap}_{t}(q_i^\star)\):
 
 1. **Master:** find a common concave \(V\) and target supergradients that make
    the target beat every alternative discovered so far.
@@ -42,6 +47,8 @@ The finite-point inverse master and the exact separation problem alternate:
 3. Repeat until the master has positive slack (impossibility certificate) or
    the separation set is empty (optimality certificate over the full
    \(\mathcal Q(R)\)).
+4. Search thresholds upward from the target's low band and take the first
+   threshold whose separation set is empty.
 
 The separation LP includes fractional cap-active bids such as
 \((0.57,0,4.43)\), which filtering the original simplex vertices would miss.
@@ -53,50 +60,47 @@ The separation LP includes fractional cap-active bids such as
 | E15 cells | 30 |
 | Base-unshielded representable | 6 (single15k) |
 | Base-unshielded nonrepresentable | 24 |
-| Capped-optimal under original cap | **30/30** |
-| Separation-oracle failures | **0** |
-| Maximum iterations | **3** |
-| Threshold change needed | **None** |
+| Capped-optimal under original 5000 cap | **30/30** |
+| Minimal-shield completed | **24/24** |
+| Minimal-shield failures | **0** |
+| Minimal thresholds | **333.21** (most events), **627.04** (2024-11 long) |
+| Maximum separation-oracle iterations | **3** |
+| Single15k shield | **None needed** |
 
-The 24 cells that fail unshielded representability are implemented by the
-original cap. The six single15k cells are already unshielded-representable and
-also pass the capped test.
+The original 5000 AUD/MWh cap is sufficient but far from minimal. The minimal
+shield caps only bands up to 333.21 or 627.04, with the target's tight cap level
+(0.05–0.40 MWh). The target bid is unchanged.
 
-## 4. What this means
+## 4. What this corrects
 
-- The inverse certificate correctly diagnoses that the target is **not**
-  value-only implementable in 24/30 cells.
-- The structural completion is the **original cap**, not a new threshold. The
-  cap changes the feasible set and makes the target optimal for a common
-  concave \(V\).
-- V41’s threshold adjustment was unnecessary. The strict `<5732.35` test did
-  not change the cap, and filtering simplex vertices was not the constrained
-  polytope.
-- The result gives a verifiable optimality certificate over the **complete**
-  capped polytope, not a filtered subset.
+- **V41 was backwards.** Raising the threshold to 5732.35 was unnecessary; the
+  correct minimal threshold is much **lower** than 5000. V41 also used a strict
+  `<` comparison that did not change the feasible set, and filtered old simplex
+  vertices instead of the constrained polytope. The V41 24/24 threshold result
+  is withdrawn.
+- **V40** was corrected to the same joint logic: the original constraint alone
+  can implement the target; the fixed-value \(C_1+C_2\) set cover is not
+  globally minimal.
+- **The unshielded certificate is a diagnostic, not a completion rule.** It
+  tells us that a shield is necessary in 24 cells. It does not tell us to add
+  more constraints than necessary; the separation oracle finds the smallest
+  shield.
 
-## 5. Relation to V40
+## 5. Limits
 
-V40 was corrected to the same conclusion: the joint value–constraint minimum is
-the original constraint \(C_1\) alone, with zero additional constraints. V42
-confirms this dynamically for the 20-band model: the original cap is the
-completion, and the separation oracle verifies it over the full capped set.
-
-## 6. Limits
-
-- The target bid is unchanged; the economic value is the cap policy’s E5 value.
-  The causal selectors still choose the scalar on the reused panel.
-- The separation oracle uses the exact finite-point master; the concavity
-  constraints are enforced at the target and discovered alternatives. The
-  separation LP checks the full capped polytope for the returned \(V\).
-- The cap threshold/level are held at the E15 original; the algorithm does not
-  search for a smaller shield. The unshielded failure in 24 cells establishes
-  that some shield is necessary; the original cap is sufficient.
+- The search is over a one-dimensional threshold family with tight levels; a
+  broader constraint family could yield an even smaller shield.
+- The target bid is held fixed; the economic value is the cap policy's E5
+  value. The causal selectors still choose the scalar on the reused panel.
+- The master is a finite-point inverse LP; the separation oracle checks the
+  full capped polytope for the returned \(V\). This is an exact optimality
+  certificate at convergence, not a filtered-vertex diagnostic.
 - No full 20-band charging/CVaR completion is claimed.
 
-## 7. Files
+## 6. Files
 
-- `scripts/v42_separation_completion.py` — master/separation loop.
+- `scripts/v42_separation_completion.py` — master/separation loop and
+  minimal-threshold search.
 - `reports/v42/v42_separation_completion.json` / `.csv` — all cells.
 - `tests/test_v42.py` — regression tests.
 - `reports/v41/README.md` — withdrawal note.

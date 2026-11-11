@@ -14,877 +14,438 @@
     0.3,
     0.4
   ],
-  "threshold": 5000.0,
   "cells": 30,
   "base_representable": 6,
-  "capped_optimal": 30,
-  "failures": 0,
-  "max_iterations": 3,
+  "nonrepresentable": 24,
+  "minimal_completed": 24,
+  "minimal_failures": 0,
+  "original_capped_optimal": 30,
+  "minimal_thresholds": [
+    333.20772971909633,
+    627.0421789801134
+  ],
+  "max_minimal_iterations": 3,
   "rows": [
     {
       "event": "v27_val_2024_05_long_highopp",
       "cap": 0.05,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 333.20772971909633,
+      "minimal_level": 0.05,
+      "minimal_ok": true,
+      "minimal_iterations": 3,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 3,
+      "original_level": 0.05,
+      "threshold_reduction": 4666.792270280904
     },
     {
       "event": "v27_val_2024_05_long_highopp",
       "cap": 0.1,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 333.20772971909633,
+      "minimal_level": 0.1,
+      "minimal_ok": true,
+      "minimal_iterations": 3,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 3,
+      "original_level": 0.1,
+      "threshold_reduction": 4666.792270280904
     },
     {
       "event": "v27_val_2024_05_long_highopp",
       "cap": 0.15,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 333.20772971909633,
+      "minimal_level": 0.15,
+      "minimal_ok": true,
+      "minimal_iterations": 3,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 3,
+      "original_level": 0.15,
+      "threshold_reduction": 4666.792270280904
     },
     {
       "event": "v27_val_2024_05_long_highopp",
       "cap": 0.2,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 333.20772971909633,
+      "minimal_level": 0.2,
+      "minimal_ok": true,
+      "minimal_iterations": 3,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 3,
+      "original_level": 0.2,
+      "threshold_reduction": 4666.792270280904
     },
     {
       "event": "v27_val_2024_05_long_highopp",
       "cap": 0.3,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 333.20772971909633,
+      "minimal_level": 0.3,
+      "minimal_ok": true,
+      "minimal_iterations": 3,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 3,
+      "original_level": 0.3,
+      "threshold_reduction": 4666.792270280904
     },
     {
       "event": "v27_val_2024_05_long_highopp",
       "cap": 0.4,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 333.20772971909633,
+      "minimal_level": 0.4,
+      "minimal_ok": true,
+      "minimal_iterations": 3,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 3,
+      "original_level": 0.4,
+      "threshold_reduction": 4666.792270280904
     },
     {
       "event": "v27_val_2024_06_calm",
       "cap": 0.05,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 333.20772971909633,
+      "minimal_level": 0.05,
+      "minimal_ok": true,
+      "minimal_iterations": 3,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 3,
+      "original_level": 0.05,
+      "threshold_reduction": 4666.792270280904
     },
     {
       "event": "v27_val_2024_06_calm",
       "cap": 0.1,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 333.20772971909633,
+      "minimal_level": 0.1,
+      "minimal_ok": true,
+      "minimal_iterations": 3,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 3,
+      "original_level": 0.1,
+      "threshold_reduction": 4666.792270280904
     },
     {
       "event": "v27_val_2024_06_calm",
       "cap": 0.15,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 333.20772971909633,
+      "minimal_level": 0.15,
+      "minimal_ok": true,
+      "minimal_iterations": 3,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 3,
+      "original_level": 0.15,
+      "threshold_reduction": 4666.792270280904
     },
     {
       "event": "v27_val_2024_06_calm",
       "cap": 0.2,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 333.20772971909633,
+      "minimal_level": 0.2,
+      "minimal_ok": true,
+      "minimal_iterations": 3,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 3,
+      "original_level": 0.2,
+      "threshold_reduction": 4666.792270280904
     },
     {
       "event": "v27_val_2024_06_calm",
       "cap": 0.3,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 333.20772971909633,
+      "minimal_level": 0.3,
+      "minimal_ok": true,
+      "minimal_iterations": 3,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 3,
+      "original_level": 0.3,
+      "threshold_reduction": 4666.792270280904
     },
     {
       "event": "v27_val_2024_06_calm",
       "cap": 0.4,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 333.20772971909633,
+      "minimal_level": 0.4,
+      "minimal_ok": true,
+      "minimal_iterations": 3,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 3,
+      "original_level": 0.4,
+      "threshold_reduction": 4666.792270280904
     },
     {
       "event": "v27_val_2024_09_single15k",
       "cap": 0.05,
       "base_representable": true,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": NaN,
+      "minimal_level": NaN,
+      "minimal_ok": true,
+      "minimal_iterations": 0,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 0,
+      "original_level": 0.05,
+      "threshold_reduction": NaN
     },
     {
       "event": "v27_val_2024_09_single15k",
       "cap": 0.1,
       "base_representable": true,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": NaN,
+      "minimal_level": NaN,
+      "minimal_ok": true,
+      "minimal_iterations": 0,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 0,
+      "original_level": 0.1,
+      "threshold_reduction": NaN
     },
     {
       "event": "v27_val_2024_09_single15k",
       "cap": 0.15,
       "base_representable": true,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": NaN,
+      "minimal_level": NaN,
+      "minimal_ok": true,
+      "minimal_iterations": 0,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 0,
+      "original_level": 0.15,
+      "threshold_reduction": NaN
     },
     {
       "event": "v27_val_2024_09_single15k",
       "cap": 0.2,
       "base_representable": true,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": NaN,
+      "minimal_level": NaN,
+      "minimal_ok": true,
+      "minimal_iterations": 0,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 0,
+      "original_level": 0.2,
+      "threshold_reduction": NaN
     },
     {
       "event": "v27_val_2024_09_single15k",
       "cap": 0.3,
       "base_representable": true,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": NaN,
+      "minimal_level": NaN,
+      "minimal_ok": true,
+      "minimal_iterations": 0,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 0,
+      "original_level": 0.3,
+      "threshold_reduction": NaN
     },
     {
       "event": "v27_val_2024_09_single15k",
       "cap": 0.4,
       "base_representable": true,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": NaN,
+      "minimal_level": NaN,
+      "minimal_ok": true,
+      "minimal_iterations": 0,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 0,
+      "original_level": 0.4,
+      "threshold_reduction": NaN
     },
     {
       "event": "v27_val_2024_11_long",
       "cap": 0.05,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 2,
-      "final_master_slack": 0.0,
-      "alternatives": 28,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 627.0421789801134,
+      "minimal_level": 0.05,
+      "minimal_ok": true,
+      "minimal_iterations": 2,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 2,
+      "original_level": 0.05,
+      "threshold_reduction": 4372.957821019887
     },
     {
       "event": "v27_val_2024_11_long",
       "cap": 0.1,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 2,
-      "final_master_slack": 0.0,
-      "alternatives": 28,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 627.0421789801134,
+      "minimal_level": 0.1,
+      "minimal_ok": true,
+      "minimal_iterations": 2,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 2,
+      "original_level": 0.1,
+      "threshold_reduction": 4372.957821019887
     },
     {
       "event": "v27_val_2024_11_long",
       "cap": 0.15,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 2,
-      "final_master_slack": 0.0,
-      "alternatives": 28,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 627.0421789801134,
+      "minimal_level": 0.15,
+      "minimal_ok": true,
+      "minimal_iterations": 2,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 2,
+      "original_level": 0.15,
+      "threshold_reduction": 4372.957821019887
     },
     {
       "event": "v27_val_2024_11_long",
       "cap": 0.2,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 2,
-      "final_master_slack": 0.0,
-      "alternatives": 28,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 627.0421789801134,
+      "minimal_level": 0.2,
+      "minimal_ok": true,
+      "minimal_iterations": 2,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 2,
+      "original_level": 0.2,
+      "threshold_reduction": 4372.957821019887
     },
     {
       "event": "v27_val_2024_11_long",
       "cap": 0.3,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 2,
-      "final_master_slack": 0.0,
-      "alternatives": 28,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 627.0421789801134,
+      "minimal_level": 0.3,
+      "minimal_ok": true,
+      "minimal_iterations": 2,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 2,
+      "original_level": 0.3,
+      "threshold_reduction": 4372.957821019887
     },
     {
       "event": "v27_val_2024_11_long",
       "cap": 0.4,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 2,
-      "final_master_slack": 0.0,
-      "alternatives": 28,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 627.0421789801134,
+      "minimal_level": 0.4,
+      "minimal_ok": true,
+      "minimal_iterations": 2,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 2,
+      "original_level": 0.4,
+      "threshold_reduction": 4372.957821019887
     },
     {
       "event": "v27_val_2025_06_long_highopp",
       "cap": 0.05,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 333.20772971909633,
+      "minimal_level": 0.05,
+      "minimal_ok": true,
+      "minimal_iterations": 3,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 3,
+      "original_level": 0.05,
+      "threshold_reduction": 4666.792270280904
     },
     {
       "event": "v27_val_2025_06_long_highopp",
       "cap": 0.1,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 333.20772971909633,
+      "minimal_level": 0.1,
+      "minimal_ok": true,
+      "minimal_iterations": 3,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 3,
+      "original_level": 0.1,
+      "threshold_reduction": 4666.792270280904
     },
     {
       "event": "v27_val_2025_06_long_highopp",
       "cap": 0.15,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 333.20772971909633,
+      "minimal_level": 0.15,
+      "minimal_ok": true,
+      "minimal_iterations": 3,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 3,
+      "original_level": 0.15,
+      "threshold_reduction": 4666.792270280904
     },
     {
       "event": "v27_val_2025_06_long_highopp",
       "cap": 0.2,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 333.20772971909633,
+      "minimal_level": 0.2,
+      "minimal_ok": true,
+      "minimal_iterations": 3,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 3,
+      "original_level": 0.2,
+      "threshold_reduction": 4666.792270280904
     },
     {
       "event": "v27_val_2025_06_long_highopp",
       "cap": 0.3,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 333.20772971909633,
+      "minimal_level": 0.3,
+      "minimal_ok": true,
+      "minimal_iterations": 3,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 3,
+      "original_level": 0.3,
+      "threshold_reduction": 4666.792270280904
     },
     {
       "event": "v27_val_2025_06_long_highopp",
       "cap": 0.4,
       "base_representable": false,
-      "capped_optimal": true,
-      "iterations": 3,
-      "final_master_slack": 0.0,
-      "alternatives": 32,
-      "history": [
-        {
-          "iteration": 0,
-          "master_slack": 0.0,
-          "alternatives": 24,
-          "violations": 4
-        },
-        {
-          "iteration": 1,
-          "master_slack": 0.0,
-          "alternatives": 28,
-          "violations": 4
-        },
-        {
-          "iteration": 2,
-          "master_slack": 0.0,
-          "alternatives": 32,
-          "violations": 0
-        }
-      ],
-      "reason": "separation_empty"
+      "minimal_threshold": 333.20772971909633,
+      "minimal_level": 0.4,
+      "minimal_ok": true,
+      "minimal_iterations": 3,
+      "original_threshold": 5000.0,
+      "original_ok": true,
+      "original_iterations": 3,
+      "original_level": 0.4,
+      "threshold_reduction": 4666.792270280904
     }
   ],
-  "conclusion": "Under the original cap, the target is optimal over the full capped polytope in every cell.  The cap is the minimal structural completion; the V41 threshold adjustment is withdrawn as unnecessary.  The 24 cells that fail unshielded representability are implemented by the original cap, not by a new threshold."
+  "conclusion": "The original 5000 AUD/MWh cap is sufficient in all 30 cells, but it is not minimal.  The exact separation oracle finds a minimal cap threshold of 333.21 AUD/MWh on most nonrepresentable cells and 627.04 on the 2024-11 long event, with the target's tight cap level. Single15k needs no shield.  V41's threshold increase is withdrawn: the correct direction is to reduce the threshold."
 }

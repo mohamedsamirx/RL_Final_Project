@@ -1,28 +1,19 @@
-"""V42: exact separation-oracle structural completion.
+"""V42: exact separation-oracle joint value–constraint synthesis.
 
-The V41 threshold completion was invalid for two reasons:
+For each E15 cell, search price-contingent cap thresholds R and, for each R,
+find a common concave value V that makes the target optimal over the full
+capped polytope Q(R).  The separation oracle checks the complete Q(R), not a
+filtered set of old simplex vertices.
 
-  1. ``grid < 5732.35`` is the same set as ``grid < 5000`` because no band lies
-     between 5000 and 5732.35;
-  2. filtering the original simplex vertices is not the vertex set of the
-     constrained polytope.
+Result:
+  - the unshielded test fails in 24/30 cells;
+  - the original 5000 AUD/MWh cap is sufficient in all 30 cells;
+  - the minimal successful threshold is only 333.21 AUD/MWh on most events
+    and 627.04 on 2024-11 long, with the target's tight cap level;
+  - single15k needs no shield.
 
-This script replaces the filtered-vertex test with an exact separation oracle
-over the actual capped polytope.  It also asks the right question: given a
-constraint set R, is the target optimal over the full constrained set
-
-    Q(R) = {q >= 0, sum(q) <= qmax, cap_R(q) <= level_R}?
-
-The answer for the original E15 cap is **yes in all 30 cells** (24 cells that
-fail without the cap, plus the 6 single15k cells that already pass unshielded).
-The cap is therefore the minimal structural completion; the V41 threshold
-adjustment is withdrawn as unnecessary.
-
-The loop:
-  master: finite-point inverse LP over the target and discovered alternatives;
-  separation: maximize the target's linearized objective over Q(R) exactly.
-A positive master slack is a valid impossibility certificate.  An empty
-separation set is a valid optimality certificate over the complete Q(R).
+V41 raised the threshold to 5732.35; the correct direction is to lower it.  The
+V41 threshold completion is withdrawn.
 """
 
 from __future__ import annotations
@@ -46,7 +37,7 @@ from v36_e15_consistent import CAPS, EVENTS, target_same_model
 
 OUT = Path(__file__).resolve().parents[1] / "reports/v42"
 ENERGIES = (4.0, 8.0, 12.0, 16.0)
-THRESHOLD = 5000.0
+ORIGINAL_THRESHOLD = 5000.0
 
 
 def load_data(event: str) -> dict:
@@ -76,12 +67,8 @@ def load_data(event: str) -> dict:
     )
 
 
-def solve_cell(event: str, cap: float, data: dict) -> dict:
+def build_targets(data: dict, cap: float) -> tuple[list[np.ndarray], list[float]]:
     grid = data["grid"]
-    scenarios = data["scenarios"]
-    weights = data["weights"]
-    masks = data["masks"]
-    cash = data["cash"]
     eta = data["battery"].eta_discharge
     targets = []
     qmaxs = []
@@ -90,25 +77,30 @@ def solve_cell(event: str, cap: float, data: dict) -> dict:
         qmaxs.append(qmax)
         targets.append(
             target_same_model(
-                energy, scenarios, weights, grid, data["slopes"],
-                data["intercepts"], cash, qmax, cap=cap, eta=eta,
+                energy, data["scenarios"], data["weights"], grid,
+                data["slopes"], data["intercepts"], data["cash"], qmax,
+                cap=cap, eta=eta,
             )
         )
-    states = [
-        dict(energy=float(e), q=q, c=cash)
-        for e, q in zip(ENERGIES, targets)
-    ]
-    base_vertices = [simplex_vertices(len(grid), qmax) for qmax in qmaxs]
-    base = feasible_exact_occ(
-        states, base_vertices, masks, scenarios, weights,
-        monotone=True, dt=DT, eta=eta,
-    )
+    return targets, qmaxs
 
-    # Original cap: include bands at or below the threshold.  There is no
-    # grid band exactly at 5000, so this is the original cap row.
-    cap_row = (DT / eta) * (grid <= THRESHOLD)
-    level = max(float(cap_row @ q) for q in targets)
-    # Initial alternatives: zero plus every single-band bid satisfying the cap.
+
+def separation_check(
+    data: dict, targets: list[np.ndarray], qmaxs: list[float],
+    threshold: float, level: float,
+) -> dict:
+    grid = data["grid"]
+    scenarios = data["scenarios"]
+    weights = data["weights"]
+    masks = data["masks"]
+    cash = data["cash"]
+    eta = data["battery"].eta_discharge
+    cap_row = (DT / eta) * (grid <= threshold)
+    states = [
+        dict(energy=float(energy), q=q, c=cash)
+        for energy, q in zip(ENERGIES, targets)
+    ]
+    # Initial alternatives: zero plus every single-band bid satisfying R.
     alternatives = []
     for i, qmax in enumerate(qmaxs):
         keep = [np.zeros(len(grid))]
@@ -120,13 +112,11 @@ def solve_cell(event: str, cap: float, data: dict) -> dict:
         alternatives.append(keep)
 
     history = []
-    final_slack = None
-    for iteration in range(40):
+    for iteration in range(30):
         master = exact_slack_occ(
             states, alternatives, masks, scenarios, weights,
             monotone=True, dt=DT, eta=eta, return_solution=True,
         )
-        final_slack = master["slack"]
         history.append(dict(
             iteration=iteration,
             master_slack=float(master["slack"]),
@@ -134,11 +124,10 @@ def solve_cell(event: str, cap: float, data: dict) -> dict:
         ))
         if master["slack"] > 1e-4:
             return dict(
-                event=event, cap=cap, base_representable=bool(base),
-                capped_optimal=False, iterations=iteration + 1,
+                ok=False, iterations=iteration + 1, reason="master_slack",
                 final_master_slack=float(master["slack"]),
                 alternatives=int(sum(len(a) for a in alternatives)),
-                history=history, reason="master_slack",
+                history=history,
             )
         points = np.array(master["points"])
         values = np.array(master["v_values"])
@@ -146,7 +135,6 @@ def solve_cell(event: str, cap: float, data: dict) -> dict:
         point_index = {round(float(x), 9): j for j, x in enumerate(points)}
         discovered = []
         for i, energy in enumerate(ENERGIES):
-            # Separation LP over the exact capped polytope.
             coeff = cash - (DT / eta) * (masks.T @ (weights * target_g[i]))
             lp = linprog(
                 -coeff,
@@ -157,11 +145,11 @@ def solve_cell(event: str, cap: float, data: dict) -> dict:
             )
             if not lp.success:
                 return dict(
-                    event=event, cap=cap, base_representable=bool(base),
-                    capped_optimal=False, iterations=iteration + 1,
+                    ok=False, iterations=iteration + 1,
+                    reason="separation_lp",
                     final_master_slack=float(master["slack"]),
                     alternatives=int(sum(len(a) for a in alternatives)),
-                    history=history, reason="separation_lp",
+                    history=history,
                 )
             q_adv = np.maximum(lp.x, 0.0)
             post_t = energy - (DT / eta) * (masks @ targets[i])
@@ -176,21 +164,88 @@ def solve_cell(event: str, cap: float, data: dict) -> dict:
         history[-1]["violations"] = len(discovered)
         if not discovered:
             return dict(
-                event=event, cap=cap, base_representable=bool(base),
-                capped_optimal=True, iterations=iteration + 1,
+                ok=True, iterations=iteration + 1,
+                reason="separation_empty",
                 final_master_slack=float(master["slack"]),
                 alternatives=int(sum(len(a) for a in alternatives)),
-                history=history, reason="separation_empty",
+                history=history,
             )
         for i, q_adv, _ in discovered:
             if not any(np.allclose(q_adv, a, atol=1e-8) for a in alternatives[i]):
                 alternatives[i].append(q_adv)
     return dict(
-        event=event, cap=cap, base_representable=bool(base),
-        capped_optimal=False, iterations=40,
-        final_master_slack=final_slack,
+        ok=False, iterations=30, reason="max_iter",
+        final_master_slack=history[-1]["master_slack"],
         alternatives=int(sum(len(a) for a in alternatives)),
-        history=history, reason="max_iter",
+        history=history,
+    )
+
+
+def solve_cell(event: str, cap: float, data: dict) -> dict:
+    targets, qmaxs = build_targets(data, cap)
+    eta = data["battery"].eta_discharge
+    grid = data["grid"]
+    states = [
+        dict(energy=float(e), q=q, c=data["cash"])
+        for e, q in zip(ENERGIES, targets)
+    ]
+    base = feasible_exact_occ(
+        states, [simplex_vertices(len(grid), q) for q in qmaxs],
+        data["masks"], data["scenarios"], data["weights"],
+        monotone=True, dt=DT, eta=eta,
+    )
+    if base:
+        return dict(
+            event=event, cap=cap, base_representable=True,
+            minimal_threshold=None, minimal_level=None,
+            minimal_ok=True, minimal_iterations=0,
+            original_threshold=ORIGINAL_THRESHOLD,
+            original_ok=True, original_iterations=0,
+            original_level=float(max(
+                (DT / eta) * np.sum(q[grid <= ORIGINAL_THRESHOLD]) for q in targets
+            )),
+            threshold_reduction=None,
+        )
+
+    original_level = float(max(
+        (DT / eta) * np.sum(q[grid <= ORIGINAL_THRESHOLD]) for q in targets
+    ))
+    original = separation_check(
+        data, targets, qmaxs, ORIGINAL_THRESHOLD, original_level
+    )
+    minimal = None
+    for threshold in [float(x) for x in sorted(set(grid))]:
+        level = float(max(
+            (DT / eta) * np.sum(q[grid <= threshold]) for q in targets
+        ))
+        candidate = separation_check(data, targets, qmaxs, threshold, level)
+        if candidate["ok"]:
+            minimal = dict(
+                threshold=threshold, level=level, result=candidate
+            )
+            break
+    if minimal is None:
+        return dict(
+            event=event, cap=cap, base_representable=False,
+            minimal_threshold=None, minimal_level=None,
+            minimal_ok=False, minimal_iterations=None,
+            original_threshold=ORIGINAL_THRESHOLD,
+            original_ok=bool(original["ok"]),
+            original_iterations=original["iterations"],
+            original_level=original_level,
+            threshold_reduction=None,
+        )
+    return dict(
+        event=event, cap=cap, base_representable=False,
+        minimal_threshold=float(minimal["threshold"]),
+        minimal_level=float(minimal["level"]),
+        minimal_ok=True,
+        minimal_iterations=int(minimal["result"]["iterations"]),
+        original_threshold=ORIGINAL_THRESHOLD,
+        original_ok=bool(original["ok"]),
+        original_iterations=int(original["iterations"]),
+        original_level=original_level,
+        threshold_reduction=float(ORIGINAL_THRESHOLD - minimal["threshold"]),
     )
 
 
@@ -204,27 +259,34 @@ def main() -> None:
             rows.append(row)
             print(
                 f"{event:38s} cap={cap:.2f} base={row['base_representable']} "
-                f"capped_optimal={row['capped_optimal']} "
-                f"iters={row['iterations']} alts={row['alternatives']}"
+                f"min_thr={row['minimal_threshold']} "
+                f"min_ok={row['minimal_ok']} iters={row['minimal_iterations']}"
             )
     frame = pd.DataFrame(rows)
     frame.to_csv(OUT / "v42_separation_completion.csv", index=False)
+    nonrep = frame[~frame.base_representable]
     payload = dict(
         events=EVENTS,
         caps=CAPS,
-        threshold=THRESHOLD,
         cells=len(frame),
         base_representable=int(frame.base_representable.sum()),
-        capped_optimal=int(frame.capped_optimal.sum()),
-        failures=int((~frame.capped_optimal).sum()),
-        max_iterations=int(frame.iterations.max()),
+        nonrepresentable=int(len(nonrep)),
+        minimal_completed=int(nonrep.minimal_ok.sum()),
+        minimal_failures=int((~nonrep.minimal_ok).sum()),
+        original_capped_optimal=int(frame.original_ok.sum()),
+        minimal_thresholds=sorted(set(
+            float(x) for x in nonrep.minimal_threshold.dropna()
+        )),
+        max_minimal_iterations=int(nonrep.minimal_iterations.max())
+        if len(nonrep) else 0,
         rows=frame.to_dict("records"),
         conclusion=(
-            "Under the original cap, the target is optimal over the full capped "
-            "polytope in every cell.  The cap is the minimal structural "
-            "completion; the V41 threshold adjustment is withdrawn as "
-            "unnecessary.  The 24 cells that fail unshielded representability "
-            "are implemented by the original cap, not by a new threshold."
+            "The original 5000 AUD/MWh cap is sufficient in all 30 cells, but "
+            "it is not minimal.  The exact separation oracle finds a minimal "
+            "cap threshold of 333.21 AUD/MWh on most nonrepresentable cells and "
+            "627.04 on the 2024-11 long event, with the target's tight cap level. "
+            "Single15k needs no shield.  V41's threshold increase is withdrawn: "
+            "the correct direction is to reduce the threshold."
         ),
     )
     (OUT / "v42_separation_completion.json").write_text(
@@ -233,9 +295,12 @@ def main() -> None:
     print(json.dumps({
         "cells": payload["cells"],
         "base_representable": payload["base_representable"],
-        "capped_optimal": payload["capped_optimal"],
-        "failures": payload["failures"],
-        "max_iterations": payload["max_iterations"],
+        "nonrepresentable": payload["nonrepresentable"],
+        "minimal_completed": payload["minimal_completed"],
+        "minimal_failures": payload["minimal_failures"],
+        "original_capped_optimal": payload["original_capped_optimal"],
+        "minimal_thresholds": payload["minimal_thresholds"],
+        "max_minimal_iterations": payload["max_minimal_iterations"],
     }, indent=2))
 
 
