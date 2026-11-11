@@ -621,7 +621,7 @@ The smooth-\(V_0\) test therefore supports Lemma 3 rather than refuting it.
 
 ### 9.3 Still open
 
-- A proof of Lemma 3 (post-energy monotonicity) for general \(B\). The general prefix-ladder theorem is conditional on it; the all-binding case is unconditional. The lemma is verified in 10,622 piecewise-linear + 176 smooth-\(V_0\) cells; the B=2 active-set case analysis is complete except for the switch boundary. General lower-triangular \(H\) is separate (17/300 monotonicity violations).
+- A proof of Lemma 3 (post-energy monotonicity) for general \(B\). The B=2 case is proven for strictly concave \(V_0\); the all-binding case is unconditional; the general prefix-ladder theorem remains conditional on the general-\(B\) lemma. Evidence: 10,622 piecewise-linear + 176 smooth-\(V_0\) cells, 0 violations. General lower-triangular \(H\) is separate (17/300 monotonicity violations).
 - A CVaR gap outside the tested candidate sets; E9 finds 0/111 (including 0/80 discharge-only).
 - E5 is done: the binding cap is a **real, economically valuable policy** — best cap 0.05 MWh earns 80,933 AUD/event vs 51,050 for the fixed ladder and 96,032 for the scalar. The old “dominated” result was the non-binding-cap artifact. The representability gap is small (1–4 AUD); the economic value is the policy effect, not the gap.
 - The binding adaptive cap is **structurally exposed** in the real 20-band LP (30/30 cells, E15), while the fixed ladder is representable (0/5). The structural and economic results are separate: a non-representable policy can be a good policy.
