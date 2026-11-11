@@ -9,6 +9,8 @@ create a spurious gap.  Here the target generation and the inverse test use the
   - same seven quantile scenarios and equal weights;
   - same hand piecewise-linear concave V0;
   - same risk-neutral objective;
+  - same production cash coefficient c_b = dt * E[1{pi >= band} (pi - wear)]
+    in target generation and in the inverse test;
   - same absolute-cap or fixed-ladder shield.
 
 The inverse test is the exact KKT/normal-cone condition.  Infeasibility is a
@@ -28,7 +30,7 @@ from scipy.optimize import linprog
 from solar_bidding.model import DT, Battery
 from solar_bidding.scenario_lp import extract_trailing_scenarios
 from v25_common import hand_cuts, load_event
-from v35_common import exact_slack, feasible_exact_occ, simplex_vertices
+from v35_common import exact_slack_occ, feasible_exact_occ, simplex_vertices
 
 OUT = Path(__file__).resolve().parents[1] / "reports/v36"
 EVENTS = [
@@ -49,6 +51,7 @@ def target_same_model(
     grid: np.ndarray,
     slopes: np.ndarray,
     intercepts: np.ndarray,
+    cash: np.ndarray,
     qmax: float,
     *,
     cap: float | None = None,
@@ -56,11 +59,13 @@ def target_same_model(
     eta: float = 0.95,
 ) -> np.ndarray:
     masks = (scenarios[:, None] >= grid[None, :]).astype(float)
-    c = (weights[:, None] * masks * scenarios[:, None]).sum(axis=0)
     n, s_count = len(grid), len(scenarios)
     n_vars = n + s_count
     c_obj = np.zeros(n_vars)
-    c_obj[:n] = c
+    # cash is the production per-MW expected cash coefficient:
+    # dt * E[1{pi >= band} (pi - wear)].  Target generation and the
+    # inverse test must use the same coefficient.
+    c_obj[:n] = cash
     c_obj[n:] = weights
     rows: list[np.ndarray] = []
     rhs: list[float] = []
@@ -132,7 +137,10 @@ def main() -> None:
         )
         weights = np.ones(len(scenarios)) / len(scenarios)
         masks = (scenarios[:, None] >= grid[None, :]).astype(float)
-        c = (weights[:, None] * masks * scenarios[:, None]).sum(axis=0)
+        # Production cash coefficient: dt * E[1{pi >= band} (pi - wear)].
+        c = DT * (
+            weights[:, None] * masks * (scenarios[:, None] - battery.degradation_aud_mwh)
+        ).sum(axis=0)
         energies = [4.0, 8.0, 12.0, 16.0]
         controllers = [(f"cap_{c:.2f}", c, None) for c in CAPS]
         controllers.append(("fixed_4_4_4_0", None, FIXED_LADDER))
@@ -148,7 +156,7 @@ def main() -> None:
                 targets.append(
                     target_same_model(
                         energy, scenarios, weights, grid, slopes, intercepts,
-                        qmax_i, cap=cap, ladder=ladder,
+                        c, qmax_i, cap=cap, ladder=ladder,
                         eta=battery.eta_discharge,
                     )
                 )
@@ -172,8 +180,9 @@ def main() -> None:
             )
             slack = None
             if not feasible:
-                slack = exact_slack(
-                    states, vertices, masks, scenarios, weights, monotone=True
+                slack = exact_slack_occ(
+                    states, vertices, masks, scenarios, weights, monotone=True,
+                    dt=DT, eta=battery.eta_discharge,
                 )["slack"]
             rows.append(
                 dict(event=event, controller=name, representable=bool(feasible),
@@ -194,8 +203,10 @@ def main() -> None:
         summary=summary.to_dict("records"),
         note=(
             "Same-model target generation and exact KKT inverse test; "
-            "discharge-only, risk-neutral, seven quantile scenarios, hand V0. "
-            "This removes the V35 model mismatch."
+            "discharge-only, risk-neutral, seven quantile scenarios, hand V0; "
+            "production cash c_b = dt * E[1{pi >= band} (pi - wear)] used in "
+            "both target generation and the inverse test. This removes the V35 "
+            "model mismatch and the V36.1 target/inverse objective inconsistency."
         ),
     )
     (OUT / "v36_e15_consistent.json").write_text(json.dumps(payload, indent=2) + "\n")

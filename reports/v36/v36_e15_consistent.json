@@ -18,38 +18,38 @@
     {
       "controller": "cap_0.05",
       "cells": 5,
-      "non_representable": 5,
-      "median_slack": 86.57423665714367
+      "non_representable": 4,
+      "median_slack": 1.841302272426915
     },
     {
       "controller": "cap_0.10",
       "cells": 5,
-      "non_representable": 5,
-      "median_slack": 152.6095557142855
+      "non_representable": 4,
+      "median_slack": 3.449108987880087
     },
     {
       "controller": "cap_0.15",
       "cells": 5,
-      "non_representable": 5,
-      "median_slack": 173.3615558971425
+      "non_representable": 4,
+      "median_slack": 4.510657789692232
     },
     {
       "controller": "cap_0.20",
       "cells": 5,
-      "non_representable": 5,
-      "median_slack": 173.75290210285823
+      "non_representable": 4,
+      "median_slack": 5.001127979113416
     },
     {
       "controller": "cap_0.30",
       "cells": 5,
-      "non_representable": 5,
-      "median_slack": 116.88527209714314
+      "non_representable": 4,
+      "median_slack": 4.215058058821737
     },
     {
       "controller": "cap_0.40",
       "cells": 5,
-      "non_representable": 5,
-      "median_slack": 35.007055348571804
+      "non_representable": 4,
+      "median_slack": 1.378815854814874
     },
     {
       "controller": "fixed_4_4_4_0",
@@ -58,5 +58,5 @@
       "median_slack": NaN
     }
   ],
-  "note": "Same-model target generation and exact KKT inverse test; discharge-only, risk-neutral, seven quantile scenarios, hand V0. This removes the V35 model mismatch."
+  "note": "Same-model target generation and exact KKT inverse test; discharge-only, risk-neutral, seven quantile scenarios, hand V0; production cash c_b = dt * E[1{pi >= band} (pi - wear)] used in both target generation and the inverse test. This removes the V35 model mismatch and the V36.1 target/inverse objective inconsistency."
 }

@@ -58,5 +58,5 @@
       "median_regret": NaN
     }
   ],
-  "note": "Sharper real-event/cap grid for the 20-band value-based curve. A non-representable cell is a genuine exposure; zero is the expected result for a smooth value-based LP."
+  "note": "Historical V35 model-mismatch artifact: targets were generated in the full LP but tested in a reduced discharge-only model. The 30/30 count is superseded by reports/v36/v36_e15_consistent.json (24/30 production-consistent, fixed ladder 0/5)."
 }

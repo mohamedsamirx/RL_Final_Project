@@ -1,0 +1,141 @@
+{
+  "trials": [
+    819,
+    832,
+    1067
+  ],
+  "cells": 300,
+  "robust_exact_infeasible": 0,
+  "note": "The three raw general-H candidates have Phase-I slack at the HiGHS feasibility floor.  No perturbation at relative 1e-8 to 1e-3 produces a robust (slack > 1e-4) counterexample.  General-H is 0/300 robust; the prefix-ladder scans remain 0/10,622.",
+  "results": {
+    "819": {
+      "slack_monotone": 1.2127369716641618e-07,
+      "slack_unrestricted": 1.2127369716641618e-07,
+      "thresholds": {
+        "1e-08": false,
+        "1e-07": false,
+        "1e-06": true,
+        "1e-05": true,
+        "0.0001": true
+      },
+      "perturbation": {
+        "1e-08": {
+          "robust_infeasible": 0,
+          "draws": 30,
+          "median_slack": 2.945914610672722e-08,
+          "max_slack": 1.2983843677411582e-07
+        },
+        "1e-06": {
+          "robust_infeasible": 0,
+          "draws": 30,
+          "median_slack": 3.845811947352251e-08,
+          "max_slack": 1.3469510510057832e-07
+        },
+        "1e-05": {
+          "robust_infeasible": 0,
+          "draws": 30,
+          "median_slack": 4.5209975028544125e-08,
+          "max_slack": 1.3588273634778092e-07
+        },
+        "0.0001": {
+          "robust_infeasible": 0,
+          "draws": 30,
+          "median_slack": 1.588041151448568e-08,
+          "max_slack": 1.346162740299072e-07
+        },
+        "0.001": {
+          "robust_infeasible": 0,
+          "draws": 30,
+          "median_slack": 3.15597205083563e-08,
+          "max_slack": 1.3176312248842554e-07
+        }
+      }
+    },
+    "832": {
+      "slack_monotone": 3.193257786352473e-08,
+      "slack_unrestricted": 3.193257776969504e-08,
+      "thresholds": {
+        "1e-08": false,
+        "1e-07": true,
+        "1e-06": true,
+        "1e-05": true,
+        "0.0001": true
+      },
+      "perturbation": {
+        "1e-08": {
+          "robust_infeasible": 0,
+          "draws": 30,
+          "median_slack": 0.0,
+          "max_slack": 5.313738529704833e-08
+        },
+        "1e-06": {
+          "robust_infeasible": 0,
+          "draws": 30,
+          "median_slack": 0.0,
+          "max_slack": 4.426423557093463e-08
+        },
+        "1e-05": {
+          "robust_infeasible": 0,
+          "draws": 30,
+          "median_slack": 0.0,
+          "max_slack": 4.054691732410327e-08
+        },
+        "0.0001": {
+          "robust_infeasible": 0,
+          "draws": 30,
+          "median_slack": 0.0,
+          "max_slack": 4.175375335391383e-08
+        },
+        "0.001": {
+          "robust_infeasible": 0,
+          "draws": 30,
+          "median_slack": 0.0,
+          "max_slack": 4.936991057495493e-08
+        }
+      }
+    },
+    "1067": {
+      "slack_monotone": 5.478965702452671e-08,
+      "slack_unrestricted": 5.4789653456668994e-08,
+      "thresholds": {
+        "1e-08": false,
+        "1e-07": true,
+        "1e-06": true,
+        "1e-05": true,
+        "0.0001": true
+      },
+      "perturbation": {
+        "1e-08": {
+          "robust_infeasible": 0,
+          "draws": 30,
+          "median_slack": 4.175395615360067e-08,
+          "max_slack": 8.567130262631908e-08
+        },
+        "1e-06": {
+          "robust_infeasible": 0,
+          "draws": 30,
+          "median_slack": 1.8402084415665704e-08,
+          "max_slack": 8.43990488300633e-08
+        },
+        "1e-05": {
+          "robust_infeasible": 0,
+          "draws": 30,
+          "median_slack": 3.9336155417992716e-08,
+          "max_slack": 8.367330416241132e-08
+        },
+        "0.0001": {
+          "robust_infeasible": 0,
+          "draws": 30,
+          "median_slack": 1.4536152339952805e-08,
+          "max_slack": 8.86811389690682e-08
+        },
+        "0.001": {
+          "robust_infeasible": 0,
+          "draws": 30,
+          "median_slack": 2.3597750813911772e-08,
+          "max_slack": 9.117048535395368e-08
+        }
+      }
+    }
+  }
+}
