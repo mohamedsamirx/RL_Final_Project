@@ -96,6 +96,9 @@ shield caps only bands up to 333.21 or 627.04, with the target's tight cap level
   full capped polytope for the returned \(V\). This is an exact optimality
   certificate at convergence, not a filtered-vertex diagnostic.
 - No full 20-band charging/CVaR completion is claimed.
+- The CVaR mixed-weight extension remains open. An exact MILP with binary
+  worst-scenario selection was attempted; the min-scenario auxiliary did not
+  validate against the true CVaR objectives, so its numbers are not used.
 
 ## 6. Files
 
