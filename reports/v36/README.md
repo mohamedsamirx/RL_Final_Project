@@ -1,25 +1,21 @@
-# V36: correctness pass on the inverse test, the fixed-ladder theorem, and E15
+# V36–V37: correctness pass, production-consistent cap gap, and a minimal certificate
 
-**Status:** V36 correction report. The three audit blockers are resolved:
+**Status:** correction and theory report. The V36.1 audit issues are resolved, and
+the 20-band cap result is now stated in the production cash units. Two audit
+claims are narrower than V36.1 suggested:
 
-1. the vertex enumeration nonnegativity sign is fixed;
-2. the inverse test now uses one supergradient **per state–scenario
-   occurrence**, so nonsmooth value-function kinks are handled correctly;
-3. the 20-band experiment now uses consistent MW variables and truly binding
-   caps.
+1. The general lower-triangular \(H\) “counterexamples” are **numerical boundary
+   cases**, not robust certificates. The robust occurrence-exact count is
+   **0/300**; the three raw “failures” have Phase-I slack \(3\times10^{-8}\) to
+   \(1.2\times10^{-7}\), at the HiGHS feasibility floor.
+2. The production-consistent 20-band cap exposure is **24/30**, not 30/30. The
+   single15k event is representable even though the cap binds; the other four
+   events give 4/5 non-representable cells at every tested cap.
 
-The headline results after the repair:
-
-- **Prefix-ladder exact scans: 0/10,622** failures (E2 0/311, E8 0/4,603,
-  E11 0/5,420, E3 prefix 0/288). The 29 E8 “failures” were **false positives**
-  of the deduplicated test.
-- **General lower-triangular \(H\): 3/300** exact failures. The prefix proof
-  does not cover this family.
-- **Real 20-band binding caps: 30/30 non-representable**, median normal-cone
-  slack 35–177; **fixed 4/4/4/0: 0/5**.
-- The general prefix-ladder absorption theorem remains **unproven** (the kink
-  step has a cross-coordinate gap), but the exact numerical evidence is now
-  clean. The all-binding theorem stands.
+The main new result is a **minimal 2-state, 3-band, 3-scenario certificate** with
+production units and coefficients, an explicit analytic contradiction, exact
+Phase-I slack **4.87 AUD**, and max-regret LP value **4.91 AUD**. The original
+V33 certificate remains the sharper quantitative separation at **166.67 AUD**.
 
 ## 1. Vertex enumeration bug (fixed)
 
@@ -28,7 +24,7 @@ ladder polytope to zero. The corrected constraint is \(-q_i\le0\). The
 prefix/general vertex functions now also include the total-capacity row. Tests
 confirm the simple ladder returns the correct nonzero vertices.
 
-## 2. Exact inverse test, with nonsmooth supergradients
+## 2. Exact inverse test with nonsmooth supergradients
 
 The V35 vertex-value test is only necessary. The exact test is the
 KKT/normal-cone condition: for each state \(i\),
@@ -71,9 +67,18 @@ Validation:
 | Linear-\(V_0\) target | feasible | **feasible** |
 | E8 trial 229 (no binding reserve) | infeasible | **feasible** |
 | E8 trial 1003 (binding reserve) | infeasible | **feasible** |
+| E8 trial 9931 | infeasible | **feasible** |
 
 Trials 229 and 1003 are confirmed false positives of the deduplicated test, as
 the audit found.
+
+### 2.2 Robust exactness threshold
+
+`feasible_exact_occ` calls `exact_slack_occ` and accepts a cell only if the
+occurrence-specific Phase-I slack is at most `slack_tol = 1e-4` AUD. This
+separates genuine structural gaps (E15 slacks 1–22) from solver-floor residuals
+(general-\(H\) slacks \(10^{-8}\)–\(10^{-7}\)). The exact boolean remains exact at
+the 0.0001 AUD scale; the threshold is documented rather than hidden.
 
 ## 3. Fixed-ladder exact scans after the repair
 
@@ -84,47 +89,159 @@ the audit found.
 | E11 active-set boundary | 5,420 | 0 |
 | E3 prefix control | 288 | 0 |
 | **Prefix total** | **10,622** | **0** |
-| E3 general lower-triangular \(H\) | 300 | **3** |
+| E3 general lower-triangular \(H\) | 300 | **0 robust** |
 
 The 29 E8 failures are retracted. The prefix-ladder scans are clean under the
-nonsmooth-exact test. The general \(H\) family has three genuine exact failures,
-so the prefix proof does not extend to it.
+nonsmooth-exact test.
 
-The general prefix-ladder absorption theorem is still **unproven**: the Topkis
-monotonicity lemma is correct, but the kink step needs a cross-coordinate
-condition. The exact scans support the prefix conjecture but do not prove it.
+### 3.1 The general-\(H\) “counterexamples” are boundary cases
 
-## 4. The 20-band MW/MWh repair and the true binding-cap result
+Trials 819, 832, and 1067 have raw Phase-I slacks
 
-V36's first 20-band test mixed MW decision variables with an MWh power bound:
-`qmax = P*dt/eta = 0.4386` was used as MW, making every cap nonbinding. That
-0/30 result was uninformative and is retracted.
+| Trial | Slack (AUD) | Robust at \(10^{-4}\)? |
+|---|---:|---|
+| 819 | \(1.21\times10^{-7}\) | No |
+| 832 | \(3.19\times10^{-8}\) | No |
+| 1067 | \(5.48\times10^{-8}\) | No |
 
-The corrected test uses
+The same slacks are obtained with `monotone=False`, i.e. when decreasing
+continuation values are allowed. Tight HiGHS feasibility/optimality tolerances
+(\(10^{-10}\)) do not change them. Perturbing \(H\) and \(R\) by relative
+\(\varepsilon\in\{10^{-8},10^{-6},10^{-5},10^{-4},10^{-3}\}\), regenerating the
+targets, and re-solving 30 draws per \(\varepsilon\) yields **0/30 robust
+infeasible** at every scale; the median slack stays between 0 and
+\(6\times10^{-8}\).
+
+These are therefore **boundary points at the solver tolerance**, not a reliable
+general-\(H\) nonrepresentability theorem. The audit’s independent conclusion
+that 819/832 are infeasible even unrestricted is not supported at a robust
+tolerance. The general-\(H\) family is reported as **0/300 robust**, with the
+three raw cases retained as diagnostics (`reports/v36/v36_general_h_robustness.json`).
+
+The general prefix-ladder absorption theorem also remains **unproven**: the
+Topkis monotonicity lemma is correct, but the kink step needs a cross-coordinate
+condition. The exact scans support the prefix conjecture without proving it.
+
+## 4. The 20-band production-objective repair
+
+V36.1’s first same-model test fixed the MW/MWh units but still generated the
+target with the simplified coefficient
 
 \[
-q_{\max}=\min\left(P_{\max},\frac{E\eta_d}{\Delta t}\right)\ \text{MW}
+c_b=\sum_s w_sM_{sb}\pi_s,
 \]
 
-and retains the \(\Delta t/\eta_d\) factor in the energy constraints. The exact
-inverse test is called with `dt=DT`, `eta=eta_d`, and occurrence-specific
-supergradients. The caps bind exactly: `cap_used = cap` for every event.
+while testing with a different coefficient. The audit correctly identified this.
+The production battery LP uses
 
-| Controller | Event cells | Non-representable | Median slack |
+\[
+\boxed{
+c_b^{\mathrm{physical}}
+=\Delta t\sum_s w_sM_{sb}(\pi_s-c_{\mathrm{wear}}),
+}
+\]
+
+with \(\Delta t=1/12\) h, \(c_{\mathrm{wear}}=10\) AUD/MWh, and
+\(\eta_d=0.95\).
+
+`target_same_model` now takes this **cash vector as an argument** and uses it in
+the target LP. The inverse test uses the same vector. Target generation and the
+exact inverse test are therefore internally consistent in both units and
+objective coefficients.
+
+### 4.1 Corrected result
+
+The caps bind exactly: `cap_used = cap` for every event. The fixed ladder is
+representable in all five events.
+
+| Controller | Event cells | Non-representable | Median slack (AUD) |
 |---|---:|---:|---:|
-| cap 0.05 MWh | 5 | **5** | 86.6 |
-| cap 0.10 MWh | 5 | **5** | 152.6 |
-| cap 0.15 MWh | 5 | **5** | 173.4 |
-| cap 0.20 MWh | 5 | **5** | 173.8 |
-| cap 0.30 MWh | 5 | **5** | 116.9 |
-| cap 0.40 MWh | 5 | **5** | 35.0 |
+| cap 0.05 MWh | 5 | **4** | 1.84 |
+| cap 0.10 MWh | 5 | **4** | 3.45 |
+| cap 0.15 MWh | 5 | **4** | 4.51 |
+| cap 0.20 MWh | 5 | **4** | 5.00 |
+| cap 0.30 MWh | 5 | **4** | 4.22 |
+| cap 0.40 MWh | 5 | **4** | 1.38 |
 | fixed 4/4/4/0 | 5 | **0** | — |
 
-The adaptive cap is genuinely non-representable in the same-model 20-band LP,
-with substantial KKT slack. The fixed ladder is representable in all five
-events. This is the strongest applied result in the programme.
+The non-representable cells are in four of the five events. The
+`v27_val_2024_09_single15k` event is representable at every cap despite the cap
+binding; it is a genuine exception, not a numerical failure. The maximum slack
+is 22.46 AUD (cap 0.15, long event).
 
-## 5. The economic frontier
+The earlier **30/30** count is **superseded**: it combined production cash in
+the inverse test with the simplified cash in target generation. The corrected
+production-consistent count is **24/30** for caps and **0/5** for the fixed
+ladder.
+
+This is a reduced discharge-only model: it uses seven quantile scenarios, the
+hand piecewise-linear \(V_0\), and no charging or CVaR. It is not the full
+deployed LP, and the report does not claim that it is. It is the same-model
+discharge core with production cash coefficients.
+
+## 5. A minimal production-consistent certificate (V37)
+
+The 20-band gap reduces to a small, readable instance. The V37 certificate uses:
+
+- bands \(p=(100,300,1000)\) AUD/MWh;
+- scenarios \(\pi=(150,500,2000)\) AUD/MWh, equal weights;
+- \(\Delta t=1/12\) h, \(\eta_d=0.95\), \(q_{\max}=5\) MW;
+- production cash \(c_b=\Delta t\,\mathbb E[\mathbf 1\{\pi\ge p_b\}\pi]\)
+  \(=(73.611,69.444,55.556)\);
+- absolute cap \(q_1+q_2\le 0.57\) MW, i.e. 0.05 MWh below 5000 AUD/MWh;
+- states \(E_L=4\), \(E_H=8\) MWh;
+- target \(q=(0.57,0,4.43)\) at both states.
+
+The target is the cap-constrained cash optimum for \(V_0=0\), because
+\(c_1>c_2>c_3\): put the capped quantity in the high-cash low band and the
+remainder in the top band. The unshielded cash optimum is \(q=(5,0,0)\), so the
+cap genuinely changes the bid.
+
+### 5.1 Analytic contradiction
+
+At the low state, compare the target with the top-only bid \(q'=(0,0,5)\).
+The target has an immediate revenue advantage
+\(a(c_1-c_3)=10.2917\) AUD and leaves 0.05 MWh less energy in the two
+low-price scenarios. Target optimality implies
+
+\[
+V(4)-V(3.95)\le \frac{3}{2}\,a(c_1-c_3)=15.4375.
+\]
+
+At the high state, compare with the mid-only bid \(q'=(0,5,0)\). The mid-only
+bid earns 59.1528 AUD more immediately. It leaves 0.05 MWh more energy in the
+first scenario and 0.3886 MWh less in the second. With
+
+\[
+D:=V(7.95)-V(7.5614),
+\]
+
+target optimality implies
+
+\[
+D\ge 3(59.1528)+V(8)-V(7.95)\ge 177.4583,
+\]
+
+where the last inequality uses \(V\) nondecreasing.
+
+Concavity on the ordered points \(3.95<4<7.5614<7.95\) gives
+
+\[
+D\le \frac{0.3886}{0.05}\bigl(V(4)-V(3.95)\bigr)
+\le \frac{0.3886}{0.05}(15.4375)=119.9792.
+\]
+
+The contradiction is \(177.4583>119.9792\), a margin of **57.4792 AUD**. No
+nondecreasing concave continuation value can make the target unshielded
+optimal. The occurrence-specific exact LP confirms this: Phase-I slack
+**4.8739 AUD**, infeasible for both monotone and unrestricted concave values.
+The occurrence-specific max-regret LP gives **4.9099 AUD**.
+
+The V33 three-band certificate remains the sharper quantitative separation:
+**166.67 AUD** objective regret. V37’s contribution is minimality and
+production consistency, not a larger number.
+
+## 6. The economic frontier
 
 The units correction stands. The best binding cap is better than the fixed
 ladder and no-reserve, but still below the scalar:
@@ -144,49 +261,62 @@ The cap is a genuine control capability and economically valuable relative to
 the fixed ladder, but it does **not** beat the strongest scalar baseline on the
 five reused events. It is a static cap, not a learned adaptive controller.
 
-## 6. What survives
+## 7. What survives
 
 - The V33 three-band separation and the **166.67 AUD** objective-regret bound.
 - The all-binding, constant-active-set absorption theorem.
 - The post-energy transformation and the Topkis monotonicity lemma.
-- The exact prefix-ladder scans: 0/10,622.
+- The exact prefix-ladder scans: **0/10,622**.
 - The fixed-versus-absolute distinction:
   \[
   \text{fixed reserve: }y_k\ge R_k,
   \qquad
   \text{absolute cap: }y_k\ge E-c.
   \]
-- The binding-cap exposure: 30/30 real 20-band cells, median slack 35–177.
+- The production-consistent 20-band exposure: **24/30** binding-cap cells,
+  median slack 1.38–5.00; fixed ladder **0/5**.
+- The V37 minimal certificate: explicit contradiction with a 57.48 AUD margin,
+  Phase-I slack 4.87, max regret 4.91.
 - The economic units correction and the corrected frontier.
 - The December 2026 pre-registration (frozen, no data, no FWER).
 
-## 7. What is not established
+## 8. What is not established
 
 - A **general** fixed prefix-ladder absorption theorem. The exact prefix scans
   are clean, but the kink proof still has a cross-coordinate gap.
-- The general lower-triangular \(H\) case: **3/300 exact failures**.
+- A robust general lower-triangular \(H\) counterexample: **0/300 robust**; the
+  three raw cases are solver-boundary artifacts.
 - That the adaptive cap is a **superior** controller: it is below the scalar on
   the five reused events.
 - A learned adaptive shielding algorithm.
+- A full-model certificate with charging, CVaR, and the deployed continuation
+  value. V36/V37 are discharge-only, risk-neutral reductions.
 
-## 8. Next steps
+## 9. Next steps
 
-1. **Prove or refute the general prefix-ladder absorption theorem.** The
-   remaining proof gap is the cross-coordinate kink condition; the exact scans
-   give a clean target.
-2. **Characterize the general-\(H\) failures.** Three exact cases are enough to
-   falsify a general-\(H\) theorem; classify their active-set structure.
-3. **Full-model exact certificate.** Add charging, CVaR, degradation, and the
-   exact trailing scenario distribution to both target generation and inverse
-   test.
-4. **Learned adaptive cap.** Choose the cap from causal state variables and
-   compare with the 16 MWh scalar, the fixed ladder, and learning baselines.
+1. **Extend the V37 certificate to the full model.** Add charging, CVaR, and
+   the deployed continuation value. The minimal certificate gives a clean
+   template: identify the active bands, the cash ordering, and the two
+   alternatives that create the contradiction.
+2. **Prove a sufficient-condition prefix-ladder theorem.** The remaining gap is
+   the cross-coordinate kink condition. A condition such as
+   \(\max_k PE_{i,k}<\min_\ell PE_{j,\ell}\) for \(i<j\) is sufficient; the
+   exact scans can test how often it holds.
+3. **Characterize the single15k exception.** Why does the cap bind yet remain
+   representable? The answer should identify a sufficient condition for
+   cap absorption.
+4. **Certificate-guided adaptive controller.** Choose the cap from causal state
+   variables, and use the exact inverse test as a feasibility filter.
 5. **Prospective December 2026 test.** The only clean external validation.
 
-## 9. Files
+## 10. Files
 
 - `scripts/v36_occ_check.py` — occurrence-specific exact re-check.
-- `scripts/v36_e15_consistent.py` — same-model 20-band test with MW/MWh fix.
-- `reports/v36/v36_occ_check.json` — 0/10,622 prefix; 3/300 general-\(H\).
-- `reports/v36/v36_e15_consistent.json` — 30/30 caps; 0/5 fixed.
-- `scripts/v35_common.py` — corrected vertices, dedup exact, occurrence exact.
+- `scripts/v36_e15_consistent.py` — production-cash 20-band test.
+- `scripts/v36_general_h_robustness.py` — boundary-case and perturbation audit.
+- `scripts/v37_cap_certificate.py` — minimal 3-band certificate.
+- `reports/v36/v36_occ_check.json` — 0/10,622 prefix; 0/300 general-\(H\).
+- `reports/v36/v36_general_h_robustness.json` — raw slacks and perturbation results.
+- `reports/v36/v36_e15_consistent.json` — 24/30 caps; 0/5 fixed.
+- `reports/v37/v37_cap_certificate.json` — analytic certificate and regret LP.
+- `scripts/v35_common.py` — corrected vertices, occurrence exact, occurrence max regret.

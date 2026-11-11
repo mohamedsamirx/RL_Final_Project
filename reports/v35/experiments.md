@@ -1,14 +1,18 @@
 # V35 experiments: the structural gap after the concavity fix
 
-> **Correction (V36, 2026-11-11).** The vertex-value test is only **necessary**,
+> **Correction (V36–V37, 2026-11-11).** The vertex-value test is only **necessary**,
 > not sufficient. The first exact implementation found 29/4,603 E8 failures,
 > but they were **nonsmooth false positives**. The occurrence-specific exact
-> test gives **0/4,603 E8** and **0/10,622 prefix-ladder** failures; the
-> general-\(H\) family has **3/300** exact failures. The general prefix
-> absorption theorem remains **unproven** (kink proof gap). The E15 30/30 is
-> **restored** after fixing the MW/MWh units and using occurrence-specific
-> supergradients: **30/30** binding caps, **0/5** fixed ladder. The vertex
-> enumeration nonnegativity bug is fixed. See `reports/v36/README.md`.
+> test gives **0/4,603 E8** and **0/10,622 prefix-ladder** failures. The
+> general-\(H\) family is **0/300 robust**; the three raw cases (819, 832, 1067)
+> have Phase-I slack \(3\times10^{-8}\)–\(1.2\times10^{-7}\) at the HiGHS floor
+> and do not survive perturbation. The general prefix absorption theorem
+> remains **unproven** (kink proof gap). The V36.1 E15 30/30 is **superseded**
+> by the production-consistent **24/30** binding-cap result (**0/5** fixed
+> ladder); the single15k event is the representable exception. V37 gives a
+> minimal 3-band certificate with a 57.48 AUD analytic margin. The vertex
+> enumeration nonnegativity bug is fixed. See `reports/v36/README.md` and
+> `reports/v37/README.md`.
 
 **Status:** V35 experiment report. E1–E7, run against the corrected
 finite-point rationalizability LP. The correction matters: the V32/V33
@@ -197,20 +201,21 @@ coefficients. The prefix ladder \(H[k,:k+1]=1\) is the control.
 
 ### 3.2 Result
 
-| Family | Cells | Raw LP infeasible | Genuine gaps | Gap rate |
+| Family | Cells | Occurrence-exact raw infeasible | Robust gaps (slack > \(10^{-4}\)) | Gap rate |
 |---|---:|---:|---:|---:|
-| general lower-triangular | 300 | 2 | **0** | 0.00 |
+| general lower-triangular | 300 | 3 | **0** | 0.00 |
 | prefix control | 288 | 0 | **0** | 0.00 |
 
-The two raw infeasibilities had best max regret around \(2\times10^{-6}\) AUD;
-they are numerical boundaries, not structural gaps.
+The three raw infeasibilities (819, 832, 1067) have Phase-I slack
+\(3\times10^{-8}\)–\(1.2\times10^{-7}\) AUD; they are numerical boundaries at
+the HiGHS feasibility floor, not structural gaps.
 
 ### 3.3 Reading
 
-The corrected scan does **not** find a general-\(H\) counterexample. The earlier
-1/51 “general gap” was one of these numerical boundaries. The fixed-ladder
-conjecture survives the broader lower-triangular class in the sampled cells,
-but the sample is not a proof.
+The corrected scan does **not** find a robust general-\(H\) counterexample. The
+earlier 1/51 “general gap” was one of these numerical boundaries. The
+fixed-ladder conjecture survives the broader lower-triangular class in the
+sampled cells, but the sample is not a proof.
 
 The prefix case is the economically meaningful one (a reserve at each price
 threshold). The general-\(H\) case is a robustness check.
@@ -338,12 +343,13 @@ best on 2024-06 calm, and 0.30 is close to no-reserve.
 
 The structural result and the economic result are separate:
 
-- E15 shows the binding cap is **non-representable** in 30/30 real 20-band
-  cells, with 1.2–4.3 AUD objective regret. The fixed ladder is representable
-  in 5/5.
+- E15 shows the binding cap is **non-representable** in **24/30** production-consistent
+  20-band cells, with median Phase-I slack 1.38–5.00 AUD (max 22.46). The
+  single15k event is the representable exception. The fixed ladder is
+  representable in 5/5.
 - E5 shows the cap can be **economically valuable**: a non-representable
   policy is not a bad policy. Representability is not value.
-- The gap magnitude (1–4 AUD) is tiny relative to the economic differences
+- The gap magnitude (1–22 AUD) is tiny relative to the economic differences
   (tens of thousands). The cap's value is a **policy effect** — protecting
   energy for high-price intervals — not the representability gap itself.
 
@@ -531,24 +537,26 @@ caps of 2 and 4 MWh were therefore **non-binding**: those cells were the
 no-reserve LP, not an adaptive cap. Their 0/8 result applies to the
 unconstrained smooth curve, not to a binding cap.
 
-E15 uses binding caps from 0.05 to 0.40 MWh:
+E15 uses binding caps from 0.05 to 0.40 MWh, with production cash coefficients
+in both target generation and the inverse test:
 
-| Controller | Event cells | Non-representable | Median regret |
+| Controller | Event cells | Non-representable | Median Phase-I slack |
 |---|---:|---:|---:|
-| cap 0.05 | 5 | **5** | 1.47 AUD |
-| cap 0.10 | 5 | **5** | 2.78 AUD |
-| cap 0.15 | 5 | **5** | 3.74 AUD |
-| cap 0.20 | 5 | **5** | 4.25 AUD |
-| cap 0.30 | 5 | **5** | 3.55 AUD |
-| cap 0.40 | 5 | **5** | 1.16 AUD |
+| cap 0.05 | 5 | **4** | 1.84 AUD |
+| cap 0.10 | 5 | **4** | 3.45 AUD |
+| cap 0.15 | 5 | **4** | 4.51 AUD |
+| cap 0.20 | 5 | **4** | 5.00 AUD |
+| cap 0.30 | 5 | **4** | 4.22 AUD |
+| cap 0.40 | 5 | **4** | 1.38 AUD |
 | fixed 4/4/4/0 | 5 | **0** | — |
 
-The binding cap **is** structurally exposed in every event/cap cell, while the
-fixed ladder is representable in all five. This is the correct applied point:
-the adaptive absolute cap is a genuine representability gap, not just a
+The binding cap **is** structurally exposed in four of the five events, while
+the fixed ladder is representable in all five. The single15k event is the
+representable exception even though the cap binds. This is the correct applied
+point: the adaptive absolute cap is a genuine representability gap, not just a
 minimal-model artifact.
 
-The magnitude is small: 1.2–4.3 AUD objective regret, versus revenue
+The magnitude is small: median slack 1.38–5.00 AUD (max 22.46), versus revenue
 differences in the thousands. The cap's economic value (if any) is a policy
 effect — protecting energy for spikes — not the representability gap itself.
 
@@ -632,10 +640,14 @@ The smooth-\(V_0\) test therefore supports Lemma 3 rather than refuting it.
 
 ### 9.3 Still open
 
-- General lower-triangular \(H\) remains a conjecture: 0 gaps in 300 cells, but 17/300 prefix-wise monotonicity violations, so the lattice proof does not apply. Individual band caps and non-maximal/non-minimal optimal selections are also outside the theorem.
+- General lower-triangular \(H\) is **0/300 robust**: the three raw cases are
+  solver-boundary artifacts, and 17/300 cells violate prefix-wise monotonicity,
+  so the lattice proof does not apply. Individual band caps and
+  non-maximal/non-minimal optimal selections are also outside the theorem.
 - A CVaR gap outside the tested candidate sets; E9 finds 0/111 (including 0/80 discharge-only).
-- E5 is done: the binding cap is a **real, economically valuable policy** — best cap 0.05 MWh earns 80,933 AUD/event vs 51,050 for the fixed ladder and 96,032 for the scalar. The old “dominated” result was the non-binding-cap artifact. The representability gap is small (1–4 AUD); the economic value is the policy effect, not the gap.
-- The binding adaptive cap is **structurally exposed** in the real 20-band LP (30/30 cells, E15), while the fixed ladder is representable (0/5). The structural and economic results are separate: a non-representable policy can be a good policy.
+- E5 is done: the binding cap is a **real, economically valuable policy** — best cap 0.05 MWh earns 80,933 AUD/event vs 51,050 for the fixed ladder and 96,032 for the scalar. The old “dominated” result was the non-binding-cap artifact. The representability slack is small (median 1.38–5.00 AUD); the economic value is the policy effect, not the gap.
+- The binding adaptive cap is **structurally exposed** in the production-consistent 20-band LP (**24/30** cells, E15), while the fixed ladder is representable (0/5). The structural and economic results are separate: a non-representable policy can be a good policy.
+- The V37 minimal certificate gives an explicit 3-band contradiction with a 57.48 AUD margin, Phase-I slack 4.87, and max-regret LP 4.91. The full-model certificate (charging, CVaR, deployed continuation) remains open.
 - The 20-band DAB-Net curve’s actual exposure: E10/E12 find no exposure; a
   sharper real cap/event could still produce one.
 - The December 2026 prospective window.

@@ -1,13 +1,17 @@
 # V35: Literature review — price-contingent battery shields between learning and control
 
-> **Correction (V36, 2026-11-11).** The vertex-value test is only necessary,
+> **Correction (V36–V37, 2026-11-11).** The vertex-value test is only necessary,
 > not sufficient. The first exact implementation found 29/4,603 E8 failures,
 > but they were **nonsmooth false positives**. The corrected occurrence-specific
 > test gives **0/4,603 E8** and **0/10,622 prefix-ladder** failures. The general
-> prefix theorem remains **unproven** (kink proof gap); the general-\(H\) family
-> has **3/300** exact failures. The V35 E15 30/30 is **restored** after fixing
-> the MW/MWh units and using occurrence-specific supergradients: **30/30**
-> binding caps, **0/5** fixed ladder. See `reports/v36/README.md`.
+> prefix theorem remains **unproven** (kink proof gap). The general-\(H\) family
+> is **0/300 robust**: the three raw cases (819, 832, 1067) have Phase-I slack
+> \(3\times10^{-8}\)–\(1.2\times10^{-7}\) at the HiGHS floor and do not survive
+> perturbation. The V36.1 E15 30/30 count is **superseded** by the
+> production-consistent **24/30** binding-cap result (**0/5** fixed ladder);
+> the single15k event is the representable exception. See
+> `reports/v36/README.md` and the V37 minimal certificate in
+> `reports/v37/README.md`.
 
 **Status:** V35 review. Wide scan across top RL, control-mathematics, operations
 research, and energy-market venues, mirrored against V26–V34.
@@ -30,7 +34,7 @@ certificate: unshielded infeasible, **166.67 AUD** at each state.
 |---|---|---|
 | E1 | 3–20 bands, 3–10 scenarios | Directed V33 substructure gaps **100/100 at 20 bands and 10 scenarios**; random cells gap **6–47%** after a 1e-3 AUD filter. |
 | E2 | Fixed prefix ladders, linear and concave V0 | Vertex-test 0/311; exact KKT 0/311. |
-| E3 | General lower-triangular fixed ladders | Vertex-test 0/588; exact KKT 0/588. |
+| E3 | General lower-triangular fixed ladders | Vertex-test 0/588; occurrence-exact **0/588 robust**; the three raw general-\(H\) cases are solver-boundary artifacts. |
 | E4 | Reduced full LP with charging | **13/37 (35%)** gaps when the target is discharge-only; a directed **charge-active** target is representable, so charging can absorb the gap. |
 | E5 | Five frozen V27 events | **Units-corrected:** the old 2/4 MWh caps were non-binding; those rows were the no-reserve LP. The best binding cap (0.05 MWh) earns **80,933 AUD/event** vs 51,050 for the fixed ladder and 96,032 for the scalar. The cap is economically valuable, not dominated. |
 | E6 | PEAR local projection vs global certificate | The gap-exposing cost perturbation is orthogonal to the active tangent space: projection **5.7e-14**, global regret **166.67 AUD**. |
@@ -40,19 +44,22 @@ certificate: unshielded infeasible, **166.67 AUD** at each state.
 | E10 | Deployed DAB-Net curve | Normalized shape is **exactly constant** across SOC (max deviation 0.0); the curve does **not** contain the V33 capped-low/uncapped-high substructure. Its separate non-representability is a neural-policy artifact, not the shield gap. |
 | E11 | Active-set boundary | **0 gaps in 5,420** one-binding/one-nonbinding cells; the two-state boundary case is supported, the general theorem remains open. |
 | E12 | Real 20-band curve, non-binding caps | 0/8; the 2/4 MWh caps never bound (max lower-band discharge is 0.4386 MWh), so this is the no-reserve curve. |
-| E15 | Real 20-band curve, binding caps | **30/30 non-representable** after the MW/MWh fix and occurrence-specific exact test; median slack 35–177; fixed ladder **0/5**. Caps bind exactly. |
+| E15 | Real 20-band curve, binding caps | **24/30 non-representable** with production cash in target and inverse; median slack 1.38–5.00; fixed ladder **0/5**. Caps bind exactly; single15k is the representable exception. |
 | E13 | December 2026 provenance | Window frozen at 2026-11-09; no data; no FWER claim; pre-registration hash recorded. |
-| E14 | Post-energy monotonicity | **0 violations in 10,622 prefix-ladder cells**; general-\(H\) **3/300 exact failures**. Monotonicity is **proven** via Topkis; general prefix absorption is **unproven** (kink proof gap). |
+| E14 | Post-energy monotonicity | **0 violations in 10,622 prefix-ladder cells**; general-\(H\) **0/300 robust** (3 raw solver-boundary cases). Monotonicity is **proven** via Topkis; general prefix absorption is **unproven** (kink proof gap). |
 | E17 | Smooth-\(V_0\) stress test | **176 boundary cells, 0 monotonicity violations, 0 gaps** with a smooth strictly concave quadratic \(V_0\). The apparent SLSQP counterexamples were solver failures. |
 
 **What survives.** The analytic V33 theorem, the 166.67 AUD bound, the
 post-energy transformation, the Topkis monotonicity lemma, the all-binding
 absorption theorem, the exact prefix-ladder scans (**0/10,622**), and the
-binding-cap exposure (**30/30** real 20-band cells, **0/5** fixed ladder)
-survive. The general prefix absorption theorem remains **unproven** (kink proof
-gap); the general-\(H\) family has **3/300** exact failures. The best binding cap
-(0.05 MWh) earns 80,933 AUD/event vs 51,050 for the fixed ladder and 96,032 for
-the scalar: better than the fixed ladder, still below the scalar.
+production-consistent binding-cap exposure (**24/30** real 20-band cells,
+**0/5** fixed ladder) survive. The general prefix absorption theorem remains
+**unproven** (kink proof gap); the general-\(H\) family is **0/300 robust**
+(three solver-boundary cases). The V37 minimal certificate gives an explicit
+3-band contradiction with a 57.48 AUD margin and slack 4.87; the V33 166.67 AUD
+bound remains sharper. The best binding cap (0.05 MWh) earns 80,933 AUD/event
+vs 51,050 for the fixed ladder and 96,032 for the scalar: better than the fixed
+ladder, still below the scalar.
 
 ## The one-paragraph verdict
 

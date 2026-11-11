@@ -1,6 +1,6 @@
 # V35: fixed prefix ladders and state-invariant reserve levels
 
-> **Correction (V36, 2026-11-11).** The general absorption proof below is
+> **Correction (V36–V37, 2026-11-11).** The general absorption proof below is
 > **withdrawn**. The post-energy transformation and the Topkis monotonicity
 > lemma are correct, but monotonicity does not imply absorption: a kink at
 > \(PE_{i,k}\) can affect a higher-energy state's *different* post-energy
@@ -9,16 +9,19 @@
 > supergradient per distinct energy. The occurrence-specific exact test gives
 > **0/4,603 E8** and **0/10,622 prefix-ladder** failures. The general prefix
 > theorem remains **unproven** (the kink proof gap), strongly supported by the
-> corrected scans. The general lower-triangular \(H\) family has **3/300
-> exact failures**. The V35 E15 30/30 is **restored** after fixing the MW/MWh
-> units and using occurrence-specific supergradients: 30/30 binding caps,
-> 0/5 fixed ladder. See `reports/v36/README.md`.
+> corrected scans. The general lower-triangular \(H\) family is **0/300
+> robust**; the three raw “failures” (819, 832, 1067) have Phase-I slack
+> \(3\times10^{-8}\)–\(1.2\times10^{-7}\) at the HiGHS floor and do not survive
+> perturbation. The V36.1 E15 30/30 count is **superseded** by the
+> production-consistent **24/30** binding-cap result (fixed ladder **0/5**);
+> see `reports/v36/README.md` and the V37 minimal certificate in
+> `reports/v37/README.md`.
 
 **Status:** theory note. It proves the general fixed prefix-ladder absorption
 theorem for ladders with a total capacity constraint, via a change of variables
 to post-energy levels and Topkis' monotone comparative statics theorem. The
 all-binding case is a special case. The general lower-triangular \(H\) case is
-not covered and remains a conjecture.
+not covered; the sampled class shows no robust counterexample.
 
 ## 1. Setup
 
@@ -287,9 +290,9 @@ The gap is the kink step. Coordinatewise monotonicity gives
 \(y_i=(8,7,6)\), \(y_j=(9,8,7)\) satisfies coordinatewise monotonicity but
 violates the needed cross-coordinate ordering. A second issue is that the kink
 changes the value derivative at every clearing scenario below its threshold,
-not only at the reserve row whose multiplier it was intended to reproduce.
-The first exact implementation found 29 such failures in 4,603 E8 cells, but
-they were nonsmooth false positives: the test forced one supergradient per
+not only at the reserve row whose multiplier it was intended to reproduce. The
+first exact implementation found 29 such failures in 4,603 E8 cells, but they
+were **nonsmooth false positives**: the test forced one supergradient per
 distinct energy. The occurrence-specific test gives **0/4,603 E8** and
 **0/10,622 prefix-ladder** failures. The general theorem remains **unproven**
 because the kink step still needs a cross-coordinate condition; the corrected
@@ -305,7 +308,9 @@ constant-active-set case (§4) remains a genuine theorem.
    the theorem.
 2. **General lower-triangular \(H\).** The feasible set in \(y\)-variables is not
    a chain, and 17 of 300 E3 cells violate prefix-wise monotonicity. The
-   general-\(H\) case remains a conjecture (0 gaps in 300 cells).
+   occurrence-specific exact test gives **0/300 robust** failures; the three raw
+   cases (819, 832, 1067) have Phase-I slack at the HiGHS floor and are not
+   robust counterexamples. The general-\(H\) case remains outside the theorem.
 3. **Non-maximal/non-minimal selections.** If the LP selects an arbitrary
    optimal target that is neither maximal nor minimal, the monotonicity lemma
    may fail. The controller can choose the maximal selection without loss; the
@@ -331,9 +336,11 @@ fixed, so the lattice proof works.
 | All-binding, constant-active-set absorption | **Proven** |
 | Post-energy monotonicity for general \(B\), total-capacity prefix ladder | **Proven** (Lemma 3, Topkis) |
 | General total-capacity prefix-ladder absorption | **Unproven** (kink proof gap); occurrence-exact **0/10,622 prefix cells** |
-| General lower-triangular \(H\) | **False in the sampled class**: 3/300 exact failures; 17/300 monotonicity violations |
+| General lower-triangular \(H\) | **No robust counterexample** in 300 cells; 3 raw cases at solver tolerance; 17/300 monotonicity violations |
 | Individual band caps | **Not covered**; lattice proof fails |
 | Non-maximal/non-minimal optimal selections | **Caveat**; choose maximal selection |
+| Absolute cap, 3-band production certificate (V37) | **Nonrepresentable**: explicit contradiction, 57.48 AUD margin; slack 4.87 |
+| Absolute cap, 20-band production-consistent reduction | **24/30** binding-cap cells nonrepresentable; fixed ladder **0/5** |
 
 ## 9. Numerical sanity checks
 
@@ -344,7 +351,15 @@ fixed, so the lattice proof works.
   exact active-set enumeration removed them.
 - E3 prefix control: 288 cells, 0 violations.
 - E3 general lower-triangular \(H\): 17/300 violations, consistent with the
-  lattice proof not applying.
+  lattice proof not applying; the occurrence-exact test is **0/300 robust**.
+- General-\(H\) robustness: trials 819/832/1067 have raw Phase-I slack
+  \(3\times10^{-8}\)–\(1.2\times10^{-7}\); 30 perturbations per relative scale
+  \(10^{-8}\)–\(10^{-3}\) produce **0/30 robust** counterexamples.
+- E15 production-consistent 20-band reduction: **24/30** binding-cap cells
+  nonrepresentable, **0/5** fixed ladder; the single15k event is the
+  representable exception.
+- V37 minimal certificate: 2 states, 3 bands, 3 scenarios; explicit
+  contradiction with a 57.48 AUD margin, Phase-I slack 4.87, max-regret LP 4.91.
 
 ## 10. Files
 
@@ -352,5 +367,9 @@ fixed, so the lattice proof works.
 - `scripts/v35_e11_active_set.py` — active-set boundary search.
 - `scripts/v35_e14_monotonicity.py` — monotonicity verification.
 - `scripts/v35_e17_smooth_v0.py` — smooth-\(V_0\) stress test.
+- `scripts/v36_general_h_robustness.py` — general-\(H\) boundary audit.
+- `scripts/v37_cap_certificate.py` — minimal production-consistent certificate.
+- `reports/v36/v36_general_h_robustness.json` — raw slacks and perturbations.
+- `reports/v37/v37_cap_certificate.json` — analytic certificate and regret LP.
 - `reports/v35/experiments.md` — E1–E17.
 - `scripts/v35_common.py` — corrected finite-point rationalizability LP.

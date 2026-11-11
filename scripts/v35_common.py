@@ -495,62 +495,76 @@ def feasible_exact_occ(
     dt: float = 1.0,
     eta: float = 1.0,
     tol: float = 1e-6,
+    slack_tol: float = 1e-4,
 ) -> bool:
     """Nonsmooth-exact KKT test with one supergradient per occurrence.
 
     Distinct state-scenario occurrences at the same post-energy may select
     different members of the superdifferential of the same concave value.  The
     common value is enforced by supporting-hyperplane inequalities for every
-    occurrence against every distinct energy point:
+    occurrence against every distinct energy point.  The test returns True only
+    if the occurrence-specific Phase-I slack is at most ``slack_tol``.
+    """
+    slack = exact_slack_occ(
+        states, vertices_per_state, masks, prices, weights,
+        monotone=monotone, dt=dt, eta=eta, tol=0.0,
+    )
+    return bool(
+        slack["success"]
+        and slack["slack"] is not None
+        and slack["slack"] <= slack_tol
+    )
 
-        V(e_p) <= V(e_occ) + g_occ (e_p - e_occ).
 
-    Equal energies share V but not g.  The normal-cone condition for each state
-    uses the target occurrences' g.
+def exact_slack_occ(
+    states: Sequence[dict],
+    vertices_per_state: Sequence[Sequence[np.ndarray]],
+    masks: np.ndarray,
+    prices: np.ndarray,
+    weights: np.ndarray,
+    *,
+    monotone: bool = False,
+    dt: float = 1.0,
+    eta: float = 1.0,
+    tol: float = 0.0,
+) -> dict:
+    """Occurrence-specific Phase-I slack.
+
+    Minimizes t subject to all supporting-hyperplane and normal-cone
+    inequalities with a uniform slack t.  t=0 is exact representability;
+    t>0 quantifies the violation in the same occurrence-specific system used by
+    ``feasible_exact_occ``.
     """
     n_scen = len(prices)
     occurrence_energy: list[float] = []
     target_occ: list[list[int]] = []
-    alt_occ: list[list[list[int]]] = []
     for i, state in enumerate(states):
         target = energies(np.asarray(state["q"], dtype=float), float(state["energy"]), masks, dt, eta)
         target_occ.append([])
         for value in target:
             target_occ[i].append(len(occurrence_energy))
             occurrence_energy.append(float(value))
-        alt_occ.append([])
         for q in vertices_per_state[i]:
             e = energies(np.asarray(q, dtype=float), float(state["energy"]), masks, dt, eta)
-            row = []
             for value in e:
-                row.append(len(occurrence_energy))
                 occurrence_energy.append(float(value))
-            alt_occ[i].append(row)
 
     distinct = np.array(sorted(set(round(x, 9) for x in occurrence_energy)), dtype=float)
     point_index = {round(float(x), 9): j for j, x in enumerate(distinct)}
     occ_point = np.array([point_index[round(x, 9)] for x in occurrence_energy], dtype=int)
     n_points = len(distinct)
     n_occ = len(occurrence_energy)
-    n_vars = n_points + n_occ  # V, g
+    n_vars = n_points + n_occ + 1
+    t_index = n_vars - 1
 
     rows: list[dict[int, float]] = []
     rhs: list[float] = []
-    # Supporting hyperplanes: for every occurrence and every distinct point.
     for o, e_o in enumerate(occurrence_energy):
         for p, e_p in enumerate(distinct):
-            if abs(e_p - e_o) < 1e-12:
-                continue
             if p == occ_point[o]:
                 continue
-            row: dict[int, float] = {
-                p: 1.0,
-                int(occ_point[o]): -1.0,
-                n_points + o: -(e_p - e_o),
-            }
-            rows.append(row)
+            rows.append({p: 1.0, int(occ_point[o]): -1.0, n_points + o: -(e_p - e_o), t_index: -1.0})
             rhs.append(0.0)
-    # Normal-cone rows.
     for i, state in enumerate(states):
         qr = np.asarray(state["q"], dtype=float)
         for q in vertices_per_state[i]:
@@ -560,14 +574,11 @@ def feasible_exact_occ(
                 coeff = -(dt / eta) * weights[s] * float(masks[s] @ (q - qr))
                 o = target_occ[i][s]
                 row[n_points + o] = row.get(n_points + o, 0.0) + coeff
+            row[t_index] = -1.0
             rows.append(row)
             rhs.append(-float(np.dot(state["c"], q - qr)) + tol)
 
-    # Build sparse matrix.
-    try:
-        from scipy.sparse import csr_matrix
-    except Exception as exc:  # pragma: no cover
-        raise RuntimeError("scipy.sparse is required") from exc
+    from scipy.sparse import csr_matrix
     data: list[float] = []
     row_idx: list[int] = []
     col_idx: list[int] = []
@@ -580,14 +591,15 @@ def feasible_exact_occ(
     matrix = csr_matrix((data, (row_idx, col_idx)), shape=(len(rows), n_vars))
     bounds: list[tuple[float | None, float | None]] = [(None, None)] * n_points
     bounds.extend([(0.0 if monotone else None, None)] * n_occ)
-    res = linprog(
-        np.zeros(n_vars),
-        A_ub=matrix,
-        b_ub=np.array(rhs),
-        bounds=bounds,
-        method="highs",
+    bounds.append((0.0, None))
+    c = np.zeros(n_vars)
+    c[t_index] = 1.0
+    res = linprog(c, A_ub=matrix, b_ub=np.array(rhs), bounds=bounds, method="highs")
+    return dict(
+        success=bool(res.success),
+        slack=float(res.x[t_index]) if res.success else None,
+        message=str(res.message),
     )
-    return bool(res.success)
 
 
 def exact_slack(
@@ -641,6 +653,106 @@ def exact_slack(
     return dict(
         success=bool(res.success),
         slack=float(res.x[t_index]) if res.success else None,
+        message=str(res.message),
+    )
+
+
+def max_regret_occ(
+    states: Sequence[dict],
+    vertices_per_state: Sequence[Sequence[np.ndarray]],
+    masks: np.ndarray,
+    prices: np.ndarray,
+    weights: np.ndarray,
+    *,
+    monotone: bool = False,
+    dt: float = 1.0,
+    eta: float = 1.0,
+) -> dict:
+    """Occurrence-specific minimum worst-case objective regret.
+
+    For a common concave value with one supergradient per state-scenario
+    occurrence, minimize the maximum linearized regret over the alternative
+    vertices.  The linearization is an upper bound on the true regret for any
+    concave value, so the LP value is an upper bound on the true minimax
+    regret; a direct alternative gives a lower bound.  When they coincide the
+    bound is tight.
+    """
+    n_scen = len(prices)
+    occurrence_energy: list[float] = []
+    target_occ: list[list[int]] = []
+    for i, state in enumerate(states):
+        target = energies(np.asarray(state["q"], dtype=float), float(state["energy"]), masks, dt, eta)
+        target_occ.append([])
+        for value in target:
+            target_occ[i].append(len(occurrence_energy))
+            occurrence_energy.append(float(value))
+        for q in vertices_per_state[i]:
+            e = energies(np.asarray(q, dtype=float), float(state["energy"]), masks, dt, eta)
+            for value in e:
+                occurrence_energy.append(float(value))
+
+    distinct = np.array(sorted(set(round(x, 9) for x in occurrence_energy)), dtype=float)
+    point_index = {round(float(x), 9): j for j, x in enumerate(distinct)}
+    occ_point = np.array([point_index[round(x, 9)] for x in occurrence_energy], dtype=int)
+    n_points = len(distinct)
+    n_occ = len(occurrence_energy)
+    n_vars = n_points + n_occ + 1
+    t_index = n_vars - 1
+
+    rows: list[dict[int, float]] = []
+    rhs: list[float] = []
+    for o, e_o in enumerate(occurrence_energy):
+        for p, e_p in enumerate(distinct):
+            if p == occ_point[o]:
+                continue
+            rows.append(
+                {
+                    p: 1.0,
+                    int(occ_point[o]): -1.0,
+                    n_points + o: -(e_p - e_o),
+                }
+            )
+            rhs.append(0.0)
+    for i, state in enumerate(states):
+        qr = np.asarray(state["q"], dtype=float)
+        for q in vertices_per_state[i]:
+            q = np.asarray(q, dtype=float)
+            row: dict[int, float] = {t_index: -1.0}
+            for s in range(n_scen):
+                # d(post-energy) = -(dt/eta) * M_s . (q - qr)
+                coeff = -(dt / eta) * weights[s] * float(masks[s] @ (q - qr))
+                if abs(coeff) > 1e-15:
+                    o = target_occ[i][s]
+                    row[n_points + o] = row.get(n_points + o, 0.0) + coeff
+            rows.append(row)
+            rhs.append(-float(np.dot(state["c"], q - qr)))
+
+    from scipy.sparse import csr_matrix
+    data: list[float] = []
+    row_idx: list[int] = []
+    col_idx: list[int] = []
+    for i, row in enumerate(rows):
+        for j, value in row.items():
+            if abs(value) > 1e-15:
+                row_idx.append(i)
+                col_idx.append(j)
+                data.append(value)
+    matrix = csr_matrix((data, (row_idx, col_idx)), shape=(len(rows), n_vars))
+    bounds: list[tuple[float | None, float | None]] = [(None, None)] * n_points
+    bounds.extend([(0.0 if monotone else None, None)] * n_occ)
+    bounds.append((0.0, None))
+    objective = np.zeros(n_vars)
+    objective[t_index] = 1.0
+    res = linprog(
+        objective,
+        A_ub=matrix,
+        b_ub=np.array(rhs),
+        bounds=bounds,
+        method="highs",
+    )
+    return dict(
+        success=bool(res.success),
+        max_regret=float(res.x[t_index]) if res.success else None,
         message=str(res.message),
     )
 

@@ -12,9 +12,11 @@ import pandas as pd
 from v35_common import (
     best_max_regret,
     build_masks,
+    exact_slack_occ,
     feasible,
     feasible_exact,
     feasible_exact_occ,
+    max_regret_occ,
     prefix_ladder_vertices,
     simplex_vertices,
 )
@@ -158,18 +160,6 @@ def test_e14_prefix_post_energy_monotonicity():
     assert payload["results"]["e3_general"]["violations"] > 0
 
 
-def test_e15_binding_cap_is_structurally_exposed():
-    payload = json.loads((OUT / "v35_e15_cap_grid.json").read_text())
-    summary = {row["controller"]: row for row in payload["summary"]}
-    cap_cells = sum(
-        row["non_representable"]
-        for name, row in summary.items()
-        if name.startswith("absolute_cap")
-    )
-    assert cap_cells == 30
-    assert summary["fixed_4_4_4_0"]["non_representable"] == 0
-
-
 def test_e17_smooth_v0_supports_monotonicity():
     payload = json.loads((OUT / "v35_e17_smooth_v0.json").read_text())
     assert payload["valid_boundary_cells"] >= 100
@@ -294,13 +284,22 @@ def test_same_model_e15_binding_caps_are_exposed():
         for name, row in summary.items()
         if name.startswith("cap_")
     )
-    assert cap_cells == 30
+    assert cap_cells == 24
+    assert all(
+        summary[name]["non_representable"] == 4
+        for name in summary
+        if name.startswith("cap_")
+    )
     assert summary["fixed_4_4_4_0"]["non_representable"] == 0
     frame = pd.read_csv(OUT.parent / "v36/v36_e15_consistent.csv")
     caps = frame[frame.controller.str.startswith("cap_")]
     assert (caps.cap_used > 0).all()
     for _, row in caps.iterrows():
         assert abs(row.cap_used - float(row.controller.split("_")[1])) < 1e-9
+    # The single15k event is the representable exception; the cap still binds.
+    single = caps[caps.event == "v27_val_2024_09_single15k"]
+    assert single.representable.all()
+    assert (single.cap_used > 0).all()
 
 
 def test_occurrence_test_handles_nonsmooth_kinks():
@@ -329,3 +328,57 @@ def test_occurrence_test_rejects_v33():
     assert not feasible_exact_occ(
         states, vertices, masks, prices, weights, monotone=False
     )
+
+
+def test_general_h_counterexamples_are_numerical_boundaries():
+    payload = json.loads((OUT.parent / "v36/v36_occ_check.json").read_text())
+    assert payload["results"]["e3_general"]["exact_infeasible"] == 0
+    frame = pd.read_csv(OUT / "v35_e3_general_ladder.csv")
+    for trial in (819, 832, 1067):
+        row = frame[frame.trial == trial].iloc[0]
+        energies = np.array(ast.literal_eval(row.energies), dtype=float)
+        targets = np.array(ast.literal_eval(row.targets), dtype=float)
+        bands = np.array(ast.literal_eval(row.bands), dtype=float)
+        prices = np.array(ast.literal_eval(row.prices), dtype=float)
+        weights = np.array(ast.literal_eval(row.weights), dtype=float)
+        masks = build_masks(prices, bands)
+        c = (weights[:, None] * masks * prices[:, None]).sum(axis=0)
+        states = [
+            dict(energy=float(e), q=q, c=c)
+            for e, q in zip(energies, targets)
+        ]
+        vertices = [simplex_vertices(targets.shape[1], 5.0)] * len(states)
+        slack = exact_slack_occ(
+            states, vertices, masks, prices, weights, monotone=False
+        )["slack"]
+        assert slack is not None and slack < 1e-6
+        assert feasible_exact_occ(
+            states, vertices, masks, prices, weights, monotone=False,
+            slack_tol=1e-4,
+        )
+
+
+def test_occurrence_max_regret_reproduces_v33_bound():
+    states, vertices, masks, prices, weights = _v33_states()
+    for monotone in (True, False):
+        payload = max_regret_occ(
+            states, vertices, masks, prices, weights, monotone=monotone
+        )
+        assert payload["success"]
+        assert abs(payload["max_regret"] - 500.0 / 3.0) < 1e-6
+
+
+def test_occurrence_max_regret_linear_witness_is_zero():
+    prices = np.array([150.0, 350.0])
+    bands = np.array([100.0, 300.0])
+    weights = np.array([0.5, 0.5])
+    masks = build_masks(prices, bands)
+    c = (weights[:, None] * masks * prices[:, None]).sum(axis=0)
+    states = [dict(energy=6.0, q=np.array([3.0, 2.0]), c=c)]
+    vertices = [simplex_vertices(2, 5.0)]
+    for monotone in (True, False):
+        payload = max_regret_occ(
+            states, vertices, masks, prices, weights, monotone=monotone
+        )
+        assert payload["success"]
+        assert abs(payload["max_regret"]) < 1e-8

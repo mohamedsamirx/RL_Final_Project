@@ -1,0 +1,117 @@
+{
+  "bands": [
+    100.0,
+    300.0,
+    1000.0
+  ],
+  "scenarios": [
+    150.0,
+    500.0,
+    2000.0
+  ],
+  "weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "wear": 0.0,
+  "dt": 0.08333333333333333,
+  "eta": 0.95,
+  "qmax": 5.0,
+  "cap_mwh": 0.05,
+  "cap_mw": 0.5700000000000001,
+  "target": [
+    0.5700000000000001,
+    0.0,
+    4.43
+  ],
+  "energies": [
+    4.0,
+    8.0
+  ],
+  "cash": [
+    73.6111111111111,
+    69.44444444444443,
+    55.55555555555555
+  ],
+  "masks": [
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      1,
+      1
+    ]
+  ],
+  "cap_lp": {
+    "success": true,
+    "target": [
+      0.5700000000000001,
+      0.0,
+      4.43
+    ],
+    "objective": 288.0694444444444,
+    "matches_target": true
+  },
+  "unshielded_lp": {
+    "success": true,
+    "target": [
+      5.0,
+      0.0,
+      0.0
+    ],
+    "objective": 368.0555555555555
+  },
+  "exact": {
+    "slack_monotone": 4.873930810846594,
+    "slack_unrestricted": 4.873930810846594,
+    "feasible_monotone_1e_4": false,
+    "feasible_unrestricted_1e_4": false
+  },
+  "regret": {
+    "max_regret_monotone": 4.909916666666685,
+    "max_regret_unrestricted": 4.909916666666684,
+    "high_low_immediate_advantage": 79.98611111111109
+  },
+  "analytic": {
+    "low_alternative": "q'=(0,0,5)",
+    "low_immediate_advantage": 10.291666666666664,
+    "low_value_bound": 15.437499999999996,
+    "high_mid_alternative": "q'=(0,5,0)",
+    "high_mid_immediate_advantage": 59.1527777777778,
+    "high_required_drop": 177.4583333333334,
+    "high_low_alternative": "q'=(5,0,0)",
+    "high_low_immediate_advantage": 79.98611111111109,
+    "concavity_max_drop": 119.97916666666661,
+    "contradiction_margin": 57.479166666666785,
+    "state0_post": [
+      3.95,
+      3.95,
+      3.56140350877193
+    ],
+    "state1_post": [
+      7.95,
+      7.95,
+      7.56140350877193
+    ],
+    "intervals": {
+      "low": [
+        3.95,
+        4.0
+      ],
+      "high": [
+        7.56140350877193,
+        7.95
+      ]
+    }
+  },
+  "conclusion": "A production-consistent absolute cap q1+q2<=0.57 MW forces a target that no nondecreasing concave continuation value can make unshielded optimal.  The exact occurrence LP is infeasible with slack 4.87, and the occurrence-specific max-regret LP gives 4.91 AUD per 5-minute interval.  The contradiction is the cap-forced split between the high-cash low band and the lower-cash top band."
+}
