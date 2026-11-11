@@ -6,7 +6,7 @@ nonrepresentable: the cap-optimal target cannot be made unshielded optimal by
 any nondecreasing concave continuation value. The explicit contradiction has a
 **57.48 AUD** margin; the occurrence-specific exact LP has Phase-I slack
 **4.87 AUD** and the max-regret LP gives **4.91 AUD**. The original V33
-certificate remains the sharper quantitative separation at **166.67 AUD**.
+certificate remains the larger quantitative separation at **166.67 AUD**.
 
 ## 1. The instance
 
@@ -53,7 +53,8 @@ post-energies are
 
 Compare the target with the top-only bid \(q'=(0,0,5)\). The target earns
 \(a(c_1-c_3)=10.2917\) AUD more immediately. The top-only bid leaves 0.05 MWh
-more energy in the two low-price scenarios, so target optimality implies
+more energy in the two scenarios where the top band does not clear, so target
+optimality implies
 
 \[
 \frac{2}{3}\bigl(V(4)-V(3.95)\bigr)\le 10.2917
@@ -136,7 +137,7 @@ numerical certificate is stronger for this instance.
   the **lower-cash top band**, combined with a mid-band alternative that forces
   a large value drop over a short energy interval. Concavity cannot supply that
   drop while respecting the low-state bound.
-- V33 remains the sharper quantitative certificate: 3 bands, 3 scenarios,
+- V33 remains the larger quantitative certificate: 3 bands, 3 scenarios,
   2 states, every cap \(c<5\), and **166.67 AUD** objective regret. V37’s
   contribution is minimality and production consistency, not a larger number.
 
