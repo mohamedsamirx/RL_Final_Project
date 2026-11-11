@@ -1,32 +1,61 @@
-# V39: certificate-guided cap selection, the single15k exception, and the prefix-theorem decision
+# V39 correction: retrospective cap diagnostics, the single15k exception, and the structural-completion direction
 
-**Status:** applied and theory-closure report. The V38 certificate is turned
-into a deployment filter; the one representable cap event is characterized; and
-the cross-coordinate prefix proof strategy is rejected as insufficient.
+**Status:** corrected and reinterpreted. V39 is a **retrospective diagnostic**,
+not a causal online controller. The representability filter is not a deployment
+rule: an explicit cap is itself implementable with the shield, so
+“nonrepresentable without a shield” does not mean “not deployable with a
+shield.” The correct causal economic check is a chronological expanding-window
+selector (with leave-one-event-out as a robustness check), and both select the
+scalar at every event.
 
-## 1. Certificate-guided cap selection
+## 1. What V39 actually computes
 
-The E5 economic frontier and the V36 exact inverse test are combined. The
-causal rule is:
+The script reads the E5 full-event revenues and the V36/V38 cap
+representability results. It combines them per named historical event. It does
+not run a controller that chooses caps during a battery simulation.
 
-1. test each cap target for common-concave representability;
-2. among representable caps, choose the **largest** (least restrictive) cap;
-3. if no cap is representable, fall back to the scalar reserve \(R=16\).
+There is also a timing mismatch:
 
-The largest-cap rule is consistent with the target LP objective, which is
-nondecreasing in the cap. The smallest-cap rule is also reported as a
-conservative control. Neither rule uses realized event revenue.
+- the representability test uses `t = start + 120` (10 hours into the event);
+- the E5 revenues are full-event simulations beginning at `start`.
+
+Therefore the selection uses information from ten hours into the event to
+choose a controller that supposedly operated from the beginning. That is not a
+valid event-start causal evaluation. The classification is a **post-event
+diagnostic**, and the +388 AUD mean difference is a retrospective combination,
+not an online result.
+
+## 2. Corrected V38 support
+
+The earlier V38 claim of a full-model CVaR impossibility certificate is
+withdrawn (reversed inequality; see `reports/v38/README.md`). What supports the
+cap diagnosis now is:
+
+- the production-consistent 20-band discharge-only test: **24/30** binding-cap
+  cells nonrepresentable, fixed ladder **0/5** (V36 E15);
+- the corrected V38 **mean-objective** full-model certificate: cap target
+  \(q_d=(0.57,0,4.43)\), \(q_c=0\) nonrepresentable over the 17-candidate set
+  with slack **18.41 AUD**, including charging and degradation;
+- the V38 CVaR case is **open**, not a proof.
+
+The V37 production-scaled 3-band separation and the 57.48 AUD analytic margin
+are unaffected.
+
+## 3. Retrospective economic table
 
 | Policy | Mean AUD/event | Min | Wins vs scalar |
 |---|---:|---:|---:|
-| certificate filter, largest representable cap | **96,420** | 2,355 | 1 |
-| certificate filter, smallest representable cap | 95,548 | 2,355 | 0 |
+| certificate-based largest-cap selection | **96,420** | 2,355 | 1 |
+| certificate-based smallest-cap selection | 95,548 | 2,355 | 0 |
 | scalar R=16 | 96,032 | 2,355 | — |
 | unfiltered cap 0.05 | 80,933 | 5,744 | 2 |
 | fixed 4/4/4/0 | 51,050 | 8,631 | 2 |
 | no reserve | 13,534 | 1,368 | 2 |
 
-### 1.1 Per-event selection
+The +388 AUD (+0.4%) largest-cap gain is driven by one event. It is not
+out-of-sample evidence.
+
+### 3.1 Per-event diagnostic
 
 | Event | Representable caps | Selected | Revenue |
 |---|---|---:|---:|
@@ -36,90 +65,114 @@ conservative control. Neither rule uses realized event revenue.
 | 2024-11 long | none | scalar | 109,537 |
 | 2025-06 long high-opp | none | scalar | 196,702 |
 
-The cap is representable only on **single15k**. On that event the fixed ladder
-still beats the best representable cap (14,878 vs 12,894). On 2025-06 the
-unfiltered cap 0.05 earns **197,452**, a +750 AUD edge over the scalar, but it
-is **nonrepresentable** (V36 E15). That is the central applied finding: the
-cap's economic edge is exactly in the cells a concave value-based controller
-cannot represent.
+On 2025-06 the cap 0.05 earns **197,452** vs **196,702** for the scalar, a
++750 AUD edge, but it is nonrepresentable without the shield. **That is not a
+reason to reject the cap.** The cap is the explicit constraint that implements
+the decision; it is deployable with the shield. The economic question is
+whether the cap improves future revenue, not whether a value-only controller
+could reproduce it.
 
-The largest-cap filter's +388 AUD (+0.4%) mean improvement over the scalar is
-driven entirely by one reused event. It is not a statistically robust
-improvement. The smallest-cap filter is worse than the scalar. The filter's
-value is **avoiding unearnable cap revenue**, not producing a new superior
-controller.
+## 4. Correct causal checks: chronological expanding window
 
-## 2. The single15k exception
+The causal selector uses only events **before** the held-out event. At each
+event it chooses the controller with the best mean revenue on the prior events;
+the first event has no history and falls back to the scalar. It does not use the
+held-out event's revenue or its 10-hour-ahead representability information.
 
-Why is single15k representable when the other four events are not?
+| Event | Prior events | Selected | Revenue | Scalar |
+|---|---:|---|---:|---:|
+| 2024-05 long high-opp | 0 | scalar | 160,612 | 160,612 |
+| 2024-06 calm | 1 | scalar | 2,355 | 2,355 |
+| 2024-09 single15k | 2 | scalar | 10,951 | 10,951 |
+| 2024-11 long | 3 | scalar | 109,537 | 109,537 |
+| 2025-06 long high-opp | 4 | scalar | 196,702 | 196,702 |
 
-At cap 0.05 the target uses a low band plus the top band:
-\(q=(0.57,0,4.43)\). The exact occurrence-specific slack is **0.0**. The
-rationalizing value function is **near-linear**:
+The scalar is selected at **every** event. A leave-one-event-out check gives the
+same result (scalar in all five folds). The cap is never selected by a causal
+economic rule on this panel. This is the correct negative deployment result:
+the cap's event-specific gains are not enough to overcome its losses on the
+other events in a causal selection.
+
+## 5. The conceptual correction
+
+The audit’s distinction is decisive:
+
+\[
+\boxed{
+\text{not representable without a shield}
+\ne
+\text{not deployable with a shield}.
+}
+\]
+
+A cap \(q_1+\cdots+q_k\le c\) is itself an optimization constraint. It can
+implement a bid that no common concave continuation value can reproduce. The
+entire point of structural shielding is to implement such decisions. Rejecting
+a cap because it is nonrepresentable without the shield is backwards.
+
+The representability certificate should instead answer:
+
+> Which competing alternatives prevent the desired target from being
+> implemented by the value function alone, and what is the smallest explicit
+> constraint that excludes them while preserving the desired action?
+
+This is **certificate-guided structural policy completion**, not policy
+rejection.
+
+## 6. The single15k exception
+
+The one event with representable caps remains `v27_val_2024_09_single15k`.
 
 | Diagnostic | single15k | 2024-05 long high-opp |
 |---|---:|---:|
 | Exact slack | **0.0** | 1.386 |
-| Linear-fit slope (AUD/MWh) | 317.53 | 351.51 |
-| Max absolute residual (AUD) | **7.60** | 37.77 |
-| RMS residual (AUD) | **3.73** | 26.91 |
+| Linear-fit slope | 317.53 AUD/MWh | 351.51 |
+| Max absolute residual | **7.60 AUD** | 37.77 |
+| RMS residual | **3.73 AUD** | 26.91 |
 | Scenarios above 5000 | 1 | 1 |
-| Scenarios above lowest target band | 3 | 3 |
 
-The single15k cap is a **near-linear boundary case**: the cap binds, but the
+The exception is a **near-linear boundary case**: the cap binds, but the
 induced bid is close enough to a linear-value optimum that a small concave
-correction rationalizes it. The nonrepresentable event requires a much more
-curved value function and still has a positive exact slack. The difference is
-the price geometry (the lowest target band is 94.1 in single15k and 129.1 in
-2024-05), not the simple count of high-price scenarios.
+correction rationalizes it. The exact test is correct.
 
-This is why the exception is real and not a test failure: the exact test is
-correct; the event simply lies near the linear-representable boundary.
+## 7. The new algorithm direction
 
-## 3. Prefix-ladder theory decision
+The audit’s proposed direction is the right one. Given an economically
+motivated target \(q^\star\):
 
-The natural cross-coordinate separation proof is **not sufficient**. The
-obstruction is stronger than the audit's \(y_i=(8,7,6)\), \(y_j=(9,8,7)\)
-example:
+1. Test whether a learned concave value can implement \(q^\star\) without a
+   shield.
+2. If yes, use the value-only optimizer.
+3. If no, use the inverse-optimality certificate to identify the competing
+   alternatives that beat \(q^\star\).
+4. Construct the **smallest price-contingent constraint** that excludes those
+   alternatives while keeping \(q^\star\) feasible.
+5. Evaluate the completed policy \( (V,R) \) on a causal economic objective,
+   penalizing unnecessary protection.
 
-- A kink at \(PE_{i,k}\) changes the derivative at **every** lower post-energy
-  level, including higher bands. The difference equation for band \(b\) sees
-  the sum of kinks above \(PE_{i,b}\), not only the kink at \(PE_{i,b}\).
-- Even with all cross-state kinks outside the other state's interval, the
-  **within-state** superposition remains. For \(B=2\), absorbing the reserve
-  multiplier requires a kink slope \(\delta=\lambda/w_1\), which changes the
-  band-2 condition by \(w_2\delta\). The total-capacity multiplier must satisfy
-  \(\mu\ge (w_2/w_1)\lambda\); if it does not, the construction fails.
-- For a nonbinding state, a cross-state kink **below** its post-energy points
-  shifts its two band conditions by different amounts (\(- \delta\) and
-  \(-w_2\delta\)), which a single total-capacity multiplier cannot absorb. The
-  kink must be **above** the state's points to be constant and harmless.
+Conceptually:
 
-Therefore the general fixed-prefix absorption conjecture remains **open**. The
-defensible results are:
+\[
+\min_{V,R}\quad
+\mathcal L_{\rm economic}(\pi_{V,R})+\lambda\Omega(R)
+\quad\text{subject to}\quad
+\pi_{V,R}\text{ causally implementable}.
+\]
 
-- the all-binding, constant-active-set theorem (proven);
-- the exact occurrence-specific scans: **0/10,622** prefix cells;
-- the B=2 multiplier condition as a sufficient condition for a **single-state**
-  construction, not a general multi-state theorem.
+The cap is the structural completion, not something to filter out. The V40
+proof of concept implements this on the corrected V38 instance: the certificate
+identifies 9 blocking alternatives, the minimal completion is the discharge cap
+plus the top-band cap, and the completed candidate set admits the target with
+mean-objective slack 0. The remaining work is to make the completion
+constructive for the 20-band model and to evaluate it causally. V39’s
+retrospective table is a diagnostic input, not the algorithm.
 
-This is a negative result about the proof strategy, not about the conjecture.
-The exact scans remain the empirical evidence.
+## 8. Files
 
-## 4. December 2026 window
-
-The window remains frozen at 2026-11-09 for **2026-12-01 through 2026-12-07**.
-At the current date (2026-11-11) it is in the future; no data exist and no
-controller was evaluated. The V38/V39 cap results are exploratory and are not
-part of the prospective primary endpoint. The pre-registration file is
-unchanged; its SHA-256 is recorded in
-`reports/v27/v27_future_window_status.json`. No FWER claim is made.
-
-## 5. Files
-
-- `scripts/v39_certificate_guided_cap.py` — cap filter and economic table.
+- `scripts/v39_certificate_guided_cap.py` — retrospective table and LOEO check.
 - `scripts/v39_single15k_exception.py` — exact V and curvature diagnostics.
 - `reports/v39/v39_certificate_guided_cap.json` / `.csv` — policy results.
 - `reports/v39/v39_single15k_exception.json` — exception characterization.
+- `reports/v38/README.md` — corrected full-model certificate.
 - `reports/v27/v27_future_window_status.json` — December status and scope.
 - `tests/test_v39.py` — regression tests.

@@ -153,22 +153,22 @@
     "target"
   ],
   "full_candidate_set": {
-    "min_max_slack": 1875.9135801101636,
+    "min_max_slack": 14.823676190546614,
     "best_combo": [
       1,
-      1
+      0
     ],
     "v_values": [
-      -1784.526619795565,
-      -32.625693986853086,
+      -1421.8636388077646,
+      -1233.1108578644032,
+      -1230.879900752691,
+      -1217.6969721410983,
+      -1095.6703769343594,
+      -119.79563809502682,
       0.0,
-      192.78819501925034,
-      1977.314814814813,
-      16248.584500692754,
-      18000.48542650147,
-      18033.111120488324,
-      18225.899315507573,
-      18292.565982174237
+      0.0,
+      -0.0,
+      0.0
     ],
     "points": [
       3.561403509,
@@ -184,18 +184,18 @@
     ]
   },
   "minimal_zero_mid": {
-    "min_max_slack": 799.9999997049197,
+    "min_max_slack": 0.0,
     "best_combo": [
       0,
       0
     ],
     "v_values": [
-      -42692.26668664797,
-      -38912.00002023423,
-      -38425.6000199813,
-      -3780.2666664137414,
-      0.0,
-      486.4000002529262
+      -7651.913186282433,
+      -2351.703704459079,
+      -1669.7354411605654,
+      -164.26666666666668,
+      -0.0,
+      0.0
     ],
     "points": [
       3.561403509,
@@ -207,13 +207,13 @@
     ]
   },
   "minimal_zero_mid_single_state": {
-    "min_max_slack": 799.9999997049198,
+    "min_max_slack": 0.0,
     "best_combo": [
       0
     ],
     "v_values": [
-      -4266.666666666667,
-      -486.400000252926,
+      -164.26666666666668,
+      -0.0,
       0.0
     ],
     "points": [
@@ -223,22 +223,22 @@
     ]
   },
   "mean_full_candidate_set": {
-    "min_max_slack": 1614.0787035905269,
+    "min_max_slack": 18.414742952064728,
     "best_combo": [
       0,
       0
     ],
     "v_values": [
-      -28703.32640163807,
-      -26165.92084625228,
-      -26118.666680248378,
-      -25839.437512749177,
-      -23254.77779135949,
-      -2584.659721389697,
-      -47.25416600391051,
+      -191.0715761227732,
+      -2.21609220820055,
       0.0,
-      279.229167499193,
-      345.8958341658483
+      13.095090543893775,
+      134.3086205625663,
+      1103.6810901488775,
+      1222.6785279593498,
+      1222.6785279593498,
+      1222.6785279593498,
+      1222.6785279593498
     ],
     "points": [
       3.561403509,
@@ -254,18 +254,18 @@
     ]
   },
   "mean_minimal_zero_mid": {
-    "min_max_slack": 1039.874999831381,
+    "min_max_slack": 0.0,
     "best_combo": [
       0,
       0
     ],
     "v_values": [
-      -42692.266686648,
-      -38912.000020234256,
-      -38425.60001998133,
-      -3780.2666664137437,
+      -8578.207080906206,
+      -2547.136058547813,
+      -1771.1291771117217,
+      -174.24166666666665,
       0.0,
-      486.4000002529265
+      -0.0
     ],
     "points": [
       3.561403509,
@@ -277,13 +277,13 @@
     ]
   },
   "mean_minimal_zero_mid_single_state": {
-    "min_max_slack": 1039.8749998313824,
+    "min_max_slack": 0.0,
     "best_combo": [
       0
     ],
     "v_values": [
-      -4266.666666666667,
-      -486.400000252926,
+      -174.24166666666665,
+      -0.0,
       0.0
     ],
     "points": [
@@ -293,18 +293,18 @@
     ]
   },
   "top_mid_pair": {
-    "min_max_slack": 0.0,
+    "min_max_slack": 2.1002269875466126,
     "best_combo": [
-      0,
+      1,
       0
     ],
     "v_values": [
-      -1104.7666666666696,
-      -912.0000000000032,
-      -900.6000000000033,
-      -88.5999999480004,
-      0.0,
-      11.4
+      -1809.8570369662411,
+      -1626.0155648603288,
+      -1605.6903702995746,
+      -157.96598570402682,
+      -0.0,
+      0.0
     ],
     "points": [
       3.561403509,
@@ -315,5 +315,69 @@
       8.0
     ]
   },
-  "conclusion": "The cap target q_d=(0.57,0,4.43), q_c=0 is cap-optimal in the reduced full model with production cash, charging, degradation, and mean-CVaR.  It is not representable by any common concave V over the full 0/qmax discharge/charge candidate set: the minimum uniform violation is positive (full set 1875.9 AUD; zero+mid minimal pair 800.0 AUD).  The top+mid V37 pair alone is representable; the zero bid is essential in the full model."
+  "v1000e_witness": {
+    "4.0": {
+      "target": {
+        "mean": 6606.831725146199,
+        "min_payoff": 3956.65,
+        "mean_cvar": 8585.156725146198
+      },
+      "zero": {
+        "mean": 4000.0,
+        "min_payoff": 4000.0,
+        "mean_cvar": 6000.0
+      },
+      "mid": {
+        "mean": 6552.04678362573,
+        "min_payoff": 3765.5701754385964,
+        "mean_cvar": 8434.831871345028
+      },
+      "top": {
+        "mean": 6630.190058479532,
+        "min_payoff": 4000.0,
+        "mean_cvar": 8630.190058479533
+      }
+    },
+    "8.0": {
+      "target": {
+        "mean": 10606.831725146198,
+        "min_payoff": 7956.65,
+        "mean_cvar": 14585.156725146197
+      },
+      "zero": {
+        "mean": 8000.0,
+        "min_payoff": 8000.0,
+        "mean_cvar": 12000.0
+      },
+      "mid": {
+        "mean": 10552.04678362573,
+        "min_payoff": 7765.570175438596,
+        "mean_cvar": 14434.831871345028
+      },
+      "top": {
+        "mean": 10630.190058479531,
+        "min_payoff": 8000.0,
+        "mean_cvar": 14630.190058479531
+      }
+    }
+  },
+  "certificate_status": {
+    "mean_objective": {
+      "status": "certified",
+      "slack": 18.414742952064728,
+      "note": "Correct-sign max-slack over the 17-candidate set with beta=0: the cap target is not representable by any common concave V.  This is the valid full-model impossibility certificate."
+    },
+    "cvar": {
+      "status": "open",
+      "extreme_slack": 14.823676190546614,
+      "mixed_weight_grid_min": 14.823676190546614,
+      "note": "The earlier 800/1875 figures were produced by the reversed inequality and are withdrawn.  With the correct sign the zero+mid pair is feasible (slack 0; V(E)=1000E is a witness).  The full extreme-weight CVaR slack is 14.82, and a simplex grid over mixed risk weights finds no lower value, but mixed CVaR duals are not enumerated exactly, so this is numerical evidence, not a proof."
+    },
+    "minimal_zero_mid": {
+      "status": "feasible",
+      "slack": 0.0,
+      "note": "V(E)=1000E makes the target beat both the zero and mid alternatives; the zero+mid pair is not an impossibility certificate."
+    }
+  },
+  "conclusion": "The cap target q_d=(0.57,0,4.43), q_c=0 is cap-optimal in the reduced full model with production cash, charging, degradation, and mean-CVaR.  The valid corrected-sign result is the mean-objective certificate: the target is not representable over the 17-candidate set with slack 18.41 AUD.  The earlier CVaR claims (full 1875.9, zero+mid 800.0) are withdrawn: the zero+mid pair is feasible with V(E)=1000E.  The CVaR impossibility certificate remains open because mixed risk weights are not enumerated exactly; the extreme-weight slack is 14.82 and a mixed-weight grid finds no lower value."
 }

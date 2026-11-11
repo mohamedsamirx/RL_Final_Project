@@ -1,0 +1,153 @@
+{
+  "target": [
+    0.57,
+    0.0,
+    4.43,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "target_objective": {
+    "4.0": 2721.195968709164,
+    "8.0": 3969.376604244748
+  },
+  "certificate_slack": 18.414742952064728,
+  "blockers": [
+    {
+      "label": "d005c000",
+      "objectives": {
+        "4.0": 2721.428423877227,
+        "8.0": 3959.4016042447474
+      },
+      "violations": {
+        "C1_discharge_cap": false,
+        "C2_top_cap": true,
+        "C3_charge_cap": false
+      }
+    },
+    {
+      "label": "d005c005",
+      "objectives": {
+        "4.0": 2739.610711661229,
+        "8.0": 3937.1793820225253
+      },
+      "violations": {
+        "C1_discharge_cap": false,
+        "C2_top_cap": true,
+        "C3_charge_cap": true
+      }
+    },
+    {
+      "label": "d005c050",
+      "objectives": {
+        "4.0": 2721.428423877227,
+        "8.0": 3959.4016042447474
+      },
+      "violations": {
+        "C1_discharge_cap": false,
+        "C2_top_cap": true,
+        "C3_charge_cap": true
+      }
+    },
+    {
+      "label": "d005c500",
+      "objectives": {
+        "4.0": 2721.428423877227,
+        "8.0": 3959.4016042447474
+      },
+      "violations": {
+        "C1_discharge_cap": false,
+        "C2_top_cap": true,
+        "C3_charge_cap": true
+      }
+    },
+    {
+      "label": "d050c000",
+      "objectives": {
+        "4.0": 2721.4284238772266,
+        "8.0": 3987.7913471968127
+      },
+      "violations": {
+        "C1_discharge_cap": true,
+        "C2_top_cap": false,
+        "C3_charge_cap": false
+      }
+    },
+    {
+      "label": "d050c005",
+      "objectives": {
+        "4.0": 2739.610711661229,
+        "8.0": 3965.5691249745905
+      },
+      "violations": {
+        "C1_discharge_cap": true,
+        "C2_top_cap": false,
+        "C3_charge_cap": true
+      }
+    },
+    {
+      "label": "d050c050",
+      "objectives": {
+        "4.0": 2721.4284238772266,
+        "8.0": 3987.7913471968127
+      },
+      "violations": {
+        "C1_discharge_cap": true,
+        "C2_top_cap": false,
+        "C3_charge_cap": true
+      }
+    },
+    {
+      "label": "d050c500",
+      "objectives": {
+        "4.0": 2721.4284238772266,
+        "8.0": 3987.7913471968127
+      },
+      "violations": {
+        "C1_discharge_cap": true,
+        "C2_top_cap": false,
+        "C3_charge_cap": true
+      }
+    },
+    {
+      "label": "d500c005",
+      "objectives": {
+        "4.0": 2714.285615918151,
+        "8.0": 3985.0135694190344
+      },
+      "violations": {
+        "C1_discharge_cap": true,
+        "C2_top_cap": false,
+        "C3_charge_cap": true
+      }
+    }
+  ],
+  "constraints": {
+    "C1_discharge_cap": {
+      "description": "q_d1+q_d2 <= 0.57 MW",
+      "target_feasible": true
+    },
+    "C2_top_cap": {
+      "description": "q_d3 <= 4.43 MW",
+      "target_feasible": true
+    },
+    "C3_charge_cap": {
+      "description": "sum(q_c) <= 0 MWh-equivalent",
+      "target_feasible": true
+    }
+  },
+  "minimal_completion": [
+    "C1_discharge_cap",
+    "C2_top_cap"
+  ],
+  "completed_candidate_labels": [
+    "d000c000",
+    "d000c005",
+    "d000c050",
+    "d000c500",
+    "target"
+  ],
+  "completed_candidate_count": 5,
+  "completed_mean_slack": 0.0,
+  "note": "The corrected mean-objective certificate identifies charging-assisted top/middle bids and the top-only bid as blockers.  The minimal completion is the discharge cap plus the top-band cap plus the charge cap.  The completed candidate set admits the target with mean-objective slack 0.  This is a proof of concept: the constraints implement the desired bid; they are not a reason to reject it."
+}

@@ -44,6 +44,22 @@ def test_certificate_filter_economics():
     ]["mean_revenue"]
 
 
+def test_leave_one_event_out_causal_selector_chooses_scalar():
+    payload = _cap()
+    loeo = payload["causal_leave_one_event_out"]["summary"]
+    assert loeo["selected_counts"] == {"scalar_r16": 5}
+    assert loeo["mean_revenue"] == loeo["scalar_mean"]
+    assert loeo["wins_vs_scalar"] == 0
+
+
+def test_expanding_window_causal_selector_chooses_scalar():
+    payload = _cap()
+    expanding = payload["causal_expanding_window"]["summary"]
+    assert expanding["selected_counts"] == {"scalar_r16": 5}
+    assert expanding["mean_revenue"] == expanding["scalar_mean"]
+    assert expanding["wins_vs_scalar"] == 0
+
+
 def test_single15k_is_near_linear_and_other_event_is_not():
     payload = _exc()
     rows = {row["event"]: row for row in payload["results"]}

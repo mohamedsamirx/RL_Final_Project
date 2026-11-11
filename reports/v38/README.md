@@ -1,120 +1,142 @@
-# V38: full-model certificate with charging and CVaR
+# V38 correction: full-model mean-objective certificate; CVaR case open
 
-**Status:** certified reduced full-model nonrepresentability result. The
-production-consistent cap target survives charging, degradation, and mean-CVaR;
-it is not representable by a common concave continuation value in the reduced
-full model. The certificate is a finite-candidate LP infeasibility with a large
-margin, not a diagnostic.
+**Status:** corrected. The audit’s V38 objection is valid. The inverse inequality
+in the first V38 implementation was reversed, and the advertised
+**800 / 1875 AUD** CVaR impossibility certificate is **withdrawn**. What
+survives is a valid **mean-objective** nonrepresentability certificate with
+slack **18.41 AUD**, plus a corrected numerical CVaR diagnostic that is not a
+proof.
 
-## 1. Model
+## 1. The reversed inequality
 
-The reduced full model has:
-
-- three discharge bands \(p_d=(100,300,15000)\) AUD/MWh;
-- three charge bands \(p_c=(10,50,200)\) AUD/MWh;
-- three scenarios \(\pi=(150,500,20000)\) AUD/MWh, equal weights;
-- \(\Delta t=1/12\) h, \(\eta_d=\eta_c=0.95\), wear \(=10\) AUD/MWh;
-- \(q_{\max}=5\) MW, capacity \(20\) MWh;
-- mean-CVaR with \(\beta=0.5\), \(\alpha=0.2\);
-- absolute cap \(q_1+q_2\le 0.05\) MWh below 5000 AUD/MWh.
-
-The decision variables are \(q_d\in\mathbb R_+^3\), \(q_c\in\mathbb R_+^3\),
-scenario continuation values \(z_s\), VaR \(\zeta\), and tail slacks \(u_s\).
-The objective is
+The first implementation imposed
 
 \[
-\mathbb E[\text{cash}_d+\text{cash}_c+z]
--\beta\left(\zeta+\frac{1}{\alpha S}\sum_s u_s\right),
+U_w(q^\star)-U_w(q)\le t,
 \]
 
-with the exact hypograph cuts and CVaR epigraph rows. Target generation uses
-the same production cash coefficient as the inverse test:
+which says the **target is no better than the alternative**. Target optimality
+requires the opposite:
 
 \[
-\text{cash}_{d,s}=\Delta t\,M^d_s(\pi_s-c_{\rm wear})q_d,\qquad
-\text{cash}_{c,s}=-\Delta t\,M^c_s(\pi_s+c_{\rm wear})q_c.
+\boxed{U_w(q)-U_w(q^\star)\le t.}
 \]
 
-## 2. Cap-optimal target
+The code now uses the correct direction. The audit’s regression witness is
+reproduced exactly.
 
-At \(E=4\) and \(E=8\) MWh, the cap-constrained LP with \(V_0=0\) returns
+### 1.1 The \(V(E)=1000E\) witness
+
+Under the valid nondecreasing concave value \(V(E)=1000E\), with the V38
+scenarios, production cash, \(\Delta t=1/12\), \(\eta=0.95\), wear 10, and
+\(\beta=0.5,\alpha=0.2\):
+
+| Bid | Mean | Mean-CVaR | Target advantage |
+|---|---:|---:|---:|
+| **Target \((0.57,0,4.43)\)** | **6,606.83** | **8,585.16** | — |
+| Zero bid | 4,000.00 | 6,000.00 | +2,585.16 |
+| Middle-only \((0,5,0)\) | 6,552.05 | 8,434.83 | +150.33 |
+| Top-only \((0,0,5)\) | 6,630.19 | 8,630.19 | **−45.03** |
+
+At \(E=8\) the same ordering holds. The target beats the zero and middle bids
+but **loses to the top-only bid**. Therefore the zero+middle pair is feasible,
+and the claimed AUD 800 minimal certificate is false.
+
+## 2. Model and cap target
+
+The reduced full model remains: three discharge bands
+\(p_d=(100,300,15000)\), three charge bands \(p_c=(10,50,200)\), three
+scenarios \(\pi=(150,500,20000)\), production cash, degradation, mean-CVaR
+\(\beta=0.5,\alpha=0.2\), and a 0.05 MWh cap below 5000 AUD/MWh.
+
+The cap-optimal target is
 
 \[
 q_d^\star=(0.57,0,4.43),\qquad q_c^\star=(0,0,0),
 \]
 
-with objective **2789.69 AUD**. The cap binds exactly (0.05 MWh below 5000).
-The unshielded LP returns \(q_d=(5,0,0)\), \(q_c=0\), objective **2893.06 AUD**.
-The cap changes the bid and costs 103.37 AUD in the single-period objective.
+objective **2789.69 AUD**. The unshielded target is \(q_d=(5,0,0)\),
+objective **2893.06 AUD**. The cap binds exactly.
 
-CVaR is active: the target's worst scenario is the low-price scenario, with
-loss \(-6.65\) and CVaR penalty \(3.325\). The target does not charge because
-the total discharge power limit binds; charging would not increase the total
-MW offered.
+## 3. Corrected inverse results
 
-## 3. Inverse test
+The candidate set is all 16 \(0/q_{\max}\) discharge/charge patterns plus the
+target. The CVaR dual set for \(\alpha=0.2,S=3\) is the simplex
+(\(1/(\alpha S)=1.667>1\)).
 
-The target must be optimal for a common concave \(V\) in the **unshielded**
-full model. The CVaR dual set for \(\alpha=0.2\), \(S=3\) is the simplex
-(\(1/(\alpha S)=1.667>1\)), so its extreme points are the one-hot scenario
-weights. For each state we enumerate the CVaR dual weight, solve a linear
-max-slack problem in \(V\), and take the minimum over dual weights.
+| Test | Corrected minimum violation | Status |
+|---|---:|---|
+| Full 17-candidate set, mean objective \(\beta=0\) | **18.41 AUD** | **Certified** |
+| Full 17-candidate set, CVaR \(\beta=0.5\), extreme weights | 14.82 AUD | Numerical only |
+| Minimal zero + middle pair, CVaR | **0.00 AUD** | **Feasible** |
+| Minimal pair at a single state | **0.00 AUD** | **Feasible** |
+| V37 top + middle pair, CVaR | 2.10 AUD | Corrected, not 0 |
+| Full set, mean objective, zero + middle | **0.00 AUD** | Feasible |
 
-The candidate set contains every \(0/q_{\max}\) discharge/charge pattern that
-is energy-feasible at both states, plus the target: 17 actions.
+The **mean-objective certificate** is valid: over the 17-candidate set, no
+common concave \(V\) can make the cap target optimal; the minimum uniform
+violation is 18.41 AUD. This is stable across HiGHS simplex, interior-point, and
+tight-tolerance solves.
 
-### 3.1 Results
+The violated alternatives are charging-assisted top/middle bids such as
+`d050c005` and `d005c005` at \(E=4\), and `d050c500` at \(E=8\). They beat the
+target by 18.41 AUD in the mean objective.
 
-| Test | Minimum uniform violation |
-|---|---:|
-| Full 17-candidate set, \(\beta=0.5\) | **1875.91 AUD** |
-| Minimal zero + mid pair, \(\beta=0.5\) | **800.00 AUD** |
-| Minimal pair at a single state | **800.00 AUD** |
-| Full set, mean objective \(\beta=0\) | **1614.08 AUD** |
-| Minimal pair, mean objective \(\beta=0\) | **1039.87 AUD** |
-| V37 top + mid pair, \(\beta=0.5\) | **0.00 AUD** |
+## 4. The CVaR case is not certified
 
-A positive minimum is a nonrepresentability certificate: no common concave
-value and no CVaR dual can make the cap target optimal. The full-set value is
-larger than the minimal pair because the full set contains additional
-alternatives that the target also fails to dominate.
+The corrected extreme-weight CVaR slack is **14.82 AUD**, and a grid over mixed
+risk weights (including different weights per state) finds no lower value.
+However, the audit is right that an optimum of a nonsmooth risk-adjusted
+objective can require a **convex combination** of active risk weights. The
+analogy is
 
-The V37 top+mid pair is **representable** in the full model. The new essential
-alternative is the **zero bid** \(q=0\): the cap target must be better than
-doing nothing at both states, while the mid-only bid \(q_d=(0,5,0)\) earns more
-immediate cash and leaves different post-energy levels. The two constraints
-conflict across the cap target's post-energy profile.
+\[
+\max_{0\le q\le1}\min\{q,1-q\},
+\]
 
-## 4. What this establishes
+whose optimum is at \(q=0.5\), not at an extreme branch.
 
-- The absolute-cap gap survives **charging, degradation, and active CVaR** in a
-  reduced full model with production units and cash coefficients.
-- The gap is **not** a CVaR artifact: it remains positive with \(\beta=0\)
-  (1614.08 full, 1039.87 minimal).
-- The gap is **not** removed by allowing charging: the full candidate set
-  includes all 0/qmax charge patterns and remains infeasible.
-- The V37 top+mid mechanism alone is representable with CVaR/charging; the
-  zero bid is the new full-model ingredient.
-- Infeasibility over a finite candidate subset is a genuine gap: a larger
-  candidate set cannot restore representability. Feasibility over the subset
-  would only have been a diagnostic.
+For \(\alpha=0.2,S=3\), mixed CVaR weights can arise when two or three
+scenarios tie for the worst payoff. The current implementation enumerates only
+the one-hot extreme points. The grid search is evidence, not a proof. The
+correct CVaR impossibility certificate requires a mixed-weight saddle-point
+formulation (or a branch-and-bound over the risk simplex), and is **open**.
 
-## 5. Limits
+## 5. What survives and what is withdrawn
 
-- The model is a 3-band/3-scenario reduction, not the 20-band production LP.
-- The target and conflicting alternatives do not charge; charging is present
-  and included in the candidate set, but the certificate does not rely on a
-  charge-active alternative.
-- The max-slack is a uniform violation metric, not the exact CVaR regret. It is
-  a valid impossibility margin, not an economic revenue loss.
-- A full 20-band + CVaR + charging separation oracle remains open. The natural
-  next step is a column-generation inverse test: solve the full unshielded LP
-  for a candidate \(V\), add the violating bid, and re-solve the master.
+**Survives:**
 
-## 6. Files
+- The cap-optimal target \(q_d=(0.57,0,4.43)\), \(q_c=0\).
+- A valid **mean-objective** full-model nonrepresentability certificate with
+  slack **18.41 AUD**, including production cash, charging, and degradation.
+- The V37 production-scaled 3-band separation and the \(V=1000E\) regression
+  witness.
 
-- `scripts/v38_full_model_certificate.py` — full LP, target generation, exact
-  CVaR dual enumeration, max-slack inverse test.
-- `reports/v38/v38_full_model_certificate.json` — all targets, candidates,
-  slacks, and ablations.
-- `tests/test_v38.py` — regression tests.
+**Withdrawn:**
+
+- The AUD **800** zero+middle minimal certificate.
+- The AUD **1875.91** full-set CVaR impossibility claim.
+- The statement that the zero bid is the essential full-model alternative.
+- The claim that the V37 top+middle pair is representable with CVaR (corrected
+  slack 2.10).
+- The claim that the full-model gap survives CVaR as a proven result.
+
+## 6. Next steps
+
+1. **Exact mixed CVaR certificate.** Formulate the inverse problem with the
+   primal CVaR epigraph and a mixed-weight saddle-point condition, or use a
+   branch-and-bound over the risk simplex. Do not rely on one-hot enumeration.
+2. **Full 20-band extension.** The current model is a 3-band/3-scenario
+   reduction. A 20-band separation oracle (solve the unshielded LP for a
+   candidate \(V\), add the violating bid, re-solve the master) is the natural
+   next step.
+3. **Mean-objective V38 as the conservative claim.** The 18.41 AUD gap is small
+   but valid; it shows the cap target survives charging and degradation. It does
+   not establish a CVaR gap.
+
+## 7. Files
+
+- `scripts/v38_full_model_certificate.py` — corrected sign, V=1000E witness,
+  mean-objective certificate, CVaR status.
+- `reports/v38/v38_full_model_certificate.json` — corrected results.
+- `tests/test_v38.py` — regression tests, including the audit’s witness.
