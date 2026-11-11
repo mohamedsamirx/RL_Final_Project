@@ -131,18 +131,25 @@ finite-point LP is a computational device for checking those inequalities, not
 an assertion that a concave objective attains its maximum at a vertex.
 \(\square\)
 
-## 4. Theorem: all-binding absorption
+## 4. Conditional theorem: all-binding absorption
 
 **Theorem.** Under the hypotheses of Lemmas 1 and 2 — all prefix constraints
 bind at every state, the last band is interior, and the active set is constant —
 the target is value-representable.
 
-**Proof.** Lemma 1 gives state-invariant post-energy levels and a state-
-independent last-band quantity. The active set is constant, so the shielded KKT
-multipliers are state-invariant. Lemma 2 then gives a common concave \(V\) and
-verifies the unshielded KKT/normal-cone conditions at every state. Concavity of
-the objective makes those conditions sufficient for global optimality.
-\(\square\)
+**Proof sketch.** Lemma 1 gives state-invariant post-energy levels and a
+state-independent last-band quantity. The active set is constant, so the
+shielded KKT multipliers can be chosen state-invariant (the KKT system is
+linear with identical coefficients across states). Lemma 2 then gives a common
+concave \(V\) and verifies the unshielded KKT/normal-cone conditions at every
+state. Concavity of the objective makes those conditions sufficient for global
+optimality.
+
+The remaining unproven step is the **slope-monotonicity lemma**: the
+state-invariant KKT slopes at the fixed post-energy levels must be nonincreasing
+in energy so that the piecewise-linear interpolant is concave. This is not
+established here. It is verified numerically in the all-binding cells of the
+10,622-cell exact scan (0 gaps), but the written proof is conditional on it.
 
 ## 5. The general prefix-ladder problem (absorption unproven)
 
@@ -341,7 +348,7 @@ points is far stronger than interval separation and is not the generic case.
 
 These are obstructions to the **construction**, not counterexamples to
 absorption. The general fixed-prefix conjecture therefore remains **open**.
-The all-binding, constant-active-set theorem (§4) and the exact occurrence
+The conditional all-binding construction (§4) and the exact occurrence
 scans (**0/10,622**) are the defensible results. A B=2 single-state theorem
 holds under \(\mu\ge (w_2/w_1)\lambda\), but it does not extend across
 states without additional conditions.
@@ -380,7 +387,7 @@ fixed, so the lattice proof works.
 |---|---|
 | All-binding prefix ladder ⇒ only \(q_1\) depends on \(E\) | **Proven** (Lemma 1) |
 | State-invariant levels + multipliers ⇒ common concave \(V\) | **Proven** (Lemma 2) |
-| All-binding, constant-active-set absorption | **Proven** |
+| All-binding, constant-active-set absorption | **Conditional**: KKT/normal-cone step valid; slope-monotonicity lemma open; 0 exact gaps in tested cells |
 | Post-energy monotonicity for general \(B\), total-capacity prefix ladder | **Proven** (Lemma 3, Topkis) |
 | General total-capacity prefix-ladder absorption | **Unproven** (kink proof gap); occurrence-exact **0/10,622 prefix cells** |
 | General lower-triangular \(H\) | **No robust counterexample** in 300 cells; 3 raw cases at solver tolerance; 17/300 monotonicity violations |

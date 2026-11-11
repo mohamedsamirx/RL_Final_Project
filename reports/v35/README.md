@@ -50,8 +50,8 @@ certificate: unshielded infeasible, **166.67 AUD** at each state.
 | E17 | Smooth-\(V_0\) stress test | **176 boundary cells, 0 monotonicity violations, 0 gaps** with a smooth strictly concave quadratic \(V_0\). The apparent SLSQP counterexamples were solver failures. |
 
 **What survives.** The analytic V33 theorem, the 166.67 AUD bound, the
-post-energy transformation, the Topkis monotonicity lemma, the all-binding
-absorption theorem, the exact prefix-ladder scans (**0/10,622**), and the
+post-energy transformation, the Topkis monotonicity lemma, the conditional all-binding
+construction (slope-monotonicity lemma open), the exact prefix-ladder scans (**0/10,622**), and the
 production-consistent binding-cap exposure (**24/30** real 20-band cells,
 **0/5** fixed ladder) survive. The general prefix absorption theorem remains
 **unproven** (kink proof gap); the general-\(H\) family is **0/300 robust**
