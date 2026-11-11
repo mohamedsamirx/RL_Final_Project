@@ -159,3 +159,10 @@ def test_e15_binding_cap_is_structurally_exposed():
     )
     assert cap_cells == 30
     assert summary["fixed_4_4_4_0"]["non_representable"] == 0
+
+
+def test_e17_smooth_v0_supports_monotonicity():
+    payload = json.loads((OUT / "v35_e17_smooth_v0.json").read_text())
+    assert payload["valid_boundary_cells"] >= 100
+    assert payload["monotonicity_violations"] == 0
+    assert payload["gaps"] == 0
