@@ -6,6 +6,8 @@ import json
 import math
 from pathlib import Path
 
+import numpy as np
+
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +32,7 @@ def test_all_nonrepresentable_cells_are_completed():
     assert payload["nonrepresentable"] == 24
     assert payload["minimal_completed"] == 24
     assert payload["minimal_failures"] == 0
+    assert payload["lower_threshold_level_works"] == 0
     assert payload["minimal_thresholds"] == pytest.approx(
         [333.20772971909633, 627.0421789801134], abs=1e-9
     )
@@ -71,6 +74,20 @@ def test_single15k_needs_no_shield():
     assert all(row["base_representable"] for row in rows)
     assert all(math.isnan(row["minimal_threshold"]) for row in rows)
     assert all(row["certificate"] is None for row in rows)
+
+
+def test_lower_threshold_level_sweep_finds_nothing():
+    payload = _payload()
+    rows = [row for row in payload["rows"] if not row["base_representable"]]
+    assert len(rows) == 24
+    assert all(not row["lower_threshold_level_works"] for row in rows)
+
+
+def test_nonbinding_cap_vertices_include_all_bands():
+    from v35_common import capped_simplex_vertices
+    verts = capped_simplex_vertices(20, 5.0, list(range(7)), 5.0)
+    assert len(verts) == 21
+    assert any(np.allclose(v, 5.0 * np.eye(20)[19]) for v in verts)
 
 
 def test_every_completion_has_a_certificate():

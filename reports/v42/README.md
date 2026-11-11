@@ -25,7 +25,9 @@ L e_i+(q_{\max}-L)e_j\ (i\in C,\ j\notin C),
 \]
 
 with \(C=\{b:p_b\le t\}\). This includes every fractional cap-active bid that
-filtering the original simplex misses.
+filtering the original simplex misses. At \(L=q_{\max}\) the cap is nonbinding
+and the vertex set is the full simplex; the implementation includes the
+uncapped bands in that case.
 
 The inverse test is the exact normal-cone LP at the target post-energy points:
 
@@ -113,9 +115,11 @@ The JSON fields are `certificate.points`, `certificate.v_values`,
 
 The cap level is the target’s tight usage, so it is minimal for the threshold.
 The threshold search takes the first grid value whose exact normal-cone slack
-is zero; the immediately lower threshold has positive slack. This is a finite,
-certified minimality result **within the grid threshold family**, not a claim
-over all possible constraint shapes.
+is zero; the immediately lower threshold has positive slack. A **level sweep**
+at that lower threshold, up to 0.40 MWh, finds no completion in **24/24** cells,
+so the minimal threshold is robust to level relaxation within the grid family.
+This is a finite, certified minimality result **within the grid threshold
+family**, not a claim over all possible constraint shapes.
 
 ## 6. Novelty boundary
 

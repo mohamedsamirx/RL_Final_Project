@@ -549,10 +549,12 @@ def capped_simplex_vertices(
                 v[i] = level
                 v[j] = qmax - level
                 out.append(v)
-    elif level > 1e-12:
-        for i in capped:
+    else:
+        # Nonbinding cap: every simplex vertex is feasible, including the
+        # uncapped bands.  The 0 < L < Q branch above omits them at L=Q.
+        for j in uncapped:
             v = np.zeros(n)
-            v[i] = qmax
+            v[j] = qmax
             out.append(v)
     unique: list[np.ndarray] = []
     for v in out:
