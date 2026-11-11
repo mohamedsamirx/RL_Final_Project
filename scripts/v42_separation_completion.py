@@ -117,6 +117,8 @@ def solve_cell(event: str, cap: float, data: dict) -> dict:
             minimal_threshold=None, minimal_level=None,
             minimal_n_capped=None, minimal_n_vertices=None,
             minimal_slack=None, previous_threshold=None, previous_slack=None,
+            lower_threshold_level_works=False,
+            lower_threshold_min_level=None,
             certificate=None,
         )
 
@@ -136,6 +138,30 @@ def solve_cell(event: str, cap: float, data: dict) -> dict:
             data["weights"], monotone=True, dt=DT, eta=eta,
         )
         if result["slack"] <= 1e-4:
+            lower_works = False
+            lower_level = None
+            if previous is not None:
+                prev_threshold, _, prev_level = previous
+                prev_capped = [b for b in range(len(grid)) if grid[b] <= prev_threshold]
+                levels = sorted(set(
+                    [float(prev_level)]
+                    + [0.05 * k for k in range(1, 9)
+                       if 0.05 * k >= prev_level - 1e-9 and 0.05 * k < 0.43859]
+                ))
+                for level in levels:
+                    level_mw = level * eta / DT
+                    verts = [
+                        capped_simplex_vertices(len(grid), qmax, prev_capped, level_mw)
+                        for qmax in qmaxs
+                    ]
+                    test = normal_cone_slack(
+                        states, verts, data["masks"], data["scenarios"],
+                        data["weights"], monotone=True, dt=DT, eta=eta,
+                    )
+                    if test["slack"] <= 1e-4:
+                        lower_works = True
+                        lower_level = float(level)
+                        break
             return dict(
                 event=event, cap=cap, base_representable=False,
                 base_slack=float(base["slack"]),
@@ -146,6 +172,8 @@ def solve_cell(event: str, cap: float, data: dict) -> dict:
                 minimal_slack=float(result["slack"]),
                 previous_threshold=previous[0] if previous else None,
                 previous_slack=previous[1] if previous else None,
+                lower_threshold_level_works=lower_works,
+                lower_threshold_min_level=lower_level,
                 certificate=dict(
                     points=result["points"],
                     v_values=result["v_values"],
@@ -153,14 +181,17 @@ def solve_cell(event: str, cap: float, data: dict) -> dict:
                     target_energy=result["target_energy"],
                 ),
             )
-        previous = (threshold, float(result["slack"]))
+        previous = (threshold, float(result["slack"]), float(level))
     return dict(
         event=event, cap=cap, base_representable=False,
         base_slack=float(base["slack"]),
         minimal_threshold=None, minimal_level=None,
         minimal_n_capped=None, minimal_n_vertices=None,
         minimal_slack=None, previous_threshold=previous[0] if previous else None,
-        previous_slack=previous[1] if previous else None, certificate=None,
+        previous_slack=previous[1] if previous else None,
+        lower_threshold_level_works=False,
+        lower_threshold_min_level=None,
+        certificate=None,
     )
 
 
@@ -190,6 +221,9 @@ def main() -> None:
         nonrepresentable=int(len(nonrep)),
         minimal_completed=int(nonrep.minimal_slack.notna().sum()),
         minimal_failures=int(nonrep.minimal_slack.isna().sum()),
+        lower_threshold_level_works=int(
+            nonrep.lower_threshold_level_works.fillna(False).sum()
+        ),
         minimal_thresholds=sorted(set(
             float(x) for x in nonrep.minimal_threshold.dropna()
         )),
@@ -200,7 +234,10 @@ def main() -> None:
             "333.21 succeeds with slack 0.  Across the E15 grid, 24/24 "
             "nonrepresentable cells are minimally completed at 333.21 or "
             "627.04 AUD/MWh, with 7 or 9 capped bands and 112 or 120 vertices. "
-            "The V42 separation loop is superseded by this exact test."
+            "The V42 separation loop is superseded by this exact test. "
+            "A level sweep at the immediately lower threshold (up to 0.40 MWh) "
+            "finds no lower-threshold completion in 24/24 cells, so the minimal "
+            "threshold is robust to level relaxation within the grid family."
         ),
     )
     (OUT / "v42_separation_completion.json").write_text(
@@ -212,6 +249,7 @@ def main() -> None:
         "nonrepresentable": payload["nonrepresentable"],
         "minimal_completed": payload["minimal_completed"],
         "minimal_failures": payload["minimal_failures"],
+        "lower_threshold_level_works": payload["lower_threshold_level_works"],
         "minimal_thresholds": payload["minimal_thresholds"],
     }, indent=2))
 

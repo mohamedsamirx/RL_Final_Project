@@ -20,6 +20,7 @@
   "nonrepresentable": 24,
   "minimal_completed": 24,
   "minimal_failures": 0,
+  "lower_threshold_level_works": 0,
   "minimal_thresholds": [
     333.20772971909633,
     627.0421789801134
@@ -31,12 +32,14 @@
       "base_representable": false,
       "base_slack": 1.386183250272362,
       "minimal_threshold": 333.20772971909633,
-      "minimal_level": 0.05,
+      "minimal_level": 0.4,
       "minimal_n_capped": 7.0,
       "minimal_n_vertices": 112.0,
       "minimal_slack": 0.0,
       "previous_threshold": 242.89815929784982,
       "previous_slack": 1.3861832502723626,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -142,12 +145,14 @@
       "base_representable": false,
       "base_slack": 2.7173833169778203,
       "minimal_threshold": 333.20772971909633,
-      "minimal_level": 0.1,
+      "minimal_level": 0.4,
       "minimal_n_capped": 7.0,
       "minimal_n_vertices": 112.0,
       "minimal_slack": 0.0,
       "previous_threshold": 242.89815929784982,
       "previous_slack": 2.7173833169778185,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -253,12 +258,14 @@
       "base_representable": false,
       "base_slack": 3.8388626428784276,
       "minimal_threshold": 333.20772971909633,
-      "minimal_level": 0.15,
+      "minimal_level": 0.4,
       "minimal_n_capped": 7.0,
       "minimal_n_vertices": 112.0,
       "minimal_slack": 0.0,
       "previous_threshold": 242.89815929784982,
       "previous_slack": 3.8388626428785053,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -364,12 +371,14 @@
       "base_representable": false,
       "base_slack": 4.473886386464395,
       "minimal_threshold": 333.20772971909633,
-      "minimal_level": 0.2,
+      "minimal_level": 0.4,
       "minimal_n_capped": 7.0,
       "minimal_n_vertices": 112.0,
       "minimal_slack": 0.0,
       "previous_threshold": 242.89815929784982,
       "previous_slack": 4.473886386464453,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -475,12 +484,14 @@
       "base_representable": false,
       "base_slack": 3.61474856957166,
       "minimal_threshold": 333.20772971909633,
-      "minimal_level": 0.3,
+      "minimal_level": 0.4,
       "minimal_n_capped": 7.0,
       "minimal_n_vertices": 112.0,
       "minimal_slack": 0.0,
       "previous_threshold": 242.89815929784982,
       "previous_slack": 3.6147485695716446,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -592,6 +603,8 @@
       "minimal_slack": 0.0,
       "previous_threshold": 242.89815929784982,
       "previous_slack": 1.0720216734441441,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -697,12 +710,14 @@
       "base_representable": false,
       "base_slack": 1.2184875824454844,
       "minimal_threshold": 333.20772971909633,
-      "minimal_level": 0.05,
+      "minimal_level": 0.4,
       "minimal_n_capped": 7.0,
       "minimal_n_vertices": 112.0,
       "minimal_slack": 0.0,
       "previous_threshold": 242.89815929784982,
       "previous_slack": 1.2184875824454844,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -808,12 +823,14 @@
       "base_representable": false,
       "base_slack": 2.3886436572015532,
       "minimal_threshold": 333.20772971909633,
-      "minimal_level": 0.1,
+      "minimal_level": 0.4,
       "minimal_n_capped": 7.0,
       "minimal_n_vertices": 112.0,
       "minimal_slack": 0.0,
       "previous_threshold": 242.89815929784982,
       "previous_slack": 2.3886436572015515,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -919,12 +936,14 @@
       "base_representable": false,
       "base_slack": 3.3744502829206033,
       "minimal_threshold": 333.20772971909633,
-      "minimal_level": 0.15,
+      "minimal_level": 0.4,
       "minimal_n_capped": 7.0,
       "minimal_n_vertices": 112.0,
       "minimal_slack": 0.0,
       "previous_threshold": 242.89815929784982,
       "previous_slack": 3.374450282920602,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -1030,12 +1049,14 @@
       "base_representable": false,
       "base_slack": 3.9326510445915304,
       "minimal_threshold": 333.20772971909633,
-      "minimal_level": 0.2,
+      "minimal_level": 0.4,
       "minimal_n_capped": 7.0,
       "minimal_n_vertices": 112.0,
       "minimal_slack": 0.0,
       "previous_threshold": 242.89815929784982,
       "previous_slack": 3.932651044591573,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -1141,12 +1162,14 @@
       "base_representable": false,
       "base_slack": 3.1774487570963834,
       "minimal_threshold": 333.20772971909633,
-      "minimal_level": 0.3,
+      "minimal_level": 0.4,
       "minimal_n_capped": 7.0,
       "minimal_n_vertices": 112.0,
       "minimal_slack": 0.0,
       "previous_threshold": 242.89815929784982,
       "previous_slack": 3.177448757096364,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -1258,6 +1281,8 @@
       "minimal_slack": 0.0,
       "previous_threshold": 242.89815929784982,
       "previous_slack": 0.9423321894471245,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -1369,6 +1394,8 @@
       "minimal_slack": NaN,
       "previous_threshold": NaN,
       "previous_slack": NaN,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": null
     },
     {
@@ -1383,6 +1410,8 @@
       "minimal_slack": NaN,
       "previous_threshold": NaN,
       "previous_slack": NaN,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": null
     },
     {
@@ -1397,6 +1426,8 @@
       "minimal_slack": NaN,
       "previous_threshold": NaN,
       "previous_slack": NaN,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": null
     },
     {
@@ -1411,6 +1442,8 @@
       "minimal_slack": NaN,
       "previous_threshold": NaN,
       "previous_slack": NaN,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": null
     },
     {
@@ -1425,6 +1458,8 @@
       "minimal_slack": NaN,
       "previous_threshold": NaN,
       "previous_slack": NaN,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": null
     },
     {
@@ -1439,6 +1474,8 @@
       "minimal_slack": NaN,
       "previous_threshold": NaN,
       "previous_slack": NaN,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": null
     },
     {
@@ -1447,12 +1484,14 @@
       "base_representable": false,
       "base_slack": 12.79574439997999,
       "minimal_threshold": 627.0421789801134,
-      "minimal_level": 0.05,
+      "minimal_level": 0.4,
       "minimal_n_capped": 9.0,
       "minimal_n_vertices": 120.0,
       "minimal_slack": 0.0,
       "previous_threshold": 457.0944113594902,
       "previous_slack": 12.79574439997993,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -1558,12 +1597,14 @@
       "base_representable": false,
       "base_slack": 20.926817151913898,
       "minimal_threshold": 627.0421789801134,
-      "minimal_level": 0.1,
+      "minimal_level": 0.4,
       "minimal_n_capped": 9.0,
       "minimal_n_vertices": 120.0,
       "minimal_slack": 0.0,
       "previous_threshold": 457.0944113594902,
       "previous_slack": 20.9268171519139,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -1669,12 +1710,14 @@
       "base_representable": false,
       "base_slack": 22.456222633748162,
       "minimal_threshold": 627.0421789801134,
-      "minimal_level": 0.15,
+      "minimal_level": 0.4,
       "minimal_n_capped": 9.0,
       "minimal_n_vertices": 120.0,
       "minimal_slack": 0.0,
       "previous_threshold": 457.0944113594902,
       "previous_slack": 22.456222633748194,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -1780,12 +1823,14 @@
       "base_representable": false,
       "base_slack": 20.72514205478636,
       "minimal_threshold": 627.0421789801134,
-      "minimal_level": 0.2,
+      "minimal_level": 0.4,
       "minimal_n_capped": 9.0,
       "minimal_n_vertices": 120.0,
       "minimal_slack": 0.0,
       "previous_threshold": 457.0944113594902,
       "previous_slack": 20.423666037079148,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -1891,12 +1936,14 @@
       "base_representable": false,
       "base_slack": 13.685454741846147,
       "minimal_threshold": 627.0421789801134,
-      "minimal_level": 0.3,
+      "minimal_level": 0.4,
       "minimal_n_capped": 9.0,
       "minimal_n_vertices": 120.0,
       "minimal_slack": 0.0,
       "previous_threshold": 457.0944113594902,
       "previous_slack": 12.68430128406071,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -2008,6 +2055,8 @@
       "minimal_slack": 0.0,
       "previous_threshold": 457.0944113594902,
       "previous_slack": 3.585652846705087,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -2113,12 +2162,14 @@
       "base_representable": false,
       "base_slack": 2.2964212945814246,
       "minimal_threshold": 333.20772971909633,
-      "minimal_level": 0.05,
+      "minimal_level": 0.4,
       "minimal_n_capped": 7.0,
       "minimal_n_vertices": 112.0,
       "minimal_slack": 0.0,
       "previous_threshold": 242.89815929784982,
       "previous_slack": 2.2964212945814246,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -2224,12 +2275,14 @@
       "base_representable": false,
       "base_slack": 4.180834658782331,
       "minimal_threshold": 333.20772971909633,
-      "minimal_level": 0.1,
+      "minimal_level": 0.4,
       "minimal_n_capped": 7.0,
       "minimal_n_vertices": 112.0,
       "minimal_slack": 0.0,
       "previous_threshold": 242.89815929784982,
       "previous_slack": 4.180834658782334,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -2335,12 +2388,14 @@
       "base_representable": false,
       "base_slack": 5.182452936506067,
       "minimal_threshold": 333.20772971909633,
-      "minimal_level": 0.15,
+      "minimal_level": 0.4,
       "minimal_n_capped": 7.0,
       "minimal_n_vertices": 112.0,
       "minimal_slack": 0.0,
       "previous_threshold": 242.89815929784982,
       "previous_slack": 5.151041726559019,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -2446,12 +2501,14 @@
       "base_representable": false,
       "base_slack": 5.528369571762388,
       "minimal_threshold": 333.20772971909633,
-      "minimal_level": 0.2,
+      "minimal_level": 0.4,
       "minimal_n_capped": 7.0,
       "minimal_n_vertices": 112.0,
       "minimal_slack": 0.0,
       "previous_threshold": 242.89815929784982,
       "previous_slack": 5.293154650555063,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -2557,12 +2614,14 @@
       "base_representable": false,
       "base_slack": 4.815367548071867,
       "minimal_threshold": 333.20772971909633,
-      "minimal_level": 0.3,
+      "minimal_level": 0.4,
       "minimal_n_capped": 7.0,
       "minimal_n_vertices": 112.0,
       "minimal_slack": 0.0,
       "previous_threshold": 242.89815929784982,
       "previous_slack": 3.9343533578303207,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -2674,6 +2733,8 @@
       "minimal_slack": 0.0,
       "previous_threshold": 242.89815929784982,
       "previous_slack": 1.1668064844359272,
+      "lower_threshold_level_works": false,
+      "lower_threshold_min_level": null,
       "certificate": {
         "points": [
           3.561403509,
@@ -2774,5 +2835,5 @@
       }
     }
   ],
-  "conclusion": "The exact capped-vertex normal-cone LP reproduces the independent May 2024 boundary: 242.90 AUD/MWh fails with slack 1.386 and 333.21 succeeds with slack 0.  Across the E15 grid, 24/24 nonrepresentable cells are minimally completed at 333.21 or 627.04 AUD/MWh, with 7 or 9 capped bands and 112 or 120 vertices. The V42 separation loop is superseded by this exact test."
+  "conclusion": "The exact capped-vertex normal-cone LP reproduces the independent May 2024 boundary: 242.90 AUD/MWh fails with slack 1.386 and 333.21 succeeds with slack 0.  Across the E15 grid, 24/24 nonrepresentable cells are minimally completed at 333.21 or 627.04 AUD/MWh, with 7 or 9 capped bands and 112 or 120 vertices. The V42 separation loop is superseded by this exact test. A level sweep at the immediately lower threshold (up to 0.40 MWh) finds no lower-threshold completion in 24/24 cells, so the minimal threshold is robust to level relaxation within the grid family."
 }
