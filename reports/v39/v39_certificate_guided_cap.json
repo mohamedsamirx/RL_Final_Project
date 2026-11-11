@@ -1,0 +1,181 @@
+{
+  "events": [
+    "v27_val_2024_05_long_highopp",
+    "v27_val_2024_06_calm",
+    "v27_val_2024_09_single15k",
+    "v27_val_2024_11_long",
+    "v27_val_2025_06_long_highopp"
+  ],
+  "caps": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3
+  ],
+  "panel": "reused V27 validation events; not a fresh holdout",
+  "rows": [
+    {
+      "event": "v27_val_2024_05_long_highopp",
+      "representable_caps": [],
+      "filtered_controller": "scalar_r16",
+      "filtered_revenue": 160612.42844055168,
+      "least_restrictive_controller": "scalar_r16",
+      "least_restrictive_revenue": 160612.42844055168,
+      "unfiltered_cap_0_05": 89580.46600809014,
+      "scalar": 160612.42844055168,
+      "fixed": 58198.79522607873,
+      "no_reserve": 4229.543645880403,
+      "oracle_representable_cap": null,
+      "oracle_all_cap": [
+        0.05,
+        89580.46600809014
+      ]
+    },
+    {
+      "event": "v27_val_2024_06_calm",
+      "representable_caps": [],
+      "filtered_controller": "scalar_r16",
+      "filtered_revenue": 2355.236988108045,
+      "least_restrictive_controller": "scalar_r16",
+      "least_restrictive_revenue": 2355.236988108045,
+      "unfiltered_cap_0_05": 5744.08950890656,
+      "scalar": 2355.236988108045,
+      "fixed": 8631.358187798327,
+      "no_reserve": 9125.625746325715,
+      "oracle_representable_cap": null,
+      "oracle_all_cap": [
+        0.3,
+        9500.905724272994
+      ]
+    },
+    {
+      "event": "v27_val_2024_09_single15k",
+      "representable_caps": [
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.3
+      ],
+      "filtered_controller": "absolute_cap_0.05",
+      "filtered_revenue": 8532.74455436071,
+      "least_restrictive_controller": "absolute_cap_0.30",
+      "least_restrictive_revenue": 12893.673801015557,
+      "unfiltered_cap_0_05": 8532.74455436071,
+      "scalar": 10951.490780689324,
+      "fixed": 14877.952816864054,
+      "no_reserve": 14877.952816864054,
+      "oracle_representable_cap": [
+        0.3,
+        12893.673801015557
+      ],
+      "oracle_all_cap": [
+        0.3,
+        12893.673801015557
+      ]
+    },
+    {
+      "event": "v27_val_2024_11_long",
+      "representable_caps": [],
+      "filtered_controller": "scalar_r16",
+      "filtered_revenue": 109536.71181318436,
+      "least_restrictive_controller": "scalar_r16",
+      "least_restrictive_revenue": 109536.71181318436,
+      "unfiltered_cap_0_05": 103355.53307834217,
+      "scalar": 109536.71181318436,
+      "fixed": 92153.47921671395,
+      "no_reserve": 1367.5091602558095,
+      "oracle_representable_cap": null,
+      "oracle_all_cap": [
+        0.05,
+        103355.53307834217
+      ]
+    },
+    {
+      "event": "v27_val_2025_06_long_highopp",
+      "representable_caps": [],
+      "filtered_controller": "scalar_r16",
+      "filtered_revenue": 196701.95882346027,
+      "least_restrictive_controller": "scalar_r16",
+      "least_restrictive_revenue": 196701.95882346027,
+      "unfiltered_cap_0_05": 197451.83983563795,
+      "scalar": 196701.95882346027,
+      "fixed": 81387.4337528077,
+      "no_reserve": 38071.38726453771,
+      "oracle_representable_cap": null,
+      "oracle_all_cap": [
+        0.05,
+        197451.83983563795
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "policy": "certificate_filtered_smallest_cap",
+      "mean_revenue": 95547.81612393302,
+      "min_revenue": 2355.236988108045,
+      "wins_vs_scalar": 0,
+      "total_revenue": 477739.0806196651
+    },
+    {
+      "policy": "certificate_filtered_largest_cap",
+      "mean_revenue": 96420.00197326399,
+      "min_revenue": 2355.236988108045,
+      "wins_vs_scalar": 1,
+      "total_revenue": 482100.00986631995
+    },
+    {
+      "policy": "unfiltered_cap_0.05",
+      "mean_revenue": 80932.9345970675,
+      "min_revenue": 5744.08950890656,
+      "wins_vs_scalar": 2,
+      "total_revenue": 404664.6729853375
+    },
+    {
+      "policy": "scalar_r16",
+      "mean_revenue": 96031.56536919874,
+      "min_revenue": 2355.236988108045,
+      "wins_vs_scalar": 0,
+      "total_revenue": 480157.8268459937
+    },
+    {
+      "policy": "fixed_4_4_4_0",
+      "mean_revenue": 51049.803840052555,
+      "min_revenue": 8631.358187798327,
+      "wins_vs_scalar": 2,
+      "total_revenue": 255249.01920026276
+    },
+    {
+      "policy": "no_reserve",
+      "mean_revenue": 13534.403726772736,
+      "min_revenue": 1367.5091602558095,
+      "wins_vs_scalar": 2,
+      "total_revenue": 67672.01863386368
+    },
+    {
+      "policy": "oracle_representable_cap",
+      "mean_revenue": 12893.673801015557,
+      "min_revenue": 12893.673801015557,
+      "wins_vs_scalar": 1,
+      "total_revenue": 12893.673801015557
+    },
+    {
+      "policy": "oracle_all_cap",
+      "mean_revenue": 82556.48368947176,
+      "min_revenue": 9500.905724272994,
+      "wins_vs_scalar": 3,
+      "total_revenue": 412782.41844735877
+    }
+  ],
+  "key_findings": [
+    "Only the single15k event has representable caps (all five tested).",
+    "On single15k the fixed ladder (14,878) beats the best representable cap (12,894).",
+    "On the 2025-06 event, cap 0.05 earns 197,452 vs 196,702 for the scalar, a +750 AUD edge, but it is nonrepresentable.",
+    "The smallest-cap filter uses cap 0.05 on single15k and the scalar elsewhere; its mean is below the scalar.",
+    "The largest-representable-cap filter uses cap 0.30 on single15k and the scalar elsewhere; its mean is 96,420, a +388 AUD (+0.4%) improvement over the scalar, driven by one reused event.",
+    "The fixed ladder beats the best representable cap on single15k (14,878 vs 12,894), so a portfolio with the fixed ladder would do slightly better still.",
+    "The target LP objective increases with the cap and cannot rank caps economically; the smallest-cap rule is conservative, not an oracle."
+  ],
+  "conclusion": "The absolute cap is economically valuable but not deployable by a common-concave value-based controller on four of five reused events. The certificate filter prevents using unearnable cap revenue.  The largest-representable-cap rule gives a small +0.4% mean gain over the scalar, driven by one event and not statistically robust; the smallest-cap rule is worse.  The cap's large gains remain nonrepresentable.  The cap needs an explicit shield or a non-concave controller, not a larger value function."
+}

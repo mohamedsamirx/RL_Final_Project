@@ -1,0 +1,248 @@
+{
+  "cap_mwh": 0.05,
+  "results": [
+    {
+      "event": "v27_val_2024_09_single15k",
+      "cap_mwh": 0.05,
+      "exact_slack": 0.0,
+      "representable": true,
+      "target_per_state": [
+        {
+          "energy": 4.0,
+          "nonzero_bands": [
+            {
+              "band": 4,
+              "price": 177.06526748350637,
+              "quantity": 0.5700000000000001
+            },
+            {
+              "band": 18,
+              "price": 14798.073975964426,
+              "quantity": 4.43
+            }
+          ],
+          "post_energy": [
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            3.95,
+            3.56140350877193
+          ]
+        },
+        {
+          "energy": 8.0,
+          "nonzero_bands": [
+            {
+              "band": 4,
+              "price": 177.06526748350637,
+              "quantity": 0.5700000000000001
+            },
+            {
+              "band": 18,
+              "price": 14798.073975964426,
+              "quantity": 4.43
+            }
+          ],
+          "post_energy": [
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            7.95,
+            7.56140350877193
+          ]
+        },
+        {
+          "energy": 12.0,
+          "nonzero_bands": [
+            {
+              "band": 4,
+              "price": 177.06526748350637,
+              "quantity": 0.5700000000000001
+            },
+            {
+              "band": 18,
+              "price": 14798.073975964426,
+              "quantity": 4.43
+            }
+          ],
+          "post_energy": [
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            11.95,
+            11.56140350877193
+          ]
+        },
+        {
+          "energy": 16.0,
+          "nonzero_bands": [
+            {
+              "band": 2,
+              "price": 94.09178165055287,
+              "quantity": 0.5700000000000001
+            },
+            {
+              "band": 18,
+              "price": 14798.073975964426,
+              "quantity": 4.43
+            }
+          ],
+          "post_energy": [
+            16.0,
+            16.0,
+            16.0,
+            16.0,
+            15.95,
+            15.95,
+            15.56140350877193
+          ]
+        }
+      ],
+      "line_slope_aud_mwh": 317.528790310014,
+      "line_intercept_aud": -2540.9884777043007,
+      "max_abs_residual_aud": 7.601272464670728,
+      "rms_residual_aud": 3.7282111663628132,
+      "n_scenarios": 7,
+      "n_scenarios_above_5000": 1,
+      "lowest_target_band_price": 94.09178165055287,
+      "n_scenarios_above_lowest_band": 3,
+      "scenarios": [
+        -20.7630235,
+        5.542074000000025,
+        53.42714600000001,
+        75.349722,
+        130.0,
+        344.82512849999875,
+        15000.0
+      ]
+    },
+    {
+      "event": "v27_val_2024_05_long_highopp",
+      "cap_mwh": 0.05,
+      "exact_slack": 1.386183250272383,
+      "representable": false,
+      "target_per_state": [
+        {
+          "energy": 4.0,
+          "nonzero_bands": [
+            {
+              "band": 3,
+              "price": 129.07511954654473,
+              "quantity": 0.5700000000000001
+            },
+            {
+              "band": 18,
+              "price": 14798.073975964426,
+              "quantity": 4.43
+            }
+          ],
+          "post_energy": [
+            4.0,
+            4.0,
+            4.0,
+            4.0,
+            3.95,
+            3.95,
+            3.56140350877193
+          ]
+        },
+        {
+          "energy": 8.0,
+          "nonzero_bands": [
+            {
+              "band": 3,
+              "price": 129.07511954654473,
+              "quantity": 0.5700000000000001
+            },
+            {
+              "band": 18,
+              "price": 14798.073975964426,
+              "quantity": 4.43
+            }
+          ],
+          "post_energy": [
+            8.0,
+            8.0,
+            8.0,
+            8.0,
+            7.95,
+            7.95,
+            7.56140350877193
+          ]
+        },
+        {
+          "energy": 12.0,
+          "nonzero_bands": [
+            {
+              "band": 3,
+              "price": 129.07511954654473,
+              "quantity": 0.5700000000000001
+            },
+            {
+              "band": 18,
+              "price": 14798.073975964426,
+              "quantity": 4.43
+            }
+          ],
+          "post_energy": [
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            11.95,
+            11.95,
+            11.56140350877193
+          ]
+        },
+        {
+          "energy": 16.0,
+          "nonzero_bands": [
+            {
+              "band": 3,
+              "price": 129.07511954654473,
+              "quantity": 0.5700000000000001
+            },
+            {
+              "band": 18,
+              "price": 14798.073975964426,
+              "quantity": 4.43
+            }
+          ],
+          "post_energy": [
+            16.0,
+            16.0,
+            16.0,
+            16.0,
+            15.95,
+            15.95,
+            15.56140350877193
+          ]
+        }
+      ],
+      "line_slope_aud_mwh": 351.50975844449437,
+      "line_intercept_aud": -2826.299394842007,
+      "max_abs_residual_aud": 37.77300822252323,
+      "rms_residual_aud": 26.914319415909773,
+      "n_scenarios": 7,
+      "n_scenarios_above_5000": 1,
+      "lowest_target_band_price": 129.07511954654473,
+      "n_scenarios_above_lowest_band": 3,
+      "scenarios": [
+        -7.8412019999999885,
+        88.222218,
+        107.50064200000001,
+        116.440936,
+        184.599824,
+        389.9889999999991,
+        15000.0
+      ]
+    }
+  ],
+  "note": "The single15k cap is exactly representable (slack 0) with a near-linear concave value (max residual ~7.6 AUD).  The nonrepresentable 2024-05 event has slack ~1.39 and a more curved max-slack value (max residual ~37.8 AUD).  The exception is a near-linear boundary case, not a test failure."
+}
