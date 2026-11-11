@@ -66,11 +66,12 @@ is:
 > Given the cap \(R\), is the target optimal over the full constrained set
 > \(\mathcal Q(R)\)?
 
-V42 answers this exactly with a separation oracle. Under the original cap, the
-answer is **yes in all 30 cells**, in 1–3 iterations. The original cap is
-sufficient but **not minimal**: the minimal cap threshold is only 333.21
-AUD/MWh on most nonrepresentable cells and 627.04 on 2024-11 long. V41 raised
-the threshold in the wrong direction.
+V42 answers this exactly with an exact normal-cone LP over the vertices of the
+capped polytope. Under the original cap, the answer is **yes in all 30 cells**.
+The original cap is sufficient but **not minimal**: the minimal cap threshold
+is only 333.21 AUD/MWh on most nonrepresentable cells and 627.04 on 2024-11
+long, with the immediately lower threshold failing with positive slack. V41
+raised the threshold in the wrong direction.
 
 ## 4. Corrected result
 
@@ -82,7 +83,7 @@ the threshold in the wrong direction.
 | Capped-optimal under the original cap | **30/30** |
 | Minimal-shield completed | **24/24** |
 | Minimal thresholds | **333.21**, **627.04** AUD/MWh |
-| Maximum separation-oracle iterations | **3** |
+| Exact normal-cone certificate | **24/24 zero slack** |
 | Threshold increase needed | **None** |
 
 See `reports/v42/README.md` and `reports/v42/v42_separation_completion.json`.
@@ -93,4 +94,4 @@ See `reports/v42/README.md` and `reports/v42/v42_separation_completion.json`.
   withdrawn implementation; do not use its completion rows.
 - `reports/v41/v41_twenty_band_completion.json` — marked withdrawn; points to
   V42.
-- `reports/v42/README.md` — the corrected separation-oracle result.
+- `reports/v42/README.md` — the corrected exact normal-cone result.
