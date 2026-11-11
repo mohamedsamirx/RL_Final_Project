@@ -79,9 +79,10 @@ The two constraints have a clear economic meaning:
 - The economic value of the completed policy is the cap policy's value, not a
   new superior policy. The V39 leave-one-event-out check still selects the
   scalar on the reused panel.
-- The next step is a 20-band completion with a causal constraint-selection
-  rule, and a comparison against the scalar and fixed ladder on a held-out
-  window.
+- V41 extends the proof of concept to the production 20-band model: 24/24
+  nonrepresentable E15 cells are completed by raising the cap threshold from
+  5000 to 5732.3 AUD/MWh, keeping the same cap level. The next step is a causal
+  constraint-selection rule and a held-out economic comparison.
 
 ## 6. Files
 
