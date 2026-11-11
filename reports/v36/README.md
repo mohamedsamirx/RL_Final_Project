@@ -264,7 +264,7 @@ five reused events. It is a static cap, not a learned adaptive controller.
 ## 7. What survives
 
 - The V33 three-band separation and the **166.67 AUD** objective-regret bound.
-- The all-binding, constant-active-set absorption theorem.
+- The conditional all-binding, constant-active-set construction (KKT step valid; slope-monotonicity open; 0 exact gaps in tested cells).
 - The post-energy transformation and the Topkis monotonicity lemma.
 - The exact prefix-ladder scans: **0/10,622**.
 - The fixed-versus-absolute distinction:

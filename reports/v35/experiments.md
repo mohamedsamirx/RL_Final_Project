@@ -453,7 +453,7 @@ changes across states, with a concave generating value.
 | 3,000-trial pilot | 1,343 | **0** |
 | 10,000-trial run | 4,603 | **0** |
 
-The theorem note `docs/v35_prefix_ladder_theorem.md` proves the **all-binding,
+The theorem note `docs/v35_prefix_ladder_theorem.md` gives a **conditional** all-binding proof:
 constant-active-set** case:
 
 1. if all prefixes bind, \(q_{i,1}=E_i-R_1\) and
@@ -677,4 +677,4 @@ The smooth-\(V_0\) test therefore supports Lemma 3 rather than refuting it.
 - `reports/v35/v35_e8_prefix_search.json`, `.csv`.
 - `reports/v35/v35_e9_cvar_inverse.json`, `.csv`, `_summary.csv`.
 - `reports/v35/v35_e10_dabnet_curve.json`.
-- `docs/v35_prefix_ladder_theorem.md` — all-binding theorem and open case.
+- `docs/v35_prefix_ladder_theorem.md` — conditional all-binding construction and open case.
