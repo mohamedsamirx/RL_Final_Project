@@ -22,5 +22,9 @@
     "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20261207.zip": 404,
     "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20261207.zip": 404
   },
-  "conclusion": "The preregistered window is not yet in the AEMO archive. No controller was evaluated."
+  "conclusion": "The preregistered window is not yet in the AEMO archive. No controller was evaluated.",
+  "checked_on": "2026-11-11",
+  "preregistration_sha256": "3316248771d607f094600e32825192669d836dddfd1d0745f8301ef7e8431145",
+  "controller_scope": "Frozen V27 protocol only (scalar R=16, fixed ladders, learned ensemble). The V38/V39 absolute-cap certificate and selector are exploratory and are not part of the prospective primary endpoint.",
+  "note": "The window is in the future at the current date. No December 2026 data exist; no controller was evaluated; no FWER claim is made. The pre-registration file is unchanged."
 }

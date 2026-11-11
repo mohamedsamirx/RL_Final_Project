@@ -527,6 +527,7 @@ def exact_slack_occ(
     dt: float = 1.0,
     eta: float = 1.0,
     tol: float = 0.0,
+    return_solution: bool = False,
 ) -> dict:
     """Occurrence-specific Phase-I slack.
 
@@ -595,11 +596,16 @@ def exact_slack_occ(
     c = np.zeros(n_vars)
     c[t_index] = 1.0
     res = linprog(c, A_ub=matrix, b_ub=np.array(rhs), bounds=bounds, method="highs")
-    return dict(
+    payload = dict(
         success=bool(res.success),
         slack=float(res.x[t_index]) if res.success else None,
         message=str(res.message),
     )
+    if return_solution and res.success:
+        payload["v_values"] = res.x[:n_points].tolist()
+        payload["g_values"] = res.x[n_points : n_points + n_occ].tolist()
+        payload["points"] = distinct.tolist()
+    return payload
 
 
 def exact_slack(

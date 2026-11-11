@@ -299,6 +299,42 @@ because the kink step still needs a cross-coordinate condition; the corrected
 scans support the prefix conjecture but do not prove it. The all-binding,
 constant-active-set case (§4) remains a genuine theorem.
 
+### 5.6 Why cross-coordinate separation is not sufficient
+
+The natural repair — require every binding kink of a lower state to lie outside
+the post-energy interval of every higher state — is still **not sufficient**
+for the additive kink construction. Two obstructions remain.
+
+**Within-state superposition.** A kink at \(PE_{i,k}\) changes the derivative
+at every lower post-energy level, including higher bands. The difference
+equation for band \(b\) sees the sum of kinks above \(PE_{i,b}\), not only
+the kink at \(PE_{i,b}\). For \(B=2\), absorbing the reserve multiplier
+\(\lambda\) requires a kink slope \(\delta=\lambda/w_1\), where \(w_1\)
+is the probability that band 1 clears but band 2 does not. That kink also
+changes the band-2 condition by \(w_2\delta\). The total-capacity multiplier
+must satisfy
+
+\[
+\mu\ge \frac{w_2}{w_1}\lambda.
+\]
+
+If the total-capacity constraint is inactive (\(\mu=0\)), the one-state
+construction fails.
+
+**Cross-state nonbinding effects.** For a nonbinding state, a kink **below**
+both of its post-energy points shifts the two band conditions by
+\(-\delta\) and \(-w_2\delta\), which a single total-capacity multiplier
+cannot absorb. Only a kink **above** the state's points is constant and
+harmless. Requiring every cross-state kink to be above every other state's
+points is far stronger than interval separation and is not the generic case.
+
+These are obstructions to the **construction**, not counterexamples to
+absorption. The general fixed-prefix conjecture therefore remains **open**.
+The all-binding, constant-active-set theorem (§4) and the exact occurrence
+scans (**0/10,622**) are the defensible results. A B=2 single-state theorem
+holds under \(\mu\ge (w_2/w_1)\lambda\), but it does not extend across
+states without additional conditions.
+
 ## 6. What is not covered
 
 1. **Individual band caps.** If a constraint \(q_b\le u_b\) is added, it becomes
