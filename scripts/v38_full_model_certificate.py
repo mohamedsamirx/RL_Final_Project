@@ -305,6 +305,7 @@ def main() -> None:
     mid = dict(all_candidates)["d050c000"]
     zero = dict(all_candidates)["d000c000"]
     top = dict(all_candidates)["d005c000"]
+    top_charge = dict(all_candidates)["d005c005"]
     witness = {
         str(E): {
             label: linear_value_witness(q, E)
@@ -318,6 +319,7 @@ def main() -> None:
     minimal_single = max_slack_inverse([targets[0]], [zero, mid], energies=(ENERGIES[0],))
     mean_full = max_slack_inverse(targets, actions, beta=0.0)
     mean_minimal = max_slack_inverse(targets, [zero, mid], beta=0.0)
+    mean_pair = max_slack_inverse(targets, [top_charge, mid], beta=0.0)
     mean_minimal_single = max_slack_inverse(
         [targets[0]], [zero, mid], beta=0.0, energies=(ENERGIES[0],)
     )
@@ -357,6 +359,14 @@ def main() -> None:
         mean_minimal_zero_mid=mean_minimal,
         mean_minimal_zero_mid_single_state=mean_minimal_single,
         top_mid_pair=top_mid,
+        minimal_mean_pair=dict(
+            labels=["d005c005", "d050c000"],
+            description="top-band discharge plus top-band charge; mid-only discharge",
+            slack=mean_pair["min_max_slack"],
+            best_combo=mean_pair["best_combo"],
+            points=mean_pair["points"],
+            v_values=mean_pair["v_values"],
+        ),
         v1000e_witness=witness,
         certificate_status=dict(
             mean_objective=dict(
@@ -365,8 +375,9 @@ def main() -> None:
                 note=(
                     "Correct-sign max-slack over the 17-candidate set with "
                     "beta=0: the cap target is not representable by any common "
-                    "concave V.  This is the valid full-model impossibility "
-                    "certificate."
+                    "concave V.  The same 18.41 AUD slack is already attained by "
+                    "the two-candidate pair d005c005 (top+charge) and d050c000 "
+                    "(mid-only), so the certificate has a compact witness."
                 ),
             ),
             cvar=dict(
@@ -416,6 +427,7 @@ def main() -> None:
         "minimal_zero_mid_slack": minimal["min_max_slack"],
         "minimal_zero_mid_single_state_slack": minimal_single["min_max_slack"],
         "mean_full_slack": mean_full["min_max_slack"],
+        "mean_pair_slack": mean_pair["min_max_slack"],
         "mean_minimal_slack": mean_minimal["min_max_slack"],
         "mean_minimal_single_state_slack": mean_minimal_single["min_max_slack"],
         "top_mid_slack": top_mid["min_max_slack"],

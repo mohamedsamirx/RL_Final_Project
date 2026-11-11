@@ -67,6 +67,7 @@ target. The CVaR dual set for \(\alpha=0.2,S=3\) is the simplex
 | Test | Corrected minimum violation | Status |
 |---|---:|---|
 | Full 17-candidate set, mean objective \(\beta=0\) | **18.41 AUD** | **Certified** |
+| Minimal mean-objective pair `d005c005` + `d050c000` | **18.41 AUD** | **Certified** |
 | Full 17-candidate set, CVaR \(\beta=0.5\), extreme weights | 14.82 AUD | Numerical only |
 | Minimal zero + middle pair, CVaR | **0.00 AUD** | **Feasible** |
 | Minimal pair at a single state | **0.00 AUD** | **Feasible** |
@@ -75,8 +76,10 @@ target. The CVaR dual set for \(\alpha=0.2,S=3\) is the simplex
 
 The **mean-objective certificate** is valid: over the 17-candidate set, no
 common concave \(V\) can make the cap target optimal; the minimum uniform
-violation is 18.41 AUD. This is stable across HiGHS simplex, interior-point, and
-tight-tolerance solves.
+violation is 18.41 AUD. The same slack is already attained by the two-candidate
+pair `d005c005` (top-band discharge plus top-band charge) and `d050c000`
+(mid-only discharge), so the certificate has a compact witness. The result is
+stable across HiGHS simplex, interior-point, and tight-tolerance solves.
 
 The violated alternatives are charging-assisted top/middle bids such as
 `d050c005` and `d005c005` at \(E=4\), and `d050c500` at \(E=8\). They beat the
