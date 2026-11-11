@@ -55,8 +55,10 @@ The cap-optimal target is
 q_d^\star=(0.57,0,4.43),\qquad q_c^\star=(0,0,0),
 \]
 
-objective **2789.69 AUD**. The unshielded target is \(q_d=(5,0,0)\),
-objective **2893.06 AUD**. The cap binds exactly.
+objective **2789.69 AUD**. The same target is also cap-optimal for the mean
+objective (\(\beta=0\), objective 2786.36), so the mean-objective certificate
+is aligned with a mean-objective cap-optimal target. The unshielded target is
+\(q_d=(5,0,0)\), objective **2893.06 AUD**. The cap binds exactly.
 
 ## 3. Corrected inverse results
 

@@ -32,6 +32,10 @@ def test_cap_target_is_cap_optimal_in_full_model():
 def test_mean_objective_certificate_is_valid():
     payload = _payload()
     status = payload["certificate_status"]
+    assert status["mean_objective"]["target_aligned"] is True
+    assert payload["mean_cap_solutions"][0]["q_d"] == pytest.approx(
+        [0.57, 0.0, 4.43], abs=1e-9
+    )
     assert status["mean_objective"]["status"] == "certified"
     assert status["mean_objective"]["slack"] > 15.0
     assert payload["mean_full_candidate_set"]["min_max_slack"] > 15.0
