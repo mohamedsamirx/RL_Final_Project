@@ -117,17 +117,55 @@ is zero; the immediately lower threshold has positive slack. This is a finite,
 certified minimality result **within the grid threshold family**, not a claim
 over all possible constraint shapes.
 
-## 6. Limits
+## 6. Novelty boundary
+
+Two recent lines are closely related and must be cited:
+
+- **Ren, Mohajerin Esfahani, and Georghiou, “Inverse Optimization via Learning
+  Feasible Regions,” ICML 2025.** They learn feasible regions from data and
+  study the resulting inverse optimization problems, including power-system
+  applications. Our method is narrower and exact: a finite-dimensional
+  normal-cone certificate for **price-contingent inventory caps**, with the
+  closed-form capped-polytope vertex family and a certified minimal threshold.
+  It does not learn a general feasible region.
+- **Kotary et al., “Learning to Solve Constrained Bilevel Control Co-Design
+  Problems,” L4DC 2026.** They learn to solve constrained bilevel co-design
+  problems. Our problem is not bilevel co-design; it is inverse feasibility for
+  a fixed target bid under a one-dimensional cap family, solved exactly by a
+  small LP.
+
+The distinctive contribution is therefore:
+
+1. the battery-specific exact capped-vertex normal-cone certificate;
+2. the minimal price-threshold result (333.21 / 627.04 AUD/MWh) with an
+   immediately lower failing threshold;
+3. the structural interpretation: the unshielded inverse test diagnoses why a
+   shield is needed, while the exact capped test finds the smallest one.
+
+It is **not** a generic inverse-feasible-region learner, and it is **not** yet a
+new economic controller.
+
+## 7. Limits
 
 - The target bids are still the hand-designed cap-optimal E15 bids. The method
   synthesizes the minimal shield that implements them; it does not yet choose a
   better multi-period target.
+- The next milestone is **causal multi-period target generation**: use only
+  trailing data to generate the desired bid (e.g., a rolling-horizon MPC with a
+  terminal value), then synthesize its minimal shield and evaluate it on a
+  rolling-origin protocol. The current causal selectors still choose the
+  scalar, so no economic superiority is claimed.
+- V43 tested five causal dynamic-cap rules (SOC, trailing spike fraction,
+  trailing volatility). Every rule lost to the scalar on average; the best
+  (`dyn_soc_vol`) earned 63,795 vs 96,032 AUD/event. This closes the heuristic
+  dynamic-cap branch: representation and economic performance are separate
+  problems.
 - The economic value is the cap policy’s E5 value. The causal selectors still
   choose the scalar on the reused panel.
 - The CVaR mixed-weight extension remains open.
 - No full 20-band charging/CVaR synthesis is claimed.
 
-## 7. Files
+## 8. Files
 
 - `scripts/v42_separation_completion.py` — exact capped-vertex normal-cone
   synthesis.
