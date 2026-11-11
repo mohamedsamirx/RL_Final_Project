@@ -23,14 +23,15 @@ certificate: unshielded infeasible, **166.67 AUD** at each state.
 | E2 | Fixed prefix ladders, linear and concave V0 | **0 genuine gaps in 311 cells**. The 0/2,877 is superseded by 0/311 under the corrected LP; the conclusion is unchanged. |
 | E3 | General lower-triangular fixed ladders | **0 genuine gaps in 588 cells** (300 general + 288 prefix). |
 | E4 | Reduced full LP with charging | **13/37 (35%)** gaps when the target is discharge-only; a directed **charge-active** target is representable, so charging can absorb the gap. |
-| E5 | Five frozen V27 events | Adaptive absolute cap is **economically dominated**: mean 13.5k vs 96.0k for scalar; fixed 4/4/4/0 is 51.0k. Non-representability is not value. |
+| E5 | Five frozen V27 events | **Units-corrected:** the old 2/4 MWh caps were non-binding; those rows were the no-reserve LP. The best binding cap (0.05 MWh) earns **80,933 AUD/event** vs 51,050 for the fixed ladder and 96,032 for the scalar. The cap is economically valuable, not dominated. |
 | E6 | PEAR local projection vs global certificate | The gap-exposing cost perturbation is orthogonal to the active tangent space: projection **5.7e-14**, global regret **166.67 AUD**. |
 | E7 | Minimal structural shielding | The minimal shield is the single V33 constraint \(q_1+q_2\le c\); single-band caps fail. |
 | E8 | Targeted prefix-ladder search | **0 gaps in 4,603** adversarial cells; the all-binding, constant-active-set case is **proven** in `docs/v35_prefix_ladder_theorem.md`; the general active-set case remains a conjecture. |
 | E9 | Full CVaR inverse test | **0 CVaR-infeasible cells in 111**; the CVaR-optimal targets are charge-active and charging absorbs the gap. |
 | E10 | Deployed DAB-Net curve | Normalized shape is **exactly constant** across SOC (max deviation 0.0); the curve does **not** contain the V33 capped-low/uncapped-high substructure. Its separate non-representability is a neural-policy artifact, not the shield gap. |
 | E11 | Active-set boundary | **0 gaps in 5,420** one-binding/one-nonbinding cells; the two-state boundary case is supported, the general theorem remains open. |
-| E12 | Real 20-band value-based curve | **0 non-representable cells in 8** event-controller cells; the smooth value-based curve does not produce the sharp V33 target. |
+| E12 | Real 20-band curve, non-binding caps | 0/8; the 2/4 MWh caps never bound (max lower-band discharge is 0.4386 MWh), so this is the no-reserve curve. |
+| E15 | Real 20-band curve, binding caps | **30/30 non-representable** at caps 0.05–0.40 MWh, median regret 1.2–4.3 AUD; fixed ladder 0/5. The adaptive cap is a genuine but small real exposure. |
 | E13 | December 2026 provenance | Window frozen at 2026-11-09; no data; no FWER claim; pre-registration hash recorded. |
 | E14 | Post-energy monotonicity | **0 violations in 10,622 prefix-ladder cells**; 17/300 general-\(H\) violations. The general prefix-ladder theorem is conditional on this lemma; the all-binding case is unconditional. |
 
