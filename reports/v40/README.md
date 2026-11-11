@@ -1,92 +1,91 @@
-# V40: certificate-guided structural policy completion (proof of concept)
+# V40 correction: joint value–constraint completion is C1 alone
 
-**Status:** proof of concept. The corrected V38 mean-objective certificate is
-used constructively: it identifies the alternatives that block the cap target,
-and the smallest set of price-contingent constraints that excludes them is
-built. The cap is the structural completion, not a policy to reject.
+**Status:** corrected after the V40 audit. The fixed-value set cover that
+selected \(C_1+C_2\) is **not globally minimal**. With the original cap \(C_1\)
+and \(V_0=0\), the target is already cap-optimal. The joint
+value–constraint minimum is therefore **\(C_1\) alone**, with **zero additional
+constraints**.
 
-## 1. Input
+## 1. The two different problems
 
-The V38 reduced full model with the cap target
-
-\[
-q_d^\star=(0.57,0,4.43),\qquad q_c^\star=0.
-\]
-
-The corrected mean-objective inverse certificate has slack **18.41 AUD** over
-the 17-candidate set. The value function from the max-slack LP identifies
-**9 blocking alternatives**: charging-assisted top/middle bids and the
-top-only bid.
-
-## 2. Allowable constraints
-
-Three price-contingent constraints are available:
-
-| ID | Constraint | Target feasible? |
-|---|---|---:|
-| C1 | \(q_{d1}+q_{d2}\le0.57\) MW (discharge cap below 5000) | yes |
-| C2 | \(q_{d3}\le4.43\) MW (top-band cap) | yes |
-| C3 | \(\sum q_c\le0\) (no charging) | yes |
-
-## 3. Minimal completion
-
-The set-cover over the 9 blockers gives the minimal completion:
+The fixed-value completion asks
 
 \[
-\boxed{\text{C1 + C2}}
+\min_R\ \Omega(R)\quad\text{subject to}\quad
+q^\star\in\arg\max_{q\in\mathcal Q(R)}J(q;\widehat V,E),
 \]
 
-The charge cap C3 is **not needed**: every charging-assisted blocker also
-violates C1 or C2, and pure charge-only bids are not profitable enough to beat
-the target.
+where \(\widehat V\) is the particular value function returned by the
+unshielded inverse certificate. The V40 set cover solved this problem and found
+\(C_1+C_2\).
 
-The completed candidate set has **5 actions**, and the corrected mean-objective
-max-slack is **0.0**. The target is feasible and optimal under the two
-constraints.
+The desired joint problem is
+
+\[
+\min_{V,R}\ \Omega(R)\quad\text{subject to}\quad
+q^\star\in\arg\max_{q\in\mathcal Q(R)}J(q;V,E).
+\]
+
+These are not the same. Fixing \(\widehat V\) overstates the protection needed,
+because changing the value function can make the original cap sufficient.
+
+## 2. Joint check
+
+With the original cap
+
+\[
+C_1:\quad q_{d1}+q_{d2}\le0.57
+\]
+
+and \(V_0=0\), the reduced full-model LP returns exactly
+
+\[
+q_d^\star=(0.57,0,4.43),\qquad q_c^\star=0
+\]
+
+at both states. This is the cap-optimal target, so \(C_1\) alone implements it.
+No top-band cap or charge cap is needed.
 
 | Quantity | Value |
 |---|---:|
-| Certificate slack before completion | 18.41 AUD |
-| Blocking alternatives | 9 |
-| Minimal completion | C1 + C2 |
-| Completed candidate set | 5 actions |
-| Completed mean-objective slack | **0.0** |
+| Fixed-value set cover | \(C_1+C_2\) |
+| Fixed-value completed candidates | 5 actions |
+| Joint value–constraint minimum | **\(C_1\) alone** |
+| Additional constraints | **0** |
+| Target cap-optimal with \(C_1,V_0=0\) | **True** |
 
-## 4. Interpretation
+## 3. Why the blocker analysis was misleading
 
-This is the constructive counterpart of the V39 diagnostic:
+The 9 blockers are alternatives that beat the target under the **unshielded**
+value function \(\widehat V\). Once the cap \(C_1\) is enforced, the feasible
+set changes and the relevant value function can be \(V_0=0\). The blockers are
+then irrelevant: the target is the constrained optimum by construction.
 
-- Nonrepresentability without a shield is not a reason to reject the target.
-- The inverse certificate identifies **which** alternatives prevent the
-  value-only implementation.
-- The smallest explicit constraints that exclude those alternatives are the
-  structural completion.
-- The completed policy is the target plus the constraints; it is implementable
-  by construction.
+This is the key lesson for the structural-completion algorithm:
 
-The two constraints have a clear economic meaning:
+> The inverse certificate identifies why the target fails **without**
+> protection. It does not directly tell us how much protection is needed
+> **with** protection, because the protection changes the value function and
+> the feasible set.
 
-- C1 protects the low-band quantity that the cap policy wants;
-- C2 reserves the top-band quantity for the target, excluding the top-only
-  bid that would otherwise dominate.
+A correct algorithm must jointly optimize \(V\) and \(R\), or at least
+re-optimize \(V\) after adding each candidate constraint.
 
-## 5. Limits
+## 4. What remains useful
 
-- The completion is computed on the reduced 3-band/3-scenario model and the
-  finite 0/\(q_{\max}\) candidate set. It is not yet a 20-band algorithm.
-- The constraint set is minimal **for this candidate set**; a larger set of
-  alternatives could require additional constraints.
-- The economic value of the completed policy is the cap policy's value, not a
-  new superior policy. The V39 leave-one-event-out check still selects the
-  scalar on the reused panel.
-- V41 extends the proof of concept to the production 20-band model: 24/24
-  nonrepresentable E15 cells are completed by raising the cap threshold from
-  5000 to 5732.3 AUD/MWh, keeping the same cap level. The next step is a causal
-  constraint-selection rule and a held-out economic comparison.
+- V41 failed that standard and is withdrawn: its threshold did not change the
+  feasible set, and filtering old simplex vertices was not the constrained
+  polytope. V42 implements the separation oracle and finds the original cap is
+  already sufficient (30/30 capped-optimal).
+- The fixed-value set cover remains a diagnostic of which alternatives the
+  unshielded certificate regards as blockers, but it is not the minimality
+  result.
+- The constructive research direction survives; its optimization formulation
+  and solution method were wrong in the first V40 pass.
 
-## 6. Files
+## 5. Files
 
-- `scripts/v40_structural_completion.py` — blockers, set cover, completed
-  candidate verification.
-- `reports/v40/v40_structural_completion.json` — all results.
+- `scripts/v40_structural_completion.py` — now reports both the fixed-value
+  set cover and the joint \(C_1,V_0=0\) check.
+- `reports/v40/v40_structural_completion.json` — corrected fields.
 - `tests/test_v40.py` — regression tests.

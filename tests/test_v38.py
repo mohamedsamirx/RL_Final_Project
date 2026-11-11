@@ -37,7 +37,15 @@ def test_mean_objective_certificate_is_valid():
         [0.57, 0.0, 4.43], abs=1e-9
     )
     assert status["mean_objective"]["status"] == "certified"
-    assert status["mean_objective"]["slack"] > 15.0
+    assert status["mean_objective"]["slack_monotone"] == pytest.approx(
+        18.414742952064728, abs=1e-6
+    )
+    assert status["mean_objective"]["slack_unrestricted"] == pytest.approx(
+        10.538685517918278, abs=1e-6
+    )
+    assert status["mean_objective"]["pair_slack_unrestricted"] == pytest.approx(
+        0.0, abs=1e-9
+    )
     assert payload["mean_full_candidate_set"]["min_max_slack"] > 15.0
     assert payload["mean_minimal_zero_mid"]["min_max_slack"] == pytest.approx(0.0, abs=1e-9)
     assert payload["minimal_mean_pair"]["slack"] == pytest.approx(18.41474295206485, abs=1e-6)

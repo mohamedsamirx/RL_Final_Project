@@ -605,6 +605,10 @@ def exact_slack_occ(
         payload["v_values"] = res.x[:n_points].tolist()
         payload["g_values"] = res.x[n_points : n_points + n_occ].tolist()
         payload["points"] = distinct.tolist()
+        payload["target_g"] = [
+            [float(res.x[n_points + target_occ[i][s]]) for s in range(n_scen)]
+            for i in range(len(states))
+        ]
     return payload
 
 

@@ -205,6 +205,7 @@ def max_slack_inverse(
     *,
     beta: float = BETA,
     energies: tuple[float, ...] = ENERGIES,
+    monotone: bool = True,
 ) -> dict:
     """Minimum uniform violation over common concave V and CVaR duals."""
     all_points: list[float] = []
@@ -268,7 +269,9 @@ def max_slack_inverse(
             np.eye(1, n_vars, t_index).ravel(),
             A_ub=csr_matrix(np.array(rows)),
             b_ub=np.array(rhs),
-            bounds=[(None, None)] * p + [(0.0, None)] * p + [(0.0, None)],
+            bounds=[(None, None)] * p
+            + ([(0.0, None)] * p if monotone else [(None, None)] * p)
+            + [(0.0, None)],
             method="highs",
         )
         if res.success and res.x[t_index] < best_slack:
@@ -334,6 +337,12 @@ def main() -> None:
     mean_full = max_slack_inverse(targets, actions, beta=0.0)
     mean_minimal = max_slack_inverse(targets, [zero, mid], beta=0.0)
     mean_pair = max_slack_inverse(targets, [top_charge, mid], beta=0.0)
+    mean_full_unrestricted = max_slack_inverse(
+        targets, actions, beta=0.0, monotone=False
+    )
+    mean_pair_unrestricted = max_slack_inverse(
+        targets, [top_charge, mid], beta=0.0, monotone=False
+    )
     mean_minimal_single = max_slack_inverse(
         [targets[0]], [zero, mid], beta=0.0, energies=(ENERGIES[0],)
     )
@@ -386,12 +395,17 @@ def main() -> None:
             points=mean_pair["points"],
             v_values=mean_pair["v_values"],
             dual=mean_pair["dual"],
+            slack_unrestricted=mean_pair_unrestricted["min_max_slack"],
         ),
         v1000e_witness=witness,
         certificate_status=dict(
             mean_objective=dict(
                 status="certified",
                 slack=mean_full["min_max_slack"],
+                slack_monotone=mean_full["min_max_slack"],
+                slack_unrestricted=mean_full_unrestricted["min_max_slack"],
+                pair_slack_monotone=mean_pair["min_max_slack"],
+                pair_slack_unrestricted=mean_pair_unrestricted["min_max_slack"],
                 target_aligned=bool(
                     np.allclose(mean_cap_solutions[0]["q"], targets[0], atol=1e-7)
                     and np.allclose(mean_cap_solutions[1]["q"], targets[1], atol=1e-7)
@@ -453,6 +467,8 @@ def main() -> None:
         "minimal_zero_mid_single_state_slack": minimal_single["min_max_slack"],
         "mean_full_slack": mean_full["min_max_slack"],
         "mean_pair_slack": mean_pair["min_max_slack"],
+        "mean_full_unrestricted_slack": mean_full_unrestricted["min_max_slack"],
+        "mean_pair_unrestricted_slack": mean_pair_unrestricted["min_max_slack"],
         "mean_minimal_slack": mean_minimal["min_max_slack"],
         "mean_minimal_single_state_slack": mean_minimal_single["min_max_slack"],
         "top_mid_slack": top_mid["min_max_slack"],
