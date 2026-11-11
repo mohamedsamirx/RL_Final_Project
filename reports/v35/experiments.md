@@ -560,9 +560,10 @@ does not fetch or modify data.
 
 ### 8.7 E14 — post-energy monotonicity
 
-The general prefix-ladder theorem is conditional on Lemma 3: the post-energy
-after every prefix must be nondecreasing in \(E\). E14 checks this across all
-corrected prefix-ladder scans.
+The general prefix-ladder theorem is now **proven** by a change of variables to
+post-energy levels: the objective becomes \(E\)-independent, the feasible set is
+an ascending sublattice, and Topkis' theorem gives the monotonicity for general
+\(B\). E14 is the numerical verification of that monotonicity, not its proof.
 
 | Scan | Cells | Violations |
 |---|---:|---:|
@@ -621,7 +622,7 @@ The smooth-\(V_0\) test therefore supports Lemma 3 rather than refuting it.
 
 ### 9.3 Still open
 
-- A proof of Lemma 3 (post-energy monotonicity) for general \(B\). The B=2 case is proven for strictly concave \(V_0\); the all-binding case is unconditional; the general prefix-ladder theorem remains conditional on the general-\(B\) lemma. Evidence: 10,622 piecewise-linear + 176 smooth-\(V_0\) cells, 0 violations. General lower-triangular \(H\) is separate (17/300 monotonicity violations).
+- General lower-triangular \(H\) remains a conjecture: 0 gaps in 300 cells, but 17/300 prefix-wise monotonicity violations, so the lattice proof does not apply. Individual band caps and non-maximal/non-minimal optimal selections are also outside the theorem.
 - A CVaR gap outside the tested candidate sets; E9 finds 0/111 (including 0/80 discharge-only).
 - E5 is done: the binding cap is a **real, economically valuable policy** — best cap 0.05 MWh earns 80,933 AUD/event vs 51,050 for the fixed ladder and 96,032 for the scalar. The old “dominated” result was the non-binding-cap artifact. The representability gap is small (1–4 AUD); the economic value is the policy effect, not the gap.
 - The binding adaptive cap is **structurally exposed** in the real 20-band LP (30/30 cells, E15), while the fixed ladder is representable (0/5). The structural and economic results are separate: a non-representable policy can be a good policy.

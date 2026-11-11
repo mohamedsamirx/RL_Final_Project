@@ -166,3 +166,78 @@ def test_e17_smooth_v0_supports_monotonicity():
     assert payload["valid_boundary_cells"] >= 100
     assert payload["monotonicity_violations"] == 0
     assert payload["gaps"] == 0
+
+
+def test_y_change_of_variables_identity():
+    rng = np.random.default_rng(2026)
+    def V(x):
+        return 2.0 * x - 0.01 * x * x
+    for _ in range(100):
+        B, S = 4, 5
+        qmax = 5.0
+        E = float(rng.uniform(8.0, 16.0))
+        prices = np.sort(rng.uniform(50.0, 800.0, S))
+        bands = np.sort(rng.uniform(20.0, 700.0, B))
+        weights = rng.dirichlet(np.ones(S))
+        masks = (prices[:, None] >= bands[None, :]).astype(float)
+        c = (weights[:, None] * masks * prices[:, None]).sum(axis=0)
+        q = rng.dirichlet(np.ones(B)) * qmax
+        s = np.cumsum(q)
+        y = E - s
+        ks = [
+            int(np.max(np.where(masks[k] > 0)[0])) if np.any(masks[k] > 0) else -1
+            for k in range(S)
+        ]
+        J = float(c @ q)
+        for k, idx in enumerate(ks):
+            post = E if idx < 0 else y[idx]
+            J += weights[k] * V(post)
+        w0 = sum(weights[k] for k, idx in enumerate(ks) if idx < 0)
+        phi = sum((c[b + 1] - c[b]) * y[b] for b in range(B - 1)) - c[B - 1] * y[B - 1]
+        for k, idx in enumerate(ks):
+            if idx >= 0:
+                phi += weights[k] * V(y[idx])
+        rhs = c[0] * E + w0 * V(E) + phi
+        assert abs(J - rhs) < 1e-8
+
+
+def test_prefix_feasible_set_is_ascending_lattice():
+    rng = np.random.default_rng(2027)
+    B, qmax = 4, 5.0
+    reserves = np.array([1.0, 0.5, 0.0])
+    E1, E2 = 8.0, 12.0
+
+    def feasible(y, E):
+        m = max(0.0, E - qmax)
+        if y[0] > E + 1e-9:
+            return False
+        if np.any(np.diff(y) > 1e-9):
+            return False
+        if y[-1] < m - 1e-9:
+            return False
+        if np.any(y[:-1] < reserves - 1e-9):
+            return False
+        return True
+
+    def sample(E):
+        for _ in range(1000):
+            q = rng.dirichlet(np.ones(B)) * min(qmax, E)
+            s = np.cumsum(q)
+            if np.all(s[:-1] <= E - reserves + 1e-9):
+                return E - s
+        raise RuntimeError("no feasible sample")
+
+    for _ in range(100):
+        y1 = sample(E1)
+        y2 = sample(E2)
+        assert feasible(y1, E1) and feasible(y2, E2)
+        assert feasible(np.minimum(y1, y2), E1)
+        assert feasible(np.maximum(y1, y2), E2)
+
+    # E < qmax: physical nonnegativity m(E)=0, not E-qmax.
+    E0 = 3.0
+    y0 = sample(E0)
+    y2 = sample(E2)
+    assert feasible(y0, E0)
+    assert feasible(np.minimum(y0, y2), E0)
+    assert feasible(np.maximum(y0, y2), E2)
