@@ -81,6 +81,13 @@ pair `d005c005` (top-band discharge plus top-band charge) and `d050c000`
 (mid-only discharge), so the certificate has a compact witness. The result is
 stable across HiGHS simplex, interior-point, and tight-tolerance solves.
 
+The pair certificate also has a compact **dual/Farkas witness**: weights
+0.4394 on the state-0 `d005c005` optimality row, 0.5606 on the state-1
+`d050c000` row, and seven concavity rows. The \(V\) and \(g\) coefficients
+cancel; the remaining right-hand side is 18.41 AUD. The dual is stored in
+`minimal_mean_pair.dual` in the JSON. This is an independently checkable
+linear certificate, not just an LP status.
+
 The violated alternatives are charging-assisted top/middle bids such as
 `d050c005` and `d005c005` at \(E=4\), and `d050c500` at \(E=8\). They beat the
 target by 18.41 AUD in the mean objective.
