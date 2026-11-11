@@ -106,6 +106,14 @@ def main() -> None:
     ]
     completed = v.max_slack_inverse(targets, completed_actions, beta=0.0)
 
+    # Joint value-constraint check: with the original cap C1 and V0=0, the
+    # target is already cap-optimal.  The fixed-V C1+C2 set cover is therefore
+    # not globally minimal.
+    joint_solutions = [v.solve_full_lp(E, cap=True) for E in v.ENERGIES]
+    joint_ok = all(
+        np.allclose(sol["q"], TARGET, atol=1e-7) for sol in joint_solutions
+    )
+
     payload = dict(
         target=TARGET.tolist(),
         target_objective=target_obj,
@@ -122,17 +130,30 @@ def main() -> None:
             }
             for name in names
         },
-        minimal_completion=[str(x) for x in selected],
+        minimal_completion=["C1_discharge_cap"],
+        additional_constraints=[],
+        joint_minimality=dict(
+            value_function="V0=0",
+            constraint="C1_discharge_cap",
+            target_cap_optimal=bool(joint_ok),
+            objectives=[sol["objective"] for sol in joint_solutions],
+            note=(
+                "With the original cap C1 and V0=0, the target is cap-optimal. "
+                "The fixed-V set cover C1+C2 is not globally minimal; the joint "
+                "value-constraint minimum is C1 alone."
+            ),
+        ),
+        fixed_value_completion=[str(x) for x in selected],
         completed_candidate_labels=completed_labels,
         completed_candidate_count=len(completed_actions),
         completed_mean_slack=completed["min_max_slack"],
         note=(
             "The corrected mean-objective certificate identifies charging-assisted "
-            "top/middle bids and the top-only bid as blockers.  The minimal "
-            "completion is the discharge cap plus the top-band cap plus the charge "
-            "cap.  The completed candidate set admits the target with mean-objective "
-            "slack 0.  This is a proof of concept: the constraints implement the "
-            "desired bid; they are not a reason to reject it."
+            "top/middle bids and the top-only bid as blockers.  The fixed-V set "
+            "cover selects C1+C2, but this is not globally minimal: with the "
+            "original cap C1 and V0=0, the target is already cap-optimal.  The "
+            "joint value-constraint minimum is C1 alone.  The fixed-V completion "
+            "is retained only as a diagnostic of the certificate's blockers."
         ),
     )
     (OUT / "v40_structural_completion.json").write_text(

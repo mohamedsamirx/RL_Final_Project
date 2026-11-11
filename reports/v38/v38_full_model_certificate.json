@@ -667,7 +667,8 @@
           1
         ]
       }
-    ]
+    ],
+    "slack_unrestricted": 0.0
   },
   "v1000e_witness": {
     "4.0": {
@@ -719,6 +720,10 @@
     "mean_objective": {
       "status": "certified",
       "slack": 18.414742952064728,
+      "slack_monotone": 18.414742952064728,
+      "slack_unrestricted": 10.538685517918278,
+      "pair_slack_monotone": 18.41474295206485,
+      "pair_slack_unrestricted": 0.0,
       "target_aligned": true,
       "note": "Correct-sign max-slack over the 17-candidate set with beta=0: the cap target is not representable by any common concave V.  The same 18.41 AUD slack is already attained by the two-candidate pair d005c005 (top+charge) and d050c000 (mid-only), so the certificate has a compact witness."
     },

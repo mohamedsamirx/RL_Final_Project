@@ -137,6 +137,20 @@
     }
   },
   "minimal_completion": [
+    "C1_discharge_cap"
+  ],
+  "additional_constraints": [],
+  "joint_minimality": {
+    "value_function": "V0=0",
+    "constraint": "C1_discharge_cap",
+    "target_cap_optimal": true,
+    "objectives": [
+      2789.688888888888,
+      2789.688888888888
+    ],
+    "note": "With the original cap C1 and V0=0, the target is cap-optimal. The fixed-V set cover C1+C2 is not globally minimal; the joint value-constraint minimum is C1 alone."
+  },
+  "fixed_value_completion": [
     "C1_discharge_cap",
     "C2_top_cap"
   ],
@@ -149,5 +163,5 @@
   ],
   "completed_candidate_count": 5,
   "completed_mean_slack": 0.0,
-  "note": "The corrected mean-objective certificate identifies charging-assisted top/middle bids and the top-only bid as blockers.  The minimal completion is the discharge cap plus the top-band cap plus the charge cap.  The completed candidate set admits the target with mean-objective slack 0.  This is a proof of concept: the constraints implement the desired bid; they are not a reason to reject it."
+  "note": "The corrected mean-objective certificate identifies charging-assisted top/middle bids and the top-only bid as blockers.  The fixed-V set cover selects C1+C2, but this is not globally minimal: with the original cap C1 and V0=0, the target is already cap-optimal.  The joint value-constraint minimum is C1 alone.  The fixed-V completion is retained only as a diagnostic of the certificate's blockers."
 }
