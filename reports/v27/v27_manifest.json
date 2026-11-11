@@ -577,16 +577,16 @@
       "bytes": 980
     },
     "reports/v35/README.md": {
-      "sha256": "62d7db3df8a0ec56831cb5b9bf734868cd762df571e6310c5d7a55d41db14725",
-      "bytes": 9583
+      "sha256": "2947e152bc492b922a552eb1822619b58a90fe6bed78f5fc3e2dffc42a44a7b9",
+      "bytes": 9558
     },
     "reports/v35/literature_review.md": {
       "sha256": "254f3bd11ef92bf2ac84f26b7ed390dbac0c27e6817c15469317e142eeac8fda",
       "bytes": 114191
     },
     "reports/v35/experiments.md": {
-      "sha256": "877ac5f3c8f81d3f668b99777a1e2fff5383dd2e38f2ef0a226177348e198581",
-      "bytes": 26367
+      "sha256": "7689a4cc692560b3d74d191ee0b89f02968de7d836bdd20cf32421127745ec00",
+      "bytes": 26365
     },
     "docs/paper/related_work_v35.md": {
       "sha256": "28a09d41666341fc5a20f694686a7a080c89cc4541102a4200e54f6103bff2ca",
@@ -625,8 +625,8 @@
       "bytes": 3784
     },
     "tests/test_v35.py": {
-      "sha256": "9a25c38684efe93015350169e5623d8772f80499e23ec1f18689f656d5daf92a",
-      "bytes": 5937
+      "sha256": "3d54baafb7812f7621c84541d93e3e318292bdd464bd953df007d1fa5255700a",
+      "bytes": 8388
     },
     "src/solar_bidding/scenario_lp.py": {
       "sha256": "1df20dbd224597ce4a808d52a76e12e6aa98f5862b158faa36f53ad4e13e53f9",
@@ -705,8 +705,8 @@
       "bytes": 1057
     },
     "docs/v35_prefix_ladder_theorem.md": {
-      "sha256": "023c6bcb54f4e2aa2aaa435742ef84194e28f8f75cb095987467005d19416537",
-      "bytes": 10915
+      "sha256": "f5da058b65c9582142587fde631a110bdbb027b2d1f19c0884011d9350c99707",
+      "bytes": 11929
     },
     "scripts/v35_e8_prefix_search.py": {
       "sha256": "aaa7573ea6896b7884923ae0a47343ddb917c98eeab9e9f4abcf56d56cd7c222",
@@ -1313,7 +1313,7 @@
       "bytes": 952
     }
   },
-  "code_commit": "d3394eb31d793e29b181a29f37d0791f4a2ca3e2",
+  "code_commit": "eadf4b4272808931bc7e08f4ce937cf888a33c1e",
   "dirty_tree": "?? website/assets/v26/",
   "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
