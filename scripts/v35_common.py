@@ -516,6 +516,159 @@ def feasible_exact_occ(
     )
 
 
+def capped_simplex_vertices(
+    n: int,
+    qmax: float,
+    capped_indices: Sequence[int],
+    level_mw: float,
+) -> list[np.ndarray]:
+    """Vertices of {q>=0, sum(q)<=qmax, sum_{i in C} q_i <= level_mw}.
+
+    For 0 < level_mw < qmax the vertices are the zero bid, level_mw e_i
+    for i in C, qmax e_j for j not in C, and level_mw e_i +
+    (qmax-level_mw) e_j for i in C, j not in C.  This includes the fractional
+    cap-active bids that filtering the unrestricted simplex misses.
+    """
+    capped = sorted(set(int(i) for i in capped_indices))
+    uncapped = [i for i in range(n) if i not in set(capped)]
+    level = float(min(max(level_mw, 0.0), qmax))
+    out: list[np.ndarray] = [np.zeros(n)]
+    if level > 1e-12:
+        for i in capped:
+            v = np.zeros(n)
+            v[i] = level
+            out.append(v)
+    if qmax - level > 1e-12:
+        for j in uncapped:
+            v = np.zeros(n)
+            v[j] = qmax
+            out.append(v)
+        for i in capped:
+            for j in uncapped:
+                v = np.zeros(n)
+                v[i] = level
+                v[j] = qmax - level
+                out.append(v)
+    elif level > 1e-12:
+        for i in capped:
+            v = np.zeros(n)
+            v[i] = qmax
+            out.append(v)
+    unique: list[np.ndarray] = []
+    for v in out:
+        if not any(np.allclose(v, r, atol=1e-9) for r in unique):
+            unique.append(v)
+    return unique
+
+
+def normal_cone_slack(
+    states: Sequence[dict],
+    vertices_per_state: Sequence[Sequence[np.ndarray]],
+    masks: np.ndarray,
+    prices: np.ndarray,
+    weights: np.ndarray,
+    *,
+    monotone: bool = True,
+    dt: float = 1.0,
+    eta: float = 1.0,
+) -> dict:
+    """Exact normal-cone test using only target post-energy support points.
+
+    For a concave value V, a supergradient g at the target gives
+
+        J(q) - J(q*) <= (c - (dt/eta) M^T W g) . (q - q*).
+
+    The maximum of the right-hand side over the constrained polytope is a
+    linear program.  The inverse feasibility problem is linear in V and g at
+    the target occurrences only; the alternative bids enter solely through the
+    linearized normal-cone inequality.  This is the correct separation test;
+    it does not evaluate V at the adversary's post-energy.
+    """
+    n_scen = len(prices)
+    target_energy: list[list[float]] = []
+    target_occ: list[list[int]] = []
+    raw: list[float] = []
+    for i, state in enumerate(states):
+        e = energies(np.asarray(state["q"], dtype=float), float(state["energy"]), masks, dt, eta)
+        target_energy.append([float(x) for x in e])
+        target_occ.append([])
+        for value in e:
+            target_occ[i].append(len(raw))
+            raw.append(float(value))
+    distinct = np.array(sorted(set(round(x, 9) for x in raw)), dtype=float)
+    point_index = {round(float(x), 9): j for j, x in enumerate(distinct)}
+    occ_point = np.array([point_index[round(x, 9)] for x in raw], dtype=int)
+    n_points = len(distinct)
+    n_occ = len(raw)
+    n_vars = n_points + n_occ + 1
+    t_index = n_vars - 1
+    rows: list[dict[int, float]] = []
+    rhs: list[float] = []
+    # Supporting hyperplanes among target post-energy points.
+    for o, e_o in enumerate(raw):
+        for p, e_p in enumerate(distinct):
+            if p == occ_point[o]:
+                continue
+            rows.append({
+                p: 1.0,
+                int(occ_point[o]): -1.0,
+                n_points + o: -(e_p - e_o),
+                t_index: -1.0,
+            })
+            rhs.append(0.0)
+    # Normal-cone inequalities at every constrained vertex.
+    for i, state in enumerate(states):
+        qr = np.asarray(state["q"], dtype=float)
+        for q in vertices_per_state[i]:
+            q = np.asarray(q, dtype=float)
+            row: dict[int, float] = {t_index: -1.0}
+            for s in range(n_scen):
+                coeff = weights[s] * float(
+                    energies(q, float(state["energy"]), masks, dt, eta)[s]
+                    - target_energy[i][s]
+                )
+                if abs(coeff) > 1e-15:
+                    row[n_points + target_occ[i][s]] = (
+                        row.get(n_points + target_occ[i][s], 0.0) + coeff
+                    )
+            rows.append(row)
+            rhs.append(-float(np.dot(state["c"], q - qr)))
+    from scipy.sparse import csr_matrix
+    data: list[float] = []
+    row_idx: list[int] = []
+    col_idx: list[int] = []
+    for i, row in enumerate(rows):
+        for j, value in row.items():
+            if abs(value) > 1e-15:
+                row_idx.append(i)
+                col_idx.append(j)
+                data.append(value)
+    matrix = csr_matrix((data, (row_idx, col_idx)), shape=(len(rows), n_vars))
+    bounds: list[tuple[float | None, float | None]] = [(None, None)] * n_points
+    bounds.extend([(0.0 if monotone else None, None)] * n_occ)
+    bounds.append((0.0, None))
+    objective = np.zeros(n_vars)
+    objective[t_index] = 1.0
+    res = linprog(
+        objective,
+        A_ub=matrix,
+        b_ub=np.array(rhs),
+        bounds=bounds,
+        method="highs",
+    )
+    payload = dict(
+        success=bool(res.success),
+        slack=float(res.x[t_index]) if res.success else None,
+        message=str(res.message),
+    )
+    if res.success:
+        payload["v_values"] = res.x[:n_points].tolist()
+        payload["g_values"] = res.x[n_points : n_points + n_occ].tolist()
+        payload["points"] = distinct.tolist()
+        payload["target_energy"] = target_energy
+    return payload
+
+
 def exact_slack_occ(
     states: Sequence[dict],
     vertices_per_state: Sequence[Sequence[np.ndarray]],

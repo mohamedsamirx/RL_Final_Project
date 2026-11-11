@@ -1,109 +1,138 @@
-# V42: exact separation-oracle joint value–constraint synthesis
+# V42.1: exact normal-cone minimal-shield synthesis
 
-**Status:** corrected 20-band result and minimal-shield synthesis. The V41
-threshold completion is withdrawn. Under the **original cap**, the target is
-optimal over the full capped polytope in **30/30 E15 cells**. The original cap
-is sufficient but **not minimal**: the exact separation oracle finds minimal
-cap thresholds of **333.21 AUD/MWh** on most nonrepresentable cells and
-**627.04 AUD/MWh** on 2024-11 long, with the target's tight cap level.
-Single15k needs no shield.
+**Status:** correctness-complete. The V42 separation loop is superseded by an
+exact normal-cone LP over the vertices of the capped polytope. The corrected
+method reproduces the audit’s independent May 2024 boundary and verifies the
+November 2024 threshold.
 
-## 1. The right problem
+## 1. Exact method
 
-Given a constraint set \(R\), define
+For cap threshold \(t\), the constrained feasible set is
 
 \[
-\mathcal Q(R)=\left\{q\ge0:\ \sum_b q_b\le q_{\max},\quad
-\operatorname{cap}_R(q)\le \ell_R\right\}.
+\mathcal Q(t)=\left\{q\ge0:\ \sum_b q_b\le q_{\max},\quad
+\sum_{b:p_b\le t}q_b\le L(t)\right\},
 \]
 
-The joint value–constraint synthesis problem is
+where \(L(t)\) is the target’s tight usage below \(t\). For \(0<L<q_{\max}\),
+its vertices are exactly
 
 \[
-\min_{V,R}\ \Omega(R)\quad\text{subject to}\quad
-q_i^\star\in\arg\max_{q\in\mathcal Q(R)}J(q;V,E_i).
+0,\qquad
+L e_i\ (i\in C),\qquad
+q_{\max}e_j\ (j\notin C),\qquad
+L e_i+(q_{\max}-L)e_j\ (i\in C,\ j\notin C),
 \]
 
-V41 instead tried to make the target optimal **without** the cap by raising
-the cap threshold. That is the wrong problem. The original cap is an
-implementable constraint; the correct test is over the full capped set, and the
-correct direction is to find the **smallest** cap that still implements the
-target.
+with \(C=\{b:p_b\le t\}\). This includes every fractional cap-active bid that
+filtering the original simplex misses.
 
-## 2. Separation-oracle algorithm
+The inverse test is the exact normal-cone LP at the target post-energy points:
 
-For each candidate threshold \(t\) and tight level
-\(\ell_t=\max_i\operatorname{cap}_{t}(q_i^\star)\):
+\[
+\begin{aligned}
+\min_{V,g,t}\quad & t\\
+\text{s.t.}\quad
+& V_p\le V_q+g_q(e_p-e_q),\\
+& c\cdot(q-q^\star)+\sum_s w_s g_s\bigl(E_s(q)-E_s(q^\star)\bigr)\le t
+\quad\forall q\in\operatorname{vert}\mathcal Q(t).
+\end{aligned}
+\]
 
-1. **Master:** find a common concave \(V\) and target supergradients that make
-   the target beat every alternative discovered so far.
-2. **Separation:** for each state, solve the exact LP over the full capped
-   polytope
-   \[
-   \max_{q\in\mathcal Q(R)}
-   \left[c\cdot q+\sum_s w_s g_{i,s}\bigl(E_s(q)-E_s(q_i^\star)\bigr)\right].
-   \]
-   If the maximizer beats the target, add it to the master.
-3. Repeat until the master has positive slack (impossibility certificate) or
-   the separation set is empty (optimality certificate over the full
-   \(\mathcal Q(R)\)).
-4. Search thresholds upward from the target's low band and take the first
-   threshold whose separation set is empty.
+Because \(J\) is concave, the supergradient condition is necessary and
+sufficient for optimality. The test uses the **linearized** violation; it does
+not evaluate \(V\) at the adversary’s post-energy. A zero slack is a sufficient
+optimality certificate; a positive slack is a valid impossibility certificate.
 
-The separation LP includes fractional cap-active bids such as
-\((0.57,0,4.43)\), which filtering the original simplex vertices would miss.
+This fixes the V42 stopping-rule error: the previous code compared the
+nonlinear objective at the linearized maximizer, which is not a valid
+separation test.
 
-## 3. Result
+## 2. Results
 
 | Quantity | Value |
 |---|---:|
 | E15 cells | 30 |
 | Base-unshielded representable | 6 (single15k) |
 | Base-unshielded nonrepresentable | 24 |
-| Capped-optimal under original 5000 cap | **30/30** |
 | Minimal-shield completed | **24/24** |
 | Minimal-shield failures | **0** |
-| Minimal thresholds | **333.21** (most events), **627.04** (2024-11 long) |
-| Maximum separation-oracle iterations | **3** |
-| Single15k shield | **None needed** |
+| Minimal thresholds | **333.21**, **627.04** AUD/MWh |
+| Capped bands at minimum | 7 (333.21), 9 (627.04) |
+| Vertices at minimum | 112 (333.21), 120 (627.04) |
 
-The original 5000 AUD/MWh cap is sufficient but far from minimal. The minimal
-shield caps only bands up to 333.21 or 627.04, with the target's tight cap level
-(0.05–0.40 MWh). The target bid is unchanged.
+### Independent boundary checks
+
+**May 2024 high-opportunity, cap 0.05:**
+
+| Threshold | Capped bands | Vertices | Slack |
+|---:|---:|---:|---:|
+| 242.90 | 6 | 105 | **1.386** |
+| 333.21 | 7 | 112 | **0.0** |
+| 457.09 | 8 | 117 | 0.0 |
+
+**November 2024 long, cap 0.05:**
+
+| Threshold | Capped bands | Vertices | Slack |
+|---:|---:|---:|---:|
+| 457.09 | 8 | 117 | **12.796** |
+| 627.04 | 9 | 120 | **0.0** |
+
+These match the audit’s independent May 2024 vertex audit and verify the
+previously unverified November threshold.
+
+## 3. Certificates
+
+Every completed cell saves:
+
+- the value function at the target post-energy points;
+- the target supergradients;
+- the exact capped-vertex set size;
+- the zero slack at the minimal threshold;
+- the positive slack at the immediately lower threshold.
+
+The JSON fields are `certificate.points`, `certificate.v_values`,
+`certificate.g_values`, `certificate.target_energy`, `minimal_slack`, and
+`previous_slack`. Every positive completion can be verified directly.
 
 ## 4. What this corrects
 
-- **V41 was backwards.** Raising the threshold to 5732.35 was unnecessary; the
-  correct minimal threshold is much **lower** than 5000. V41 also used a strict
-  `<` comparison that did not change the feasible set, and filtered old simplex
-  vertices instead of the constrained polytope. The V41 24/24 threshold result
-  is withdrawn.
-- **V40** was corrected to the same joint logic: the original constraint alone
-  can implement the target; the fixed-value \(C_1+C_2\) set cover is not
-  globally minimal.
-- **The unshielded certificate is a diagnostic, not a completion rule.** It
-  tells us that a shield is necessary in 24 cells. It does not tell us to add
-  more constraints than necessary; the separation oracle finds the smallest
-  shield.
+- **V42 stopping rule:** fixed by the exact linearized normal-cone test.
+- **Missing-key risk:** eliminated; the adversary enters only through the
+  linearized inequality.
+- **V41:** remains withdrawn; the threshold direction is downward, not upward.
+- **V40:** joint minimum remains the original \(C_1\) alone.
+- **V38:** mean-objective certificate remains 18.4147 monotone, 10.5387
+  unrestricted.
 
-## 5. Limits
+## 5. Minimality criterion
 
-- The search is over a one-dimensional threshold family with tight levels; a
-  broader constraint family could yield an even smaller shield.
-- The target bid is held fixed; the economic value is the cap policy's E5
-  value. The causal selectors still choose the scalar on the reused panel.
-- The master is a finite-point inverse LP; the separation oracle checks the
-  full capped polytope for the returned \(V\). This is an exact optimality
-  certificate at convergence, not a filtered-vertex diagnostic.
-- No full 20-band charging/CVaR completion is claimed.
-- The CVaR mixed-weight extension remains open. An exact MILP with binary
-  worst-scenario selection was attempted; the min-scenario auxiliary did not
-  validate against the true CVaR objectives, so its numbers are not used.
+\[
+\Omega(R)=(\text{number of capped bands},\ \text{threshold},\ \text{cap level}).
+\]
 
-## 6. Files
+The cap level is the target’s tight usage, so it is minimal for the threshold.
+The threshold search takes the first grid value whose exact normal-cone slack
+is zero; the immediately lower threshold has positive slack. This is a finite,
+certified minimality result **within the grid threshold family**, not a claim
+over all possible constraint shapes.
 
-- `scripts/v42_separation_completion.py` — master/separation loop and
-  minimal-threshold search.
-- `reports/v42/v42_separation_completion.json` / `.csv` — all cells.
-- `tests/test_v42.py` — regression tests.
-- `reports/v41/README.md` — withdrawal note.
+## 6. Limits
+
+- The target bids are still the hand-designed cap-optimal E15 bids. The method
+  synthesizes the minimal shield that implements them; it does not yet choose a
+  better multi-period target.
+- The economic value is the cap policy’s E5 value. The causal selectors still
+  choose the scalar on the reused panel.
+- The CVaR mixed-weight extension remains open.
+- No full 20-band charging/CVaR synthesis is claimed.
+
+## 7. Files
+
+- `scripts/v42_separation_completion.py` — exact capped-vertex normal-cone
+  synthesis.
+- `reports/v42/v42_separation_completion.json` / `.csv` — all cells and
+  certificates.
+- `tests/test_v42.py` — regression tests, including the May/November boundary
+  checks.
+- `reports/v41/README.md` — V41 withdrawal note.

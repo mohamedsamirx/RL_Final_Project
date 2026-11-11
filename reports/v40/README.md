@@ -75,7 +75,7 @@ re-optimize \(V\) after adding each candidate constraint.
 
 - V41 failed that standard and is withdrawn: its threshold did not change the
   feasible set, and filtering old simplex vertices was not the constrained
-  polytope. V42 implements the separation oracle and finds the original cap is
+  polytope. V42 implements the exact normal-cone LP over capped vertices and finds the original cap is
   already sufficient (30/30 capped-optimal).
 - The fixed-value set cover remains a diagnostic of which alternatives the
   unshielded certificate regards as blockers, but it is not the minimality
