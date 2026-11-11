@@ -1,0 +1,69 @@
+{
+  "results": {
+    "e2": {
+      "cells": 311,
+      "violations": 0,
+      "first_violation": null
+    },
+    "e8": {
+      "cells": 4603,
+      "violations": 0,
+      "first_violation": null
+    },
+    "e11": {
+      "cells": 5420,
+      "violations": 0,
+      "first_violation": null
+    },
+    "e3_prefix": {
+      "cells": 288,
+      "violations": 0,
+      "first_violation": null
+    },
+    "e3_general": {
+      "cells": 300,
+      "violations": 17,
+      "first_violation": {
+        "energies": [
+          11.144226858969366,
+          11.362870784155922,
+          17.661114684457658,
+          17.898866153638252
+        ],
+        "targets": [
+          [
+            2.968248534046047,
+            0.5611478011467788,
+            0.0,
+            0.0,
+            1.4706036648071743
+          ],
+          [
+            3.186892459232419,
+            0.5742545691532057,
+            0.0,
+            0.0,
+            1.2388529716143752
+          ],
+          [
+            0.0,
+            4.999999999999991,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            4.999999999999991,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    }
+  },
+  "prefix_cells": 10622,
+  "prefix_violations": 0,
+  "note": "Lemma 3: PE_{i,k} is nondecreasing in E_i for every prefix k. Verified on prefix-ladder scans; the general-H family is not covered and is reported separately."
+}

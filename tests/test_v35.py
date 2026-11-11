@@ -138,3 +138,10 @@ def test_e13_december_provenance():
     assert payload["fwer_claim"] is False
     assert len(payload["preregistration_sha256"]) == 64
     assert payload["frozen"] == "2026-11-09"
+
+
+def test_e14_prefix_post_energy_monotonicity():
+    payload = json.loads((OUT / "v35_e14_monotonicity.json").read_text())
+    assert payload["prefix_violations"] == 0
+    assert payload["prefix_cells"] >= 10000
+    assert payload["results"]["e3_general"]["violations"] > 0
