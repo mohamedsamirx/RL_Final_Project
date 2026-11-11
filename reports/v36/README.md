@@ -15,7 +15,7 @@ claims are narrower than V36.1 suggested:
 The main new result is a **minimal 2-state, 3-band, 3-scenario certificate** with
 production units and coefficients, an explicit analytic contradiction, exact
 Phase-I slack **4.87 AUD**, and max-regret LP value **4.91 AUD**. The original
-V33 certificate remains the sharper quantitative separation at **166.67 AUD**.
+V33 certificate remains the larger quantitative separation at **166.67 AUD**.
 
 ## 1. Vertex enumeration bug (fixed)
 
@@ -77,8 +77,8 @@ the audit found.
 `feasible_exact_occ` calls `exact_slack_occ` and accepts a cell only if the
 occurrence-specific Phase-I slack is at most `slack_tol = 1e-4` AUD. This
 separates genuine structural gaps (E15 slacks 1–22) from solver-floor residuals
-(general-\(H\) slacks \(10^{-8}\)–\(10^{-7}\)). The exact boolean remains exact at
-the 0.0001 AUD scale; the threshold is documented rather than hidden.
+(general-\(H\) slacks \(10^{-8}\)–\(10^{-7}\)). The boolean is exact up to the
+documented 0.0001 AUD tolerance; the threshold is explicit rather than hidden.
 
 ## 3. Fixed-ladder exact scans after the repair
 
@@ -237,7 +237,7 @@ optimal. The occurrence-specific exact LP confirms this: Phase-I slack
 **4.8739 AUD**, infeasible for both monotone and unrestricted concave values.
 The occurrence-specific max-regret LP gives **4.9099 AUD**.
 
-The V33 three-band certificate remains the sharper quantitative separation:
+The V33 three-band certificate remains the larger quantitative separation:
 **166.67 AUD** objective regret. V37’s contribution is minimality and
 production consistency, not a larger number.
 
