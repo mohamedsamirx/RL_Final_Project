@@ -141,6 +141,24 @@ prefix-wise monotonicity, so Lemma 3 is genuinely specific to the prefix
 ladder. E3 still finds 0 gaps in that family, but the proof below does not
 cover it.
 
+A **smooth strictly concave quadratic** \(V_0\) was tested in E17: 176
+boundary cells with exactly one binding and one non-binding state, **0
+monotonicity violations and 0 gaps**. The first SLSQP runs produced apparent
+counterexamples, but they were solver failures (the optimum was found and
+discarded because SLSQP returned `success=False`); exact active-set enumeration
+removed them. The smooth-V0 check therefore does not break the lemma.
+
+**B=2 case analysis.** For two bands and one prefix, the active-set cases are:
+interior (both first-order conditions) gives \(PE_{i,2}\) constant and
+\(PE_{i,1}\) constant; \(q_2=0\) gives \(PE_{i,2}=PE_{i,1}\);
+\(q_1=E-R\) gives \(PE_{i,1}=R\) and \(PE_{i,2}\) constant or affine with
+slope 1; the total-cap face gives \(PE_{i,2}=E-q_{\max}\) and
+\(PE_{i,1}\) constant or affine with slope 0/1; \(q_1=0\) gives
+\(PE_{i,1}=E\) and \(PE_{i,2}\) constant or affine. Every case is
+nondecreasing; the remaining subtlety is the switch between active sets, where
+the value function is continuous and the multipliers vanish. A fully formal
+switch proof for general \(B\) is the remaining step.
+
 **Proof sketch (B=2, one prefix).** The first-order conditions are
 
 \[
@@ -219,7 +237,7 @@ the fixed reserves.
 | All-binding prefix ladder ⇒ only \(q_1\) depends on \(E\) | **Proven** (Lemma 1) |
 | State-invariant levels + state-invariant multipliers ⇒ common concave \(V\) | **Proven** (Lemma 2, finite LP) |
 | All-binding, constant-active-set fixed ladder is absorbable | **Proven** (Theorem) |
-| Post-energy after every prefix is nondecreasing in \(E\) | **Verified** in 10,622 prefix cells; B=2 proof sketch; general proof open |
+| Post-energy after every prefix is nondecreasing in \(E\) | **Verified** in 10,622 piecewise-linear + 176 smooth-\(V_0\) cells; B=2 case analysis; general proof open |
 | General fixed prefix ladder is absorbable | **Conditional theorem** (given Lemma 3); 0 gaps in 10,922 cells |
 | General lower-triangular \(H\) is absorbable | **Conjecture**; 0 gaps in 300 cells; 17/300 monotonicity violations |
 

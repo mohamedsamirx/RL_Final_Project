@@ -1,0 +1,9 @@
+{
+  "trials": 50000,
+  "valid_boundary_cells": 176,
+  "monotonicity_violations": 0,
+  "gaps": 0,
+  "first_violation": null,
+  "first_gap": null,
+  "note": "Smooth strictly concave quadratic V0; two-band one-prefix shield; exactly one binding and one non-binding state. This tests whether the piecewise-linear scans masked a Lemma 3 failure."
+}

@@ -577,6 +577,25 @@ The prefix-ladder monotonicity holds in every cell. The general-\(H\) family is
 different: 17/300 violations, so the prefix proof does not cover it. This is a
 clean scope boundary, not a failure of the prefix result.
 
+### 8.8 E17 — smooth strictly concave V0
+
+The E2/E8/E11 scans used piecewise-linear \(V_0\) with three segments. A smooth
+strictly concave quadratic \(V_0(E)=aE-	frac12 bE^2\) is the case where the
+first-order conditions could make the prefix post-energy decrease as the shield
+loosens.
+
+| Quantity | Value |
+|---|---:|
+| Trials | 50,000 |
+| Valid boundary cells | **176** |
+| Monotonicity violations | **0** |
+| Gaps | **0** |
+
+The first SLSQP runs produced apparent violations and gaps, but they were
+solver failures: SLSQP found the optimum and returned `success=False`, so the
+target was replaced by zero. Exact active-set enumeration removed the artifact.
+The smooth-\(V_0\) test therefore supports Lemma 3 rather than refuting it.
+
 ## 9. What survives, what changes
 
 ### 9.1 Survives
@@ -602,7 +621,7 @@ clean scope boundary, not a failure of the prefix result.
 
 ### 9.3 Still open
 
-- A proof of Lemma 3 (post-energy monotonicity) for general \(B\). The general prefix-ladder theorem is conditional on it; the all-binding case is unconditional. General lower-triangular \(H\) is separate (17/300 monotonicity violations).
+- A proof of Lemma 3 (post-energy monotonicity) for general \(B\). The general prefix-ladder theorem is conditional on it; the all-binding case is unconditional. The lemma is verified in 10,622 piecewise-linear + 176 smooth-\(V_0\) cells; the B=2 active-set case analysis is complete except for the switch boundary. General lower-triangular \(H\) is separate (17/300 monotonicity violations).
 - A CVaR gap outside the tested candidate sets; E9 finds 0/111 (including 0/80 discharge-only).
 - E5 is done: the binding cap is a **real, economically valuable policy** — best cap 0.05 MWh earns 80,933 AUD/event vs 51,050 for the fixed ladder and 96,032 for the scalar. The old “dominated” result was the non-binding-cap artifact. The representability gap is small (1–4 AUD); the economic value is the policy effect, not the gap.
 - The binding adaptive cap is **structurally exposed** in the real 20-band LP (30/30 cells, E15), while the fixed ladder is representable (0/5). The structural and economic results are separate: a non-representable policy can be a good policy.
