@@ -1,0 +1,128 @@
+{
+  "panel": "reused V27 validation events; 5 events, 35 day blocks; not a fresh holdout",
+  "controllers": [
+    "scalar_r16_t5000",
+    "r16_t627",
+    "r16_t1500",
+    "r16_t351",
+    "r20_t627"
+  ],
+  "grid6": [
+    85.0,
+    150.0,
+    350.0,
+    1500.0,
+    5000.0,
+    15000.0
+  ],
+  "threshold_equivalence": {
+    "r16_t351": {
+      "max_abs_event_difference": 0.0,
+      "identical": true
+    },
+    "r16_t627": {
+      "max_abs_event_difference": 0.0,
+      "identical": true
+    },
+    "r16_t1500": {
+      "max_abs_event_difference": 0.0,
+      "identical": true
+    }
+  },
+  "summary": {
+    "r16_t627": {
+      "days": 35,
+      "mean_day_gain": 314.0001526125249,
+      "median_day_gain": 0.0,
+      "min_day_gain": -9365.103166448243,
+      "max_day_gain": 14966.549216666666,
+      "share_days_positive": 0.08571428571428572,
+      "share_days_zero": 0.8285714285714286,
+      "share_days_negative": 0.08571428571428572,
+      "boot_mean_ci95": [
+        -607.457429684319,
+        1436.8627003027102
+      ],
+      "cluster_event_ci95": [
+        0.0,
+        633.9692086607259
+      ],
+      "cvar90_day_gain": -292.87692320127485,
+      "cvar95_day_gain": -4685.036986532945,
+      "prob_day_loss": 0.08571428571428572,
+      "event_mean_gain": 314.0001526125249,
+      "event_min_gain": 0.0
+    },
+    "r16_t1500": {
+      "days": 35,
+      "mean_day_gain": 314.0001526125249,
+      "median_day_gain": 0.0,
+      "min_day_gain": -9365.103166448243,
+      "max_day_gain": 14966.549216666666,
+      "share_days_positive": 0.08571428571428572,
+      "share_days_zero": 0.8285714285714286,
+      "share_days_negative": 0.08571428571428572,
+      "boot_mean_ci95": [
+        -607.457429684319,
+        1436.8627003027102
+      ],
+      "cluster_event_ci95": [
+        0.0,
+        633.9692086607259
+      ],
+      "cvar90_day_gain": -292.87692320127485,
+      "cvar95_day_gain": -4685.036986532945,
+      "prob_day_loss": 0.08571428571428572,
+      "event_mean_gain": 314.0001526125249,
+      "event_min_gain": 0.0
+    },
+    "r16_t351": {
+      "days": 35,
+      "mean_day_gain": 314.0001526125249,
+      "median_day_gain": 0.0,
+      "min_day_gain": -9365.103166448243,
+      "max_day_gain": 14966.549216666666,
+      "share_days_positive": 0.08571428571428572,
+      "share_days_zero": 0.8285714285714286,
+      "share_days_negative": 0.08571428571428572,
+      "boot_mean_ci95": [
+        -607.457429684319,
+        1436.8627003027102
+      ],
+      "cluster_event_ci95": [
+        0.0,
+        633.9692086607259
+      ],
+      "cvar90_day_gain": -292.87692320127485,
+      "cvar95_day_gain": -4685.036986532945,
+      "prob_day_loss": 0.08571428571428572,
+      "event_mean_gain": 314.0001526125249,
+      "event_min_gain": 0.0
+    },
+    "r20_t627": {
+      "days": 35,
+      "mean_day_gain": 591.6074218646547,
+      "median_day_gain": 0.0,
+      "min_day_gain": -1074.2381886838712,
+      "max_day_gain": 14646.233969749017,
+      "share_days_positive": 0.2857142857142857,
+      "share_days_zero": 0.2857142857142857,
+      "share_days_negative": 0.42857142857142855,
+      "boot_mean_ci95": [
+        -151.2065482515386,
+        1623.3406625052269
+      ],
+      "cluster_event_ci95": [
+        -276.5396611742981,
+        1785.510265809297
+      ],
+      "cvar90_day_gain": -826.2277370642182,
+      "cvar95_day_gain": -915.8177959757976,
+      "prob_day_loss": 0.42857142857142855,
+      "event_mean_gain": 591.6074218646546,
+      "event_min_gain": -472.36456363349987
+    }
+  },
+  "conclusion": "The one-row 627/16 ladder gains +2,198 AUD/event at event level with no event-level loss, but the gain is concentrated in three days.  At day level the mean is +314 AUD/day with a 95% iid bootstrap interval [-607, 1437] and an event-cluster interval [0, 634]; the worst day is -9,365 AUD and the day-level CVaR95 is -4,685 AUD.  No economic improvement over the scalar R=16 is certified.  Thresholds 351, 627, and 1500 are bid-equivalent on GRID6, so 627 is not a unique economic optimum; it is the V42 certificate value inside the equivalence class.",
+  "caveats": "Reused panel, five events, no FWER claim.  The event-level comparison is paired but the effective sample is five events.  The day-level bootstrap treats 35 correlated day blocks as independent; the cluster interval is the more conservative check.  The apparent option-decay rule (release reserve in the last 24h) is not causal because the event end is known ex post; it is not reported as an improvement."
+}

@@ -1,11 +1,12 @@
-# V38 correction: full-model mean-objective certificate; CVaR case open
+# V38 correction: full-model mean-objective and CVaR certificates
 
 **Status:** corrected. The audit’s V38 objection is valid. The inverse inequality
 in the first V38 implementation was reversed, and the advertised
 **800 / 1875 AUD** CVaR impossibility certificate is **withdrawn**. What
 survives is a valid **mean-objective** nonrepresentability certificate with
-slack **18.41 AUD**, plus a corrected numerical CVaR diagnostic that is not a
-proof.
+slack **18.41 AUD**, plus an exact finite-candidate **mixed-CVaR** certificate
+with minimum uniform violation **382/21 = 18.190476 AUD** (see V45). The old
+14.82 numerical CVaR diagnostic is withdrawn.
 
 ## 1. The reversed inequality
 
@@ -72,7 +73,7 @@ target. The CVaR dual set for \(\alpha=0.2,S=3\) is the simplex
 | Full 17-candidate set, mean objective, unrestricted \(V\) | **10.54 AUD** | **Certified** |
 | Minimal pair `d005c005` + `d050c000`, nondecreasing \(V\) | **18.41 AUD** | **Certified** |
 | Minimal pair, unrestricted \(V\) | **0.00 AUD** | **Not a certificate** |
-| Full 17-candidate set, CVaR \(\beta=0.5\), extreme weights | 14.82 AUD | Numerical only |
+| Full 17-candidate set, mean-CVaR \(\beta=0.5\), exact per-bid worst scenario | **18.190476 AUD** | **Certified (V45)** |
 | Minimal zero + middle pair, CVaR | **0.00 AUD** | **Feasible** |
 | Minimal pair at a single state | **0.00 AUD** | **Feasible** |
 | V37 top + middle pair, CVaR | 2.10 AUD | Corrected, not 0 |
@@ -98,25 +99,34 @@ The violated alternatives are charging-assisted top/middle bids such as
 `d050c005` and `d005c005` at \(E=4\), and `d050c500` at \(E=8\). They beat the
 target by 18.41 AUD in the mean objective.
 
-## 4. The CVaR case is not certified
+## 4. The CVaR case is certified (V45)
 
-The corrected extreme-weight CVaR slack is **14.82 AUD**, and a grid over mixed
-risk weights (including different weights per state) finds no lower value.
-However, the audit is right that an optimum of a nonsmooth risk-adjusted
-objective can require a **convex combination** of active risk weights. The
-analogy is
+The earlier **14.82 AUD** extreme-weight diagnostic was wrong: one shared
+worst-scenario selector modelled \(\min_s A_s-\min_s B_s\) as
+\(\min_s(A_s-B_s)\), and the mean continuation value was omitted. V45 replaces
+it with the exact disjunctive MILP: one worst-scenario selector per bid, one
+auxiliary \(m_k\) per bid, the mean value on both sides, and the correct
+\(-Mz\) lower-bound sign. The result is
 
 \[
-\max_{0\le q\le1}\min\{q,1-q\},
+t^\star=\frac{382}{21}=18.19047619047619\ \text{AUD}
 \]
 
-whose optimum is at \(q=0.5\), not at an extreme branch.
+over the 17-candidate set, attained by `d050c500` at state 1 and by
+charging-assisted alternatives at state 0. No common nondecreasing concave
+\(V\) can make the cap target optimal.
 
-For \(\alpha=0.2,S=3\), mixed CVaR weights can arise when two or three
-scenarios tie for the worst payoff. The current implementation enumerates only
-the one-hot extreme points. The grid search is evidence, not a proof. The
-correct CVaR impossibility certificate requires a mixed-weight saddle-point
-formulation (or a branch-and-bound over the risk simplex), and is **open**.
+The mixed-weight objection is resolved for this model. For
+\(\alpha=0.2,S=3\), \(1/(\alpha S)=5/3>1\), so the CVaR dual set is the full
+simplex; the minimum of a linear function over the simplex is attained at a
+one-hot vertex. Mixed risk weights therefore do not change the evaluation of a
+fixed bid. A fixed-selection LP with no binaries or big-M reproduces the
+certificate to \(6.8\times10^{-14}\), and the \(\beta=0\) cross-check returns the
+published mean certificate 18.414742952064728.
+
+This is a **finite-candidate** certificate, not a continuous-model claim:
+fractional band splits can attain larger violations at the returned \(V\)
+(e.g. \(q=(0,0.57,0,0,0,5)\), 315.09 AUD). See `reports/v45/README.md`.
 
 ## 5. What survives and what is withdrawn
 
@@ -127,6 +137,8 @@ formulation (or a branch-and-bound over the risk simplex), and is **open**.
   slack **18.41 AUD**, including production cash, charging, and degradation.
 - The V37 production-scaled 3-band separation and the \(V=1000E\) regression
   witness.
+- An exact finite-candidate **mixed-CVaR** certificate at **18.190476 AUD**
+  (V45), verified by a fixed-selection LP and a mean cross-check.
 
 **Withdrawn:**
 
@@ -135,24 +147,27 @@ formulation (or a branch-and-bound over the risk simplex), and is **open**.
 - The statement that the zero bid is the essential full-model alternative.
 - The claim that the V37 top+middle pair is representable with CVaR (corrected
   slack 2.10).
-- The claim that the full-model gap survives CVaR as a proven result.
+- The **14.82 AUD** “CVaR open” diagnostic and the open status.
+- Any claim that a CVaR gap larger than 18.190476 follows from the reduced
+  model; the continuous-model extension is still open.
 
 ## 6. Next steps
 
-1. **Exact mixed CVaR certificate.** Formulate the inverse problem with the
-   primal CVaR epigraph and a mixed-weight saddle-point condition, or use a
-   branch-and-bound over the risk simplex. Do not rely on one-hot enumeration.
+1. **Continuous CVaR separation.** The 17-candidate certificate does not cover
+   fractional band splits. A continuous separation oracle (solve the inverse
+   LP for a candidate \(V\), add the worst fractional bid, re-solve the master)
+   is the natural next step.
 2. **Full 20-band extension.** The current model is a 3-band/3-scenario
-   reduction. A 20-band separation oracle (solve the unshielded LP for a
-   candidate \(V\), add the violating bid, re-solve the master) is the natural
-   next step.
+   reduction. The same exact per-bid selector formulation can be embedded in
+   the 20-band synthesis.
 3. **Mean-objective V38 as the conservative claim.** The 18.41 AUD gap is small
-   but valid; it shows the cap target survives charging and degradation. It does
-   not establish a CVaR gap.
+   but valid; it shows the cap target survives charging and degradation.
 
 ## 7. Files
 
 - `scripts/v38_full_model_certificate.py` — corrected sign, V=1000E witness,
   mean-objective certificate, CVaR status.
 - `reports/v38/v38_full_model_certificate.json` — corrected results.
-- `tests/test_v38.py` — regression tests, including the audit’s witness.
+- `scripts/v45_cvar_exact.py` — exact mixed-CVaR MILP and checks.
+- `reports/v45/v45_cvar_exact.json` — CVaR certificate.
+- `tests/test_v38.py`, `tests/test_v45.py` — regression tests.

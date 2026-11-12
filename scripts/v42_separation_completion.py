@@ -150,8 +150,8 @@ def solve_cell(event: str, cap: float, data: dict) -> dict:
                     + [0.41, 0.42, 0.43, 0.435, 0.438, 0.4385, 0.43859]
                 ))
                 levels = [x for x in levels if x >= prev_level - 1e-9 and x < 0.43859]
-                for level in levels:
-                    level_mw = level * eta / DT
+                for candidate_level in levels:
+                    level_mw = candidate_level * eta / DT
                     verts = [
                         capped_simplex_vertices(len(grid), qmax, prev_capped, level_mw)
                         for qmax in qmaxs
@@ -162,7 +162,7 @@ def solve_cell(event: str, cap: float, data: dict) -> dict:
                     )
                     if test["slack"] <= 1e-4:
                         lower_works = True
-                        lower_level = float(level)
+                        lower_level = float(candidate_level)
                         break
             return dict(
                 event=event, cap=cap, base_representable=False,

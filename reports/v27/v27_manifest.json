@@ -660,6 +660,42 @@
       "sha256": "03cf60202be091d19f8e40d1df385cbc6b216a236c622d6f7d8352d9e6e19d11",
       "bytes": 1260
     },
+    "reports/v45/README.md": {
+      "sha256": "85c7db11447211ab5d100ae1f5e3eb6903ba39fbf784b48a2076226b66302e9b",
+      "bytes": 7249
+    },
+    "scripts/v45_cvar_exact.py": {
+      "sha256": "eb5f276ca871103582b5d63d5c6500ccc6c6aece251127e897ab3ee88884ac71",
+      "bytes": 14932
+    },
+    "scripts/v45_threshold_audit.py": {
+      "sha256": "e8ffa1ac50457a4e83823b9058735b0a622161a97642348873f1a4076cc4c30f",
+      "bytes": 7705
+    },
+    "reports/v45/v45_cvar_exact.json": {
+      "sha256": "8db7297f8576383e60d2e9f5760257ed31e2b496ef47f32e5727ad50a3675469",
+      "bytes": 6259
+    },
+    "reports/v45/v45_threshold_audit.json": {
+      "sha256": "ef29d90de8057900d3f134055fb2fb9d89faa03cafb4359c05ff8e956a6eac42",
+      "bytes": 4502
+    },
+    "reports/v45/v45_threshold_events.csv": {
+      "sha256": "767f67ef615619e345755ca28731799f2ed0bd966e16d6721531245d9afdbee1",
+      "bytes": 2480
+    },
+    "reports/v45/v45_threshold_days.csv": {
+      "sha256": "69f1cec42e83090f0c5ccaae1640e3a84317a6591f60ecf8ff7e1286c78c4fec",
+      "bytes": 20533
+    },
+    "reports/v45/v45_threshold_gains.csv": {
+      "sha256": "1f5f5ce76d798a324634fac521038d32f4417b68e914b60a4a64763a9aa9bd3a",
+      "bytes": 2675
+    },
+    "tests/test_v45.py": {
+      "sha256": "1cd6f219bad330e4b83831a8b5f3c2a3501514de483916c5ad1522567b925016",
+      "bytes": 4787
+    },
     "src/solar_bidding/scenario_lp.py": {
       "sha256": "1df20dbd224597ce4a808d52a76e12e6aa98f5862b158faa36f53ad4e13e53f9",
       "bytes": 31042
@@ -889,8 +925,8 @@
       "bytes": 2479
     },
     "reports/v38/README.md": {
-      "sha256": "f7f295f7e0eae658573bd40fcd18f40299a95017c588c16cd1eddee00a2eda11",
-      "bytes": 6889
+      "sha256": "d06ef0bdf1b43a592af0e2ea9423a8a2a47e60096f6a0391d28c707a5755dac4",
+      "bytes": 7926
     },
     "scripts/v38_full_model_certificate.py": {
       "sha256": "78e6d503f56dc91f132846867c083f2a8078e0bf1662ae81538c7de43431a831",
@@ -965,20 +1001,20 @@
       "bytes": 655
     },
     "reports/v42/README.md": {
-      "sha256": "6b000a18cdb20e801f0bafded6a096af0c48696442544a3c960c1d2753f69164",
-      "bytes": 8073
+      "sha256": "b282106ef997d9edb0664d7b38b1cfeb9a4913308723accb1baef49a289f7eaa",
+      "bytes": 8912
     },
     "scripts/v42_separation_completion.py": {
-      "sha256": "2e7e2c929d28dff443d72a3e7025febd44394b58d270f37f773980857bfbd23e",
-      "bytes": 10325
+      "sha256": "84066fd4499012bb4c110a9eaaf2e798aad4cdfedfda0a1ee691bca23dbaf5f2",
+      "bytes": 10355
     },
     "reports/v42/v42_separation_completion.csv": {
-      "sha256": "6a5dcde3327a0b0275cbc35f483d25f73bb29b13539f3e03759b1845d9b2d0a8",
-      "bytes": 30607
+      "sha256": "bf74ac950b70ac8a1ecc50ea9be78c7e0e5f9352aa809066503fa875a54b3af4",
+      "bytes": 30543
     },
     "reports/v42/v42_separation_completion.json": {
-      "sha256": "4369feb6d36de9713b5beed0ba55323ba8075b1c5b91ee5681d779896ec3facf",
-      "bytes": 67617
+      "sha256": "1565a2a76a850301c611e3d79687c5cf890c9da061d88c5bb9158cf8aaa3f357",
+      "bytes": 67553
     },
     "reports/v43/README.md": {
       "sha256": "5438cd46e1b9bfd4bd0ce9aacfd33a0bf8d1e6d882b49c9b71f2dec32a40fac6",
@@ -1529,9 +1565,9 @@
       "bytes": 952
     }
   },
-  "code_commit": "4579b1f9141613b56a4489efd11c4381b843066f",
-  "dirty_tree": "?? website/assets/v26/",
-  "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "code_commit": "31d0caef4bca05e6ff0ab9a2c8289276228ed060",
+  "dirty_tree": "M README.md\n M reports/v38/README.md\n M reports/v42/README.md\n M reports/v42/v42_separation_completion.csv\n M reports/v42/v42_separation_completion.json\n M scripts/v27_manifest.py\n M scripts/v42_separation_completion.py\n?? reports/v45/\n?? scripts/v45_cvar_exact.py\n?? scripts/v45_threshold_audit.py\n?? tests/test_v45.py\n?? website/assets/v26/",
+  "working_tree_diff_sha256": "9d22b545c8a2b05730b446aee9ff1de3dec976984708b3c1c1e9c01ddc91ed37",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-203-generic-x86_64-with-glibc2.35",
   "packages": {
@@ -1566,6 +1602,8 @@
     "V34: exact c<5 theorem; fixed reserve ladders show 0 gaps in 2,877 sampled cells (conjecture, not theorem).",
     "V35: wide literature review; qualitative constraints-vs-values claim is owned by revealed preference, reward expressivity and feasible-region IO; the exact battery separation, 166.67 objective regret and fixed-vs-adaptive principle remain ours.",
     "V35 experiments: corrected the V32/V33 finite-point concavity LP; analytic V33 certificate reproduced (166.67 AUD). Directed 20-band/10-scenario gap 100/100; fixed ladders 0 genuine gaps in 311+588+4603+5420 cells; all-binding theorem proven and general prefix-ladder theorem conditional on Lemma 3 (post-energy monotonicity, 0/10,622 piecewise-linear + 0/176 smooth-V0 boundary cells); charging can absorb the gap; full CVaR inverse test 0/111 (0/80 discharge-only); real 20-band curve: V35 30/30 model mismatch; V36 fixes MW/MWh, occurrence supergradients, and production cash in both target and inverse; production-consistent same-model exact test 24/30 binding caps non-representable, fixed ladder 0/5, caps bind exactly, single15k representable exception; V37 minimal 3-band production-consistent certificate: explicit contradiction with 57.48 AUD margin, Phase-I slack 4.87, max-regret LP 4.91; V38 corrected after audit: first inverse inequality was reversed; 800/1875 CVaR certificates withdrawn; zero+mid pair feasible with V(E)=1000E; valid mean-objective full-model certificate with production cash, charging, and degradation has slack 18.41 AUD over the 17-candidate set, with a compact two-candidate pair and Farkas dual witness; CVaR case open (extreme-weight 14.82, mixed-weight grid no lower, not a proof); V39 is retrospective, not causal: representability filter is a diagnostic, explicit caps are implementable with the shield, leave-one-event-out and chronological expanding-window causal selectors choose scalar at every event, retrospective largest-cap filter +388 AUD (+0.4%, one event), unfiltered cap 80,933; V40 certificate-guided structural completion: corrected mean-objective certificate identifies 9 blockers, minimal completion is discharge cap + top-band cap, completed candidate set has mean-objective slack 0; V41 threshold completion withdrawn: the strict <5732.35 test was identical to <5000, and filtering simplex vertices was not the constrained polytope; V43 causal dynamic cap: five SOC/trailing-price rules all underperform scalar (best 63,795 vs 96,032 AUD/event), closing the heuristic dynamic-cap branch; V44 causal hourly reserve MPC with paired LCB fallback: conservative kappa=2 stays exactly at scalar, aggressive variants lose (kappa=1 mean 79,747, kappa=0.5 mean 13,555), no economic improvement; representation is not economic improvement; V42.1 exact normal-cone LP over vertices of the capped polytope: 30/30 E15 cells capped-optimal; original cap sufficient but not minimal; 24/24 minimal-shield completed, 0 failures; minimal thresholds 333.21 AUD/MWh (7 capped bands, 112 vertices) and 627.04 (9 capped bands, 120 vertices); immediately lower thresholds fail with positive slack (May 2024 242.90 slack 1.386; Nov 2024 457.09 slack 12.795); V/g/points certificates saved; V40 corrected joint check: original cap C1 alone implements the target, fixed-value C1+C2 not globally minimal; single15k exact slack 0 with near-linear V (max residual 7.60 vs 37.77); prefix cross-coordinate proof insufficient (within-state kink superposition and cross-state nonbinding effects), all-binding result downgraded to conditional: KKT/normal-cone step valid, slope-monotonicity lemma open, 0/10,622 exact scans stand; general prefix conjecture open; new direction certificate-guided structural policy completion; general-H 0/300 robust (three raw cases at HiGHS floor, 0/30 perturbations survive); corrected cap units: 2/4 MWh caps were non-binding (max lower-band discharge 0.4386 MWh), best binding cap 0.05 MWh earns 80,933 AUD/event vs 51,050 fixed and 96,032 scalar; PEAR local projection zero at the gap-exposing perturbation; minimal shield is one row q1+q2<=c; DAB-Net shape is state-invariant (not the V33 object); December window frozen and provenance-checked. All-binding prefix-ladder theorem proven in docs/v35_prefix_ladder_theorem.md.",
-    "The test panel is reused; this is chronological, not project-blind."
+    "The test panel is reused; this is chronological, not project-blind.",
+    "V45: exact finite-candidate mixed-CVaR certificate 382/21 = 18.190476 AUD over the V38 17-candidate set; one worst-scenario selector per bid, mean value included, -M z sign; fixed-selection LP agrees to 6.8e-14; beta=0 cross-check returns 18.414742952064728; continuous-model extension remains open (fractional bid witness 315.09 AUD).",
+    "V45 threshold audit: r16_t627 gains +2,198.001 AUD/event and +314.000 AUD/day over scalar R=16, 3 positive/29 zero/3 negative days, iid 95% CI [-607.457, 1436.863], event-cluster [0.000, 633.969], day CVaR95 -4,685.037; thresholds 351/627/1500 are bid-equivalent on GRID6; r20_t627 also has an event loss and intervals including zero; no economic improvement certified."
   ]
 }

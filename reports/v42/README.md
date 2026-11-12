@@ -83,6 +83,14 @@ separation test.
 These match the audit’s independent May 2024 vertex audit and verify the
 previously unverified November threshold.
 
+**Positive slacks are lower bounds.** The Phase-I support rows include the
+`-t` relaxation, so a positive saved slack is a lower bound on the exact concave
+violation. Recomputing without that relaxation gives 1.391125 for May 2024
+(versus 1.386183 saved) and 12.927890 for November 2024 (versus 12.795744
+saved); across all 24 nonrepresentable cells the exact previous-threshold slack
+is 0.002596–0.410200 higher. No threshold, vertex count, or pass/fail
+conclusion changes, and every minimal-threshold slack remains exactly 0.
+
 ## 3. Certificates
 
 Every completed cell saves:
@@ -105,7 +113,7 @@ The JSON fields are `certificate.points`, `certificate.v_values`,
 - **V41:** remains withdrawn; the threshold direction is downward, not upward.
 - **V40:** joint minimum remains the original \(C_1\) alone.
 - **V38:** mean-objective certificate remains 18.4147 monotone, 10.5387
-  unrestricted.
+  unrestricted; the finite-candidate CVaR certificate is 18.190476 (V45).
 
 ## 5. Cap-level monotonicity
 
@@ -137,7 +145,8 @@ The cap level is the target’s tight usage, so it is minimal for the threshold.
 The threshold search takes the first grid value whose exact normal-cone slack
 is zero; the immediately lower threshold has positive slack. A **level sweep**
 at that lower threshold, from the tight level to just below the nonbinding
-0.4386 MWh, finds no completion in **24/24** cells,
+0.4386 MWh (the unconstrained lower-band discharge, 2.6316 MW over a 5-minute
+interval), finds no completion in **24/24** cells,
 so the minimal threshold is robust to level relaxation within the grid family.
 This is a finite, certified minimality result **within the grid threshold
 family**, not a claim over all possible constraint shapes.
@@ -187,7 +196,9 @@ new economic controller.
   problems.
 - The economic value is the cap policy’s E5 value. The causal selectors still
   choose the scalar on the reused panel.
-- The CVaR mixed-weight extension remains open.
+- The CVaR finite-candidate certificate is established for the V38 17-candidate
+  reduction at 18.190476 AUD (V45); the mixed-weight objection is closed for
+  that model, but a continuous-model certificate is still open.
 - No full 20-band charging/CVaR synthesis is claimed.
 
 ## 9. Files
