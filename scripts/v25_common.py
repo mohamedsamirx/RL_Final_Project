@@ -1078,7 +1078,11 @@ def _controller_bid(
     if kind == "quantile":
         reserve = float(controller["_reserve_cache"][t])
     else:
-        reserve = float(controller.get("reserve_mwh", 0.0))
+        reserve_setting = controller.get("reserve_mwh", 0.0)
+        if callable(reserve_setting):
+            reserve = float(reserve_setting(frame, t, energy, bat, controller))
+        else:
+            reserve = float(reserve_setting)
 
     ladder = controller.get("ladder")
     if ladder is not None:

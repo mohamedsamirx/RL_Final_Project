@@ -107,7 +107,27 @@ The JSON fields are `certificate.points`, `certificate.v_values`,
 - **V38:** mean-objective certificate remains 18.4147 monotone, 10.5387
   unrestricted.
 
-## 5. Minimality criterion
+## 5. Cap-level monotonicity
+
+For a fixed threshold \(t\), let
+
+\[
+\mathcal Q(t,L)=\{q\in\mathcal Q:\ \operatorname{cap}_t(q)\le L\},
+\]
+
+and let \(L^\star\) be the smallest cap level that keeps the target bids feasible. For any \(L\ge L^\star\),
+
+\[
+\mathcal Q(t,L^\star)\subseteq\mathcal Q(t,L).
+\]
+
+**Proposition.** If no common concave value makes the targets optimal over the tight set \(\mathcal Q(t,L^\star)\), then no common concave value makes them optimal over any weaker set \(\mathcal Q(t,L)\) with \(L\ge L^\star\).
+
+**Proof.** Suppose a common concave value made the targets optimal over the larger set \(\mathcal Q(t,L)\). Then it would also make them optimal over the subset \(\mathcal Q(t,L^\star)\), contradicting the assumption. \(\square\)
+
+Therefore the tight-level infeasibility result already rules out every larger level at the same threshold. The numerical level sweep is a regression check, not a necessary part of the minimality proof.
+
+## 6. Minimality criterion
 
 \[
 \Omega(R)=(\text{number of capped bands},\ \text{threshold},\ \text{cap level}).
@@ -122,7 +142,7 @@ so the minimal threshold is robust to level relaxation within the grid family.
 This is a finite, certified minimality result **within the grid threshold
 family**, not a claim over all possible constraint shapes.
 
-## 6. Novelty boundary
+## 7. Novelty boundary
 
 Two recent lines are closely related and must be cited:
 
@@ -150,7 +170,7 @@ The distinctive contribution is therefore:
 It is **not** a generic inverse-feasible-region learner, and it is **not** yet a
 new economic controller.
 
-## 7. Limits
+## 8. Limits
 
 - The target bids are still the hand-designed cap-optimal E15 bids. The method
   synthesizes the minimal shield that implements them; it does not yet choose a
@@ -170,7 +190,7 @@ new economic controller.
 - The CVaR mixed-weight extension remains open.
 - No full 20-band charging/CVaR synthesis is claimed.
 
-## 8. Files
+## 9. Files
 
 - `scripts/v42_separation_completion.py` — exact capped-vertex normal-cone
   synthesis.
