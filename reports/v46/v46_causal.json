@@ -1,0 +1,484 @@
+{
+  "method": "within-family causal selection audit",
+  "event_order": [
+    "v27_val_2024_01_long_moderate",
+    "v27_val_2024_02_cluster",
+    "v27_val_2024_05_long_highopp",
+    "v27_val_2024_06_calm",
+    "v27_val_2024_08_highopp",
+    "v27_val_2024_09_single15k",
+    "v27_val_2024_11_long",
+    "v27_val_2024_12_short",
+    "v27_val_2025_02_short",
+    "v27_val_2025_03_cluster",
+    "v27_val_2025_04_short",
+    "v27_val_2025_05_long",
+    "v27_val_2025_06_long_highopp",
+    "v27_val_2025_10_single20k"
+  ],
+  "candidates": [
+    "slope-1.00",
+    "slope-2.00",
+    "slope-3.00",
+    "slope-3.50",
+    "slope-3.75",
+    "slope-4.00",
+    "slope-4.25",
+    "slope-4.50",
+    "slope-4.75",
+    "slope-5.00"
+  ],
+  "rule": "feasible: highest mean training gain among slopes with no training-event loss; mean: highest mean training gain",
+  "first_three_events_fallback": "scalar_r16 (no history)",
+  "fixed_slope_minus4": {
+    "mean_gain": 147.2175992830002,
+    "min_gain": 9.993504857076914,
+    "wins": 14
+  },
+  "results": {
+    "feasible": {
+      "expanding": [
+        {
+          "event": "v27_val_2024_01_long_moderate",
+          "date": "2024-01",
+          "n_train": 0,
+          "selected": "scalar_r16",
+          "gain": 0.0,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_02_cluster",
+          "date": "2024-02",
+          "n_train": 1,
+          "selected": "scalar_r16",
+          "gain": 0.0,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_05_long_highopp",
+          "date": "2024-05",
+          "n_train": 2,
+          "selected": "scalar_r16",
+          "gain": 0.0,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_06_calm",
+          "date": "2024-06",
+          "n_train": 3,
+          "selected": "slope-5.00",
+          "gain": 161.2518496033149,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_08_highopp",
+          "date": "2024-08",
+          "n_train": 4,
+          "selected": "slope-5.00",
+          "gain": 94.36599212946021,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_09_single15k",
+          "date": "2024-09",
+          "n_train": 5,
+          "selected": "slope-5.00",
+          "gain": 129.4731540654684,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_11_long",
+          "date": "2024-11",
+          "n_train": 6,
+          "selected": "slope-5.00",
+          "gain": 28.091856974962866,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_12_short",
+          "date": "2024-12",
+          "n_train": 7,
+          "selected": "slope-5.00",
+          "gain": 225.15277313536353,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_02_short",
+          "date": "2025-02",
+          "n_train": 8,
+          "selected": "slope-5.00",
+          "gain": 9.993504857076914,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_03_cluster",
+          "date": "2025-03",
+          "n_train": 9,
+          "selected": "slope-5.00",
+          "gain": 26.609382762922905,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_04_short",
+          "date": "2025-04",
+          "n_train": 10,
+          "selected": "slope-5.00",
+          "gain": 419.77429288371786,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_05_long",
+          "date": "2025-05",
+          "n_train": 11,
+          "selected": "slope-5.00",
+          "gain": 133.81451610934892,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_06_long_highopp",
+          "date": "2025-06",
+          "n_train": 12,
+          "selected": "slope-5.00",
+          "gain": -270.3596658257011,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_10_single20k",
+          "date": "2025-10",
+          "n_train": 13,
+          "selected": "slope-4.00",
+          "gain": 177.2822780584811,
+          "scalar_gain": 0.0
+        }
+      ],
+      "expanding_summary": {
+        "mean_gain": 81.10356676817261,
+        "min_gain": -270.3596658257011,
+        "wins": 10,
+        "selected_counts": {
+          "slope-5.00": 10,
+          "scalar_r16": 3,
+          "slope-4.00": 1
+        }
+      },
+      "loeo": [
+        {
+          "event": "v27_val_2024_01_long_moderate",
+          "date": "2024-01",
+          "selected": "slope-4.00",
+          "gain": 444.6788376512559
+        },
+        {
+          "event": "v27_val_2024_02_cluster",
+          "date": "2024-02",
+          "selected": "slope-4.00",
+          "gain": 185.10039565285842
+        },
+        {
+          "event": "v27_val_2024_05_long_highopp",
+          "date": "2024-05",
+          "selected": "slope-4.00",
+          "gain": 84.16534018653329
+        },
+        {
+          "event": "v27_val_2024_06_calm",
+          "date": "2024-06",
+          "selected": "slope-4.00",
+          "gain": 145.07465454634075
+        },
+        {
+          "event": "v27_val_2024_08_highopp",
+          "date": "2024-08",
+          "selected": "slope-4.00",
+          "gain": 74.76442348203273
+        },
+        {
+          "event": "v27_val_2024_09_single15k",
+          "date": "2024-09",
+          "selected": "slope-4.00",
+          "gain": 103.578523252374
+        },
+        {
+          "event": "v27_val_2024_11_long",
+          "date": "2024-11",
+          "selected": "slope-4.00",
+          "gain": 18.556257274845848
+        },
+        {
+          "event": "v27_val_2024_12_short",
+          "date": "2024-12",
+          "selected": "slope-4.00",
+          "gain": 180.9208766856027
+        },
+        {
+          "event": "v27_val_2025_02_short",
+          "date": "2025-02",
+          "selected": "slope-4.00",
+          "gain": 9.993504857076914
+        },
+        {
+          "event": "v27_val_2025_03_cluster",
+          "date": "2025-03",
+          "selected": "slope-4.00",
+          "gain": 29.74832706518646
+        },
+        {
+          "event": "v27_val_2025_04_short",
+          "date": "2025-04",
+          "selected": "slope-4.00",
+          "gain": 345.8319237012911
+        },
+        {
+          "event": "v27_val_2025_05_long",
+          "date": "2025-05",
+          "selected": "slope-4.00",
+          "gain": 107.05161288748059
+        },
+        {
+          "event": "v27_val_2025_06_long_highopp",
+          "date": "2025-06",
+          "selected": "slope-5.00",
+          "gain": -270.3596658257011
+        },
+        {
+          "event": "v27_val_2025_10_single20k",
+          "date": "2025-10",
+          "selected": "slope-4.00",
+          "gain": 177.2822780584811
+        }
+      ],
+      "loeo_summary": {
+        "mean_gain": 116.88480639111847,
+        "min_gain": -270.3596658257011,
+        "wins": 13,
+        "selected_counts": {
+          "slope-4.00": 13,
+          "slope-5.00": 1
+        }
+      }
+    },
+    "mean": {
+      "expanding": [
+        {
+          "event": "v27_val_2024_01_long_moderate",
+          "date": "2024-01",
+          "n_train": 0,
+          "selected": "scalar_r16",
+          "gain": 0.0,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_02_cluster",
+          "date": "2024-02",
+          "n_train": 1,
+          "selected": "scalar_r16",
+          "gain": 0.0,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_05_long_highopp",
+          "date": "2024-05",
+          "n_train": 2,
+          "selected": "scalar_r16",
+          "gain": 0.0,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_06_calm",
+          "date": "2024-06",
+          "n_train": 3,
+          "selected": "slope-5.00",
+          "gain": 161.2518496033149,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_08_highopp",
+          "date": "2024-08",
+          "n_train": 4,
+          "selected": "slope-5.00",
+          "gain": 94.36599212946021,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_09_single15k",
+          "date": "2024-09",
+          "n_train": 5,
+          "selected": "slope-5.00",
+          "gain": 129.4731540654684,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_11_long",
+          "date": "2024-11",
+          "n_train": 6,
+          "selected": "slope-5.00",
+          "gain": 28.091856974962866,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_12_short",
+          "date": "2024-12",
+          "n_train": 7,
+          "selected": "slope-5.00",
+          "gain": 225.15277313536353,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_02_short",
+          "date": "2025-02",
+          "n_train": 8,
+          "selected": "slope-5.00",
+          "gain": 9.993504857076914,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_03_cluster",
+          "date": "2025-03",
+          "n_train": 9,
+          "selected": "slope-5.00",
+          "gain": 26.609382762922905,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_04_short",
+          "date": "2025-04",
+          "n_train": 10,
+          "selected": "slope-5.00",
+          "gain": 419.77429288371786,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_05_long",
+          "date": "2025-05",
+          "n_train": 11,
+          "selected": "slope-5.00",
+          "gain": 133.81451610934892,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_06_long_highopp",
+          "date": "2025-06",
+          "n_train": 12,
+          "selected": "slope-5.00",
+          "gain": -270.3596658257011,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_10_single20k",
+          "date": "2025-10",
+          "n_train": 13,
+          "selected": "slope-4.00",
+          "gain": 177.2822780584811,
+          "scalar_gain": 0.0
+        }
+      ],
+      "expanding_summary": {
+        "mean_gain": 81.10356676817261,
+        "min_gain": -270.3596658257011,
+        "wins": 10,
+        "selected_counts": {
+          "slope-5.00": 10,
+          "scalar_r16": 3,
+          "slope-4.00": 1
+        }
+      },
+      "loeo": [
+        {
+          "event": "v27_val_2024_01_long_moderate",
+          "date": "2024-01",
+          "selected": "slope-4.00",
+          "gain": 444.6788376512559
+        },
+        {
+          "event": "v27_val_2024_02_cluster",
+          "date": "2024-02",
+          "selected": "slope-4.00",
+          "gain": 185.10039565285842
+        },
+        {
+          "event": "v27_val_2024_05_long_highopp",
+          "date": "2024-05",
+          "selected": "slope-4.00",
+          "gain": 84.16534018653329
+        },
+        {
+          "event": "v27_val_2024_06_calm",
+          "date": "2024-06",
+          "selected": "slope-4.00",
+          "gain": 145.07465454634075
+        },
+        {
+          "event": "v27_val_2024_08_highopp",
+          "date": "2024-08",
+          "selected": "slope-4.00",
+          "gain": 74.76442348203273
+        },
+        {
+          "event": "v27_val_2024_09_single15k",
+          "date": "2024-09",
+          "selected": "slope-4.00",
+          "gain": 103.578523252374
+        },
+        {
+          "event": "v27_val_2024_11_long",
+          "date": "2024-11",
+          "selected": "slope-4.00",
+          "gain": 18.556257274845848
+        },
+        {
+          "event": "v27_val_2024_12_short",
+          "date": "2024-12",
+          "selected": "slope-4.00",
+          "gain": 180.9208766856027
+        },
+        {
+          "event": "v27_val_2025_02_short",
+          "date": "2025-02",
+          "selected": "slope-4.00",
+          "gain": 9.993504857076914
+        },
+        {
+          "event": "v27_val_2025_03_cluster",
+          "date": "2025-03",
+          "selected": "slope-4.00",
+          "gain": 29.74832706518646
+        },
+        {
+          "event": "v27_val_2025_04_short",
+          "date": "2025-04",
+          "selected": "slope-4.00",
+          "gain": 345.8319237012911
+        },
+        {
+          "event": "v27_val_2025_05_long",
+          "date": "2025-05",
+          "selected": "slope-4.00",
+          "gain": 107.05161288748059
+        },
+        {
+          "event": "v27_val_2025_06_long_highopp",
+          "date": "2025-06",
+          "selected": "slope-5.00",
+          "gain": -270.3596658257011
+        },
+        {
+          "event": "v27_val_2025_10_single20k",
+          "date": "2025-10",
+          "selected": "slope-4.00",
+          "gain": 177.2822780584811
+        }
+      ],
+      "loeo_summary": {
+        "mean_gain": 116.88480639111847,
+        "min_gain": -270.3596658257011,
+        "wins": 13,
+        "selected_counts": {
+          "slope-4.00": 13,
+          "slope-5.00": 1
+        }
+      }
+    }
+  },
+  "conclusion": "A causal selector can only choose slope -4.0 if it appears before the events that make it look good. The audit reports the slopes actually selected and the realised gain; it does not retroactively certify the hand rule.",
+  "caveats": "The candidate family came from an exploratory sweep on five events, so within-family causal selection does not remove family selection. The panel is reused; this is not a fresh holdout."
+}

@@ -403,6 +403,7 @@ EVENT_EXPOSURE = {
 def battery(
     capacity_mwh: float = CAPACITY,
     initial_mwh: float | None = None,
+    degradation_aud_mwh: float = 10.0,
 ) -> Battery:
     if initial_mwh is None:
         initial_mwh = 0.5 * float(capacity_mwh)
@@ -412,7 +413,7 @@ def battery(
         initial_mwh=float(initial_mwh),
         eta_charge=0.94868,
         eta_discharge=0.94868,
-        degradation_aud_mwh=10.0,
+        degradation_aud_mwh=float(degradation_aud_mwh),
         connection_mw=5.0,
     )
 
@@ -1115,7 +1116,9 @@ def _controller_bid(
         intercepts=intercepts,
         beta_cvar=float(controller.get("beta_cvar", 0.05)),
         reserve_mwh=reserve,
-        reserve_price_threshold=SPIKE_THRESHOLD,
+        reserve_price_threshold=float(
+            controller.get("reserve_price_threshold", SPIKE_THRESHOLD)
+        ),
         reserve_ladder=ladder,
         absolute_cap_mwh=cap_setting,
         absolute_cap_threshold=float(controller.get("absolute_cap_threshold", SPIKE_THRESHOLD)),

@@ -1,0 +1,378 @@
+{
+  "phase": "constant",
+  "panel": "reused V27 validation events; 5 events, 35 day blocks; not a fresh holdout",
+  "threshold": 5000.0,
+  "events": [
+    "v27_val_2024_05_long_highopp",
+    "v27_val_2024_06_calm",
+    "v27_val_2024_09_single15k",
+    "v27_val_2024_11_long",
+    "v27_val_2025_06_long_highopp"
+  ],
+  "controllers": [
+    "scalar_r16",
+    "const_r0",
+    "const_r2",
+    "const_r4",
+    "const_r6",
+    "const_r8",
+    "const_r10",
+    "const_r12",
+    "const_r14",
+    "const_r16",
+    "const_r18",
+    "const_r20"
+  ],
+  "summary": [
+    {
+      "controller": "scalar_r16",
+      "mean_revenue": 96031.56536919874,
+      "min_revenue": 2355.236988108045,
+      "mean_event_gain": 0.0,
+      "min_event_gain": 0.0,
+      "days": 35,
+      "mean_day_gain": 0.0,
+      "median_day_gain": 0.0,
+      "min_day_gain": 0.0,
+      "max_day_gain": 0.0,
+      "share_days_positive": 0.0,
+      "share_days_zero": 1.0,
+      "share_days_negative": 0.0,
+      "boot_mean_ci95": [
+        0.0,
+        0.0
+      ],
+      "cluster_event_ci95": [
+        0.0,
+        0.0
+      ],
+      "cvar90_day_gain": 0.0,
+      "cvar95_day_gain": 0.0,
+      "prob_day_loss": 0.0,
+      "event_mean_gain": 0.0,
+      "event_min_gain": 0.0,
+      "event_wins": 0
+    },
+    {
+      "controller": "const_r16",
+      "mean_revenue": 96031.56536919874,
+      "min_revenue": 2355.236988108045,
+      "mean_event_gain": 0.0,
+      "min_event_gain": 0.0,
+      "days": 35,
+      "mean_day_gain": 0.0,
+      "median_day_gain": 0.0,
+      "min_day_gain": 0.0,
+      "max_day_gain": 0.0,
+      "share_days_positive": 0.0,
+      "share_days_zero": 1.0,
+      "share_days_negative": 0.0,
+      "boot_mean_ci95": [
+        0.0,
+        0.0
+      ],
+      "cluster_event_ci95": [
+        0.0,
+        0.0
+      ],
+      "cvar90_day_gain": 0.0,
+      "cvar95_day_gain": 0.0,
+      "prob_day_loss": 0.0,
+      "event_mean_gain": 0.0,
+      "event_min_gain": 0.0,
+      "event_wins": 0
+    },
+    {
+      "controller": "const_r18",
+      "mean_revenue": 95293.92940048846,
+      "min_revenue": 1179.8642598645965,
+      "mean_event_gain": -737.6359687102843,
+      "min_event_gain": -1615.6173034491876,
+      "days": 35,
+      "mean_day_gain": -105.37656695861035,
+      "median_day_gain": 0.0,
+      "min_day_gain": -480.7619208178885,
+      "max_day_gain": 407.4634186888579,
+      "share_days_positive": 0.14285714285714285,
+      "share_days_zero": 0.37142857142857144,
+      "share_days_negative": 0.4857142857142857,
+      "boot_mean_ci95": [
+        -169.37915334954727,
+        -41.10917419686552
+      ],
+      "cluster_event_ci95": [
+        -182.20946356777725,
+        -28.54367034944346
+      ],
+      "cvar90_day_gain": -456.2512459315672,
+      "cvar95_day_gain": -479.5860320853086,
+      "prob_day_loss": 0.4857142857142857,
+      "event_mean_gain": -105.37656695861033,
+      "event_min_gain": -230.80247192131193,
+      "event_wins": 0
+    },
+    {
+      "controller": "const_r20",
+      "mean_revenue": 94818.14513463539,
+      "min_revenue": 734.2002574989674,
+      "mean_event_gain": -1213.4202345633582,
+      "min_event_gain": -3306.551945434502,
+      "days": 35,
+      "mean_day_gain": -173.34574779476497,
+      "median_day_gain": -36.0565261244354,
+      "min_day_gain": -1074.2381886838712,
+      "max_day_gain": 681.7497591653955,
+      "share_days_positive": 0.2,
+      "share_days_zero": 0.2857142857142857,
+      "share_days_negative": 0.5142857142857142,
+      "boot_mean_ci95": [
+        -288.88546166089066,
+        -58.93240803523514
+      ],
+      "cluster_event_ci95": [
+        -332.44822935908303,
+        -30.234821326908428
+      ],
+      "cvar90_day_gain": -822.7554906998528,
+      "cvar95_day_gain": -915.8177959757976,
+      "prob_day_loss": 0.5142857142857142,
+      "event_mean_gain": -173.34574779476497,
+      "event_min_gain": -472.36456363349987,
+      "event_wins": 1
+    },
+    {
+      "controller": "const_r14",
+      "mean_revenue": 93201.34011096031,
+      "min_revenue": 3936.978993655088,
+      "mean_event_gain": -2830.225258238431,
+      "min_event_gain": -17091.631712869683,
+      "days": 35,
+      "mean_day_gain": -404.3178940340617,
+      "median_day_gain": 0.0,
+      "min_day_gain": -18059.488327312953,
+      "max_day_gain": 510.14192458506665,
+      "share_days_positive": 0.45714285714285713,
+      "share_days_zero": 0.4,
+      "share_days_negative": 0.14285714285714285,
+      "boot_mean_ci95": [
+        -1478.1055633333021,
+        163.9541302573529
+      ],
+      "cluster_event_ci95": [
+        -1437.8516334616047,
+        166.43803360946725
+      ],
+      "cvar90_day_gain": -4621.750854385696,
+      "cvar95_day_gain": -9203.824713764425,
+      "prob_day_loss": 0.14285714285714285,
+      "event_mean_gain": -404.3178940340616,
+      "event_min_gain": -2441.6616732671014,
+      "event_wins": 3
+    },
+    {
+      "controller": "const_r12",
+      "mean_revenue": 88240.63334862009,
+      "min_revenue": 5293.618777350897,
+      "mean_event_gain": -7790.932020578647,
+      "min_event_gain": -40747.768692355196,
+      "days": 35,
+      "mean_day_gain": -1112.990288654092,
+      "median_day_gain": 0.0,
+      "min_day_gain": -43388.09229253055,
+      "max_day_gain": 1694.19446378258,
+      "share_days_positive": 0.42857142857142855,
+      "share_days_zero": 0.34285714285714286,
+      "share_days_negative": 0.22857142857142856,
+      "boot_mean_ci95": [
+        -3734.7110015821086,
+        309.3511423658486
+      ],
+      "cluster_event_ci95": [
+        -3509.253371261059,
+        272.7816213536357
+      ],
+      "cvar90_day_gain": -11925.184091980424,
+      "cvar95_day_gain": -23455.2849266372,
+      "prob_day_loss": 0.22857142857142856,
+      "event_mean_gain": -1112.9902886540922,
+      "event_min_gain": -5821.1098131936005,
+      "event_wins": 2
+    },
+    {
+      "controller": "const_r10",
+      "mean_revenue": 79426.97370502773,
+      "min_revenue": 6216.333316067419,
+      "mean_event_gain": -16604.59166417101,
+      "min_event_gain": -64771.15464325849,
+      "days": 35,
+      "mean_day_gain": -2372.084523453001,
+      "median_day_gain": 0.0,
+      "min_day_gain": -70560.08171173924,
+      "max_day_gain": 4584.166804144443,
+      "share_days_positive": 0.42857142857142855,
+      "share_days_zero": 0.34285714285714286,
+      "share_days_negative": 0.22857142857142856,
+      "boot_mean_ci95": [
+        -7206.67915325616,
+        513.5601179967689
+      ],
+      "cluster_event_ci95": [
+        -6128.050328063612,
+        355.42927019058345
+      ],
+      "cvar90_day_gain": -24250.58276847129,
+      "cvar95_day_gain": -47866.24853932472,
+      "prob_day_loss": 0.22857142857142856,
+      "event_mean_gain": -2372.084523453001,
+      "event_min_gain": -9253.022091894072,
+      "event_wins": 2
+    },
+    {
+      "controller": "const_r8",
+      "mean_revenue": 70803.47034731203,
+      "min_revenue": 7196.892382928221,
+      "mean_event_gain": -25228.095021886704,
+      "min_event_gain": -82135.71113281512,
+      "days": 35,
+      "mean_day_gain": -3604.013574555244,
+      "median_day_gain": 0.0,
+      "min_day_gain": -89929.68599120382,
+      "max_day_gain": 6450.6264093912905,
+      "share_days_positive": 0.4857142857142857,
+      "share_days_zero": 0.34285714285714286,
+      "share_days_negative": 0.17142857142857143,
+      "boot_mean_ci95": [
+        -10208.00110566093,
+        688.372474932019
+      ],
+      "cluster_event_ci95": [
+        -8414.686704036878,
+        446.25511842154947
+      ],
+      "cvar90_day_gain": -36199.65161836597,
+      "cvar95_day_gain": -71527.49623911407,
+      "prob_day_loss": 0.17142857142857143,
+      "event_mean_gain": -3604.0135745552434,
+      "event_min_gain": -11733.673018973597,
+      "event_wins": 2
+    },
+    {
+      "controller": "const_r6",
+      "mean_revenue": 62841.57460592666,
+      "min_revenue": 8112.808233016258,
+      "mean_event_gain": -33189.990763272064,
+      "min_event_gain": -95981.33468419846,
+      "days": 35,
+      "mean_day_gain": -4741.427251896011,
+      "median_day_gain": 0.0,
+      "min_day_gain": -108660.6183496227,
+      "max_day_gain": 11188.952985113247,
+      "share_days_positive": 0.45714285714285713,
+      "share_days_zero": 0.3142857142857143,
+      "share_days_negative": 0.22857142857142856,
+      "boot_mean_ci95": [
+        -12943.40100837226,
+        835.8785997093769
+      ],
+      "cluster_event_ci95": [
+        -10371.323991239562,
+        520.5101994243529
+      ],
+      "cvar90_day_gain": -47631.22345790355,
+      "cvar95_day_gain": -90837.99684993312,
+      "prob_day_loss": 0.22857142857142856,
+      "event_mean_gain": -4741.427251896011,
+      "event_min_gain": -13711.619240599786,
+      "event_wins": 2
+    },
+    {
+      "controller": "const_r4",
+      "mean_revenue": 51049.803840052555,
+      "min_revenue": 8631.358187798327,
+      "mean_event_gain": -44981.761529146184,
+      "min_event_gain": -115314.52507065257,
+      "days": 35,
+      "mean_day_gain": -6425.965932735169,
+      "median_day_gain": 0.0,
+      "min_day_gain": -128571.25980798484,
+      "max_day_gain": 11698.78641222127,
+      "share_days_positive": 0.45714285714285713,
+      "share_days_zero": 0.2571428571428571,
+      "share_days_negative": 0.2857142857142857,
+      "boot_mean_ci95": [
+        -15867.123086206715,
+        324.81810521261366
+      ],
+      "cluster_event_ci95": [
+        -12938.272833334899,
+        86.34096786456163
+      ],
+      "cvar90_day_gain": -62374.73289336994,
+      "cvar95_day_gain": -100793.31757911417,
+      "prob_day_loss": 0.2857142857142857,
+      "event_mean_gain": -6425.965932735168,
+      "event_min_gain": -16473.503581521803,
+      "event_wins": 2
+    },
+    {
+      "controller": "const_r2",
+      "mean_revenue": 34580.57966778461,
+      "min_revenue": 8914.577878772561,
+      "mean_event_gain": -61450.98570141413,
+      "min_event_gain": -136022.90920789685,
+      "days": 35,
+      "mean_day_gain": -8778.71224305916,
+      "median_day_gain": 0.0,
+      "min_day_gain": -149612.15583087044,
+      "max_day_gain": 12217.103874300497,
+      "share_days_positive": 0.4857142857142857,
+      "share_days_zero": 0.2571428571428571,
+      "share_days_negative": 0.2571428571428571,
+      "boot_mean_ci95": [
+        -19699.04340725385,
+        -646.0721703134794
+      ],
+      "cluster_event_ci95": [
+        -16647.584294963846,
+        -909.840191154474
+      ],
+      "cvar90_day_gain": -78006.51844850287,
+      "cvar95_day_gain": -111313.76559055698,
+      "prob_day_loss": 0.2571428571428571,
+      "event_mean_gain": -8778.71224305916,
+      "event_min_gain": -19431.844172556703,
+      "event_wins": 2
+    },
+    {
+      "controller": "const_r0",
+      "mean_revenue": 13534.40372677274,
+      "min_revenue": 1367.5091602558095,
+      "mean_event_gain": -82497.161642426,
+      "min_event_gain": -158630.57155892256,
+      "days": 35,
+      "mean_day_gain": -11785.308806060859,
+      "median_day_gain": 0.0,
+      "min_day_gain": -170595.93736054873,
+      "max_day_gain": 10627.665549987163,
+      "share_days_positive": 0.42857142857142855,
+      "share_days_zero": 0.22857142857142856,
+      "share_days_negative": 0.34285714285714286,
+      "boot_mean_ci95": [
+        -24496.22376833971,
+        -2029.0806209450911
+      ],
+      "cluster_event_ci95": [
+        -21091.317581717605,
+        -2479.300030404108
+      ],
+      "cvar90_day_gain": -93602.87793027618,
+      "cvar95_day_gain": -127996.35172373819,
+      "prob_day_loss": 0.34285714285714286,
+      "event_mean_gain": -11785.308806060855,
+      "event_min_gain": -22661.510222703226,
+      "event_wins": 2
+    }
+  ],
+  "conclusion": "Systematic causal reserve sweep at the 5,000 AUD/MWh threshold. A state-dependent rule is promoted only if its paired day-level lower confidence bound is positive and it has no event-level loss against scalar R=16.",
+  "caveats": "Reused panel; no FWER claim.  The sweep is exploratory and multiple-comparison uncorrected.  Trailing-price rules use only prices up to t-1; current SOC is observed.  No future prices or event-end information are used."
+}
