@@ -696,13 +696,229 @@
       "sha256": "1cd6f219bad330e4b83831a8b5f3c2a3501514de483916c5ad1522567b925016",
       "bytes": 4787
     },
+    "reports/v46/README.md": {
+      "sha256": "832bf47d64d07800275cff6780c83cfe38e0b436b4a8ab12fb32c4057418713d",
+      "bytes": 26364
+    },
+    "scripts/v46_reserve_sweep.py": {
+      "sha256": "43e85389fde706413d1646285f82a879cee783cb8c9e9f95fe64fa0e027def0c",
+      "bytes": 17951
+    },
+    "scripts/v46_learned_policy.py": {
+      "sha256": "f02f824658dcf6b8a87fde10525ee04611e92697a9e08788d033f83008171042",
+      "bytes": 19176
+    },
+    "scripts/v46_audit.py": {
+      "sha256": "ef5fd9c6736f613f52ed9c33b3b42b4d22d7ab637144c73961d9b5c9fc3581ae",
+      "bytes": 19016
+    },
+    "scripts/v46_wear.py": {
+      "sha256": "a4115bf1dda79c05f9a108500a2ad7b4927982410892ff72789f57ce1713ce46",
+      "bytes": 9058
+    },
+    "scripts/v46_enhancements.py": {
+      "sha256": "3e63c2cd7482a1395037e1851e797af0e6716807247c30708628d4466977d11e",
+      "bytes": 10937
+    },
+    "scripts/v46_curvature.py": {
+      "sha256": "e4afba291770e7564fd25c6996edc9a1efa850b1d5a9e708fd90055d52e05ea1",
+      "bytes": 8148
+    },
+    "scripts/v46_boundary.py": {
+      "sha256": "3bf34ab8158cc65a9f967df19cde3a14f74c3efc4d86d332c421cd2bb307c776",
+      "bytes": 7496
+    },
+    "scripts/v46_causal_selection.py": {
+      "sha256": "c7c230b8a3416731cc443c30fa897beb03af0985299245023887d38592eea7c7",
+      "bytes": 5998
+    },
+    "tests/test_v46.py": {
+      "sha256": "0fe98605123399a087cc705c7f648c1c4edd6f92dcf66aee57cab010cb0ec855",
+      "bytes": 10623
+    },
+    "reports/v46/v46_learned_global.json": {
+      "sha256": "5ea14cf2e10d62b26df5d5d6606fbd1cafe3209092f05e3d858caaf581e2c0bc",
+      "bytes": 31487
+    },
+    "reports/v46/v46_learned_global_panel.csv": {
+      "sha256": "526ab04a5d88d73adff2b787b673784b4b417b365689a5bbcbd6032b77e8096b",
+      "bytes": 432
+    },
+    "reports/v46/v46_learned_global_complement.csv": {
+      "sha256": "db07a04b897d3724790e8221119a66d3d381c4ee8fff40a4e054029eac4f1748",
+      "bytes": 2165
+    },
+    "reports/v46/v46_learned_global_days.csv": {
+      "sha256": "a09bd5ed9a4f729852c3754833b369fc283bc6f1218c8aa7517eaf04c9254757",
+      "bytes": 3659
+    },
+    "reports/v46/v46_learned_narrow.json": {
+      "sha256": "1da8b0a0066b0ebde8013a8482fd5b2015e232d927b55cb512bd39bc1bc93bee",
+      "bytes": 40141
+    },
+    "reports/v46/v46_learned_narrow_panel.csv": {
+      "sha256": "31ac0fa5184b1aa1356541254c07e2e80815409aa4af33bc43e2a8b5a2afbc40",
+      "bytes": 434
+    },
+    "reports/v46/v46_learned_narrow_complement.csv": {
+      "sha256": "216c724e3fbe49360aae1eda6545fc1587a872fc72906ef8f79d4e5fda9235bb",
+      "bytes": 2161
+    },
+    "reports/v46/v46_learned_narrow_days.csv": {
+      "sha256": "b8dece62953cce5c824c2c921297fd283f6722c4a14feddacfb8417fc51d0c63",
+      "bytes": 3665
+    },
+    "reports/v46/v46_audit.json": {
+      "sha256": "d60c16594e0cf46226ed70fed7bc560d61be7fc6ec96211635d6e2671614c880",
+      "bytes": 34662
+    },
+    "reports/v46/v46_audit_events.csv": {
+      "sha256": "4d2a1b99304e9f692a0381be62ffce61da8060f4f7efd64b53e96f45b2d9602c",
+      "bytes": 9248
+    },
+    "reports/v46/v46_audit_days.csv": {
+      "sha256": "c8e6492f32f09e2aa072c877f1e82455ae0aa1c5dded02183334b2a99c4b1461",
+      "bytes": 4824
+    },
+    "reports/v46/v46_audit_buckets.csv": {
+      "sha256": "bde5ee3f522f81017e0aabf8903b6553ef0577528c9136b5492dc75598aca6ca",
+      "bytes": 21793
+    },
+    "reports/v46/v46_audit_soc.csv": {
+      "sha256": "c2083e721cf6568f300609a59db1c72429e75d89116d94312ca3a2ff41d014b3",
+      "bytes": 17322
+    },
+    "reports/v46/v46_wear.json": {
+      "sha256": "ea6a477d2ac66b7c49ae52ca9d2189f70ba69e0a1329aad87f44cf80fc05fcdd",
+      "bytes": 7983
+    },
+    "reports/v46/v46_wear_summary.csv": {
+      "sha256": "0afa0707bfe0618d9fa6e46210daac75c8b8c20a808b45c243d510b27d34333f",
+      "bytes": 2784
+    },
+    "reports/v46/v46_wear_events.csv": {
+      "sha256": "b7438731d02c489c002e9f4214ad1eacb7316a756d99952a3a7e3708cf865b51",
+      "bytes": 17445
+    },
+    "reports/v46/v46_enhance.json": {
+      "sha256": "16892fd7a803c6c01e407d3e169e5328162549c3905abe565ba01b12507dbdbc",
+      "bytes": 31306
+    },
+    "reports/v46/v46_enhance_summary.csv": {
+      "sha256": "2ac01cad458a2c417547a5834b723e9c4eb1c277d481b73b3a01ddfd245ef99e",
+      "bytes": 5240
+    },
+    "reports/v46/v46_enhance_events.csv": {
+      "sha256": "e776bd1064713ba5736fc5a1b448441bee306f90c38de0519fac6c6ff5b65a9e",
+      "bytes": 30589
+    },
+    "reports/v46/v46_enhance_days.csv": {
+      "sha256": "610148bae4ce99f8c63e9a42009632a7af4c17b80ebdf3cafd31e9aa0739ec3d",
+      "bytes": 151183
+    },
+    "reports/v46/v46_curvature.json": {
+      "sha256": "e0b74eb59c7d476d4494a4ff433e8039e4c868db702cc6f5daf3c78995c16bb4",
+      "bytes": 64120
+    },
+    "reports/v46/v46_curvature_summary.csv": {
+      "sha256": "eee20dee3919bd6669e833fa5e560f4b2fe7b5a5d20f6a9d22f85365615e8d75",
+      "bytes": 11151
+    },
+    "reports/v46/v46_curvature_summary_panel5.csv": {
+      "sha256": "f1509f258bf7cb7903f7ec64cc121e14f9033e7571a345b9a224e681ae58b6d0",
+      "bytes": 5343
+    },
+    "reports/v46/v46_curvature_summary_complement9.csv": {
+      "sha256": "2247c231dab856a76ad2ea8c6effe94a80e5a2b63ddc3457374a4ae340d8d531",
+      "bytes": 5478
+    },
+    "reports/v46/v46_curvature_events.csv": {
+      "sha256": "b1866bfadcc6f41d1f45ad17fe812d0b9fd9f321ae882accf0aac0ed591eeb3c",
+      "bytes": 18323
+    },
+    "reports/v46/v46_curvature_days.csv": {
+      "sha256": "3163fcaedac1ea6e775837512652cb70076f6bd6cf408321f071ff40eb271861",
+      "bytes": 101346
+    },
+    "reports/v46/v46_boundary.json": {
+      "sha256": "842d5669125a3323e80829797b72806b2c180eb0ea69a812f84b429291b604b5",
+      "bytes": 19988
+    },
+    "reports/v46/v46_boundary_summary.csv": {
+      "sha256": "5e60ea1b45dbff13c5da105c583674a76d6319ed027d38067349a86ffcec5d43",
+      "bytes": 5019
+    },
+    "reports/v46/v46_boundary_events.csv": {
+      "sha256": "355640feb44b521f8f318301ef6ee063c07b4cd2cfb7212d389aec5811c99977",
+      "bytes": 17413
+    },
+    "reports/v46/v46_boundary_days.csv": {
+      "sha256": "8c12a23e33ccfa0c455e4360b3676e83706b01722db443487f4177aa7e6e599b",
+      "bytes": 93422
+    },
+    "reports/v46/v46_causal.json": {
+      "sha256": "181716ca745ad49ed9621394e54f2875480dd1814f141878bdbbcd612a64709c",
+      "bytes": 13485
+    },
+    "reports/v46/v46_causal_expanding_feasible.csv": {
+      "sha256": "3b63648c6bc6f78858a1be612fcce0e60ab799ea628af004c6936305b4165ffc",
+      "bytes": 956
+    },
+    "reports/v46/v46_causal_expanding_mean.csv": {
+      "sha256": "3b63648c6bc6f78858a1be612fcce0e60ab799ea628af004c6936305b4165ffc",
+      "bytes": 956
+    },
+    "reports/v46/v46_causal_loeo_feasible.csv": {
+      "sha256": "5e838c5d574975b0e54b800fcea45aaec50771284ca420f3126a776f33ee402e",
+      "bytes": 888
+    },
+    "reports/v46/v46_causal_loeo_mean.csv": {
+      "sha256": "5e838c5d574975b0e54b800fcea45aaec50771284ca420f3126a776f33ee402e",
+      "bytes": 888
+    },
+    "reports/v46/v46_reserve_summary_extended.csv": {
+      "sha256": "ad50551d8e37362e588a1bd8b9d48df2de8c5097c9745ac3e3cf5d1f59a36dc7",
+      "bytes": 10175
+    },
+    "reports/v46/v46_reserve_summary_complement9.csv": {
+      "sha256": "ff084573b2c4ab7c872159a60eb0566e794a6cfd978fa016e1815acac95bcd91",
+      "bytes": 3216
+    },
+    "reports/v46/v46_reserve_events_extended.csv": {
+      "sha256": "8d12027ed9a1a5fad6a676df755c08e02075da085d707aa310a8f64c9ccaf83c",
+      "bytes": 24400
+    },
+    "reports/v46/v46_reserve_events_complement9.csv": {
+      "sha256": "45e41f0b2bf7e2b34506cb8839f86e6063587a973e525a39506e6104d670bb04",
+      "bytes": 7543
+    },
+    "reports/v46/v46_reserve_days_extended.csv": {
+      "sha256": "0acd566803eaed2a7bdd882d7a3f1d5cc23a8bec399cd662f23abb3d8a3e8141",
+      "bytes": 210894
+    },
+    "reports/v46/v46_reserve_days_complement9.csv": {
+      "sha256": "eae672e72e3c063feb4a66e53d35a548439c2551aee1d0b784e9b7dbcce99071",
+      "bytes": 66645
+    },
+    "reports/v46/v46_reserve_summary_gatepass_oos.csv": {
+      "sha256": "cb7a306b8bb624342dcfcfda47f694c6cd9211a6dd24fdc4a88aacf2bc345292",
+      "bytes": 3256
+    },
+    "reports/v46/v46_reserve_events_gatepass_oos.csv": {
+      "sha256": "6e121ee29032029b8a21c830e56e7af2eb22b61c527b0f619dce339065b6bb22",
+      "bytes": 6696
+    },
+    "reports/v46/v46_reserve_days_gatepass_oos.csv": {
+      "sha256": "3861dead9fe4eac8b578a6ee9e471108339288e2fa9e5d2b4a8344f51a94d936",
+      "bytes": 58130
+    },
     "src/solar_bidding/scenario_lp.py": {
       "sha256": "1df20dbd224597ce4a808d52a76e12e6aa98f5862b158faa36f53ad4e13e53f9",
       "bytes": 31042
     },
     "scripts/v25_common.py": {
-      "sha256": "89048bc715027a9d5af11e6f305b8eccbd5a27c6ec7cf216f4718a3a67a78e0f",
-      "bytes": 54651
+      "sha256": "832c90daa120bc3a90220528e8794624143b29151bd64a8fa47a78115f376691",
+      "bytes": 54784
     },
     "reports/v35/v35_e1_band_gap.csv": {
       "sha256": "4d8ad2d08430831f01a2cebe985cc86247a46bd99f0356b096c91f2194d34b81",
@@ -1565,9 +1781,9 @@
       "bytes": 952
     }
   },
-  "code_commit": "31d0caef4bca05e6ff0ab9a2c8289276228ed060",
-  "dirty_tree": "M README.md\n M reports/v38/README.md\n M reports/v42/README.md\n M reports/v42/v42_separation_completion.csv\n M reports/v42/v42_separation_completion.json\n M scripts/v27_manifest.py\n M scripts/v42_separation_completion.py\n?? reports/v45/\n?? scripts/v45_cvar_exact.py\n?? scripts/v45_threshold_audit.py\n?? tests/test_v45.py\n?? website/assets/v26/",
-  "working_tree_diff_sha256": "9d22b545c8a2b05730b446aee9ff1de3dec976984708b3c1c1e9c01ddc91ed37",
+  "code_commit": "717200f4f70fd48fbdf6e6c14504473a5db8fe98",
+  "dirty_tree": "?? website/assets/v26/",
+  "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-203-generic-x86_64-with-glibc2.35",
   "packages": {
@@ -1604,6 +1820,7 @@
     "V35 experiments: corrected the V32/V33 finite-point concavity LP; analytic V33 certificate reproduced (166.67 AUD). Directed 20-band/10-scenario gap 100/100; fixed ladders 0 genuine gaps in 311+588+4603+5420 cells; all-binding theorem proven and general prefix-ladder theorem conditional on Lemma 3 (post-energy monotonicity, 0/10,622 piecewise-linear + 0/176 smooth-V0 boundary cells); charging can absorb the gap; full CVaR inverse test 0/111 (0/80 discharge-only); real 20-band curve: V35 30/30 model mismatch; V36 fixes MW/MWh, occurrence supergradients, and production cash in both target and inverse; production-consistent same-model exact test 24/30 binding caps non-representable, fixed ladder 0/5, caps bind exactly, single15k representable exception; V37 minimal 3-band production-consistent certificate: explicit contradiction with 57.48 AUD margin, Phase-I slack 4.87, max-regret LP 4.91; V38 corrected after audit: first inverse inequality was reversed; 800/1875 CVaR certificates withdrawn; zero+mid pair feasible with V(E)=1000E; valid mean-objective full-model certificate with production cash, charging, and degradation has slack 18.41 AUD over the 17-candidate set, with a compact two-candidate pair and Farkas dual witness; CVaR case open (extreme-weight 14.82, mixed-weight grid no lower, not a proof); V39 is retrospective, not causal: representability filter is a diagnostic, explicit caps are implementable with the shield, leave-one-event-out and chronological expanding-window causal selectors choose scalar at every event, retrospective largest-cap filter +388 AUD (+0.4%, one event), unfiltered cap 80,933; V40 certificate-guided structural completion: corrected mean-objective certificate identifies 9 blockers, minimal completion is discharge cap + top-band cap, completed candidate set has mean-objective slack 0; V41 threshold completion withdrawn: the strict <5732.35 test was identical to <5000, and filtering simplex vertices was not the constrained polytope; V43 causal dynamic cap: five SOC/trailing-price rules all underperform scalar (best 63,795 vs 96,032 AUD/event), closing the heuristic dynamic-cap branch; V44 causal hourly reserve MPC with paired LCB fallback: conservative kappa=2 stays exactly at scalar, aggressive variants lose (kappa=1 mean 79,747, kappa=0.5 mean 13,555), no economic improvement; representation is not economic improvement; V42.1 exact normal-cone LP over vertices of the capped polytope: 30/30 E15 cells capped-optimal; original cap sufficient but not minimal; 24/24 minimal-shield completed, 0 failures; minimal thresholds 333.21 AUD/MWh (7 capped bands, 112 vertices) and 627.04 (9 capped bands, 120 vertices); immediately lower thresholds fail with positive slack (May 2024 242.90 slack 1.386; Nov 2024 457.09 slack 12.795); V/g/points certificates saved; V40 corrected joint check: original cap C1 alone implements the target, fixed-value C1+C2 not globally minimal; single15k exact slack 0 with near-linear V (max residual 7.60 vs 37.77); prefix cross-coordinate proof insufficient (within-state kink superposition and cross-state nonbinding effects), all-binding result downgraded to conditional: KKT/normal-cone step valid, slope-monotonicity lemma open, 0/10,622 exact scans stand; general prefix conjecture open; new direction certificate-guided structural policy completion; general-H 0/300 robust (three raw cases at HiGHS floor, 0/30 perturbations survive); corrected cap units: 2/4 MWh caps were non-binding (max lower-band discharge 0.4386 MWh), best binding cap 0.05 MWh earns 80,933 AUD/event vs 51,050 fixed and 96,032 scalar; PEAR local projection zero at the gap-exposing perturbation; minimal shield is one row q1+q2<=c; DAB-Net shape is state-invariant (not the V33 object); December window frozen and provenance-checked. All-binding prefix-ladder theorem proven in docs/v35_prefix_ladder_theorem.md.",
     "The test panel is reused; this is chronological, not project-blind.",
     "V45: exact finite-candidate mixed-CVaR certificate 382/21 = 18.190476 AUD over the V38 17-candidate set; one worst-scenario selector per bid, mean value included, -M z sign; fixed-selection LP agrees to 6.8e-14; beta=0 cross-check returns 18.414742952064728; continuous-model extension remains open (fractional bid witness 315.09 AUD).",
-    "V45 threshold audit: r16_t627 gains +2,198.001 AUD/event and +314.000 AUD/day over scalar R=16, 3 positive/29 zero/3 negative days, iid 95% CI [-607.457, 1436.863], event-cluster [0.000, 633.969], day CVaR95 -4,685.037; thresholds 351/627/1500 are bid-equivalent on GRID6; r20_t627 also has an event loss and intervals including zero; no economic improvement certified."
+    "V45 threshold audit: r16_t627 gains +2,198.001 AUD/event and +314.000 AUD/day over scalar R=16, 3 positive/29 zero/3 negative days, iid 95% CI [-607.457, 1436.863], event-cluster [0.000, 633.969], day CVaR95 -4,685.037; thresholds 351/627/1500 are bid-equivalent on GRID6; r20_t627 also has an event loss and intervals including zero; no economic improvement certified.",
+    "V46: narrow CEM is a documented local-refinement failure (theta=(16.0,-3.185101), +86.00 AUD/event on the five-event panel, about 15 below the hand rule); the repaired global protocol (5x6 factorial + 16 Sobol + 5 corners, population 8/elite 3/6 iterations/sigma 0.5, local +/-0.25 and +/-0.5) recovers theta*=(16.0,-4.0) exactly. Audited 14-event result: +147.218 AUD/event, min +9.994, 14/14 wins (13/13 informative; v27_val_2025_02_short is parameter-invariant), +21.031 AUD/day, iid 95% CI [12.490, 32.142], event-cluster [12.924, 30.567], day CVaR95 -11.323, total +2,061.046 AUD (0.2376%). Terminal adjustment -13.258, operating +160.476 (14/14), ex-final-day +135.445 (13/14). Spike exposure measured: 13 events with spikes, 5 with SOC>16 at a spike, 9 SOC>16 spike intervals for both policies, 239 spike intervals, 74.432 MWh spike discharge, max first-spike SOC deficit 0.232 MWh, spike discharge and revenue delta exactly 0 because the 5,000 threshold frees reserve at spikes. No predeclared enhancement is promoted: threshold 627/1500 looks +1,567.859 in-sample but loses -984.686 on the complement (min -23,079.978, including -30,851.4 spike revenue on 2024_08_highopp); window 85-5,000 is +103.240 panel but 170.157 complement (below base 172.819); floors identical; power p=1 is the panel optimum 101.135 while the complement prefers p=2 (+228.173) but the panel collapses (-211.023); gate-passers all underperform the base out-of-sample. Boundary: slope -4.0 is the last non-saturating member and the pooled optimum 147.218; -4.25 safe but lower (144.787); -4.5 has panel min -56.144 and -5.0 min -270.360. Causal expanding selection picks -5.0 ten times and realizes +81.104, 10/14, min -270.360; LOEO picks -4.0 13/14 and -5.0 only when the cliff event is held out, realized +116.885, 13/14; the hand rule needs the structural a>=-4 bound, not history. Wear: 14/14 through 20 AUD/MWh, 13/14 at 40 (+88.56/event, +12.65/day), 6/14 at 80 (+8.38/event, day 95% CI [-2.68, 6.10]); static break-even 135.32 is optimistic, the day-CI lower bound crosses at 69.17. CVaR remains finite-candidate only (382/21); the continuous certificate is open."
   ]
 }
