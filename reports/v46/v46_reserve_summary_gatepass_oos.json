@@ -1,0 +1,250 @@
+{
+  "phase": "extended",
+  "panel": "reused V27 validation events; 5 events, 35 day blocks; not a fresh holdout",
+  "threshold": 5000.0,
+  "events": "                            event         controller  ...  infeasible  seconds\n5   v27_val_2024_01_long_moderate  extgate_1500_-2.0  ...           0    19.46\n1   v27_val_2024_01_long_moderate  extgate_1500_-3.0  ...           0    10.41\n3   v27_val_2024_01_long_moderate  extgate_1500_-4.0  ...           0    12.63\n2   v27_val_2024_01_long_moderate  extgate_5000_-2.0  ...           0    10.56\n4   v27_val_2024_01_long_moderate  extgate_5000_-3.0  ...           0    19.45\n..                            ...                ...  ...         ...      ...\n62      v27_val_2025_10_single20k  extgate_1500_-4.0  ...           0    18.74\n58      v27_val_2025_10_single20k  extgate_5000_-2.0  ...           0    11.47\n59      v27_val_2025_10_single20k  extgate_5000_-3.0  ...           0    10.98\n60      v27_val_2025_10_single20k  extgate_5000_-4.0  ...           0     9.17\n56      v27_val_2025_10_single20k         scalar_r16  ...           0    11.19\n\n[63 rows x 8 columns]",
+  "controllers": [
+    "scalar_r16",
+    "extgate_1500_-2.0",
+    "extgate_1500_-3.0",
+    "extgate_1500_-4.0",
+    "extgate_5000_-2.0",
+    "extgate_5000_-3.0",
+    "extgate_5000_-4.0"
+  ],
+  "summary": [
+    {
+      "controller": "extgate_5000_-4.0",
+      "mean_revenue": 43160.85739448178,
+      "min_revenue": 4508.635459201563,
+      "mean_event_gain": 114.41836613359393,
+      "min_event_gain": 9.993504857076914,
+      "days": 63,
+      "mean_day_gain": 16.34548087622845,
+      "median_day_gain": 0.0,
+      "min_day_gain": -23.344382115697954,
+      "max_day_gain": 213.97582249315212,
+      "share_days_positive": 0.42857142857142855,
+      "share_days_zero": 0.38095238095238093,
+      "share_days_negative": 0.19047619047619047,
+      "boot_mean_ci95": [
+        8.73369121860915,
+        25.886170694868728
+      ],
+      "cluster_event_ci95": [
+        7.774892765490481,
+        26.97031887260992
+      ],
+      "cvar90_day_gain": -5.784299162705442,
+      "cvar95_day_gain": -9.145248677675035,
+      "prob_day_loss": 0.19047619047619047,
+      "mean_event_day_gain": 16.34548087622845,
+      "event_mean_gain": 16.34548087622845,
+      "event_min_gain": 1.4276435510111258,
+      "event_wins": 9,
+      "mean_event_total_gain": 114.41836613359914,
+      "min_event_total_gain": 9.99350485707788,
+      "event_total_wins": 9
+    },
+    {
+      "controller": "extgate_5000_-3.0",
+      "mean_revenue": 43131.612214745765,
+      "min_revenue": 4463.045675946974,
+      "mean_event_gain": 85.17318639757974,
+      "min_event_gain": 9.993504857076914,
+      "days": 63,
+      "mean_day_gain": 12.16759805679731,
+      "median_day_gain": 0.0,
+      "min_day_gain": -18.517044024192728,
+      "max_day_gain": 160.37459237955204,
+      "share_days_positive": 0.42857142857142855,
+      "share_days_zero": 0.38095238095238093,
+      "share_days_negative": 0.19047619047619047,
+      "boot_mean_ci95": [
+        6.695465749619347,
+        19.091584845480003
+      ],
+      "cluster_event_ci95": [
+        5.907863119081395,
+        20.175347234707264
+      ],
+      "cvar90_day_gain": -4.959827825711536,
+      "cvar95_day_gain": -7.814191068867139,
+      "prob_day_loss": 0.19047619047619047,
+      "mean_event_day_gain": 12.16759805679731,
+      "event_mean_gain": 12.16759805679731,
+      "event_min_gain": 1.4276435510111258,
+      "event_wins": 9,
+      "mean_event_total_gain": 85.17318639758118,
+      "min_event_total_gain": 9.99350485707788,
+      "event_total_wins": 9
+    },
+    {
+      "controller": "extgate_5000_-2.0",
+      "mean_revenue": 43086.85940957107,
+      "min_revenue": 4422.84701246232,
+      "mean_event_gain": 40.420381222885936,
+      "min_event_gain": -86.07697186623409,
+      "days": 63,
+      "mean_day_gain": 5.774340174698305,
+      "median_day_gain": 0.0,
+      "min_day_gain": -96.26513577953301,
+      "max_day_gain": 106.77336226595196,
+      "share_days_positive": 0.3968253968253968,
+      "share_days_zero": 0.38095238095238093,
+      "share_days_negative": 0.2222222222222222,
+      "boot_mean_ci95": [
+        0.7428783854184355,
+        10.896126060358945
+      ],
+      "cluster_event_ci95": [
+        -0.3448520264750728,
+        12.408085444164072
+      ],
+      "cvar90_day_gain": -17.962816539871774,
+      "cvar95_day_gain": -30.20442486307983,
+      "prob_day_loss": 0.2222222222222222,
+      "mean_event_day_gain": 5.774340174698305,
+      "event_mean_gain": 5.774340174698305,
+      "event_min_gain": -12.29671026660283,
+      "event_wins": 8,
+      "mean_event_total_gain": 40.42038122288814,
+      "min_event_total_gain": -86.07697186621981,
+      "event_total_wins": 8
+    },
+    {
+      "controller": "extgate_1500_-4.0",
+      "mean_revenue": 43074.45871605519,
+      "min_revenue": 4472.121474609063,
+      "mean_event_gain": 28.01968770700195,
+      "min_event_gain": -555.973725593969,
+      "days": 63,
+      "mean_day_gain": 4.002812529572368,
+      "median_day_gain": 0.0,
+      "min_day_gain": -584.5027636222549,
+      "max_day_gain": 213.97582249315212,
+      "share_days_positive": 0.3968253968253968,
+      "share_days_zero": 0.3968253968253968,
+      "share_days_negative": 0.20634920634920634,
+      "boot_mean_ci95": [
+        -18.603738865235457,
+        19.795227202680554
+      ],
+      "cluster_event_ci95": [
+        -19.940627075193206,
+        22.10308572193912
+      ],
+      "cvar90_day_gain": -90.01993675276137,
+      "cvar95_day_gain": -155.715280781547,
+      "prob_day_loss": 0.20634920634920634,
+      "mean_event_day_gain": 4.002812529572367,
+      "event_mean_gain": 4.002812529572367,
+      "event_min_gain": -79.42481794199325,
+      "event_wins": 8,
+      "mean_event_total_gain": 28.019687707006582,
+      "min_event_total_gain": -555.9737255939527,
+      "event_total_wins": 8
+    },
+    {
+      "controller": "extgate_1500_-3.0",
+      "mean_revenue": 43051.440406487185,
+      "min_revenue": 4426.531691354467,
+      "mean_event_gain": 5.001378138995481,
+      "min_event_gain": -564.1147425384697,
+      "days": 63,
+      "mean_day_gain": 0.7144825912852933,
+      "median_day_gain": 0.0,
+      "min_day_gain": -584.5027636222549,
+      "max_day_gain": 160.37459237955204,
+      "share_days_positive": 0.3968253968253968,
+      "share_days_zero": 0.3968253968253968,
+      "share_days_negative": 0.20634920634920634,
+      "boot_mean_ci95": [
+        -20.96431875564783,
+        14.852196106344511
+      ],
+      "cluster_event_ci95": [
+        -22.070553831554165,
+        16.77752426198983
+      ],
+      "cvar90_day_gain": -88.87762361057496,
+      "cvar95_day_gain": -153.96467895458375,
+      "prob_day_loss": 0.20634920634920634,
+      "mean_event_day_gain": 0.7144825912852907,
+      "event_mean_gain": 0.7144825912852907,
+      "event_min_gain": -80.58782036263537,
+      "event_wins": 8,
+      "mean_event_total_gain": 5.001378138997047,
+      "min_event_total_gain": -564.1147425384476,
+      "event_total_wins": 8
+    },
+    {
+      "controller": "scalar_r16",
+      "mean_revenue": 43046.43902834819,
+      "min_revenue": 4327.7145825159605,
+      "mean_event_gain": 0.0,
+      "min_event_gain": 0.0,
+      "days": 63,
+      "mean_day_gain": 0.0,
+      "median_day_gain": 0.0,
+      "min_day_gain": 0.0,
+      "max_day_gain": 0.0,
+      "share_days_positive": 0.0,
+      "share_days_zero": 1.0,
+      "share_days_negative": 0.0,
+      "boot_mean_ci95": [
+        0.0,
+        0.0
+      ],
+      "cluster_event_ci95": [
+        0.0,
+        0.0
+      ],
+      "cvar90_day_gain": 0.0,
+      "cvar95_day_gain": 0.0,
+      "prob_day_loss": 0.0,
+      "mean_event_day_gain": 0.0,
+      "event_mean_gain": 0.0,
+      "event_min_gain": 0.0,
+      "event_wins": 0,
+      "mean_event_total_gain": 0.0,
+      "min_event_total_gain": 0.0,
+      "event_total_wins": 0
+    },
+    {
+      "controller": "extgate_1500_-2.0",
+      "mean_revenue": 43028.880483779794,
+      "min_revenue": 4387.215467957554,
+      "mean_event_gain": -17.558544568390467,
+      "min_event_gain": -572.2557594829559,
+      "days": 63,
+      "mean_day_gain": -2.5083635097697354,
+      "median_day_gain": 0.0,
+      "min_day_gain": -584.5027636222549,
+      "max_day_gain": 106.77336226595196,
+      "share_days_positive": 0.38095238095238093,
+      "share_days_zero": 0.3968253968253968,
+      "share_days_negative": 0.2222222222222222,
+      "boot_mean_ci95": [
+        -23.226754946049823,
+        10.022215760045
+      ],
+      "cluster_event_ci95": [
+        -24.05632211230538,
+        11.474069967207887
+      ],
+      "cvar90_day_gain": -87.74551401684742,
+      "cvar95_day_gain": -152.2140771276205,
+      "prob_day_loss": 0.2222222222222222,
+      "mean_event_day_gain": -2.508363509769738,
+      "event_mean_gain": -2.508363509769738,
+      "event_min_gain": -81.75082278327748,
+      "event_wins": 8,
+      "mean_event_total_gain": -17.558544568388157,
+      "min_event_total_gain": -572.2557594829424,
+      "event_total_wins": 8
+    }
+  ],
+  "conclusion": "Systematic causal reserve sweep at the 5,000 AUD/MWh threshold. A state-dependent rule is promoted only if its paired day-level lower confidence bound is positive and it has no event-level loss against scalar R=16.",
+  "caveats": "Reused panel; no FWER claim.  The sweep is exploratory and multiple-comparison uncorrected.  Trailing-price rules use only prices up to t-1; current SOC is observed.  No future prices or event-end information are used."
+}

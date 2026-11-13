@@ -1,0 +1,72 @@
+{
+  "phase": "adaptive",
+  "panel": "reused V27 validation events; 5 events, 35 day blocks; not a fresh holdout",
+  "threshold": 5000.0,
+  "events": "                            event   controller  ...  infeasible  seconds\n1   v27_val_2024_01_long_moderate   scalar_r16  ...           0    11.81\n2   v27_val_2024_01_long_moderate  soclin_8_18  ...           0    11.92\n0         v27_val_2024_02_cluster   scalar_r16  ...           0    11.77\n3         v27_val_2024_02_cluster  soclin_8_18  ...           0    18.72\n7         v27_val_2024_08_highopp   scalar_r16  ...           0    22.72\n8         v27_val_2024_08_highopp  soclin_8_18  ...           0    22.85\n10          v27_val_2024_12_short   scalar_r16  ...           0    23.28\n4           v27_val_2024_12_short  soclin_8_18  ...           0    19.67\n5           v27_val_2025_02_short   scalar_r16  ...           0    10.61\n6           v27_val_2025_02_short  soclin_8_18  ...           0    10.74\n9         v27_val_2025_03_cluster   scalar_r16  ...           0    11.19\n14        v27_val_2025_03_cluster  soclin_8_18  ...           0    17.66\n15          v27_val_2025_04_short   scalar_r16  ...           0    17.14\n12          v27_val_2025_04_short  soclin_8_18  ...           0    11.26\n11           v27_val_2025_05_long   scalar_r16  ...           0    10.39\n16           v27_val_2025_05_long  soclin_8_18  ...           0    17.67\n17      v27_val_2025_10_single20k   scalar_r16  ...           0    18.27\n13      v27_val_2025_10_single20k  soclin_8_18  ...           0    11.29\n\n[18 rows x 8 columns]",
+  "controllers": [
+    "scalar_r16",
+    "soclin_8_18"
+  ],
+  "summary": [
+    {
+      "controller": "scalar_r16",
+      "mean_revenue": 43046.43902834819,
+      "min_revenue": 4327.7145825159605,
+      "mean_event_gain": 0.0,
+      "min_event_gain": 0.0,
+      "days": 63,
+      "mean_day_gain": 0.0,
+      "median_day_gain": 0.0,
+      "min_day_gain": 0.0,
+      "max_day_gain": 0.0,
+      "share_days_positive": 0.0,
+      "share_days_zero": 1.0,
+      "share_days_negative": 0.0,
+      "boot_mean_ci95": [
+        0.0,
+        0.0
+      ],
+      "cluster_event_ci95": [
+        0.0,
+        0.0
+      ],
+      "cvar90_day_gain": 0.0,
+      "cvar95_day_gain": 0.0,
+      "prob_day_loss": 0.0,
+      "event_mean_gain": 0.0,
+      "event_min_gain": 0.0,
+      "event_wins": 0
+    },
+    {
+      "controller": "soclin_8_18",
+      "mean_revenue": 43034.61476017134,
+      "min_revenue": 4517.139116135564,
+      "mean_event_gain": -11.824268176846495,
+      "min_event_gain": -441.0915861454123,
+      "days": 63,
+      "mean_day_gain": -1.6891811681213202,
+      "median_day_gain": 0.14377329615979306,
+      "min_day_gain": -438.07870318199275,
+      "max_day_gain": 123.29957598997908,
+      "share_days_positive": 0.5396825396825397,
+      "share_days_zero": 0.30158730158730157,
+      "share_days_negative": 0.15873015873015872,
+      "boot_mean_ci95": [
+        -24.387729353378635,
+        15.446504893308328
+      ],
+      "cluster_event_ci95": [
+        -25.28369900637317,
+        18.522481892244592
+      ],
+      "cvar90_day_gain": -138.37014235587347,
+      "cvar95_day_gain": -231.9748908657336,
+      "prob_day_loss": 0.15873015873015872,
+      "event_mean_gain": -1.6891811681213207,
+      "event_min_gain": -63.0130837350614,
+      "event_wins": 6
+    }
+  ],
+  "conclusion": "Systematic causal reserve sweep at the 5,000 AUD/MWh threshold. A state-dependent rule is promoted only if its paired day-level lower confidence bound is positive and it has no event-level loss against scalar R=16.",
+  "caveats": "Reused panel; no FWER claim.  The sweep is exploratory and multiple-comparison uncorrected.  Trailing-price rules use only prices up to t-1; current SOC is observed.  No future prices or event-end information are used."
+}
