@@ -8,7 +8,7 @@ control course project.
 | File | Description |
 |---|---|
 | `final_report.md` | Full report source, self-contained with figures and tables. |
-| `final_report.pdf` | 19-page PDF report. |
+| `final_report.pdf` | 16-page PDF report. |
 | `presentation.pptx` | 15-slide editable slide deck with speaker notes. |
 | `presentation.pdf` | Rendered slide deck for viewing/submission. |
 | `figures/` | Reproducible figures used by both deliverables. |
@@ -52,14 +52,15 @@ python scripts/final_deck.py
 soffice --headless --convert-to pdf --outdir reports/final reports/final/presentation.pptx
 ```
 
-`python-pptx` and LibreOffice are required for the deck; `matplotlib` and
-`Pillow` are required for figures.
+`google-chrome` is used for the report PDF; it honors the editorial CSS,
+tables, and page breaks. `python-pptx` and LibreOffice are required for the
+deck; `matplotlib` and `Pillow` are required for figures.
 
 ## Verification
 
-- Full test suite: **511 passed**.
+- Full test suite: **516 passed**.
 - PPTX validation: **all validations passed**.
-- Report: **19 pages**; deck: **15 slides**.
+- Report: **16 pages**; deck: **15 slides**.
 - Provenance manifest: regenerated in `reports/v27/v27_manifest.json`.
 - Research tag: **`v49.3.2`**.
 - V48 prospective branch is not pursued; its files remain provenance only.

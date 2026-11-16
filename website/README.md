@@ -1,10 +1,12 @@
 # Interactive research presentation
 
-The site presents the preserved locked December/March evaluation, the V21
-reserve selector, the V21 dynamics/Bellman lab, and the final V49.3.2 course
-report and slide deck. It is a static website: no controller fitting, policy
-recomputation, accounts, database or market submission occurs in its interface.
-Browser controls select actual saved runs.
+The homepage is the final V49.3.2 interactive research experience: an exact
+reserve-boundary lab, a three-policy saved-trajectory replay, a matched-state
+counterfactual fork, and the corrected representability evidence. The earlier
+V21–V25 forecast, reserve-selector and dynamics work is preserved in
+`archive.html` and the linked legacy pages. The site is static: no controller
+fitting, policy recomputation, accounts, database or market submission occurs
+in its interface. Browser controls select actual saved runs.
 
 Production: https://solar-battery-research-samir.starrymacaw7.chatgpt.site
 
@@ -20,12 +22,16 @@ From the repository root, with the existing Python environment:
 
 ```bash
 python -m pip install -r website/requirements.txt
+python scripts/export_v49_website.py
+python scripts/final_report_build.py
+python scripts/final_deck.py
+soffice --headless --convert-to pdf --outdir reports/final reports/final/presentation.pptx
 python scripts/build_reserve_selector_data.py
 python scripts/build_v21_dynamics.py
-python scripts/build_poster.py
 python scripts/build_presentation.py
 python scripts/verify_presentation.py
 node --check website/app.js
+node --check website/v49.js
 python -m http.server 8765 --bind 127.0.0.1 --directory website/dist
 ```
 
@@ -39,6 +45,34 @@ signals. `scripts/verify_presentation.py` independently compares every exported
 value and timestamp with the source CSVs and verifies source SHA256 hashes.
 `data_manifest.json` records all scientific inputs. The full-precision source
 CSVs and independent scientific audits remain authoritative.
+
+## V49 interactive research experience
+
+The homepage uses three verified interactive surfaces:
+
+- **Boundary Lab.** Sliders for stored energy and release slope update the exact
+  effective allowance and maximum protected-band offer. The calculation uses
+  the actual battery efficiency and power limit; it does not claim a revenue
+  response.
+- **Saved-trajectory replay.** Three reused V27 events, seven days each, with
+  scalar `R = 16`, tuned constant `R = 15.80`, and V46. The browser reads
+  precomputed arrays from `v49_data.json`; it never runs the LP.
+- **Counterfactual fork.** The February 2024 matched states at `t = 443` and
+  `t = 516`. Both have positive reserve shadow prices and opposite realized
+  advantages. Future prices are used to measure the consequence, not to choose
+  the intervention.
+
+`scripts/export_v49_website.py` regenerates `website/v49_data.json` from the
+simulator and records source SHA256 hashes. `website/v49.css` and
+`website/v49.js` contain the editorial layout and interactions. The supplied
+research atlas is stored in `website/assets/v49/`. `tests/test_v49_website.py`
+verifies replay accounting, counterfactual offsets, required controls, and the
+absence of generic default fonts.
+
+The homepage links the 16-page report, 15-slide deck, audit JSON, and earlier
+research archive. The production Site remains owner-private until the owner
+publishes the generated `dist/`; a public unauthenticated deployment is still a
+submission requirement.
 
 ## Presentation behavior
 
@@ -58,7 +92,7 @@ CSVs and independent scientific audits remain authoritative.
 
 The main navigation and the Evidence downloads row link the final deliverables:
 
-- `downloads/final_report.pdf` — 19-page final course report (V49.3.2). The
+- `downloads/final_report.pdf` — 16-page final course report (V49.3.2). The
   Markdown source is `reports/final/final_report.md`.
 - `downloads/presentation.pdf` — 15-slide rendered deck. The editable
   `reports/final/presentation.pptx` carries speaker notes on every slide.

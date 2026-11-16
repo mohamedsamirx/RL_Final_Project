@@ -449,6 +449,20 @@ forward check), `reports/v49/v49_representability_joint.json` (controlled joint
 test), and `reports/v49/v49_representability_joint_robust.json` (multi-init
 robustness).
 
+### 7.6 Interactive communication
+
+The final one-page website is the primary public explanation of the research.
+It combines an exact boundary lab, a three-policy replay of saved V27 traces,
+and the two February counterfactual forks. `scripts/export_v49_website.py`
+writes `website/v49_data.json`; the browser only selects precomputed arrays.
+The earlier V21–V25 experiments move to `website/archive.html`. The editorial
+report and deck use the same ink/teal/rust visual language.
+
+The replay exports three events × three policies × 2,016 five-minute intervals,
+plus 288-interval reference/intervention branches for `t=443` and `t=516`.
+`tests/test_v49_website.py` checks the event accounting, counterfactual offsets,
+interactive controls, and style constraints.
+
 ---
 
 ## 8. Decision-point gate: a diagnostic, not a controller

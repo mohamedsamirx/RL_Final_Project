@@ -15,13 +15,13 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports/final/figures"
 OUT.mkdir(parents=True, exist_ok=True)
 
-NAVY = "#1E2761"
-TEAL = "#1C7293"
-AMBER = "#C77C02"
-RED = "#B03A2E"
-GRAY = "#6B7280"
-LIGHT = "#EAF2F7"
-CREAM = "#F7F5EF"
+NAVY = "#1C1C1A"
+TEAL = "#1F6F63"
+AMBER = "#B45F3C"
+RED = "#B45F3C"
+GRAY = "#6E6C65"
+LIGHT = "#E7F1EC"
+CREAM = "#F7F6F3"
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
