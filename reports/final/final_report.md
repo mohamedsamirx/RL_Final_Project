@@ -348,7 +348,7 @@ No tested configuration is representable. **13/18** configurations converge to v
 
 `C` = converged fixed-weight certificate; `U` = unconverged, positive tested slack but not counted as a certificate. The largest inferred slopes are 816.7, 384.1 and 379.4 AUD/MWh respectively.
 
-The membership test follows the CVaR subdifferential characterization of Rockafellar and Uryasev (2000) and the inverse-optimization requirement that a certificate satisfy the forward KKT system, not only a stored residual (Chan, Mahmood and Zhu, 2023).
+The membership test follows the CVaR subdifferential characterization of Rockafellar and Uryasev (2000) and the inverse-optimization requirement that a certificate satisfy the forward KKT system, not only a stored residual (Chan, Mahmood and Zhu, 2025).
 
 **Robustness:** repeating from seven CVaR initializations (hand, zero, constant 100, linear 50/100/150/500) and three caps gives **49/63 converged certificates**, **14/63 unconverged**, and **0 representable**. Every one of the 63 runs reports positive tested slack. The full CVaR subgradient space is not exhausted, so this is strong numerical evidence and a set of fixed-weight impossibility certificates, not a universal theorem over all risk weights.
 
@@ -505,8 +505,8 @@ python scripts/final_assets.py
 5. Wu, Y., Yi, M., Xu, B., & Anderson, J. (2026). *Online Energy Storage Arbitrage under Imperfect Predictions: A Conformal Risk-Aware Approach.* ACM e-Energy 2026, pp. 408–423.
 6. Tapia, T., & Dvorkin, Y. (2026). *Reachability Guarantees for Energy Arbitrage.* arXiv:2601.12081.
 7. Rockafellar, R. T., & Uryasev, S. (2000). *Optimization of Conditional Value-at-Risk.* Journal of Risk 2(3), 21–42.
-8. Chan, T. C. Y., Mahmood, R., & Zhu, I. Y. (2023). *Inverse Optimization: Theory and Applications.* Operations Research 71(1), 386–406. arXiv:2109.03920.
-9. Li, J. Y.-M. (2021). *Inverse Optimization of Convex Risk Functions.* Management Science 67(11), 6761–6781.
+8. Chan, T. C. Y., Mahmood, R., & Zhu, I. Y. (2025). *Inverse Optimization: Theory and Applications.* Operations Research 73(2), 1046–1074. arXiv:2109.03920.
+9. Li, J. Y.-M. (2021). *Inverse Optimization of Convex Risk Functions.* Management Science 67(11), 7113–7141.
 10. Mannor, S., Rubinstein, R. Y., & Gat, Y. (2003). *The Cross Entropy Method for Fast Policy Search.* ICML 2003.
 11. Goschin, S., Weinstein, A., & Littman, M. (2013). *The Cross-Entropy Method Optimizes for Quantiles.* ICML 2013, PMLR 28(3):1193–1201.
 12. Boyd, S., & Vandenberghe, L. (2004). *Convex Optimization.* Cambridge University Press.

@@ -95,11 +95,11 @@ retracted as a theorem claim; the supported statement is:
 
 ## 3. Literature anchors
 
-- Chan, Mahmood & Zhu (2023), *Inverse Optimization: Theory and Applications*,
-  Operations Research 71(1): inverse linear programs are characterized by
-  primal-dual feasibility/complementary slackness, so an inverse certificate
-  must be checked against the forward optimality conditions, not only against
-  a stored residual.
+- Chan, Mahmood & Zhu (2025), *Inverse Optimization: Theory and Applications*,
+  Operations Research 73(2):1046–1074: inverse linear programs are
+  characterized by primal-dual feasibility/complementary slackness, so an
+  inverse certificate must be checked against the forward optimality
+  conditions, not only against a stored residual.
 - Rockafellar & Uryasev (2000), *Optimization of Conditional Value-at-Risk*:
   CVaR is a convex risk measure with a scenario LP representation; its
   subdifferential is the risk-envelope argmin set. This is the basis for the
