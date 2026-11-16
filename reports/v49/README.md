@@ -345,10 +345,10 @@ with a fixed-point CVaR subgradient returns zero slack for all three states:
 | 2025-04 t=1073 | 0.000 | **No** | **5.0 MW** |
 
 The unshielded forward LP, using the reconstructed \(V\), selects a different
-bid: for example, it moves discharge from the 150 AUD/MWh band to the
-85 AUD/MWh band. The zero KKT residual is therefore **not** a valid
-representability certificate. The V49.2 claim that the full model
-“represents all three” is **withdrawn**.
+bid: for the cluster state it chooses 5 MW at 85 AUD/MWh instead of the target
+5 MW at 150 AUD/MWh, with charge unchanged. The zero KKT residual is therefore
+**not** a valid representability certificate. The V49.2 claim that the full
+model “represents all three” is **withdrawn**.
 
 ### 7.3 Controlled joint three-state full test
 
@@ -370,6 +370,14 @@ The CVaR subgradient is consistent in every case (no inconsistent runs). The
 joint gap persists under the hand-value slope range (cap 150) and under much
 larger caps. It is not an artifact of extremely large supergradients.
 
+**Subgradient robustness.** We repeated the joint test from seven CVaR
+initializations — hand (110/40), zero, constant 100, and linear slopes
+50/100/150/500 — at caps 150, 500 and unbounded. **All 63 configurations are
+joint-nonrepresentable**, with zero inconsistent runs. The slacks are stable at
+the unbounded cap (4.002, 2.439, 1.473) and larger at cap 150 (7.170, 3.653,
+2.351). This is robustness evidence across the tested subgradients, not an
+exhaustive enumeration of every CVaR extreme point.
+
 ### 7.4 The joint requirement is the result
 
 The controlled comparison isolates the cause:
@@ -385,6 +393,10 @@ exactly the separation phenomenon from V33/V42, now in the full model:
 
 > A bid can look rationalizable in isolation while the inventory-dependent
 > policy is not representable by one common continuation value.
+
+The gap is robust across the tested CVaR initializations and slope caps, and
+it is larger under the hand-value slope range. It is a joint-policy
+representability failure, not a large-supergradient artifact.
 
 ### 7.5 Implementability is still not economic value
 
@@ -451,11 +463,13 @@ work should be one of:
 2. **Representability (Experiment F).** The controlled joint three-state full
    CVaR/charging test is **nonrepresentable for all 18 configurations**,
    including unbounded slopes (slacks 4.00, 2.44, 1.47; larger under slope
-   caps). Single-state zero KKT slack is **not** a certificate: the forward LP
-   selects a different bid. The V49.2 model-class reversal is withdrawn. The
-   robust result is joint nonrepresentability: an entire inventory-dependent
-   policy cannot be rationalized by one common \(V\), even when individual
-   bids satisfy KKT. Enumerating all CVaR subgradients remains open.
+   caps). It remains nonrepresentable in **all 63** tests across seven CVaR
+   initializations and three slope caps, with no inconsistent runs.
+   Single-state zero KKT slack is **not** a certificate: the forward LP selects
+   a different bid. The V49.2 model-class reversal is withdrawn. The robust
+   result is joint nonrepresentability: an entire inventory-dependent policy
+   cannot be rationalized by one common \(V\), even when individual bids
+   satisfy KKT. Enumerating every CVaR extreme point remains open.
 3. **Decision-point policy improvement.** A future method that uses the
    intersection of (i) a cleared-action difference, (ii) a positive
    counterfactual advantage estimate, and (iii) a conservative lower bound.
@@ -492,6 +506,7 @@ python scripts/v49_advantage.py --workers 8 --scan
 python scripts/v49_representability.py          # reduced risk-neutral 6-band
 python scripts/v49_representability_full.py     # single-state full + forward check
 python scripts/v49_representability_joint.py    # controlled joint three-state
+python scripts/v49_representability_joint_robust.py  # multi-init robustness
 
 # V48 pre-data amendment and effective pending status
 python scripts/v48_amend_01.py
@@ -510,6 +525,8 @@ Artifacts:
   `v49_representability_full.csv`.
 - `reports/v49/v49_representability_joint.json`,
   `v49_representability_joint.csv`.
+- `reports/v49/v49_representability_joint_robust.json`,
+  `v49_representability_joint_robust.csv`.
 - `reports/v48/v48_amendment_01.json`,
   `reports/v48/v48_prospective_status_v2.json`.
 
