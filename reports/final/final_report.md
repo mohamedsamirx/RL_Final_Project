@@ -1,14 +1,23 @@
-# Price-Contingent Battery Shields: Identifiability, Long-Term Advantage, and Representability
+<table class="cover"><tr><td>
+<p class="cover-kicker">IFT6162 · Reinforcement Learning &amp; Optimal Control · Mila / Université de Montréal</p>
+<h1>When More Freedom<br><em>Costs Money</em></h1>
+<p class="cover-sub">Price-contingent battery reserve constraints, constraint identifiability, and the gap between local shadow prices and long-term value.</p>
+<table class="cover-metrics">
+<tr>
+<td><strong>0.439 MWh</strong><br><span>The exact inventory boundary where the reserve rule changes the effective constraint.</span></td>
+<td><strong>90.1%</strong><br><span>Of the historical gain over R = 16 captured by a tuned constant R = 15.80.</span></td>
+<td><strong>−0.098</strong><br><span>Spearman correlation between local shadow price and realized advantage.</span></td>
+</tr>
+</table>
+<p class="cover-note">Retrospective simulation · reused V27 panel · V49.3.2 audit · prospective December test pending</p>
+<p class="cover-authors">Mohamed Samir · November 2026</p>
+</td></tr></table>
 
-**Final course report — Reinforcement Learning / Control**
+<div class="pagebreak" style="height:1px"></div>
 
-**Date:** November 2026
+## Abstract
 
----
-
-## Executive summary
-
-This project studies price-contingent inventory constraints for a 20 MWh / 5 MW battery bidding into a scenario-based mean-CVaR electricity-market LP. The central question is not whether another reserve curve can improve historical revenue. It is **when a change in a reserve constraint actually changes feasible and realized actions, and when those changes create long-term economic value**.
+This report asks when a price-contingent reserve constraint changes a battery's bid, when that change survives market clearing, and when the resulting action creates long-term economic value. We study a 20 MWh / 5 MW battery bidding into a scenario-based mean-CVaR electricity-market LP with an explicit protected-inventory row. The contribution is a separation: constraint relevance, cleared-action relevance, policy representability, and economic value are distinct properties. A corrected efficiency boundary produces a 0.4392 MWh intervention layer; a tuned constant captures most of the historical gain; local reserve shadow prices do not rank realized long-term advantage; and the joint inventory family has no representable case in the tested full-model inverse configurations. The result is an identifiability and failure-mode account, not an adaptive-controller superiority claim.
 
 Five results organize the report.
 
@@ -469,7 +478,7 @@ The current project supplies the first three as diagnostics and the fourth as a 
 
 ### Verification
 
-- Full test suite: **511 passed**.
+- Full test suite: **516 passed**.
 - Provenance manifest: regenerated in `reports/v27/v27_manifest.json`.
 - Research tag: **`v49.3.2`** (V49.3.2 inverse-certificate repair).
 - Reports: `reports/v46`, `reports/v47`, `reports/v48` (provenance only), `reports/v49`.

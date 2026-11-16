@@ -16,19 +16,20 @@ OUT = ROOT / "reports/final"
 FIG = OUT / "figures"
 PPTX = OUT / "presentation.pptx"
 
-NAVY = RGBColor(0x1E, 0x27, 0x61)
-TEAL = RGBColor(0x1C, 0x72, 0x93)
-AMBER = RGBColor(0xC7, 0x7C, 0x02)
-RED = RGBColor(0xB0, 0x3A, 0x2E)
-GRAY = RGBColor(0x6B, 0x72, 0x80)
-LIGHT = RGBColor(0xEA, 0xF2, 0xF7)
-PALE = RGBColor(0xF7, 0xF9, 0xFB)
+NAVY = RGBColor(0x1C, 0x1C, 0x1A)
+TEAL = RGBColor(0x1F, 0x6F, 0x63)
+AMBER = RGBColor(0xB4, 0x5F, 0x3C)
+RED = RGBColor(0xB4, 0x5F, 0x3C)
+GRAY = RGBColor(0x6E, 0x6C, 0x65)
+LIGHT = RGBColor(0xF1, 0xEF, 0xE9)
+PALE = RGBColor(0xF7, 0xF6, 0xF3)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
-DARK = RGBColor(0x11, 0x18, 0x27)
+DARK = RGBColor(0x1C, 0x1C, 0x1A)
+PAPER = RGBColor(0xF7, 0xF6, 0xF3)
 
 
 def add_text(slide, text, x, y, w, h, size=16, color=DARK, bold=False,
-             font="Calibri", align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP,
+             font="Helvetica Neue", align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP,
              italic=False):
     box = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
     tf = box.text_frame
@@ -67,13 +68,13 @@ def add_bullets(slide, items, x, y, w, h, size=15, color=DARK,
         bullet.text = "•  "
         bullet.font.size = Pt(size)
         bullet.font.color.rgb = bullet_color
-        bullet.font.name = "Calibri"
+        bullet.font.name = "Helvetica Neue"
         bullet.font.bold = True
         run = p.add_run()
         run.text = item
         run.font.size = Pt(size)
         run.font.color.rgb = color
-        run.font.name = "Calibri"
+        run.font.name = "Helvetica Neue"
     return box
 
 
@@ -81,7 +82,7 @@ def add_title(slide, section, title, dark=False):
     color = WHITE if dark else NAVY
     add_text(slide, section.upper(), 0.7, 0.38, 9.0, 0.28, 10.5,
              TEAL if not dark else RGBColor(0x9F, 0xD8, 0xE8), True)
-    add_text(slide, title, 0.7, 0.66, 12.0, 0.9, 29, color, True, "Cambria")
+    add_text(slide, title, 0.7, 0.66, 12.0, 0.9, 29, color, True, "Georgia")
 
 
 def add_footer(slide, index, dark=False):
@@ -113,14 +114,14 @@ def add_kpi(slide, x, y, w, h, value, label, color=NAVY, fill=LIGHT):
     run.font.size = Pt(28)
     run.font.bold = True
     run.font.color.rgb = color
-    run.font.name = "Cambria"
+    run.font.name = "Georgia"
     p2 = tf.add_paragraph()
     p2.space_before = Pt(2)
     run2 = p2.add_run()
     run2.text = label
     run2.font.size = Pt(10)
     run2.font.color.rgb = GRAY
-    run2.font.name = "Calibri"
+    run2.font.name = "Helvetica Neue"
     return shape
 
 
@@ -155,7 +156,7 @@ def add_table(slide, data, x, y, w, h, col_widths=None, font_size=11,
             cell.vertical_anchor = MSO_ANCHOR.MIDDLE
             for p in cell.text_frame.paragraphs:
                 p.font.size = Pt(font_size)
-                p.font.name = "Calibri"
+                p.font.name = "Helvetica Neue"
                 if i == 0 and header:
                     p.font.bold = True
                     p.font.color.rgb = WHITE
@@ -176,24 +177,24 @@ def slide_title(prs):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     bg = slide.background.fill
     bg.solid()
-    bg.fore_color.rgb = NAVY
+    bg.fore_color.rgb = PAPER
 
-    add_text(slide, "FINAL COURSE PROJECT  ·  RL / CONTROL", 0.8, 0.55, 8.0, 0.3,
-             11, RGBColor(0x9F, 0xD8, 0xE8), True)
-    add_text(slide, "Price-Contingent\nBattery Shields", 0.8, 1.15, 7.6, 1.8,
-             42, WHITE, True, "Cambria")
-    add_text(slide, "Identifiability, long-term advantage,\nand representability",
-             0.8, 3.05, 7.6, 1.2, 22, RGBColor(0xCA, 0xDC, 0xFC), False, "Calibri")
+    add_text(slide, "IFT6162  ·  REINFORCEMENT LEARNING & OPTIMAL CONTROL", 0.8, 0.55, 9.0, 0.3,
+             10.5, TEAL, True, "Helvetica Neue")
+    add_text(slide, "When More Freedom\nCosts Money.", 0.8, 1.1, 7.8, 1.9,
+             43, NAVY, True, "Georgia")
+    add_text(slide, "Price-contingent battery shields: identifiability,\nlong-term advantage, and representability",
+             0.8, 3.05, 7.6, 1.2, 19, GRAY, False, "Helvetica Neue")
     add_text(slide, "20 MWh / 5 MW NSW1 battery  ·  scenario mean-CVaR LP  ·  14-event reused panel",
-             0.8, 4.55, 10.5, 0.4, 12, RGBColor(0xB8, 0xC4, 0xD6))
-    add_text(slide, "November 2026", 0.8, 5.35, 4.0, 0.35, 12,
-             RGBColor(0x9F, 0xD8, 0xE8), True)
+             0.8, 4.55, 10.5, 0.4, 11, GRAY)
+    add_text(slide, "Final course report  ·  V49.3.2  ·  November 2026", 0.8, 5.35, 7.0, 0.35, 11,
+             TEAL, True)
 
     # Battery motif: state-of-charge bar with the corrected boundary marker.
     outer = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(8.85),
                                    Inches(1.55), Inches(3.55), Inches(1.35))
     outer.fill.background()
-    outer.line.color.rgb = RGBColor(0xCA, 0xDC, 0xFC)
+    outer.line.color.rgb = GRAY
     outer.line.width = Pt(2.0)
     inner = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(9.08),
                                    Inches(1.82), Inches(2.95), Inches(0.80))
@@ -206,9 +207,9 @@ def slide_title(prs):
     marker.fill.solid()
     marker.fill.fore_color.rgb = AMBER
     marker.line.fill.background()
-    add_text(slide, "16.0", marker_x - 0.28, 2.95, 0.6, 0.25, 10, WHITE, True)
+    add_text(slide, "16.0", marker_x - 0.28, 2.95, 0.6, 0.25, 10, NAVY, True)
     add_text(slide, "0.4392 MWh\nboundary layer", 8.9, 3.35, 3.5, 0.7,
-             10.5, RGBColor(0xCA, 0xDC, 0xFC))
+             10.5, GRAY)
     add_text(slide, "2.20% of capacity", 8.9, 4.05, 3.0, 0.3, 10.5, AMBER, True)
     add_notes(slide, "This is the final course project. The one-line story: a reserve curve can change bids without changing value, and a policy family can fail representability even when individual bids look rationalizable.")
 
@@ -227,7 +228,7 @@ def slide_question(prs, idx):
                                        Inches(3.75), Inches(3.05))
         shape.fill.solid(); shape.fill.fore_color.rgb = LIGHT
         shape.line.fill.background(); shape.shadow.inherit = False
-        add_text(slide, num, x + 0.25, 2.2, 0.8, 0.45, 22, AMBER, True, "Cambria")
+        add_text(slide, num, x + 0.25, 2.2, 0.8, 0.45, 22, AMBER, True, "Georgia")
         add_text(slide, head, x + 0.25, 2.75, 3.2, 0.6, 18, NAVY, True)
         add_text(slide, body, x + 0.25, 3.45, 3.2, 1.3, 13.5, DARK)
     add_text(slide, "The project tests each link. The answers are not the same.",
@@ -281,11 +282,11 @@ def slide_constant(prs, idx):
     add_title(slide, "Fine constant challenge", "Most of the gain is a lower reserve level")
     add_picture_fit(slide, FIG / "fig3_constant_challenge.png", 0.55, 1.55, 7.7, 4.6)
     add_kpi(slide, 8.55, 1.65, 3.9, 1.05, "R = 15.80", "best fine constant (panel five)", AMBER)
-    add_text(slide, "83.2%", 8.55, 2.92, 2.8, 0.45, 23, NAVY, True, "Cambria")
+    add_text(slide, "83.2%", 8.55, 2.92, 2.8, 0.45, 23, NAVY, True, "Georgia")
     add_text(slide, "of panel gain", 8.55, 3.35, 3.4, 0.25, 10.5, GRAY)
-    add_text(slide, "92.3%", 8.55, 3.68, 2.8, 0.45, 23, TEAL, True, "Cambria")
+    add_text(slide, "92.3%", 8.55, 3.68, 2.8, 0.45, 23, TEAL, True, "Georgia")
     add_text(slide, "of complement gain", 8.55, 4.11, 3.4, 0.25, 10.5, GRAY)
-    add_text(slide, "90.1%", 8.55, 4.44, 2.8, 0.45, 23, NAVY, True, "Cambria")
+    add_text(slide, "90.1%", 8.55, 4.44, 2.8, 0.45, 23, NAVY, True, "Georgia")
     add_text(slide, "of total 14-event gain", 8.55, 4.87, 3.4, 0.25, 10.5, GRAY)
     add_text(slide, "Residual: +17.0 panel / +13.2 complement; 5/14 wins; day CI [−3.3, 8.0].",
              8.55, 5.35, 4.0, 0.75, 11.0, DARK)
@@ -359,8 +360,8 @@ def slide_advantage(prs, idx):
     add_picture_fit(slide, FIG / "fig4_advantage.png", 0.5, 1.55, 8.0, 4.7)
     add_kpi(slide, 8.75, 1.65, 3.7, 1.15, "21 / 7", "positive / negative states", TEAL)
     add_kpi(slide, 8.75, 3.0, 3.7, 1.15, "−0.098", "Spearman(shadow, advantage)", RED)
-    add_text(slide, "+833.9", 8.75, 4.4, 1.3, 0.4, 20, TEAL, True, "Cambria")
-    add_text(slide, "vs −584.5", 10.1, 4.4, 1.6, 0.4, 20, RED, True, "Cambria")
+    add_text(slide, "+833.9", 8.75, 4.4, 1.3, 0.4, 20, TEAL, True, "Georgia")
+    add_text(slide, "vs −584.5", 10.1, 4.4, 1.6, 0.4, 20, RED, True, "Georgia")
     add_text(slide, "two interventions in the same cluster event,\nboth with positive shadow",
              8.75, 4.9, 3.8, 0.8, 10.5, GRAY)
     add_text(slide, "28 counterfactual states, selected from 100 action-differing boundary states.",
@@ -438,7 +439,7 @@ def slide_meaning(prs, idx):
         tf.margin_bottom = Inches(0.02)
         p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER
         run = p.add_run(); run.text = text; run.font.size = Pt(12); run.font.bold = True
-        run.font.color.rgb = WHITE; run.font.name = "Calibri"
+        run.font.color.rgb = WHITE; run.font.name = "Helvetica Neue"
         if i < 3:
             arrow = slide.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, Inches(x + 2.3),
                                            Inches(5.0), Inches(0.6), Inches(0.3))
@@ -497,11 +498,10 @@ def slide_negative(prs, idx):
 def slide_conclusion(prs, idx):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     bg = slide.background.fill
-    bg.solid(); bg.fore_color.rgb = NAVY
-    add_text(slide, "CONCLUSION", 0.8, 0.6, 4.0, 0.3, 11,
-             RGBColor(0x9F, 0xD8, 0xE8), True)
+    bg.solid(); bg.fore_color.rgb = PAPER
+    add_text(slide, "CONCLUSION", 0.8, 0.6, 4.0, 0.3, 11, AMBER, True, "Helvetica Neue")
     add_text(slide, "The reserve rule is real.\nThe adaptive-superiority story is not.",
-             0.8, 1.1, 11.5, 1.4, 30, WHITE, True, "Cambria")
+             0.8, 1.1, 11.5, 1.4, 30, NAVY, True, "Georgia")
     add_bullets(slide, [
         "V46 beats R=16 by +147.2 AUD/event, 14/14.",
         "The tuned constant R=15.80 captures 90.1% of the total gain.",
@@ -509,9 +509,9 @@ def slide_conclusion(prs, idx):
         "Local shadow does not rank long-term advantage (Spearman −0.098).",
         "The joint family has no representable case (13/18 converged; 5/18 unconverged).",
         "Representability is not profitability.",
-    ], 0.8, 3.0, 11.6, 2.7, 14.5, WHITE, RGBColor(0x9F, 0xD8, 0xE8), 6)
-    add_text(slide, "511 tests passed  ·  provenance manifest regenerated  ·  tag v49.3.2",
-             0.8, 6.55, 11.5, 0.3, 10.5, RGBColor(0xB8, 0xC4, 0xD6))
+    ], 0.8, 3.0, 11.6, 2.7, 14.5, DARK, TEAL, 6)
+    add_text(slide, "516 tests passed  ·  provenance manifest regenerated  ·  tag v49.3.2",
+             0.8, 6.55, 11.5, 0.3, 10.5, GRAY)
     add_notes(slide, "Final sentence: the historical economic gain is real against R=16, but most of it is a lower reserve level, the residual feedback advantage is small, the local dual does not rank value, and the joint family has no representable case in the tested configurations. We do not claim an adaptive controller.")
 
 
