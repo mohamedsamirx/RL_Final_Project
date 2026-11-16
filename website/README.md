@@ -26,6 +26,8 @@ python scripts/export_v49_website.py
 python scripts/final_report_build.py
 python scripts/final_deck.py
 soffice --headless --convert-to pdf --outdir reports/final reports/final/presentation.pptx
+python scripts/poster_assets.py
+python scripts/build_v49_poster.py
 python scripts/build_reserve_selector_data.py
 python scripts/build_v21_dynamics.py
 python scripts/build_presentation.py
@@ -96,6 +98,8 @@ The main navigation and the Evidence downloads row link the final deliverables:
   Markdown source is `reports/final/final_report.md`.
 - `downloads/presentation.pdf` — 15-slide rendered deck. The editable
   `reports/final/presentation.pptx` carries speaker notes on every slide.
+- `downloads/solar-storage-poster.pdf` — A1 landscape V49 poster, generated
+  by `scripts/build_v49_poster.py`.
 
 Both PDFs are tracked in `website/downloads/`. `scripts/build_presentation.py`
 copies every `website/downloads/*.pdf` into `dist/downloads/` alongside the CSV
@@ -152,11 +156,12 @@ and live in `reports/v22_pcis/`, `reports/v23_reserve_opportunity/` and
 
 ## Poster
 
-`output/pdf/solar-storage-poster.pdf` is a one-page **A1 landscape** vector PDF,
-841 × 594 mm. Size is a project choice; no course-specific template or dimensions
-were provided. Edit `scripts/build_poster.py` to revise the content and layout.
-The poster uses native text and vector data graphics, with no rasterized charts.
-It is a research presentation draft, not a submitted conference paper.
+`reports/final/poster.pdf` is the final V49 **A1 landscape** poster,
+841 × 594 mm, with a system diagram, three evidence figures, conclusion-oriented
+captions, and a QR code to the interactive site. The build is
+`python scripts/poster_assets.py` followed by `python scripts/build_v49_poster.py`;
+it is copied to `website/downloads/solar-storage-poster.pdf`. The earlier V21
+poster builder remains in `scripts/build_poster.py` for provenance only.
 
 ## Publication
 
