@@ -2,7 +2,8 @@
 
 **Status:** completed. The V38 CVaR case is **certified** for the finite
 17-candidate reduced model at **382/21 = 18.1904761905 AUD**. The old 14.82
-figure and the “open” status are withdrawn. The threshold-corrected 627/16
+figure and the “open” status are withdrawn. The continuous extension is larger
+and is certified in V46 at **24.7065155 AUD**. The threshold-corrected 627/16
 ladder is **not** an economic improvement: its event-level gain does not
 survive the day-level paired audit.
 

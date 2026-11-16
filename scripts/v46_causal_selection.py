@@ -233,8 +233,10 @@ def main() -> None:
     # Nine pre-cliff active events: exclude the cliff and the post-cliff event
     # (2025-10), so the comparison is not contaminated by either side.
     pre_cliff = [e for e in ordered[3:] if e not in (CLIFF, ordered[-1])]
+    incl_cliff = [e for e in ordered[3:] if e != ordered[-1]]
     fixed_active = fixed.loc[active_events]
     fixed_pre_cliff = fixed.loc[pre_cliff]
+    fixed_incl_cliff = fixed.loc[incl_cliff]
     causal_k3 = pd.DataFrame(results["feasible"]["expanding"]).set_index("event")
     decomposition = dict(
         fixed_total=fixed_total,
@@ -249,6 +251,11 @@ def main() -> None:
         pre_cliff_events=pre_cliff,
         fixed_pre_cliff_mean=float(fixed_pre_cliff.mean()),
         causal_pre_cliff_mean=float(causal_k3.loc[pre_cliff, "gain"].mean()),
+        incl_cliff_events=incl_cliff,
+        fixed_incl_cliff_mean=float(fixed_incl_cliff.mean()),
+        causal_incl_cliff_mean=float(
+            causal_k3.loc[incl_cliff, "gain"].mean()
+        ),
         note=(
             "The three-event burn-in gives the fixed rule 713.9446 AUD that "
             "the causal arm cannot earn; a like-for-like comparison restricts "
