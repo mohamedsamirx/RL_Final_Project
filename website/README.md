@@ -1,7 +1,8 @@
 # Interactive research presentation
 
 The site presents the preserved locked December/March evaluation, the V21
-reserve selector, and the V21 dynamics/Bellman lab. It is a static website: no controller fitting, policy
+reserve selector, the V21 dynamics/Bellman lab, and the final V49.3.1 course
+report and slide deck. It is a static website: no controller fitting, policy
 recomputation, accounts, database or market submission occurs in its interface.
 Browser controls select actual saved runs.
 
@@ -52,6 +53,21 @@ CSVs and independent scientific audits remain authoritative.
   readouts and result tables remain available. Animation is user initiated.
 - C's initialization equals A and is disclosed as an alias. No extra independent
   run or trained-SPO+ gain is invented. Stress activation is explicitly synthetic.
+
+## Final course report and deck
+
+The main navigation and the Evidence downloads row link the final deliverables:
+
+- `downloads/final_report.pdf` — 17-page final course report (V49.3.1). The
+  Markdown source is `reports/final/final_report.md`.
+- `downloads/presentation.pdf` — 15-slide rendered deck. The editable
+  `reports/final/presentation.pptx` carries speaker notes on every slide.
+
+Both PDFs are tracked in `website/downloads/`. `scripts/build_presentation.py`
+copies every `website/downloads/*.pdf` into `dist/downloads/` alongside the CSV
+and audit downloads; `website/dist/` remains generated and ignored. The eight
+V26 figures in `website/assets/v26/` are tracked source and are copied with the
+rest of `assets/` by the same build.
 
 ## V21 reserve selector
 

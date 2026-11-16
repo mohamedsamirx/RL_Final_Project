@@ -80,6 +80,10 @@ def main():
     poster = ROOT / "output/pdf/solar-storage-poster.pdf"
     if poster.exists():
         shutil.copyfile(poster, downloads / poster.name)
+    final_downloads = ROOT / "website/downloads"
+    if final_downloads.exists():
+        for deliverable in sorted(final_downloads.glob("*.pdf")):
+            shutil.copyfile(deliverable, downloads / deliverable.name)
     manifest = {"schema_version": 1, "scope": "Presentation export; no fitting, selection or optimization",
                 "timestamp_convention": "Five-minute interval ends, fixed UTC+10; day grouping subtracts five minutes",
                 "actual_runs": 24, "actual_intervals": 72576, "source_sha256": sources}
