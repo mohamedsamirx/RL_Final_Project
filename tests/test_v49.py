@@ -91,41 +91,70 @@ def test_boundary_bids_are_nonrepresentable_in_the_reduced_class() -> None:
     assert all(not row["representable"] for row in payload["results"])
 
 
-def test_full_cvar_charging_representability_reverses_reduced_result() -> None:
-    reduced = _json("v49_representability.json")
+def test_single_state_kkt_is_not_a_forward_certificate() -> None:
     full = _json("v49_representability_full.json")
-    assert reduced["n_nonrepresentable"] == 3
-    assert full["n_representable"] == 3
-    assert full["n_nonrepresentable"] == 0
-    assert full["n_inconsistent"] == 0
+    assert full["n_representable"] == 3  # zero KKT slack
+    assert full["n_forward_verified"] == 0
+    assert full["n_verified_representable"] == 0
     for row in full["results"]:
-        assert row["status"] == "representable"
         assert row["slack"] == pytest.approx(0.0, abs=1e-6)
-        assert row["cvar_consistent"] is True
-        assert row["cvar_iterations"] == 2
-        assert row["q_sum_d"] == pytest.approx(5.0, abs=1e-6)
-        assert row["q_sum_c"] == pytest.approx(5.0, abs=1e-6)
-        assert row["cvar_final_support"] == 11
+        assert row["forward_verified"] is False
+        assert row["verified_representable"] is False
+        assert row["forward_check"]["match"] is False
+        assert row["forward_check"]["max_abs_q_difference"] == pytest.approx(
+            5.0, abs=1e-6
+        )
 
 
-def test_implementability_does_not_imply_profitability() -> None:
-    full = _json("v49_representability_full.json")
-    advantage = _json("v49_advantage.json")
-    represented = {
-        (row["event"], row["t"]): row["status"] for row in full["results"]
+def test_controlled_joint_three_state_test_is_nonrepresentable() -> None:
+    joint = _json("v49_representability_joint.json")
+    assert joint["n_tests"] == 18
+    assert joint["n_joint_representable"] == 0
+    assert joint["n_joint_nonrepresentable"] == 18
+    assert joint["n_inconsistent"] == 0
+    rows = {
+        (row["event"], row["slope_cap"]): row for row in joint["rows"]
     }
+    assert rows[("v27_val_2024_02_cluster", 150.0)]["slack"] == pytest.approx(
+        7.170349, abs=1e-5
+    )
+    assert rows[("v27_val_2024_02_cluster", None)]["slack"] == pytest.approx(
+        4.001699, abs=1e-5
+    )
+    assert rows[("v27_val_2024_11_long", None)]["slack"] == pytest.approx(
+        2.438698, abs=1e-5
+    )
+    assert rows[("v27_val_2025_04_short", None)]["slack"] == pytest.approx(
+        1.473255, abs=1e-5
+    )
+    for row in joint["rows"]:
+        assert row["status"] == "joint_nonrepresentable"
+        assert row["cvar_consistent"] is True
+
+
+def test_implementability_and_profitability_are_separate() -> None:
+    full = _json("v49_representability_full.json")
+    joint = _json("v49_representability_joint.json")
+    advantage = _json("v49_advantage.json")
     adv = {
         (row["event"], row["t"]): row["advantage_aud"]
         for row in advantage["results"]
     }
-    # All three are representable, but the advantage signs differ.
+    # The single-state KKT certificates are not forward-verified, and the
+    # joint three-state test is nonrepresentable, yet the advantage signs
+    # differ across the same states.
     states = [
         ("v27_val_2024_02_cluster", 516),
         ("v27_val_2024_11_long", 2216),
         ("v27_val_2025_04_short", 1073),
     ]
-    for key in states:
-        assert represented[key] == "representable"
+    for event, t in states:
+        assert any(
+            row["event"] == event and row["t"] == t
+            and row["forward_verified"] is False
+            for row in full["results"]
+        )
+    assert joint["n_joint_representable"] == 0
     assert adv[("v27_val_2024_02_cluster", 516)] > 0.0
     assert adv[("v27_val_2024_11_long", 2216)] < 0.0
     assert adv[("v27_val_2025_04_short", 1073)] > 0.0
