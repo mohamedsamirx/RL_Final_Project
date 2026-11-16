@@ -1303,13 +1303,19 @@ def _interval_table(
 ) -> pd.DataFrame:
     rows = []
     ladder = [(float(a), float(b)) for a, b in (controller.get("ladder") or [])]
-    if not ladder and float(controller.get("reserve_mwh", 0.0)) > 0.0:
-        ladder = [(SPIKE_THRESHOLD, float(controller["reserve_mwh"]))]
+    reserve_setting = controller.get("reserve_mwh", 0.0)
+    reserve_is_callable = callable(reserve_setting)
+    if not ladder and not reserve_is_callable and float(reserve_setting) > 0.0:
+        ladder = [(SPIKE_THRESHOLD, float(reserve_setting))]
     for i, (_, record) in enumerate(trajectory.iterrows()):
         diag = diagnostics[i] if i < len(diagnostics) else {}
         price = float(record.price)
         energy = float(record.energy_before_mwh)
-        price_tau, price_r = active_reserve(ladder, price)
+        if reserve_is_callable:
+            price_tau = SPIKE_THRESHOLD
+            price_r = float(diag.get("reserve_mwh_requested", 0.0))
+        else:
+            price_tau, price_r = active_reserve(ladder, price)
         duals = {float(d["threshold"]): d for d in diag.get("reserve_duals", [])}
         value_marginals = diag.get("value_marginals", {})
         row = dict(

@@ -1,0 +1,362 @@
+[
+  {
+    "base": "v27_val_2024_05_long_highopp",
+    "t": 1931,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 313.36266,
+    "delay": 1,
+    "spike_price": 5000.0,
+    "spike_idx": 1932
+  },
+  {
+    "base": "v27_val_2024_05_long_highopp",
+    "t": 1931,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 313.36266,
+    "delay": 1,
+    "spike_price": 10000.0,
+    "spike_idx": 1932
+  },
+  {
+    "base": "v27_val_2024_05_long_highopp",
+    "t": 1931,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 313.36266,
+    "delay": 1,
+    "spike_price": 20000.0,
+    "spike_idx": 1932
+  },
+  {
+    "base": "v27_val_2024_05_long_highopp",
+    "t": 1931,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 313.36266,
+    "delay": 3,
+    "spike_price": 5000.0,
+    "spike_idx": 1934
+  },
+  {
+    "base": "v27_val_2024_05_long_highopp",
+    "t": 1931,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 313.36266,
+    "delay": 3,
+    "spike_price": 10000.0,
+    "spike_idx": 1934
+  },
+  {
+    "base": "v27_val_2024_05_long_highopp",
+    "t": 1931,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 313.36266,
+    "delay": 3,
+    "spike_price": 20000.0,
+    "spike_idx": 1934
+  },
+  {
+    "base": "v27_val_2024_05_long_highopp",
+    "t": 1931,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 313.36266,
+    "delay": 12,
+    "spike_price": 5000.0,
+    "spike_idx": 1943
+  },
+  {
+    "base": "v27_val_2024_05_long_highopp",
+    "t": 1931,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 313.36266,
+    "delay": 12,
+    "spike_price": 10000.0,
+    "spike_idx": 1943
+  },
+  {
+    "base": "v27_val_2024_05_long_highopp",
+    "t": 1931,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 313.36266,
+    "delay": 12,
+    "spike_price": 20000.0,
+    "spike_idx": 1943
+  },
+  {
+    "base": "v27_val_2024_05_long_highopp",
+    "t": 1931,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 313.36266,
+    "delay": 36,
+    "spike_price": 5000.0,
+    "spike_idx": 1967
+  },
+  {
+    "base": "v27_val_2024_05_long_highopp",
+    "t": 1931,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 313.36266,
+    "delay": 36,
+    "spike_price": 10000.0,
+    "spike_idx": 1967
+  },
+  {
+    "base": "v27_val_2024_05_long_highopp",
+    "t": 1931,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 313.36266,
+    "delay": 36,
+    "spike_price": 20000.0,
+    "spike_idx": 1967
+  },
+  {
+    "base": "v27_val_2025_06_long_highopp",
+    "t": 485,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 299.99,
+    "delay": 1,
+    "spike_price": 5000.0,
+    "spike_idx": 486
+  },
+  {
+    "base": "v27_val_2025_06_long_highopp",
+    "t": 485,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 299.99,
+    "delay": 1,
+    "spike_price": 10000.0,
+    "spike_idx": 486
+  },
+  {
+    "base": "v27_val_2025_06_long_highopp",
+    "t": 485,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 299.99,
+    "delay": 1,
+    "spike_price": 20000.0,
+    "spike_idx": 486
+  },
+  {
+    "base": "v27_val_2025_06_long_highopp",
+    "t": 485,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 299.99,
+    "delay": 3,
+    "spike_price": 5000.0,
+    "spike_idx": 488
+  },
+  {
+    "base": "v27_val_2025_06_long_highopp",
+    "t": 485,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 299.99,
+    "delay": 3,
+    "spike_price": 10000.0,
+    "spike_idx": 488
+  },
+  {
+    "base": "v27_val_2025_06_long_highopp",
+    "t": 485,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 299.99,
+    "delay": 3,
+    "spike_price": 20000.0,
+    "spike_idx": 488
+  },
+  {
+    "base": "v27_val_2025_06_long_highopp",
+    "t": 485,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 299.99,
+    "delay": 12,
+    "spike_price": 5000.0,
+    "spike_idx": 497
+  },
+  {
+    "base": "v27_val_2025_06_long_highopp",
+    "t": 485,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 299.99,
+    "delay": 12,
+    "spike_price": 10000.0,
+    "spike_idx": 497
+  },
+  {
+    "base": "v27_val_2025_06_long_highopp",
+    "t": 485,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 299.99,
+    "delay": 12,
+    "spike_price": 20000.0,
+    "spike_idx": 497
+  },
+  {
+    "base": "v27_val_2025_06_long_highopp",
+    "t": 485,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 299.99,
+    "delay": 36,
+    "spike_price": 5000.0,
+    "spike_idx": 521
+  },
+  {
+    "base": "v27_val_2025_06_long_highopp",
+    "t": 485,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 299.99,
+    "delay": 36,
+    "spike_price": 10000.0,
+    "spike_idx": 521
+  },
+  {
+    "base": "v27_val_2025_06_long_highopp",
+    "t": 485,
+    "energy_before_mwh": 16.047139182864612,
+    "reserve_mwh": 0.0,
+    "price": 299.99,
+    "delay": 36,
+    "spike_price": 20000.0,
+    "spike_idx": 521
+  },
+  {
+    "base": "v27_val_2024_02_cluster",
+    "t": 443,
+    "energy_before_mwh": 16.14883963682871,
+    "reserve_mwh": 0.0,
+    "price": 299.9901,
+    "delay": 1,
+    "spike_price": 5000.0,
+    "spike_idx": 444
+  },
+  {
+    "base": "v27_val_2024_02_cluster",
+    "t": 443,
+    "energy_before_mwh": 16.14883963682871,
+    "reserve_mwh": 0.0,
+    "price": 299.9901,
+    "delay": 1,
+    "spike_price": 10000.0,
+    "spike_idx": 444
+  },
+  {
+    "base": "v27_val_2024_02_cluster",
+    "t": 443,
+    "energy_before_mwh": 16.14883963682871,
+    "reserve_mwh": 0.0,
+    "price": 299.9901,
+    "delay": 1,
+    "spike_price": 20000.0,
+    "spike_idx": 444
+  },
+  {
+    "base": "v27_val_2024_02_cluster",
+    "t": 443,
+    "energy_before_mwh": 16.14883963682871,
+    "reserve_mwh": 0.0,
+    "price": 299.9901,
+    "delay": 3,
+    "spike_price": 5000.0,
+    "spike_idx": 446
+  },
+  {
+    "base": "v27_val_2024_02_cluster",
+    "t": 443,
+    "energy_before_mwh": 16.14883963682871,
+    "reserve_mwh": 0.0,
+    "price": 299.9901,
+    "delay": 3,
+    "spike_price": 10000.0,
+    "spike_idx": 446
+  },
+  {
+    "base": "v27_val_2024_02_cluster",
+    "t": 443,
+    "energy_before_mwh": 16.14883963682871,
+    "reserve_mwh": 0.0,
+    "price": 299.9901,
+    "delay": 3,
+    "spike_price": 20000.0,
+    "spike_idx": 446
+  },
+  {
+    "base": "v27_val_2024_02_cluster",
+    "t": 443,
+    "energy_before_mwh": 16.14883963682871,
+    "reserve_mwh": 0.0,
+    "price": 299.9901,
+    "delay": 12,
+    "spike_price": 5000.0,
+    "spike_idx": 455
+  },
+  {
+    "base": "v27_val_2024_02_cluster",
+    "t": 443,
+    "energy_before_mwh": 16.14883963682871,
+    "reserve_mwh": 0.0,
+    "price": 299.9901,
+    "delay": 12,
+    "spike_price": 10000.0,
+    "spike_idx": 455
+  },
+  {
+    "base": "v27_val_2024_02_cluster",
+    "t": 443,
+    "energy_before_mwh": 16.14883963682871,
+    "reserve_mwh": 0.0,
+    "price": 299.9901,
+    "delay": 12,
+    "spike_price": 20000.0,
+    "spike_idx": 455
+  },
+  {
+    "base": "v27_val_2024_02_cluster",
+    "t": 443,
+    "energy_before_mwh": 16.14883963682871,
+    "reserve_mwh": 0.0,
+    "price": 299.9901,
+    "delay": 36,
+    "spike_price": 5000.0,
+    "spike_idx": 479
+  },
+  {
+    "base": "v27_val_2024_02_cluster",
+    "t": 443,
+    "energy_before_mwh": 16.14883963682871,
+    "reserve_mwh": 0.0,
+    "price": 299.9901,
+    "delay": 36,
+    "spike_price": 10000.0,
+    "spike_idx": 479
+  },
+  {
+    "base": "v27_val_2024_02_cluster",
+    "t": 443,
+    "energy_before_mwh": 16.14883963682871,
+    "reserve_mwh": 0.0,
+    "price": 299.9901,
+    "delay": 36,
+    "spike_price": 20000.0,
+    "spike_idx": 479
+  }
+]
