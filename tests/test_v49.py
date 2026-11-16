@@ -132,6 +132,26 @@ def test_controlled_joint_three_state_test_is_nonrepresentable() -> None:
         assert row["cvar_consistent"] is True
 
 
+def test_joint_nonrepresentability_is_robust_across_initializations() -> None:
+    payload = _json("v49_representability_joint_robust.json")
+    assert payload["n_tests"] == 63
+    assert payload["n_joint_representable"] == 0
+    assert payload["n_joint_nonrepresentable"] == 63
+    assert payload["n_inconsistent"] == 0
+    assert payload["initializations"] == [
+        "hand",
+        "zero",
+        "constant_100",
+        "linear_50",
+        "linear_100",
+        "linear_150",
+        "linear_500",
+    ]
+    for row in payload["rows"]:
+        assert row["status"] == "joint_nonrepresentable"
+        assert row["cvar_consistent"] is True
+
+
 def test_implementability_and_profitability_are_separate() -> None:
     full = _json("v49_representability_full.json")
     joint = _json("v49_representability_joint.json")

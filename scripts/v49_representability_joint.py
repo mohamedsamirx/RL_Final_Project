@@ -151,7 +151,22 @@ def build_state(event, t, energy, frame, cash_grad, post_grad, slopes, intercept
     )
 
 
-def solve_event(event: str, t: int, slope_cap: float | None) -> dict:
+def initial_v(label: str) -> tuple[np.ndarray, np.ndarray]:
+    if label == "hand":
+        return hand_cuts(110.0, 40.0, capacity=20.0)
+    if label == "zero":
+        return np.array([0.0]), np.array([0.0])
+    if label == "constant_100":
+        return np.array([0.0]), np.array([100.0])
+    if label.startswith("linear_"):
+        slope = float(label.replace("linear_", ""))
+        return np.array([slope]), np.array([0.0])
+    raise ValueError(label)
+
+
+def solve_event(
+    event: str, t: int, slope_cap: float | None, init_label: str = "hand"
+) -> dict:
     frame, start, steps, terminal, spec = load_event(event)
     bat = battery()
     scenarios = extract_trailing_scenarios(frame, t, num_scenarios=48)
@@ -169,7 +184,7 @@ def solve_event(event: str, t: int, slope_cap: float | None) -> dict:
         axis=1,
     )
     cash_grad = np.concatenate([cash_d, cash_c], axis=1)
-    slopes, intercepts = hand_cuts(110.0, 40.0, capacity=bat.capacity_mwh)
+    slopes, intercepts = initial_v(init_label)
     states = [
         build_state(
             event, t, energy, frame, cash_grad, post_grad, slopes, intercepts, bat
@@ -299,6 +314,7 @@ def solve_event(event: str, t: int, slope_cap: float | None) -> dict:
         event=event,
         t=int(t),
         slope_cap=slope_cap,
+        init_label=init_label,
         states=[
             dict(
                 energy=state["energy"],
