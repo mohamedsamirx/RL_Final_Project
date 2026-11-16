@@ -77,6 +77,20 @@ def test_spike_decomposition_attributes_loss_to_later_spike() -> None:
     assert worst["rule_discharge"] == 0.0
 
 
+def test_boundary_bids_are_nonrepresentable_in_the_reduced_class() -> None:
+    payload = _json("v49_representability.json")
+    assert payload["n_tested"] == 3
+    assert payload["n_nonrepresentable"] == 3
+    assert payload["n_representable"] == 0
+    slacks = {
+        row["event"]: row["slack"] for row in payload["results"]
+    }
+    assert slacks["v27_val_2024_02_cluster"] == pytest.approx(17.577057, abs=1e-5)
+    assert slacks["v27_val_2024_11_long"] == pytest.approx(10.223139, abs=1e-5)
+    assert slacks["v27_val_2025_04_short"] == pytest.approx(6.558170, abs=1e-5)
+    assert all(not row["representable"] for row in payload["results"])
+
+
 def test_counterfactual_advantage_is_not_ranked_by_shadow() -> None:
     payload = _json("v49_advantage.json")
     assert payload["selection_mode"] == "cleared-action scan"
