@@ -50,12 +50,12 @@ def test_fine_constant_challenge_selects_15_80() -> None:
 def test_boundary_geometry_and_local_equivalence() -> None:
     payload = _json("v47_boundary.json")
     geom = payload["geometry"]
-    assert geom["delta_mwh"] == pytest.approx(0.4385964912, abs=1e-9)
-    assert geom["fraction_of_capacity"] == pytest.approx(0.0219298246, abs=1e-9)
-    assert geom["scalar_redundant_at"] == pytest.approx(16.4385964912, abs=1e-9)
-    assert geom["v46_redundant_at"] == pytest.approx(16.0877192982, abs=1e-9)
+    assert geom["delta_mwh"] == pytest.approx(0.4392067575, abs=1e-9)
+    assert geom["fraction_of_capacity"] == pytest.approx(0.0219603379, abs=1e-9)
+    assert geom["scalar_redundant_at"] == pytest.approx(16.4392067575, abs=1e-9)
+    assert geom["v46_redundant_at"] == pytest.approx(16.0878413515, abs=1e-9)
     assert geom["max_effective_difference"] == pytest.approx(
-        0.3508771930, abs=1e-9
+        0.3513654060, abs=1e-9
     )
 
     assert payload["headline"]["local_s4_exact"] is True
@@ -77,17 +77,17 @@ def test_boundary_geometry_and_local_equivalence() -> None:
 def test_matched_state_audit_confines_differences() -> None:
     payload = _json("v47_matched_state.json")
     assert payload["states"] == 19488
-    assert payload["boundary_states"] == 1282
-    assert payload["boundary_bid_differences"] == 1282
-    assert payload["boundary_protected_positive"] == 1282
-    assert payload["boundary_protected_mean"] == pytest.approx(1.557256, abs=1e-5)
+    assert payload["boundary_states"] == 1294
+    assert payload["boundary_bid_differences"] == 1294
+    assert payload["boundary_protected_positive"] == 1294
+    assert payload["boundary_protected_mean"] == pytest.approx(1.542821, abs=1e-5)
     assert payload["boundary_protected_max"] == pytest.approx(3.998982, abs=1e-5)
     assert payload["boundary_shadow_min"] == pytest.approx(-272.257684, abs=1e-5)
 
-    assert payload["outside_boundary_states"] == 18206
-    assert payload["outside_boundary_bid_differences"] == 12
+    assert payload["outside_boundary_states"] == 18194
+    assert payload["outside_boundary_bid_differences"] == 0
     assert payload["outside_boundary_max_abs_protected"] == pytest.approx(
-        0.0006233677, abs=1e-9
+        1.882938e-13, abs=1e-15
     )
 
 

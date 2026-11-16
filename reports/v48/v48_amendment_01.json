@@ -1,0 +1,175 @@
+{
+  "amendment_id": "V48-A1",
+  "date": "2026-11-16",
+  "status": "pre_data",
+  "generated_at": "2026-11-16T12:27:52.807754+00:00",
+  "base_commit": "b35b3900ac28064c9306d8515d07f58b9deb149e",
+  "amends_protocol_sha256": "9ac6a3f1ce86cde0c9c6f0c27ac84e325e0b4b9b48eaf64c9d25ee94c6001a92",
+  "original_code_sha256": "00632c7b7666f298e0032cafcca19c153e83ef022f36b37b255ad8abfcac5c26",
+  "boundary_delta_mwh": 0.43920675745948756,
+  "reason": [
+    "The original protocol describes a bootstrap interval containing zero as inconclusive, but the implementation's support rule did not check the interval.",
+    "The secondary boundary-layer occupancy diagnostic used an approximate efficiency of 0.95 instead of the simulator's 0.94868.",
+    "The original freeze pinned the runner but not its imported simulation and LP dependencies."
+  ],
+  "changes": [
+    "Support now requires both 95% day-bootstrap lower bounds > 0.",
+    "The boundary occupancy threshold is 16 + 0.439206757 MWh.",
+    "The effective runner and runtime dependencies are SHA256-pinned.",
+    "The original V48 file and hash are preserved unchanged."
+  ],
+  "effective_protocol": {
+    "version": "V48",
+    "title": "Prospective December 2026 addendum for the V46/V47 reserve comparison",
+    "freeze_date": "2026-11-15",
+    "relation_to_v27": {
+      "v27_preregistration": "reports/v27/preregistration.md",
+      "status": "separate addendum; V27 remains the primary prospective test",
+      "same_window_not_independent": true,
+      "fwer_claim": false
+    },
+    "window": {
+      "timezone": "Etc/GMT-10",
+      "warmup_start": "2026-11-30",
+      "start": "2026-12-01",
+      "end": "2026-12-07",
+      "evaluation_intervals": 2016,
+      "warmup_intervals": 288,
+      "total_intervals": 2304,
+      "full_week_required": true
+    },
+    "data": {
+      "source": "AEMO DispatchIS and Dispatch_SCADA daily archives",
+      "region": "NSW1",
+      "solar_duid": "NYNGAN1",
+      "solar_scale": 0.19607843137254902,
+      "interval": "5min",
+      "non_intervention_only": true,
+      "historical_2025_december_folders_not_used": [
+        "data/expanded/december_confirmatory",
+        "data/expanded/december_stress"
+      ],
+      "note": "The 2025 December folders are historical stress data. They are not the 2026 prospective window and must not be substituted."
+    },
+    "battery": {
+      "capacity_mwh": 20.0,
+      "power_mw": 5.0,
+      "initial_mwh": 10.0,
+      "eta_charge": 0.94868,
+      "eta_discharge": 0.94868,
+      "degradation_aud_mwh": 10.0,
+      "connection_mw": 5.0
+    },
+    "policies": {
+      "scalar_r16": {
+        "kind": "lp",
+        "value": "hand",
+        "base_value": 110.0,
+        "scarcity_value": 40.0,
+        "beta_cvar": 0.05,
+        "reserve_mwh": 16.0,
+        "reserve_price_threshold": 5000.0
+      },
+      "v46_rule": {
+        "kind": "lp",
+        "value": "hand",
+        "base_value": 110.0,
+        "scarcity_value": 40.0,
+        "beta_cvar": 0.05,
+        "reserve_rule": "clip(16 - 4*max(0, E - 16), 0, 20)",
+        "reserve_price_threshold": 5000.0
+      },
+      "const_15.80": {
+        "kind": "lp",
+        "value": "hand",
+        "base_value": 110.0,
+        "scarcity_value": 40.0,
+        "beta_cvar": 0.05,
+        "reserve_mwh": 15.8,
+        "reserve_price_threshold": 5000.0
+      }
+    },
+    "primary_endpoint": {
+      "name": "mean daily total battery revenue",
+      "definition": "Daily total = operating battery revenue + terminal adjustment on the final day. Mean over the seven evaluation days. Paired differences: v46_rule - scalar_r16 and v46_rule - const_15.80.",
+      "direction": "higher is better",
+      "unit": "AUD/day"
+    },
+    "secondary_endpoints": [
+      "daily operating revenue excluding terminal adjustment",
+      "event total battery revenue",
+      "worst and best day",
+      "spike revenue and spike intervals at >= 5000 AUD/MWh",
+      "cycles and throughput",
+      "final energy",
+      "boundary-layer occupancy: fraction of intervals with 16 < E < 16.439206757 (corrected from the original approximate 16.438596 diagnostic)"
+    ],
+    "statistics": {
+      "paired_day_sign_flip": "exact 2^7 sign-flip distribution, descriptive",
+      "day_bootstrap_draws": 20000,
+      "bootstrap_seed": 20261115,
+      "confidence_level": 0.95,
+      "note": "One week is descriptive; no confirmatory p-value or FWER claim.",
+      "support_requires_bootstrap_ci_lower_above_zero": true
+    },
+    "decision_rules": {
+      "support": "Both paired means (rule - scalar and rule - constant) are positive, and each has at least 5 of 7 positive days. Both 95% day-bootstrap intervals must have lower bound > 0.",
+      "contradiction": "Either paired mean is negative, or either policy has at most 2 positive days.",
+      "inconclusive": "All other outcomes, including positive means with fewer than 5 positive days or a bootstrap interval that includes zero. This includes any bootstrap interval that contains zero."
+    },
+    "partial_data_policy": {
+      "primary_requires_complete_window": true,
+      "partial_evaluation": "not produced by the primary runner",
+      "label_if_ever_reported": "interim_exploratory",
+      "shortening_allowed": false,
+      "note": "The course deadline is 2026-12-03, before the window ends. Only Dec 1-2 data can exist then. They are not the prospective test. The result is reported as pending until the full Dec 1-7 window is published."
+    },
+    "exclusions": [
+      "No policy or parameter changes after this freeze.",
+      "No use of the 2025 December historical folders as the 2026 window.",
+      "No shortened or redefined evaluation window.",
+      "No p-hacking, no interim result presented as the primary test.",
+      "No FWER or confirmatory claim from one seven-day window."
+    ],
+    "analysis_code": {
+      "path": "scripts/v48_prospective_eval_v2.py",
+      "sha256": "3992bea43d02b83dc0e578d0bdd47370001430a2d467b1be3261328980d96fe7"
+    },
+    "revision": "V48-A1",
+    "amendment": {
+      "id": "V48-A1",
+      "date": "2026-11-16",
+      "status": "pre_data",
+      "base_commit": "b35b3900ac28064c9306d8515d07f58b9deb149e"
+    },
+    "boundary_delta_mwh": 0.43920675745948756,
+    "runtime_dependencies": {
+      "src/solar_bidding/scenario_lp.py": "1df20dbd224597ce4a808d52a76e12e6aa98f5862b158faa36f53ad4e13e53f9",
+      "src/solar_bidding/model.py": "1cc32014d606bc4384a672dfb12635356df304cef4c1e7281d2fe35144d927b0",
+      "src/solar_bidding/fcas.py": "fb562ed60f661beb37af3c098f10993f12f9ff40c5e8115cd268b03125521eff",
+      "src/solar_bidding/bdu_bidding.py": "ed24b914bc147a20e7f44e0cb1617c64bf7d2e6934bbdc00bd224301c26c892d",
+      "src/solar_bidding/data.py": "19fa3bb777a9149ae01a35bcdb4e5745081b615307e7b90d290edcf7985d7f07",
+      "scripts/v25_common.py": "209e1f372fde2acc0eaec49d652c34102d78495bb55d24eee1d1ca4cd63fe447",
+      "scripts/v19_evaluation.py": "1961bcb973cd5a13f1cd5d7f8ea787ac8fbb88a849ace6e2a3bb6e57a9e45c5c",
+      "scripts/download_expanded.py": "4f90ec63d61b19ad406e731b91f1e6c514bab087c979821af67ccab432c10c8d",
+      "scripts/v48_prospective_eval.py": "00632c7b7666f298e0032cafcca19c153e83ef022f36b37b255ad8abfcac5c26",
+      "scripts/v48_prospective_eval_v2.py": "3992bea43d02b83dc0e578d0bdd47370001430a2d467b1be3261328980d96fe7"
+    }
+  },
+  "effective_protocol_sha256": "13c8f0a40e2089cde9005a169d9de7a37b313e33a9f4cc0b0abb01f5b17688bf",
+  "effective_runner": "scripts/v48_prospective_eval_v2.py",
+  "effective_code_sha256": "3992bea43d02b83dc0e578d0bdd47370001430a2d467b1be3261328980d96fe7",
+  "dependency_sha256": {
+    "src/solar_bidding/scenario_lp.py": "1df20dbd224597ce4a808d52a76e12e6aa98f5862b158faa36f53ad4e13e53f9",
+    "src/solar_bidding/model.py": "1cc32014d606bc4384a672dfb12635356df304cef4c1e7281d2fe35144d927b0",
+    "src/solar_bidding/fcas.py": "fb562ed60f661beb37af3c098f10993f12f9ff40c5e8115cd268b03125521eff",
+    "src/solar_bidding/bdu_bidding.py": "ed24b914bc147a20e7f44e0cb1617c64bf7d2e6934bbdc00bd224301c26c892d",
+    "src/solar_bidding/data.py": "19fa3bb777a9149ae01a35bcdb4e5745081b615307e7b90d290edcf7985d7f07",
+    "scripts/v25_common.py": "209e1f372fde2acc0eaec49d652c34102d78495bb55d24eee1d1ca4cd63fe447",
+    "scripts/v19_evaluation.py": "1961bcb973cd5a13f1cd5d7f8ea787ac8fbb88a849ace6e2a3bb6e57a9e45c5c",
+    "scripts/download_expanded.py": "4f90ec63d61b19ad406e731b91f1e6c514bab087c979821af67ccab432c10c8d",
+    "scripts/v48_prospective_eval.py": "00632c7b7666f298e0032cafcca19c153e83ef022f36b37b255ad8abfcac5c26",
+    "scripts/v48_prospective_eval_v2.py": "3992bea43d02b83dc0e578d0bdd47370001430a2d467b1be3261328980d96fe7"
+  },
+  "amendment_sha256": "99da7f99f601b7ced1a2444faa545d5d5bd4dff2f56198ab0153188ec3e2de61"
+}

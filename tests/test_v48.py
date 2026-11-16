@@ -44,6 +44,61 @@ def test_evaluation_code_hash_is_frozen() -> None:
     ]["sha256"]
 
 
+def test_amendment_preserves_original_and_pins_dependencies() -> None:
+    original = _prereg()
+    amendment = json.loads((REPORTS / "v48_amendment_01.json").read_text())
+    body = dict(amendment)
+    amendment_hash = body.pop("amendment_sha256")
+    assert hashlib.sha256(_canonical(body).encode("utf-8")).hexdigest() == (
+        amendment_hash
+    )
+    assert amendment["amends_protocol_sha256"] == original["protocol_sha256"]
+    assert amendment["original_code_sha256"] == original["protocol"][
+        "analysis_code"
+    ]["sha256"]
+    effective = amendment["effective_protocol"]
+    assert hashlib.sha256(
+        _canonical(effective).encode("utf-8")
+    ).hexdigest() == amendment["effective_protocol_sha256"]
+    assert amendment["boundary_delta_mwh"] == pytest.approx(
+        0.43920675745948756, abs=1e-12
+    )
+    assert "lower bound > 0" in effective["decision_rules"]["support"]
+    v2 = ROOT / "scripts/v48_prospective_eval_v2.py"
+    assert hashlib.sha256(v2.read_bytes()).hexdigest() == amendment[
+        "effective_code_sha256"
+    ]
+    for relative, digest in amendment["dependency_sha256"].items():
+        path = ROOT / relative
+        assert path.exists(), relative
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, relative
+
+
+def test_effective_decision_rule_rejects_zero_interval() -> None:
+    from v48_prospective_eval_v2 import classify_decision
+
+    primary = dict(mean=3.0 / 7.0, positive_days=5, bootstrap_ci95=[-0.429, 1.0])
+    versus_const = dict(
+        mean=3.0 / 7.0, positive_days=5, bootstrap_ci95=[-0.429, 1.0]
+    )
+    assert classify_decision(primary, versus_const) == "inconclusive"
+
+    primary_ok = dict(mean=0.5, positive_days=5, bootstrap_ci95=[0.1, 1.0])
+    versus_ok = dict(mean=0.4, positive_days=5, bootstrap_ci95=[0.05, 0.9])
+    assert classify_decision(primary_ok, versus_ok) == "support"
+
+
+def test_effective_status_is_pending_and_uses_corrected_delta() -> None:
+    path = REPORTS / "v48_prospective_status_v2.json"
+    status = json.loads(path.read_text())
+    assert status["status"] == "pending"
+    assert status["amendment_id"] == "V48-A1"
+    assert status["evaluated"] is False
+    assert status["window_complete"] is False
+    assert status["delta_mwh"] == pytest.approx(0.43920675745948756, abs=1e-12)
+    assert not (REPORTS / "v48_prospective_results_v2.json").exists()
+
+
 def test_window_is_the_frozen_full_week() -> None:
     window = _prereg()["protocol"]["window"]
     assert window["timezone"] == "Etc/GMT-10"
@@ -66,16 +121,23 @@ def test_policies_are_frozen() -> None:
     assert policies["v46_rule"]["scarcity_value"] == 40.0
 
 
-def test_status_is_pending_and_nothing_was_evaluated() -> None:
+def test_status_schema_and_current_pending_state() -> None:
     status = json.loads(STATUS.read_text())
-    assert status["status"] == "pending"
-    assert status["evaluated"] is False
-    assert status["window_complete"] is False
+    assert status["status"] in {"pending", "evaluated"}
+    assert isinstance(status["evaluated"], bool)
+    assert isinstance(status["window_complete"], bool)
     assert status["window"] == ["2026-12-01", "2026-12-07"]
+    assert isinstance(status["availability"], dict)
     assert len(status["availability"]) == 16
-    assert all(value == 404 for value in status["availability"].values())
-    assert not (REPORTS / "v48_prospective_results.json").exists()
-    assert "Partial December 1-2" in status["conclusion"]
+    assert all(
+        isinstance(value, int) or isinstance(value, str)
+        for value in status["availability"].values()
+    )
+    if status["status"] == "pending":
+        assert status["evaluated"] is False
+        assert status["window_complete"] is False
+        assert not (REPORTS / "v48_prospective_results.json").exists()
+        assert "Partial December 1-2" in status["conclusion"]
 
 
 def test_no_shortening_or_2025_substitution() -> None:

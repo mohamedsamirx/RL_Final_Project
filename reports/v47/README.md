@@ -4,19 +4,32 @@
 corrects the V46 interpretation, and repositions the economic claim after a
 fine-grained constant-reserve challenge.
 
+**Efficiency correction (2026-11-16).** The first V47 draft used an
+approximate efficiency of 0.95. The simulator actually uses
+`eta_discharge=0.94868`, so \(\delta=0.4392067575\), not 0.4385964912. The
+boundary-local equivalence and all event revenues are unchanged. The 12 cases
+previously classified as outside-boundary are inside the corrected layer;
+with the correction there are **zero** bid differences outside it. The
+corrected thresholds are \(16.439207\) (scalar) and \(16.087841\) (V46).
+
+**V49 follow-up.** The corrected effective-constraint theorem, the
+interval-by-interval spike decomposition, and the 28-state counterfactual
+advantage audit are in `reports/v49/README.md`. The key result is that the
+reserve shadow price does not rank the realized long-term advantage.
+
 The short version:
 
 1. **V46 is a boundary-layer intervention.** The effective reserve constraint
    differs from the scalar \(R=16\) only on
    \[
    16<E<16+\delta,\qquad \delta=\frac{P_{\max}\Delta t}{\eta_d}
-   =0.438596\text{ MWh},
+   =0.4392067575\text{ MWh},
    \]
-   which is **2.19% of battery capacity**. A policy that equals V46 only inside
+   which is **2.20% of battery capacity**. A policy that equals V46 only inside
    this layer and equals \(R=16\) outside reproduces V46 **exactly** on all 14
    events (maximum revenue difference 0.0 AUD; spike difference 0.0).
 2. **The \(R(20)=0\) story is algebra, not the operational mechanism.** The V46
-   reserve row is already redundant at \(E=16.087719\), not at 20 MWh. The
+   reserve row is already redundant at \(E=16.087841\), not at 20 MWh. The
    zero crossing at 20 is not an identifiable operational parameter.
 3. **Most of the economic gain is a lower reserve level, not SOC feedback.**
    The best fine constant is \(R=15.80\), not 16. It captures **83.2%** of the
@@ -32,16 +45,17 @@ The short version:
 5. **Short-delay spike stress is safe; long-delay stress is not.** The rule
    beats the scalar in every 5 min–3 h delayed-spike case (mean +141.72, min
    +84.17). At a 24 h delay on the cliff event it loses **1,636.33 AUD** to the
-   scalar, with 1,792.61 AUD less spike revenue. The rule still beats the tuned
-   constant in every stress case (min −4.65), but there is no unconditional
-   spike-safety claim.
+   scalar. Interval decomposition shows the inserted spike itself contributes
+   0; the 1,792.61 AUD spike-revenue loss appears at a later historical spike
+   (t=832, 10,031 AUD/MWh). The rule still beats the tuned constant in every
+   stress case (min −4.65), but there is no unconditional spike-safety claim.
 6. **The baseline-anchored hybrid fails.** Every 15.80-anchored boundary
    release loses on the panel (mean −229 to −328 AUD/event) while helping the
    complement. The constant and the feedback are substitutes, not complements.
 
 ---
 
-## 1. Geometry: the effective constraint is a 0.4386 MWh layer
+## 1. Geometry: the effective constraint is a 0.4392 MWh layer
 
 The reserve row in `src/solar_bidding/scenario_lp.py` is
 
@@ -53,27 +67,27 @@ The reserve row in `src/solar_bidding/scenario_lp.py` is
 With \(P_{\max}=5\) MW, \(\Delta t=1/12\) h and \(\eta_d=0.95\),
 
 \[
-D_{\max}=\frac{5}{12(0.95)}=0.4385964912\text{ MWh}.
+D_{\max}=\frac{5}{12(0.94868)}=0.4392067575\text{ MWh}.
 \]
 
 For the scalar \(R=16\), the right-hand side is \(E-16\), so the row is
-redundant at \(E=16+\delta=16.438596\). For V46,
+redundant at \(E=16+\delta=16.439207\). For V46,
 
 \[
 E-R(E)=E-\bigl(16-4(E-16)\bigr)=5(E-16),
 \]
 
-so the row is redundant at \(E=16+\delta/5=16.087719\). The same calculation
+so the row is redundant at \(E=16+\delta/5=16.087841\). The same calculation
 for a general local slope \(-k\) gives \(E=16+\delta/(1+k)\):
 
 | Policy | Reserve row redundant at |
 |---|---:|
-| Scalar \(R=16\) | 16.438596 |
-| Local slope \(-3\) | 16.109649 |
-| **V46 slope \(-4\)** | **16.087719** |
-| Local slope \(-4.5\) | 16.079745 |
-| Local slope \(-5\) | 16.073099 |
-| Local slope \(-10\) | 16.039872 |
+| Scalar \(R=16\) | 16.439207 |
+| Local slope \(-3\) | 16.109802 |
+| **V46 slope \(-4\)** | **16.087841** |
+| Local slope \(-4.5\) | 16.079856 |
+| Local slope \(-5\) | 16.073201 |
+| Local slope \(-10\) | 16.039928 |
 
 The effective protected-band power is
 
@@ -83,12 +97,12 @@ P_{\text{protected}}(E)=\min\left\{5,\frac{\eta_d}{\Delta t}(E-R(E))\right\}.
 
 The maximum difference between the scalar and V46 effective allowance is
 \(4\delta/5=0.350877\) MWh, and the difference is supported exactly on
-\((16,16.438596)\). Outside that interval the two reserve rows are identical
-in effect: both zero below 16, both redundant above 16.438596.
+\((16,16.439207)\). Outside that interval the two reserve rows are identical
+in effect: both zero below 16, both redundant above 16.439207.
 
 This is the correction to V46 §7.1: the zero crossing \(R(20)=0\) is true
 algebra, but the reserve constraint has already become redundant by
-16.087719. The economically relevant object is the release **immediately above
+16.087841. The economically relevant object is the release **immediately above
 16**, not the value at 20.
 
 ---
@@ -100,7 +114,7 @@ Define
 \[
 R_{\text{local}}(E)=
 \begin{cases}
-R_{\text{V46}}(E), & 16<E<16.438596,\\
+R_{\text{V46}}(E), & 16<E<16.439207,\\
 16, & \text{otherwise}.
 \end{cases}
 \]
@@ -108,7 +122,7 @@ R_{\text{V46}}(E), & 16<E<16.438596,\\
 At full charge \(R_{\text{local}}(20)=16\) while \(R_{\text{V46}}(20)=0\), yet
 both rows are redundant. The effective reserve row is identical at every
 \(E\): below 16 both are zero; inside the layer both equal V46; above
-16.438596 both are redundant. The other LP constraints and the objective are
+16.439207 both are redundant. The other LP constraints and the objective are
 unchanged, so the feasible bidding set is identical at every state.
 
 The experiment confirms it exactly:
@@ -142,20 +156,20 @@ trajectories plus an hourly sample:
 | SOC band | States | Bid differences | Max protected difference | Max total difference |
 |---|---:|---:|---:|---:|
 | \(E\le16\) | 16,834 | **0** | 0.000 | 0.000 |
-| \(16<E<16.438596\) | 1,282 | **1,282** | **3.999 MW** | 4.6×10⁻¹⁴ |
-| \(E\ge16.438596\) | 1,372 | 12 | 0.000623 MW | 1.9×10⁻¹³ |
+| \(16<E<16.439207\) | 1,294 | **1,294** | **3.999 MW** | 4.6×10⁻¹⁴ |
+| \(E\ge16.439207\) | 1,360 | **0** | 1.9×10⁻¹³ | 1.9×10⁻¹³ |
 
-All 1,282 boundary states have a **positive** protected-discharge difference:
-mean +1.557 MW, minimum +0.145 MW, maximum +3.999 MW. Total discharge and
+All 1,294 boundary states have a **positive** protected-discharge difference:
+mean +1.543 MW, minimum +0.000623 MW, maximum +3.999 MW. Total discharge and
 charge are identical to machine precision; the rule reallocates the same total
 into protected low-price bands. The reserve shadow price is lower under the
-rule (mean −43.08 AUD/MWh, minimum −272.26).
+rule (mean −43.19 AUD/MWh, minimum −272.26).
 
-The 12 outside-boundary differences are solver degeneracy, not a mechanism
-violation: all are the same event at \(E=16.439152\), 0.000556 MWh above the
-analytic threshold, with a 0.000623 MW band split and **identical total
-discharge**. They do not change the event revenue; the boundary-local policy is
-exact on all 14 events.
+With the corrected efficiency, there are **zero** bid differences outside the
+boundary. The 12 cases at \(E=16.439152\) that the first V47 audit classified as
+“outside” are inside \(16.439207\); they are the expected small band split at
+the edge of the layer, not solver degeneracy. This is the direct correction
+requested in the V47 audit.
 
 This is the direct evidence for the V46 mechanism: the policy is a
 boundary-layer constraint relaxation, and the action difference is a
@@ -284,6 +298,20 @@ The rule still beats the tuned constant in this worst case by +111.96 AUD,
 because the constant 15.80 is even more exposed. But the conservative scalar
 is the better spike-insurance anchor.
 
+**Interval decomposition.** The aggregate spike figure is not a direct loss at
+the inserted spike. The inserted interval is at t=773; both policies discharge
+5 MW there and the inserted-spike revenue difference is **0.000** at 5,000,
+10,000 and 20,000 AUD/MWh. The entire −1,792.61 appears at a **later historical
+spike** at t=832 (10,031 AUD/MWh), where the scalar discharges 2.147 MW and the
+rule discharges 0. The inserted spike changes the subsequent trajectory and
+leaves the rule empty at that later spike. The 5k/10k/20k invariance is
+therefore expected: the inserted interval clears the same 5 MW at all three
+prices, and the downstream trajectory is identical.
+
+This is a more precise statement than “the inserted spike lost 1,792.61 AUD.”
+The loss is a downstream trajectory effect, measured at a later scarcity
+interval. See `reports/v49/v49_spike_decomposition.json`.
+
 This is an adversarial counterexample, not fresh market data. It does not
 overturn the historical spike result; it shows that the result is conditional
 on spike timing, and that the rule has a real tail cost relative to the scalar.
@@ -362,9 +390,9 @@ The V46 economic result against \(R=16\) stands:
 But the **interpretation** changes:
 
 1. The V46 policy is a boundary-layer intervention on
-   \(16<E<16.438596\), not a global linear reserve schedule.
+   \(16<E<16.439207\), not a global linear reserve schedule.
 2. The zero crossing at 20 MWh is algebra; the reserve row is redundant by
-   16.087719. The line above 16.0877 is not identified by the data.
+   16.087841. The line above 16.0878 is not identified by the data.
 3. The correct baseline is the tuned constant \(R=15.80\), which captures
    83.2% of the panel gain. The residual feedback advantage is +16.98 panel /
    +13.21 complement, with event-concentrated wins and a day CI that includes

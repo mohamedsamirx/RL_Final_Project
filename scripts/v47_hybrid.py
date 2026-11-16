@@ -29,7 +29,7 @@ import numpy as np
 import pandas as pd
 
 from solar_bidding.model import DT
-from v25_common import CAPACITY, evaluate_event
+from v25_common import CAPACITY, battery, evaluate_event
 from v46_reserve_sweep import (
     BASE,
     EVENTS,
@@ -41,7 +41,8 @@ from v46_reserve_sweep import (
 )
 
 OUT = Path(__file__).resolve().parents[1] / "reports/v47"
-DELTA = 5.0 * DT / 0.95
+_BATTERY = battery()
+DELTA = _BATTERY.power_mw * DT / _BATTERY.eta_discharge
 E_REF = 16.0
 
 
