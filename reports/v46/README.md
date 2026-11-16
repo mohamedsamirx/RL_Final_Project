@@ -602,9 +602,10 @@ it is the honest interpretation of the failed enhancement search.
    floors, threshold changes, gate-passers, and curvature all fail to beat the
    base rule on both panels. The threshold change is catastrophically negative
    out-of-sample.
-6. The slope boundary is structural: \(-4.0\) is the last non-saturating
-   member, and causal selection without that bound picks \(-5.0\) and loses
-   -270.36 AUD on the cliff event.
+6. The slope boundary is structural: \(-4.0\) is the largest-magnitude slope
+   whose zero crossing is exactly \(E=20\), and a pre-cliff selector without
+   that bound picks \(-5.0\), which underperforms the scalar baseline by
+   270.36 AUD (0.137%) on the cliff event.
 7. The continuous CVaR inverse value is **24.7065155 AUD**, bracketed to
    \(3.05\times10^{-8}\) AUD. The V45 finite 382/21 = 18.1904761905 is a
    strict lower bound; the 315.09 fractional witness is invalid and withdrawn.

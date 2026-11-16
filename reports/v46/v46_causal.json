@@ -956,6 +956,20 @@
     ],
     "fixed_pre_cliff_mean": 112.83556708358122,
     "causal_pre_cliff_mean": 136.5030358357374,
+    "incl_cliff_events": [
+      "v27_val_2024_06_calm",
+      "v27_val_2024_08_highopp",
+      "v27_val_2024_09_single15k",
+      "v27_val_2024_11_long",
+      "v27_val_2024_12_short",
+      "v27_val_2025_02_short",
+      "v27_val_2025_03_cluster",
+      "v27_val_2025_04_short",
+      "v27_val_2025_05_long",
+      "v27_val_2025_06_long_highopp"
+    ],
+    "fixed_incl_cliff_mean": 116.98195384128739,
+    "causal_incl_cliff_mean": 95.81676566959354,
     "note": "The three-event burn-in gives the fixed rule 713.9446 AUD that the causal arm cannot earn; a like-for-like comparison restricts to active events and shows -5.0 is better before the cliff and worse on it."
   },
   "cliff": {

@@ -233,6 +233,8 @@ def test_causal_selection_is_identification_not_learnability():
     assert decomp["burn_in_share_of_gap"] == pytest.approx(0.771335, abs=1e-5)
     assert decomp["fixed_pre_cliff_mean"] == pytest.approx(112.835567, abs=1e-5)
     assert decomp["causal_pre_cliff_mean"] == pytest.approx(136.503036, abs=1e-5)
+    assert decomp["fixed_incl_cliff_mean"] == pytest.approx(116.981954, abs=1e-5)
+    assert decomp["causal_incl_cliff_mean"] == pytest.approx(95.816766, abs=1e-5)
 
     # Absolute cliff revenue, not an absolute 270 AUD loss.
     cliff = payload["cliff"]
