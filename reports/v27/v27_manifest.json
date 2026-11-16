@@ -697,8 +697,8 @@
       "bytes": 4787
     },
     "reports/v46/README.md": {
-      "sha256": "4e3c61a6adf95e5232cdfe280e481c064f1e85744a1d4efe4658a827668cfa6c",
-      "bytes": 33359
+      "sha256": "cd8dfc4eeec57ad71f4e6b7b743ba5858d0b36a5bd2646d362f26ac0f75faa67",
+      "bytes": 34946
     },
     "scripts/v46_reserve_sweep.py": {
       "sha256": "43e85389fde706413d1646285f82a879cee783cb8c9e9f95fe64fa0e027def0c",
@@ -920,13 +920,133 @@
       "sha256": "3861dead9fe4eac8b578a6ee9e471108339288e2fa9e5d2b4a8344f51a94d936",
       "bytes": 58130
     },
+    "reports/v47/README.md": {
+      "sha256": "3cbc61ba067fe544a47acb578c057907fc36a9638d9d483c620f205320a63bcc",
+      "bytes": 20654
+    },
+    "scripts/v47_scalar_challenge.py": {
+      "sha256": "d3b0b462a88663e80cb4f9538b7d9b327a98cb19574b7137745bbafa6cfdb6f0",
+      "bytes": 10082
+    },
+    "scripts/v47_boundary.py": {
+      "sha256": "3ef4d34e8a95550bb90aec319fc022dc522feafb98783640f4bac4753455583b",
+      "bytes": 9868
+    },
+    "scripts/v47_matched_state.py": {
+      "sha256": "d45cdc9f3e2c4ddb31bc1fc9b37ff145c46f438ea385c9511f4dd3da670c889a",
+      "bytes": 9460
+    },
+    "scripts/v47_spike_stress.py": {
+      "sha256": "7e6bbef937c2408b08725f5d0e7750fae6a4228d33d2cc724fa0a0640c062a10",
+      "bytes": 11417
+    },
+    "scripts/v47_hybrid.py": {
+      "sha256": "6d7a38437bf9026a6c40b5fdaa8921569cbd085141cc9083ee6b416c149a9fab",
+      "bytes": 7932
+    },
+    "tests/test_v47.py": {
+      "sha256": "359cec4e9140b176279ddf296b306915bd770e7c15fa0b8f8440a0efa4a27317",
+      "bytes": 5851
+    },
+    "reports/v47/v47_scalar_challenge.json": {
+      "sha256": "31b474c1e37d524069cf438d4da5b1c6a9934a172a630b5518c0c0601d34468b",
+      "bytes": 37677
+    },
+    "reports/v47/v47_scalar_panel_summary.csv": {
+      "sha256": "61e5af4319b669bb2459d4a681a3886f2086e680d2cd68250c1fdcda21241872",
+      "bytes": 6174
+    },
+    "reports/v47/v47_scalar_complement_summary.csv": {
+      "sha256": "dd21e6d2dbd2cabaacfd0e5163359ea85b0580fb40d7d59c8705832a2bbfcca1",
+      "bytes": 6164
+    },
+    "reports/v47/v47_scalar_events.csv": {
+      "sha256": "173171f1056a324a9b9a95a15879698e7156a8ab96fa4f0fb1b46149d0d4ecb8",
+      "bytes": 26120
+    },
+    "reports/v47/v47_scalar_days.csv": {
+      "sha256": "01abb1d211832e57941d0f6ad09a9bd6243b45d3a3ac341430f94b4aafe09a03",
+      "bytes": 127573
+    },
+    "reports/v47/v47_boundary.json": {
+      "sha256": "640c6aaf7dd1f4356083b3bf21a9ae5447ab5db2e20da470a78707218c6304f0",
+      "bytes": 799362
+    },
+    "reports/v47/v47_boundary_events.csv": {
+      "sha256": "5f1bd49fd877513382eac7c8333a465a2eeca29e8a0c27b9df4bba0bf4a8186d",
+      "bytes": 12223
+    },
+    "reports/v47/v47_boundary_days.csv": {
+      "sha256": "a5d4e023e1ca856bfdc055e3d2eb28a5ab479227d81e3e55bccc74e1c5b833ec",
+      "bytes": 58594
+    },
+    "reports/v47/v47_matched_state.json": {
+      "sha256": "0e0d8df5258a38e5f2108862e0ad1acf1f5b8bd2ab31f1433e13c2bd460b4210",
+      "bytes": 28033
+    },
+    "reports/v47/v47_matched_states.csv": {
+      "sha256": "6bd722e2289e849a90ccf7fe8aa4e9779e8a5ad3b64f5191ef4bc05ba367fcb7",
+      "bytes": 3408033
+    },
+    "reports/v47/v47_spike_stress.csv": {
+      "sha256": "7dcf2cab89399a822191067b0137a5ccabbbfee8020d938b80e3a00925b5b777",
+      "bytes": 21497
+    },
+    "reports/v47/v47_spike_stress.json": {
+      "sha256": "45865eafbaad81c9a715dab1c65ca61083da9a4dea3fb8e1072b5f7f532ba6fc",
+      "bytes": 29328
+    },
+    "reports/v47/v47_spike_summary.csv": {
+      "sha256": "527a59bf7064062a606649f57157d905b8e58d5dfa2bc0c61c2dbea7dfb2043c",
+      "bytes": 8329
+    },
+    "reports/v47/v47_spike_stress_long.csv": {
+      "sha256": "5c8a9a0e2fae0ce083fe5e6831117062693be64077c04295b4a038e7340b7de0",
+      "bytes": 16502
+    },
+    "reports/v47/v47_spike_stress_long.json": {
+      "sha256": "2b9a76bfa25fdb4d6da3a565cdb8157e9e3060387caa3e3e4432e19c6509e69e",
+      "bytes": 24226
+    },
+    "reports/v47/v47_spike_summary_long.csv": {
+      "sha256": "0c59ffcadda8520d7079772d98e69389268876bcdeb1891ea22111d7af6eb2a9",
+      "bytes": 6556
+    },
+    "reports/v47/v47_spike_metadata.json": {
+      "sha256": "55a5fce30f353804ac94e89674e0a57b10ff7a153e51d3643978f920d7c9fada",
+      "bytes": 8013
+    },
+    "reports/v47/v47_spike_metadata_long.json": {
+      "sha256": "360f2adadad3f4dd92a500041cdd0f4e0b790d366cee01393e7b0204d347f84d",
+      "bytes": 6042
+    },
+    "reports/v47/v47_hybrid.json": {
+      "sha256": "1924b8a1f3c8c6496ca9ed6b2a0fd6934ad4c1f9620b4fded658e7e1f3dcffc5",
+      "bytes": 14036
+    },
+    "reports/v47/v47_hybrid_panel.csv": {
+      "sha256": "36cb369e74dc753d4bbfedf0663282323b80d54eaaa9957b4522f9c7c93a0fc6",
+      "bytes": 2830
+    },
+    "reports/v47/v47_hybrid_complement.csv": {
+      "sha256": "7dd4659c3680e6683547a6bc9f56a1a73490d8286e8dde4c383425f7cafde44c",
+      "bytes": 2892
+    },
+    "reports/v47/v47_hybrid_events.csv": {
+      "sha256": "29199e989a18f66e18bf1fcc469442ae4961947e3afc0e7a2a66e27fb7cc335a",
+      "bytes": 10633
+    },
+    "reports/v47/v47_hybrid_days.csv": {
+      "sha256": "f5b054fd0b526fef4f35609b5324972bd80e4ac33dc27ea88b9e083ae518acf7",
+      "bytes": 44186
+    },
     "src/solar_bidding/scenario_lp.py": {
       "sha256": "1df20dbd224597ce4a808d52a76e12e6aa98f5862b158faa36f53ad4e13e53f9",
       "bytes": 31042
     },
     "scripts/v25_common.py": {
-      "sha256": "832c90daa120bc3a90220528e8794624143b29151bd64a8fa47a78115f376691",
-      "bytes": 54784
+      "sha256": "209e1f372fde2acc0eaec49d652c34102d78495bb55d24eee1d1ca4cd63fe447",
+      "bytes": 55050
     },
     "reports/v35/v35_e1_band_gap.csv": {
       "sha256": "4d8ad2d08430831f01a2cebe985cc86247a46bd99f0356b096c91f2194d34b81",
@@ -1789,7 +1909,7 @@
       "bytes": 952
     }
   },
-  "code_commit": "70d3804b0cba30e2df91e96d0b3b8be7e3eadb58",
+  "code_commit": "50e4eddd62877903cd3284efd06506d185f874ba",
   "dirty_tree": "?? website/assets/v26/",
   "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
@@ -1829,6 +1949,7 @@
     "The test panel is reused; this is chronological, not project-blind.",
     "V45: exact finite-candidate mixed-CVaR certificate 382/21 = 18.190476 AUD over the V38 17-candidate set; one worst-scenario selector per bid, mean value included, -M z sign; fixed-selection LP agrees to 6.8e-14; beta=0 cross-check returns 18.414742952064728. The continuous extension is resolved in V46: 24.7065155 AUD (bracket 3.05e-8); the earlier fractional bid witness q=(0,0.57,0,0,0,5)/315.09 is invalid and withdrawn.",
     "V45 threshold audit: r16_t627 gains +2,198.001 AUD/event and +314.000 AUD/day over scalar R=16, 3 positive/29 zero/3 negative days, iid 95% CI [-607.457, 1436.863], event-cluster [0.000, 633.969], day CVaR95 -4,685.037; thresholds 351/627/1500 are bid-equivalent on GRID6; r20_t627 also has an event loss and intervals including zero; no economic improvement certified.",
-    "V46: narrow CEM is a documented local-refinement failure (theta=(16.0,-3.185101), +86.00 AUD/event on the five-event panel, about 15 below the hand rule); the repaired global protocol (5x6 factorial + 16 Sobol + 5 corners, population 8/elite 3/6 iterations/sigma 0.5, local +/-0.25 and +/-0.5) recovers theta*=(16.0,-4.0) exactly. Audited 14-event result: +147.218 AUD/event, min +9.994, 14/14 wins (13/13 informative; v27_val_2025_02_short is parameter-invariant), +21.031 AUD/day, iid 95% CI [12.490, 32.142], event-cluster [12.924, 30.567], day CVaR95 -11.323, total +2,061.046 AUD (0.2376%). Terminal adjustment -13.258, operating +160.476 (14/14), ex-final-day +135.445 (13/14). Spike exposure measured: 13 events with spikes, 5 with SOC>16 at a spike, 9 SOC>16 spike intervals for both policies, 239 spike intervals, 74.432 MWh spike discharge, max first-spike SOC deficit 0.232 MWh, spike discharge and revenue delta exactly 0 because the 5,000 threshold frees reserve at spikes. No predeclared enhancement is promoted: threshold 627/1500 looks +1,567.859 in-sample but loses -984.686 on the complement (min -23,079.978, including -30,851.4 spike revenue on 2024_08_highopp); window 85-5,000 is +103.240 panel but 170.157 complement (below base 172.819); floors identical; power p=1 is the panel optimum 101.135 while the complement prefers p=2 (+228.173) but the panel collapses (-211.023); gate-passers all underperform the base out-of-sample. Boundary: slope -4.0 is the largest-magnitude slope whose zero crossing is exactly E=20 (for s<-4, E0=16+16/|s|<20) and the pooled optimum 147.218; -4.25 safe but lower (144.787); the observed panel cliff starts at -4.5 (min -56.144) and -5.0 min -270.360. Causal expanding selection with the 3-event burn-in picks -5.0 ten times and realizes +81.104, 10/14, min -270.360; from k=1 it picks -5.0 twelve times and realizes +101.707, 12/14. LOEO is retrospective/anti-causal: 13/14 folds contain the cliff in training, and the one fold that excludes it picks -5.0 and loses on it (+116.885, 13/14). The cliff loss is relative: -5.0 underperforms scalar by 270.36 AUD (0.137% of that event) and -4.0 by 424.66. The supported claim is that pre-cliff revenue does not identify -4.0, not that the value is not causally learnable; the hand rule rests on the structural zero-crossing bound and tail-risk judgment. Wear: 14/14 through 20 AUD/MWh, 13/14 at 40 (+88.56/event, +12.65/day), 6/14 at 80 (+8.38/event, day 95% CI [-2.68, 6.10]); static break-even 135.32 is optimistic, the day-CI lower bound crosses at 69.17. CVaR: the V45 finite value 382/21 is a strict lower bound; V46's continuous cutting-plane exchange certifies 24.7065155 AUD (bracket 3.05e-8, stable over M=1e4/1e5/1e6), with worst bid q=(0,0.57,4.43,0,0,5) at E=4. The previously claimed q=(0,0.57,0,0,0,5)/315.09 witness is invalid and withdrawn (it is 2,370.71 below the target at the finite V)."
+    "V46: narrow CEM is a documented local-refinement failure (theta=(16.0,-3.185101), +86.00 AUD/event on the five-event panel, about 15 below the hand rule); the repaired global protocol (5x6 factorial + 16 Sobol + 5 corners, population 8/elite 3/6 iterations/sigma 0.5, local +/-0.25 and +/-0.5) recovers theta*=(16.0,-4.0) exactly. Audited 14-event result: +147.218 AUD/event, min +9.994, 14/14 wins (13/13 informative; v27_val_2025_02_short is parameter-invariant), +21.031 AUD/day, iid 95% CI [12.490, 32.142], event-cluster [12.924, 30.567], day CVaR95 -11.323, total +2,061.046 AUD (0.2376%). Terminal adjustment -13.258, operating +160.476 (14/14), ex-final-day +135.445 (13/14). Spike exposure measured: 13 events with spikes, 5 with SOC>16 at a spike, 9 SOC>16 spike intervals for both policies, 239 spike intervals, 74.432 MWh spike discharge, max first-spike SOC deficit 0.232 MWh, spike discharge and revenue delta exactly 0 because the 5,000 threshold frees reserve at spikes. No predeclared enhancement is promoted: threshold 627/1500 looks +1,567.859 in-sample but loses -984.686 on the complement (min -23,079.978, including -30,851.4 spike revenue on 2024_08_highopp); window 85-5,000 is +103.240 panel but 170.157 complement (below base 172.819); floors identical; power p=1 is the panel optimum 101.135 while the complement prefers p=2 (+228.173) but the panel collapses (-211.023); gate-passers all underperform the base out-of-sample. Boundary: slope -4.0 is the largest-magnitude slope whose zero crossing is exactly E=20 (for s<-4, E0=16+16/|s|<20) and the pooled optimum 147.218; -4.25 safe but lower (144.787); the observed panel cliff starts at -4.5 (min -56.144) and -5.0 min -270.360. Causal expanding selection with the 3-event burn-in picks -5.0 ten times and realizes +81.104, 10/14, min -270.360; from k=1 it picks -5.0 twelve times and realizes +101.707, 12/14. LOEO is retrospective/anti-causal: 13/14 folds contain the cliff in training, and the one fold that excludes it picks -5.0 and loses on it (+116.885, 13/14). The cliff loss is relative: -5.0 underperforms scalar by 270.36 AUD (0.137% of that event) and -4.0 by 424.66. The supported claim is that pre-cliff revenue does not identify -4.0, not that the value is not causally learnable; the hand rule rests on the structural zero-crossing bound and tail-risk judgment. Wear: 14/14 through 20 AUD/MWh, 13/14 at 40 (+88.56/event, +12.65/day), 6/14 at 80 (+8.38/event, day 95% CI [-2.68, 6.10]); static break-even 135.32 is optimistic, the day-CI lower bound crosses at 69.17. CVaR: the V45 finite value 382/21 is a strict lower bound; V46's continuous cutting-plane exchange certifies 24.7065155 AUD (bracket 3.05e-8, stable over M=1e4/1e5/1e6), with worst bid q=(0,0.57,4.43,0,0,5) at E=4. The previously claimed q=(0,0.57,0,0,0,5)/315.09 witness is invalid and withdrawn (it is 2,370.71 below the target at the finite V).",
+    "V47: boundary-layer mechanism verified. Dmax=5*DT/0.95=0.438596 MWh (2.19% of capacity); V46's reserve row is redundant at 16+Dmax/5=16.087719 while scalar is redundant at 16+Dmax=16.438596; the effective constraint differs only on (16,16.438596). A boundary-local policy (V46 inside the layer, R=16 outside) reproduces V46 exactly on all 14 events (max revenue/spike difference 0.0). Matched-state LP audit: 19,488 states; all 1,282 boundary states differ (mean +1.557 MW protected discharge, max +3.999 MW, shadow mean -43.08), 16,834 at/below 16 have zero difference, and only 12/18,206 above-boundary states show a 0.000623 MW band-split degeneracy with identical total discharge. Fine constant challenge: best panel-five constant is R=15.80 (+84.159 panel, +159.614 complement), capturing 83.2% of the V46 panel gain; the rule still wins mean (+16.976 panel, +13.205 complement) but only 5/14 events and the day cluster CI [-3.296,8.044] includes zero; the rule's panel day CVaR95 is -11.203 vs -61.178 for the constant, a tail advantage. Local slope sensitivity: local -3 -27.154, local -5 -10.448 (11/14 wins but -424.659 on the cliff), local -10 -90.481, local zero -82.328; the cliff is a boundary-layer intertemporal sensitivity, not the 20 MWh zero crossing. Delayed-spike stress: short delays (5 min-3 h) rule-scalar +141.720 mean/+84.165 min, spike delta 0; long delays (6-24 h) rule-scalar -57.776 mean/-1,636.327 min, spike delta -1,792.614, worst on the cliff at 24 h; rule still beats const 15.80 in all stress cases (min -4.653). Baseline-anchored hybrids all lose on the panel (-229 to -328) while helping the complement; constant and feedback are substitutes, not complements. V46's 14/14 vs R=16 stands, but the correct baseline is R=15.80, and the zero-crossing interpretation is superseded by the boundary layer."
   ]
 }
