@@ -311,13 +311,14 @@ another reserve-parameter search.
 
 ---
 
-## 7. Representability (Experiment F): the boundary bids need the relaxation
+## 7. Representability (Experiment F): model-class dependent
 
-We extracted the actual V46 discharge bids at three action-differing boundary
-states and asked whether a **common nondecreasing concave continuation value**
-can make them optimal in the **unconstrained** six-band discharge-only LP.
-This is the reduced risk-neutral test recommended in V38, using the V42
-normal-cone LP over the unconstrained simplex.
+We ran two inverse tests on the same three action-differing boundary states.
+
+### 7.1 Reduced risk-neutral discharge-only test
+
+The V38-recommended reduced model uses six discharge bands, a risk-neutral
+mean objective, and the unconstrained simplex. The V42 normal-cone LP gives:
 
 | Event | t | Slack (AUD) | Representable? |
 |---|---:|---:|---|
@@ -325,22 +326,63 @@ normal-cone LP over the unconstrained simplex.
 | `v27_val_2024_11_long` | 2216 | **10.223** | No |
 | `v27_val_2025_04_short` | 1073 | **6.558** | No |
 
-All three are **nonrepresentable** within the tested class. A positive slack is
-an impossibility certificate: no common concave \(V\) in the six-band
-discharge-only risk-neutral model can generate these V46 target bids without
-the reserve relaxation.
+In this class, no common concave \(V\) can generate the V46 target bids
+without the reserve relaxation. A positive slack is an impossibility
+certificate.
 
-This is the theory–controller link V38 asked for, with the correct scope:
+### 7.2 Full CVaR/charging test
 
-- It is **implementability**, not economic value. It does not say the
-  relaxation is profitable; V49 §4 shows the advantage can be negative.
-- It is a **reduced model**: discharge-only, risk-neutral mean objective, six
-  price bands, the event's trailing scenarios. It is not a full CVaR/charging
-  representability theorem.
-- The result is consistent with V42: explicit structural constraints can
-  implement bids that a value-only model cannot reproduce.
+The full model has 6 discharge bands, 4 charge bands, 52 scenarios, scenario
+energy feasibility, and the mean-CVaR objective. We solve the normal-cone LP
+with a **fixed-point CVaR subgradient**: start from the forward target's
+\(\alpha\)-worst scenarios, solve for a common concave \(V\), recompute the
+worst set under the inverse \(V\), and repeat until the weights are consistent.
 
-Artifact: `reports/v49/v49_representability.json`.
+| Event | t | Slack (AUD) | CVaR consistent? | Representable? |
+|---|---:|---:|---|---|
+| `v27_val_2024_02_cluster` | 516 | **0.000** | Yes (2 iterations) | **Yes** |
+| `v27_val_2024_11_long` | 2216 | **0.000** | Yes (2 iterations) | **Yes** |
+| `v27_val_2025_04_short` | 1073 | **0.000** | Yes (2 iterations) | **Yes** |
+
+All three targets are **representable** in the full 10-band mean-CVaR/charging
+class. The charging bands and the additional active bounds/power rows enlarge
+the normal cone enough for a common concave \(V\) to support the same bids.
+
+### 7.3 The reversal is the result
+
+The reduced and full tests disagree:
+
+- reduced discharge-only, risk-neutral: **nonrepresentable**;
+- full 10-band, CVaR/charging: **representable**.
+
+This is not a contradiction. It shows that **representability is a property of
+the model class**, not of the reserve constraint alone. Omitting charging and
+the CVaR objective can turn a representable bid into an infeasible inverse
+problem. The earlier “the boundary bids need the relaxation” conclusion was
+too strong for the full model; the correct statement is:
+
+> The reduced six-band discharge-only value-only model cannot reproduce the
+> V46 boundary bids, but the full 10-band CVaR/charging model can. The reserve
+> relaxation is not necessary for implementability in the full tested class.
+
+### 7.4 Implementability is not economic value
+
+The three states have different realized advantages even though the full model
+represents all three:
+
+| State | Full representable? | Realized advantage (V49 §4) |
+|---|---|---:|
+| cluster t=516 | Yes | **+833.91 AUD** |
+| 2024-11 t=2216 | Yes | **−55.32 AUD** |
+| 2025-04 t=1073 | Yes | **+212.42 AUD** |
+
+Same representability status, opposite economic signs. A representability
+certificate says the action can be implemented by some \(V\); it does **not**
+say exercising the action is profitable. The decision still requires the
+long-term advantage and its uncertainty.
+
+Artifacts: `reports/v49/v49_representability.json` (reduced) and
+`reports/v49/v49_representability_full.json` (full).
 
 ---
 
@@ -384,10 +426,13 @@ work should be one of:
 
 1. **V48 prospective branch: not pursued.** The frozen and amended files
    remain for provenance only. No new retrospective sweeps.
-2. **Representability (Experiment F).** Completed for the reduced
-   risk-neutral six-band discharge-only model; all three tested boundary bids
-   are nonrepresentable with positive slack. The full CVaR/charging extension
-   remains open and should not be forced into the 0.24% revenue claim.
+2. **Representability (Experiment F).** Completed in two model classes. The
+   reduced risk-neutral six-band discharge-only model is **nonrepresentable**
+   (slacks 17.58, 10.22, 6.56); the full 10-band CVaR/charging model is
+   **representable** (slack 0, consistent fixed-point subgradient after two
+   iterations). The reversal is the result: representability is model-class
+   dependent. Enumerating all CVaR subgradients remains open, and
+   implementability still does not imply profitability.
 3. **Decision-point policy improvement.** A future method that uses the
    intersection of (i) a cleared-action difference, (ii) a positive
    counterfactual advantage estimate, and (iii) a conservative lower bound.
@@ -419,8 +464,9 @@ python scripts/v49_spike_decompose.py
 # counterfactual advantage (scan all boundary states, select clearing states)
 python scripts/v49_advantage.py --workers 8 --scan
 
-# inverse representability of the actual V46 boundary bids (risk-neutral 6-band)
-python scripts/v49_representability.py
+# inverse representability of the actual V46 boundary bids
+python scripts/v49_representability.py          # reduced risk-neutral 6-band
+python scripts/v49_representability_full.py     # full 10-band CVaR/charging
 
 # V48 pre-data amendment and effective pending status
 python scripts/v48_amend_01.py
@@ -435,6 +481,8 @@ Artifacts:
 - `reports/v49/v49_advantage.json`, `v49_advantage.csv`,
   `v49_action_states.csv`.
 - `reports/v49/v49_representability.json`, `v49_representability.csv`.
+- `reports/v49/v49_representability_full.json`,
+  `v49_representability_full.csv`.
 - `reports/v48/v48_amendment_01.json`,
   `reports/v48/v48_prospective_status_v2.json`.
 
