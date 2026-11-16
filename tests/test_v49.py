@@ -91,6 +91,46 @@ def test_boundary_bids_are_nonrepresentable_in_the_reduced_class() -> None:
     assert all(not row["representable"] for row in payload["results"])
 
 
+def test_full_cvar_charging_representability_reverses_reduced_result() -> None:
+    reduced = _json("v49_representability.json")
+    full = _json("v49_representability_full.json")
+    assert reduced["n_nonrepresentable"] == 3
+    assert full["n_representable"] == 3
+    assert full["n_nonrepresentable"] == 0
+    assert full["n_inconsistent"] == 0
+    for row in full["results"]:
+        assert row["status"] == "representable"
+        assert row["slack"] == pytest.approx(0.0, abs=1e-6)
+        assert row["cvar_consistent"] is True
+        assert row["cvar_iterations"] == 2
+        assert row["q_sum_d"] == pytest.approx(5.0, abs=1e-6)
+        assert row["q_sum_c"] == pytest.approx(5.0, abs=1e-6)
+        assert row["cvar_final_support"] == 11
+
+
+def test_implementability_does_not_imply_profitability() -> None:
+    full = _json("v49_representability_full.json")
+    advantage = _json("v49_advantage.json")
+    represented = {
+        (row["event"], row["t"]): row["status"] for row in full["results"]
+    }
+    adv = {
+        (row["event"], row["t"]): row["advantage_aud"]
+        for row in advantage["results"]
+    }
+    # All three are representable, but the advantage signs differ.
+    states = [
+        ("v27_val_2024_02_cluster", 516),
+        ("v27_val_2024_11_long", 2216),
+        ("v27_val_2025_04_short", 1073),
+    ]
+    for key in states:
+        assert represented[key] == "representable"
+    assert adv[("v27_val_2024_02_cluster", 516)] > 0.0
+    assert adv[("v27_val_2024_11_long", 2216)] < 0.0
+    assert adv[("v27_val_2025_04_short", 1073)] > 0.0
+
+
 def test_counterfactual_advantage_is_not_ranked_by_shadow() -> None:
     payload = _json("v49_advantage.json")
     assert payload["selection_mode"] == "cleared-action scan"

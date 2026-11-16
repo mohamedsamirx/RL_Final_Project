@@ -1,0 +1,4 @@
+event,t,q_sum_d,q_sum_c,cvar_worst_count,cvar_weight_sum,cvar_iterations,cvar_consistent,cvar_final_support,n_scenarios,n_points,success,slack,lp_feasible,representable,status,message
+v27_val_2024_02_cluster,516,5.0,5.0,11,1.0,2,True,11,52,3,True,0.0,True,True,representable,Optimization terminated successfully. (HiGHS Status 7: Optimal)
+v27_val_2024_11_long,2216,5.0,5.0,11,0.9999999999999999,2,True,11,52,4,True,0.0,True,True,representable,Optimization terminated successfully. (HiGHS Status 7: Optimal)
+v27_val_2025_04_short,1073,5.0,5.0,11,1.0,2,True,11,52,4,True,0.0,True,True,representable,Optimization terminated successfully. (HiGHS Status 7: Optimal)
