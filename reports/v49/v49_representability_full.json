@@ -37,6 +37,36 @@
     {
       "event": "v27_val_2024_02_cluster",
       "t": 516,
+      "forward_check": {
+        "match": false,
+        "max_abs_q_difference": 5.0,
+        "forward_q": [
+          5.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          5.0,
+          0.0
+        ],
+        "target_q": [
+          0.0,
+          5.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          5.0
+        ]
+      },
+      "forward_verified": false,
+      "verified_representable": false,
       "qd": [
         0.0,
         5.0,
@@ -216,6 +246,36 @@
     {
       "event": "v27_val_2024_11_long",
       "t": 2216,
+      "forward_check": {
+        "match": false,
+        "max_abs_q_difference": 5.0,
+        "forward_q": [
+          4.999999994769137,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          5.0,
+          0.0,
+          0.0
+        ],
+        "target_q": [
+          0.0,
+          4.998727735199981,
+          0.0,
+          0.0,
+          0.001272264800019407,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          5.0
+        ]
+      },
+      "forward_verified": false,
+      "verified_representable": false,
       "qd": [
         0.0,
         4.998727735199981,
@@ -393,6 +453,36 @@
     {
       "event": "v27_val_2025_04_short",
       "t": 1073,
+      "forward_check": {
+        "match": false,
+        "max_abs_q_difference": 5.0,
+        "forward_q": [
+          4.999999994769131,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          5.0,
+          0.0
+        ],
+        "target_q": [
+          0.0,
+          2.6831895912000783,
+          0.0,
+          0.0,
+          2.3168104087999213,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          5.0
+        ]
+      },
+      "forward_verified": false,
+      "verified_representable": false,
       "qd": [
         0.0,
         2.6831895912000783,
@@ -570,8 +660,10 @@
   ],
   "n_tested": 3,
   "n_representable": 3,
+  "n_forward_verified": 0,
+  "n_verified_representable": 0,
   "n_nonrepresentable": 0,
   "n_inconsistent": 0,
-  "conclusion": "The full 10-band mean-CVaR/charging test is a fixed-point CVaR-subgradient test: the LP is solved with a worst-set weight vector, the inverse V is used to recompute the worst set, and the solve is repeated until the weights are consistent. A consistent zero-slack solution is a representability certificate; a positive slack is an impossibility certificate for that subgradient; an inconsistent subgradient is not a certificate and is reported as inconclusive.",
+  "conclusion": "The full 10-band mean-CVaR/charging test is a fixed-point CVaR-subgradient test. A consistent zero-slack solution satisfies the necessary normal-cone/KKT conditions, but the forward-LP check shows that the reconstructed V does not reproduce the target bid. The single-state zero-slack certificates are therefore not valid representability certificates; the joint three-state test in v49_representability_joint.py is the controlled experiment.",
   "caveats": "The full-band CVaR/charging extension uses the forward target's CVaR worst set as the starting point and iterates to a consistent subgradient. It is not an enumeration of all possible CVaR subgradients; a different V could in principle select another worst set. The result is a reduced-model representability test, not a full-market theorem."
 }

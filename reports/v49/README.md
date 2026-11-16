@@ -13,9 +13,11 @@ The headline result is negative and useful:
 > correlation is **−0.098**; the same event contains a **+833.9 AUD** and a
 > **−584.5 AUD** intervention, both with positive shadow prices.
 
-This closes the V47/V48 empirical stage and supports a sharper research story:
-**constraint relevance, decision representability, and long-term value are
-three different questions.**
+The controlled joint representability test is **nonrepresentable for all 18
+configurations**, and the earlier single-state “representable” result is not
+forward-verified and is withdrawn. This closes the V47 empirical stage and
+supports a sharper research story: **constraint relevance, decision
+representability, and long-term value are three different questions.**
 
 ---
 
@@ -311,7 +313,7 @@ another reserve-parameter search.
 
 ---
 
-## 7. Representability (Experiment F): model-class dependent
+## 7. Representability (Experiment F): the joint requirement
 
 We ran two inverse tests on the same three action-differing boundary states.
 
@@ -330,59 +332,79 @@ In this class, no common concave \(V\) can generate the V46 target bids
 without the reserve relaxation. A positive slack is an impossibility
 certificate.
 
-### 7.2 Full CVaR/charging test
+### 7.2 Single-state full KKT is not a representability certificate
 
 The full model has 6 discharge bands, 4 charge bands, 52 scenarios, scenario
-energy feasibility, and the mean-CVaR objective. We solve the normal-cone LP
-with a **fixed-point CVaR subgradient**: start from the forward target's
-\(\alpha\)-worst scenarios, solve for a common concave \(V\), recompute the
-worst set under the inverse \(V\), and repeat until the weights are consistent.
+energy feasibility, and the mean-CVaR objective. A single-state normal-cone LP
+with a fixed-point CVaR subgradient returns zero slack for all three states:
 
-| Event | t | Slack (AUD) | CVaR consistent? | Representable? |
-|---|---:|---:|---|---|
-| `v27_val_2024_02_cluster` | 516 | **0.000** | Yes (2 iterations) | **Yes** |
-| `v27_val_2024_11_long` | 2216 | **0.000** | Yes (2 iterations) | **Yes** |
-| `v27_val_2025_04_short` | 1073 | **0.000** | Yes (2 iterations) | **Yes** |
+| State | Slack (AUD) | Forward-LP match? | Max target–forward q difference |
+|---|---:|---|---:|
+| cluster t=516 | 0.000 | **No** | **5.0 MW** |
+| 2024-11 t=2216 | 0.000 | **No** | **5.0 MW** |
+| 2025-04 t=1073 | 0.000 | **No** | **5.0 MW** |
 
-All three targets are **representable** in the full 10-band mean-CVaR/charging
-class. The charging bands and the additional active bounds/power rows enlarge
-the normal cone enough for a common concave \(V\) to support the same bids.
+The unshielded forward LP, using the reconstructed \(V\), selects a different
+bid: for example, it moves discharge from the 150 AUD/MWh band to the
+85 AUD/MWh band. The zero KKT residual is therefore **not** a valid
+representability certificate. The V49.2 claim that the full model
+“represents all three” is **withdrawn**.
 
-### 7.3 The reversal is the result
+### 7.3 Controlled joint three-state full test
 
-The reduced and full tests disagree:
+V49.2 compared a three-state reduced problem against a single-state full
+problem. V49.3 fixes the design: the same three energies per event, one common
+concave \(V\), the full 10-band CVaR/charging model, and a fixed-point CVaR
+subgradient.
 
-- reduced discharge-only, risk-neutral: **nonrepresentable**;
-- full 10-band, CVaR/charging: **representable**.
+All 18 configurations are **joint-nonrepresentable**, including unbounded
+slopes:
 
-This is not a contradiction. It shows that **representability is a property of
-the model class**, not of the reserve constraint alone. Omitting charging and
-the CVaR objective can turn a representable bid into an infeasible inverse
-problem. The earlier “the boundary bids need the relaxation” conclusion was
-too strong for the full model; the correct statement is:
+| Event | Cap 150 | Cap 500 | Cap 1000 | Unbounded | Max supergradient |
+|---|---:|---:|---:|---:|---:|
+| cluster t=516 | 7.170 | 4.804 | 4.002 | **4.002** | 816.7 |
+| 2024-11 t=2216 | 3.653 | 2.422 | 2.422 | **2.439** | 379.3 |
+| 2025-04 t=1073 | 2.351 | 1.473 | 1.473 | **1.473** | 373.8 |
 
-> The reduced six-band discharge-only value-only model cannot reproduce the
-> V46 boundary bids, but the full 10-band CVaR/charging model can. The reserve
-> relaxation is not necessary for implementability in the full tested class.
+The CVaR subgradient is consistent in every case (no inconsistent runs). The
+joint gap persists under the hand-value slope range (cap 150) and under much
+larger caps. It is not an artifact of extremely large supergradients.
 
-### 7.4 Implementability is not economic value
+### 7.4 The joint requirement is the result
 
-The three states have different realized advantages even though the full model
-represents all three:
+The controlled comparison isolates the cause:
 
-| State | Full representable? | Realized advantage (V49 §4) |
+- reduced **three-state** discharge-only: nonrepresentable;
+- full **single-state** KKT: zero slack but forward mismatch;
+- full **three-state** CVaR/charging: nonrepresentable.
+
+The difference is not charging or CVaR. It is the requirement that **one common
+concave \(V\) rationalize an entire inventory-dependent family of bids**.
+Individual bids may satisfy a KKT residual; the family does not. This is
+exactly the separation phenomenon from V33/V42, now in the full model:
+
+> A bid can look rationalizable in isolation while the inventory-dependent
+> policy is not representable by one common continuation value.
+
+### 7.5 Implementability is still not economic value
+
+The economic advantages of the three states remain different:
+
+| State | Joint full representable? | Realized advantage (V49 §4) |
 |---|---|---:|
-| cluster t=516 | Yes | **+833.91 AUD** |
-| 2024-11 t=2216 | Yes | **−55.32 AUD** |
-| 2025-04 t=1073 | Yes | **+212.42 AUD** |
+| cluster t=516 | **No** | **+833.91 AUD** |
+| 2024-11 t=2216 | **No** | **−55.32 AUD** |
+| 2025-04 t=1073 | **No** | **+212.42 AUD** |
 
-Same representability status, opposite economic signs. A representability
-certificate says the action can be implemented by some \(V\); it does **not**
-say exercising the action is profitable. The decision still requires the
-long-term advantage and its uncertainty.
+The representability failure is common; the economic signs are not. A
+representability certificate would say an action can be implemented by some
+\(V\); it would not say exercising it is profitable. The decision still
+requires the long-term advantage and its uncertainty.
 
-Artifacts: `reports/v49/v49_representability.json` (reduced) and
-`reports/v49/v49_representability_full.json` (full).
+Artifacts: `reports/v49/v49_representability.json` (reduced),
+`reports/v49/v49_representability_full.json` (single-state KKT and forward
+check), and `reports/v49/v49_representability_joint.json` (controlled joint
+test).
 
 ---
 
@@ -426,13 +448,14 @@ work should be one of:
 
 1. **V48 prospective branch: not pursued.** The frozen and amended files
    remain for provenance only. No new retrospective sweeps.
-2. **Representability (Experiment F).** Completed in two model classes. The
-   reduced risk-neutral six-band discharge-only model is **nonrepresentable**
-   (slacks 17.58, 10.22, 6.56); the full 10-band CVaR/charging model is
-   **representable** (slack 0, consistent fixed-point subgradient after two
-   iterations). The reversal is the result: representability is model-class
-   dependent. Enumerating all CVaR subgradients remains open, and
-   implementability still does not imply profitability.
+2. **Representability (Experiment F).** The controlled joint three-state full
+   CVaR/charging test is **nonrepresentable for all 18 configurations**,
+   including unbounded slopes (slacks 4.00, 2.44, 1.47; larger under slope
+   caps). Single-state zero KKT slack is **not** a certificate: the forward LP
+   selects a different bid. The V49.2 model-class reversal is withdrawn. The
+   robust result is joint nonrepresentability: an entire inventory-dependent
+   policy cannot be rationalized by one common \(V\), even when individual
+   bids satisfy KKT. Enumerating all CVaR subgradients remains open.
 3. **Decision-point policy improvement.** A future method that uses the
    intersection of (i) a cleared-action difference, (ii) a positive
    counterfactual advantage estimate, and (iii) a conservative lower bound.
@@ -441,7 +464,8 @@ work should be one of:
    observation. A real method needs repeated/within-state samples, calibrated
    uncertainty, and pre-registration.
 
-No new reserve sweep is justified. The December window stays frozen.
+No new reserve sweep is justified. The V48 prospective branch remains not
+pursued; its files are provenance only.
 
 ---
 
@@ -466,7 +490,8 @@ python scripts/v49_advantage.py --workers 8 --scan
 
 # inverse representability of the actual V46 boundary bids
 python scripts/v49_representability.py          # reduced risk-neutral 6-band
-python scripts/v49_representability_full.py     # full 10-band CVaR/charging
+python scripts/v49_representability_full.py     # single-state full + forward check
+python scripts/v49_representability_joint.py    # controlled joint three-state
 
 # V48 pre-data amendment and effective pending status
 python scripts/v48_amend_01.py
@@ -483,6 +508,8 @@ Artifacts:
 - `reports/v49/v49_representability.json`, `v49_representability.csv`.
 - `reports/v49/v49_representability_full.json`,
   `v49_representability_full.csv`.
+- `reports/v49/v49_representability_joint.json`,
+  `v49_representability_joint.csv`.
 - `reports/v48/v48_amendment_01.json`,
   `reports/v48/v48_prospective_status_v2.json`.
 

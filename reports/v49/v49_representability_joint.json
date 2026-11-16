@@ -1,0 +1,2740 @@
+{
+  "method": "joint three-state full 10-band CVaR/charging inverse test",
+  "energies": [
+    16.05,
+    16.1,
+    16.2
+  ],
+  "events": [
+    {
+      "event": "v27_val_2024_02_cluster",
+      "t": 516
+    },
+    {
+      "event": "v27_val_2024_11_long",
+      "t": 2216
+    },
+    {
+      "event": "v27_val_2025_04_short",
+      "t": 1073
+    }
+  ],
+  "slope_caps": [
+    150.0,
+    500.0,
+    1000.0,
+    5000.0,
+    10000.0,
+    null
+  ],
+  "rows": [
+    {
+      "event": "v27_val_2024_02_cluster",
+      "t": 516,
+      "slope_cap": 150.0,
+      "states": [
+        {
+          "energy": 16.05,
+          "qd": [
+            0.0,
+            2.8460400000000408,
+            0.0,
+            0.0,
+            2.1539599999999592,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.1,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.2,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        }
+      ],
+      "n_scenarios": 52,
+      "n_points": 10,
+      "n_active": 34,
+      "success": true,
+      "slack": 7.170348505680765,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 2,
+      "max_supergradient": 150.0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "points": [
+        15.610793243,
+        15.660793243,
+        15.760793243,
+        15.8,
+        16.05,
+        16.1,
+        16.2,
+        16.445283333,
+        16.495283333,
+        16.595283333
+      ],
+      "v_values": [
+        -21.21066504431937,
+        -13.710665044319262,
+        -3.703564174496222,
+        0.0,
+        16.445250295924836,
+        9.274901790244071,
+        9.274901790244071,
+        9.274901790244071,
+        9.274901790244071,
+        9.274901790244071
+      ],
+      "forward_check": []
+    },
+    {
+      "event": "v27_val_2024_02_cluster",
+      "t": 516,
+      "slope_cap": 500.0,
+      "states": [
+        {
+          "energy": 16.05,
+          "qd": [
+            0.0,
+            2.8460400000000408,
+            0.0,
+            0.0,
+            2.1539599999999592,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.1,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.2,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        }
+      ],
+      "n_scenarios": 52,
+      "n_points": 10,
+      "n_active": 34,
+      "success": true,
+      "slack": 4.804274858289935,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 2,
+      "max_supergradient": 500.0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "points": [
+        15.610793243,
+        15.660793243,
+        15.760793243,
+        15.8,
+        16.05,
+        16.1,
+        16.2,
+        16.445283333,
+        16.495283333,
+        16.595283333
+      ],
+      "v_values": [
+        -89.79910364171052,
+        -64.79910364171016,
+        -14.799103641710335,
+        0.0,
+        8.372647526359486,
+        3.568372668069552,
+        3.568372668069552,
+        3.5683726680695926,
+        3.5683726680695926,
+        3.5683726680695926
+      ],
+      "forward_check": []
+    },
+    {
+      "event": "v27_val_2024_02_cluster",
+      "t": 516,
+      "slope_cap": 1000.0,
+      "states": [
+        {
+          "energy": 16.05,
+          "qd": [
+            0.0,
+            2.8460400000000408,
+            0.0,
+            0.0,
+            2.1539599999999592,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.1,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.2,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        }
+      ],
+      "n_scenarios": 52,
+      "n_points": 10,
+      "n_active": 34,
+      "success": true,
+      "slack": 4.001698625601791,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 2,
+      "max_supergradient": 816.7374164974623,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "points": [
+        15.610793243,
+        15.660793243,
+        15.760793243,
+        15.8,
+        16.05,
+        16.1,
+        16.2,
+        16.445283333,
+        16.495283333,
+        16.595283333
+      ],
+      "v_values": [
+        -150.53053927044206,
+        -109.69366844556838,
+        -29.767516081010456,
+        0.0,
+        -4.0016986256018825,
+        -4.001698625601893,
+        -4.00169862560188,
+        -9.14823772291129e-14,
+        -0.0,
+        8.278277353824772e-14
+      ],
+      "forward_check": []
+    },
+    {
+      "event": "v27_val_2024_02_cluster",
+      "t": 516,
+      "slope_cap": 5000.0,
+      "states": [
+        {
+          "energy": 16.05,
+          "qd": [
+            0.0,
+            2.8460400000000408,
+            0.0,
+            0.0,
+            2.1539599999999592,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.1,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.2,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        }
+      ],
+      "n_scenarios": 52,
+      "n_points": 10,
+      "n_active": 34,
+      "success": true,
+      "slack": 4.00169862560179,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 2,
+      "max_supergradient": 816.7374164974622,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "points": [
+        15.610793243,
+        15.660793243,
+        15.760793243,
+        15.8,
+        16.05,
+        16.1,
+        16.2,
+        16.445283333,
+        16.495283333,
+        16.595283333
+      ],
+      "v_values": [
+        -150.53053927044206,
+        -109.69366844556836,
+        -29.767516081010456,
+        -0.0,
+        -4.00169862560179,
+        -0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forward_check": []
+    },
+    {
+      "event": "v27_val_2024_02_cluster",
+      "t": 516,
+      "slope_cap": 10000.0,
+      "states": [
+        {
+          "energy": 16.05,
+          "qd": [
+            0.0,
+            2.8460400000000408,
+            0.0,
+            0.0,
+            2.1539599999999592,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.1,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.2,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        }
+      ],
+      "n_scenarios": 52,
+      "n_points": 10,
+      "n_active": 34,
+      "success": true,
+      "slack": 4.00169862560179,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 12,
+      "max_supergradient": 816.7374164974794,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "points": [
+        15.610793243,
+        15.660793243,
+        15.760793243,
+        15.8,
+        16.05,
+        16.1,
+        16.2,
+        16.445283333,
+        16.495283333,
+        16.595283333
+      ],
+      "v_values": [
+        -184.52237740480123,
+        -143.68550657992753,
+        -63.7593542153696,
+        -33.99183813435916,
+        -4.001698625601676,
+        0.0,
+        -1.0658141036401503e-13,
+        -4.001698625601897,
+        0.0,
+        0.0
+      ],
+      "forward_check": []
+    },
+    {
+      "event": "v27_val_2024_02_cluster",
+      "t": 516,
+      "slope_cap": null,
+      "states": [
+        {
+          "energy": 16.05,
+          "qd": [
+            0.0,
+            2.8460400000000408,
+            0.0,
+            0.0,
+            2.1539599999999592,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.1,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.2,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        }
+      ],
+      "n_scenarios": 52,
+      "n_points": 10,
+      "n_active": 34,
+      "success": true,
+      "slack": 4.001698625601798,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 2,
+      "max_supergradient": 816.737416497463,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "points": [
+        15.610793243,
+        15.660793243,
+        15.760793243,
+        15.8,
+        16.05,
+        16.1,
+        16.2,
+        16.445283333,
+        16.495283333,
+        16.595283333
+      ],
+      "v_values": [
+        -150.53053927044243,
+        -109.6936684455687,
+        -29.767516081010427,
+        -2.471107033118795e-13,
+        -4.001698625601798,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forward_check": []
+    },
+    {
+      "event": "v27_val_2024_11_long",
+      "t": 2216,
+      "slope_cap": 150.0,
+      "states": [
+        {
+          "energy": 16.05,
+          "qd": [
+            0.0,
+            2.8460400000000408,
+            0.0,
+            0.0,
+            2.1539599999999592,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.1,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.2,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        }
+      ],
+      "n_scenarios": 52,
+      "n_points": 10,
+      "n_active": 34,
+      "success": true,
+      "slack": 3.653046357056306,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 2,
+      "max_supergradient": 150.0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "points": [
+        15.610793243,
+        15.660793243,
+        15.760793243,
+        15.8,
+        16.05,
+        16.1,
+        16.2,
+        16.445283333,
+        16.495283333,
+        16.595283333
+      ],
+      "v_values": [
+        -24.72796719294383,
+        -17.227967192943723,
+        -3.9343991893740835,
+        0.0,
+        21.434460812779385,
+        17.78141445572308,
+        17.78141445572308,
+        17.78141445572308,
+        17.78141445572308,
+        17.781414455723084
+      ],
+      "forward_check": []
+    },
+    {
+      "event": "v27_val_2024_11_long",
+      "t": 2216,
+      "slope_cap": 500.0,
+      "states": [
+        {
+          "energy": 16.05,
+          "qd": [
+            0.0,
+            2.8460400000000408,
+            0.0,
+            0.0,
+            2.1539599999999592,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.1,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.2,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        }
+      ],
+      "n_scenarios": 52,
+      "n_points": 10,
+      "n_active": 34,
+      "success": true,
+      "slack": 2.4223340434053364,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 12,
+      "max_supergradient": 384.1270100210939,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "points": [
+        15.610793243,
+        15.660793243,
+        15.760793243,
+        15.8,
+        16.05,
+        16.1,
+        16.2,
+        16.445283333,
+        16.495283333,
+        16.595283333
+      ],
+      "v_values": [
+        -70.25709179879267,
+        -51.05074129773771,
+        -13.695902322598249,
+        0.0,
+        24.752638250538254,
+        22.33030420713292,
+        22.330304207133096,
+        22.330304207133114,
+        22.330304207133114,
+        22.330304207132887
+      ],
+      "forward_check": []
+    },
+    {
+      "event": "v27_val_2024_11_long",
+      "t": 2216,
+      "slope_cap": 1000.0,
+      "states": [
+        {
+          "energy": 16.05,
+          "qd": [
+            0.0,
+            2.8460400000000408,
+            0.0,
+            0.0,
+            2.1539599999999592,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.1,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.2,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        }
+      ],
+      "n_scenarios": 52,
+      "n_points": 10,
+      "n_active": 34,
+      "success": true,
+      "slack": 2.422334043405336,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 2,
+      "max_supergradient": 384.1270100210939,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "points": [
+        15.610793243,
+        15.660793243,
+        15.760793243,
+        15.8,
+        16.05,
+        16.1,
+        16.2,
+        16.445283333,
+        16.495283333,
+        16.595283333
+      ],
+      "v_values": [
+        -67.83475775538734,
+        -48.62840725433237,
+        -11.273568279192922,
+        2.422334043405332,
+        -0.0,
+        0.0,
+        8.526512829121202e-14,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "forward_check": []
+    },
+    {
+      "event": "v27_val_2024_11_long",
+      "t": 2216,
+      "slope_cap": 5000.0,
+      "states": [
+        {
+          "energy": 16.05,
+          "qd": [
+            0.0,
+            2.8460400000000408,
+            0.0,
+            0.0,
+            2.1539599999999592,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.1,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.2,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        }
+      ],
+      "n_scenarios": 52,
+      "n_points": 10,
+      "n_active": 34,
+      "success": true,
+      "slack": 2.4223340434053364,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 12,
+      "max_supergradient": 384.1270100210938,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "points": [
+        15.610793243,
+        15.660793243,
+        15.760793243,
+        15.8,
+        16.05,
+        16.1,
+        16.2,
+        16.445283333,
+        16.495283333,
+        16.595283333
+      ],
+      "v_values": [
+        -70.25709179879266,
+        -51.0507412977377,
+        -13.695902322598247,
+        0.0,
+        13.243476671875062,
+        13.243476671875115,
+        10.821142628469886,
+        10.821142628469794,
+        10.821142628469794,
+        10.821142628469671
+      ],
+      "forward_check": []
+    },
+    {
+      "event": "v27_val_2024_11_long",
+      "t": 2216,
+      "slope_cap": 10000.0,
+      "states": [
+        {
+          "energy": 16.05,
+          "qd": [
+            0.0,
+            2.8460400000000408,
+            0.0,
+            0.0,
+            2.1539599999999592,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.1,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.2,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        }
+      ],
+      "n_scenarios": 52,
+      "n_points": 10,
+      "n_active": 34,
+      "success": true,
+      "slack": 2.453690426060151,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 12,
+      "max_supergradient": 374.8458920148392,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "points": [
+        15.610793243,
+        15.660793243,
+        15.760793243,
+        15.8,
+        16.05,
+        16.1,
+        16.2,
+        16.445283333,
+        16.495283333,
+        16.595283333
+      ],
+      "v_values": [
+        -68.4696851768401,
+        -49.72739057609788,
+        -13.314357106052084,
+        0.0,
+        -2.453690426060151,
+        2.2396790790052558e-13,
+        -0.0,
+        -2.453690426060285,
+        -2.453690426060151,
+        -2.4536904260600503
+      ],
+      "forward_check": []
+    },
+    {
+      "event": "v27_val_2024_11_long",
+      "t": 2216,
+      "slope_cap": null,
+      "states": [
+        {
+          "energy": 16.05,
+          "qd": [
+            0.0,
+            2.8460400000000408,
+            0.0,
+            0.0,
+            2.1539599999999592,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.1,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.2,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        }
+      ],
+      "n_scenarios": 52,
+      "n_points": 10,
+      "n_active": 34,
+      "success": true,
+      "slack": 2.4386979737321166,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 12,
+      "max_supergradient": 379.28348039330183,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "points": [
+        15.610793243,
+        15.660793243,
+        15.760793243,
+        15.8,
+        16.05,
+        16.1,
+        16.2,
+        16.445283333,
+        16.495283333,
+        16.595283333
+      ],
+      "v_values": [
+        -69.32429933515795,
+        -50.36012531549258,
+        -13.496785625726355,
+        0.0,
+        -2.4386979737322996,
+        -1.4654943925052066e-13,
+        -1.829647544582258e-13,
+        -2.4386979737322996,
+        -2.4386979737322996,
+        -2.4386979737322063
+      ],
+      "forward_check": []
+    },
+    {
+      "event": "v27_val_2025_04_short",
+      "t": 1073,
+      "slope_cap": 150.0,
+      "states": [
+        {
+          "energy": 16.05,
+          "qd": [
+            0.0,
+            2.8460400000000408,
+            0.0,
+            0.0,
+            2.1539599999999592,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.1,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.2,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        }
+      ],
+      "n_scenarios": 52,
+      "n_points": 10,
+      "n_active": 34,
+      "success": true,
+      "slack": 2.3513674020633144,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 2,
+      "max_supergradient": 150.0,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "points": [
+        15.610793243,
+        15.660793243,
+        15.760793243,
+        15.8,
+        16.05,
+        16.1,
+        16.2,
+        16.445283333,
+        16.495283333,
+        16.595283333
+      ],
+      "v_values": [
+        -26.02964614793682,
+        -18.529646147936713,
+        -5.079038639300062,
+        0.0,
+        30.03487815823637,
+        32.386245560299685,
+        30.03487815823637,
+        30.03487815823637,
+        30.03487815823637,
+        30.034878158236367
+      ],
+      "forward_check": []
+    },
+    {
+      "event": "v27_val_2025_04_short",
+      "t": 1073,
+      "slope_cap": 500.0,
+      "states": [
+        {
+          "energy": 16.05,
+          "qd": [
+            0.0,
+            2.8460400000000408,
+            0.0,
+            0.0,
+            2.1539599999999592,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.1,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.2,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        }
+      ],
+      "n_scenarios": 52,
+      "n_points": 10,
+      "n_active": 34,
+      "success": true,
+      "slack": 1.4732552954305083,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 12,
+      "max_supergradient": 373.84429536206693,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "points": [
+        15.610793243,
+        15.660793243,
+        15.760793243,
+        15.8,
+        16.05,
+        16.1,
+        16.2,
+        16.445283333,
+        16.495283333,
+        16.595283333
+      ],
+      "v_values": [
+        -69.26061145297665,
+        -50.56839668487304,
+        -13.827355221963394,
+        0.0,
+        6.229249814800667,
+        7.475099777760807,
+        8.493544408250276,
+        7.020289112819768,
+        7.020289112819768,
+        7.020289112819768
+      ],
+      "forward_check": []
+    },
+    {
+      "event": "v27_val_2025_04_short",
+      "t": 1073,
+      "slope_cap": 1000.0,
+      "states": [
+        {
+          "energy": 16.05,
+          "qd": [
+            0.0,
+            2.8460400000000408,
+            0.0,
+            0.0,
+            2.1539599999999592,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.1,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.2,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        }
+      ],
+      "n_scenarios": 52,
+      "n_points": 10,
+      "n_active": 34,
+      "success": true,
+      "slack": 1.4732552954305085,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 3,
+      "max_supergradient": 373.8442953620672,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "points": [
+        15.610793243,
+        15.660793243,
+        15.760793243,
+        15.8,
+        16.05,
+        16.1,
+        16.2,
+        16.445283333,
+        16.495283333,
+        16.595283333
+      ],
+      "v_values": [
+        -55.43325623101327,
+        -36.74104146290964,
+        0.0,
+        13.827355221963431,
+        44.43078042194554,
+        45.26502351498539,
+        46.695075015395275,
+        45.22181971996477,
+        45.22181971996477,
+        45.22181971996477
+      ],
+      "forward_check": []
+    },
+    {
+      "event": "v27_val_2025_04_short",
+      "t": 1073,
+      "slope_cap": 5000.0,
+      "states": [
+        {
+          "energy": 16.05,
+          "qd": [
+            0.0,
+            2.8460400000000408,
+            0.0,
+            0.0,
+            2.1539599999999592,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.1,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.2,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        }
+      ],
+      "n_scenarios": 52,
+      "n_points": 10,
+      "n_active": 34,
+      "success": true,
+      "slack": 1.4732552954305067,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 3,
+      "max_supergradient": 373.8442953620669,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "points": [
+        15.610793243,
+        15.660793243,
+        15.760793243,
+        15.8,
+        16.05,
+        16.1,
+        16.2,
+        16.445283333,
+        16.495283333,
+        16.595283333
+      ],
+      "v_values": [
+        -55.43325623101325,
+        -36.74104146290964,
+        0.0,
+        13.82735522196339,
+        33.959849006396965,
+        35.024841938283835,
+        36.22414359984675,
+        34.75088830441624,
+        34.75088830441624,
+        34.75088830441624
+      ],
+      "forward_check": []
+    },
+    {
+      "event": "v27_val_2025_04_short",
+      "t": 1073,
+      "slope_cap": 10000.0,
+      "states": [
+        {
+          "energy": 16.05,
+          "qd": [
+            0.0,
+            2.8460400000000408,
+            0.0,
+            0.0,
+            2.1539599999999592,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.1,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.2,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        }
+      ],
+      "n_scenarios": 52,
+      "n_points": 10,
+      "n_active": 34,
+      "success": true,
+      "slack": 1.473255295430508,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 4,
+      "max_supergradient": 373.84429536206716,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "points": [
+        15.610793243,
+        15.660793243,
+        15.760793243,
+        15.8,
+        16.05,
+        16.1,
+        16.2,
+        16.445283333,
+        16.495283333,
+        16.595283333
+      ],
+      "v_values": [
+        -55.43325623101328,
+        -36.74104146290966,
+        0.0,
+        13.827355221963407,
+        33.95984900639705,
+        34.75088830441631,
+        36.22414359984673,
+        34.75088830441622,
+        34.75088830441622,
+        34.75088830441622
+      ],
+      "forward_check": []
+    },
+    {
+      "event": "v27_val_2025_04_short",
+      "t": 1073,
+      "slope_cap": null,
+      "states": [
+        {
+          "energy": 16.05,
+          "qd": [
+            0.0,
+            2.8460400000000408,
+            0.0,
+            0.0,
+            2.1539599999999592,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.1,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        },
+        {
+          "energy": 16.2,
+          "qd": [
+            0.0,
+            5.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "qc": [
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "q_sum_d": 5.0,
+          "q_sum_c": 5.0,
+          "active": [
+            "qd_lower_0",
+            "qd_upper_1",
+            "qd_lower_2",
+            "qd_lower_3",
+            "qd_lower_4",
+            "qd_lower_5",
+            "qc_lower_0",
+            "qc_lower_1",
+            "qc_lower_2",
+            "qc_upper_3",
+            "power_d",
+            "power_c"
+          ]
+        }
+      ],
+      "n_scenarios": 52,
+      "n_points": 10,
+      "n_active": 34,
+      "success": true,
+      "slack": 1.473255295430508,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 4,
+      "max_supergradient": 373.84429536206716,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "points": [
+        15.610793243,
+        15.660793243,
+        15.760793243,
+        15.8,
+        16.05,
+        16.1,
+        16.2,
+        16.445283333,
+        16.495283333,
+        16.595283333
+      ],
+      "v_values": [
+        -55.43325623101328,
+        -36.74104146290966,
+        0.0,
+        13.827355221963407,
+        33.95984900639705,
+        34.75088830441631,
+        36.22414359984673,
+        34.75088830441622,
+        34.75088830441622,
+        34.75088830441622
+      ],
+      "forward_check": []
+    }
+  ],
+  "summary": [
+    {
+      "event": "v27_val_2024_02_cluster",
+      "t": 516,
+      "slope_cap": 150.0,
+      "slack": 7.170348505680765,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 2,
+      "max_supergradient": 150.0,
+      "forward_matches": 0
+    },
+    {
+      "event": "v27_val_2024_02_cluster",
+      "t": 516,
+      "slope_cap": 500.0,
+      "slack": 4.804274858289935,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 2,
+      "max_supergradient": 500.0,
+      "forward_matches": 0
+    },
+    {
+      "event": "v27_val_2024_02_cluster",
+      "t": 516,
+      "slope_cap": 1000.0,
+      "slack": 4.001698625601791,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 2,
+      "max_supergradient": 816.7374164974623,
+      "forward_matches": 0
+    },
+    {
+      "event": "v27_val_2024_02_cluster",
+      "t": 516,
+      "slope_cap": 5000.0,
+      "slack": 4.00169862560179,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 2,
+      "max_supergradient": 816.7374164974622,
+      "forward_matches": 0
+    },
+    {
+      "event": "v27_val_2024_02_cluster",
+      "t": 516,
+      "slope_cap": 10000.0,
+      "slack": 4.00169862560179,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 12,
+      "max_supergradient": 816.7374164974794,
+      "forward_matches": 0
+    },
+    {
+      "event": "v27_val_2024_02_cluster",
+      "t": 516,
+      "slope_cap": "",
+      "slack": 4.001698625601798,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 2,
+      "max_supergradient": 816.737416497463,
+      "forward_matches": 0
+    },
+    {
+      "event": "v27_val_2024_11_long",
+      "t": 2216,
+      "slope_cap": 150.0,
+      "slack": 3.653046357056306,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 2,
+      "max_supergradient": 150.0,
+      "forward_matches": 0
+    },
+    {
+      "event": "v27_val_2024_11_long",
+      "t": 2216,
+      "slope_cap": 500.0,
+      "slack": 2.4223340434053364,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 12,
+      "max_supergradient": 384.1270100210939,
+      "forward_matches": 0
+    },
+    {
+      "event": "v27_val_2024_11_long",
+      "t": 2216,
+      "slope_cap": 1000.0,
+      "slack": 2.422334043405336,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 2,
+      "max_supergradient": 384.1270100210939,
+      "forward_matches": 0
+    },
+    {
+      "event": "v27_val_2024_11_long",
+      "t": 2216,
+      "slope_cap": 5000.0,
+      "slack": 2.4223340434053364,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 12,
+      "max_supergradient": 384.1270100210938,
+      "forward_matches": 0
+    },
+    {
+      "event": "v27_val_2024_11_long",
+      "t": 2216,
+      "slope_cap": 10000.0,
+      "slack": 2.453690426060151,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 12,
+      "max_supergradient": 374.8458920148392,
+      "forward_matches": 0
+    },
+    {
+      "event": "v27_val_2024_11_long",
+      "t": 2216,
+      "slope_cap": "",
+      "slack": 2.4386979737321166,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 12,
+      "max_supergradient": 379.28348039330183,
+      "forward_matches": 0
+    },
+    {
+      "event": "v27_val_2025_04_short",
+      "t": 1073,
+      "slope_cap": 150.0,
+      "slack": 2.3513674020633144,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 2,
+      "max_supergradient": 150.0,
+      "forward_matches": 0
+    },
+    {
+      "event": "v27_val_2025_04_short",
+      "t": 1073,
+      "slope_cap": 500.0,
+      "slack": 1.4732552954305083,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 12,
+      "max_supergradient": 373.84429536206693,
+      "forward_matches": 0
+    },
+    {
+      "event": "v27_val_2025_04_short",
+      "t": 1073,
+      "slope_cap": 1000.0,
+      "slack": 1.4732552954305085,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 3,
+      "max_supergradient": 373.8442953620672,
+      "forward_matches": 0
+    },
+    {
+      "event": "v27_val_2025_04_short",
+      "t": 1073,
+      "slope_cap": 5000.0,
+      "slack": 1.4732552954305067,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 3,
+      "max_supergradient": 373.8442953620669,
+      "forward_matches": 0
+    },
+    {
+      "event": "v27_val_2025_04_short",
+      "t": 1073,
+      "slope_cap": 10000.0,
+      "slack": 1.473255295430508,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 4,
+      "max_supergradient": 373.84429536206716,
+      "forward_matches": 0
+    },
+    {
+      "event": "v27_val_2025_04_short",
+      "t": 1073,
+      "slope_cap": "",
+      "slack": 1.473255295430508,
+      "status": "joint_nonrepresentable",
+      "cvar_consistent": true,
+      "cvar_iterations": 4,
+      "max_supergradient": 373.84429536206716,
+      "forward_matches": 0
+    }
+  ],
+  "n_tests": 18,
+  "n_joint_representable": 0,
+  "n_joint_nonrepresentable": 18,
+  "n_inconsistent": 0,
+  "conclusion": "This is the controlled version of V49.2: the reduced and full tests now use the same three energies and the same target family. Joint success means one common V rationalizes all three V46 bids in the full charging/CVaR model; failure means individual bids may be rationalizable but the inventory-dependent policy is not.",
+  "caveats": "The CVaR subgradient is fixed-point iterated but not enumerated over all worst sets. Forward-LP verification is run for every joint-representable certificate. The events are reused V27 validation events."
+}

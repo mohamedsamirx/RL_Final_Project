@@ -33,6 +33,7 @@ from solar_bidding.model import DT
 from solar_bidding.scenario_lp import (
     DEFAULT_P_C_GRID,
     extract_trailing_scenarios,
+    solve_hypograph_continuation_scenario_lp_bid,
 )
 from v19_evaluation import get_market_cap_for_timestamp
 from v25_common import _controller_bid, battery, hand_cuts, load_event
@@ -246,9 +247,47 @@ def solve_state(event: str, t: int, energy: float) -> dict:
             w = w_new
             break
         w = w_new
+    forward = None
+    if res.success and res.x[it] <= 1e-4 and consistent:
+        V = np.asarray(res.x[:P], dtype=float)
+        pts = np.asarray(points, dtype=float)
+        s_list, b_list = [], []
+        for j in range(len(pts) - 1):
+            slope = (V[j + 1] - V[j]) / (pts[j + 1] - pts[j])
+            s_list.append(float(slope))
+            b_list.append(float(V[j] - slope * pts[j]))
+        s_list = [0.0] + s_list + [0.0]
+        b_list = [float(V[0])] + b_list + [float(V[-1])]
+        forward_bid = solve_hypograph_continuation_scenario_lp_bid(
+            frame,
+            t,
+            energy,
+            bat,
+            cap,
+            slopes=np.asarray(s_list),
+            intercepts=np.asarray(b_list),
+            beta_cvar=BETA,
+            reserve_mwh=0.0,
+            p_d_grid=GRID_D,
+            p_c_grid=GRID_C,
+        )
+        fqd, fqc = extract_q(forward_bid)
+        fq = np.concatenate([fqd, fqc])
+        forward = dict(
+            match=bool(np.max(np.abs(fq - q)) <= 1e-4),
+            max_abs_q_difference=float(np.max(np.abs(fq - q))),
+            forward_q=fq.tolist(),
+            target_q=q.tolist(),
+        )
     return dict(
         event=event,
         t=int(t),
+        forward_check=forward,
+        forward_verified=bool(forward is not None and forward["match"]),
+        verified_representable=bool(
+            res.success and res.x[it] <= 1e-4 and consistent
+            and forward is not None and forward["match"]
+        ),
         qd=qd.tolist(),
         qc=qc.tolist(),
         q_sum_d=float(qd.sum()),
@@ -306,6 +345,12 @@ def main() -> None:
         results=rows,
         n_tested=len(rows),
         n_representable=int(sum(row["representable"] for row in rows)),
+        n_forward_verified=int(
+            sum(row.get("forward_verified", False) for row in rows)
+        ),
+        n_verified_representable=int(
+            sum(row.get("verified_representable", False) for row in rows)
+        ),
         n_nonrepresentable=int(
             sum(row["status"] == "nonrepresentable" for row in rows)
         ),
@@ -314,13 +359,12 @@ def main() -> None:
         ),
         conclusion=(
             "The full 10-band mean-CVaR/charging test is a fixed-point "
-            "CVaR-subgradient test: the LP is solved with a worst-set weight "
-            "vector, the inverse V is used to recompute the worst set, and the "
-            "solve is repeated until the weights are consistent. A consistent "
-            "zero-slack solution is a representability certificate; a positive "
-            "slack is an impossibility certificate for that subgradient; an "
-            "inconsistent subgradient is not a certificate and is reported as "
-            "inconclusive."
+            "CVaR-subgradient test. A consistent zero-slack solution satisfies "
+            "the necessary normal-cone/KKT conditions, but the forward-LP check "
+            "shows that the reconstructed V does not reproduce the target bid. "
+            "The single-state zero-slack certificates are therefore not valid "
+            "representability certificates; the joint three-state test in "
+            "v49_representability_joint.py is the controlled experiment."
         ),
         caveats=(
             "The full-band CVaR/charging extension uses the forward target's "
