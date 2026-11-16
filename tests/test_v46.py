@@ -180,7 +180,7 @@ def test_boundary_cliff_and_pooled_optimum():
     )
 
 
-def test_causal_selection_walks_into_the_cliff():
+def test_causal_selection_is_identification_not_learnability():
     payload = _json("v46_causal.json")
     feasible = payload["results"]["feasible"]
     counts = feasible["expanding_summary"]["selected_counts"]
@@ -192,16 +192,113 @@ def test_causal_selection_walks_into_the_cliff():
     assert feasible["expanding_summary"]["min_gain"] == pytest.approx(
         -270.359666, abs=1e-5
     )
+
+    # The burn-in is a convention; from k=1 the selector picks -5.0 earlier
+    # and the headline changes materially.
+    k1 = feasible["expanding_min_train_1_summary"]
+    assert k1["selected_counts"]["slope-5.00"] == 12
+    assert k1["mean_gain"] == pytest.approx(101.706783, abs=1e-5)
+    assert k1["wins"] == 12
+    assert k1["min_gain"] == pytest.approx(-270.359666, abs=1e-5)
+
+    # LOEO is retrospective, not causal.
     loeo_counts = feasible["loeo_summary"]["selected_counts"]
     assert loeo_counts["slope-4.00"] == 13
     assert loeo_counts["slope-5.00"] == 1
     assert feasible["loeo_summary"]["min_gain"] == pytest.approx(
         -270.359666, abs=1e-5
     )
+    assert feasible["loeo_summary"]["causal"] is False
+    assert payload["feasible_and_mean_identical"] is True
+    assert payload["feasibility_constraint_binding"] is False
+
+    # The family boundary determines the pre-cliff answer.
+    families = payload["family_sensitivity"]
+    assert families["fine"]["most_negative"] == -5.0
+    assert families["cem_box"]["most_negative"] == -4.5
+    assert families["coarse"]["most_negative"] == -4.0
+    assert families["fine"]["expanding"]["1"]["mean_gain"] == pytest.approx(
+        101.706783, abs=1e-5
+    )
+    assert families["cem_box"]["expanding"]["1"]["mean_gain"] == pytest.approx(
+        108.7383, abs=1e-4
+    )
+    assert families["coarse"]["expanding"]["1"]["mean_gain"] == pytest.approx(
+        115.4548, abs=1e-4
+    )
+
+    # Like-for-like decomposition: the burn-in accounts for 77.1% of the gap.
+    decomp = payload["decomposition"]
+    assert decomp["burn_in_fixed_gain"] == pytest.approx(713.944573, abs=1e-5)
+    assert decomp["burn_in_share_of_gap"] == pytest.approx(0.771335, abs=1e-5)
+    assert decomp["fixed_pre_cliff_mean"] == pytest.approx(112.835567, abs=1e-5)
+    assert decomp["causal_pre_cliff_mean"] == pytest.approx(136.503036, abs=1e-5)
+
+    # Absolute cliff revenue, not an absolute 270 AUD loss.
+    cliff = payload["cliff"]
+    assert cliff["revenue"]["scalar_r16"] == pytest.approx(196701.958823, abs=1e-5)
+    assert cliff["revenue"]["slope-5.00"] == pytest.approx(196431.599158, abs=1e-5)
+    assert cliff["gain_vs_scalar"]["slope-5.00"] == pytest.approx(
+        -270.359666, abs=1e-5
+    )
+    assert cliff["slope_minus5_pct_of_scalar"] == pytest.approx(
+        -0.137446, abs=1e-6
+    )
+
+    # Day-level tail: -5.0 has a much worse CVaR95 than -4.0.
+    day_risk = payload["day_risk"]
+    assert day_risk["-4.0"]["negative_days"] == 18
+    assert day_risk["-5.0"]["negative_days"] == 19
+    assert day_risk["-4.0"]["cvar95_day_gain"] == pytest.approx(-11.322784, abs=1e-5)
+    assert day_risk["-5.0"]["cvar95_day_gain"] == pytest.approx(-99.357663, abs=1e-5)
+    paired = payload["paired_minus5_minus4"]
+    assert paired["event_cluster_ci95"] == pytest.approx(
+        [-11.239120, 4.314942], abs=1e-5
+    )
+
     assert payload["fixed_slope_minus4"]["wins"] == 14
     assert payload["fixed_slope_minus4"]["mean_gain"] == pytest.approx(
         147.217599, abs=1e-5
     )
+    assert payload["fixed_slope_minus4"]["informative_wins"] == 13
+    assert payload["fixed_slope_minus4"]["informative_min_gain"] == pytest.approx(
+        18.556257, abs=1e-5
+    )
+
+
+def test_continuous_cvar_certificate_supersedes_finite_only():
+    payload = _json("v46_cvar_continuous.json")
+    finite = payload["finite_certificate"]
+    assert finite["t_exact_fraction"] == "382/21"
+    assert finite["t"] == pytest.approx(382.0 / 21.0, abs=1e-6)
+
+    cert = payload["continuous_certificate"]
+    assert cert["valid"] is True
+    assert cert["lower_bound"] == pytest.approx(24.7065155467, abs=1e-6)
+    assert cert["upper_bound"] == pytest.approx(24.7065155772, abs=1e-6)
+    assert cert["bracket_width"] < 1e-6
+    assert cert["lower_bound"] > finite["t"] + 6.0
+    assert cert["worst_energy"] == 4.0
+    assert len(payload["variants"]) == 3
+    assert payload["big_m_max_spread"] < 1e-9
+    q = cert["worst_q"]
+    assert q[1] == pytest.approx(0.57, abs=1e-6)
+    assert q[2] == pytest.approx(4.43, abs=1e-6)
+    assert q[5] == pytest.approx(5.0, abs=1e-6)
+
+    # The exchange must expose the finite certificate's failure before it
+    # certifies the continuous value.
+    iterations = payload["iterations"]
+    assert len(iterations) == 4
+    assert iterations[0]["t"] == pytest.approx(382.0 / 21.0, abs=1e-6)
+    assert iterations[0]["worst_gap"] == pytest.approx(25.824404745, abs=1e-6)
+
+    # The previously claimed witness is not a violation at either V.
+    claimed = payload["claimed_witness"]
+    assert claimed["claimed_value"] == 315.09
+    assert "invalid" in claimed["verdict"]
+    assert claimed["gap_at_finite_V"]["4.0"] < -2000.0
+    assert claimed["gap_at_continuous_V"]["4.0"] < -2000.0
 
 
 def test_rule_reserve_piecewise_and_clipping():

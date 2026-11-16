@@ -1,0 +1,330 @@
+{
+  "model": {
+    "finite_candidates": 34,
+    "energies": [
+      4.0,
+      8.0
+    ],
+    "beta_cvar": 0.5,
+    "action_set": "q in [0,5]^6, sum(q_d)<=5, sum(q_c)<=5, post_energy(q,E) in [0,20] for E=4,8",
+    "cap_target": [
+      0.5700000000000001,
+      0.0,
+      4.43,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "finite_certificate": {
+    "t": 18.190476190540494,
+    "t_exact_fraction": "382/21",
+    "source": "reports/v45/v45_cvar_exact.json"
+  },
+  "continuous_certificate": {
+    "lower_bound": 24.706515546655538,
+    "upper_bound": 24.706515577187474,
+    "t": 24.706515561921506,
+    "tolerance": 1e-06,
+    "valid": true,
+    "bracket_width": 3.0531936090483214e-08,
+    "worst_energy": 4.0,
+    "worst_q": [
+      0.0,
+      0.569999999999999,
+      4.4300000000000015,
+      0.0,
+      0.0,
+      5.0
+    ],
+    "worst_gap_lp": 24.7065155360049,
+    "worst_gap_direct": 24.706515577187474,
+    "points": [
+      3.561403509,
+      3.95,
+      3.957236842,
+      4.0,
+      4.395833333,
+      7.561403509,
+      7.95,
+      7.957236842,
+      8.0,
+      8.395833333
+    ],
+    "V": [
+      0.0,
+      210.51158018527195,
+      212.5,
+      224.24975365049397,
+      333.0102934919139,
+      1202.7933373763435,
+      1309.5654574030355,
+      1309.5654574030355,
+      1309.5654574030355,
+      1309.5654574030355
+    ],
+    "target_objective": {
+      "4.0": 3035.285732438373,
+      "8.0": 4718.446368296989
+    }
+  },
+  "claimed_witness": {
+    "q": [
+      0.0,
+      0.57,
+      0.0,
+      0.0,
+      0.0,
+      5.0
+    ],
+    "claimed_value": 315.09,
+    "gap_at_finite_V": {
+      "4.0": -2370.7053571210636,
+      "8.0": -2484.4126983913034
+    },
+    "gap_at_continuous_V": {
+      "4.0": -2365.0035132499443,
+      "8.0": -2485.387071081325
+    },
+    "verdict": "invalid: the claimed q is far below the target at both the finite and continuous V, so it is not a violation; the 315.09 AUD claim is withdrawn"
+  },
+  "iterations": [
+    {
+      "iteration": 0,
+      "n_slots": 34,
+      "n_points": 10,
+      "t": 18.19047619054055,
+      "target_objective": {
+        "4.0": 3035.2222222554947,
+        "8.0": 4762.5238105362505
+      },
+      "separations": {
+        "4.0": {
+          "gap": 25.824404745279125,
+          "q": [
+            0.0,
+            0.5699999999999974,
+            4.430000000000002,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "direct_gap": 25.82440478645094
+        },
+        "8.0": {
+          "gap": 23.732142835766354,
+          "q": [
+            0.5700000000008085,
+            4.4299999999991915,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direct_gap": 23.73214283573816
+        }
+      },
+      "worst_energy": 4.0,
+      "worst_gap": 25.824404745279125,
+      "worst_q": [
+        0.0,
+        0.5699999999999974,
+        4.430000000000002,
+        0.0,
+        0.0,
+        5.0
+      ],
+      "seconds": 0.138
+    },
+    {
+      "iteration": 1,
+      "n_slots": 36,
+      "n_points": 10,
+      "t": 18.69572186649393,
+      "target_objective": {
+        "4.0": 12495.176877602868,
+        "8.0": 16902.42464535586
+      },
+      "separations": {
+        "4.0": {
+          "gap": 338.3607535185238,
+          "q": [
+            0.0,
+            0.5699999999999991,
+            0.0,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "direct_gap": 338.3607535185165
+        },
+        "8.0": {
+          "gap": 24.237388512238795,
+          "q": [
+            0.5700000000099764,
+            4.429999999990024,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direct_gap": 24.237388511890458
+        }
+      },
+      "worst_energy": 4.0,
+      "worst_gap": 338.3607535185238,
+      "worst_q": [
+        0.0,
+        0.5699999999999991,
+        0.0,
+        0.0,
+        0.0,
+        5.0
+      ],
+      "seconds": 0.194
+    },
+    {
+      "iteration": 2,
+      "n_slots": 38,
+      "n_points": 10,
+      "t": 21.745619795674003,
+      "target_objective": {
+        "4.0": 3035.453948598983,
+        "8.0": 4601.700710090077
+      },
+      "separations": {
+        "4.0": {
+          "gap": 21.745619782780594,
+          "q": [
+            0.0,
+            0.5700000000000061,
+            4.429999999999994,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "direct_gap": 21.745619823991092
+        },
+        "8.0": {
+          "gap": 27.28728644296666,
+          "q": [
+            0.5699999999999976,
+            4.430000000000002,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direct_gap": 27.287286442966433
+        }
+      },
+      "worst_energy": 8.0,
+      "worst_gap": 27.28728644296666,
+      "worst_q": [
+        0.5699999999999976,
+        4.430000000000002,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seconds": 0.187
+    },
+    {
+      "iteration": 3,
+      "n_slots": 40,
+      "n_points": 10,
+      "t": 24.706515546655538,
+      "target_objective": {
+        "4.0": 3035.285732438373,
+        "8.0": 4718.446368296989
+      },
+      "separations": {
+        "4.0": {
+          "gap": 24.7065155360049,
+          "q": [
+            0.0,
+            0.569999999999999,
+            4.4300000000000015,
+            0.0,
+            0.0,
+            5.0
+          ],
+          "direct_gap": 24.706515577187474
+        },
+        "8.0": {
+          "gap": 24.706515525786244,
+          "q": [
+            0.5700000000006685,
+            4.429999999999332,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "direct_gap": 24.70651552576328
+        }
+      },
+      "worst_energy": 4.0,
+      "worst_gap": 24.7065155360049,
+      "worst_q": [
+        0.0,
+        0.569999999999999,
+        4.4300000000000015,
+        0.0,
+        0.0,
+        5.0
+      ],
+      "seconds": 0.222
+    }
+  ],
+  "final_separations": {
+    "4.0": {
+      "gap": 24.7065155360049,
+      "q": [
+        0.0,
+        0.569999999999999,
+        4.4300000000000015,
+        0.0,
+        0.0,
+        5.0
+      ],
+      "direct_gap": 24.706515577187474
+    },
+    "8.0": {
+      "gap": 24.706515525786244,
+      "q": [
+        0.5700000000006685,
+        4.429999999999332,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "direct_gap": 24.70651552576328
+    }
+  },
+  "variants": [
+    {
+      "M": 10000.0,
+      "success": true,
+      "t": 24.70651554665824,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    },
+    {
+      "M": 100000.0,
+      "success": true,
+      "t": 24.706515546655538,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    },
+    {
+      "M": 1000000.0,
+      "success": true,
+      "t": 24.706515546670097,
+      "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+    }
+  ],
+  "big_m_max_spread": 1.4559020655724453e-11,
+  "conclusion": "The continuous mixed-CVaR inverse value is 24.7065155 AUD, not the finite-candidate 382/21 = 18.1904762 AUD. The finite value is a strict lower bound and does not extend: at the finite V, the continuous separator q=(0,0.57,4.43,0,0,5) at E=4 attains a 25.8244 AUD violation. The cutting-plane exchange finds a V that certifies 24.7065155 AUD over the continuous action set. The previously claimed q=(0,0.57,0,0,0,5) / 315.09 AUD is invalid and is withdrawn.",
+  "caveats": "Reduced model: three scenarios, two energies, six bands, mean-CVaR with beta=0.5 and alpha=0.2. The continuous certificate is numerical to about 3e-8 AUD, not an exact rational. The finite 382/21 certificate remains valid for its 17-candidate set. This is not a full-market or fresh-data certificate."
+}

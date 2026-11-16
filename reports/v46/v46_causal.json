@@ -1,5 +1,6 @@
 {
-  "method": "within-family causal selection audit",
+  "method": "within-family identification audit (not a causal-learnability test)",
+  "question": "does pre-cliff revenue identify slope -4.0?",
   "event_order": [
     "v27_val_2024_01_long_moderate",
     "v27_val_2024_02_cluster",
@@ -29,11 +30,16 @@
     "slope-5.00"
   ],
   "rule": "feasible: highest mean training gain among slopes with no training-event loss; mean: highest mean training gain",
-  "first_three_events_fallback": "scalar_r16 (no history)",
+  "burn_in": "the original k<3 fallback is a convention, not 'no history': events 2 and 3 have n_train=1 and n_train=2. Both k<3 and k<1 variants are reported.",
+  "feasibility_constraint_binding": false,
+  "feasible_and_mean_identical": true,
   "fixed_slope_minus4": {
     "mean_gain": 147.2175992830002,
     "min_gain": 9.993504857076914,
-    "wins": 14
+    "wins": 14,
+    "informative_min_gain": 18.556257274845848,
+    "informative_wins": 13,
+    "invariant_event": "v27_val_2025_02_short"
   },
   "results": {
     "feasible": {
@@ -152,14 +158,146 @@
         }
       ],
       "expanding_summary": {
+        "min_train": 3,
         "mean_gain": 81.10356676817261,
+        "total_gain": 1135.4499347544165,
         "min_gain": -270.3596658257011,
         "wins": 10,
         "selected_counts": {
           "slope-5.00": 10,
           "scalar_r16": 3,
           "slope-4.00": 1
+        },
+        "active_mean_gain": 103.22272134131059,
+        "active_wins": 10
+      },
+      "expanding_min_train_1": [
+        {
+          "event": "v27_val_2024_01_long_moderate",
+          "date": "2024-01",
+          "n_train": 0,
+          "selected": "scalar_r16",
+          "gain": 0.0,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_02_cluster",
+          "date": "2024-02",
+          "n_train": 1,
+          "selected": "slope-5.00",
+          "gain": 193.2414125973737,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_05_long_highopp",
+          "date": "2024-05",
+          "n_train": 2,
+          "selected": "slope-5.00",
+          "gain": 95.20361901359865,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_06_calm",
+          "date": "2024-06",
+          "n_train": 3,
+          "selected": "slope-5.00",
+          "gain": 161.2518496033149,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_08_highopp",
+          "date": "2024-08",
+          "n_train": 4,
+          "selected": "slope-5.00",
+          "gain": 94.36599212946021,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_09_single15k",
+          "date": "2024-09",
+          "n_train": 5,
+          "selected": "slope-5.00",
+          "gain": 129.4731540654684,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_11_long",
+          "date": "2024-11",
+          "n_train": 6,
+          "selected": "slope-5.00",
+          "gain": 28.091856974962866,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_12_short",
+          "date": "2024-12",
+          "n_train": 7,
+          "selected": "slope-5.00",
+          "gain": 225.15277313536353,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_02_short",
+          "date": "2025-02",
+          "n_train": 8,
+          "selected": "slope-5.00",
+          "gain": 9.993504857076914,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_03_cluster",
+          "date": "2025-03",
+          "n_train": 9,
+          "selected": "slope-5.00",
+          "gain": 26.609382762922905,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_04_short",
+          "date": "2025-04",
+          "n_train": 10,
+          "selected": "slope-5.00",
+          "gain": 419.77429288371786,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_05_long",
+          "date": "2025-05",
+          "n_train": 11,
+          "selected": "slope-5.00",
+          "gain": 133.81451610934892,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_06_long_highopp",
+          "date": "2025-06",
+          "n_train": 12,
+          "selected": "slope-5.00",
+          "gain": -270.3596658257011,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_10_single20k",
+          "date": "2025-10",
+          "n_train": 13,
+          "selected": "slope-4.00",
+          "gain": 177.2822780584811,
+          "scalar_gain": 0.0
         }
+      ],
+      "expanding_min_train_1_summary": {
+        "min_train": 1,
+        "mean_gain": 101.7067833118135,
+        "total_gain": 1423.8949663653889,
+        "min_gain": -270.3596658257011,
+        "wins": 12,
+        "selected_counts": {
+          "slope-5.00": 12,
+          "scalar_r16": 1,
+          "slope-4.00": 1
+        },
+        "active_mean_gain": 109.53038202810684,
+        "active_wins": 12
       },
       "loeo": [
         {
@@ -249,12 +387,15 @@
       ],
       "loeo_summary": {
         "mean_gain": 116.88480639111847,
+        "total_gain": 1636.3872894756587,
         "min_gain": -270.3596658257011,
         "wins": 13,
         "selected_counts": {
           "slope-4.00": 13,
           "slope-5.00": 1
-        }
+        },
+        "causal": false,
+        "note": "retrospective leave-one-event-out fit; future events enter every fold, so this is not causal evidence"
       }
     },
     "mean": {
@@ -373,14 +514,146 @@
         }
       ],
       "expanding_summary": {
+        "min_train": 3,
         "mean_gain": 81.10356676817261,
+        "total_gain": 1135.4499347544165,
         "min_gain": -270.3596658257011,
         "wins": 10,
         "selected_counts": {
           "slope-5.00": 10,
           "scalar_r16": 3,
           "slope-4.00": 1
+        },
+        "active_mean_gain": 103.22272134131059,
+        "active_wins": 10
+      },
+      "expanding_min_train_1": [
+        {
+          "event": "v27_val_2024_01_long_moderate",
+          "date": "2024-01",
+          "n_train": 0,
+          "selected": "scalar_r16",
+          "gain": 0.0,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_02_cluster",
+          "date": "2024-02",
+          "n_train": 1,
+          "selected": "slope-5.00",
+          "gain": 193.2414125973737,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_05_long_highopp",
+          "date": "2024-05",
+          "n_train": 2,
+          "selected": "slope-5.00",
+          "gain": 95.20361901359865,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_06_calm",
+          "date": "2024-06",
+          "n_train": 3,
+          "selected": "slope-5.00",
+          "gain": 161.2518496033149,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_08_highopp",
+          "date": "2024-08",
+          "n_train": 4,
+          "selected": "slope-5.00",
+          "gain": 94.36599212946021,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_09_single15k",
+          "date": "2024-09",
+          "n_train": 5,
+          "selected": "slope-5.00",
+          "gain": 129.4731540654684,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_11_long",
+          "date": "2024-11",
+          "n_train": 6,
+          "selected": "slope-5.00",
+          "gain": 28.091856974962866,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2024_12_short",
+          "date": "2024-12",
+          "n_train": 7,
+          "selected": "slope-5.00",
+          "gain": 225.15277313536353,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_02_short",
+          "date": "2025-02",
+          "n_train": 8,
+          "selected": "slope-5.00",
+          "gain": 9.993504857076914,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_03_cluster",
+          "date": "2025-03",
+          "n_train": 9,
+          "selected": "slope-5.00",
+          "gain": 26.609382762922905,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_04_short",
+          "date": "2025-04",
+          "n_train": 10,
+          "selected": "slope-5.00",
+          "gain": 419.77429288371786,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_05_long",
+          "date": "2025-05",
+          "n_train": 11,
+          "selected": "slope-5.00",
+          "gain": 133.81451610934892,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_06_long_highopp",
+          "date": "2025-06",
+          "n_train": 12,
+          "selected": "slope-5.00",
+          "gain": -270.3596658257011,
+          "scalar_gain": 0.0
+        },
+        {
+          "event": "v27_val_2025_10_single20k",
+          "date": "2025-10",
+          "n_train": 13,
+          "selected": "slope-4.00",
+          "gain": 177.2822780584811,
+          "scalar_gain": 0.0
         }
+      ],
+      "expanding_min_train_1_summary": {
+        "min_train": 1,
+        "mean_gain": 101.7067833118135,
+        "total_gain": 1423.8949663653889,
+        "min_gain": -270.3596658257011,
+        "wins": 12,
+        "selected_counts": {
+          "slope-5.00": 12,
+          "scalar_r16": 1,
+          "slope-4.00": 1
+        },
+        "active_mean_gain": 109.53038202810684,
+        "active_wins": 12
       },
       "loeo": [
         {
@@ -470,15 +743,271 @@
       ],
       "loeo_summary": {
         "mean_gain": 116.88480639111847,
+        "total_gain": 1636.3872894756587,
         "min_gain": -270.3596658257011,
         "wins": 13,
         "selected_counts": {
           "slope-4.00": 13,
           "slope-5.00": 1
-        }
+        },
+        "causal": false,
+        "note": "retrospective leave-one-event-out fit; future events enter every fold, so this is not causal evidence"
       }
     }
   },
-  "conclusion": "A causal selector can only choose slope -4.0 if it appears before the events that make it look good. The audit reports the slopes actually selected and the realised gain; it does not retroactively certify the hand rule.",
-  "caveats": "The candidate family came from an exploratory sweep on five events, so within-family causal selection does not remove family selection. The panel is reused; this is not a fresh holdout."
+  "family_sensitivity": {
+    "fine": {
+      "candidates": [
+        "slope-1.00",
+        "slope-2.00",
+        "slope-3.00",
+        "slope-3.50",
+        "slope-3.75",
+        "slope-4.00",
+        "slope-4.25",
+        "slope-4.50",
+        "slope-4.75",
+        "slope-5.00"
+      ],
+      "most_negative": -5.0,
+      "expanding": {
+        "1": {
+          "min_train": 1,
+          "mean_gain": 101.7067833118135,
+          "total_gain": 1423.8949663653889,
+          "min_gain": -270.3596658257011,
+          "wins": 12,
+          "selected_counts": {
+            "slope-5.00": 12,
+            "scalar_r16": 1,
+            "slope-4.00": 1
+          },
+          "active_mean_gain": 109.53038202810684,
+          "active_wins": 12
+        },
+        "3": {
+          "min_train": 3,
+          "mean_gain": 81.10356676817261,
+          "total_gain": 1135.4499347544165,
+          "min_gain": -270.3596658257011,
+          "wins": 10,
+          "selected_counts": {
+            "slope-5.00": 10,
+            "scalar_r16": 3,
+            "slope-4.00": 1
+          },
+          "active_mean_gain": 103.22272134131059,
+          "active_wins": 10
+        }
+      },
+      "loeo": {
+        "mean_gain": 116.88480639111847,
+        "total_gain": 1636.3872894756587,
+        "min_gain": -270.3596658257011,
+        "wins": 13,
+        "selected_counts": {
+          "slope-4.00": 13,
+          "slope-5.00": 1
+        },
+        "causal": false,
+        "note": "retrospective leave-one-event-out fit; future events enter every fold, so this is not causal evidence"
+      }
+    },
+    "cem_box": {
+      "candidates": [
+        "slope-1.00",
+        "slope-2.00",
+        "slope-3.00",
+        "slope-3.50",
+        "slope-3.75",
+        "slope-4.00",
+        "slope-4.25",
+        "slope-4.50"
+      ],
+      "most_negative": -4.5,
+      "expanding": {
+        "1": {
+          "min_train": 1,
+          "mean_gain": 108.73832049455619,
+          "total_gain": 1522.3364869237867,
+          "min_gain": -56.14366264137789,
+          "wins": 12,
+          "selected_counts": {
+            "slope-4.50": 12,
+            "scalar_r16": 1,
+            "slope-4.00": 1
+          },
+          "active_mean_gain": 117.10280668644512,
+          "active_wins": 12
+        },
+        "3": {
+          "min_train": 3,
+          "mean_gain": 88.72700040774271,
+          "total_gain": 1242.178005708398,
+          "min_gain": -56.14366264137789,
+          "wins": 10,
+          "selected_counts": {
+            "slope-4.50": 10,
+            "scalar_r16": 3,
+            "slope-4.00": 1
+          },
+          "active_mean_gain": 112.925273246218,
+          "active_wins": 10
+        }
+      },
+      "loeo": {
+        "mean_gain": 132.185949475713,
+        "total_gain": 1850.603292659982,
+        "min_gain": -56.14366264137789,
+        "wins": 13,
+        "selected_counts": {
+          "slope-4.00": 13,
+          "slope-4.50": 1
+        },
+        "causal": false,
+        "note": "retrospective leave-one-event-out fit; future events enter every fold, so this is not causal evidence"
+      }
+    },
+    "coarse": {
+      "candidates": [
+        "slope-1.00",
+        "slope-2.00",
+        "slope-3.00",
+        "slope-4.00"
+      ],
+      "most_negative": -4.0,
+      "expanding": {
+        "1": {
+          "min_train": 1,
+          "mean_gain": 115.45482516505334,
+          "total_gain": 1616.3675523107468,
+          "min_gain": 0.0,
+          "wins": 13,
+          "selected_counts": {
+            "slope-4.00": 13,
+            "scalar_r16": 1
+          },
+          "active_mean_gain": 124.33596556236513,
+          "active_wins": 13
+        },
+        "3": {
+          "min_train": 3,
+          "mean_gain": 96.22155831938251,
+          "total_gain": 1347.101816471355,
+          "min_gain": 0.0,
+          "wins": 11,
+          "selected_counts": {
+            "slope-4.00": 11,
+            "scalar_r16": 3
+          },
+          "active_mean_gain": 122.46380149739592,
+          "active_wins": 11
+        }
+      },
+      "loeo": {
+        "mean_gain": 147.2175992830002,
+        "total_gain": 2061.0463899620026,
+        "min_gain": 9.993504857076914,
+        "wins": 14,
+        "selected_counts": {
+          "slope-4.00": 14
+        },
+        "causal": false,
+        "note": "retrospective leave-one-event-out fit; future events enter every fold, so this is not causal evidence"
+      }
+    }
+  },
+  "decomposition": {
+    "fixed_total": 2061.0463899620026,
+    "causal_total": 1135.4499347544165,
+    "total_gap": 925.5964552075861,
+    "burn_in_events": [
+      "v27_val_2024_01_long_moderate",
+      "v27_val_2024_02_cluster",
+      "v27_val_2024_05_long_highopp"
+    ],
+    "burn_in_fixed_gain": 713.9445734906476,
+    "burn_in_share_of_gap": 0.7713346021085714,
+    "active_events": [
+      "v27_val_2024_06_calm",
+      "v27_val_2024_08_highopp",
+      "v27_val_2024_09_single15k",
+      "v27_val_2024_11_long",
+      "v27_val_2024_12_short",
+      "v27_val_2025_02_short",
+      "v27_val_2025_03_cluster",
+      "v27_val_2025_04_short",
+      "v27_val_2025_05_long",
+      "v27_val_2025_06_long_highopp",
+      "v27_val_2025_10_single20k"
+    ],
+    "fixed_active_mean": 122.46380149739592,
+    "causal_active_mean": 103.22272134131059,
+    "pre_cliff_events": [
+      "v27_val_2024_06_calm",
+      "v27_val_2024_08_highopp",
+      "v27_val_2024_09_single15k",
+      "v27_val_2024_11_long",
+      "v27_val_2024_12_short",
+      "v27_val_2025_02_short",
+      "v27_val_2025_03_cluster",
+      "v27_val_2025_04_short",
+      "v27_val_2025_05_long"
+    ],
+    "fixed_pre_cliff_mean": 112.83556708358122,
+    "causal_pre_cliff_mean": 136.5030358357374,
+    "note": "The three-event burn-in gives the fixed rule 713.9446 AUD that the causal arm cannot earn; a like-for-like comparison restricts to active events and shows -5.0 is better before the cliff and worse on it."
+  },
+  "cliff": {
+    "event": "v27_val_2025_06_long_highopp",
+    "revenue": {
+      "scalar_r16": 196701.95882346027,
+      "slope-4.00": 196856.2582581209,
+      "slope-5.00": 196431.59915763457
+    },
+    "gain_vs_scalar": {
+      "slope-4.00": 154.29943466064287,
+      "slope-5.00": -270.3596658257011
+    },
+    "slope_minus4_vs_minus5": 424.65910048634396,
+    "slope_minus5_pct_of_scalar": -0.13744635154769785,
+    "note": "slope -5.0 underperforms the scalar baseline by 270.36 AUD, which is 0.137% of that event's revenue; it underperforms slope -4.0 by 424.66 AUD. It does not lose 270.36 AUD absolutely."
+  },
+  "day_risk": {
+    "-4.0": {
+      "negative_days": 18,
+      "share_days_negative": 0.1836734693877551,
+      "mean_day_gain": 21.03108561185772,
+      "min_day_gain": -23.344382115697957,
+      "cvar95_day_gain": -11.322784335567372
+    },
+    "-5.0": {
+      "negative_days": 19,
+      "share_days_negative": 0.1938775510204081,
+      "mean_day_gain": 19.53853367213631,
+      "min_day_gain": -426.7493612748804,
+      "cvar95_day_gain": -99.35766281612167
+    }
+  },
+  "paired_minus5_minus4": {
+    "daily_mean": -1.492551939721407,
+    "daily_ci95": [
+      -11.487842819497198,
+      4.268712064721452
+    ],
+    "event_mean_of_daily_means": -1.4925519397214069,
+    "event_cluster_ci95": [
+      -11.239119526663329,
+      4.314941722711341
+    ],
+    "event_total_mean": -10.44786357804985,
+    "event_total_ci95": [
+      -78.67383668664333,
+      30.204592058979387
+    ],
+    "event_wins": 11,
+    "note": "Paired slope -5.0 minus slope -4.0, day level. The event-cluster interval resamples the 14 event means; it is wide and includes zero, reflecting the single-event cliff."
+  },
+  "conclusion": "Pre-cliff revenue does not identify -4.0: a mean-based causal selector picks the steepest available slope, and with the three-event burn-in it picks -5.0 on events 4-13 and -4.0 only on event 14, after the cliff. The cliff event is a -270.36 AUD underperformance versus the scalar baseline (0.137% of that event's revenue), not an absolute loss. Leave-one-event-out is retrospective and anti-causal: 13/14 folds contain the cliff in training, and the one fold that excludes it picks -5.0 and loses on it. The hand rule rests on the structural zero-crossing bound R(20)=0 and on tail-risk judgment, not on pre-cliff revenue. After the cliff, event 14 selects -4.0 (+177.28 AUD).",
+  "caveats": "The candidate family came from an exploratory sweep on five events, so within-family selection does not remove family selection; the fine grid includes -4.75 and -5.0 outside the declared CEM box [-4.5,-0.25]. The feasibility guard never binds. The panel is reused; this is not a fresh holdout. The strong claim 'not causally learnable' is not supported; the supported claim is 'not identified by pre-cliff revenue'."
 }
