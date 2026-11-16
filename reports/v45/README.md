@@ -84,10 +84,14 @@ saddle-point” concern is resolved, not assumed away.
 ### Scope limit
 
 This is a **finite 17-candidate certificate**, not a continuous-model
-certificate. Fractional band splits can attain larger violations at the
-returned \(V\): the witness
-\(q=(0,0.57,0,0,0,5)\) has a 315.09 AUD violation. A continuous separation
-oracle remains open and is not claimed.
+certificate. Fractional band splits attain larger violations at the returned
+\(V\): the exact continuous separator finds
+\(q=(0,0.57,4.43,0,0,5)\) at \(E=4\) with a **25.8244 AUD** violation, so the
+finite 18.190476 does not extend. The continuous cutting-plane certificate is
+**24.7065155 AUD**, bracketed to about \(3\times10^{-8}\) AUD, in V46
+(`reports/v46/v46_cvar_continuous.json`). The earlier claim that
+\(q=(0,0.57,0,0,0,5)\) has a 315.09 AUD violation is **withdrawn**: that bid is
+below the target at both the finite and continuous \(V\).
 
 ## 3. Threshold audit: 627/16 is not an economic improvement
 
@@ -137,7 +141,8 @@ and is rejected. Pre-event features do not identify the 2024-05 loss week.
 ## 4. What this establishes
 
 - The V38 CVaR impossibility claim is replaced by an **exact finite-candidate
-  certificate** of 18.190476 AUD.
+  certificate** of 18.190476 AUD. The continuous extension is larger:
+  **24.7065155 AUD** (V46).
 - The certificate is independently verified by a fixed-selection LP and a
   mean-objective cross-check.
 - The 627/16 threshold ladder and the 20 MWh variant are **negative** results:
@@ -148,7 +153,8 @@ and is rejected. Pre-event features do not identify the 2024-05 loss week.
 
 - The panel is reused (five V27 validation events, 35 day blocks); no FWER
   claim and no fresh holdout.
-- The certificate is finite-candidate, not continuous-model.
+- The finite certificate is 18.190476 AUD; the continuous value is
+  24.7065155 AUD (V46), not the finite number.
 - The day-level bootstrap treats correlated day blocks as independent; the
   event-cluster interval is the more conservative check.
 - The December 2026 window remains frozen and prospective.

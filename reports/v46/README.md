@@ -11,6 +11,14 @@ separates two claims: the **search/control design** is verified; the **economic
 rule** is verified against the scalar baseline, but no *new* economic
 improvement beyond the SOC-release rule is certified.
 
+The CVaR question is also closed in this report. The V45 finite-candidate
+certificate **382/21 = 18.1904761905 AUD** is a strict lower bound, not the
+continuous value. A cutting-plane exchange over the continuous action set
+certifies the continuous mixed-CVaR inverse value at **24.7065155 AUD**,
+bracketed to about \(3\times10^{-8}\) AUD. The earlier fractional witness
+\(q=(0,0.57,0,0,0,5)\) at 315.09 AUD is **invalid and withdrawn**; the actual
+worst continuous bid is \(q=(0,0.57,4.43,0,0,5)\) at \(E=4\).
+
 The panel is reused. The nine-event complement is out-of-sample with respect to
 parameter selection only; it is not a fresh data holdout. No FWER claim is
 made. December 2026 is frozen and excluded.
@@ -22,7 +30,9 @@ made. December 2026 is frozen and excluded.
 The V39/V42 work established an exact normal-cone LP and a minimal-completion
 certificate for the price-contingent battery shield. V45 certified the CVaR
 value **382/21 = 18.1904761905 AUD** for the finite 17-candidate reduced model.
-The open economic question for V46 was narrower:
+That finite value is a strict lower bound for the continuous model; Section 9
+certifies the continuous inverse value at **24.7065155 AUD**. The open economic
+question for V46 was narrower:
 
 > Can a learned state-feedback reserve policy be shown to improve battery
 > revenue, and can the improvement survive an adversarial audit?
@@ -372,35 +382,75 @@ there is no free improvement that wins on both panels.
 | -4.75 | 46.667 | -163.252 | 4/5 | 191.185 | +9.994 | 139.572 | -163.252 | 13/14 |
 | -5.00 | 28.732 | **-270.360** | 4/5 | 196.791 | +9.994 | 136.770 | -270.360 | 13/14 |
 
-Slope \(-4.0\) is the most negative member that still empties the reserve
-exactly at \(E=20\). More negative slopes saturate at zero before full charge
-and create the one-event cliff on `v27_val_2025_06_long_highopp`. Slope
-\(-4.25\) is still safe on this panel (all 14 wins) but has a lower pooled mean;
-\(-4.5\) and below lose on the panel. The selected slope is therefore at the
-**pooled optimum**, not merely at a geometric boundary.
+Slope \(-4.0\) is the largest-magnitude slope whose **zero crossing** is
+exactly at \(E=20\). For \(s<-4\), the crossing is
+\(E_0=16+16/|s|<20\), so the reserve saturates at zero before full charge.
+This is algebra, not an empirical cliff: \(-4.25\) is still safe on both panels
+(and earns more on the complement), and the observed panel-five cliff begins at
+\(-4.5\). Slope \(-4.0\) is the pooled optimum (147.218), \(-4.25\) is safe but
+lower (144.787), and \(-4.5\) and below lose on the panel.
 
-### 7.2 Causal selection fails
+### 7.2 Identification, not a causal-learnability test
 
-A causal expanding-window selector (train on prior events only, choose the
-highest mean training gain among no-loss slopes) picks:
+A causal expanding-window selector (train on prior events only; highest mean
+training gain among no-loss slopes) with the original three-event burn-in
+picks \(-5.0\) on events 4–13 and \(-4.0\) on event 14. Realized:
+**+81.104 AUD/event, 10/14 wins, min -270.360**. The burn-in is a convention,
+not “no history”: events 2 and 3 have one and two training events. Applying the
+same rule from the first event onward picks \(-5.0\) twelve times and realizes
+**+101.707 AUD/event, 12/14**, with the same cliff minimum.
 
-- slope \(-5.0\) at 10 events,
-- scalar at the first 3 events (no history),
-- slope \(-4.0\) at 1 event.
+The cliff loss is **relative**. Slope \(-5.0\) earns 196,431.60 AUD on
+`v27_val_2025_06_long_highopp`; it underperforms the scalar baseline by
+**270.36 AUD** (0.137% of that event's revenue) and slope \(-4.0\) by
+**424.66 AUD**. It does not lose 270.36 AUD absolutely.
 
-Realized: **+81.104 AUD/event, 10/14 wins, min -270.360**. It walks into the
-cliff.
+Leave-one-event-out is **not causal**: future events enter every fold. Thirteen
+of fourteen folds select \(-4.0\) because thirteen training sets contain the
+cliff; the one fold that excludes it selects \(-5.0\) and loses on it. It is an
+in-sample fit, not causal confirmation.
 
-Leave-one-out selection picks \(-4.0\) in 13/14 folds and \(-5.0\) in exactly
-the fold that holds out the cliff event — and that is the fold where it loses
--270.360. Realized: **+116.885 AUD/event, 13/14 wins**.
+**Family sensitivity.** The selector is a boundary-picker: before the cliff it
+always chooses the steepest available slope. The answer is therefore a
+statement about the family boundary, not an interior estimate:
 
-The fixed rule earns **+147.218, 14/14**. Thus the hand rule is **not causally
-learnable from this panel alone** without either retrospective knowledge of the
-cliff or the structural constraint \(a\ge-4\). The learning claim must be
-stated as: a global search over the bounded family recovers the rule, and the
-structural non-saturation bound is what makes the recovery stable. The search
-does not learn the cliff from history.
+| Family | Most negative | \(k\ge1\) expanding | \(k\ge3\) expanding | Retrospective LOEO |
+|---|---:|---|---|---|
+| Fine grid | \(-5.0\) | \(-5.0\)×12; **+101.707** (12/14) | \(-5.0\)×10; **+81.104** (10/14) | \(-4.0\)×13; +116.885 |
+| CEM box \([-4.5,-0.25]\) | \(-4.5\) | \(-4.5\)×12; +108.738 (12/14) | \(-4.5\)×10; +88.727 (10/14) | \(-4.0\)×13; +132.186 |
+| Coarse \((-1,-2,-3,-4)\) | \(-4.0\) | \(-4.0\)×13; +115.455 (13/14) | \(-4.0\)×11; +96.222 (11/14) | \(-4.0\)×14; +147.218 |
+
+The fine grid includes \(-4.75\) and \(-5.0\), which lie outside the declared
+CEM box. The coarse-family result is a boundary artifact, not evidence that
+history identifies \(-4.0\). The `feasible` and `mean` modes are byte-identical:
+the no-training-loss guard never binds.
+
+**Like-for-like decomposition.** The three-event burn-in gives the fixed
+\(-4.0\) rule **713.945 AUD** that the causal arm cannot earn; that is 77.1% of
+the 925.596 total gap. On active events 4–14 the causal arm averages 103.223 vs
+122.464 for fixed \(-4.0\). On the nine pre-cliff active events \(-5.0\) is
+**better** (136.503 vs 112.836); on the ten events including the cliff it is
+worse (95.817 vs 116.982). The single cliff event reverses the active
+comparison.
+
+**Day-level tail.** The event mean hides the day risk:
+
+| Policy | Negative days | Day CVaR95 | Worst day |
+|---|---:|---:|---:|
+| Slope \(-4.0\) | 18/98 | **-11.323** | -23.344 |
+| Slope \(-5.0\) | 19/98 | **-99.358** | -426.749 |
+
+The paired \(-5.0\) minus \(-4.0\) daily mean is -1.493 AUD/day, event-cluster
+CI **[-11.239, 4.315]**; the event-total mean is -10.448, CI
+**[-78.674, 30.205]**, with 11/14 event wins. The interval includes zero: one
+event cannot establish a general tail ranking.
+
+**Conclusion.** Pre-cliff revenue does **not identify** \(-4.0\); a mean-based
+causal selector picks the steepest available slope. The hand rule rests on the
+structural zero-crossing bound \(R(20)=0\) and on tail-risk judgment, not on
+pre-cliff revenue. After the cliff, event 14 selects \(-4.0\) (+177.28 AUD), so
+the supported claim is “not identified by pre-cliff revenue,” not the blanket
+“not causally learnable.”
 
 ---
 
@@ -437,18 +487,86 @@ therefore a real qualification, not a formality.
 
 ---
 
-## 9. CVaR status and the mean–tail tradeoff
+## 9. CVaR status: the continuous certificate is 24.7065155 AUD
 
-- The V45 finite-candidate certificate stands: **382/21 =
-  18.1904761905 AUD** for the 17-candidate reduced model. The old 14.82 figure
-  is withdrawn.
-- The continuous separation problem is **still open**. The claimed fractional
-  witness \(q=(0,0.57,0,0,0,5)\) at 315.09 AUD is unverified. No continuous
-  certificate is claimed in V46.
-- The V46 economic result is a **mean** result. The learned policy does not
-  dominate the alternatives on CVaR: the complement result is a mean–tail
-  tradeoff, and the curvature/gate families that improve complement mean
-  usually worsen the panel or the tail.
+### 9.1 The finite certificate does not extend
+
+The V45 finite-candidate certificate stands: **382/21 = 18.1904761905 AUD**
+for the 17-candidate reduced model. The old 14.82 figure is withdrawn. But the
+finite value is a **strict lower bound** for the continuous action set, not the
+continuous value.
+
+At the V45 certificate \(V\), the exact continuous separation problem finds the
+fractional bid
+
+\[
+q=(0,\,0.57,\,4.43,\,0,\,0,\,5)
+\]
+
+at \(E=4\) with a **25.8244 AUD** violation. The V45 "scope limit" claimed a
+different fractional witness, \(q=(0,0.57,0,0,0,5)\), with a 315.09 AUD
+violation. That claim is **false and withdrawn**: at the V45 \(V\) the claimed
+bid is 2,370.71 AUD *below* the target, and at the continuous \(V\) it is
+2,365.00 AUD below. It is not a violation at either \(V\). The 315.09 number
+does not reproduce.
+
+### 9.2 Continuous cutting-plane certificate
+
+The continuous action set is
+
+\[
+Q=\{q\in[0,5]^6:\ \textstyle\sum q_d\le5,\ \sum q_c\le5,\
+\operatorname{post}_E(q)\in[0,20]\ \text{for }E\in\{4,8\}\}.
+\]
+
+The certificate is a cutting-plane exchange between two exact problems:
+
+1. **Inner MILP (lower bound).** Solve the V45 inverse MILP with the finite
+   candidates plus the fractional separators found so far. This yields a
+   concave, nondecreasing \(V\) and a violation \(t\), a lower bound because
+   the finite set is a subset of \(Q\).
+2. **Continuous separation LP (upper bound at \(V\)).** With
+   \(V(x)=\min_k(b_k+m_kx)\), solve
+   \[
+   \max t \quad\text{s.t.}\quad
+   y_s=\text{cash}_s(q)+z_s,\quad
+   z_s\le b_k+m_k\operatorname{post}_s(q)\ \forall k,\quad
+   t\le \overline y+\beta y_{s_0}\ \forall s_0,\quad q\in Q.
+   \]
+   Maximization forces \(z_s=V(\operatorname{post}_s(q))\), so \(t\) is the
+   exact continuous gap \(U(q)-U(q^\star)\). If the maximum is at most \(t\),
+   \(V\) certifies the continuous value; otherwise the worst \(q\) is added
+   and the exchange repeats.
+
+The exchange converges in four iterations:
+
+| Iteration | Inner MILP \(t\) (AUD) | Worst continuous gap (AUD) | Worst bid |
+|---:|---:|---:|---|
+| 0 | 18.190476191 | 25.824404745 | \((0,0.57,4.43,0,0,5)\), \(E=4\) |
+| 1 | 18.695721866 | 338.360753519 | \((0,0.57,0,0,0,5)\), \(E=4\) |
+| 2 | 21.745619796 | 27.287286443 | \((0.57,4.43,0,0,0,0)\), \(E=8\) |
+| 3 | **24.706515547** | **24.706515536** | \((0,0.57,4.43,0,0,5)\), \(E=4\) |
+
+The final bracket is
+\[
+t_{\text{cont}}\in[24.7065155467,\ 24.7065155772],
+\]
+a width of \(3.05\times10^{-8}\) AUD. The result is stable across
+\(M=10^4,10^5,10^6\) in the inner MILP (agreement to \(1.5\times10^{-11}\)).
+The worst continuous bid is the fractional mid+top discharge with full
+top-band charge, not the claimed mid-only bid.
+
+The result is a **reduced-model** certificate: three scenarios, two energies,
+six bands, mean-CVaR with \(\beta=0.5\) and \(\alpha=0.2\). It is not a
+full-market or fresh-data certificate. The finite 18.190476 remains valid for
+its 17-candidate set; the continuous value is 24.7065155.
+
+### 9.3 The mean–tail tradeoff is separate
+
+The V46 economic result is a **mean** result. The learned policy does not
+dominate the alternatives on CVaR: the complement result is a mean–tail
+tradeoff, and the curvature/gate families that improve complement mean
+usually worsen the panel or the tail.
 
 The correct framing is a frontier, not a single dominance claim:
 
@@ -487,6 +605,9 @@ it is the honest interpretation of the failed enhancement search.
 6. The slope boundary is structural: \(-4.0\) is the last non-saturating
    member, and causal selection without that bound picks \(-5.0\) and loses
    -270.36 AUD on the cliff event.
+7. The continuous CVaR inverse value is **24.7065155 AUD**, bracketed to
+   \(3.05\times10^{-8}\) AUD. The V45 finite 382/21 = 18.1904761905 is a
+   strict lower bound; the 315.09 fractional witness is invalid and withdrawn.
 
 ### What is not claimed
 
@@ -495,7 +616,9 @@ it is the honest interpretation of the failed enhancement search.
 - No FWER correction across the exploratory sweep.
 - No spike-safety theorem; the 0.232 MWh worst first-spike deficit is an
   empirical bound.
-- No continuous CVaR certificate.
+- No full-market CVaR certificate. The 24.7065155 AUD result is for the reduced
+  three-scenario, two-energy, six-band model; it is not the finite 18.190476
+  value, and the 315.09 witness is withdrawn.
 - No claim that the learned policy is economically better than the hand rule:
   the repaired search recovers the same rule. The learning contribution is the
   verified search protocol, not a new policy.
@@ -541,6 +664,9 @@ python scripts/v46_curvature.py --workers 6
 python scripts/v46_boundary.py
 python scripts/v46_causal_selection.py
 
+# continuous CVaR cutting-plane certificate (writes v46_cvar_continuous.json)
+python scripts/v46_cvar_continuous.py
+
 # gate-passers out-of-sample
 python scripts/v46_reserve_sweep.py --phase extended --event-set complement9 \
   --only extgate_1500_-4.0,extgate_5000_-4.0,extgate_1500_-3.0,extgate_5000_-3.0,extgate_1500_-2.0,extgate_5000_-2.0,ext_ref16_slope-3.0 \
@@ -558,7 +684,9 @@ Artifacts:
 - `v46_curvature.json`, `v46_curvature_summary.csv`.
 - `v46_boundary.json`, `v46_boundary_summary.csv`.
 - `v46_causal.json`, `v46_causal_expanding_feasible.csv`,
-  `v46_causal_loeo_feasible.csv`.
+  `v46_causal_expanding_feasible_k1.csv`, `v46_causal_loeo_feasible.csv`.
+- `v46_cvar_continuous.json` — continuous cutting-plane certificate and the
+  withdrawn-witness audit.
 - `v46_reserve_summary_gatepass_oos.csv`, `v46_reserve_events_gatepass_oos.csv`.
 
 ---
@@ -590,10 +718,14 @@ Artifacts:
 8. Rockafellar, R. T., & Uryasev, S. (2000). *Optimization of Conditional
    Value-at-Risk.* Journal of Risk 2(3), 21–42.
    DOI: 10.21314/JOR.2000.038
+9. Mutapcic, A., & Boyd, S. (2009). *Cutting-set methods for robust convex
+   optimization with pessimizing oracles.* Optimization Methods and Software
+   24(3), 381–406. DOI: 10.1080/10556780802699218
 
 ---
 
-*V46 is a negative-enhancement report with a positive verification: the
-search failure is fixed, the economic rule is audited, and the tempting
-improvements are rejected out-of-sample. The remaining open item is the
-continuous CVaR certificate, which V46 does not claim.*
+*V46 is a negative-enhancement report with two positive verifications: the
+search failure is fixed and the economic rule is audited; the tempting
+improvements are rejected out-of-sample; and the continuous CVaR extension is
+certified at 24.7065155 AUD, replacing the finite-only 18.190476 bound and
+withdrawing the invalid 315.09 witness.*
