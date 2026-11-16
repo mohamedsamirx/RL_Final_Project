@@ -169,40 +169,60 @@ def advantage() -> None:
 def representability() -> None:
     reduced = json.loads((ROOT / "reports/v49/v49_representability.json").read_text())
     joint = json.loads((ROOT / "reports/v49/v49_representability_joint.json").read_text())
+    event_keys = [
+        "v27_val_2024_02_cluster",
+        "v27_val_2024_11_long",
+        "v27_val_2025_04_short",
+    ]
     events = ["cluster t=516", "2024-11 t=2216", "2025-04 t=1073"]
-    red_slacks = [next(r["slack"] for r in reduced["results"] if r["event"] == e) for e in
-                  ["v27_val_2024_02_cluster", "v27_val_2024_11_long", "v27_val_2025_04_short"]]
-    caps = [150.0, 500.0, None]
-    joint_vals = {cap: [next(r["slack"] for r in joint["rows"] if r["event"] == e and r["slope_cap"] == cap)
-                        for e in ["v27_val_2024_02_cluster", "v27_val_2024_11_long", "v27_val_2025_04_short"]]
-                  for cap in caps}
-    fig, axes = plt.subplots(1, 2, figsize=(8.6, 4.4), gridspec_kw={"width_ratios": [1, 1.25]})
-    axes[0].bar(events, red_slacks, color=[NAVY, TEAL, AMBER])
+    red_slacks = [
+        next(r["slack"] for r in reduced["results"] if r["event"] == e)
+        for e in event_keys
+    ]
+    caps = [150.0, 500.0, 1000.0, 5000.0, 10000.0, None]
+    cap_labels = ["150", "500", "1k", "5k", "10k", "∞"]
+    colors = [NAVY, TEAL, AMBER]
+    fig, axes = plt.subplots(1, 2, figsize=(7.8, 4.4), gridspec_kw={"width_ratios": [1, 1.55]})
+    axes[0].bar(events, red_slacks, color=colors)
     axes[0].set_title("Reduced 3-state risk-neutral", loc="left", color=NAVY)
     axes[0].set_ylabel("Inverse slack (AUD)")
     axes[0].tick_params(axis="x", rotation=20)
     for i, v in enumerate(red_slacks):
         axes[0].text(i, v + 0.3, f"{v:.2f}", ha="center", fontsize=8)
-    x = np.arange(len(events))
-    w = 0.26
-    colors = [GRAY, TEAL, NAVY]
-    labels = ["cap 150", "cap 500", "unbounded"]
-    for j, cap in enumerate(caps):
-        vals = joint_vals[cap]
-        axes[1].bar(x + (j - 1) * w, vals, w, color=colors[j], label=labels[j])
-        for i, v in enumerate(vals):
-            axes[1].text(i + (j - 1) * w, v + 0.12, f"{v:.2f}", ha="center", fontsize=7)
-    axes[1].set_xticks(x, events, rotation=20)
+    x = np.arange(len(caps))
+    for color, event, label in zip(colors, event_keys, events):
+        rows = [
+            next(r for r in joint["rows"] if r["event"] == event and r["slope_cap"] == cap)
+            for cap in caps
+        ]
+        vals = [r["slack"] for r in rows]
+        axes[1].plot(x, vals, color=color, lw=1.6, label=label, zorder=2)
+        for j, row in enumerate(rows):
+            filled = bool(row["cvar_converged"])
+            axes[1].scatter(
+                x[j], vals[j], s=58, zorder=3,
+                facecolor=color if filled else "white",
+                edgecolor=color, linewidth=1.4,
+            )
+    axes[1].set_xticks(x, cap_labels)
+    axes[1].set_xlabel("Maximum supergradient cap (AUD/MWh)")
     axes[1].set_title("Joint 3-state full CVaR/charging", loc="left", color=NAVY)
     axes[1].set_ylabel("Inverse slack (AUD)")
     axes[1].legend(frameon=False, fontsize=8, loc="upper right")
+    axes[1].text(
+        0.02, 0.02,
+        "filled = converged certificate  ·  open = unconverged",
+        transform=axes[1].transAxes, fontsize=7.5, color=GRAY,
+    )
     for ax in axes:
         ax.grid(axis="y", color="#E5E7EB", linewidth=0.7)
         ax.set_axisbelow(True)
         for spine in ("top", "right"):
             ax.spines[spine].set_visible(False)
-    fig.suptitle("All joint certificates are nonrepresentable; single-state zero slack is not forward-verified",
-                 x=0.01, ha="left", fontsize=11, color=NAVY)
+    fig.suptitle(
+        "Joint test: 13/18 certified, 5/18 unconverged; no representable case",
+        x=0.01, ha="left", fontsize=11, color=NAVY,
+    )
     save(fig, "fig5_representability.png")
 
 

@@ -1,7 +1,7 @@
 # Interactive research presentation
 
 The site presents the preserved locked December/March evaluation, the V21
-reserve selector, the V21 dynamics/Bellman lab, and the final V49.3.1 course
+reserve selector, the V21 dynamics/Bellman lab, and the final V49.3.2 course
 report and slide deck. It is a static website: no controller fitting, policy
 recomputation, accounts, database or market submission occurs in its interface.
 Browser controls select actual saved runs.
@@ -58,7 +58,7 @@ CSVs and independent scientific audits remain authoritative.
 
 The main navigation and the Evidence downloads row link the final deliverables:
 
-- `downloads/final_report.pdf` — 17-page final course report (V49.3.1). The
+- `downloads/final_report.pdf` — 19-page final course report (V49.3.2). The
   Markdown source is `reports/final/final_report.md`.
 - `downloads/presentation.pdf` — 15-slide rendered deck. The editable
   `reports/final/presentation.pptx` carries speaker notes on every slide.

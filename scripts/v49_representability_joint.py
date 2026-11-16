@@ -9,14 +9,18 @@ controlled comparison. This script fixes the design:
 * the complete V46 bid at each E, including charging;
 * one common nondecreasing concave V across all three states;
 * the same 52-scenario mean-CVaR objective and energy feasibility;
-* a fixed-point CVaR subgradient;
+* a damped fixed-point search for a CVaR subgradient;
 * slope-bound sensitivity: max supergradient in {150, 500, 1000, 5000,
   10000, unrestricted};
 * forward-LP verification of every positive certificate.
 
+A run counts as a fixed-weight certificate only if the weights actually used
+in the inverse LP are members of the CVaR subdifferential at the resulting
+payoff. Runs that do not reach such a point are reported as unconverged.
+
 Outcomes:
 * joint representability fails: individual bids can be rationalized one at a
-  time, but the inventory-dependent policy cannot be represented by one V;
+  time, but the inventory-dependent policy has no common V;
 * joint representability succeeds: the richer model resolves the gap for this
   target family;
 * success only with very large slopes: theoretically representable but not by
@@ -42,6 +46,15 @@ from solar_bidding.scenario_lp import (
 from v19_evaluation import get_market_cap_for_timestamp
 from v25_common import _controller_bid, battery, hand_cuts, load_event
 from v46_reserve_sweep import BASE, RULE, rule_reserve
+from v49_inverse_common import (
+    ALPHA,
+    cvar_projection,
+    cvar_subgradient_valid,
+    cvar_weights,
+    objective_from_payoffs,
+    supporting_lines,
+    value_at,
+)
 
 OUT = Path(__file__).resolve().parents[1] / "reports/v49"
 GRID_D = np.array([85.0, 150.0, 350.0, 1500.0, 5000.0, 15000.0])
@@ -54,7 +67,6 @@ EVENTS = [
 ]
 SLOPE_CAPS = [150.0, 500.0, 1000.0, 5000.0, 10000.0, None]
 BETA = 0.05
-ALPHA = 0.20
 
 
 def rule_controller() -> dict:
@@ -75,20 +87,6 @@ def extract_q(bid) -> tuple[np.ndarray, np.ndarray]:
             raise ValueError(f"unexpected charge price {band.price_aud_mwh}")
         qc[idx] += float(band.mw)
     return qd, qc
-
-
-def cvar_weights(payoffs: np.ndarray, alpha: float = ALPHA) -> np.ndarray:
-    n = len(payoffs)
-    order = np.argsort(payoffs)
-    mass = alpha * n
-    k = int(np.floor(mass))
-    frac = mass - k
-    w = np.zeros(n)
-    if k:
-        w[order[:k]] = 1.0 / mass
-    if frac > 1e-12 and k < n:
-        w[order[k]] = frac / mass
-    return w
 
 
 def active_constraints(qd, qc, avail_d, avail_c, post, post_grad, tol=1e-6):
@@ -165,7 +163,8 @@ def initial_v(label: str) -> tuple[np.ndarray, np.ndarray]:
 
 
 def solve_event(
-    event: str, t: int, slope_cap: float | None, init_label: str = "hand"
+    event: str, t: int, slope_cap: float | None, init_label: str = "hand",
+    cvar_mode: str = "damped", damping: float = 0.2,
 ) -> dict:
     frame, start, steps, terminal, spec = load_event(event)
     bat = battery()
@@ -263,36 +262,47 @@ def solve_event(
 
     weights = [state["w"] for state in states]
     res = None
-    consistent = False
+    cvar_valid = False
+    selection_fixed = False
     iterations = 0
-    for iterations in range(1, 13):
-        res = solve_lp(weights)
+    weights_used = [np.asarray(w, dtype=float) for w in weights]
+    for iterations in range(1, 101):
+        weights_used = [np.asarray(w, dtype=float) for w in weights]
+        res = solve_lp(weights_used)
         if not res.success:
             break
         V = res.x[:P]
         new_weights = []
-        consistency = []
-        for state in states:
+        membership = []
+        selection_equal = []
+        for i, state in enumerate(states):
             V_inv = np.interp(state["post"], points, V)
             payoff = cash_grad @ state["q"] + V_inv
             w_new = cvar_weights(payoff)
-            support = w_new > 1e-9
-            consistency.append(
+            membership.append(
+                cvar_subgradient_valid(weights_used[i], payoff)
+            )
+            selection_equal.append(
                 bool(
-                    np.all(w_new >= -1e-12)
-                    and abs(w_new.sum() - 1.0) <= 1e-9
-                    and np.all(w_new <= 1.0 / (ALPHA * S) + 1e-9)
-                    and payoff[support].max()
-                    <= payoff[~support].min() + 1e-5
+                    np.allclose(
+                        weights_used[i], w_new, atol=1e-9, rtol=0.0
+                    )
                 )
             )
-            new_weights.append(w_new)
-        consistent = all(consistency)
-        if all(
-            np.allclose(weights[i], new_weights[i], atol=1e-9, rtol=0.0)
-            for i in range(len(states))
-        ):
-            weights = new_weights
+            if cvar_mode == "projection":
+                w_next = cvar_projection(weights_used[i], payoff)
+                if w_next is None:
+                    w_next = w_new
+            elif cvar_mode == "raw":
+                w_next = w_new
+            elif cvar_mode == "damped":
+                w_next = damping * weights_used[i] + (1.0 - damping) * w_new
+            else:
+                raise ValueError(cvar_mode)
+            new_weights.append(w_next)
+        cvar_valid = all(membership)
+        selection_fixed = all(selection_equal)
+        if cvar_valid:
             break
         weights = new_weights
 
@@ -300,10 +310,12 @@ def solve_event(
     feasible = bool(res.success and slack is not None and slack <= 1e-4)
     status = (
         "joint_representable"
-        if feasible and consistent
+        if feasible and cvar_valid
         else "joint_nonrepresentable"
-        if res.success and slack is not None and slack > 1e-4
-        else "inconsistent_subgradient"
+        if res.success and slack is not None and slack > 1e-4 and cvar_valid
+        else "joint_unconverged_subgradient"
+        if res.success
+        else "infeasible"
     )
     max_g = (
         float(np.max(res.x[ig : ig + n_occ]))
@@ -322,6 +334,7 @@ def solve_event(
                 qc=state["qc"].tolist(),
                 q_sum_d=float(state["qd"].sum()),
                 q_sum_c=float(state["qc"].sum()),
+                post=state["post"].tolist(),
                 active=state["labels"],
             )
             for state in states
@@ -332,38 +345,70 @@ def solve_event(
         success=bool(res.success),
         slack=slack,
         status=status,
-        cvar_consistent=bool(consistent),
+        cvar_consistent=bool(cvar_valid),
+        cvar_weights_valid=bool(cvar_valid),
+        cvar_selection_fixed=bool(selection_fixed),
+        cvar_fixed_point=bool(selection_fixed),
+        cvar_converged=bool(cvar_valid),
         cvar_iterations=int(iterations),
         max_supergradient=max_g,
         message=str(res.message),
         points=points if res.success else None,
         v_values=res.x[:P].tolist() if res.success else None,
+        g_values_by_state=(
+            [
+                res.x[ig + i * S : ig + (i + 1) * S].tolist()
+                for i in range(len(states))
+            ]
+            if res.success
+            else None
+        ),
     )
     return result
 
 
 def forward_check(result: dict) -> list[dict]:
-    """Reconstruct V from the certificate and run the unshielded forward LP."""
+    """Reconstruct V from the certificate and run the unshielded forward LP.
+
+    The reconstructed V uses the inverse solution's own supporting
+    hyperplanes ``V(E) <= V(E_s) + g_s (E - E_s)``.  No flat left extension is
+    added.  Optimality is judged by objective regret as well as bid equality,
+    because an LP can have multiple optimal bids.
+    """
     if result["status"] != "joint_representable":
         return []
     points = np.asarray(result["points"], dtype=float)
     V = np.asarray(result["v_values"], dtype=float)
-    slopes = []
-    intercepts = []
-    for j in range(len(points) - 1):
-        slope = (V[j + 1] - V[j]) / (points[j + 1] - points[j])
-        slopes.append(float(slope))
-        intercepts.append(float(V[j] - slope * points[j]))
-    # Add the flat extensions at both ends.
-    slopes = [0.0] + slopes + [0.0]
-    intercepts = [float(V[0])] + intercepts + [float(V[-1])]
+    slopes: list[float] = []
+    intercepts: list[float] = []
+    for i, state in enumerate(result["states"]):
+        s, b = supporting_lines(
+            points,
+            V,
+            np.asarray(state["post"], dtype=float),
+            np.asarray(result["g_values_by_state"][i], dtype=float),
+        )
+        slopes.extend(float(x) for x in s)
+        intercepts.extend(float(x) for x in b)
     event, t = result["event"], result["t"]
     frame, start, steps, terminal, spec = load_event(event)
     bat = battery()
+    scenarios = extract_trailing_scenarios(frame, t, num_scenarios=48)
+    S = len(scenarios)
+    d_mask = (scenarios[:, None] >= GRID_D[None, :]).astype(float)
+    c_mask = (scenarios[:, None] <= GRID_C[None, :]).astype(float)
+    cash_d = np.where(
+        d_mask > 0, (scenarios[:, None] - bat.degradation_aud_mwh) * DT, 0.0
+    )
+    cash_c = np.where(
+        c_mask > 0, (-scenarios[:, None] - bat.degradation_aud_mwh) * DT, 0.0
+    )
+    cash_grad = np.concatenate([cash_d, cash_c], axis=1)
     out = []
     for state in result["states"]:
         energy = state["energy"]
         cap = get_market_cap_for_timestamp(pd.to_datetime(frame.timestamp.iloc[t]))
+        diagnostics = []
         bid = solve_hypograph_continuation_scenario_lp_bid(
             frame,
             t,
@@ -376,15 +421,36 @@ def forward_check(result: dict) -> list[dict]:
             reserve_mwh=0.0,
             p_d_grid=GRID_D,
             p_c_grid=GRID_C,
+            diagnostics_sink=diagnostics,
         )
         qd, qc = extract_q(bid)
         target_q = np.asarray(state["qd"] + state["qc"])
         q = np.concatenate([qd, qc])
+        post = np.asarray(state["post"], dtype=float)
+        v_target = value_at(post, slopes, intercepts)
+        target_objective = objective_from_payoffs(
+            cash_grad @ target_q + v_target, BETA, ALPHA
+        )
+        forward_objective = (
+            float(diagnostics[0]["lp_profit_aud"]) if diagnostics else None
+        )
+        objective_regret = (
+            forward_objective - target_objective
+            if forward_objective is not None
+            else None
+        )
         out.append(
             dict(
                 energy=energy,
                 forward_max_abs_q_difference=float(np.max(np.abs(q - target_q))),
                 forward_match=bool(np.max(np.abs(q - target_q)) <= 1e-4),
+                objective_match=bool(
+                    objective_regret is not None
+                    and abs(objective_regret) <= 1e-4
+                ),
+                target_objective_aud=float(target_objective),
+                forward_objective_aud=forward_objective,
+                objective_regret_aud=objective_regret,
                 target_q=target_q.tolist(),
                 forward_q=q.tolist(),
             )
@@ -416,10 +482,15 @@ def main() -> None:
                 slack=result["slack"],
                 status=result["status"],
                 cvar_consistent=result["cvar_consistent"],
+                cvar_converged=result["cvar_converged"],
+                cvar_selection_fixed=result["cvar_selection_fixed"],
                 cvar_iterations=result["cvar_iterations"],
                 max_supergradient=result["max_supergradient"],
                 forward_matches=sum(
                     x["forward_match"] for x in result["forward_check"]
+                ),
+                forward_objective_matches=sum(
+                    x["objective_match"] for x in result["forward_check"]
                 ),
             )
         )
@@ -439,19 +510,30 @@ def main() -> None:
         n_joint_nonrepresentable=sum(
             result["status"] == "joint_nonrepresentable" for result in rows
         ),
-        n_inconsistent=sum(
-            result["status"] == "inconsistent_subgradient" for result in rows
+        n_unconverged=sum(
+            result["status"] == "joint_unconverged_subgradient"
+            for result in rows
+        ),
+        n_converged=int(
+            sum(result["cvar_converged"] for result in rows)
         ),
         conclusion=(
             "This is the controlled version of V49.2: the reduced and full "
-            "tests now use the same three energies and the same target family. "
+            "tests use the same three energies and the same target family. "
             "Joint success means one common V rationalizes all three V46 bids "
             "in the full charging/CVaR model; failure means individual bids "
-            "may be rationalizable but the inventory-dependent policy is not."
+            "may be rationalizable but the inventory-dependent policy is not. "
+            "A run is a valid fixed-weight certificate only when the CVaR "
+            "weights used in the inverse LP are members of the CVaR "
+            "subdifferential at the resulting payoff; nonconverged runs are "
+            "reported separately and are not counted as impossibility "
+            "certificates."
         ),
         caveats=(
             "The CVaR subgradient is fixed-point iterated but not enumerated "
-            "over all worst sets. Forward-LP verification is run for every "
+            "over all worst sets. A converged run certifies nonrepresentability "
+            "for the weights used; it does not exhaust the full CVaR "
+            "subdifferential. Forward-LP verification is run for every "
             "joint-representable certificate. The events are reused V27 "
             "validation events."
         ),
@@ -465,7 +547,8 @@ def main() -> None:
         "n_tests": payload["n_tests"],
         "n_joint_representable": payload["n_joint_representable"],
         "n_joint_nonrepresentable": payload["n_joint_nonrepresentable"],
-        "n_inconsistent": payload["n_inconsistent"],
+        "n_unconverged": payload["n_unconverged"],
+        "n_converged": payload["n_converged"],
     }, indent=2))
 
 

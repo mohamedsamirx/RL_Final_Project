@@ -8,7 +8,7 @@ control course project.
 | File | Description |
 |---|---|
 | `final_report.md` | Full report source, self-contained with figures and tables. |
-| `final_report.pdf` | 17-page PDF report. |
+| `final_report.pdf` | 19-page PDF report. |
 | `presentation.pptx` | 15-slide editable slide deck with speaker notes. |
 | `presentation.pdf` | Rendered slide deck for viewing/submission. |
 | `figures/` | Reproducible figures used by both deliverables. |
@@ -26,9 +26,14 @@ interval that includes zero. The effective reserve intervention is a
 policy reproduces V46 exactly. Local reserve shadow prices do **not** rank
 long-term advantage: in 28 action-differing states the Spearman correlation is
 **−0.098**, with realized advantages from **−584.5** to **+833.9 AUD**. The
-controlled joint three-state full CVaR/charging inverse test is
-**nonrepresentable in 63/63** configurations, while single-state zero KKT slack
-fails forward-LP verification. Representability is not profitability.
+controlled joint three-state full CVaR/charging inverse test has **no
+representable case** in 18 configurations: **13/18** are converged
+fixed-weight certificates and **5/18** are unconverged. Across seven CVaR
+initializations and three slope caps, **49/63** are converged, **14/63** are
+unconverged, and **0** are representable. The repaired single-state test is
+forward-verified: the inverse supporting hyperplanes reproduce the target bid
+with less than **3×10⁻⁸ AUD** objective regret. Representability is not
+profitability.
 
 ## Build
 
@@ -52,11 +57,11 @@ soffice --headless --convert-to pdf --outdir reports/final reports/final/present
 
 ## Verification
 
-- Full test suite: **504 passed**.
+- Full test suite: **511 passed**.
 - PPTX validation: **all validations passed**.
-- Report: **17 pages**; deck: **15 slides**.
-- Provenance manifest: **492 artifacts** before the final deliverables; the
-  final commit includes the report/deck additions.
+- Report: **19 pages**; deck: **15 slides**.
+- Provenance manifest: regenerated in `reports/v27/v27_manifest.json`.
+- Research tag: **`v49.3.2`**.
 - V48 prospective branch is not pursued; its files remain provenance only.
 
 ## Suggested talk track
