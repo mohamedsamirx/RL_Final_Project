@@ -16,6 +16,8 @@ def test_final_files_exist_and_are_nonempty() -> None:
         "final_report.pdf",
         "presentation.pptx",
         "presentation.pdf",
+        "poster.pdf",
+        "poster.html",
         "README.md",
     ):
         path = FINAL / name
@@ -67,3 +69,5 @@ def test_deck_has_all_slides_notes_and_key_claims() -> None:
 def test_deck_and_report_are_rendered() -> None:
     assert (FINAL / "presentation.pdf").stat().st_size > 200_000
     assert (FINAL / "final_report.pdf").stat().st_size > 200_000
+    assert (FINAL / "poster.pdf").stat().st_size > 200_000
+    assert "Scan for the Boundary Lab" in (FINAL / "poster.html").read_text()
