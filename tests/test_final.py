@@ -40,7 +40,10 @@ def test_report_contains_the_corrected_headline_claims() -> None:
     assert "0.4392067575" in text
     assert "1,294" in text
     assert "−0.098" in text
-    assert "63/63" in text
+    assert "49/63" in text
+    assert "13/18" in text
+    assert "5/18" in text
+    assert "objective regret" in text
     assert "18.1904761905" in text
     assert "24.7065155" in text
     assert "315.09" in text and "withdrawn" in text
@@ -57,7 +60,7 @@ def test_deck_has_all_slides_notes_and_key_claims() -> None:
             if shape.has_text_frame:
                 texts.append(shape.text_frame.text)
     joined = "\n".join(texts)
-    for token in ("147.2", "15.80", "0.4392", "1,294", "−0.098", "63/63", "24.7065"):
+    for token in ("147.2", "15.80", "0.4392", "1,294", "−0.098", "13/18", "49/63", "24.7065"):
         assert token in joined, token
 
 

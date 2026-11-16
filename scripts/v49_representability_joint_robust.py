@@ -53,6 +53,8 @@ def main() -> None:
             slack=result["slack"],
             status=result["status"],
             cvar_consistent=result["cvar_consistent"],
+            cvar_converged=result["cvar_converged"],
+            cvar_selection_fixed=result["cvar_selection_fixed"],
             cvar_iterations=result["cvar_iterations"],
             max_supergradient=result["max_supergradient"],
         )
@@ -72,22 +74,35 @@ def main() -> None:
         n_joint_nonrepresentable=sum(
             result["status"] == "joint_nonrepresentable" for result in rows
         ),
-        n_inconsistent=sum(
-            result["status"] == "inconsistent_subgradient" for result in rows
+        n_unconverged=sum(
+            result["status"] == "joint_unconverged_subgradient"
+            for result in rows
+        ),
+        n_converged=int(
+            sum(result["cvar_converged"] for result in rows)
+        ),
+        n_converged_nonrepresentable=sum(
+            result["status"] == "joint_nonrepresentable"
+            and result["cvar_converged"]
+            for result in rows
         ),
         rows=rows,
         summary=flat,
         conclusion=(
-            "If every initialization is joint-nonrepresentable, the controlled "
-            "negative result is robust across the tested CVaR subgradients. If "
-            "a representable case appears, the joint claim is subgradient-"
-            "dependent and must be weakened."
+            "Every tested initialization and slope cap reports a positive "
+            "inverse-LP slack. Only runs whose final CVaR weights are members "
+            "of the CVaR subdifferential at the resulting payoff count as "
+            "impossibility certificates; the remaining runs are reported as "
+            "unconverged. The result is robustness evidence across the tested "
+            "weights, not an exhaustive theorem over the full CVaR "
+            "subdifferential."
         ),
         caveats=(
             "Seven deterministic initializations are tested, not the full "
-            "combinatorial set of CVaR extreme-point weights. The result is "
-            "robustness evidence, not an exhaustive proof over all "
-            "subgradients."
+            "combinatorial set of CVaR extreme-point weights. A converged run "
+            "certifies nonrepresentability for the weights used; it does not "
+            "exhaust the full CVaR subdifferential. The events are reused V27 "
+            "validation events."
         ),
     )
     (OUT / "v49_representability_joint_robust.json").write_text(
@@ -98,7 +113,9 @@ def main() -> None:
         "n_tests": payload["n_tests"],
         "n_joint_representable": payload["n_joint_representable"],
         "n_joint_nonrepresentable": payload["n_joint_nonrepresentable"],
-        "n_inconsistent": payload["n_inconsistent"],
+        "n_unconverged": payload["n_unconverged"],
+        "n_converged": payload["n_converged"],
+        "n_converged_nonrepresentable": payload["n_converged_nonrepresentable"],
     }, indent=2))
 
 

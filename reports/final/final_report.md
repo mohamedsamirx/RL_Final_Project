@@ -26,7 +26,7 @@ Five results organize the report.
 
 3. **Local reserve sensitivity does not rank long-term value.** In 28 action-differing boundary states, the realized one-step advantage ranges from **−584.50** to **+833.91 AUD**. The reserve shadow price is positive in all 28 states, but the Spearman correlation with realized advantage is **−0.098**. The same event contains a **+833.91** and a **−584.50** intervention, both with positive shadow prices.
 
-4. **The joint inventory policy is not representable by one common continuation value.** A controlled three-state, full 10-band CVaR/charging inverse test is **nonrepresentable for all 18 configurations**, including unbounded slopes. It remains nonrepresentable in **63/63** tests across seven CVaR initializations and three slope caps. Individual bids can satisfy a KKT residual, but the inventory-dependent family cannot be rationalized by one common concave `V`.
+4. **The joint inventory family has no representable case in the tested configurations.** After repairing the supporting-hyperplane reconstruction, the single-state full 10-band CVaR/charging certificates are valid: the forward LP reproduces the target bid with **<10⁻⁸ AUD** objective regret. The controlled three-state test is different. **13/18** tested configurations yield converged fixed-weight nonrepresentability certificates, while **5/18** do not reach a valid CVaR-subgradient fixed point and are reported as unconverged. Across seven initializations and three slope caps, **49/63** are converged certificates, **14/63** are unconverged, and **0** are representable. All 63 report positive tested slack, but the full CVaR subgradient space is not exhausted.
 
 5. **The reduced-model CVaR extension is certified.** The finite 17-candidate value is **18.1904761905 AUD**; the continuous reduced-model value is **24.7065155 AUD**, bracketed to about `3×10⁻⁸ AUD`. The old 315.09 witness is withdrawn.
 
@@ -55,7 +55,7 @@ These questions are distinct. A constraint change may be redundant; a feasible c
 - A fine-grained constant-reserve challenge that repositions the economic claim.
 - A matched-state audit of where bids actually change.
 - A counterfactual long-term-advantage audit comparing local shadow prices with realized value.
-- A controlled joint three-state full CVaR/charging inverse test with forward-LP verification and slope-bound robustness.
+- A controlled joint three-state full CVaR/charging inverse test with a convergence-aware CVaR-subgradient criterion, supporting-hyperplane forward verification, and slope-bound robustness.
 - A corrected continuous CVaR certificate for the reduced model.
 
 ---
@@ -313,64 +313,72 @@ The reduced model is six-band, discharge-only, risk-neutral, with three states p
 
 The reduced three-state policy is nonrepresentable.
 
-### 6.3 Single-state full KKT is not a certificate
+### 6.3 Single-state full KKT is a valid certificate after correct reconstruction
 
-A single-state full 10-band CVaR/charging normal-cone LP returns zero KKT slack for all three states. But when the inferred `V` is reconstructed and passed to the actual unshielded forward LP, the forward LP selects a **different bid**:
+A single-state full 10-band CVaR/charging normal-cone LP returns zero KKT slack for all three states. The earlier audit reported a 5 MW forward mismatch, but that mismatch came from the reconstruction, not from the certificate. The old code appended a flat left line at the minimum saved value, `L(E) = V(15.6657) = −45.43`. Because the forward LP evaluates `V` as the minimum over supporting lines, that line forced `V_forward = V_min` at every higher energy and the forward test evaluated a different function.
 
-| State | KKT slack | Forward match | Max q diff |
-|---|---:|---|---:|
-| Feb 24 | 0.000 | No | **5.0 MW** |
-| Nov 24 | 0.000 | No | **5.0 MW** |
-| Apr 25 | 0.000 | No | **5.0 MW** |
+The corrected reconstruction uses the inverse solution's own supergradients:
 
-Example: the forward LP moves 5 MW of discharge from the 150 AUD/MWh band to the 85 AUD/MWh band. Zero KKT residual is therefore not a representability certificate.
+`V(E) = min_s { V(E_s) + g_s (E − E_s) }`.
+
+No flat left extension is added. On this function the forward LP reproduces the target bid and the inverse objective:
+
+| State | KKT slack | Max q difference | Objective regret |
+|---|---:|---:|---:|
+| Feb 24 | 0.000 | **3.6×10⁻¹⁴ MW** | **2.6×10⁻⁸ AUD** |
+| Nov 24 | 0.000 | **3.5×10⁻⁹ MW** | **2.8×10⁻⁸ AUD** |
+| Apr 25 | 0.000 | **3.8×10⁻⁹ MW** | **9.0×10⁻⁹ AUD** |
+
+The single-state full model is therefore representable for the tested fixed CVaR weights. The corrected test also checks objective regret, because an LP can have multiple optimal bid vectors.
 
 ### 6.4 Controlled joint three-state full test
 
-The controlled test uses the same three energies per event, one common `V`, the full 10-band CVaR/charging model, and a fixed-point CVaR subgradient.
+The controlled test uses the same three energies per event, one common `V`, the full 10-band CVaR/charging model, and a damped fixed-point search for the CVaR weights. A run counts as a certificate only if the weights actually used in the inverse LP belong to the CVaR subdifferential at the resulting payoff. Equality with one particular deterministic weight selection is not required; with tied worst scenarios, several subgradients are valid.
 
-All 18 configurations are **joint-nonrepresentable**:
+No tested configuration is representable. **13/18** configurations converge to valid fixed-weight certificates; **5/18** remain unconverged:
 
 | Cap | Feb 24 | Nov 24 | Apr 25 |
 |---|---:|---:|---:|
-| 150 | 7.170 | 3.653 | 2.351 |
-| 500 | 4.804 | 2.422 | 1.473 |
-| 1,000 | 4.002 | 2.422 | 1.473 |
-| Unbounded | **4.002** | **2.439** | **1.473** |
+| 150 | 7.170 C | 3.653 C | 2.351 C |
+| 500 | 4.804 C | 2.422 C | 1.458 U |
+| 1,000 | 4.002 C | 2.422 C | 1.473 U |
+| 5,000 | 4.002 C | 2.423 U | 1.473 C |
+| 10,000 | 4.002 C | 2.448 U | 1.473 C |
+| Unbounded | **4.002 C** | **2.422 C** | **1.473 U** |
 
-The largest inferred slopes are 816.7, 379.3 and 373.8 AUD/MWh respectively.
+`C` = converged fixed-weight certificate; `U` = unconverged, positive tested slack but not counted as a certificate. The largest inferred slopes are 816.7, 384.1 and 379.4 AUD/MWh respectively.
 
-The CVaR subgradient is consistent in every case. The gap persists under the hand-value slope range and under much larger caps.
+The membership test follows the CVaR subdifferential characterization of Rockafellar and Uryasev (2000) and the inverse-optimization requirement that a certificate satisfy the forward KKT system, not only a stored residual (Chan, Mahmood and Zhu, 2023).
 
-**Robustness:** repeating from seven CVaR initializations (hand, zero, constant 100, linear 50/100/150/500) and three caps gives **63/63 joint-nonrepresentable**, with **0** inconsistent runs.
+**Robustness:** repeating from seven CVaR initializations (hand, zero, constant 100, linear 50/100/150/500) and three caps gives **49/63 converged certificates**, **14/63 unconverged**, and **0 representable**. Every one of the 63 runs reports positive tested slack. The full CVaR subgradient space is not exhausted, so this is strong numerical evidence and a set of fixed-weight impossibility certificates, not a universal theorem over all risk weights.
 
 ![Representability](figures/fig5_representability.png)
 
-*Figure 5. Reduced and joint full inverse slacks. The joint full model is nonrepresentable at every tested slope cap.*
+*Figure 5. Reduced and joint full inverse slacks. Filled markers are converged certificates; open markers are unconverged fixed-weight runs.*
 
 ### 6.5 Interpretation
 
 The controlled comparison isolates the cause:
 
 - reduced **three-state** discharge-only: nonrepresentable;
-- full **single-state** KKT: zero slack but forward mismatch;
-- full **three-state** CVaR/charging: nonrepresentable.
+- full **single-state** CVaR/charging: representable, forward-verified;
+- full **three-state** CVaR/charging: no representable case in the tested configurations, with 13/18 converged certificates and 5/18 unconverged.
 
-The difference is not charging or CVaR. It is the requirement that **one common `V` rationalize an entire inventory-dependent family of bids**.
+The difference is not charging or CVaR by itself. It is the requirement that **one common `V` rationalize an entire inventory-dependent family of bids**.
 
-> A bid can look rationalizable in isolation while the inventory-dependent policy is not representable by one common continuation value.
+> A bid can look rationalizable in isolation while the inventory-dependent policy may fail to be representable by one common continuation value.
 
-This is the V33/V42 separation phenomenon in the full model. The joint gap is robust across tested CVaR initializations and slope caps; it is not a large-supergradient artifact.
+This is the V33/V42 separation phenomenon in the full model. The joint evidence is strong across the tested CVaR initializations and slope caps, but the unconverged runs are disclosed and the claim is not a universal full-model impossibility theorem.
 
 ### 6.6 Implementability is not economic value
 
-| State | Joint representable? | Realized advantage |
+| State | Joint full result | Realized advantage |
 |---|---|---:|
-| cluster t=516 | No | **+833.91 AUD** |
-| 2024-11 t=2216 | No | **−55.32 AUD** |
-| 2025-04 t=1073 | No | **+212.42 AUD** |
+| cluster t=516 | No representable case; all six caps converged | **+833.91 AUD** |
+| 2024-11 t=2216 | No representable case; 4/6 caps converged | **−55.32 AUD** |
+| 2025-04 t=1073 | No representable case; 3/6 caps converged | **+212.42 AUD** |
 
-The representability failure is common; the economic signs are not. A representability certificate would say an action can be implemented by some `V`; it would not say exercising it is profitable.
+The single-state certificates show that each bid is implementable in isolation. The joint failure, where certified, says the family is not implementable by one common `V`. Neither statement says that exercising the action is profitable: the realized advantage signs still differ.
 
 ---
 
@@ -404,7 +412,7 @@ The project deliberately retains negative results.
 | Baseline-anchored hybrids | panel −229 to −328 AUD/event |
 | Delayed-spike 24 h | rule − scalar −1,636.33 AUD; inserted spike 0; later historical spike −1,792.61 |
 | Decision-point controller | not calibrated; pooled 95% LCB negative |
-| Joint representability | nonrepresentable 18/18; robust 63/63 |
+| Joint representability | no representable case in 18; 13 converged certificates, 5 unconverged; robust 49/63 converged, 14 unconverged |
 
 What is **not** claimed:
 
@@ -412,6 +420,7 @@ What is **not** claimed:
 - No universal spike-safety theorem; historical spike revenue is unchanged, but a delayed spike can leave the rule empty at a later scarcity interval.
 - No adaptive-controller superiority over the tuned constant.
 - No full-market continuous CVaR certificate.
+- No universal full-model CVaR-subgradient impossibility theorem; 5/18 main and 14/63 robustness runs are unconverged.
 - No decision-point controller; the 28-state audit is a diagnostic.
 - No claim that representability implies profitability.
 
@@ -428,7 +437,7 @@ Each arrow can fail.
 - A constraint change may be redundant: the reserve row saturates at 16.087841, so the line above it does not change bids.
 - A feasible change may not clear: 11 of 14 pilot boundary states had zero realized action difference.
 - A cleared change may lose money: the same event contains a +833.91 and a −584.50 intervention.
-- A policy family may fail joint representability even when individual bids satisfy KKT.
+- A policy family may fail joint representability even when each individual bid satisfies KKT. The full single-state certificates survive the repaired forward check; the three-state family has no representable case, with 13/18 converged certificates and 5/18 unconverged.
 
 The practical lesson is that local LP sensitivity is not a sufficient statistic for intervention. A principled method would combine:
 
@@ -452,17 +461,19 @@ The current project supplies the first three as diagnostics and the fourth as a 
 - `scripts/v49_spike_decompose.py` — delayed-spike interval decomposition.
 - `scripts/v49_advantage.py` — counterfactual advantage scan.
 - `scripts/v49_representability.py` — reduced inverse test.
-- `scripts/v49_representability_full.py` — single-state full KKT + forward check.
+- `scripts/v49_inverse_common.py` — CVaR subdifferential membership, projection, and supporting-hyperplane reconstruction.
+- `scripts/v49_representability_full.py` — single-state full KKT + corrected forward check.
 - `scripts/v49_representability_joint.py` — controlled joint three-state test.
 - `scripts/v49_representability_joint_robust.py` — multi-initialization robustness.
 - `scripts/final_assets.py` — figures for this report.
 
 ### Verification
 
-- Full test suite: **504 passed**.
-- Provenance manifest: **492 artifacts**.
-- Latest research commit: `24e8806`; tag **`v49.3.1`**.
+- Full test suite: **511 passed**.
+- Provenance manifest: regenerated in `reports/v27/v27_manifest.json`.
+- Research tag: **`v49.3.2`** (V49.3.2 inverse-certificate repair).
 - Reports: `reports/v46`, `reports/v47`, `reports/v48` (provenance only), `reports/v49`.
+- Audit note for the V49.3.2 corrections: `reports/v49/v49_3_2_audit.md`.
 
 ### Reproduction
 
@@ -494,10 +505,12 @@ python scripts/final_assets.py
 5. Wu, Y., Yi, M., Xu, B., & Anderson, J. (2026). *Online Energy Storage Arbitrage under Imperfect Predictions: A Conformal Risk-Aware Approach.* ACM e-Energy 2026, pp. 408–423.
 6. Tapia, T., & Dvorkin, Y. (2026). *Reachability Guarantees for Energy Arbitrage.* arXiv:2601.12081.
 7. Rockafellar, R. T., & Uryasev, S. (2000). *Optimization of Conditional Value-at-Risk.* Journal of Risk 2(3), 21–42.
-8. Mannor, S., Rubinstein, R. Y., & Gat, Y. (2003). *The Cross Entropy Method for Fast Policy Search.* ICML 2003.
-9. Goschin, S., Weinstein, A., & Littman, M. (2013). *The Cross-Entropy Method Optimizes for Quantiles.* ICML 2013, PMLR 28(3):1193–1201.
-10. Boyd, S., & Vandenberghe, L. (2004). *Convex Optimization.* Cambridge University Press.
+8. Chan, T. C. Y., Mahmood, R., & Zhu, I. Y. (2023). *Inverse Optimization: Theory and Applications.* Operations Research 71(1), 386–406. arXiv:2109.03920.
+9. Li, J. Y.-M. (2021). *Inverse Optimization of Convex Risk Functions.* Management Science 67(11), 6761–6781.
+10. Mannor, S., Rubinstein, R. Y., & Gat, Y. (2003). *The Cross Entropy Method for Fast Policy Search.* ICML 2003.
+11. Goschin, S., Weinstein, A., & Littman, M. (2013). *The Cross-Entropy Method Optimizes for Quantiles.* ICML 2013, PMLR 28(3):1193–1201.
+12. Boyd, S., & Vandenberghe, L. (2004). *Convex Optimization.* Cambridge University Press.
 
 ---
 
-*Final report, November 2026. The results are conditional on the reused V27 validation panel; the economic claim is a frontier, not a dominance claim. The joint representability result is a reduced-model certificate, and the decision-point gate remains a diagnostic.*
+*Final report, November 2026. The results are conditional on the reused V27 validation panel; the economic claim is a frontier, not a dominance claim. The joint representability result is a fixed-weight numerical certificate with disclosed unconverged runs, not a universal theorem over every CVaR subgradient, and the decision-point gate remains a diagnostic.*

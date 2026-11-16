@@ -86,7 +86,7 @@ def add_title(slide, section, title, dark=False):
 
 def add_footer(slide, index, dark=False):
     color = RGBColor(0xB8, 0xC4, 0xD6) if dark else GRAY
-    add_text(slide, "V49.3.1  ·  Final course project  ·  November 2026",
+    add_text(slide, "V49.3.2  ·  Final course project  ·  November 2026",
              0.7, 7.12, 8.5, 0.22, 8.5, color)
     add_text(slide, f"{index:02d}", 12.1, 7.12, 0.55, 0.22, 8.5, color,
              align=PP_ALIGN.RIGHT)
@@ -394,17 +394,17 @@ def slide_representability(prs, idx):
     add_title(slide, "Representability", "Can one common V rationalize the policy?")
     add_text(slide, "Reduced 3-state, risk-neutral", 0.75, 1.75, 5.5, 0.35, 15, NAVY, True)
     add_text(slide, "Slacks: 17.58 / 10.22 / 6.56 AUD  →  nonrepresentable", 0.75, 2.15, 5.8, 0.4, 13, RED, True)
-    add_text(slide, "Single-state full KKT", 0.75, 3.0, 5.5, 0.35, 15, NAVY, True)
-    add_text(slide, "0.000 slack, but the forward LP chooses a different bid (max q diff 5.0 MW). Not a certificate.",
-             0.75, 3.4, 5.6, 1.2, 13, DARK)
+    add_text(slide, "Single-state full CVaR/charging", 0.75, 3.0, 5.5, 0.35, 15, NAVY, True)
+    add_text(slide, "0.000 slack; the repaired forward LP reproduces the bid with <3×10⁻⁸ AUD objective regret. A valid single-state certificate.",
+             0.75, 3.4, 5.6, 1.35, 12.5, DARK)
     add_text(slide, "Controlled joint 3-state full CVaR/charging", 0.75, 4.9, 6.2, 0.35, 15, NAVY, True)
-    add_text(slide, "18/18 nonrepresentable; 63/63 robust across 7 CVaR initializations and 3 slope caps.",
-             0.75, 5.3, 5.8, 1.0, 13, RED, True)
+    add_text(slide, "No representable case in 18; 13/18 converged certificates, 5/18 unconverged. Robust: 49/63 converged, 14/63 unconverged, 0 representable.",
+             0.75, 5.3, 5.8, 1.05, 12.5, RED, True)
     add_picture_fit(slide, FIG / "fig5_representability.png", 6.7, 1.65, 6.0, 4.5)
-    add_text(slide, "A bid can look rationalizable in isolation while the inventory-dependent policy is not representable by one common V.",
+    add_text(slide, "A bid can look rationalizable in isolation while the inventory-dependent family may fail to be representable by one common V.",
              0.75, 6.45, 11.8, 0.4, 11, GRAY)
     add_footer(slide, idx)
-    add_notes(slide, "The joint test is the controlled one: same three energies, one common V. All 18 configurations are nonrepresentable, and 63/63 across initializations and caps. Single-state zero KKT slack is not enough: the forward LP picks a different bid. Representability is a family property.")
+    add_notes(slide, "The single-state full model is representable once the supporting-hyperplane reconstruction is repaired; the old 5 MW mismatch was a reconstruction bug. The joint test is the controlled one: same three energies, one common V. No tested configuration is representable; 13/18 are converged certificates and 5/18 are unconverged. Across seven initializations and three caps, 49/63 are converged and 14/63 unconverged. Representability is a family property, and the joint claim is qualified by the unconverged runs.")
 
 
 def slide_meaning(prs, idx):
@@ -479,7 +479,7 @@ def slide_negative(prs, idx):
         "Baseline-anchored hybrids: panel −229 to −328.",
         "Delayed spike: −1,636 vs scalar at 24 h.",
         "Decision-point gate: not calibrated.",
-        "Joint representability: 18/18 fail.",
+        "Joint representability: 13/18 converged, 5/18 unconverged.",
     ], 0.75, 2.15, 6.1, 4.0, 12.5)
     add_text(slide, "What we do not claim", 7.1, 1.7, 5.2, 0.35, 15, TEAL, True)
     add_bullets(slide, [
@@ -507,12 +507,12 @@ def slide_conclusion(prs, idx):
         "The tuned constant R=15.80 captures 90.1% of the total gain.",
         "The effective intervention is a 0.4392 MWh boundary layer.",
         "Local shadow does not rank long-term advantage (Spearman −0.098).",
-        "The joint inventory policy is nonrepresentable (63/63).",
+        "The joint family has no representable case (13/18 converged; 5/18 unconverged).",
         "Representability is not profitability.",
     ], 0.8, 3.0, 11.6, 2.7, 14.5, WHITE, RGBColor(0x9F, 0xD8, 0xE8), 6)
-    add_text(slide, "504 tests passed  ·  492 provenance artifacts  ·  tag v49.3.1",
+    add_text(slide, "511 tests passed  ·  provenance manifest regenerated  ·  tag v49.3.2",
              0.8, 6.55, 11.5, 0.3, 10.5, RGBColor(0xB8, 0xC4, 0xD6))
-    add_notes(slide, "Final sentence: the historical economic gain is real against R=16, but most of it is a lower reserve level, the residual feedback advantage is small, the local dual does not rank value, and the joint policy is not representable. We do not claim an adaptive controller.")
+    add_notes(slide, "Final sentence: the historical economic gain is real against R=16, but most of it is a lower reserve level, the residual feedback advantage is small, the local dual does not rank value, and the joint family has no representable case in the tested configurations. We do not claim an adaptive controller.")
 
 
 def main() -> None:

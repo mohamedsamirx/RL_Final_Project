@@ -36,7 +36,7 @@ th { background: #EAF2F7; color: #1E2761; text-align: left;
 td { padding: 2.5pt 4pt; border-bottom: 0.5px solid #e5e7eb; vertical-align: top;
      white-space: nowrap; }
 tr:nth-child(even) td { background: #fafafa; }
-img { max-width: 100%; width: 100%; height: auto;
+img { width: 100%; max-width: 168mm; height: auto;
       display: block; margin: 5pt auto 2pt auto; page-break-inside: avoid; }
 em { color: #4b5563; }
 code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.6pt;
