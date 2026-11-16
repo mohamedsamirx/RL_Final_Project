@@ -1040,6 +1040,34 @@
       "sha256": "f5b054fd0b526fef4f35609b5324972bd80e4ac33dc27ea88b9e083ae518acf7",
       "bytes": 44186
     },
+    "reports/v48/README.md": {
+      "sha256": "9d48d84102c2ccfc01704a25bc1cf074df453992b38e0da8a29a0a30d9fd0c10",
+      "bytes": 5046
+    },
+    "reports/v48/preregistration.md": {
+      "sha256": "62afca5dcf42a6ee025362b6d73fb22f8238ac6a44a55aeb8525b6a7052c3b00",
+      "bytes": 5733
+    },
+    "reports/v48/v48_preregistration.json": {
+      "sha256": "696fc2cda0e647fadc0151131563e480f94a83fe628b605dc20571d7a51c7267",
+      "bytes": 4805
+    },
+    "reports/v48/v48_prospective_status.json": {
+      "sha256": "69fb458675dde82aa2ecbe7c426588db5a3c205c562920c1739b83f6c64c339f",
+      "bytes": 2321
+    },
+    "scripts/v48_preregister.py": {
+      "sha256": "d388112623206307aeece482302651315f41e2238d4f23801188524c6c7c53ad",
+      "bytes": 7694
+    },
+    "scripts/v48_prospective_eval.py": {
+      "sha256": "00632c7b7666f298e0032cafcca19c153e83ef022f36b37b255ad8abfcac5c26",
+      "bytes": 13565
+    },
+    "tests/test_v48.py": {
+      "sha256": "477c54aa56c52775823b33f1151b33ab1b3a30e36978d861426e59f60c7bd06c",
+      "bytes": 4234
+    },
     "src/solar_bidding/scenario_lp.py": {
       "sha256": "1df20dbd224597ce4a808d52a76e12e6aa98f5862b158faa36f53ad4e13e53f9",
       "bytes": 31042
@@ -1909,7 +1937,7 @@
       "bytes": 952
     }
   },
-  "code_commit": "50e4eddd62877903cd3284efd06506d185f874ba",
+  "code_commit": "ced105459b6dac52bb6e97a6bff38746880c64e4",
   "dirty_tree": "?? website/assets/v26/",
   "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
@@ -1950,6 +1978,7 @@
     "V45: exact finite-candidate mixed-CVaR certificate 382/21 = 18.190476 AUD over the V38 17-candidate set; one worst-scenario selector per bid, mean value included, -M z sign; fixed-selection LP agrees to 6.8e-14; beta=0 cross-check returns 18.414742952064728. The continuous extension is resolved in V46: 24.7065155 AUD (bracket 3.05e-8); the earlier fractional bid witness q=(0,0.57,0,0,0,5)/315.09 is invalid and withdrawn.",
     "V45 threshold audit: r16_t627 gains +2,198.001 AUD/event and +314.000 AUD/day over scalar R=16, 3 positive/29 zero/3 negative days, iid 95% CI [-607.457, 1436.863], event-cluster [0.000, 633.969], day CVaR95 -4,685.037; thresholds 351/627/1500 are bid-equivalent on GRID6; r20_t627 also has an event loss and intervals including zero; no economic improvement certified.",
     "V46: narrow CEM is a documented local-refinement failure (theta=(16.0,-3.185101), +86.00 AUD/event on the five-event panel, about 15 below the hand rule); the repaired global protocol (5x6 factorial + 16 Sobol + 5 corners, population 8/elite 3/6 iterations/sigma 0.5, local +/-0.25 and +/-0.5) recovers theta*=(16.0,-4.0) exactly. Audited 14-event result: +147.218 AUD/event, min +9.994, 14/14 wins (13/13 informative; v27_val_2025_02_short is parameter-invariant), +21.031 AUD/day, iid 95% CI [12.490, 32.142], event-cluster [12.924, 30.567], day CVaR95 -11.323, total +2,061.046 AUD (0.2376%). Terminal adjustment -13.258, operating +160.476 (14/14), ex-final-day +135.445 (13/14). Spike exposure measured: 13 events with spikes, 5 with SOC>16 at a spike, 9 SOC>16 spike intervals for both policies, 239 spike intervals, 74.432 MWh spike discharge, max first-spike SOC deficit 0.232 MWh, spike discharge and revenue delta exactly 0 because the 5,000 threshold frees reserve at spikes. No predeclared enhancement is promoted: threshold 627/1500 looks +1,567.859 in-sample but loses -984.686 on the complement (min -23,079.978, including -30,851.4 spike revenue on 2024_08_highopp); window 85-5,000 is +103.240 panel but 170.157 complement (below base 172.819); floors identical; power p=1 is the panel optimum 101.135 while the complement prefers p=2 (+228.173) but the panel collapses (-211.023); gate-passers all underperform the base out-of-sample. Boundary: slope -4.0 is the largest-magnitude slope whose zero crossing is exactly E=20 (for s<-4, E0=16+16/|s|<20) and the pooled optimum 147.218; -4.25 safe but lower (144.787); the observed panel cliff starts at -4.5 (min -56.144) and -5.0 min -270.360. Causal expanding selection with the 3-event burn-in picks -5.0 ten times and realizes +81.104, 10/14, min -270.360; from k=1 it picks -5.0 twelve times and realizes +101.707, 12/14. LOEO is retrospective/anti-causal: 13/14 folds contain the cliff in training, and the one fold that excludes it picks -5.0 and loses on it (+116.885, 13/14). The cliff loss is relative: -5.0 underperforms scalar by 270.36 AUD (0.137% of that event) and -4.0 by 424.66. The supported claim is that pre-cliff revenue does not identify -4.0, not that the value is not causally learnable; the hand rule rests on the structural zero-crossing bound and tail-risk judgment. Wear: 14/14 through 20 AUD/MWh, 13/14 at 40 (+88.56/event, +12.65/day), 6/14 at 80 (+8.38/event, day 95% CI [-2.68, 6.10]); static break-even 135.32 is optimistic, the day-CI lower bound crosses at 69.17. CVaR: the V45 finite value 382/21 is a strict lower bound; V46's continuous cutting-plane exchange certifies 24.7065155 AUD (bracket 3.05e-8, stable over M=1e4/1e5/1e6), with worst bid q=(0,0.57,4.43,0,0,5) at E=4. The previously claimed q=(0,0.57,0,0,0,5)/315.09 witness is invalid and withdrawn (it is 2,370.71 below the target at the finite V).",
-    "V47: boundary-layer mechanism verified. Dmax=5*DT/0.95=0.438596 MWh (2.19% of capacity); V46's reserve row is redundant at 16+Dmax/5=16.087719 while scalar is redundant at 16+Dmax=16.438596; the effective constraint differs only on (16,16.438596). A boundary-local policy (V46 inside the layer, R=16 outside) reproduces V46 exactly on all 14 events (max revenue/spike difference 0.0). Matched-state LP audit: 19,488 states; all 1,282 boundary states differ (mean +1.557 MW protected discharge, max +3.999 MW, shadow mean -43.08), 16,834 at/below 16 have zero difference, and only 12/18,206 above-boundary states show a 0.000623 MW band-split degeneracy with identical total discharge. Fine constant challenge: best panel-five constant is R=15.80 (+84.159 panel, +159.614 complement), capturing 83.2% of the V46 panel gain; the rule still wins mean (+16.976 panel, +13.205 complement) but only 5/14 events and the day cluster CI [-3.296,8.044] includes zero; the rule's panel day CVaR95 is -11.203 vs -61.178 for the constant, a tail advantage. Local slope sensitivity: local -3 -27.154, local -5 -10.448 (11/14 wins but -424.659 on the cliff), local -10 -90.481, local zero -82.328; the cliff is a boundary-layer intertemporal sensitivity, not the 20 MWh zero crossing. Delayed-spike stress: short delays (5 min-3 h) rule-scalar +141.720 mean/+84.165 min, spike delta 0; long delays (6-24 h) rule-scalar -57.776 mean/-1,636.327 min, spike delta -1,792.614, worst on the cliff at 24 h; rule still beats const 15.80 in all stress cases (min -4.653). Baseline-anchored hybrids all lose on the panel (-229 to -328) while helping the complement; constant and feedback are substitutes, not complements. V46's 14/14 vs R=16 stands, but the correct baseline is R=15.80, and the zero-crossing interpretation is superseded by the boundary layer."
+    "V47: boundary-layer mechanism verified. Dmax=5*DT/0.95=0.438596 MWh (2.19% of capacity); V46's reserve row is redundant at 16+Dmax/5=16.087719 while scalar is redundant at 16+Dmax=16.438596; the effective constraint differs only on (16,16.438596). A boundary-local policy (V46 inside the layer, R=16 outside) reproduces V46 exactly on all 14 events (max revenue/spike difference 0.0). Matched-state LP audit: 19,488 states; all 1,282 boundary states differ (mean +1.557 MW protected discharge, max +3.999 MW, shadow mean -43.08), 16,834 at/below 16 have zero difference, and only 12/18,206 above-boundary states show a 0.000623 MW band-split degeneracy with identical total discharge. Fine constant challenge: best panel-five constant is R=15.80 (+84.159 panel, +159.614 complement), capturing 83.2% of the V46 panel gain; the rule still wins mean (+16.976 panel, +13.205 complement) but only 5/14 events and the day cluster CI [-3.296,8.044] includes zero; the rule's panel day CVaR95 is -11.203 vs -61.178 for the constant, a tail advantage. Local slope sensitivity: local -3 -27.154, local -5 -10.448 (11/14 wins but -424.659 on the cliff), local -10 -90.481, local zero -82.328; the cliff is a boundary-layer intertemporal sensitivity, not the 20 MWh zero crossing. Delayed-spike stress: short delays (5 min-3 h) rule-scalar +141.720 mean/+84.165 min, spike delta 0; long delays (6-24 h) rule-scalar -57.776 mean/-1,636.327 min, spike delta -1,792.614, worst on the cliff at 24 h; rule still beats const 15.80 in all stress cases (min -4.653). Baseline-anchored hybrids all lose on the panel (-229 to -328) while helping the complement; constant and feedback are substitutes, not complements. V46's 14/14 vs R=16 stands, but the correct baseline is R=15.80, and the zero-crossing interpretation is superseded by the boundary layer.",
+    "V48 prospective addendum: frozen 2026-11-15 before any 2026-12 data exist; window 2026-11-30 warm-up plus 2026-12-01..07 evaluation (2016 intervals), NSW1/NYNGAN1, full week required. Frozen policies are scalar R=16, V46 R(E)=clip(16-4*max(0,E-16),0,20), and const R=15.80; primary endpoint mean daily total battery revenue, paired rule-scalar and rule-const. Protocol SHA256 9ac6a3f1ce86cde0c9c6f0c27ac84e325e0b4b9b48eaf64c9d25ee94c6001a92; evaluation-code SHA256 00632c7b7666f298e0032cafcca19c153e83ef022f36b37b255ad8abfcac5c26. The AEMO archive check on 2026-11-15 returned 404 for all 16 files; status is pending, evaluated=false, window_complete=false. The course deadline 2026-12-03 precedes the window end 2026-12-07; partial Dec 1-2 data are not the prospective test and are not evaluated by the runner. No shortening or 2025 December substitution; V27 remains the primary prospective test and the two share the window, so no FWER claim."
   ]
 }
