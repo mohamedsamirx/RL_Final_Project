@@ -1,0 +1,35 @@
+{
+  "status": "pending",
+  "amendment_id": "V48-A1",
+  "evaluated": false,
+  "window_complete": false,
+  "window": [
+    "2026-12-01",
+    "2026-12-07"
+  ],
+  "checked_at": "2026-11-16T12:28:03.109140+00:00",
+  "availability": {
+    "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20261130.zip": 404,
+    "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20261130.zip": 404,
+    "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20261201.zip": 404,
+    "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20261201.zip": 404,
+    "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20261202.zip": 404,
+    "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20261202.zip": 404,
+    "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20261203.zip": 404,
+    "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20261203.zip": 404,
+    "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20261204.zip": 404,
+    "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20261204.zip": 404,
+    "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20261205.zip": 404,
+    "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20261205.zip": 404,
+    "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20261206.zip": 404,
+    "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20261206.zip": 404,
+    "https://www.nemweb.com.au/Reports/ARCHIVE/DispatchIS_Reports/PUBLIC_DISPATCHIS_20261207.zip": 404,
+    "https://www.nemweb.com.au/Reports/ARCHIVE/Dispatch_SCADA/PUBLIC_DISPATCHSCADA_20261207.zip": 404
+  },
+  "original_protocol_sha256": "9ac6a3f1ce86cde0c9c6f0c27ac84e325e0b4b9b48eaf64c9d25ee94c6001a92",
+  "effective_protocol_sha256": "13c8f0a40e2089cde9005a169d9de7a37b313e33a9f4cc0b0abb01f5b17688bf",
+  "amendment_sha256": "99da7f99f601b7ced1a2444faa545d5d5bd4dff2f56198ab0153188ec3e2de61",
+  "delta_mwh": 0.43920675745948756,
+  "conclusion": "The complete 2026-11-30..2026-12-07 archive is not available. No controller was evaluated. Partial December 1-2 data are not the prospective test and are not used here.",
+  "partial_data_policy": "The primary test requires the complete warm-up plus seven evaluation days. A partial run would be interim_exploratory and is not produced by this runner."
+}

@@ -172,3 +172,37 @@ python scripts/v48_prospective_eval.py --status
 # after all 16 archive files exist:
 python scripts/v48_prospective_eval.py --evaluate
 ```
+
+## Amendment 01 (pre-data, 2026-11-16)
+
+The original protocol and hash above are preserved. The amendment is pre-data
+and changes only the decision-rule implementation and the secondary boundary
+diagnostic; the three policy definitions and the primary endpoint are
+unchanged.
+
+- Original protocol hash:
+  `9ac6a3f1ce86cde0c9c6f0c27ac84e325e0b4b9b48eaf64c9d25ee94c6001a92`
+- Amendment hash:
+  `99da7f99f601b7ced1a2444faa545d5d5bd4dff2f56198ab0153188ec3e2de61`
+- Effective protocol hash:
+  `13c8f0a40e2089cde9005a169d9de7a37b313e33a9f4cc0b0abb01f5b17688bf`
+- Effective runner:
+  `scripts/v48_prospective_eval_v2.py`
+- Effective code hash:
+  `3992bea43d02b83dc0e578d0bdd47370001430a2d467b1be3261328980d96fe7`
+
+The effective support rule requires both paired means to be positive, both to
+have at least 5/7 positive days, **and both 95% day-bootstrap lower bounds to
+be strictly above zero**. The effective boundary-occupancy diagnostic uses
+`eta_discharge=0.94868`, giving a layer of
+\(16<E<16.439206757\) rather than \(16.438596\). The effective runner and its
+runtime dependencies are SHA256-pinned in the amendment.
+
+Use the v2 runner for the primary test:
+
+```bash
+python scripts/v48_prospective_eval_v2.py --status
+python scripts/v48_prospective_eval_v2.py --evaluate
+```
+
+The original runner remains for provenance only.

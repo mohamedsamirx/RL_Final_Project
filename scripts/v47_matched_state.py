@@ -37,7 +37,9 @@ from v25_common import _controller_bid, battery, evaluate_event, load_event
 from v46_reserve_sweep import BASE, RULE, rule_reserve
 
 OUT = Path(__file__).resolve().parents[1] / "reports/v47"
-DELTA = 5.0 * DT / 0.95
+# Use the actual simulator battery efficiency, not an approximate 0.95.
+_BATTERY = battery()
+DELTA = _BATTERY.power_mw * DT / _BATTERY.eta_discharge
 E_REF = 16.0
 
 

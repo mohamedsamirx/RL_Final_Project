@@ -1,0 +1,334 @@
+{
+  "delta_mwh": 0.43920675745948756,
+  "delta_fraction_of_capacity": 0.021960337872974377,
+  "scalar_redundant_at": 16.439206757459488,
+  "v46_redundant_at": 16.087841351491896,
+  "v46_constant_crossing": 16.05,
+  "v46_constant_rejoin": 16.23920675745949,
+  "crossing_points_from_grid": [
+    16.05,
+    16.2393
+  ],
+  "max_effective_difference_vs_scalar": 0.35136540596759,
+  "policies": [
+    "scalar_r16",
+    "v46_rule",
+    "local_s4",
+    "const_15.80",
+    "local_s3",
+    "local_s5"
+  ],
+  "pairwise_equivalence": [
+    {
+      "left": "scalar_r16",
+      "right": "v46_rule",
+      "equivalent": false,
+      "max_abs_difference": 0.35130675745948636,
+      "differing_intervals": [
+        16.0001,
+        16.4392
+      ]
+    },
+    {
+      "left": "scalar_r16",
+      "right": "local_s4",
+      "equivalent": false,
+      "max_abs_difference": 0.35130675745948636,
+      "differing_intervals": [
+        16.0001,
+        16.4392
+      ]
+    },
+    {
+      "left": "scalar_r16",
+      "right": "const_15.80",
+      "equivalent": false,
+      "max_abs_difference": 0.1999999999999993,
+      "differing_intervals": [
+        15.8001,
+        16.4392
+      ]
+    },
+    {
+      "left": "scalar_r16",
+      "right": "local_s3",
+      "equivalent": false,
+      "max_abs_difference": 0.3293999999999997,
+      "differing_intervals": [
+        16.0001,
+        16.4392
+      ]
+    },
+    {
+      "left": "scalar_r16",
+      "right": "local_s5",
+      "equivalent": false,
+      "max_abs_difference": 0.36599999999999966,
+      "differing_intervals": [
+        16.0001,
+        16.4392
+      ]
+    },
+    {
+      "left": "v46_rule",
+      "right": "local_s4",
+      "equivalent": true,
+      "max_abs_difference": 0.0,
+      "differing_intervals": null
+    },
+    {
+      "left": "v46_rule",
+      "right": "const_15.80",
+      "equivalent": false,
+      "max_abs_difference": 0.1999999999999993,
+      "differing_intervals": [
+        15.8001,
+        16.2392
+      ]
+    },
+    {
+      "left": "v46_rule",
+      "right": "local_s3",
+      "equivalent": false,
+      "max_abs_difference": 0.08780000000000143,
+      "differing_intervals": [
+        16.0001,
+        16.1098
+      ]
+    },
+    {
+      "left": "v46_rule",
+      "right": "local_s5",
+      "equivalent": false,
+      "max_abs_difference": 0.07319999999999993,
+      "differing_intervals": [
+        16.0001,
+        16.0878
+      ]
+    },
+    {
+      "left": "local_s4",
+      "right": "const_15.80",
+      "equivalent": false,
+      "max_abs_difference": 0.1999999999999993,
+      "differing_intervals": [
+        15.8001,
+        16.2392
+      ]
+    },
+    {
+      "left": "local_s4",
+      "right": "local_s3",
+      "equivalent": false,
+      "max_abs_difference": 0.08780000000000143,
+      "differing_intervals": [
+        16.0001,
+        16.1098
+      ]
+    },
+    {
+      "left": "local_s4",
+      "right": "local_s5",
+      "equivalent": false,
+      "max_abs_difference": 0.07319999999999993,
+      "differing_intervals": [
+        16.0001,
+        16.0878
+      ]
+    },
+    {
+      "left": "const_15.80",
+      "right": "local_s3",
+      "equivalent": false,
+      "max_abs_difference": 0.1999999999999993,
+      "differing_intervals": [
+        15.8001,
+        16.2392
+      ]
+    },
+    {
+      "left": "const_15.80",
+      "right": "local_s5",
+      "equivalent": false,
+      "max_abs_difference": 0.1999999999999993,
+      "differing_intervals": [
+        15.8001,
+        16.2392
+      ]
+    },
+    {
+      "left": "local_s3",
+      "right": "local_s5",
+      "equivalent": false,
+      "max_abs_difference": 0.14639999999999986,
+      "differing_intervals": [
+        16.0001,
+        16.1098
+      ]
+    }
+  ],
+  "versus_scalar": {
+    "v46_rule": {
+      "max_abs_difference": 0.35130675745948636,
+      "differing_intervals": [
+        16.0001,
+        16.4392
+      ],
+      "sign": "more_permissive"
+    },
+    "local_s4": {
+      "max_abs_difference": 0.35130675745948636,
+      "differing_intervals": [
+        16.0001,
+        16.4392
+      ],
+      "sign": "more_permissive"
+    },
+    "const_15.80": {
+      "max_abs_difference": 0.1999999999999993,
+      "differing_intervals": [
+        15.8001,
+        16.4392
+      ],
+      "sign": "more_permissive"
+    },
+    "local_s3": {
+      "max_abs_difference": 0.3293999999999997,
+      "differing_intervals": [
+        16.0001,
+        16.4392
+      ],
+      "sign": "more_permissive"
+    },
+    "local_s5": {
+      "max_abs_difference": 0.36599999999999966,
+      "differing_intervals": [
+        16.0001,
+        16.4392
+      ],
+      "sign": "more_permissive"
+    }
+  },
+  "allowance_table": [
+    {
+      "energy": 15.0,
+      "scalar_r16": 0.0,
+      "v46_rule": 0.0,
+      "local_s4": 0.0,
+      "const_15.80": 0.0,
+      "local_s3": 0.0,
+      "local_s5": 0.0
+    },
+    {
+      "energy": 15.5,
+      "scalar_r16": 0.0,
+      "v46_rule": 0.0,
+      "local_s4": 0.0,
+      "const_15.80": 0.0,
+      "local_s3": 0.0,
+      "local_s5": 0.0
+    },
+    {
+      "energy": 15.8,
+      "scalar_r16": 0.0,
+      "v46_rule": 0.0,
+      "local_s4": 0.0,
+      "const_15.80": 0.0,
+      "local_s3": 0.0,
+      "local_s5": 0.0
+    },
+    {
+      "energy": 15.9,
+      "scalar_r16": 0.0,
+      "v46_rule": 0.0,
+      "local_s4": 0.0,
+      "const_15.80": 0.09999999999999964,
+      "local_s3": 0.0,
+      "local_s5": 0.0
+    },
+    {
+      "energy": 16.0,
+      "scalar_r16": 0.0,
+      "v46_rule": 0.0,
+      "local_s4": 0.0,
+      "const_15.80": 0.1999999999999993,
+      "local_s3": 0.0,
+      "local_s5": 0.0
+    },
+    {
+      "energy": 16.05,
+      "scalar_r16": 0.05000000000000071,
+      "v46_rule": 0.25000000000000355,
+      "local_s4": 0.25000000000000355,
+      "const_15.80": 0.25,
+      "local_s3": 0.20000000000000284,
+      "local_s5": 0.30000000000000426
+    },
+    {
+      "energy": 16.1,
+      "scalar_r16": 0.10000000000000142,
+      "v46_rule": 0.43920675745948756,
+      "local_s4": 0.43920675745948756,
+      "const_15.80": 0.3000000000000007,
+      "local_s3": 0.4000000000000057,
+      "local_s5": 0.43920675745948756
+    },
+    {
+      "energy": 16.2,
+      "scalar_r16": 0.1999999999999993,
+      "v46_rule": 0.43920675745948756,
+      "local_s4": 0.43920675745948756,
+      "const_15.80": 0.3999999999999986,
+      "local_s3": 0.43920675745948756,
+      "local_s5": 0.43920675745948756
+    },
+    {
+      "energy": 16.25,
+      "scalar_r16": 0.25,
+      "v46_rule": 0.43920675745948756,
+      "local_s4": 0.43920675745948756,
+      "const_15.80": 0.43920675745948756,
+      "local_s3": 0.43920675745948756,
+      "local_s5": 0.43920675745948756
+    },
+    {
+      "energy": 16.3,
+      "scalar_r16": 0.3000000000000007,
+      "v46_rule": 0.43920675745948756,
+      "local_s4": 0.43920675745948756,
+      "const_15.80": 0.43920675745948756,
+      "local_s3": 0.43920675745948756,
+      "local_s5": 0.43920675745948756
+    },
+    {
+      "energy": 16.44,
+      "scalar_r16": 0.43920675745948756,
+      "v46_rule": 0.43920675745948756,
+      "local_s4": 0.43920675745948756,
+      "const_15.80": 0.43920675745948756,
+      "local_s3": 0.43920675745948756,
+      "local_s5": 0.43920675745948756
+    },
+    {
+      "energy": 17.0,
+      "scalar_r16": 0.43920675745948756,
+      "v46_rule": 0.43920675745948756,
+      "local_s4": 0.43920675745948756,
+      "const_15.80": 0.43920675745948756,
+      "local_s3": 0.43920675745948756,
+      "local_s5": 0.43920675745948756
+    }
+  ],
+  "matched_state": {
+    "states": 19488,
+    "boundary_states": 1294,
+    "boundary_bid_differences": 1294,
+    "boundary_protected_mean": 1.5428205427234645,
+    "outside_states": 18194,
+    "outside_bid_differences": 0,
+    "outside_max_abs_protected": 1.8829382497642652e-13
+  },
+  "proposition": "Let a_R(E)=min(delta, max(0,E-R(E))). If a_R1(E)=a_R2(E) for all E, the reserve rows are identical in effect and the feasible bidding sets coincide. The condition is sufficient, not necessary: a different RHS can still produce the same feasible set if other constraints bind.",
+  "identifiability": "Any two reserve curves with the same a_R are observationally equivalent in the bid LP. In particular, V46 and local_s4 are equivalent; V46 and scalar_r16 differ on (16,16+delta); V46 and const_15.80 cross at 16.05 MWh; the constant is more permissive below the crossing, V46 above it.",
+  "caveats": "The equivalence is for the stated reserve row and fixed scenario set. It does not imply equal long-term economic value; it only implies equal feasible bids and equal LP value at the same state."
+}

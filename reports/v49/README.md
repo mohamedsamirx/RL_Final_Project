@@ -1,0 +1,389 @@
+# V49: Identifiable reserve decisions, corrected boundary, and long-term advantage
+
+**Status:** completed. V49 corrects the V47 efficiency constant, proves the
+effective-constraint equivalence, decomposes the delayed-spike loss, and tests
+whether the reserve shadow price predicts the realized long-term advantage of a
+boundary intervention.
+
+The headline result is negative and useful:
+
+> The reserve shadow price is a local marginal value. It is positive at every
+> boundary state we examined, but it does not rank the realized long-term
+> advantage. In the 28 largest action-differing states the Spearman
+> correlation is **−0.098**; the same event contains a **+833.9 AUD** and a
+> **−584.5 AUD** intervention, both with positive shadow prices.
+
+This closes the V47/V48 empirical stage and supports a sharper research story:
+**constraint relevance, decision representability, and long-term value are
+three different questions.**
+
+---
+
+## 1. Efficiency correction: \(\delta=0.4392067575\), not 0.438596
+
+The actual simulator battery (`scripts/v25_common.py`) uses
+`eta_discharge=0.94868`, not 0.95. Therefore
+
+\[
+\delta=\frac{P_{\max}\Delta t}{\eta_d}
+=\frac{5(1/12)}{0.94868}
+=0.43920675745948756\text{ MWh}.
+\]
+
+| Quantity | Old V47 | Corrected |
+|---|---:|---:|
+| Layer width | 0.4385964912 | **0.4392067575** |
+| Fraction of capacity | 2.1929% | **2.1960%** |
+| Scalar redundant at | 16.4385964912 | **16.4392067575** |
+| V46 redundant at | 16.0877192982 | **16.0878413515** |
+| Max effective difference vs scalar | 0.3508771930 | **0.3513654060** |
+
+The previously reported 12 bid differences at \(E=16.439152\) are **inside**
+the corrected layer. They were not solver degeneracy. After the correction the
+matched-state audit gives:
+
+| SOC band | States | Bid differences |
+|---|---:|---:|
+| \(E\le16\) | 16,834 | **0** |
+| \(16<E<16.439207\) | 1,294 | **1,294** |
+| \(E\ge16.439207\) | 1,360 | **0** |
+
+All 1,294 boundary states have a positive protected-discharge difference:
+mean +1.543 MW, maximum +3.999 MW. The boundary-local policy still reproduces
+V46 exactly on all 14 events (max revenue and spike difference 0.0).
+
+---
+
+## 2. Effective-constraint equivalence
+
+The only reserve-dependent constraint in the bid LP is
+
+\[
+\frac{\Delta t}{\eta_d}\sum_{b:p_b<5000}q_b
+\le \max(0,E-R(E)).
+\]
+
+The physical power row implies the left-hand side is at most \(\delta\).
+Define the **effective protected allowance**
+
+\[
+a_R(E)=\min\{\delta,\max(0,E-R(E))\}.
+\]
+
+**Proposition.** If \(a_{R_1}(E)=a_{R_2}(E)\) for every \(E\), then the two
+reserve rows are identical in effect and the feasible bidding sets coincide.
+The condition is sufficient, not necessary: a different right-hand side can
+still produce the same feasible set if other constraints bind.
+
+**Corollary (identifiability).** Any two reserve curves with the same
+\(a_R\) are observationally equivalent in the bid LP. The portion of a reserve
+curve above the saturation point cannot affect bids.
+
+Verified classes:
+
+- **V46 \(\equiv\) boundary-local slope −4.** Both have
+  \(a(E)=\min\{\delta,5(E-16)_+\}\).
+- **V46 \(\ne\) scalar \(R=16\).** They differ exactly on
+  \((16,16.439207)\).
+- **V46 \(\ne\) constant 15.80.** They cross at **16.05 MWh** and rejoin at
+  **16.239207 MWh**:
+  - \(15.8<E<16.05\): the constant is more permissive;
+  - \(16.05<E<16.239207\): V46 is more permissive;
+  - \(E\ge16.239207\): both are unrestricted.
+
+Allowance table (MWh):
+
+| \(E\) | Scalar 16 | V46 | Constant 15.80 |
+|---:|---:|---:|---:|
+| 15.80 | 0 | 0 | 0 |
+| 15.90 | 0 | 0 | 0.100 |
+| 16.00 | 0 | 0 | 0.200 |
+| 16.05 | 0.050 | 0.250 | 0.250 |
+| 16.10 | 0.100 | 0.439 | 0.300 |
+| 16.20 | 0.200 | 0.439 | 0.400 |
+| 16.25 | 0.250 | 0.439 | 0.439 |
+| 16.44 | 0.439 | 0.439 | 0.439 |
+
+The V46 and constant policies are not just different parameterizations of the
+same curve. They make **opposite trades at low versus high inventory**: the
+constant sells more aggressively below 16.05, V46 above it. That is the entire
+remaining behavioral difference.
+
+Artifacts: `reports/v49/v49_equivalence.json`,
+`v49_allowance_table.csv`, `v49_allowance_grid.csv`.
+
+---
+
+## 3. Spike decomposition: the inserted spike is not the loss
+
+V47's 24 h delayed-spike case reported a 1,636.33 AUD loss and a 1,792.61 AUD
+spike-revenue loss. Interval-by-interval decomposition shows the aggregate
+figure is misattributed if read as the inserted spike's value.
+
+| Component | AUD |
+|---|---:|
+| Inserted spike interval (t=773) | **0.000** |
+| Other spike intervals | **−1,792.614** |
+| Non-spike intervals | +174.918 |
+| All rewards | −1,617.696 |
+| Terminal adjustment | −18.631 |
+| Total | **−1,636.327** |
+
+The inserted spike clears **5 MW under both policies**, so its own revenue
+difference is zero at 5,000, 10,000 and 20,000 AUD/MWh. The entire spike loss
+appears at a **later historical spike** at t=832 (10,031 AUD/MWh), where the
+scalar discharges 2.147 MW and the rule discharges 0. The inserted spike
+changes the subsequent trajectory and leaves the rule empty at that later
+scarcity interval. The 5k/10k/20k invariance is therefore expected: the
+inserted interval clears the same quantity at all three prices.
+
+This is a more precise statement:
+
+> A delayed spike can change the trajectory so that a **later** scarcity
+> interval is missed. The aggregate spike metric measures that downstream
+> effect, not the inserted interval itself.
+
+Artifact: `reports/v49/v49_spike_decomposition.json`.
+
+---
+
+## 4. Counterfactual advantage: local shadow is not enough
+
+At each selected boundary state we compare two branches:
+
+- **reference:** scalar bid at the state, then scalar policy afterward;
+- **intervention:** V46 bid at the same state, then scalar policy afterward.
+
+The realized advantage is
+
+\[
+A(s,a_{\mathrm{V46}})
+=\sum_t r_t^{\mathrm{intervention}}
+-\sum_t r_t^{\mathrm{reference}}
++\text{terminal}\cdot(E_T^{\mathrm{intervention}}-E_T^{\mathrm{reference}}).
+\]
+
+Future prices are used to **measure** consequences, not to choose actions.
+
+### 4.1 Most bid differences do not clear
+
+In the one-state-per-event pilot, 11 of 14 sampled boundary states had **zero
+realized discharge difference**: the extra protected bid did not clear at the
+actual price. The bid-feasible difference is not the same as an action
+difference. This is the decision-point phenomenon: only states where the
+extra quantity clears matter.
+
+A scan of all 1,294 boundary states found **100** states with a nonzero
+cleared discharge difference. The counterfactual below is run on the **28**
+with the largest cleared difference per event (top two per event). The
+selection is deterministic and does not use future advantage.
+
+### 4.2 Results
+
+| Statistic | Value |
+|---|---:|
+| Counterfactual states (of 100 action-differing) | **28** |
+| Mean advantage | **+61.91 AUD** |
+| Median advantage | +32.41 |
+| Min / max | **−584.50 / +833.91** |
+| Positive / negative | **21 / 7** |
+| Mean reserve shadow | 67.70 AUD/MWh |
+| Pearson(shadow, advantage) | 0.330 |
+| Spearman(shadow, advantage) | **−0.098** |
+
+The shadow price is positive at **all 28** states. It still fails to rank the
+realized advantage. The clearest pair is inside `v27_val_2024_02_cluster`:
+
+| t | Price | Cleared Δ MW | Shadow | Local estimate | Realized advantage |
+|---:|---:|---:|---:|---:|---:|
+| 443 | 300 | 3.306 | 72.09 | +20.93 | **−584.50** |
+| 516 | 3027 | 3.806 | 172.63 | +57.71 | **+833.91** |
+
+Both have positive shadow; one loses 584 AUD and the other gains 834 AUD. The
+local estimate (shadow × released MWh) is not just noisy; it is an order of
+magnitude too small and cannot distinguish the sign.
+
+Other examples:
+
+- `v27_val_2024_11_long` t=2216: shadow 98.32, realized **−55.32**.
+- `v27_val_2025_04_short` t=1073: shadow 62.19, realized **+212.42**.
+- `v27_val_2025_02_short` t=2153: shadow 48.57, realized **+17.40**.
+
+The local dual measures the marginal value of relaxing the reserve row at the
+current LP. It does not account for the future price path, the option value of
+stored energy, or the later clearing opportunities. A positive shadow is a
+necessary local condition for a beneficial release, not a sufficient one.
+
+Artifact: `reports/v49/v49_advantage.json`, `v49_advantage.csv`,
+`v49_action_states.csv`.
+
+### 4.3 What this establishes
+
+This is the RL diagnostic the V38 note asked for:
+
+> A large reserve shadow price does **not** predict a positive long-term
+> intervention advantage.
+
+It connects the KKT/local-sensitivity mathematics to the central RL problem of
+long-term consequences. It also explains why the fine-constant and spike
+results are not contradictory: the policy's mean gain and its tail loss both
+come from a small number of states where the extra protected bid actually
+clears, and the sign depends on what happens afterward.
+
+**Caveat:** the counterfactual branch changes one interval and then follows the
+scalar reference. It is not a full dynamic-programming advantage. The 28-state
+sample is selected from 100 action-differing states and comes from the reused
+V27 events. The result is a simulator diagnostic, not a theorem.
+
+---
+
+## 5. V48 pre-data amendment
+
+V48's original freeze is preserved. A pre-data amendment (`V48-A1`) corrects
+two implementation details before any 2026-12 data exist:
+
+1. **Bootstrap rule made explicit.** The original prose said a bootstrap
+   interval containing zero is inconclusive, but the implementation's support
+   rule did not check the interval. The effective rule requires both 95% day
+   bootstrap lower bounds > 0.
+2. **Boundary diagnostic corrected.** The secondary occupancy diagnostic now
+   uses `eta_discharge=0.94868`, giving \(16<E<16.439207\).
+3. **Runtime dependencies pinned.** The effective runner and imported
+   simulation/LP dependencies are SHA256-pinned.
+
+Original protocol hash:
+`9ac6a3f1ce86cde0c9c6f0c27ac84e325e0b4b9b48eaf64c9d25ee94c6001a92`
+
+Amendment hash:
+`99da7f99f601b7ced1a2444faa545d5d5bd4dff2f56198ab0153188ec3e2de61`
+
+Effective protocol hash:
+`13c8f0a40e2089cde9005a169d9de7a37b313e33a9f4cc0b0abb01f5b17688bf`
+
+Effective runner: `scripts/v48_prospective_eval_v2.py`
+
+The effective status remains **pending**; all 16 archive URLs returned 404 on
+2026-11-16. No data were evaluated. The course deadline 2026-12-03 remains
+before the window ends; no shortening, no partial-data substitution.
+
+---
+
+## 6. Repositioned research narrative
+
+The V46/V47 results do **not** establish a superior learned adaptive
+controller. The tuned constant \(R=15.80\) captures:
+
+- **83.2%** of the V46 panel gain;
+- **92.3%** of the complement gain;
+- **90.1%** of the total 14-event gain over \(R=16\).
+
+The residual SOC-feedback advantage is small, event-concentrated, and not
+statistically strong. The correct narrative is:
+
+> We study when price-contingent inventory constraints change the
+> representational capabilities of battery-bidding optimizers. We identify the
+> narrow SOC region where reserve changes affect feasible bids, characterize
+> the effective-constraint equivalence class, and show that local constraint
+> sensitivity does not predict the long-term economic value of exercising that
+> flexibility.
+
+This unifies the project:
+
+\[
+\boxed{
+\begin{aligned}
+\text{Constraint change}
+&\longrightarrow \text{feasible-action change}
+\quad\text{(V49 §2)}\\
+&\longrightarrow \text{realized action change}
+\quad\text{(V49 §4.1)}\\
+&\longrightarrow \text{long-term advantage}
+\quad\text{(V49 §4.2)}.
+\end{aligned}
+}
+\]
+
+Not every constraint change changes actions; not every action change is
+profitable; not every profitable local relaxation has a positive shadow price
+that ranks it. That is a stronger and more defensible contribution than
+another reserve-parameter search.
+
+---
+
+## 7. Next stage
+
+The empirical policy search is closed for the course project. The remaining
+work should be one of:
+
+1. **Prospective test (V48).** Pending until 2026-12-07; report as pending on
+   2026-12-03. No new retrospective sweeps.
+2. **Representability (Experiment F).** A separate reduced-model inverse test:
+   can V46's boundary target bids be generated by a common concave continuation
+   value without the reserve relaxation? This is implementability, not
+   economic value. It should not be forced into the 0.24% revenue claim.
+3. **Decision-point policy improvement.** A future method that uses the
+   intersection of (i) a cleared-action difference, (ii) a positive
+   counterfactual advantage estimate, and (iii) a conservative lower bound.
+   The 28-state audit is a diagnostic, not a trained controller; a real method
+   needs fresh data and pre-registration.
+
+No new reserve sweep is justified. The December window stays frozen.
+
+---
+
+## 8. Reproduction
+
+```bash
+cd /home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning
+export PYTHONPATH=src:scripts:.
+
+# corrected boundary and matched-state audit
+python scripts/v47_boundary.py --workers 8
+python scripts/v47_matched_state.py --workers 8
+
+# effective-constraint equivalence
+python scripts/v49_equivalence.py
+
+# delayed-spike interval decomposition
+python scripts/v49_spike_decompose.py
+
+# counterfactual advantage (scan all boundary states, select clearing states)
+python scripts/v49_advantage.py --workers 8 --scan
+
+# V48 pre-data amendment and effective pending status
+python scripts/v48_amend_01.py
+python scripts/v48_prospective_eval_v2.py --status
+```
+
+Artifacts:
+
+- `reports/v49/v49_equivalence.json`, `v49_allowance_table.csv`,
+  `v49_allowance_grid.csv`.
+- `reports/v49/v49_spike_decomposition.json`, `v49_spike_decomposition.csv`.
+- `reports/v49/v49_advantage.json`, `v49_advantage.csv`,
+  `v49_action_states.csv`.
+- `reports/v48/v48_amendment_01.json`,
+  `reports/v48/v48_prospective_status_v2.json`.
+
+---
+
+## 9. Literature note
+
+The relevant prior work cited in the V38 note is verified:
+
+- Ren, Mohajerin Esfahani & Georghiou (2025), *Inverse Optimization via
+  Learning Feasible Regions*, ICML 2025, PMLR 267:51471–51488.
+- Sharma, Benac, Parbhoo & Doshi-Velez (2025), *Decision-Point Guided Safe
+  Policy Improvement*, AISTATS 2025, PMLR 258:2935–2943.
+
+The effective-constraint equivalence is a battery-specific specialization of
+feasible-region inverse optimization, not a claim that inverse constraints or
+observational identifiability are new. The decision-point result is used as
+motivation for restricting the intervention to cleared-action states, not as a
+novelty claim over DPRL.
+
+---
+
+*V49 corrects the physics, proves the equivalence, decomposes the tail, and
+shows that local reserve sensitivity does not rank long-term value. The
+economic story is now a frontier, not a dominance claim.*

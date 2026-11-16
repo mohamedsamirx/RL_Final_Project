@@ -1,6 +1,6 @@
 {
   "method": "baseline-anchored boundary intervention",
-  "delta_mwh": 0.43859649122807015,
+  "delta_mwh": 0.43920675745948756,
   "baseline": "const_15.80",
   "controllers": [
     "const_15.80",

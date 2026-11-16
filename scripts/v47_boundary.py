@@ -46,11 +46,13 @@ import numpy as np
 import pandas as pd
 
 from solar_bidding.model import DT
-from v25_common import CAPACITY, evaluate_event
+from v25_common import CAPACITY, battery, evaluate_event
 from v46_reserve_sweep import BASE, EVENTS_ALL14, RULE, rule_reserve
 
 OUT = Path(__file__).resolve().parents[1] / "reports/v47"
-DELTA = 5.0 * DT / 0.95
+# Use the actual simulator battery efficiency, not an approximate 0.95.
+_BATTERY = battery()
+DELTA = _BATTERY.power_mw * DT / _BATTERY.eta_discharge
 E_REF = 16.0
 
 
@@ -214,9 +216,9 @@ def main() -> None:
         local_s4_max_abs_difference=local["max_abs_difference"],
         local_s4_spike_max_abs_difference=local["spike_max_abs_difference"],
         interpretation=(
-            "If local_s4 is exact on all 14 events, the V46 intervention is "
-            "confined to the 0.438596 MWh boundary layer; the zero crossing "
-            "at 20 MWh is not an identifiable operational parameter."
+            f"If local_s4 is exact on all 14 events, the V46 intervention is "
+            f"confined to the {DELTA:.9f} MWh boundary layer; the zero "
+            f"crossing at 20 MWh is not an identifiable operational parameter."
             if local["max_abs_difference"] <= 1e-9
             else "local_s4 does not reproduce V46 exactly; inspect per-event differences."
         ),
