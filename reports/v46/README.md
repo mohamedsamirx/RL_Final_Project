@@ -11,8 +11,9 @@ separates two claims: the **search/control design** is verified; the **economic
 rule** is verified against the scalar baseline, but no *new* economic
 improvement beyond the SOC-release rule is certified.
 
-The CVaR question is also closed in this report. The V45 finite-candidate
-certificate **382/21 = 18.1904761905 AUD** is a strict lower bound, not the
+The reduced-model CVaR question is also closed in this report. The V45
+finite-candidate certificate **382/21 = 18.1904761905 AUD** is a strict lower
+bound, not the
 continuous value. A cutting-plane exchange over the continuous action set
 certifies the continuous mixed-CVaR inverse value at **24.7065155 AUD**,
 bracketed to about \(3\times10^{-8}\) AUD. The earlier fractional witness
@@ -606,9 +607,10 @@ it is the honest interpretation of the failed enhancement search.
    whose zero crossing is exactly \(E=20\), and a pre-cliff selector without
    that bound picks \(-5.0\), which underperforms the scalar baseline by
    270.36 AUD (0.137%) on the cliff event.
-7. The continuous CVaR inverse value is **24.7065155 AUD**, bracketed to
-   \(3.05\times10^{-8}\) AUD. The V45 finite 382/21 = 18.1904761905 is a
-   strict lower bound; the 315.09 fractional witness is invalid and withdrawn.
+7. The continuous reduced-model CVaR inverse value is **24.7065155 AUD**,
+   bracketed to \(3.05\times10^{-8}\) AUD. The V45 finite
+   382/21 = 18.1904761905 is a strict lower bound; the 315.09 fractional
+   witness is invalid and withdrawn.
 
 ### What is not claimed
 
@@ -727,6 +729,6 @@ Artifacts:
 
 *V46 is a negative-enhancement report with two positive verifications: the
 search failure is fixed and the economic rule is audited; the tempting
-improvements are rejected out-of-sample; and the continuous CVaR extension is
-certified at 24.7065155 AUD, replacing the finite-only 18.190476 bound and
-withdrawing the invalid 315.09 witness.*
+improvements are rejected out-of-sample; and the continuous reduced-model CVaR
+extension is certified at 24.7065155 AUD, replacing the finite-only 18.190476
+bound and withdrawing the invalid 315.09 witness.*
