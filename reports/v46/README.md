@@ -20,6 +20,17 @@ bracketed to about \(3\times10^{-8}\) AUD. The earlier fractional witness
 \(q=(0,0.57,0,0,0,5)\) at 315.09 AUD is **invalid and withdrawn**; the actual
 worst continuous bid is \(q=(0,0.57,4.43,0,0,5)\) at \(E=4\).
 
+**V47 correction (November 2026).** The structural interpretation in §7.1 is
+superseded. V47 shows that the effective reserve constraint differs from the
+scalar only on \(16<E<16.438596\) MWh (2.19% of capacity); a boundary-local
+policy is exactly equivalent to V46 on all 14 events; and the best fine
+constant \(R=15.80\) captures 83.2% of the V46 panel gain. The 14/14 result
+against \(R=16\) stands, but the residual advantage over \(R=15.80\) is
++16.98 AUD/event on the panel and +13.21 on the complement, with a day-level
+cluster interval that includes zero. A 24 h delayed-spike stress also finds a
+1,636.33 AUD loss versus the conservative scalar on the cliff event, while the
+rule still beats the tuned constant. See `reports/v47/README.md`.
+
 The panel is reused. The nine-event complement is out-of-sample with respect to
 parameter selection only; it is not a fresh data holdout. No FWER claim is
 made. December 2026 is frozen and excluded.
@@ -278,6 +289,10 @@ within this 14-event panel, the rule's spike revenue is exactly unchanged, and
 the 5,000 threshold is the structural reason. A spike arriving after a long
 moderate-price discharge could still see lower SOC; the observed first-spike
 deficit is at most 0.232 MWh, but that is an empirical bound, not a theorem.
+V47 supplies the missing counterexample: a 24 h delayed spike on the cliff
+event leaves the rule 1,636.33 AUD below the scalar (1,792.61 AUD less spike
+revenue), even though the rule still beats the tuned constant. The historical
+spike result is conditional on spike timing.
 
 ---
 
@@ -391,6 +406,14 @@ This is algebra, not an empirical cliff: \(-4.25\) is still safe on both panels
 \(-4.5\). Slope \(-4.0\) is the pooled optimum (147.218), \(-4.25\) is safe but
 lower (144.787), and \(-4.5\) and below lose on the panel.
 
+**V47 refinement.** The zero crossing \(R(20)=0\) is algebra, not the
+operational mechanism: the V46 reserve row is already redundant at
+\(E=16.087719\), and the effective intervention is confined to
+\(16<E<16.438596\) MWh. A boundary-local policy that equals V46 only inside
+that layer reproduces all 14 event revenues exactly. The exact slope inside
+the layer is an intertemporal tradeoff; slope \(-5\) is better on 11/14 events
+but loses 424.66 AUD on the cliff. See `reports/v47/README.md`.
+
 ### 7.2 Identification, not a causal-learnability test
 
 A causal expanding-window selector (train on prior events only; highest mean
@@ -448,7 +471,8 @@ event cannot establish a general tail ranking.
 
 **Conclusion.** Pre-cliff revenue does **not identify** \(-4.0\); a mean-based
 causal selector picks the steepest available slope. The hand rule rests on the
-structural zero-crossing bound \(R(20)=0\) and on tail-risk judgment, not on
+boundary-layer release constraint \(16<E<16.438596\) and on tail-risk
+judgment, not on
 pre-cliff revenue. After the cliff, event 14 selects \(-4.0\) (+177.28 AUD), so
 the supported claim is “not identified by pre-cliff revenue,” not the blanket
 “not causally learnable.”
@@ -603,10 +627,11 @@ it is the honest interpretation of the failed enhancement search.
    floors, threshold changes, gate-passers, and curvature all fail to beat the
    base rule on both panels. The threshold change is catastrophically negative
    out-of-sample.
-6. The slope boundary is structural: \(-4.0\) is the largest-magnitude slope
-   whose zero crossing is exactly \(E=20\), and a pre-cliff selector without
-   that bound picks \(-5.0\), which underperforms the scalar baseline by
-   270.36 AUD (0.137%) on the cliff event.
+6. The slope boundary is algebraic: \(-4.0\) is the largest-magnitude slope
+   whose zero crossing is exactly \(E=20\), but V47 shows the effective
+   intervention is the boundary layer \((16,16.438596)\) and \(-4\) is an
+   intertemporal compromise; local \(-5\) improves 11/14 events but loses
+   424.66 AUD on the cliff.
 7. The continuous reduced-model CVaR inverse value is **24.7065155 AUD**,
    bracketed to \(3.05\times10^{-8}\) AUD. The V45 finite
    382/21 = 18.1904761905 is a strict lower bound; the 315.09 fractional
