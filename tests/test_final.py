@@ -66,6 +66,12 @@ def test_deck_has_all_slides_notes_and_key_claims() -> None:
         assert token in joined, token
 
 
+def test_poster_qr_points_to_public_site() -> None:
+    url = (FINAL / "figures/poster_qr_url.txt").read_text().strip()
+    assert url == "https://mohamedsamirx.github.io/rl-final-project-site/"
+    assert "chatgpt.site" not in url
+
+
 def test_deck_and_report_are_rendered() -> None:
     assert (FINAL / "presentation.pdf").stat().st_size > 200_000
     assert (FINAL / "final_report.pdf").stat().st_size > 200_000

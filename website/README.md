@@ -8,13 +8,14 @@ V21–V25 forecast, reserve-selector and dynamics work is preserved in
 fitting, policy recomputation, accounts, database or market submission occurs
 in its interface. Browser controls select actual saved runs.
 
-Production: https://solar-battery-research-samir.starrymacaw7.chatgpt.site
+Public submission site, no login required:
+**https://mohamedsamirx.github.io/rl-final-project-site/**
 
-The Site is **private by default** and requires the owner's sign-in. A course
-reviewer cannot be assumed to have access. Public course sharing remains a
-separate audience choice. The repository's visibility is unchanged. The V21
-reserve selector is included in the source and the generated `dist/`; pushing
-it to the production Site requires the owner's Sites credentials.
+It is published from the separate public repository
+`mohamedsamirx/rl-final-project-site`, which contains only the built
+`website/dist/` output plus `.nojekyll`. The older
+`solar-battery-research-samir.starrymacaw7.chatgpt.site` deployment remains
+owner-private and is not used for the poster QR.
 
 ## Rebuild and preview
 
@@ -78,10 +79,9 @@ runs the LP. `tests/test_v49_website.py` verifies accounting, counterfactual
 endpoint reconciliation, all-14 aggregates, bid-grid provenance, certificate
 qualification, timezone handling, and required controls.
 
-The homepage links the 16-page report, 15-slide deck, audit JSON, and earlier
-research archive. The production Site remains owner-private until the owner
-publishes the generated `dist/`; a public unauthenticated deployment is still a
-submission requirement.
+The homepage links the 16-page report, 15-slide deck, V49 A1 poster, audit
+JSON, and earlier research archive. The public GitHub Pages site is live and
+was tested in a clean browser session at desktop and mobile widths.
 
 ## Presentation behavior
 
@@ -164,7 +164,7 @@ and live in `reports/v22_pcis/`, `reports/v23_reserve_opportunity/` and
 ## Poster
 
 `reports/final/poster.pdf` is the final V49 **A1 landscape** poster,
-841 × 594 mm, with a system diagram, three evidence figures, conclusion-oriented
+841 × 594 mm, with a system diagram, four evidence figures, conclusion-oriented
 captions, and a QR code to the interactive site. The build is
 `python scripts/poster_assets.py` followed by `python scripts/build_v49_poster.py`;
 it is copied to `website/downloads/solar-storage-poster.pdf`. The earlier V21
@@ -172,17 +172,30 @@ poster builder remains in `scripts/build_poster.py` for provenance only.
 
 ## Publication
 
-`.openai/hosting.json` preserves the exact Sites project ID and static output
-directory. Deployment uses the Sites source-workflow helper in a separate staging
-checkout outside this repository, avoiding nested Git metadata here. The source
-credential is supplied through hidden stdin and never saved in this repository.
-`reports/presentation/deployment.json` identifies the deployed source version;
-that provider source commit differs from the main GitHub repository commit.
+The public submission is GitHub Pages:
 
-The current deployment is owner-private. The source and static build are ready;
-the final audience change requires the Sites native tools and the owner’s
-credentials. See `website/DEPLOY.md` for the exact build, package and publish
-sequence. A V21 deployment archive can be generated without credentials with
-the Sites packaging helper; only the publish call needs the owner.
+`https://mohamedsamirx.github.io/rl-final-project-site/`
 
-See `reports/presentation/README.md` for verification and remaining boundaries.
+The public repository `mohamedsamirx/rl-final-project-site` contains only the
+built `dist/` output plus `.nojekyll`. To update it after rebuilding:
+
+```bash
+rm -rf /tmp/rl-final-project-site
+mkdir -p /tmp/rl-final-project-site
+cp -a website/dist/. /tmp/rl-final-project-site/
+touch /tmp/rl-final-project-site/.nojekyll
+cd /tmp/rl-final-project-site
+git init -b main
+git add .
+git commit -m "V49 site update"
+git remote add origin https://github.com/mohamedsamirx/rl-final-project-site.git
+git push --force origin main
+```
+
+GitHub Pages rebuilds automatically. The poster QR is regenerated from
+`V49_SITE_URL=https://mohamedsamirx.github.io/rl-final-project-site/` before
+building the poster.
+
+`.openai/hosting.json` and `reports/presentation/deployment.json` preserve the
+older owner-private ChatGPT Sites deployment. That URL returns 401 and is not
+used for the poster or course reviewers.

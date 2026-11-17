@@ -11,7 +11,7 @@ control course project.
 | `final_report.pdf` | 16-page PDF report. |
 | `presentation.pptx` | 15-slide editable slide deck with speaker notes. |
 | `presentation.pdf` | Rendered slide deck for viewing/submission. |
-| `poster.pdf` | A1 landscape V49 scientific poster with QR code. |
+| `poster.pdf` | A1 landscape V49 scientific poster with public QR code. |
 | `poster.html` | Poster source used for the Chrome print-to-PDF render. |
 | `figures/` | Reproducible figures used by the deliverables. |
 | `final_report.html` | HTML rendering used to produce the report PDF. |
@@ -64,11 +64,12 @@ deck; `matplotlib` and `Pillow` are required for figures.
 
 ## Verification
 
-- Full test suite: **520 passed**.
+- Full test suite: **521 passed**.
 - PPTX validation: **all validations passed**.
 - Report: **16 pages**; deck: **15 slides**; poster: **A1 landscape, 1 page, 531 words**.
 - Provenance manifest: regenerated in `reports/v27/v27_manifest.json`.
-- Research tag: **`v49.3.2`**.
+- Research tag: **`v49.3.2`**; final package tag **`final-v1`**.
+- Public interactive site: **https://mohamedsamirx.github.io/rl-final-project-site/**
 - V48 prospective branch is not pursued; its files remain provenance only.
 
 ## Suggested talk track

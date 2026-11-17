@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 from pathlib import Path
 
@@ -15,6 +16,9 @@ import qrcode
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports/final/figures"
 DATA = ROOT / "website/v49_data.json"
+SITE_URL = os.environ.get(
+    "V49_SITE_URL", "https://mohamedsamirx.github.io/rl-final-project-site/"
+).rstrip("/") + "/"
 
 INK = "#1c1c1a"
 TEAL = "#1f6f63"
@@ -225,7 +229,7 @@ def inverse_figure() -> None:
 
 
 def qr_code() -> None:
-    url = "https://solar-battery-research-samir.starrymacaw7.chatgpt.site"
+    url = SITE_URL
     qr = qrcode.QRCode(version=3, box_size=10, border=2)
     qr.add_data(url)
     qr.make(fit=True)
