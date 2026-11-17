@@ -66,7 +66,7 @@ deck; `matplotlib` and `Pillow` are required for figures.
 
 - Full test suite: **522 passed**.
 - PPTX validation: **all validations passed**.
-- Report: **16 pages**; deck: **15 slides**; poster: **A1 landscape, 1 page, 479 words**.
+- Report: **16 pages**; deck: **15 slides**; poster: **A1 landscape, 1 page, 482 words**.
 - Provenance manifest: regenerated in `reports/v27/v27_manifest.json`.
 - Research tag: **`v49.3.2`**; final package tag **`final-v1`**.
 - Public interactive site: **https://mohamedsamirx.github.io/rl-final-project-site/**
