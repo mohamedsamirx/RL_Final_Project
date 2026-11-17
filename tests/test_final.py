@@ -70,4 +70,4 @@ def test_deck_and_report_are_rendered() -> None:
     assert (FINAL / "presentation.pdf").stat().st_size > 200_000
     assert (FINAL / "final_report.pdf").stat().st_size > 200_000
     assert (FINAL / "poster.pdf").stat().st_size > 200_000
-    assert "Scan for the Boundary Lab" in (FINAL / "poster.html").read_text()
+    assert "Scan for the interactive lab" in (FINAL / "poster.html").read_text()

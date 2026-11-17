@@ -50,26 +50,33 @@ CSVs and independent scientific audits remain authoritative.
 
 ## V49 interactive research experience
 
-The homepage uses three verified interactive surfaces:
+The homepage contains seven verified research surfaces:
 
 - **Boundary Lab.** Sliders for stored energy and release slope update the exact
-  effective allowance and maximum protected-band offer. The calculation uses
-  the actual battery efficiency and power limit; it does not claim a revenue
-  response.
-- **Saved-trajectory replay.** Three reused V27 events, seven days each, with
-  scalar `R = 16`, tuned constant `R = 15.80`, and V46. The browser reads
-  precomputed arrays from `v49_data.json`; it never runs the LP.
-- **Counterfactual fork.** The February 2024 matched states at `t = 443` and
-  `t = 516`. Both have positive reserve shadow prices and opposite realized
-  advantages. Future prices are used to measure the consequence, not to choose
-  the intervention.
+  effective allowance and maximum protected-band offer.
+- **Bidding microscope.** Actual precomputed LP discharge offers by price band
+  for scalar `R = 16`, tuned `R = 15.80`, and V46, with cleared quantities and
+  reserve duals.
+- **Saved-trajectory replay.** Three reused V27 events, seven days each. The
+  cumulative chart is terminal-adjusted net value; timestamps are fixed NEM
+  UTC+10 and never converted by the browser.
+- **Empirical atlas.** All 14 paired events against both scalar baselines,
+  with selection/complement grouping and operating, terminal, net, spike and
+  cycle decomposition.
+- **Counterfactual fork.** February 2024 `t = 443` and `t = 516`, exported to
+  the end of the event. The cumulative endpoint includes the terminal mark and
+  reconciles with −584.50 / +833.91 AUD. A 24 h ↔ full-event toggle is provided.
+- **Inverse-optimization lab.** Event and slope-cap selection, converged vs
+  unresolved joint certificates, reduced/full status, and the reduced-model
+  CVaR certificate.
+- **Research ledger.** Hypothesis → method → outcome for the research families.
 
-`scripts/export_v49_website.py` regenerates `website/v49_data.json` from the
-simulator and records source SHA256 hashes. `website/v49.css` and
-`website/v49.js` contain the editorial layout and interactions. The supplied
-research atlas is stored in `website/assets/v49/`. `tests/test_v49_website.py`
-verifies replay accounting, counterfactual offsets, required controls, and the
-absence of generic default fonts.
+`scripts/export_v49_website.py` regenerates `website/v49_data.json` (schema 2)
+from the simulator and reports, including `experiment`, `bids`, `inverse` and
+full-horizon `counterfactuals`. The browser reads precomputed arrays; it never
+runs the LP. `tests/test_v49_website.py` verifies accounting, counterfactual
+endpoint reconciliation, all-14 aggregates, bid-grid provenance, certificate
+qualification, timezone handling, and required controls.
 
 The homepage links the 16-page report, 15-slide deck, audit JSON, and earlier
 research archive. The production Site remains owner-private until the owner
