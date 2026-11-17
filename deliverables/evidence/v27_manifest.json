@@ -2249,9 +2249,9 @@
       "bytes": 952
     }
   },
-  "code_commit": "d115b933d74957fdc94be5f5d59f177411b17670",
-  "dirty_tree": " M scripts/build_v49_poster.py",
-  "working_tree_diff_sha256": "32a42ecfe0eb35022fcb53d7442c8bcbaf0f56d9dfbe74a3553d3a0bc4838a4b",
+  "code_commit": "47e00e2c7980b8e652589cffaa921da3447a4b4b",
+  "dirty_tree": "",
+  "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-203-generic-x86_64-with-glibc2.35",
   "packages": {
