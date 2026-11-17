@@ -1129,8 +1129,12 @@
       "bytes": 13214
     },
     "tests/test_v49_website.py": {
-      "sha256": "2bc9e83e7cf774e2142b513f57176d72e55c04b2a8098a0aac9b7f9f93737595",
-      "bytes": 6726
+      "sha256": "0cf91e2d9f25f0c0db13d9a02808fbffa29e4fd9ced3a63d18e2fb1ef237383e",
+      "bytes": 7990
+    },
+    "scripts/export_v49_downloads.py": {
+      "sha256": "3eb851dbe18dcf1c14071e61e4d1ce1fc0677211f05849f3e9a0b217b6e69414",
+      "bytes": 5761
     },
     "reports/v49/v49_equivalence.json": {
       "sha256": "1e011a69e2935db8add20cc62a43776884abe9f261c4b701633495652862f360",
@@ -1200,29 +1204,41 @@
       "sha256": "3e4b5dd27858088772d5762e7dfd36cb92fc30f171cf94ae588933a9ffac1922",
       "bytes": 6340
     },
+    "website/downloads/v49_events14.csv": {
+      "sha256": "e1e62c9a1927ac16b690c13844596556e4adaad78424f9fe768c5db9f97fddaa",
+      "bytes": 3309
+    },
+    "website/downloads/v49_verification.json": {
+      "sha256": "f2a33891bbaf8a684dbecb18f4ef55bb8811d2c641754b756ef18225cd93d3e9",
+      "bytes": 1282
+    },
+    "website/downloads/v49_provenance.json": {
+      "sha256": "c5279372763bfa66bfae1574328f4eccb8a949a30974f5fd645210b2a5e59e9c",
+      "bytes": 766
+    },
     "reports/final/README.md": {
-      "sha256": "18d111b743542115348bd376e2733ec4bd953ef7d164703ece749ff97c860f6c",
+      "sha256": "68afdc5a85ae5ef216a431a9cd96580dfc8a47f14557a0428d6f8bc2195d1154",
       "bytes": 3978
     },
     "reports/final/final_report.md": {
-      "sha256": "3654b34961b3770e9f2ee9a645d52a9cbf1bbd05a7c622b3d0c6dd375944f821",
+      "sha256": "66935660868431e405d673fad06eaa8db2ddef72a92daeee803e51b62ea4f470",
       "bytes": 30082
     },
     "reports/final/final_report.pdf": {
-      "sha256": "0288029745d8fecbe14daca06e8f0151a8eac17322b9c6ba2457b4b3d377e4a5",
-      "bytes": 934855
+      "sha256": "889e28e65d83cbf74f241eabda464a5711f874de1df1170b6cba232ff7579175",
+      "bytes": 934854
     },
     "reports/final/final_report.html": {
-      "sha256": "452ca7bffa6dbf673bd52c62840f1b877da4eed23fc5fb7bc08faad74efb2d32",
+      "sha256": "fcd804f5c61b988cdbebe0cea88a43a7d082d214d04fa271def46fb064c44237",
       "bytes": 932672
     },
     "reports/final/presentation.pptx": {
-      "sha256": "31b72d9c9e372aff6150153591b17bf6f0a72d9c31437dd09bee89f88d5d2664",
-      "bytes": 692014
+      "sha256": "72e1256283015616770fe8204d745c02a6636a3a5c8267b1bcb8dceed7e06b7c",
+      "bytes": 692013
     },
     "reports/final/presentation.pdf": {
-      "sha256": "545aaf7ca435b8f7bccf65ce8509ac0cb0cce429b0f7c2ad1457180ded30c3d1",
-      "bytes": 749645
+      "sha256": "3310324745814efde7435b8a80d03e61964e430b7edcc516f199c82f305d2c13",
+      "bytes": 749644
     },
     "reports/final/figures/fig1_economic.png": {
       "sha256": "8d6d89a5026800a91c48917c95ea0ff694f1353966982a774d43900b5966ac34",
@@ -1253,44 +1269,44 @@
       "bytes": 7822
     },
     "scripts/final_deck.py": {
-      "sha256": "7e09bc99cd73c3144203f585067d0798a1469b2b899bca5a7b1d69e662bb2f5e",
+      "sha256": "a5315784f52b99783a3f5dce50f0bba4e10513cf7a152a56c750e3a0c1862ee7",
       "bytes": 29129
     },
     "scripts/poster_assets.py": {
-      "sha256": "d6984346c493641d424e04fc2664b67d1b91e457eee1f1f7528d9d0331472874",
-      "bytes": 11304
+      "sha256": "663ed3e4f2ea8b861095cc7d603eae2376eee210c70a8e1bfea1830f1cb98886",
+      "bytes": 11307
     },
     "scripts/build_v49_poster.py": {
-      "sha256": "e8e953676ff922fb352ef76b5ae52f4abe890be58a10c970c68a57c3da21c819",
-      "bytes": 15715
+      "sha256": "029bd07386c69bf63460e8f39e644fbc912677bb8fe688e5fa47d24dfce6c326",
+      "bytes": 15424
     },
     "reports/final/poster.html": {
-      "sha256": "b30d6805f5df4e1e025003fa4be148f6f687ff7687de022836d03f5b8d1f6bd5",
-      "bytes": 13870
+      "sha256": "5f1f2988d61edb9b97ee751d7bf8f7be3a7dafd4a2a6b0794f527ff266a65b5c",
+      "bytes": 13579
     },
     "reports/final/poster.pdf": {
-      "sha256": "d77c8c0d34ede87b641976506f9847b7e9b4b4ecdb816e025e897eb5aeb56ebf",
-      "bytes": 738271
+      "sha256": "9bdcdcedccef20c998028a91d7a70913c11e4d48838b3240853b2008483f1535",
+      "bytes": 779478
     },
     "reports/final/figures/poster_atlas.svg": {
       "sha256": "a325c612764e2d366641461019aa96c18f151695102c028d2933be9a3778289f",
       "bytes": 32449
     },
     "reports/final/figures/poster_boundary_bids.png": {
-      "sha256": "4f4b68f5725fc309d1224da403e91d192cbe570ccbe9525b716da2c682fe1d93",
-      "bytes": 180567
+      "sha256": "1a4b880311af075826416e81012cf0cc9114e1871821343176ab83c3f43b516d",
+      "bytes": 195911
     },
     "reports/final/figures/poster_economic14.png": {
-      "sha256": "40e4939d45f325ebac7df55deae6425244e1cd914bbf9df29950ff9d29a07b52",
-      "bytes": 174900
+      "sha256": "56abb95cb18b1297b7195951c079d3ce73359eab8892dbe6c3300031297f28a8",
+      "bytes": 206454
     },
     "reports/final/figures/poster_inverse.png": {
-      "sha256": "4b083131ff28206d5e9f090e07c1b94f79ff824d4a8c143b68920a51d2ff452d",
-      "bytes": 133056
+      "sha256": "b27202ce0e730eef769e0ee94bbb582a994dc54b1a6a65117c6d25d6c686dca1",
+      "bytes": 137152
     },
     "reports/final/figures/poster_counterfactual.png": {
-      "sha256": "145d9f0a43cbbbb4f7f732b02db64f5b4fbeb6ef7b2ea2f399c6c01e15086207",
-      "bytes": 259671
+      "sha256": "3af721bc18f95ed08ee1cbaddf4f71e352131b0805c54dc63ac7b3525eeeaca1",
+      "bytes": 276457
     },
     "reports/final/figures/poster_qr.svg": {
       "sha256": "30b18cc29b4506255d134c592aca35836952ea6dc7b1f5493814f77b2bb3d505",
@@ -1305,36 +1321,40 @@
       "bytes": 55
     },
     "deliverables/README.md": {
-      "sha256": "27a3faca8108ca8935346e657f434e29e552ce2c953b094fd3f69fbd7f21e46a",
-      "bytes": 3294
+      "sha256": "737e46b79f39e11787a8937f832371a691dad80ad5bcb24ccf92ee50ae9b41fd",
+      "bytes": 3814
     },
     "deliverables/report/final_report.pdf": {
-      "sha256": "0288029745d8fecbe14daca06e8f0151a8eac17322b9c6ba2457b4b3d377e4a5",
-      "bytes": 934855
+      "sha256": "889e28e65d83cbf74f241eabda464a5711f874de1df1170b6cba232ff7579175",
+      "bytes": 934854
     },
     "deliverables/slides/presentation.pdf": {
-      "sha256": "545aaf7ca435b8f7bccf65ce8509ac0cb0cce429b0f7c2ad1457180ded30c3d1",
-      "bytes": 749645
+      "sha256": "3310324745814efde7435b8a80d03e61964e430b7edcc516f199c82f305d2c13",
+      "bytes": 749644
     },
     "deliverables/slides/presentation.pptx": {
-      "sha256": "31b72d9c9e372aff6150153591b17bf6f0a72d9c31437dd09bee89f88d5d2664",
-      "bytes": 692014
+      "sha256": "72e1256283015616770fe8204d745c02a6636a3a5c8267b1bcb8dceed7e06b7c",
+      "bytes": 692013
     },
     "deliverables/poster/poster.pdf": {
-      "sha256": "d77c8c0d34ede87b641976506f9847b7e9b4b4ecdb816e025e897eb5aeb56ebf",
-      "bytes": 738271
+      "sha256": "9bdcdcedccef20c998028a91d7a70913c11e4d48838b3240853b2008483f1535",
+      "bytes": 779478
     },
     "deliverables/evidence/v49_3_2_audit.md": {
       "sha256": "3e4b5dd27858088772d5762e7dfd36cb92fc30f171cf94ae588933a9ffac1922",
       "bytes": 6340
     },
+    "deliverables/evidence/CODE_ACCESS.md": {
+      "sha256": "19378e7569f564568c755bb405c63ed2e7bf1b7dadfd16bbb2b1dfdcd1cc3cf8",
+      "bytes": 1283
+    },
     "website/index.html": {
-      "sha256": "d16bc9109a8c4b45baa3e7540cc71fa910096bb3acb4ec02163b76e2762c0c3f",
-      "bytes": 31823
+      "sha256": "1c96780a0b60ec14dc7682266669c8e8f444de8388870ae841df2b020e45695f",
+      "bytes": 32303
     },
     "website/archive.html": {
-      "sha256": "2a9467ea4ecebce70af555a4130910f868752cc10bc6f0cfb56e4c465d83a643",
-      "bytes": 13007
+      "sha256": "bf1cef0169e52ddf48eb1dc8a773e023f6502285d8c8a1ba6f61b0157b19b161",
+      "bytes": 13052
     },
     "website/v49.css": {
       "sha256": "f32706d3b68178a05a9ebde66c5800c1e73289aea756e603d2d0d3ef511bb463",
@@ -2229,7 +2249,7 @@
       "bytes": 952
     }
   },
-  "code_commit": "1587b17319d9751d2fdfe79cff7aba4faeb68a72",
+  "code_commit": "8a3399abccf409086a7e935531164f9acec13a3e",
   "dirty_tree": "",
   "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
@@ -2273,7 +2293,7 @@
     "V47: boundary-layer mechanism verified. Dmax=5*DT/0.94868=0.4392067575 MWh (2.196% of capacity); V46's reserve row is redundant at 16+Dmax/5=16.087841 while scalar is redundant at 16+Dmax=16.439207; the effective constraint differs only on (16,16.439207). A boundary-local policy (V46 inside the layer, R=16 outside) reproduces V46 exactly on all 14 events (max revenue/spike difference 0.0). Matched-state LP audit: 19,488 states; all 1,294 boundary states differ (mean +1.543 MW protected discharge, max +3.999 MW, shadow mean -43.19), 16,834 at/below 16 and 1,360 above-boundary states have zero difference; the prior 12 outside cases are inside the corrected layer. Fine constant challenge: best panel-five constant is R=15.80 (+84.159 panel, +159.614 complement), capturing 83.2% of the V46 panel gain; the rule still wins mean (+16.976 panel, +13.205 complement) but only 5/14 events and the day cluster CI [-3.296,8.044] includes zero; the rule's panel day CVaR95 is -11.203 vs -61.178 for the constant, a tail advantage. Local slope sensitivity: local -3 -27.154, local -5 -10.448 (11/14 wins but -424.659 on the cliff), local -10 -90.481, local zero -82.328; the cliff is a boundary-layer intertemporal sensitivity, not the 20 MWh zero crossing. Delayed-spike stress: short delays (5 min-3 h) rule-scalar +141.720 mean/+84.165 min, spike delta 0; long delays (6-24 h) rule-scalar -57.776 mean/-1,636.327 min, worst on the cliff at 24 h; interval decomposition shows the inserted spike contributes 0 and the -1,792.614 spike loss is at a later historical spike t=832 (10,031 AUD/MWh) where scalar discharges 2.147 MW and the rule 0; rule still beats const 15.80 in all stress cases (min -4.653). Baseline-anchored hybrids all lose on the panel (-229 to -328) while helping the complement; constant and feedback are substitutes, not complements. V46's 14/14 vs R=16 stands, but the correct baseline is R=15.80, and the zero-crossing interpretation is superseded by the boundary layer.",
     "V48-A1 pre-data amendment: original V48 freeze preserved (protocol hash 9ac6a3f1ce86cde0c9c6f0c27ac84e325e0b4b9b48eaf64c9d25ee94c6001a92, code hash 00632c7b7666f298e0032cafcca19c153e83ef022f36b37b255ad8abfcac5c26). Amendment hash 99da7f99f601b7ced1a2444faa545d5d5bd4dff2f56198ab0153188ec3e2de61; effective protocol hash 13c8f0a40e2089cde9005a169d9de7a37b313e33a9f4cc0b0abb01f5b17688bf; effective runner scripts/v48_prospective_eval_v2.py with code hash 3992bea43d02b83dc0e578d0bdd47370001430a2d467b1be3261328980d96fe7. Changes: support now requires both 95% day-bootstrap lower bounds >0; boundary occupancy uses eta_discharge=0.94868 (16<E<16.439206757); runtime dependencies SHA256-pinned. All 16 archive URLs still 404 on 2026-11-16; effective status pending, no data evaluated.",
     "V49: effective-constraint equivalence verified with actual eta_discharge=0.94868, delta=0.43920675745948756. a_R(E)=min(delta,max(0,E-R(E))); equal a_R implies identical reserve-row effect and feasible bidding sets. V46==local_s4; V46 vs scalar differ on (16,16.439207); V46 vs const 15.8 cross at 16.05 and rejoin at 16.239207 (constant more permissive below 16.05, V46 above). Corrected matched-state: 19,488 states; all 1,294 boundary states differ (mean +1.543 MW), 16,834 at/below 16 and 1,360 above-boundary states have zero difference. Delayed-spike decomposition: inserted spike t=773 delta 0; loss at later historical spike t=832 (10,031 AUD/MWh) -1,792.614; non-spike +174.918; terminal -18.631; total -1,636.327. Counterfactual advantage on 28 selected states from 100 action-differing boundary states: mean +61.91 AUD, median +32.41, min -584.50, max +833.91, 21 positive/7 negative; mean shadow 67.70; Pearson 0.330, Spearman -0.098. The 2024_02 cluster contains both a +833.91 and a -584.50 intervention, both with positive shadow (172.63 and 72.09). Local reserve dual does not rank long-term advantage. Representability (Experiment F): the reduced risk-neutral six-band discharge-only normal-cone LP gives nonrepresentable slacks 17.577, 10.223, 6.558 for 2024_02 cluster t=516, 2024_11 long t=2216, and 2025_04 short t=1073. The full single-state 10-band CVaR/charging KKT LP gives zero slack; after reconstructing V from the inverse supporting hyperplanes (no invalid left-flat line), the forward LP reproduces the target bid with max q difference <4e-9 MW and objective regret <3e-8 AUD, so it is a valid single-state certificate. The controlled joint three-state full CVaR/charging test has no representable case in 18 configurations: 13 converged fixed-weight certificates, 5 unconverged; converged unbounded slacks 4.002 (cluster), 2.422 (2024-11), 1.473 (2025-04); cap-150 7.170/3.653/2.351. Robustness across seven CVaR initializations and three caps gives 49/63 converged certificates, 14/63 unconverged, 0 representable; all report positive tested slack. The joint requirement for one common V across the inventory family is the confound, not charging/CVaR. Implementability still does not imply profitability: the three states have advantages +833.9, -55.3, +212.4 AUD. Decision-point gate diagnostic: pooled mean advantage +61.91 but normal 95% LCB -12.74 (t -31.20); shadow is positive at all 28 states and each state has one counterfactual, so the 28-state audit is a diagnostic, not a trained controller. The empirical policy search is closed; the V48 prospective branch is not pursued (files remain provenance only); no new reserve sweep.",
-    "Final deliverables: reports/final/final_report.pdf (16 pages, built from final_report.md with Chrome print-to-PDF) and reports/final/presentation.pptx (15 slides, speaker notes, rendered presentation.pdf), with figures/ and reproducible build scripts final_assets.py, final_report_build.py, final_deck.py. The final website homepage is the V49 interactive research experience (boundary lab, actual bid microscope, three-policy replay, 14-event atlas, full-horizon counterfactual, inverse lab and research ledger, represented by website/v49_data.json, v49.css, v49.js); earlier V21\u2013V25 work is preserved in website/archive.html. The A1 landscape poster is reports/final/poster.pdf (one system diagram, four evidence figures, QR code). The organized submission package is in deliverables/ (poster, website, report, slides, evidence). Headline claims: V46 vs R=16 +147.218 AUD/event, 14/14 (13/13 informative); tuned constant R=15.80 captures 83.2% of panel, 92.3% of complement, 90.1% of total gain; residual rule advantage +16.98 panel/+13.21 complement, 5/14, day cluster CI [-3.296,8.044]; corrected boundary delta=0.4392067575 MWh, V46 redundant 16.087841, scalar 16.439207, boundary-local exact on 14 events, matched-state 1,294/1,294 boundary vs 0/18,194 outside; local slope -5 wins 11/14 but loses 424.659 on the cliff; counterfactual advantage 28 states from 100 action-differing states, mean +61.91, min -584.50, max +833.91, 21/7, shadow positive all, Spearman -0.098, normal LCB -12.74; reduced 3-state inverse slacks 17.577/10.223/6.558; single-state full KKT zero and forward-verified (objective regret <3e-8 AUD); controlled joint 3-state full CVaR/charging: 13/18 converged certificates, 5/18 unconverged, 49/63 robust converged, 14/63 unconverged, 0 representable; reduced-model CVaR finite 382/21=18.190476, continuous 24.7065155 bracket 3.05e-8, 315.09 witness withdrawn. Full test suite 521 passed. Supporting-hyperplane reconstruction and CVaR fixed-point membership checks corrected in V49.3.2. V48 prospective branch not pursued.",
+    "Final deliverables: reports/final/final_report.pdf (16 pages, built from final_report.md with Chrome print-to-PDF) and reports/final/presentation.pptx (15 slides, speaker notes, rendered presentation.pdf), with figures/ and reproducible build scripts final_assets.py, final_report_build.py, final_deck.py. The final website homepage is the V49 interactive research experience (boundary lab, actual bid microscope, three-policy replay, 14-event atlas, full-horizon counterfactual, inverse lab and research ledger, represented by website/v49_data.json, v49.css, v49.js); earlier V21\u2013V25 work is preserved in website/archive.html. The A1 landscape poster is reports/final/poster.pdf (one system diagram, four evidence figures, QR code). The organized submission package is in deliverables/ (poster, website, report, slides, evidence). Headline claims: V46 vs R=16 +147.218 AUD/event, 14/14 (13/13 informative); tuned constant R=15.80 captures 83.2% of panel, 92.3% of complement, 90.1% of total gain; residual rule advantage +16.98 panel/+13.21 complement, 5/14, day cluster CI [-3.296,8.044]; corrected boundary delta=0.4392067575 MWh, V46 redundant 16.087841, scalar 16.439207, boundary-local exact on 14 events, matched-state 1,294/1,294 boundary vs 0/18,194 outside; local slope -5 wins 11/14 but loses 424.659 on the cliff; counterfactual advantage 28 states from 100 action-differing states, mean +61.91, min -584.50, max +833.91, 21/7, shadow positive all, Spearman -0.098, normal LCB -12.74; reduced 3-state inverse slacks 17.577/10.223/6.558; single-state full KKT zero and forward-verified (objective regret <3e-8 AUD); controlled joint 3-state full CVaR/charging: 13/18 converged certificates, 5/18 unconverged, 49/63 robust converged, 14/63 unconverged, 0 representable; reduced-model CVaR finite 382/21=18.190476, continuous 24.7065155 bracket 3.05e-8, 315.09 witness withdrawn. Full test suite 522 passed. Supporting-hyperplane reconstruction and CVaR fixed-point membership checks corrected in V49.3.2. V48 prospective branch not pursued.",
     "V48 prospective addendum: frozen 2026-11-15 before any 2026-12 data exist; window 2026-11-30 warm-up plus 2026-12-01..07 evaluation (2016 intervals), NSW1/NYNGAN1, full week required. Frozen policies are scalar R=16, V46 R(E)=clip(16-4*max(0,E-16),0,20), and const R=15.80; primary endpoint mean daily total battery revenue, paired rule-scalar and rule-const. Protocol SHA256 9ac6a3f1ce86cde0c9c6f0c27ac84e325e0b4b9b48eaf64c9d25ee94c6001a92; evaluation-code SHA256 00632c7b7666f298e0032cafcca19c153e83ef022f36b37b255ad8abfcac5c26. The AEMO archive check on 2026-11-15 returned 404 for all 16 files; status is pending, evaluated=false, window_complete=false. The course deadline 2026-12-03 precedes the window end 2026-12-07; partial Dec 1-2 data are not the prospective test and are not evaluated by the runner. No shortening or 2025 December substitution; V27 remains the primary prospective test and the two share the window, so no FWER claim."
   ]
 }
