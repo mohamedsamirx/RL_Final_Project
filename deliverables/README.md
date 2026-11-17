@@ -57,9 +57,9 @@ built → experiments → findings → next steps. It contains:
 - Full-horizon counterfactual fork with 24 h ↔ full-event zoom.
 - Inverse-optimization lab: reduced, single-state and joint certificates.
 - Research ledger and limitations.
-- Tiered downloads: poster, research code and archive as primary links;
-  report, slides, V49 CSV/JSON and provenance in an expandable reproducibility
-  panel.
+- Tiered downloads: poster and research code as primary links; slides, V49
+  CSV/JSON, public site source code and provenance in an expandable
+  reproducibility panel.
 
 The replay and counterfactual data are precomputed from the simulator. The
 browser never solves an LP. Times are fixed NEM UTC+10 and are not converted to
@@ -73,7 +73,7 @@ The dedicated V49 downloads are:
   counterfactual endpoints and inverse-status summary.
 - `website/downloads/v49_provenance.json` — SHA256 hashes of the V49 bundle.
 
-The old forecasting/MPC CSVs remain only in the labelled research archive.
+The old forecasting/MPC CSVs remain in the repository as unlinked provenance.
 
 ## Public interactive site and poster QR
 
