@@ -1129,8 +1129,8 @@
       "bytes": 13214
     },
     "tests/test_v49_website.py": {
-      "sha256": "0cf91e2d9f25f0c0db13d9a02808fbffa29e4fd9ced3a63d18e2fb1ef237383e",
-      "bytes": 7990
+      "sha256": "a9393ed2d446093a884f3557b6e8feda2768c7ef9ea33218c513780ff62f826e",
+      "bytes": 8311
     },
     "scripts/export_v49_downloads.py": {
       "sha256": "3eb851dbe18dcf1c14071e61e4d1ce1fc0677211f05849f3e9a0b217b6e69414",
@@ -1349,16 +1349,16 @@
       "bytes": 1283
     },
     "website/index.html": {
-      "sha256": "1c96780a0b60ec14dc7682266669c8e8f444de8388870ae841df2b020e45695f",
-      "bytes": 32303
+      "sha256": "ed1484727daac7da459e3272ef409b6e6ba482a1935dc1a67eb4d55a32a8ea59",
+      "bytes": 34859
     },
     "website/archive.html": {
       "sha256": "bf1cef0169e52ddf48eb1dc8a773e023f6502285d8c8a1ba6f61b0157b19b161",
       "bytes": 13052
     },
     "website/v49.css": {
-      "sha256": "f32706d3b68178a05a9ebde66c5800c1e73289aea756e603d2d0d3ef511bb463",
-      "bytes": 20906
+      "sha256": "e87c171a417e5407eae02735bd2d05af2fafcd3a7586847f8ff26572d62c1fc9",
+      "bytes": 22241
     },
     "website/v49.js": {
       "sha256": "5300c399a285fa6a1cd8330e3af52e994619dfc96284dc28d08aededefcb263e",
@@ -2249,7 +2249,7 @@
       "bytes": 952
     }
   },
-  "code_commit": "47e00e2c7980b8e652589cffaa921da3447a4b4b",
+  "code_commit": "42b579199bc2b5b5532d15d51cec241e9f14e9d7",
   "dirty_tree": "",
   "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
