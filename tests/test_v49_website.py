@@ -147,7 +147,7 @@ def test_inverse_summary_is_correctly_qualified() -> None:
 def test_page_exposes_the_interactive_surfaces() -> None:
     html = INDEX.read_text()
     for element_id in (
-        "soc", "slope", "boundaryChart", "bidEvent", "bidEnergy", "bidChart",
+        "soc", "slope", "boundaryChart", "learning", "bidEvent", "bidEnergy", "bidChart",
         "eventSelect", "daySelect", "timeSlider", "priceChart", "energyChart",
         "diffChart", "atlasCompare", "atlasMeasure", "atlasChart",
         "forkCard", "cfSlider", "cfEnergyChart", "cfDiffChart",
@@ -157,6 +157,13 @@ def test_page_exposes_the_interactive_surfaces() -> None:
     assert "v49.css" in html
     assert "v49.js" in html
     assert "v49_data.json" in JS.read_text()
+    assert "v49_events14.csv" in html
+    assert "v49_verification.json" in html
+    assert "v49_provenance.json" in html
+    assert "downloads/comparison.csv" not in html
+    assert "downloads/verification.json" not in html
+    assert "Research code · private" in html
+    assert "artifact-details" in html
 
 
 def test_v49_downloads_are_current_and_hash_linked() -> None:
