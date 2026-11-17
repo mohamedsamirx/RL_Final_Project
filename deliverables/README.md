@@ -58,21 +58,23 @@ The replay and counterfactual data are precomputed from the simulator. The
 browser never solves an LP. Times are fixed NEM UTC+10 and are not converted to
 the viewer's timezone.
 
-## Poster QR — action required before printing
+## Public interactive site and poster QR
 
-The QR currently encodes:
+The public, unauthenticated site is:
 
-`https://solar-battery-research-samir.starrymacaw7.chatgpt.site`
+`https://mohamedsamirx.github.io/rl-final-project-site/`
 
-That deployment is **owner-private and returns 401 / sign-in required**.
-Before printing, publish the static site at a public unauthenticated URL and
-regenerate the QR with `scripts/poster_assets.py` and
-`scripts/build_v49_poster.py`. Do not print the current QR until it has been
-scanned from a private browser.
+It is served from the separate public repository
+`mohamedsamirx/rl-final-project-site`, which contains only the built
+`deliverables/website/` output and a `.nojekyll` marker. The QR on the poster
+encodes this URL and was decoded from the generated QR asset.
+
+The older `solar-battery-research-samir.starrymacaw7.chatgpt.site` deployment
+remains owner-private and is not used for the poster.
 
 ## Verification
 
-- Full test suite: **520 passed**.
+- Full test suite: **521 passed**.
 - PPTX validation: passed.
 - Poster: **A1 landscape, 1 page, 531 visible words**.
 - Report: **16 pages**; slides: **15**.

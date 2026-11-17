@@ -6,6 +6,7 @@ Rendered by Chrome so the CSS grid and vector figures are preserved.
 
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -15,6 +16,9 @@ FINAL = ROOT / "reports/final"
 HTML = FINAL / "poster.html"
 PDF = FINAL / "poster.pdf"
 WEBSITE_PDF = ROOT / "website/downloads/solar-storage-poster.pdf"
+SITE_URL = os.environ.get(
+    "V49_SITE_URL", "https://mohamedsamirx.github.io/rl-final-project-site/"
+).rstrip("/") + "/"
 
 CSS = """
 @page { size: 841mm 594mm; margin: 0; }
@@ -146,7 +150,7 @@ HTML_TEMPLATE = """<!doctype html>
       <article class="panel">
         <h3>Evidence base</h3>
         <p><strong>14</strong> historical events · <strong>19,488</strong> matched states · <strong>100</strong> cleared-action changes · <strong>28</strong> audited counterfactuals.</p>
-        <p>Interactive replay: 3 events × 3 policies × 2,016 intervals. Full test suite: 520 passed.</p>
+        <p>Interactive replay: 3 events × 3 policies × 2,016 intervals. Full test suite: 521 passed.</p>
       </article>
 
       <article class="panel">
@@ -203,7 +207,7 @@ HTML_TEMPLATE = """<!doctype html>
     </div>
     <div class="qr">
       <img src="figures/poster_qr.svg" alt="QR code to the interactive V49 research site">
-      <span><b>Scan for the interactive lab</b>solar-battery-research-<br>samir.starrymacaw7.chatgpt.site</span>
+      <span><b>Scan for the interactive lab</b>__SITE_URL_HTML__</span>
     </div>
   </footer>
 </main></body></html>
@@ -211,7 +215,15 @@ HTML_TEMPLATE = """<!doctype html>
 
 
 def main() -> None:
-    HTML.write_text(HTML_TEMPLATE.replace("__CSS__", CSS))
+    display = SITE_URL.replace("https://", "").replace("http://", "").rstrip("/")
+    if "github.io/" in display:
+        owner, repo = display.split("github.io/", 1)
+        display_html = f"{owner}github.io/<br>{repo}"
+    else:
+        display_html = display
+    HTML.write_text(
+        HTML_TEMPLATE.replace("__CSS__", CSS).replace("__SITE_URL_HTML__", display_html)
+    )
     chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
     if not chrome:
         raise SystemExit("Chrome is required to render the A1 poster")
