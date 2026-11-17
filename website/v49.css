@@ -355,6 +355,38 @@ input[type="range"] {
 .atlas img { display: block; width: 100%; height: auto; }
 .atlas figcaption { margin: 14px 4px 2px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 
+.lab-controls select {
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 10px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  font-size: 13px;
+}
+.bid-shell, .atlas-shell, .inverse-shell {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.bid-readout, .atlas-readout { margin-top: 14px; }
+.inverse-cards { margin-top: 14px; }
+.ledger { border-top: 1px solid var(--line-strong); }
+.ledger details { border-bottom: 1px solid var(--line); }
+.ledger summary { font-family: var(--sans); font-size: 15px; }
+.ledger summary span {
+  display: inline-block;
+  min-width: 32px;
+  color: var(--rust);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .07em;
+}
+.ledger p { max-width: 920px; }
+.cvar-details { margin-top: 16px; }
+.cvar-details summary { font-family: var(--serif); font-size: 20px; font-weight: 500; }
+
 .replay-shell {
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr);
@@ -421,6 +453,22 @@ input[type="range"] {
 .fork-card dt { color: var(--muted); font-size: 11px; }
 .fork-card dd { margin: 0; font-family: var(--mono); font-size: 11px; }
 .fork-charts { display: grid; gap: 14px; min-width: 0; }
+.segmented {
+  display: inline-flex;
+  align-self: start;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.segmented button {
+  border: 0;
+  background: var(--surface);
+  color: var(--muted);
+  padding: 8px 12px;
+  font-size: 12px;
+}
+.segmented button + button { border-left: 1px solid var(--line); }
+.segmented button.is-active { background: var(--ink); color: #fff; }
 .fork-note { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
 .cf-scrub { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
 .cf-scrub label { font-size: 12px; color: var(--muted); }
@@ -531,7 +579,8 @@ body.reveal-ready .reveal.is-visible { opacity: 1; transform: none; }
   .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 64px; }
   .hero-panel { max-width: 520px; }
   .section-head { grid-template-columns: 1fr; gap: 18px; }
-  .system-grid, .lab-shell, .replay-shell, .fork-shell { grid-template-columns: 1fr; }
+  .system-grid, .lab-shell, .replay-shell, .fork-shell,
+  .bid-shell, .atlas-shell, .inverse-shell { grid-template-columns: 1fr; }
   .lab-controls, .replay-controls, .fork-controls { order: 1; }
   .lab-chart, .replay-charts, .fork-charts { order: 2; }
   .replay-readout { grid-template-columns: repeat(2, 1fr); }

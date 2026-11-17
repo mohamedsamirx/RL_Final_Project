@@ -207,12 +207,19 @@
     return replay.day * 288;
   }
 
+  function nemTime(value) {
+    return value.slice(11, 16);
+  }
+
+  function nemDate(value) {
+    const [year, month, day] = value.slice(0, 10).split("-");
+    const names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return `${day} ${names[Number(month) - 1]}`;
+  }
+
   function dayLabel(event, day) {
     const index = Math.min(event.times.length - 1, day * 288);
-    const d = new Date(event.times[index]);
-    return `Day ${day + 1} · ${d.toLocaleDateString("en-AU", {
-      day: "2-digit", month: "short",
-    })}`;
+    return `Day ${day + 1} · ${nemDate(event.times[index])}`;
   }
 
   function populateEventSelect() {
@@ -259,13 +266,10 @@
     const priceMin = Math.min(...price);
     const priceMax = Math.max(...price);
     const pad = Math.max(1, (priceMax - priceMin) * 0.08);
-    const timeLabels = [0, 72, 144, 216, 288].map((i) => {
-      const t = new Date(event.times[Math.min(start + i, start + n - 1)]);
-      return t.toLocaleTimeString("en-AU", { hour: "2-digit", minute: "2-digit", hour12: false });
-    });
-    const timeValue = new Date(event.times[index]).toLocaleTimeString("en-AU", {
-      hour: "2-digit", minute: "2-digit", hour12: false,
-    });
+    const timeLabels = [0, 72, 144, 216, 288].map((i) =>
+      nemTime(event.times[Math.min(start + i, start + n - 1)])
+    );
+    const timeValue = nemTime(event.times[index]);
     $("timeText").textContent = timeValue;
 
     // Price chart
@@ -320,13 +324,13 @@
     // Cumulative difference chart
     {
       const svg = $("diffChart");
-      const scalarCum = event.policies.scalar.trace.cumulative;
+      const scalarCum = event.policies.scalar.trace.cumulative_net;
       const series = {};
       let lo = 0;
       let hi = 0;
       policyOrder.forEach((policy) => {
         if (!replay.show[policy]) return;
-        series[policy] = slice(event.policies[policy].trace.cumulative).map(
+        series[policy] = slice(event.policies[policy].trace.cumulative_net).map(
           (value, i) => value - slice(scalarCum)[i]
         );
         series[policy].forEach((v) => {
@@ -351,7 +355,7 @@
         });
       });
       drawCursor(svg, sx(replay.interval), box.y0, box.h);
-      text(svg, box.x0 + box.w, box.y0 + box.h + 36, "AUD versus scalar", {
+      text(svg, box.x0 + box.w, box.y0 + box.h + 36, "Net AUD versus scalar", {
         anchor: "end", size: 9,
       });
     }
@@ -372,16 +376,16 @@
       const trace = event.policies[policy].trace;
       items.push([`${policyNames[policy]} · discharge`, `${fmt(trace.discharge[index], 2)} MW`]);
     });
-    const baseline = event.policies.scalar.trace.cumulative[index];
+    const baseline = event.policies.scalar.trace.cumulative_net[index];
     policyOrder.forEach((policy) => {
       if (!replay.show[policy] || policy === "scalar") return;
-      const diff = event.policies[policy].trace.cumulative[index] - baseline;
-      items.push([`${policyNames[policy]} · Δ`, `${diff >= 0 ? "+" : ""}${fmt(diff, 1)} AUD`]);
+      const diff = event.policies[policy].trace.cumulative_net[index] - baseline;
+      items.push([`${policyNames[policy]} · Δ net`, `${diff >= 0 ? "+" : ""}${fmt(diff, 1)} AUD`]);
     });
     $("replayReadout").innerHTML = items
       .map(([label, value]) => `<div><span>${label}</span><strong>${value}</strong></div>`)
       .join("");
-    $("replayStatus").textContent = `${event.label} · ${n} saved intervals · browser reads precomputed traces only.`;
+    $("replayStatus").textContent = `${event.label} · ${n} saved intervals · NEM time UTC+10 · browser reads precomputed traces only.`;
   }
 
   function stopPlay() {
@@ -441,20 +445,28 @@
   }
 
   // Counterfactual fork --------------------------------------------------
-  const fork = { data: null, key: "t443", interval: 0 };
+  const fork = { data: null, key: "t443", interval: 0, window: "full" };
 
   function renderFork() {
     const cf = fork.data.counterfactuals[fork.key];
     if (!cf) return;
     const event = fork.data.events["2024_02_cluster"];
     const offset = cf.event_index;
-    const prices = event.prices.slice(offset, offset + cf.reference.horizon);
-    const n = cf.reference.horizon;
+    const total = cf.reference.horizon;
+    const n = fork.window === "24h" ? Math.min(288, total) : total;
+    const refEnergy = cf.reference.energy.slice(0, n);
+    const intEnergy = cf.intervention.energy.slice(0, n);
+    const refCum = cf.reference.cumulative.slice(0, n);
+    const intCum = cf.intervention.cumulative.slice(0, n);
+    const prices = event.prices.slice(offset, offset + n);
     const index = Math.min(fork.interval, n - 1);
-    const time = new Date(event.times[offset + index]).toLocaleTimeString("en-AU", {
-      hour: "2-digit", minute: "2-digit", hour12: false,
-    });
+    const time = nemTime(event.times[offset + index]);
+    const hourLabels = [0, 0.25, 0.5, 0.75, 1].map((fraction) =>
+      `${Math.round((n - 1) * fraction * 5 / 60)}h`
+    );
     $("cfTime").textContent = time;
+    $("cfSlider").max = String(n - 1);
+    $("cfSlider").value = String(index);
     $("forkCard").innerHTML = `
       <div class="big ${cf.advantage_aud >= 0 ? "gain" : "loss"}">${cf.advantage_aud >= 0 ? "+" : ""}${fmt(cf.advantage_aud, 2)} AUD</div>
       <dl>
@@ -474,20 +486,19 @@
       const svg = $("cfEnergyChart");
       const { box } = chartBox(svg, {
         yMin: 0, yMax: 20, h: 170, ticks: 4,
-        labels: ["0", "72", "144", "216", "288"],
+        labels: hourLabels,
         format: (v) => `${v.toFixed(0)}`,
       });
       const sx = (i) => box.x0 + (box.w * i) / Math.max(1, n - 1);
       const sy = (v) => box.y0 + box.h * (1 - v / 20);
-      [["reference", COLORS.slate], ["intervention", COLORS.teal]].forEach(([key, color]) => {
-        const values = cf[key].energy;
+      [["reference", COLORS.slate, refEnergy], ["intervention", COLORS.teal, intEnergy]].forEach(([key, color, values]) => {
         const d = values.map((v, i) => `${i ? "L" : "M"}${sx(i).toFixed(2)} ${sy(v).toFixed(2)}`).join(" ");
         add(svg, "path", { d, fill: "none", stroke: color, "stroke-width": 2 });
       });
       drawCursor(svg, sx(index), box.y0, box.h);
       text(svg, box.x0 + 6, box.y0 + 12, "reference", { size: 9, fill: COLORS.slate });
       text(svg, box.x0 + 6, box.y0 + 26, "intervention", { size: 9, fill: COLORS.teal });
-      text(svg, box.x0 + box.w, box.y0 + box.h + 36, "Intervals after fork", {
+      text(svg, box.x0 + box.w, box.y0 + box.h + 36, "Hours after fork", {
         anchor: "end", size: 9,
       });
     }
@@ -495,15 +506,15 @@
     // Difference chart
     {
       const svg = $("cfDiffChart");
-      const diff = cf.intervention.cumulative.map(
-        (v, i) => v - cf.reference.cumulative[i]
+      const diff = intCum.map(
+        (v, i) => v - refCum[i] + cf.terminal_mark_aud * (intEnergy[i] - refEnergy[i])
       );
       const lo = Math.min(0, ...diff);
       const hi = Math.max(0, ...diff);
       const pad = Math.max(10, (hi - lo) * 0.08);
       const { box, yMin, yMax } = chartBox(svg, {
         yMin: Math.floor(lo - pad), yMax: Math.ceil(hi + pad), h: 170,
-        ticks: 4, labels: ["0", "72", "144", "216", "288"],
+        ticks: 4, labels: hourLabels,
         format: (v) => `${v >= 0 ? "+" : ""}${Math.round(v)}`,
       });
       const sx = (i) => box.x0 + (box.w * i) / Math.max(1, n - 1);
@@ -512,26 +523,27 @@
       const d = diff.map((v, i) => `${i ? "L" : "M"}${sx(i).toFixed(2)} ${sy(v).toFixed(2)}`).join(" ");
       add(svg, "path", { d, fill: "none", stroke: COLORS.teal, "stroke-width": 2 });
       drawCursor(svg, sx(index), box.y0, box.h);
-      text(svg, box.x0 + box.w, box.y0 + box.h + 36, "AUD", {
+      text(svg, box.x0 + box.w, box.y0 + box.h + 36, "Net AUD incl. terminal mark", {
         anchor: "end", size: 9,
       });
     }
 
-    const eRef = cf.reference.energy[index];
-    const eInt = cf.intervention.energy[index];
+    const eRef = refEnergy[index];
+    const eInt = intEnergy[index];
     const dRef = cf.reference.discharge[index];
     const dInt = cf.intervention.discharge[index];
-    const cumDiff = cf.intervention.cumulative[index] - cf.reference.cumulative[index];
+    const cumDiff = intCum[index] - refCum[index]
+      + cf.terminal_mark_aud * (eInt - eRef);
     const items = [
-      ["Time", time],
+      ["Time", `${nemDate(event.times[offset + index])} ${time}`],
       ["Price", `${fmt(prices[index], 0)} AUD/MWh`],
       ["SOC · reference", `${fmt(eRef, 2)} MWh`],
       ["SOC · intervention", `${fmt(eInt, 2)} MWh`],
       ["Δ SOC", `${eInt - eRef >= 0 ? "+" : ""}${fmt(eInt - eRef, 3)} MWh`],
       ["Discharge · reference", `${fmt(dRef, 2)} MW`],
       ["Discharge · intervention", `${fmt(dInt, 2)} MW`],
-      ["Cumulative Δ", `${cumDiff >= 0 ? "+" : ""}${fmt(cumDiff, 1)} AUD`],
-      ["Window", "24 h after fork"],
+      ["Cumulative Δ incl. terminal", `${cumDiff >= 0 ? "+" : ""}${fmt(cumDiff, 1)} AUD`],
+      ["Window", fork.window === "24h" ? "First 24 h" : "Full remaining event"],
     ];
     $("cfReadout").innerHTML = items
       .map(([label, value]) => `<div><span>${label}</span><strong>${value}</strong></div>`)
@@ -552,7 +564,311 @@
       fork.interval = Number(event.target.value);
       renderFork();
     });
+    document.querySelectorAll("[data-window]").forEach((button) => {
+      button.addEventListener("click", () => {
+        fork.window = button.dataset.window;
+        fork.interval = 0;
+        $("cfSlider").value = "0";
+        document.querySelectorAll("[data-window]").forEach((item) => {
+          item.classList.toggle("is-active", item.dataset.window === fork.window);
+        });
+        renderFork();
+      });
+    });
     renderFork();
+  }
+
+  // Bidding microscope -------------------------------------------------
+  const bid = { data: null, eventKey: null, energy: null };
+  const bidBands = [85, 150, 350, 1500, 5000, 15000];
+
+  function renderBids() {
+    const event = bid.data?.bids?.[bid.eventKey];
+    if (!event) return;
+    const state = event.energies[bid.energy];
+    if (!state) return;
+    const price = event.price_aud_mwh;
+    $("bidStatus").textContent =
+      `${event.label} · ${nemDate(event.time)} ${nemTime(event.time)} · ${fmt(price, 0)} AUD/MWh · NEM UTC+10`;
+
+    const svg = $("bidChart");
+    const { box } = chartBox(svg, {
+      yMin: 0, yMax: 5, h: 240, ticks: 5, labels: [],
+      format: (v) => `${v.toFixed(0)}`,
+    });
+    const groupW = box.w / bidBands.length;
+    const barW = Math.min(15, groupW * 0.22);
+    const policies = ["scalar", "constant", "rule"];
+    bidBands.forEach((band, i) => {
+      const x = box.x0 + groupW * (i + 0.5);
+      if (band <= price) {
+        add(svg, "rect", {
+          x: box.x0 + groupW * i, y: box.y0,
+          width: groupW, height: box.h,
+          fill: COLORS.paleTeal, opacity: 0.55,
+        });
+      }
+      text(svg, x, box.y0 + box.h + 18, band >= 1000 ? `${band / 1000}k` : String(band), {
+        anchor: "middle", size: 9,
+      });
+      policies.forEach((policy, j) => {
+        const q = Number(state.policies[policy].qd[i] || 0);
+        const y = box.y0 + box.h * (1 - q / 5);
+        add(svg, "rect", {
+          x: x + (j - 1) * barW - barW / 2,
+          y,
+          width: barW,
+          height: box.h * (q / 5),
+          fill: policyColors[policy],
+          opacity: 0.9,
+        });
+      });
+    });
+    text(svg, box.x0 + box.w, box.y0 + box.h + 38, "Discharge price band (AUD/MWh)", {
+      anchor: "end", size: 9,
+    });
+    text(svg, box.x0 - 36, box.y0 + 8, "MW", { size: 9 });
+    text(svg, box.x0 + 6, box.y0 + 12, `realized price ${fmt(price, 0)}`, {
+      size: 9, fill: COLORS.rust, weight: 600,
+    });
+
+    const items = [];
+    policies.forEach((policy) => {
+      const p = state.policies[policy];
+      items.push([`${policyNames[policy]} · protected`, `${fmt(p.protected_mw, 2)} MW`]);
+      items.push([`${policyNames[policy]} · cleared`, `${fmt(p.cleared_discharge_mw, 2)} MW`]);
+      items.push([`${policyNames[policy]} · charge`, `${fmt(p.cleared_charge_mw, 2)} MW`]);
+      items.push([`${policyNames[policy]} · shadow`, `${fmt(p.shadow_aud_mwh, 1)} AUD/MWh`]);
+    });
+    $("bidReadout").innerHTML = items
+      .map(([label, value]) => `<div><span>${label}</span><strong>${value}</strong></div>`)
+      .join("");
+  }
+
+  function initBids(data) {
+    bid.data = data;
+    const eventSelect = $("bidEvent");
+    Object.entries(data.bids).forEach(([key, event]) => {
+      const option = document.createElement("option");
+      option.value = key;
+      option.textContent = event.label;
+      eventSelect.appendChild(option);
+    });
+    bid.eventKey = Object.keys(data.bids)[0];
+    eventSelect.value = bid.eventKey;
+    bid.energy = Object.keys(data.bids[bid.eventKey].energies)[1] || Object.keys(data.bids[bid.eventKey].energies)[0];
+    const energySelect = $("bidEnergy");
+    Object.keys(data.bids[bid.eventKey].energies).forEach((energy) => {
+      const option = document.createElement("option");
+      option.value = energy;
+      option.textContent = `${Number(energy).toFixed(2)} MWh`;
+      energySelect.appendChild(option);
+    });
+    energySelect.value = bid.energy;
+    eventSelect.addEventListener("change", () => {
+      bid.eventKey = eventSelect.value;
+      energySelect.innerHTML = "";
+      Object.keys(data.bids[bid.eventKey].energies).forEach((energy) => {
+        const option = document.createElement("option");
+        option.value = energy;
+        option.textContent = `${Number(energy).toFixed(2)} MWh`;
+        energySelect.appendChild(option);
+      });
+      bid.energy = Object.keys(data.bids[bid.eventKey].energies)[0];
+      energySelect.value = bid.energy;
+      renderBids();
+    });
+    energySelect.addEventListener("change", () => {
+      bid.energy = energySelect.value;
+      renderBids();
+    });
+    renderBids();
+  }
+
+  // Experiment atlas ----------------------------------------------------
+  const atlas = { data: null, compare: "scalar", measure: "net", selected: 0, rows: [] };
+
+  function atlasGain(row, policy, measure) {
+    const field = measure === "terminal" ? "terminal_adjustment_aud" : `${measure}_aud`;
+    const base = row.policies[atlas.compare][field];
+    const value = row.policies[policy][field];
+    return value - base;
+  }
+
+  function renderAtlas() {
+    const svg = $("atlasChart");
+    clear(svg);
+    const rows = atlas.data.experiment;
+    const gains = rows.map((row) => atlasGain(row, "rule", atlas.measure));
+    const maxAbs = Math.max(1, ...gains.map((v) => Math.abs(v)));
+    const box = { x0: 178, y0: 22, w: 550, h: 430 };
+    const rowH = box.h / rows.length;
+    const zeroX = box.x0 + box.w / 2;
+    const sx = (value) => zeroX + (value / maxAbs) * (box.w / 2 - 10);
+    line(svg, zeroX, box.y0, zeroX, box.y0 + box.h, COLORS.muted, 1);
+    text(svg, zeroX, box.y0 + box.h + 18, "0", { anchor: "middle", size: 9 });
+    text(svg, box.x0 + box.w, box.y0 + box.h + 18, `${fmt(maxAbs, 0)} AUD`, {
+      anchor: "end", size: 9,
+    });
+    text(svg, box.x0, box.y0 + box.h + 18, `−${fmt(maxAbs, 0)} AUD`, { size: 9 });
+    rows.forEach((row, i) => {
+      const gain = gains[i];
+      const y = box.y0 + i * rowH;
+      const barY = y + rowH * 0.25;
+      const barH = rowH * 0.5;
+      const selected = row.panel === "selection5";
+      const color = gain >= 0 ? COLORS.teal : COLORS.rust;
+      const x1 = sx(0);
+      const x2 = sx(gain);
+      add(svg, "rect", {
+        x: Math.min(x1, x2), y: barY,
+        width: Math.max(1, Math.abs(x2 - x1)), height: barH,
+        fill: color, opacity: selected ? 0.9 : 0.55,
+        stroke: selected ? COLORS.teal : COLORS.slate,
+        "stroke-width": selected ? 1.5 : 0.8,
+        "data-row": i,
+        style: "cursor:pointer",
+      });
+      text(svg, box.x0 - 10, y + rowH * 0.64, row.label.slice(0, 25), {
+        anchor: "end", size: 8.5, fill: selected ? COLORS.ink : COLORS.muted,
+      });
+      text(svg, box.x0 - 10, y + rowH * 0.82, selected ? "selection" : "complement", {
+        anchor: "end", size: 7.5, fill: selected ? COLORS.teal : COLORS.slate,
+      });
+      text(svg, gain >= 0 ? x2 + 4 : x2 - 4, y + rowH * 0.64,
+        `${gain >= 0 ? "+" : ""}${fmt(gain, 1)}`, {
+          anchor: gain >= 0 ? "start" : "end", size: 8.5, fill: color,
+        });
+    });
+    svg.querySelectorAll("[data-row]").forEach((node) => {
+      node.addEventListener("click", () => {
+        atlas.selected = Number(node.getAttribute("data-row"));
+        renderAtlas();
+      });
+    });
+    const row = rows[atlas.selected] || rows[0];
+    const base = row.policies[atlas.compare];
+    const rule = row.policies.rule;
+    const items = [
+      ["Event", row.label],
+      ["Panel", row.panel === "selection5" ? "selection five" : "complement nine"],
+      ["Net gain", `${rule.net_aud - base.net_aud >= 0 ? "+" : ""}${fmt(rule.net_aud - base.net_aud, 2)} AUD`],
+      ["Operating", `${rule.operating_aud - base.operating_aud >= 0 ? "+" : ""}${fmt(rule.operating_aud - base.operating_aud, 2)} AUD`],
+      ["Terminal", `${rule.terminal_adjustment_aud - base.terminal_adjustment_aud >= 0 ? "+" : ""}${fmt(rule.terminal_adjustment_aud - base.terminal_adjustment_aud, 2)} AUD`],
+      ["Spike", `${rule.spike_aud - base.spike_aud >= 0 ? "+" : ""}${fmt(rule.spike_aud - base.spike_aud, 2)} AUD`],
+      ["Cycles", `${fmt(rule.cycles_efc - base.cycles_efc, 3)} EFC`],
+    ];
+    $("atlasReadout").innerHTML = items
+      .map(([label, value]) => `<div><span>${label}</span><strong>${value}</strong></div>`)
+      .join("");
+  }
+
+  function initAtlas(data) {
+    atlas.data = data;
+    atlas.rows = data.experiment;
+    $("atlasCompare").addEventListener("change", (event) => {
+      atlas.compare = event.target.value;
+      atlas.selected = 0;
+      renderAtlas();
+    });
+    $("atlasMeasure").addEventListener("change", (event) => {
+      atlas.measure = event.target.value;
+      atlas.selected = 0;
+      renderAtlas();
+    });
+    renderAtlas();
+  }
+
+  // Inverse-optimization lab --------------------------------------------
+  const inverse = { data: null, event: null, cap: null };
+
+  function formatCap(cap) {
+    if (cap === null) return "∞";
+    return cap >= 1000 ? `${cap / 1000}k` : String(cap);
+  }
+
+  function renderInverse() {
+    const inv = inverse.data;
+    const rows = inv.joint.filter((row) => row.event === inverse.event);
+    const selected = rows.find((row) => String(row.slope_cap) === String(inverse.cap)) || rows[0];
+    const caps = rows.map((row) => row.slope_cap);
+    const slacks = rows.map((row) => row.slack);
+    const yMax = Math.max(5, Math.ceil(Math.max(...slacks) + 1));
+    const svg = $("invChart");
+    const { box } = chartBox(svg, {
+      yMin: 0, yMax, h: 220, ticks: 4,
+      labels: caps.map(formatCap), format: (v) => v.toFixed(0),
+    });
+    const sx = (i) => box.x0 + (box.w * i) / Math.max(1, rows.length - 1);
+    const sy = (v) => box.y0 + box.h * (1 - v / yMax);
+    const d = rows.map((row, i) => `${i ? "L" : "M"}${sx(i).toFixed(2)} ${sy(row.slack).toFixed(2)}`).join(" ");
+    add(svg, "path", { d, fill: "none", stroke: COLORS.slate, "stroke-width": 1.3, opacity: 0.75 });
+    rows.forEach((row, i) => {
+      const filled = row.converged;
+      add(svg, "circle", {
+        cx: sx(i), cy: sy(row.slack), r: 5.5,
+        fill: filled ? COLORS.teal : "#fff",
+        stroke: filled ? COLORS.teal : COLORS.rust,
+        "stroke-width": 1.6,
+      });
+    });
+    const selectedIndex = rows.indexOf(selected);
+    line(svg, sx(selectedIndex), box.y0, sx(selectedIndex), box.y0 + box.h, COLORS.ink, 1, "3 3");
+    text(svg, box.x0 + box.w, box.y0 + box.h + 36, "Maximum supergradient cap", {
+      anchor: "end", size: 9,
+    });
+    text(svg, box.x0 - 36, box.y0 + 8, "AUD", { size: 9 });
+
+    const reduced = inv.reduced.find((row) => row.event === inverse.event);
+    const full = inv.full.find((row) => row.event === inverse.event);
+    $("invStatus").textContent =
+      `${selected.label} · cap ${formatCap(selected.slope_cap)} · ${selected.status.replaceAll("_", " ")} · ${selected.converged ? "membership verified" : "unresolved"}`;
+    const cards = [
+      ["Reduced 3-state", `${fmt(reduced.slack, 3)} AUD`, "Risk-neutral discharge-only. Nonrepresentable."],
+      ["Single-state full", `${fmt(full.objective_regret, 2)} × 10⁻⁸ AUD`, "Forward-verified objective regret; not a joint certificate."],
+      ["Joint 3-state", `${fmt(selected.slack, 3)} AUD`, selected.converged ? "Converged fixed-weight certificate." : "Unconverged; not counted as an impossibility certificate."],
+    ];
+    $("inverseCards").innerHTML = cards.map(([tag, value, text]) => `
+      <article class="evidence-card">
+        <span class="tag ${tag.startsWith("Reduced") ? "slate" : tag.startsWith("Single") ? "teal" : "rust"}">${tag}</span>
+        <h3>${value}</h3>
+        <p>${text}</p>
+      </article>`).join("");
+  }
+
+  function initInverse(data) {
+    inverse.data = data.inverse;
+    const eventSelect = $("invEvent");
+    const events = [...new Set(data.inverse.joint.map((row) => row.event))];
+    events.forEach((event) => {
+      const option = document.createElement("option");
+      option.value = event;
+      option.textContent = data.inverse.joint.find((row) => row.event === event).label;
+      eventSelect.appendChild(option);
+    });
+    inverse.event = events[0];
+    eventSelect.value = inverse.event;
+    const capSelect = $("invCap");
+    const caps = [...new Set(data.inverse.joint.map((row) => row.slope_cap))];
+    caps.forEach((cap) => {
+      const option = document.createElement("option");
+      option.value = cap === null ? "null" : String(cap);
+      option.textContent = formatCap(cap);
+      capSelect.appendChild(option);
+    });
+    inverse.cap = caps[0];
+    capSelect.value = inverse.cap === null ? "null" : String(inverse.cap);
+    eventSelect.addEventListener("change", () => {
+      inverse.event = eventSelect.value;
+      inverse.cap = caps[0];
+      capSelect.value = inverse.cap === null ? "null" : String(inverse.cap);
+      renderInverse();
+    });
+    capSelect.addEventListener("change", () => {
+      inverse.cap = capSelect.value === "null" ? null : Number(capSelect.value);
+      renderInverse();
+    });
+    renderInverse();
   }
 
   // Reveal motion --------------------------------------------------------
@@ -588,6 +904,9 @@
       const data = await response.json();
       initReplay(data);
       initFork(data);
+      initBids(data);
+      initAtlas(data);
+      initInverse(data);
     } catch (error) {
       const status = $("replayStatus");
       if (status) {

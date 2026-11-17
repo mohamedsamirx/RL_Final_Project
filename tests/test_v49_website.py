@@ -25,7 +25,8 @@ def _data() -> dict:
 
 def test_website_data_exists_and_has_three_events() -> None:
     data = _data()
-    assert data["schema"] == 1
+    assert data["schema"] == 2
+    assert "UTC+10" in data["timezone"]
     assert len(data["events"]) == 3
     assert set(data["events"]) == {
         "2024_02_cluster", "2024_11_long", "2025_04_short",
@@ -54,6 +55,9 @@ def test_replay_accounting_matches_summary() -> None:
             assert trace["cumulative"][-1] == pytest.approx(
                 sum(trace["reward"]), abs=2e-3
             )
+            assert trace["cumulative_net"][-1] == pytest.approx(
+                summary["net_val_aud"], abs=2e-3
+            )
             assert all(0.0 <= e <= 20.0 + 1e-9 for e in trace["energy"])
             assert all(0.0 <= d <= 5.0 + 1e-9 for d in trace["discharge"])
 
@@ -64,8 +68,9 @@ def test_counterfactual_offsets_and_signs() -> None:
     assert len(data["counterfactuals"]) == 2
     for key, expected_sign in (("t443", -1), ("t516", 1)):
         cf = data["counterfactuals"][key]
-        assert cf["reference"]["horizon"] == 288
-        assert cf["intervention"]["horizon"] == 288
+        expected_horizon = event["start_index"] + event["steps"] - cf["t"]
+        assert cf["reference"]["horizon"] == expected_horizon > 288
+        assert cf["intervention"]["horizon"] == expected_horizon
         assert cf["event_index"] == cf["t"] - event["start_index"]
         assert event["prices"][cf["event_index"]] == pytest.approx(
             cf["price0"], abs=1e-6
@@ -73,19 +78,94 @@ def test_counterfactual_offsets_and_signs() -> None:
         assert cf["advantage_aud"] * expected_sign > 0
         assert cf["shadow_aud_mwh"] > 0
         assert cf["cleared_delta_mw"] > 0
+        terminal = cf["terminal_mark_aud"]
+        reconciled = (
+            cf["intervention"]["cumulative"][-1]
+            - cf["reference"]["cumulative"][-1]
+            + terminal * (
+                cf["intervention"]["energy"][-1]
+                - cf["reference"]["energy"][-1]
+            )
+        )
+        assert reconciled == pytest.approx(cf["advantage_aud"], abs=1e-4)
+
+
+def test_experiment_atlas_covers_all_fourteen_events() -> None:
+    data = _data()
+    rows = data["experiment"]
+    assert len(rows) == 14
+    assert sum(row["panel"] == "selection5" for row in rows) == 5
+    assert sum(row["panel"] == "complement9" for row in rows) == 9
+    for row in rows:
+        for policy in ("scalar", "constant", "rule"):
+            values = row["policies"][policy]
+            assert values["operating_aud"] + values["terminal_adjustment_aud"] == pytest.approx(
+                values["net_aud"], abs=1e-3
+            )
+    gain_scalar = [
+        row["policies"]["rule"]["net_aud"] - row["policies"]["scalar"]["net_aud"]
+        for row in rows
+    ]
+    gain_constant = [
+        row["policies"]["rule"]["net_aud"] - row["policies"]["constant"]["net_aud"]
+        for row in rows
+    ]
+    assert sum(gain_scalar) / len(rows) == pytest.approx(147.217599, abs=1e-4)
+    assert sum(gain_constant) / len(rows) == pytest.approx(14.551896, abs=1e-4)
+    assert sum(value > 0 for value in gain_constant) == 5
+
+
+def test_bid_grid_contains_actual_optimizer_solutions() -> None:
+    data = _data()
+    assert len(data["bids"]) == 3
+    for event in data["bids"].values():
+        assert len(event["energies"]) == 3
+        for state in event["energies"].values():
+            assert set(state["policies"]) == {"scalar", "constant", "rule"}
+            for policy in state["policies"].values():
+                assert len(policy["qd"]) == 6
+                assert len(policy["qc"]) == 4
+                assert policy["cleared_discharge_mw"] >= 0.0
+                assert policy["shadow_aud_mwh"] >= 0.0
+
+
+def test_inverse_summary_is_correctly_qualified() -> None:
+    data = _data()
+    inv = data["inverse"]
+    assert len(inv["reduced"]) == 3
+    assert len(inv["full"]) == 3
+    assert len(inv["joint"]) == 18
+    assert inv["summary"]["n_converged"] == 13
+    assert inv["summary"]["n_unconverged"] == 5
+    assert inv["summary"]["robust_converged"] == 49
+    assert inv["summary"]["robust_unconverged"] == 14
+    assert inv["summary"]["robust_representable"] == 0
+    assert inv["cvar"]["finite_aud"] == pytest.approx(18.1904761905)
+    assert inv["cvar"]["continuous_aud"] == pytest.approx(24.7065155)
 
 
 def test_page_exposes_the_interactive_surfaces() -> None:
     html = INDEX.read_text()
     for element_id in (
-        "soc", "slope", "boundaryChart", "eventSelect", "daySelect",
-        "timeSlider", "priceChart", "energyChart", "diffChart",
+        "soc", "slope", "boundaryChart", "bidEvent", "bidEnergy", "bidChart",
+        "eventSelect", "daySelect", "timeSlider", "priceChart", "energyChart",
+        "diffChart", "atlasCompare", "atlasMeasure", "atlasChart",
         "forkCard", "cfSlider", "cfEnergyChart", "cfDiffChart",
+        "invEvent", "invCap", "invChart", "inverseCards",
     ):
         assert f'id="{element_id}"' in html
     assert "v49.css" in html
     assert "v49.js" in html
     assert "v49_data.json" in JS.read_text()
+
+
+def test_time_is_nem_fixed_offset_without_browser_conversion() -> None:
+    data = _data()
+    assert "UTC+10" in data["timezone"]
+    js = JS.read_text()
+    assert "toLocaleTimeString" not in js
+    assert "function nemTime" in js
+    assert "NEM time UTC+10" in js
 
 
 def test_style_avoids_generic_default_fonts() -> None:
