@@ -159,6 +159,32 @@ def test_page_exposes_the_interactive_surfaces() -> None:
     assert "v49_data.json" in JS.read_text()
 
 
+def test_v49_downloads_are_current_and_hash_linked() -> None:
+    import csv
+    import hashlib
+
+    downloads = ROOT / "website/downloads"
+    with (downloads / "v49_events14.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == 14
+    assert {row["panel"] for row in rows} == {"selection5", "complement9"}
+    assert sum(float(row["rule_minus_scalar_aud"]) for row in rows) / 14 == pytest.approx(
+        147.217599, abs=1e-5
+    )
+    assert sum(float(row["rule_minus_constant_aud"]) for row in rows) / 14 == pytest.approx(
+        14.551896, abs=1e-5
+    )
+    verification = json.loads((downloads / "v49_verification.json").read_text())
+    assert verification["comparisons"]["vs_scalar_r16"]["wins"] == 14
+    assert verification["comparisons"]["vs_constant_r1580"]["wins"] == 5
+    assert verification["counterfactuals"]["t443"]["advantage_aud"] == pytest.approx(-584.502035)
+    assert verification["counterfactuals"]["t516"]["advantage_aud"] == pytest.approx(833.907463)
+    provenance = json.loads((downloads / "v49_provenance.json").read_text())
+    for relative, digest in provenance["sources"].items():
+        actual = hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
+        assert actual == digest
+
+
 def test_time_is_nem_fixed_offset_without_browser_conversion() -> None:
     data = _data()
     assert "UTC+10" in data["timezone"]

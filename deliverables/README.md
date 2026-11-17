@@ -14,6 +14,7 @@ interactive website**. The report and slide deck remain supporting evidence.
 | Slides, 15 pages | `slides/presentation.pdf` |
 | Editable slides with speaker notes | `slides/presentation.pptx` |
 | Corrected inverse-certificate audit | `evidence/v49_3_2_audit.md` |
+| Code and data access | `evidence/CODE_ACCESS.md` |
 | Provenance manifest | `evidence/v27_manifest.json` |
 
 ## What the poster and site show
@@ -58,6 +59,16 @@ The replay and counterfactual data are precomputed from the simulator. The
 browser never solves an LP. Times are fixed NEM UTC+10 and are not converted to
 the viewer's timezone.
 
+The dedicated V49 downloads are:
+
+- `website/downloads/v49_events14.csv` — all 14 paired events with policy
+  net values, operating/terminal decomposition, spike revenue and cycles.
+- `website/downloads/v49_verification.json` — recomputed means, wins,
+  counterfactual endpoints and inverse-status summary.
+- `website/downloads/v49_provenance.json` — SHA256 hashes of the V49 bundle.
+
+The old forecasting/MPC CSVs remain only in the labelled research archive.
+
 ## Public interactive site and poster QR
 
 The public, unauthenticated site is:
@@ -74,8 +85,8 @@ remains owner-private and is not used for the poster.
 
 ## Verification
 
-- Full test suite: **521 passed**.
+- Full test suite: **522 passed**.
 - PPTX validation: passed.
-- Poster: **A1 landscape, 1 page, 531 visible words**.
+- Poster: **A1 landscape, 1 page, 479 visible words**.
 - Report: **16 pages**; slides: **15**.
 - Website data export: `website/v49_data.json`, schema 2.
