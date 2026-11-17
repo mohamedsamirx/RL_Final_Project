@@ -3,8 +3,8 @@
 The homepage is the final V49.3.2 interactive research experience: an exact
 reserve-boundary lab, a three-policy saved-trajectory replay, a matched-state
 counterfactual fork, and the corrected representability evidence. The earlier
-V21–V25 forecast, reserve-selector and dynamics work is preserved in
-`archive.html` and the linked legacy pages. The site is static: no controller
+V21–V25 forecast, reserve-selector and dynamics work remains in the repository
+as unlinked provenance pages; the homepage does not link an archive. The site is static: no controller
 fitting, policy recomputation, accounts, database or market submission occurs
 in its interface. Browser controls select actual saved runs.
 
@@ -76,9 +76,9 @@ narrative (problem → what we built → experiments → findings → next steps
   unresolved joint certificates, reduced/full status, and the reduced-model
   CVaR certificate.
 - **Research ledger.** Hypothesis → method → outcome for the research families.
-- **Primary downloads.** Poster, research code and the earlier-experiment
-  archive; reports, V49 CSV/JSON and provenance live in an expandable
-  reproducibility panel.
+- **Primary downloads.** Poster and research code; slides, V49 CSV/JSON,
+  public site source code and provenance live in an expandable reproducibility
+  panel.
 
 `scripts/export_v49_website.py` regenerates `website/v49_data.json` (schema 2)
 from the simulator and reports, including `experiment`, `bids`, `inverse` and
@@ -87,11 +87,11 @@ runs the LP. `tests/test_v49_website.py` verifies accounting, counterfactual
 endpoint reconciliation, all-14 aggregates, bid-grid provenance, certificate
 qualification, timezone handling, and required controls.
 
-The homepage links the 16-page report, 15-slide deck, V49 A1 poster, the
-dedicated `v49_events14.csv`, `v49_verification.json`, `v49_provenance.json`,
-and the earlier research archive. The legacy forecasting/MPC downloads are
-labelled as archive artifacts. The public GitHub Pages site is live and
-was tested in a clean browser session at desktop and mobile widths.
+The homepage links the V49 A1 poster, public site source code and research
+code, plus the dedicated `v49_events14.csv`, `v49_verification.json` and
+`v49_provenance.json`. The report and archive are deliberately not linked from
+the homepage. The public GitHub Pages site is live and was tested in a clean
+browser session at desktop and mobile widths.
 
 ## Presentation behavior
 
