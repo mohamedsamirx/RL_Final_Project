@@ -24,6 +24,7 @@ From the repository root, with the existing Python environment:
 ```bash
 python -m pip install -r website/requirements.txt
 python scripts/export_v49_website.py
+python scripts/export_v49_downloads.py
 python scripts/final_report_build.py
 python scripts/final_deck.py
 soffice --headless --convert-to pdf --outdir reports/final reports/final/presentation.pptx
@@ -79,8 +80,10 @@ runs the LP. `tests/test_v49_website.py` verifies accounting, counterfactual
 endpoint reconciliation, all-14 aggregates, bid-grid provenance, certificate
 qualification, timezone handling, and required controls.
 
-The homepage links the 16-page report, 15-slide deck, V49 A1 poster, audit
-JSON, and earlier research archive. The public GitHub Pages site is live and
+The homepage links the 16-page report, 15-slide deck, V49 A1 poster, the
+dedicated `v49_events14.csv`, `v49_verification.json`, `v49_provenance.json`,
+and the earlier research archive. The legacy forecasting/MPC downloads are
+labelled as archive artifacts. The public GitHub Pages site is live and
 was tested in a clean browser session at desktop and mobile widths.
 
 ## Presentation behavior

@@ -28,54 +28,55 @@ body {
   width: 841mm; height: 594mm; overflow: hidden;
   background: #f7f6f3; color: #1c1c1a;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 4.9mm; line-height: 1.32;
+  font-size: 7.5mm; line-height: 1.27;
 }
 .poster {
   width: 841mm; height: 594mm; padding: 9mm 12mm 7mm;
-  display: grid; grid-template-rows: 61mm 1fr 27mm; gap: 4mm;
+  display: grid; grid-template-rows: 70mm 1fr 27mm; gap: 4mm;
 }
 .header { display: grid; grid-template-columns: 1.35fr .95fr; gap: 8mm; border-bottom: .5mm solid #1c1c1a; padding-bottom: 3mm; }
-.kicker { margin: 0 0 2.5mm; font-family: "DejaVu Sans Mono", monospace; font-size: 3.2mm; letter-spacing: .12em; text-transform: uppercase; color: #1f6f63; }
-h1 { margin: 0 0 2mm; font-family: "DejaVu Serif", Georgia, serif; font-size: 19.5mm; line-height: .96; letter-spacing: -.045em; font-weight: 500; }
+.kicker { margin: 0 0 2.5mm; font-family: "DejaVu Sans Mono", monospace; font-size: 3.8mm; letter-spacing: .12em; text-transform: uppercase; color: #1f6f63; }
+h1 { margin: 0 0 2mm; font-family: "DejaVu Serif", Georgia, serif; font-size: 21mm; line-height: .96; letter-spacing: -.045em; font-weight: 500; }
 h1 em { color: #1f6f63; font-style: italic; }
-.sub { margin: 0; font-size: 4.8mm; line-height: 1.3; color: #4f4d47; max-width: 136mm; }
-.claim { margin: 0 0 3mm; font-size: 4.2mm; line-height: 1.35; color: #1c1c1a; }
+.sub { margin: 0; font-size: 5.8mm; line-height: 1.3; color: #4f4d47; max-width: 136mm; }
+.claim { margin: 0 0 3mm; font-size: 5.2mm; line-height: 1.35; color: #1c1c1a; }
 .claim strong { color: #b45f3c; }
 .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; }
 .metric { border-top: .5mm solid #1c1c1a; padding-top: 2mm; }
-.metric strong { display: block; font-family: "DejaVu Serif", Georgia, serif; font-size: 8.5mm; line-height: 1; letter-spacing: -.03em; font-weight: 500; }
-.metric span { display: block; margin-top: 1.5mm; font-size: 3.2mm; line-height: 1.3; color: #6e6c65; }
+.metric strong { display: block; font-family: "DejaVu Serif", Georgia, serif; font-size: 9.8mm; line-height: 1; letter-spacing: -.03em; font-weight: 500; }
+.metric span { display: block; margin-top: 1.5mm; font-size: 4.1mm; line-height: 1.3; color: #6e6c65; }
 .cols { display: grid; grid-template-columns: .92fr 1.24fr 1.04fr; gap: 5mm; min-height: 0; }
 .col { display: flex; flex-direction: column; gap: 4mm; min-height: 0; height: 100%; }
+.col:first-child { justify-content: flex-start; }
 .panel { border-top: .5mm solid #d8d3c8; padding-top: 2.5mm; min-height: 0; }
 .panel:first-child { border-top: 0; padding-top: 0; }
-.panel h2 { margin: 0 0 1.5mm; font-family: "DejaVu Serif", Georgia, serif; font-size: 6.2mm; line-height: 1.06; letter-spacing: -.02em; font-weight: 500; }
-.panel h3 { margin: 0 0 1.2mm; font-family: "DejaVu Sans Mono", monospace; font-size: 3.1mm; line-height: 1.2; letter-spacing: .08em; text-transform: uppercase; color: #1f6f63; }
+.panel h2 { margin: 0 0 1.5mm; font-family: "DejaVu Serif", Georgia, serif; font-size: 10.5mm; line-height: 1.06; letter-spacing: -.02em; font-weight: 500; }
+.panel h3 { margin: 0 0 1.2mm; font-family: "DejaVu Sans Mono", monospace; font-size: 4.8mm; line-height: 1.2; letter-spacing: .08em; text-transform: uppercase; color: #1f6f63; }
 .panel p { margin: 0 0 1.5mm; }
 .panel p:last-child { margin-bottom: 0; }
 .figure { width: 100%; height: auto; display: block; background: #fff; border: .25mm solid #e6e2d9; }
-.caption { margin-top: 1.5mm; color: #6e6c65; font-size: 3.5mm; line-height: 1.32; }
-.system { flex: 0 0 136mm; display: flex; flex-direction: column; }
+.caption { margin-top: 1.5mm; color: #6e6c65; font-size: 6.2mm; line-height: 1.32; }
+.system { flex: 0 0 137mm; display: flex; flex-direction: column; }
 .system svg { width: 100%; flex: 1 1 auto; min-height: 0; }
-.equation { margin-top: 1.5mm; padding: 2mm 2.5mm; background: #f1efe9; border-left: .7mm solid #1f6f63; font-family: "DejaVu Sans Mono", monospace; font-size: 3.35mm; line-height: 1.35; }
+.equation { margin-top: 1.5mm; padding: 2mm 2.5mm; background: #f1efe9; border-left: .7mm solid #1f6f63; font-family: "DejaVu Sans Mono", monospace; font-size: 4.2mm; line-height: 1.35; }
 .questions { display: grid; gap: 1.5mm; }
 .q { display: grid; grid-template-columns: 6mm 1fr; gap: 1.5mm; }
 .q b { font-family: "DejaVu Serif", Georgia, serif; font-size: 5.2mm; color: #b45f3c; line-height: 1; }
-.q span { font-size: 4.25mm; line-height: 1.26; }
-.table { width: 100%; border-collapse: collapse; font-size: 3.6mm; line-height: 1.25; }
-.table th { text-align: left; padding: 1.2mm 1mm; border-top: .45mm solid #1c1c1a; border-bottom: .35mm solid #1c1c1a; font-size: 2.9mm; text-transform: uppercase; letter-spacing: .06em; }
+.q span { font-size: 5.5mm; line-height: 1.26; }
+.table { width: 100%; border-collapse: collapse; font-size: 4.6mm; line-height: 1.25; }
+.table th { text-align: left; padding: 1.2mm 1mm; border-top: .45mm solid #1c1c1a; border-bottom: .35mm solid #1c1c1a; font-size: 3.6mm; text-transform: uppercase; letter-spacing: .06em; }
 .table td { padding: 1.2mm 1mm; border-bottom: .22mm solid #e6e2d9; vertical-align: top; }
 .table td:first-child { width: 30%; font-weight: 600; }
 .takeaway { margin-top: 1mm; padding: 2.5mm; background: #f7eae3; border-left: .8mm solid #b45f3c; }
-.takeaway strong { display: block; font-family: "DejaVu Serif", Georgia, serif; font-size: 5.4mm; line-height: 1.08; color: #1c1c1a; font-weight: 500; }
-.takeaway span { display: block; margin-top: 1mm; font-size: 3.5mm; color: #6e6c65; }
+.takeaway strong { display: block; font-family: "DejaVu Serif", Georgia, serif; font-size: 7.0mm; line-height: 1.08; color: #1c1c1a; font-weight: 500; }
+.takeaway span { display: block; margin-top: 1mm; font-size: 4.8mm; color: #6e6c65; }
 .footer { border-top: .5mm solid #1c1c1a; padding-top: 2.5mm; display: grid; grid-template-columns: 1.55fr 1fr auto; gap: 7mm; align-items: start; }
-.footer p { margin: 0; font-size: 3.15mm; line-height: 1.35; color: #6e6c65; }
+.footer p { margin: 0; font-size: 4.8mm; line-height: 1.35; color: #6e6c65; }
 .footer strong { color: #1c1c1a; }
 .qr { display: grid; grid-template-columns: 29mm 1fr; gap: 2.5mm; align-items: center; }
 .qr img { width: 29mm; height: 29mm; display: block; }
-.qr span { font-size: 2.9mm; line-height: 1.3; color: #6e6c65; }
-.qr b { display: block; color: #1c1c1a; font-size: 3.2mm; margin-bottom: 1mm; }
+.qr span { font-size: 3.6mm; line-height: 1.3; color: #6e6c65; }
+.qr b { display: block; color: #1c1c1a; font-size: 4.0mm; margin-bottom: 1mm; }
 """
 
 HTML_TEMPLATE = """<!doctype html>
@@ -149,13 +150,12 @@ HTML_TEMPLATE = """<!doctype html>
 
       <article class="panel">
         <h3>Evidence base</h3>
-        <p><strong>14</strong> historical events · <strong>19,488</strong> matched states · <strong>100</strong> cleared-action changes · <strong>28</strong> audited counterfactuals.</p>
-        <p>Interactive replay: 3 events × 3 policies × 2,016 intervals. Full test suite: 521 passed.</p>
+        <p><strong>14</strong> events · <strong>19,488</strong> matched states · <strong>100</strong> cleared-action changes · <strong>28</strong> audited counterfactuals. Replay: 3 events × 3 policies × 2,016 intervals.</p>
       </article>
 
       <article class="panel">
-        <h3>Provenance</h3>
-        <p>Reports V46/V47/V49 · audit <code>v49_3_2_audit.md</code> · exported site data <code>v49_data.json</code> · frozen code tag V49.3.2.</p>
+        <h3>Data and code</h3>
+        <p>Public site: <strong>mohamedsamirx.github.io/rl-final-project-site/</strong>. Site source public; research code private on request. Frozen tag V49.3.2.</p>
       </article>
 
       <article class="panel">
@@ -169,14 +169,14 @@ HTML_TEMPLATE = """<!doctype html>
         <h3>Plot A / exact geometry + actual bids</h3>
         <h2>A 0.4392 MWh layer controls where the rule differs.</h2>
         <img class="figure" src="figures/poster_boundary_bids.png" alt="Effective reserve boundary and actual optimizer bids for three controllers.">
-        <p class="caption">A 0.4392 MWh inventory region completely determines where the V46 rule differs from R = 16. The right panel uses actual LP solutions at E = 16.10 MWh; the offers, not just the nominal allowance, change.</p>
+        <p class="caption">A 0.4392 MWh inventory region determines where V46 differs from R = 16. The right panel shows actual LP offers at E = 16.10 MWh.</p>
       </article>
 
       <article class="panel">
         <h3>Plot B / all 14 paired events</h3>
         <h2>The apparent gain is mostly reserve calibration.</h2>
         <img class="figure" src="figures/poster_economic14.png" alt="All fourteen paired event gains versus two scalar baselines.">
-        <p class="caption">V46 earns +147.22 AUD/event over R = 16, but tuned R = 15.80 captures 90.1% of the total gain. Against the tuned constant the residual is +14.55 AUD/event, with only 5/14 wins and a day-level interval containing zero.</p>
+        <p class="caption">V46 earns +147.22 AUD/event over R = 16, but tuned R = 15.80 captures 90.1% of the total gain. Residual feedback is +14.55 AUD/event, with 5/14 wins.</p>
       </article>
     </section>
 
@@ -185,14 +185,14 @@ HTML_TEMPLATE = """<!doctype html>
         <h3>Plot C / full-horizon counterfactuals</h3>
         <h2>Positive shadow, opposite full-event value.</h2>
         <img class="figure" src="figures/poster_counterfactual.png" alt="Full-event counterfactual SOC and terminal-adjusted cumulative advantage for two interventions.">
-        <p class="caption">Both interventions have positive reserve shadow prices: +72.09 and +172.63 AUD/MWh. Realized full-event advantages are −584.50 and +833.91 AUD. The cumulative endpoint includes the terminal inventory mark and matches the headline.</p>
+        <p class="caption">Both interventions have positive shadow prices (+72.09 and +172.63 AUD/MWh), but full-event values of −584.50 and +833.91 AUD. Endpoints include terminal inventory.</p>
       </article>
 
       <article class="panel">
         <h3>Plot D / inverse optimization</h3>
         <h2>Single-state rationalizability is not joint representability.</h2>
         <img class="figure" src="figures/poster_inverse.png" alt="Reduced, single-state and joint inverse certificate status.">
-        <p class="caption">Reduced three-state slacks are 17.577 / 10.223 / 6.558 AUD. Single-state full certificates forward-verify with regret below 3×10⁻⁸ AUD. The joint family has no tested representable case: 13/18 converged, 5 unresolved; 49/63 robust converged, 14 unresolved. No universal CVaR theorem.</p>
+        <p class="caption">Reduced slacks: 17.577 / 10.223 / 6.558 AUD. Single-state certificates forward-verify below 3×10⁻⁸ AUD. Joint: 13/18 converged, 5 unresolved; robust 49/63 converged, 14 unresolved. No universal theorem.</p>
       </article>
     </section>
   </div>

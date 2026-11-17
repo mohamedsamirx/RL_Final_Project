@@ -30,7 +30,7 @@ PALE = "#e7f1ec"
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
-    "font.size": 8.2,
+    "font.size": 10.0,
     "axes.edgecolor": LINE,
     "axes.labelcolor": MUTED,
     "xtick.color": MUTED,
@@ -70,8 +70,8 @@ def boundary_and_bids() -> None:
     ax.set_xlabel("Stored energy E (MWh)")
     ax.set_ylabel("Protected-band offer (MW)")
     ax.set_title("Exact effective boundary", loc="left", color=INK, fontweight="bold")
-    ax.legend(frameon=False, fontsize=6.8, loc="upper left")
-    ax.text(16.08, 4.7, "0.4392 MWh", fontsize=7, color=TEAL, fontweight="bold")
+    ax.legend(frameon=False, fontsize=8.2, loc="upper left")
+    ax.text(16.08, 4.7, "0.4392 MWh", fontsize=8.2, color=TEAL, fontweight="bold")
     clean(ax)
 
     event = data["bids"]["2024_02_cluster"]
@@ -93,7 +93,7 @@ def boundary_and_bids() -> None:
     ax.set_ylim(0, 5.2)
     ax.set_title("Actual optimizer bids at E = 16.10 MWh", loc="left", color=INK, fontweight="bold")
     ax.text(0.02, 0.94, f"realized price {event['price_aud_mwh']:.0f}", transform=ax.transAxes,
-            fontsize=6.8, color=RUST, va="top")
+            fontsize=8.0, color=RUST, va="top")
     clean(ax)
     fig.tight_layout()
     fig.savefig(OUT / "poster_boundary_bids.png", dpi=300, bbox_inches="tight", facecolor="white")
@@ -115,7 +115,7 @@ def economic_14() -> None:
                 markerfacecolor=RUST if row["panel"] == "selection5" else "white",
                 markeredgecolor=RUST)
     ax.axvline(0, color=INK, lw=0.9)
-    ax.set_yticks(y, labels, fontsize=6.6)
+    ax.set_yticks(y, labels, fontsize=8.0)
     ax.invert_yaxis()
     ax.set_xlabel("V46 net gain over baseline (AUD/event)")
     ax.set_xlim(-150, 470)
@@ -126,7 +126,7 @@ def economic_14() -> None:
     ax.scatter([], [], color=TEAL, marker="o", label="vs R = 16 · selected")
     ax.scatter([], [], color=SLATE, marker="o", label="vs R = 16 · complement")
     ax.scatter([], [], color=RUST, marker="s", label="vs tuned R = 15.80")
-    ax.legend(frameon=False, fontsize=6.6, loc="lower right")
+    ax.legend(frameon=False, fontsize=8.0, loc="lower right")
     ax.set_title("All 14 paired events: the tuned baseline removes most of the gain",
                  loc="left", color=INK, fontweight="bold", fontsize=9)
     fig.tight_layout()
@@ -150,17 +150,17 @@ def counterfactual_figure() -> None:
         ax.plot(x, cf["reference"]["energy"], color=SLATE, lw=1.5, label="Scalar reference")
         ax.plot(x, cf["intervention"]["energy"], color=TEAL, lw=1.7, label="V46 intervention")
         ax.axvline(24, color=MUTED, lw=0.8, ls=":")
-        ax.text(24.4, 19.8, "24 h", fontsize=6.5, color=MUTED, va="top")
+        ax.text(24.4, 19.8, "24 h", fontsize=7.5, color=MUTED, va="top")
         ax.set_ylim(9.5, 20.2)
         ax.set_ylabel("SOC (MWh)")
         ax.set_title(label, loc="left", color=INK, fontsize=9, fontweight="bold")
         clean(ax)
         if row == 0:
-            ax.legend(frameon=False, fontsize=6.8, loc="lower left")
+            ax.legend(frameon=False, fontsize=8.0, loc="lower left")
         ax.text(
             0.98, 0.08, f"full-event advantage {advantage:+.2f} AUD",
             transform=ax.transAxes, ha="right", va="bottom",
-            fontsize=6.8, color=RUST if advantage < 0 else TEAL, fontweight="bold",
+            fontsize=8.0, color=RUST if advantage < 0 else TEAL, fontweight="bold",
         )
         ax2 = axes[row, 1]
         diff = (
@@ -219,10 +219,10 @@ def inverse_figure() -> None:
     axes[2].set_title("Joint 3-state slack by cap", loc="left", color=INK, fontweight="bold", fontsize=8)
     axes[2].set_xlabel("Maximum supergradient")
     axes[2].set_ylabel("AUD")
-    axes[2].legend(frameon=False, fontsize=6.2, loc="upper right")
+    axes[2].legend(frameon=False, fontsize=7.5, loc="upper right")
     clean(axes[2])
     fig.suptitle("13/18 converged certificates; 5 unresolved; 49/63 robust converged — no universal theorem",
-                 x=0.01, ha="left", fontsize=8.5, color=INK)
+                 x=0.01, ha="left", fontsize=9.5, color=INK)
     fig.tight_layout(rect=(0, 0, 1, 0.92))
     fig.savefig(OUT / "poster_inverse.png", dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)
