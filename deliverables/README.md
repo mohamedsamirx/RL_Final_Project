@@ -15,6 +15,7 @@ interactive website**. The report and slide deck remain supporting evidence.
 | Editable slides with speaker notes | `slides/presentation.pptx` |
 | Corrected inverse-certificate audit | `evidence/v49_3_2_audit.md` |
 | Code and data access | `evidence/CODE_ACCESS.md` |
+| A4 reduction print check | `evidence/poster_a4_check.pdf` |
 | Provenance manifest | `evidence/v27_manifest.json` |
 
 ## What the poster and site show
@@ -93,6 +94,7 @@ remains owner-private and is not used for the poster.
 
 - Full test suite: **522 passed**.
 - PPTX validation: passed.
-- Poster: **A1 landscape, 1 page, 479 visible words**.
+- Poster: **A1 landscape, 1 page, 482 visible words**; A4 reduction
+  inspected for clipping and overcrowding (`evidence/poster_a4_check.pdf`).
 - Report: **16 pages**; slides: **15**.
 - Website data export: `website/v49_data.json`, schema 2.

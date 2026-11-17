@@ -334,6 +334,7 @@ FILES = [
     "deliverables/poster/poster.pdf",
     "deliverables/evidence/v49_3_2_audit.md",
     "deliverables/evidence/CODE_ACCESS.md",
+    "deliverables/evidence/poster_a4_check.pdf",
     "website/index.html",
     "website/archive.html",
     "website/v49.css",

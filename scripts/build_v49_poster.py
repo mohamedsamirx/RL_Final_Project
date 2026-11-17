@@ -141,7 +141,7 @@ HTML_TEMPLATE = """<!doctype html>
         <h3>What learning contributed</h3>
         <table class="table">
           <tr><th>Method</th><th>Outcome</th></tr>
-          <tr><td>Learned critic</td><td>No robust gain over tuned R = 15.80</td></tr>
+          <tr><td>Learned critic</td><td>Regime-dependent gains; no robust improvement over a tuned hand-value baseline</td></tr>
           <tr><td>SPO+ selector</td><td>Equals the point-MPC alias</td></tr>
           <tr><td>Cross-entropy</td><td>Repositioned by the constant challenge</td></tr>
         </table>
