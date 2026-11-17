@@ -28,7 +28,7 @@ body {
   width: 841mm; height: 594mm; overflow: hidden;
   background: #f7f6f3; color: #1c1c1a;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 7.5mm; line-height: 1.27;
+  font-size: 8.0mm; line-height: 1.25;
 }
 .poster {
   width: 841mm; height: 594mm; padding: 9mm 12mm 7mm;
@@ -36,7 +36,7 @@ body {
 }
 .header { display: grid; grid-template-columns: 1.35fr .95fr; gap: 8mm; border-bottom: .5mm solid #1c1c1a; padding-bottom: 3mm; }
 .kicker { margin: 0 0 2.5mm; font-family: "DejaVu Sans Mono", monospace; font-size: 3.8mm; letter-spacing: .12em; text-transform: uppercase; color: #1f6f63; }
-h1 { margin: 0 0 2mm; font-family: "DejaVu Serif", Georgia, serif; font-size: 21mm; line-height: .96; letter-spacing: -.045em; font-weight: 500; }
+h1 { margin: 0 0 2mm; font-family: "DejaVu Serif", Georgia, serif; font-size: 22mm; line-height: .96; letter-spacing: -.045em; font-weight: 500; }
 h1 em { color: #1f6f63; font-style: italic; }
 .sub { margin: 0; font-size: 5.8mm; line-height: 1.3; color: #4f4d47; max-width: 136mm; }
 .claim { margin: 0 0 3mm; font-size: 5.2mm; line-height: 1.35; color: #1c1c1a; }
@@ -50,12 +50,12 @@ h1 em { color: #1f6f63; font-style: italic; }
 .col:first-child { justify-content: flex-start; }
 .panel { border-top: .5mm solid #d8d3c8; padding-top: 2.5mm; min-height: 0; }
 .panel:first-child { border-top: 0; padding-top: 0; }
-.panel h2 { margin: 0 0 1.5mm; font-family: "DejaVu Serif", Georgia, serif; font-size: 10.5mm; line-height: 1.06; letter-spacing: -.02em; font-weight: 500; }
-.panel h3 { margin: 0 0 1.2mm; font-family: "DejaVu Sans Mono", monospace; font-size: 4.8mm; line-height: 1.2; letter-spacing: .08em; text-transform: uppercase; color: #1f6f63; }
+.panel h2 { margin: 0 0 1.5mm; font-family: "DejaVu Serif", Georgia, serif; font-size: 11.5mm; line-height: 1.06; letter-spacing: -.02em; font-weight: 500; }
+.panel h3 { margin: 0 0 1.2mm; font-family: "DejaVu Sans Mono", monospace; font-size: 5.0mm; line-height: 1.2; letter-spacing: .08em; text-transform: uppercase; color: #1f6f63; }
 .panel p { margin: 0 0 1.5mm; }
 .panel p:last-child { margin-bottom: 0; }
 .figure { width: 100%; height: auto; display: block; background: #fff; border: .25mm solid #e6e2d9; }
-.caption { margin-top: 1.5mm; color: #6e6c65; font-size: 6.2mm; line-height: 1.32; }
+.caption { margin-top: 1.5mm; color: #6e6c65; font-size: 6.5mm; line-height: 1.32; }
 .system { flex: 0 0 137mm; display: flex; flex-direction: column; }
 .system svg { width: 100%; flex: 1 1 auto; min-height: 0; }
 .equation { margin-top: 1.5mm; padding: 2mm 2.5mm; background: #f1efe9; border-left: .7mm solid #1f6f63; font-family: "DejaVu Sans Mono", monospace; font-size: 4.2mm; line-height: 1.35; }
