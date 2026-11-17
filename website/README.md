@@ -52,8 +52,12 @@ CSVs and independent scientific audits remain authoritative.
 
 ## V49 interactive research experience
 
-The homepage contains seven verified research surfaces:
+The homepage contains eight verified research surfaces, organized as a five-part
+narrative (problem → what we built → experiments → findings → next steps):
 
+- **Learning experiments.** Verified V21/V22 results for learned critics,
+  decision-focused selection and CEM, including the regime-dependent seed
+  comparison.
 - **Boundary Lab.** Sliders for stored energy and release slope update the exact
   effective allowance and maximum protected-band offer.
 - **Bidding microscope.** Actual precomputed LP discharge offers by price band
@@ -72,6 +76,9 @@ The homepage contains seven verified research surfaces:
   unresolved joint certificates, reduced/full status, and the reduced-model
   CVaR certificate.
 - **Research ledger.** Hypothesis → method → outcome for the research families.
+- **Primary downloads.** Poster, research code and the earlier-experiment
+  archive; reports, V49 CSV/JSON and provenance live in an expandable
+  reproducibility panel.
 
 `scripts/export_v49_website.py` regenerates `website/v49_data.json` (schema 2)
 from the simulator and reports, including `experiment`, `bids`, `inverse` and
