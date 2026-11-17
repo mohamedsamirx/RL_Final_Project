@@ -45,8 +45,11 @@ python -m http.server 8765 --bind 127.0.0.1
 Open `http://127.0.0.1:8765/`. Opening `index.html` directly from the file
 system will not load `v49_data.json` through the browser fetch API.
 
-The site contains:
+The site is organized as a five-part research narrative: problem → what we
+built → experiments → findings → next steps. It contains:
 
+- Learning experiments: verified learned-critic, paired-seed, SPO+ and CEM
+  results, including the negative/regime-dependent findings.
 - Boundary Lab: exact allowance geometry.
 - Bidding microscope: actual precomputed LP bids by price band.
 - Saved-trajectory replay: 3 of 14 events, 3 policies, 2,016 intervals.
@@ -54,6 +57,9 @@ The site contains:
 - Full-horizon counterfactual fork with 24 h ↔ full-event zoom.
 - Inverse-optimization lab: reduced, single-state and joint certificates.
 - Research ledger and limitations.
+- Tiered downloads: poster, research code and archive as primary links;
+  report, slides, V49 CSV/JSON and provenance in an expandable reproducibility
+  panel.
 
 The replay and counterfactual data are precomputed from the simulator. The
 browser never solves an LP. Times are fixed NEM UTC+10 and are not converted to
