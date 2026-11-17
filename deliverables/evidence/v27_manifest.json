@@ -1213,7 +1213,7 @@
       "bytes": 1282
     },
     "website/downloads/v49_provenance.json": {
-      "sha256": "c5279372763bfa66bfae1574328f4eccb8a949a30974f5fd645210b2a5e59e9c",
+      "sha256": "5e7a5ff8a85fd57784fb46f63428683499e3018f60cdd1eaf9d4abf9612f1cf6",
       "bytes": 766
     },
     "reports/final/README.md": {
@@ -1277,16 +1277,16 @@
       "bytes": 11307
     },
     "scripts/build_v49_poster.py": {
-      "sha256": "029bd07386c69bf63460e8f39e644fbc912677bb8fe688e5fa47d24dfce6c326",
+      "sha256": "c46153c4012e079b3055219410c6aa4e0fd1789b7a2c986064b6969643310958",
       "bytes": 15424
     },
     "reports/final/poster.html": {
-      "sha256": "5f1f2988d61edb9b97ee751d7bf8f7be3a7dafd4a2a6b0794f527ff266a65b5c",
+      "sha256": "3b27c46cf99091390442765ed5b4cb5da11f8f99d9b7e170af4bda02f863ff17",
       "bytes": 13579
     },
     "reports/final/poster.pdf": {
-      "sha256": "9bdcdcedccef20c998028a91d7a70913c11e4d48838b3240853b2008483f1535",
-      "bytes": 779478
+      "sha256": "76130fc84161d43c8d3142a422576f9898b80c0e052cc6f0b7ee9f88a0cb4ef6",
+      "bytes": 779606
     },
     "reports/final/figures/poster_atlas.svg": {
       "sha256": "a325c612764e2d366641461019aa96c18f151695102c028d2933be9a3778289f",
@@ -1337,8 +1337,8 @@
       "bytes": 692013
     },
     "deliverables/poster/poster.pdf": {
-      "sha256": "9bdcdcedccef20c998028a91d7a70913c11e4d48838b3240853b2008483f1535",
-      "bytes": 779478
+      "sha256": "76130fc84161d43c8d3142a422576f9898b80c0e052cc6f0b7ee9f88a0cb4ef6",
+      "bytes": 779606
     },
     "deliverables/evidence/v49_3_2_audit.md": {
       "sha256": "3e4b5dd27858088772d5762e7dfd36cb92fc30f171cf94ae588933a9ffac1922",
@@ -2249,9 +2249,9 @@
       "bytes": 952
     }
   },
-  "code_commit": "8a3399abccf409086a7e935531164f9acec13a3e",
-  "dirty_tree": "",
-  "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "code_commit": "bacdca3b0103211b012fc533fb47df51cd0cd516",
+  "dirty_tree": "M deliverables/poster/poster.pdf\n M deliverables/website/downloads/solar-storage-poster.pdf\n M deliverables/website/downloads/v49_provenance.json\n M reports/final/poster.html\n M reports/final/poster.pdf\n M scripts/build_v49_poster.py\n M website/downloads/solar-storage-poster.pdf\n M website/downloads/v49_provenance.json",
+  "working_tree_diff_sha256": "2e78c110f177c69e190b6c5db2dff0c52ee99bb74c73084246e0d49b2bbe7276",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-203-generic-x86_64-with-glibc2.35",
   "packages": {
