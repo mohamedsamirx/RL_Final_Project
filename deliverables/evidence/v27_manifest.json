@@ -2309,9 +2309,9 @@
       "bytes": 952
     }
   },
-  "code_commit": "ae10a18570dc34cf6d34bed34b918a32ac8bda24",
-  "dirty_tree": "M README.md\n M deliverables/README.md\n M deliverables/report/final_report.pdf\n M deliverables/slides/presentation.pdf\n M deliverables/slides/presentation.pptx\n M deliverables/website/downloads/v49_provenance.json\n M deliverables/website/index.html\n M deliverables/website/v49.js\n M docs/MATHEMATICS.md\n M docs/REPRODUCIBILITY.md\n M reports/final/README.md\n M reports/final/final_report.html\n M reports/final/final_report.md\n M reports/final/final_report.pdf\n M reports/final/presentation.pdf\n M reports/final/presentation.pptx\n M scripts/build_presentation.py\n M scripts/final_deck.py\n M scripts/v27_manifest.py\n M tests/test_v49_website.py\n M website/downloads/v49_provenance.json\n M website/index.html\n M website/v49.js",
-  "working_tree_diff_sha256": "3845da296a48ba6b5a26edc92a11d9f01c557a1658270313864a3a3027d7fb26",
+  "code_commit": "d3e218b908e0e28b3f7435958b8af94d4833a3f2",
+  "dirty_tree": "",
+  "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-203-generic-x86_64-with-glibc2.35",
   "packages": {
