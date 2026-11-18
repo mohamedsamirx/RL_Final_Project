@@ -64,7 +64,7 @@ deck; `matplotlib` and `Pillow` are required for figures.
 
 ## Verification
 
-- Full test suite: **523 passed**.
+- Full test suite: **524 passed**.
 - PPTX validation: **all validations passed**.
 - Report: **16 pages**; deck: **15 slides**; poster: **A1 landscape, 1 page, 482 words**.
 - Provenance manifest: regenerated in `reports/v27/v27_manifest.json`.

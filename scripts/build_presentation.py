@@ -25,6 +25,8 @@ def records(path):
 
 
 def main():
+    # Rebuild from a clean directory so removed source files cannot survive.
+    shutil.rmtree(DEST, ignore_errors=True)
     DEST.mkdir(parents=True, exist_ok=True)
     for name in (
         "index.html", "style.css", "app.js",

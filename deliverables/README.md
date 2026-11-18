@@ -92,7 +92,7 @@ remains owner-private and is not used for the poster.
 
 ## Verification
 
-- Full test suite: **523 passed**.
+- Full test suite: **524 passed**.
 - PPTX validation: passed.
 - Poster: **A1 landscape, 1 page, 482 visible words**; A4 reduction
   inspected for clipping and overcrowding (`evidence/poster_a4_check.pdf`).

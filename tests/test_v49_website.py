@@ -8,6 +8,9 @@ page exposes the interactive controls the JavaScript expects.
 from __future__ import annotations
 
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -231,6 +234,30 @@ def test_time_is_nem_fixed_offset_without_browser_conversion() -> None:
     assert "toLocaleTimeString" not in js
     assert "function nemTime" in js
     assert "NEM time UTC+10" in js
+
+
+def test_website_build_cleans_obsolete_files() -> None:
+    dist = ROOT / "website/dist"
+    dist.mkdir(parents=True, exist_ok=True)
+    (dist / "obsolete-check.txt").write_text("stale")
+    (dist / "downloads").mkdir(parents=True, exist_ok=True)
+    (dist / "downloads/obsolete-check.pdf").write_text("stale")
+    env = os.environ.copy()
+    env["PYTHONPATH"] = f"src:scripts:{ROOT}"
+    subprocess.run(
+        [sys.executable, "scripts/build_presentation.py"],
+        cwd=ROOT,
+        env=env,
+        check=True,
+        capture_output=True,
+        timeout=180,
+    )
+    assert not (dist / "obsolete-check.txt").exists()
+    assert not (dist / "downloads/obsolete-check.pdf").exists()
+    assert not (dist / "archive.html").exists()
+    assert not (dist / "downloads/final_report.pdf").exists()
+    assert (dist / "index.html").exists()
+    assert (dist / "v21_learning.json").exists()
 
 
 def test_style_avoids_generic_default_fonts() -> None:

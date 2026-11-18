@@ -52,7 +52,7 @@ feedback advantage is small, event-concentrated, and not statistically strong.
 |---|---|
 | `src/solar_bidding/` | Core simulator, bid LPs, CVaR, models and baselines |
 | `scripts/` | Experiment drivers, analyses, exports and build scripts |
-| `tests/` | 523 unit, artifact, inverse and website tests |
+| `tests/` | 524 unit, artifact, inverse and website tests |
 | `reports/` | Audited results, JSON/CSV evidence and experiment notes |
 | `website/` | One-page interactive research site and data bundle |
 | `deliverables/` | Final poster, public website copy, report, slides and evidence |

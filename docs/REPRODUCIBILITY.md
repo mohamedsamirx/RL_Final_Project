@@ -30,7 +30,7 @@ Full local suite, with the V27 market data present:
 PYTHONPATH=src:scripts:. pytest -q
 ```
 
-Expected on the final release: **523 passed**.
+Expected on the final release: **524 passed**.
 
 Data-free checks that work on a clean clone:
 
