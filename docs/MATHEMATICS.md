@@ -103,8 +103,9 @@ In the implementation, `V` is represented by supporting hyperplanes
 z_s\le a_kE'_s(q)+b_k\quad\text{for every supporting line }k,
 \]
 
-so at the optimum `z_s=V(E'_s(q))` for the hypograph formulation. The
-risk-neutral, no-continuation baseline is the special case `V=0`. This is the
+so at the optimum `z_s=V(E'_s(q))` for the hypograph formulation. Setting
+`V=0` removes continuation value while retaining CVaR risk sensitivity. The
+risk-neutral, no-continuation baseline additionally sets `β=0`. This is the
 term that the learned critic modifies and the inverse certificates test.
 
 ## 3. Reserve row and effective allowance
