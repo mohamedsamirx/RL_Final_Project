@@ -27,8 +27,8 @@ def records(path):
 def main():
     DEST.mkdir(parents=True, exist_ok=True)
     for name in (
-        "index.html", "archive.html", "style.css", "app.js",
-        "v49.css", "v49.js", "v49_data.json",
+        "index.html", "style.css", "app.js",
+        "v49.css", "v49.js", "v49_data.json", "v21_learning.json",
         "reserve_selector.html", "dynamics.html", "theory.html", "dynamics.js",
     ):
         shutil.copyfile(ROOT / "website" / name, DEST / name)

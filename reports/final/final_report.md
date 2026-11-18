@@ -478,7 +478,7 @@ The current project supplies the first three as diagnostics and the fourth as a 
 
 ### Verification
 
-- Full test suite: **522 passed**.
+- Full test suite: **523 passed**.
 - Provenance manifest: regenerated in `reports/v27/v27_manifest.json`.
 - Research tag: **`v49.3.2`** (V49.3.2 inverse-certificate repair).
 - Reports: `reports/v46`, `reports/v47`, `reports/v48` (provenance only), `reports/v49`.
