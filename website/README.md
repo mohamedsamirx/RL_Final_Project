@@ -3,8 +3,8 @@
 The homepage is the final V49.3.2 interactive research experience: an exact
 reserve-boundary lab, a three-policy saved-trajectory replay, a matched-state
 counterfactual fork, and the corrected representability evidence. The earlier
-V21–V25 forecast, reserve-selector and dynamics work remains in the repository
-as unlinked provenance pages; the homepage does not link an archive. The site is static: no controller
+V21–V25 forecast, reserve-selector and dynamics source pages remain in the
+repository as unlinked provenance; there is no website archive page. The site is static: no controller
 fitting, policy recomputation, accounts, database or market submission occurs
 in its interface. Browser controls select actual saved runs.
 
@@ -24,6 +24,7 @@ From the repository root, with the existing Python environment:
 ```bash
 python -m pip install -r website/requirements.txt
 python scripts/export_v49_website.py
+python scripts/export_v21_learning.py
 python scripts/export_v49_downloads.py
 python scripts/final_report_build.py
 python scripts/final_deck.py
@@ -57,7 +58,7 @@ narrative (problem → what we built → experiments → findings → next steps
 
 - **Learning experiments.** Verified V21/V22 results for learned critics,
   decision-focused selection and CEM, including the regime-dependent seed
-  comparison.
+  comparison and a learned-critic versus hand-value full-trajectory lab.
 - **Boundary Lab.** Sliders for stored energy and release slope update the exact
   effective allowance and maximum protected-band offer.
 - **Bidding microscope.** Actual precomputed LP discharge offers by price band

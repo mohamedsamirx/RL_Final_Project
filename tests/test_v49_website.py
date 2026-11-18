@@ -144,6 +144,36 @@ def test_inverse_summary_is_correctly_qualified() -> None:
     assert inv["cvar"]["continuous_aud"] == pytest.approx(24.7065155)
 
 
+def test_v21_learning_trajectories_reconcile() -> None:
+    data = json.loads((ROOT / "website/v21_learning.json").read_text())
+    assert data["reserve_mwh"] == 6.0
+    assert set(data["windows"]) == {
+        "oct_stress_2026", "jun_stress_2025", "dec_2025",
+    }
+    for window in data["windows"].values():
+        assert len(window["times"]) == 2016
+        assert len(window["prices"]) == 2016
+        assert len(window["learned"]) == 5
+        diffs = []
+        for seed, learned in window["learned"].items():
+            assert len(learned["energy"]) == 2016
+            assert len(learned["cumulative_net"]) == 2016
+            diff = learned["incremental_battery_aud"] - window["hand"][
+                "incremental_battery_aud"
+            ]
+            endpoint = learned["cumulative_net"][-1] - window["hand"][
+                "cumulative_net"
+            ][-1]
+            assert endpoint == pytest.approx(diff, abs=1e-3)
+            diffs.append(diff)
+        assert sum(diffs) / len(diffs) == pytest.approx(
+            window["paired"]["mean_aud"], abs=1e-5
+        )
+        assert sum(value > 0 for value in diffs) == window["paired"][
+            "positive_seeds"
+        ]
+
+
 def test_page_exposes_the_interactive_surfaces() -> None:
     html = INDEX.read_text()
     for element_id in (
@@ -152,11 +182,13 @@ def test_page_exposes_the_interactive_surfaces() -> None:
         "diffChart", "atlasCompare", "atlasMeasure", "atlasChart",
         "forkCard", "cfSlider", "cfEnergyChart", "cfDiffChart",
         "invEvent", "invCap", "invChart", "inverseCards",
+        "learnWindow", "learnSeed", "learnEnergyChart", "learnDiffChart",
     ):
         assert f'id="{element_id}"' in html
     assert "v49.css" in html
     assert "v49.js" in html
     assert "v49_data.json" in JS.read_text()
+    assert "v21_learning.json" in JS.read_text()
     assert "v49_events14.csv" in html
     assert "v49_verification.json" in html
     assert "v49_provenance.json" in html
