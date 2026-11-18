@@ -44,31 +44,68 @@ and four charge bands with prices
 p^c=(-450,-25,15,45)\ \text{AUD/MWh}.
 \]
 
-Let `q^d_b ≥ 0` and `q^c_b ≥ 0` be the offered quantities. For scenario `s`
-with price `π_s`, the scenario cash flow is
+Let `q^d_b ≥ 0` and `q^c_b ≥ 0` be the offered quantities. A band clears in
+scenario `s` according to the scenario price, so define the clearing masks
 
 \[
-\Pi_s(q)=\Delta t\sum_b q^d_b(\pi_s-c_{\rm wear})_+{}
-+\Delta t\sum_b q^c_b(-\pi_s-c_{\rm wear})_+,
+m^d_{s,b}=\mathbf 1\{\pi_s\ge p^d_b\},\qquad
+m^c_{s,b}=\mathbf 1\{\pi_s\le p^c_b\}.
 \]
 
-with wear `c_wear = 10 AUD/MWh`. The scenario post-dispatch energy is
+The scenario-cleared discharge and charge are
 
 \[
-E'_s(q)=E_t-\frac{\Delta t}{\eta_d}\sum_b q^d_b
-+\eta_c\Delta t\sum_b q^c_b.
+d_s(q)=\sum_b q^d_b m^d_{s,b},\qquad
+c_s(q)=\sum_b q^c_b m^c_{s,b}.
 \]
 
-The bid LP maximizes
+The scenario post-dispatch energy and cash flow are
 
 \[
+E'_s(q)=E_t-\frac{\Delta t}{\eta_d}d_s(q)
++\eta_c\Delta t\,c_s(q),
+\]
+
+\[
+C_s(q)=\Delta t\left[
+(\pi_s-c_{\rm wear})d_s(q)
+-(\pi_s+c_{\rm wear})c_s(q)
+\right],
+\]
+
+with wear `c_wear = 10 AUD/MWh`.
+
+The continuation value is part of the objective, not a post-processing term.
+With concave `V`, define the scenario return
+
+\[
+G_s(q;V)=C_s(q)+V(E'_s(q)).
+\]
+
+The bid LP solves
+
+\[
+\boxed{
 \max_{q\in\mathcal Q(R)}
-\mathbb E[\Pi_s(q)]
--\beta\,\operatorname{CVaR}_\alpha\bigl(-\Pi_s(q)\bigr),
+\mathbb E_s[G_s(q;V)]
+-\beta\,\operatorname{CVaR}_\alpha\!\left(-G_s(q;V)\right)
+}
 \]
 
 with `β = 0.05` and `α = 0.20`. The feasible set `Q(R)` includes the band
 power limits, the scenario energy feasibility and the reserve row.
+
+In the implementation, `V` is represented by supporting hyperplanes
+`V(E)=min_k(a_kE+b_k)`. The LP introduces a scenario continuation variable
+`z_s` with
+
+\[
+z_s\le a_kE'_s(q)+b_k\quad\text{for every supporting line }k,
+\]
+
+so at the optimum `z_s=V(E'_s(q))` for the hypograph formulation. The
+risk-neutral, no-continuation baseline is the special case `V=0`. This is the
+term that the learned critic modifies and the inverse certificates test.
 
 ## 3. Reserve row and effective allowance
 

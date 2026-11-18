@@ -510,7 +510,7 @@ def slide_conclusion(prs, idx):
         "The joint family has no representable case (13/18 converged; 5/18 unconverged).",
         "Representability is not profitability.",
     ], 0.8, 3.0, 11.6, 2.7, 14.5, DARK, TEAL, 6)
-    add_text(slide, "523 tests passed  ·  provenance manifest regenerated  ·  tag v49.3.2",
+    add_text(slide, "524 tests passed  ·  provenance manifest regenerated  ·  tag v49.3.2",
              0.8, 6.55, 11.5, 0.3, 10.5, GRAY)
     add_notes(slide, "Final sentence: the historical economic gain is real against R=16, but most of it is a lower reserve level, the residual feedback advantage is small, the local dual does not rank value, and the joint family has no representable case in the tested configurations. We do not claim an adaptive controller.")
 
