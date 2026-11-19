@@ -124,6 +124,7 @@ def main() -> None:
     VERIFY_JSON.write_text(json.dumps(payload, indent=2) + "\n")
     sources = {
         "website/v49_data.json": sha256(DATA),
+        "website/v21_learning.json": sha256(ROOT / "website/v21_learning.json"),
         "website/downloads/v49_events14.csv": sha256(EVENTS_CSV),
         "website/downloads/v49_verification.json": sha256(VERIFY_JSON),
         "reports/final/final_report.pdf": sha256(ROOT / "reports/final/final_report.pdf"),
