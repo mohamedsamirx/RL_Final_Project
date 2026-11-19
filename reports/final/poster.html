@@ -23,7 +23,7 @@ figure { margin:0; min-height:0; flex:1; display:flex; align-items:center }
 figure img { width:100%; max-height:93mm; object-fit:contain; display:block }
 .note { font-size:5.45mm; color:#42596a }
 .steps,.counts { display:grid; gap:3mm; flex:1; grid-auto-rows:1fr }
-.step,.count { background:#edf5f6; padding:4mm 5mm; display:grid; grid-template-columns:1fr 2.5fr; gap:4mm; align-items:center }
+.step,.count { background:#edf5f6; padding:4mm 5mm; display:grid; grid-template-columns:1.1fr 2.4fr; gap:4mm; align-items:center }
 .step b,.count b { color:#08736a; font-size:7mm }
 .count b { font-size:13mm }
 .step span,.count span { font-size:6.25mm; line-height:1.25 }
@@ -31,6 +31,8 @@ figure img { width:100%; max-height:93mm; object-fit:contain; display:block }
 .comparison { display:grid; grid-template-columns:1fr 1fr; gap:4mm }
 .comparison div { padding:3mm 4mm; background:#edf5f6; font-size:5mm }
 .comparison strong { font-size:9.7mm; display:block }
+.model-note { font-size:5.35mm; line-height:1.25 }
+.dynamics { font-size:7mm; font-weight:700; text-align:center; padding:2mm; background:#edf5f6 }
 .bad { color:#a2412a } .good { color:#007b73 }
 footer { background:#112e43; color:#fff; padding:4mm 8mm; grid-template-columns:1.18fr 1fr auto; gap:9mm }
 footer p { font-size:5.4mm; line-height:1.27 }
@@ -49,13 +51,14 @@ footer strong { color:#bce7dc } footer a { color:#fff }
 <article>
  <div class="label">1 · Decision</div>
  <h2>What does the battery decide?</h2>
- <p>The battery submits a schedule of charge and discharge offers before it knows the market price.</p>
- <div class="steps">
-  <div class="step"><b>Observe</b><span>Stored energy and recent prices inform price scenarios.</span></div>
-  <div class="step"><b>Bid</b><span>A scenario linear program sets quantities at ten price bands and penalizes downside risk.</span></div>
-  <div class="step"><b>Clear</b><span>The realized price selects which offers clear. Dispatch updates stored energy.</span></div>
+ <div class="steps" role="group" aria-label="Battery control loop from state to bid to cleared action">
+  <div class="step"><b>State →</b><span>Stored energy E<sub>t</sub> and recent prices inform the bid.</span></div>
+  <div class="step"><b>Control →</b><span>The optimizer sets charge and discharge offers across ten price bands.</span></div>
+  <div class="step"><b>Disturbance →</b><span>The realized price selects the cleared charge c<sub>t</sub> and discharge d<sub>t</sub>.</span></div>
  </div>
- <p class="callout"><b>The reserve rule</b> limits energy offered in lower-priced discharge bands. High-price offers follow separate limits.</p>
+ <p class="dynamics">E<sub>t+1</sub> = E<sub>t</sub> + η<sub>c</sub>c<sub>t</sub>Δt − d<sub>t</sub>Δt/η<sub>d</sub></p>
+ <p class="model-note"><b>Constraints.</b> Power, stored energy and reserve limits. The reserve restricts lower-priced discharge offers.</p>
+ <p class="callout"><b>Learning in the loop.</b> A learned continuation value changed bids and dispatch. Against a hand-designed value with the same reserve, mean full-window gains were +619, +3,076 and −326 AUD across October, June and December (five training seeds per window).</p>
 </article>
 
 <article>
@@ -81,10 +84,10 @@ footer strong { color:#bce7dc } footer a { color:#fff }
 <article>
  <div class="label">4 · Economic comparison</div>
  <h2>A tuned constant closes most of the gap</h2>
- <div class="comparison"><div><strong>+147.22</strong>AUD/event vs fixed 16 MWh · 14/14 wins · 13 informative</div>
+ <div class="comparison"><div><strong>+147.22</strong>AUD/event vs fixed 16 MWh · 14/14 wins</div>
  <div><strong>+14.55</strong>AUD/event vs tuned 15.80 MWh · 5/14 wins</div></div>
  <figure><img src="figures/poster_review_events.svg" alt="Paired gains for the fourteen events under each baseline"></figure>
- <p class="note">One dot per event. Diamonds mark the means. The day-level interval for the residual gain crosses zero.</p>
+ <p class="note">One dot per event. Diamonds mark the means. Separate day-level analysis gives a residual-gain interval of [−3.30, +8.04] AUD/day.</p>
 </article>
 
 <article>
