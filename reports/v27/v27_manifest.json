@@ -1217,7 +1217,7 @@
       "bytes": 1282
     },
     "website/downloads/v49_provenance.json": {
-      "sha256": "90da728b799345eafd893775d3bfc157360f5bf926a0b215834fd85e1f9b1a69",
+      "sha256": "a9e01ba4d297299cedd02412cdde9d5a9bbc8bb87cff3651aa0d41ff95641301",
       "bytes": 867
     },
     "website/downloads/CODE_ACCESS.md": {
@@ -1289,8 +1289,8 @@
       "bytes": 11307
     },
     "scripts/build_v49_poster.py": {
-      "sha256": "3f452c0d45e13fa760cefd4db2222c1ad9e7b6f32f8d50f46dcc097a636ffd92",
-      "bytes": 9909
+      "sha256": "54513870987e94dc5e922c67e1de0252fba7bed6066992dd1014d612ce76fa35",
+      "bytes": 9940
     },
     "scripts/poster_review_figures.py": {
       "sha256": "257dd64ce0a8f45babe95692d7ab19856665d0df746ccd33359344f039d66ee4",
@@ -1309,12 +1309,12 @@
       "bytes": 12366
     },
     "reports/final/poster.html": {
-      "sha256": "8f79d55c0dd9fc74bfa620dd3fc970bd71bbd2a393b7ef57a4a0f22a893aa0c3",
-      "bytes": 8062
+      "sha256": "54a32cae4ff2620f18ba250e3654fcc82d37b819a63979eb190abdce43dc0104",
+      "bytes": 8093
     },
     "reports/final/poster.pdf": {
-      "sha256": "7523ebd04e1c66f19884cc04a2dee910f5961e487a32c7164411002c6346423b",
-      "bytes": 66133
+      "sha256": "b1f98ad821668f2e9414c94f280f971056c5fd75f799ebd2bc38b564111cffb6",
+      "bytes": 70208
     },
     "reports/final/figures/poster_atlas.svg": {
       "sha256": "a325c612764e2d366641461019aa96c18f151695102c028d2933be9a3778289f",
@@ -1365,8 +1365,8 @@
       "bytes": 692014
     },
     "deliverables/poster/poster.pdf": {
-      "sha256": "7523ebd04e1c66f19884cc04a2dee910f5961e487a32c7164411002c6346423b",
-      "bytes": 66133
+      "sha256": "b1f98ad821668f2e9414c94f280f971056c5fd75f799ebd2bc38b564111cffb6",
+      "bytes": 70208
     },
     "deliverables/evidence/v49_3_2_audit.md": {
       "sha256": "6b0c771fedf968fd22376db8f8473832e1fbc1a6fdd90e8cb13f909818a2fb00",
@@ -1377,8 +1377,8 @@
       "bytes": 1548
     },
     "deliverables/evidence/poster_a4_check.pdf": {
-      "sha256": "0d317bdc079b3205143dd395dcfdd35ab1e99e421efa8daf67fc2622488dc5c6",
-      "bytes": 47465
+      "sha256": "b90299f6b55e535251577e00f76d84a37a8e050111727f5242f36835ff6b11b2",
+      "bytes": 50646
     },
     "README.md": {
       "sha256": "8773e86e06818487e57945d9662e75e9d2187cb57c23f49b1d81be786804f2c2",
@@ -2325,7 +2325,7 @@
       "bytes": 952
     }
   },
-  "code_commit": "7ee266a7c0846bf70f29fa0fe1da6b55b15bc9b5",
+  "code_commit": "1edf940de99d447ea672adc3a6d4c04c70ec7b6d",
   "dirty_tree": "",
   "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
