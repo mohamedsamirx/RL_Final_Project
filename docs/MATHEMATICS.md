@@ -228,10 +228,10 @@ within tolerance.
    objective regret below **3×10⁻⁸ AUD**.
 
 2. **CVaR fixed point.** The weights actually used in the inverse LP must
-   belong to the CVaR subdifferential at the resulting payoff:
+   minimize weighted payoff over the lower-tail CVaR risk envelope:
 
    \[
-   w_{\rm LP}\in\partial\,\operatorname{CVaR}(\text{payoff}).
+   w_{\rm LP}\in\operatorname{argmin}_{w\in W}w^\top y,\qquad W=\{w:0\le w_i\le 1/(\alpha S),\ \sum_i w_i=1\}.
    \]
 
    Equality with one particular deterministic weight selection is stronger
