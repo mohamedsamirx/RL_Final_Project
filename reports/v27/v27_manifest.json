@@ -1217,7 +1217,7 @@
       "bytes": 1282
     },
     "website/downloads/v49_provenance.json": {
-      "sha256": "ed0426be4d2227090698fb5da91ff718b9d1faf65c0635d441145d6422b945a6",
+      "sha256": "90da728b799345eafd893775d3bfc157360f5bf926a0b215834fd85e1f9b1a69",
       "bytes": 867
     },
     "website/downloads/CODE_ACCESS.md": {
@@ -1289,32 +1289,32 @@
       "bytes": 11307
     },
     "scripts/build_v49_poster.py": {
-      "sha256": "26b174c939b3ce3d84b032a72b111ddc2f9add99087a54d680bca19f7dc56499",
-      "bytes": 9344
+      "sha256": "3f452c0d45e13fa760cefd4db2222c1ad9e7b6f32f8d50f46dcc097a636ffd92",
+      "bytes": 9909
     },
     "scripts/poster_review_figures.py": {
       "sha256": "257dd64ce0a8f45babe95692d7ab19856665d0df746ccd33359344f039d66ee4",
       "bytes": 3512
     },
     "reports/final/figures/poster_review_boundary.svg": {
-      "sha256": "7554745ff6d9e96a01633aa5a1d999fbc5ac39e902bf22393a6f7d5a2426c159",
-      "bytes": 11717
+      "sha256": "b7d4b8b6185b84d5d5ada64d93b3bc1c24a5467c1cb30f152c75dbd594b44665",
+      "bytes": 9544
     },
     "reports/final/figures/poster_review_events.svg": {
-      "sha256": "dac7882392d4b248be2228726f02a8930e9c4cdb727097e23c6bf01bae7e1a82",
-      "bytes": 14514
+      "sha256": "8959619da54abb505f07b716bcdbd5635551a019b0712a7e5a0f6eb6cf94c16e",
+      "bytes": 13413
     },
     "reports/final/figures/poster_review_counterfactual.svg": {
-      "sha256": "9d64efd1ffd74d590f6db9ca05084d530ce8eb3f4b82cb52d27cb0f6e8167d8b",
-      "bytes": 14866
+      "sha256": "68cb5ee1182226c1c18d10cdfdae66d3f72f672fbb09b8ad77bdfe2457536ceb",
+      "bytes": 12366
     },
     "reports/final/poster.html": {
-      "sha256": "d1ed44f13e9e4282763230c8951b448cd8f6e0cf9a94d6181ecee61999628edd",
-      "bytes": 7497
+      "sha256": "8f79d55c0dd9fc74bfa620dd3fc970bd71bbd2a393b7ef57a4a0f22a893aa0c3",
+      "bytes": 8062
     },
     "reports/final/poster.pdf": {
-      "sha256": "c56917f957e43402ecbc8f15bf55baaedbd51090c1d8a81fddf83414da932e70",
-      "bytes": 61211
+      "sha256": "7523ebd04e1c66f19884cc04a2dee910f5961e487a32c7164411002c6346423b",
+      "bytes": 66133
     },
     "reports/final/figures/poster_atlas.svg": {
       "sha256": "a325c612764e2d366641461019aa96c18f151695102c028d2933be9a3778289f",
@@ -1365,8 +1365,8 @@
       "bytes": 692014
     },
     "deliverables/poster/poster.pdf": {
-      "sha256": "c56917f957e43402ecbc8f15bf55baaedbd51090c1d8a81fddf83414da932e70",
-      "bytes": 61211
+      "sha256": "7523ebd04e1c66f19884cc04a2dee910f5961e487a32c7164411002c6346423b",
+      "bytes": 66133
     },
     "deliverables/evidence/v49_3_2_audit.md": {
       "sha256": "6b0c771fedf968fd22376db8f8473832e1fbc1a6fdd90e8cb13f909818a2fb00",
@@ -1377,8 +1377,8 @@
       "bytes": 1548
     },
     "deliverables/evidence/poster_a4_check.pdf": {
-      "sha256": "d2248f69a1465e0301b270570463924e189e967720ea1b35a3a649657fa3e76c",
-      "bytes": 45835
+      "sha256": "0d317bdc079b3205143dd395dcfdd35ab1e99e421efa8daf67fc2622488dc5c6",
+      "bytes": 47465
     },
     "README.md": {
       "sha256": "8773e86e06818487e57945d9662e75e9d2187cb57c23f49b1d81be786804f2c2",
@@ -1433,12 +1433,12 @@
       "bytes": 865
     },
     "website/index.html": {
-      "sha256": "8d9cfee83f3f840cb4e4df89ffc656c11ce5b64cf2dd3b5a28dcf3219ff1601b",
-      "bytes": 35807
+      "sha256": "d78b9912b16186badc5f159053c3b5230e3db780faf3f0b9e012ceda14ac3512",
+      "bytes": 35531
     },
     "website/v49.css": {
-      "sha256": "4825da50c956bcf55008fc2282c215d493b526a4bb65bf5e4f1107e8e8a0827e",
-      "bytes": 22495
+      "sha256": "78d5a3b1b777513eb8cc39bb5b30097f452b5b712821eba7cf4e3859cc780877",
+      "bytes": 23716
     },
     "website/v49.js": {
       "sha256": "d82160ed7a6d1c23fc0942680fbe7938d0c605cba554a1040468f0825eae934c",
@@ -2325,7 +2325,7 @@
       "bytes": 952
     }
   },
-  "code_commit": "2e0054a9836ef2598b918bfcdd578446b58839cd",
+  "code_commit": "7ee266a7c0846bf70f29fa0fe1da6b55b15bc9b5",
   "dirty_tree": "",
   "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
