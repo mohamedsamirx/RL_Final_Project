@@ -60,18 +60,22 @@ does not check the weights actually used to solve the inverse LP. The audit in
 v40 correctly identified this.
 
 v40 proposed requiring `w_new = w_LP`. That is sufficient but stronger than
-necessary. The mathematically correct fixed-point condition is
+necessary. For scenario payoffs \(y\), lower-tail CVaR is the concave function
+\(C(y)=\min_{w\in W}w^\top y\), where
+\(W=\{w:0\le w_i\le 1/(\alpha S),\ \sum_i w_i=1\}\).
+The fixed-point check requires
 
 \[
-\boxed{w_{\mathrm{LP}}\in \partial \operatorname{CVaR}(\mathrm{payoff}),}
+\boxed{w_{\mathrm{LP}}\in \operatorname{argmin}_{w\in W}w^\top y.}
 \]
 
-i.e. the weights used in the LP must be a maximizer of `w . payoff` over the
-risk envelope `0 <= w_i <= 1/(alpha*S)`, `sum_i w_i = 1`. When worst scenarios
-are tied, several weight vectors are valid and `w_new` need not equal `w_LP`.
+These minimizing weights are supergradients of \(C\) with respect to
+payoffs. With losses \(\ell=-y\), upper-tail CVaR is convex and the same
+weights maximize \(w^\top\ell\), giving subgradients with respect to losses.
+Ties can admit several valid weights.
 
-**Repair.** The code now tests membership of `w_LP` in the CVaR
-subdifferential via equality with the CVaR value. A damped fixed-point
+**Repair.** The code now tests risk-envelope feasibility and equality of the weighted
+payoff with lower-tail CVaR. A damped fixed-point
 iteration is used to find a valid weight vector. Runs that do not find one are
 reported as `joint_unconverged_subgradient`, not as nonrepresentability
 certificates.
@@ -101,9 +105,9 @@ retracted as a theorem claim; the supported statement is:
   inverse certificate must be checked against the forward optimality
   conditions, not only against a stored residual.
 - Rockafellar & Uryasev (2000), *Optimization of Conditional Value-at-Risk*:
-  CVaR is a convex risk measure with a scenario LP representation; its
-  subdifferential is the risk-envelope argmin set. This is the basis for the
-  membership test.
+  CVaR is a convex risk measure with a scenario LP representation; the
+  risk envelope yields the payoff minimum and the loss maximum described
+  above. This is the basis for the membership test.
 - Li (2021), *Inverse Optimization of Convex Risk Functions*: inverse risk
   problems are convex programs when the risk function class is convex, which
   supports treating CVaR weights as a convex subdifferential object rather than

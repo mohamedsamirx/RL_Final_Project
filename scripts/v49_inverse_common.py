@@ -61,13 +61,13 @@ def cvar_subgradient_valid(
     alpha: float = ALPHA,
     tol: float = 1e-7,
 ) -> bool:
-    """Check whether ``weights`` belongs to the CVaR subdifferential.
+    """Check whether ``weights`` is a supergradient of lower-tail payoff CVaR.
 
     The risk envelope is ``W = {0 <= w_i <= 1/(alpha*S), sum_i w_i = 1}``.
     The CVaR payoff is the concave function ``min_{w in W} w . payoffs``; its
-    subdifferential is the argmin set.  This is the condition required for the
+    superdifferential is the argmin set.  This is the condition required for the
     weights actually used in the inverse LP, not equality with an arbitrary
-    deterministic selection of a subgradient.
+    deterministic selection of a minimizing weight vector.
     """
     n = len(payoffs)
     mass = alpha * n

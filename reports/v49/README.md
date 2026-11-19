@@ -378,9 +378,8 @@ concave \(V\), the full 10-band CVaR/charging model, and a damped fixed-point
 search for the CVaR weights.
 
 A run is counted as a certificate only if the weights actually used in the
-inverse LP belong to the CVaR subdifferential at the resulting payoff. This is
-weaker than requiring equality with one deterministic subgradient selection:
-when worst scenarios are tied, several weight vectors are valid.
+inverse LP minimize weighted payoff over the lower-tail CVaR risk envelope.
+When worst scenarios are tied, several minimizing weight vectors can be valid.
 
 No tested configuration is representable. **13/18** converge to valid
 fixed-weight certificates and **5/18** remain unconverged:
