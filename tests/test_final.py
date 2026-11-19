@@ -75,5 +75,8 @@ def test_poster_qr_points_to_public_site() -> None:
 def test_deck_and_report_are_rendered() -> None:
     assert (FINAL / "presentation.pdf").stat().st_size > 200_000
     assert (FINAL / "final_report.pdf").stat().st_size > 200_000
-    assert (FINAL / "poster.pdf").stat().st_size > 200_000
+    poster = (FINAL / "poster.pdf").read_bytes()
+    assert poster.startswith(b"%PDF-")
+    assert poster == (ROOT / "deliverables/poster/poster.pdf").read_bytes()
+    assert poster == (ROOT / "website/downloads/solar-storage-poster.pdf").read_bytes()
     assert "Scan for the interactive lab" in (FINAL / "poster.html").read_text()

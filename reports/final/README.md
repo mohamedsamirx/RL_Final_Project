@@ -53,8 +53,7 @@ python scripts/final_report_build.py
 python scripts/final_deck.py
 soffice --headless --convert-to pdf --outdir reports/final reports/final/presentation.pptx
 
-# A1 poster -> PDF, copied to website/downloads/
-python scripts/poster_assets.py
+# A1 poster with vector figures, synced to the submission and website copies
 python scripts/build_v49_poster.py
 ```
 
@@ -66,7 +65,7 @@ deck; `matplotlib` and `Pillow` are required for figures.
 
 - Full test suite: **524 passed**.
 - PPTX validation: **all validations passed**.
-- Report: **16 pages**; deck: **15 slides**; poster: **A1 landscape, 1 page, 482 words**.
+- Report: **16 pages**; deck: **15 slides**; poster: **A1 landscape, 1 page**.
 - Provenance manifest: regenerated in `reports/v27/v27_manifest.json`.
 - Research tag: **`v49.3.2`**; final package tag **`final-v1`**.
 - Public interactive site: **https://mohamedsamirx.github.io/rl-final-project-site/**
