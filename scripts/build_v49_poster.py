@@ -83,7 +83,7 @@ footer strong { color:#bce7dc } footer a { color:#fff }
  </div>
  <p class="dynamics">E<sub>t+1</sub> = E<sub>t</sub> + η<sub>c</sub>c<sub>t</sub>Δt − d<sub>t</sub>Δt/η<sub>d</sub></p>
  <p class="model-note"><b>Constraints.</b> Power, stored energy and reserve limits. The reserve restricts lower-priced discharge offers.</p>
- <p class="callout"><b>Learning in the loop.</b> A learned continuation value changed bids and dispatch. Against a hand-designed value with the same reserve, mean full-window gains were +619, +3,076 and −326 AUD across October, June and December (five training seeds per window).</p>
+ <p class="callout"><b>Earlier learned-critic experiment (<i>R</i> = 6 MWh)</b> A learned continuation value changed bids and dispatch. Against a hand-designed value with the same reserve, mean full-window gains were +619, +3,076 and −326 AUD across October, June and December (five training seeds per window).</p>
 </article>
 
 <article>
