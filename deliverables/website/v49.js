@@ -825,7 +825,7 @@
       `${selected.label} · cap ${formatCap(selected.slope_cap)} · ${selected.status.replaceAll("_", " ")} · ${selected.converged ? "membership verified" : "unresolved"}`;
     const cards = [
       ["Reduced 3-state", `${fmt(reduced.slack, 3)} AUD`, "Risk-neutral discharge-only. Nonrepresentable."],
-      ["Single-state full", `${fmt(full.objective_regret, 2)} × 10⁻⁸ AUD`, "Forward-verified objective regret; not a joint certificate."],
+      ["Single-state full", `${fmt(full.objective_regret * 1e8, 2)} × 10⁻⁸ AUD`, "Forward-verified objective regret; not a joint certificate."],
       ["Joint 3-state", `${fmt(selected.slack, 3)} AUD`, selected.converged ? "Converged fixed-weight certificate." : "Unconverged; not counted as an impossibility certificate."],
     ];
     $("inverseCards").innerHTML = cards.map(([tag, value, text]) => `

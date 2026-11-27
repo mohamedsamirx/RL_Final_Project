@@ -104,7 +104,7 @@ a { color: #1f6f63; text-decoration: none; }
 <p><strong>Local reserve sensitivity does not rank long-term value.</strong> In 28 action-differing boundary states, the realized one-step advantage ranges from <strong>−584.50</strong> to <strong>+833.91 AUD</strong>. The reserve shadow price is positive in all 28 states, but the Spearman correlation with realized advantage is <strong>−0.098</strong>. The same event contains a <strong>+833.91</strong> and a <strong>−584.50</strong> intervention, both with positive shadow prices.</p>
 </li>
 <li>
-<p><strong>The joint inventory family has no representable case in the tested configurations.</strong> After repairing the supporting-hyperplane reconstruction, the single-state full 10-band CVaR/charging certificates are valid: the forward LP reproduces the target bid with <strong>&lt;10⁻⁸ AUD</strong> objective regret. The controlled three-state test is different. <strong>13/18</strong> tested configurations yield converged fixed-weight nonrepresentability certificates, while <strong>5/18</strong> do not reach a valid CVaR-subgradient fixed point and are reported as unconverged. Across seven initializations and three slope caps, <strong>49/63</strong> are converged certificates, <strong>14/63</strong> are unconverged, and <strong>0</strong> are representable. All 63 report positive tested slack, but the full CVaR subgradient space is not exhausted.</p>
+<p><strong>The joint inventory family has no representable case in the tested configurations.</strong> After repairing the supporting-hyperplane reconstruction, the single-state full 10-band CVaR/charging certificates are valid: the forward LP reproduces the target bid with <strong>&lt;3×10⁻⁸ AUD</strong> objective regret. The controlled three-state test is different. <strong>13/18</strong> tested configurations yield converged fixed-weight nonrepresentability certificates, while <strong>5/18</strong> do not reach a valid CVaR-subgradient fixed point and are reported as unconverged. Across seven initializations and three slope caps, <strong>49/63</strong> are converged certificates, <strong>14/63</strong> are unconverged, and <strong>0</strong> are representable. All 63 report positive tested slack, but the full CVaR subgradient space is not exhausted.</p>
 </li>
 <li>
 <p><strong>The reduced-model CVaR extension is certified.</strong> The finite 17-candidate value is <strong>18.1904761905 AUD</strong>; the continuous reduced-model value is <strong>24.7065155 AUD</strong>, bracketed to about <code>3×10⁻⁸ AUD</code>. The old 315.09 witness is withdrawn.</p>
@@ -845,7 +845,7 @@ a { color: #1f6f63; text-decoration: none; }
 <li>Audit note for the V49.3.2 corrections: <code>reports/v49/v49_3_2_audit.md</code>.</li>
 </ul>
 <h3 id="reproduction">Reproduction</h3>
-<pre><code class="language-bash">cd /home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning
+<pre><code class="language-bash">cd &lt;repo-root&gt;
 export PYTHONPATH=src:scripts:.
 
 python scripts/v47_boundary.py --workers 8

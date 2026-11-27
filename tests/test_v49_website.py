@@ -199,6 +199,8 @@ def test_page_exposes_the_interactive_surfaces() -> None:
     assert "downloads/verification.json" not in html
     assert "Research code · private" in html
     assert "artifact-details" in html
+    assert "Bands above that price may clear" not in html
+    assert "full.objective_regret * 1e8" in JS.read_text()
 
 
 def test_v49_downloads_are_current_and_hash_linked() -> None:
