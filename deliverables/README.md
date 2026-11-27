@@ -96,7 +96,7 @@ remains owner-private and is not used for the poster.
 
 - Full test suite: **524 passed**.
 - PPTX validation: passed.
-- Poster: **A1 landscape, 1 page, about 580 extracted words**. The digital
+- Poster: **A1 landscape, 1 page, about 666 extracted words**. The digital
   Letter reduction was inspected and its QR decoded.
 - Report: **16 pages**; slides: **15**.
 - Website data export: `website/v49_data.json`, schema 2.
