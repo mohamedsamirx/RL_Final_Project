@@ -1217,7 +1217,7 @@
       "bytes": 1282
     },
     "website/downloads/v49_provenance.json": {
-      "sha256": "43f57e050ec2c854fcaf9510d632bfe2b57ce71cf152a7d2791da50e95cb682d",
+      "sha256": "b427525fe0777bbd1d8bd25cad5c7d39bceab4ad114f3c54d382f04105b23bf0",
       "bytes": 867
     },
     "website/downloads/CODE_ACCESS.md": {
@@ -1289,8 +1289,8 @@
       "bytes": 11307
     },
     "scripts/build_v49_poster.py": {
-      "sha256": "d755ba7414d44efbbd3c0bb46d1180c7570a44aeff8ee51ffc3846fd7f54e278",
-      "bytes": 10016
+      "sha256": "7e68c8917243c8533abe9626d5a9b9934a6ee925595f4bb512f0926bd853359d",
+      "bytes": 11109
     },
     "scripts/poster_review_figures.py": {
       "sha256": "257dd64ce0a8f45babe95692d7ab19856665d0df746ccd33359344f039d66ee4",
@@ -1309,12 +1309,12 @@
       "bytes": 12366
     },
     "reports/final/poster.html": {
-      "sha256": "7ee03e59bcde019f21d3192f6518af7dfdec2a699a6d7f2c7564fa561a1e0f70",
-      "bytes": 8169
+      "sha256": "5484f7de8fa7c7f46cda57419e6458fad906c9f8776901a781fd88e67a1182ee",
+      "bytes": 9262
     },
     "reports/final/poster.pdf": {
-      "sha256": "65ddf0289e92c49862746cadaad52208e2c905e5c6baa2f8dc5ffda4c635c6d0",
-      "bytes": 70168
+      "sha256": "7c0682220bf949924dd39d95326e3995af51653f7ef858f9be6d0dba50136717",
+      "bytes": 83731
     },
     "reports/final/figures/poster_atlas.svg": {
       "sha256": "a325c612764e2d366641461019aa96c18f151695102c028d2933be9a3778289f",
@@ -1349,7 +1349,7 @@
       "bytes": 55
     },
     "deliverables/README.md": {
-      "sha256": "b210e5709689da95ce75a40ce4012d564c00a2d8c2cdcb4847a3f880fff745dc",
+      "sha256": "c4a4aee6699e80a616dc46944901a3a55cc3ae4655a266133a44046aff60d5be",
       "bytes": 4499
     },
     "deliverables/report/final_report.pdf": {
@@ -1365,8 +1365,8 @@
       "bytes": 692014
     },
     "deliverables/poster/poster.pdf": {
-      "sha256": "65ddf0289e92c49862746cadaad52208e2c905e5c6baa2f8dc5ffda4c635c6d0",
-      "bytes": 70168
+      "sha256": "7c0682220bf949924dd39d95326e3995af51653f7ef858f9be6d0dba50136717",
+      "bytes": 83731
     },
     "deliverables/evidence/v49_3_2_audit.md": {
       "sha256": "6b0c771fedf968fd22376db8f8473832e1fbc1a6fdd90e8cb13f909818a2fb00",
@@ -1377,16 +1377,16 @@
       "bytes": 1548
     },
     "deliverables/evidence/poster_a4_check.pdf": {
-      "sha256": "087e973276570024a2f7b8569a517fec1e6c075d0aee3d7fa6e9e8b1f8d15423",
-      "bytes": 50611
+      "sha256": "806520da93267b76b4e2eb4b30349d880f4c9d78dfd7eee6e3b73393d09fbc48",
+      "bytes": 56040
     },
     "deliverables/evidence/poster_letter_proof.pdf": {
-      "sha256": "dfbdcb052721b0e5c5a05d84a445815d69fd5aace7b35eb92e0cdc4ed7a0f10a",
-      "bytes": 50605
+      "sha256": "73e045548685f674bafb2b2d6c66d9d54c7a5c98b8c5f4bb21f2d9e88906aebb",
+      "bytes": 56036
     },
     "docs/final_defense_2026_12_03.md": {
-      "sha256": "07f3fb7d51c13163fddeb3f7dcf2e042e00a5a8bbbd8cb6b89344433e092925b",
-      "bytes": 5897
+      "sha256": "1850ce096e478bac818e6e7108e7bb46a1d87923514f201c782645cb52509156",
+      "bytes": 6262
     },
     "README.md": {
       "sha256": "8773e86e06818487e57945d9662e75e9d2187cb57c23f49b1d81be786804f2c2",
@@ -1441,12 +1441,12 @@
       "bytes": 865
     },
     "website/index.html": {
-      "sha256": "d78b9912b16186badc5f159053c3b5230e3db780faf3f0b9e012ceda14ac3512",
-      "bytes": 35531
+      "sha256": "3b8d543f1e647da9ac70ba1f6bf41b57c41827c9d7d58e4a89d0c5cce551820c",
+      "bytes": 37544
     },
     "website/v49.css": {
-      "sha256": "78d5a3b1b777513eb8cc39bb5b30097f452b5b712821eba7cf4e3859cc780877",
-      "bytes": 23716
+      "sha256": "2abe12039acc2cb5263562ec1f58dc17315aabd721e6878e581c74f7c552b233",
+      "bytes": 23971
     },
     "website/v49.js": {
       "sha256": "d82160ed7a6d1c23fc0942680fbe7938d0c605cba554a1040468f0825eae934c",
@@ -2333,7 +2333,7 @@
       "bytes": 952
     }
   },
-  "code_commit": "5220845300ad18b68151274da30cf6302f222e1d",
+  "code_commit": "c75ceb23fdb5ff0b2b21a1b2c7cd0a0f0a806feb",
   "dirty_tree": "",
   "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
