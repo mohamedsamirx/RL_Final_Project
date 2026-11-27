@@ -140,7 +140,7 @@ footer strong { color:#bce7dc } footer a { color:#fff }
 <article>
  <div class="label">6 · Inverse optimization</div>
  <h2>Can one value function explain the rule?</h2>
- <p>We ask whether a shared continuation value can make the target offers optimal under a fixed constraint.</p>
+ <p>Can one concave continuation value make all target bids optimal without the additional reserve row? Physical battery limits still apply.</p>
  <div class="steps">
   <div class="step"><b>One state</b><span>The tested bids can be recovered with state-specific values. Forward objective regret is below 3 × 10⁻⁸ AUD.</span></div>
   <div class="step"><b>Joint fit</b><span>49 of 63 runs yield fixed-weight certificates against a shared value function. Fourteen remain unresolved.</span></div>
@@ -150,7 +150,7 @@ footer strong { color:#bce7dc } footer a { color:#fff }
 
 <footer>
  <p><strong>Who could use it?</strong><br>Utility-scale battery operators could use this to evaluate reserve settings. The adaptive rule gained AUD 14.55 per event over the tuned reserve in historical simulations. The uncertainty interval includes zero.</p>
- <p><strong>Scope</strong><br>14 reused historical events, price-taking simulation and idealized clearing. Prospective evaluation pending. Scientific release V49.3.2.</p>
+ <p><strong>Scope</strong><br>14 reused historical events, price-taking simulation and idealized clearing. Prospective evaluation is excluded from these results. Scientific release V49.3.2.</p>
  <a class="qr" href="__SITE_URL__"><img src="figures/poster_qr.svg" alt="QR code to project website"><small>Scan for the interactive lab</small></a>
 </footer>
 </main></body></html>

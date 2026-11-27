@@ -276,7 +276,7 @@
     {
       const svg = $("priceChart");
       const { box, yMin, yMax } = chartBox(svg, {
-        yMin: Math.max(0, Math.floor(priceMin - pad)),
+        yMin: Math.floor(priceMin - pad),
         yMax: Math.ceil(priceMax + pad),
         h: 150,
         ticks: 4,
