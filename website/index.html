@@ -38,7 +38,7 @@
         <div><strong>+147.22</strong><span>AUD/event vs fixed 16 MWh</span><small>14/14 wins</small></div>
         <div><strong>+14.55</strong><span>AUD/event vs tuned 15.80 MWh</span><small>5/14 wins</small></div>
       </div>
-      <p class="fine">Same 14 reused historical events. The residual day-level interval includes zero.</p>
+      <p class="fine">Same 14 reused historical events. The 95% event-cluster bootstrap CI for mean daily residual gain is [−3.30, +8.04] AUD/day.</p>
       <a href="#atlas">Compare all 14 events</a>
     </aside>
   </section>
@@ -121,6 +121,26 @@
     <div class="equation-strip reveal">
       <div><span>Dynamics</span><code>E<sub>t+1</sub> = E<sub>t</sub> + η<sub>c</sub> c<sub>t</sub> Δt − d<sub>t</sub> Δt / η<sub>d</sub></code></div>
       <div><span>Reserve row</span><code>(Δt / η<sub>d</sub>) Σ<sub>p&lt;5000</sub> q<sub>b</sub> ≤ max(0, E<sub>t</sub> − R(E<sub>t</sub>))</code></div>
+    </div>
+    <div class="note-block reveal" style="margin-top: 12px">
+      <h3>Bid objective under uncertain prices</h3>
+      <p><code>max<sub>q ∈ Q(R)</sub> E[G<sub>s</sub>] − β CVaR<sub>α</sub>(−G<sub>s</sub>)</code></p>
+      <p><code>G<sub>s</sub> = C<sub>s</sub>(q) + V(E′<sub>s</sub>)</code> combines immediate cash after wear with continuation value. <code>Q(R)</code> enforces power, energy and reserve limits. The replay scores <code>J(π) = Σ<sub>t</sub> r<sub>t</sub><sup>π</sup> + p̄(E<sub>T</sub><sup>π</sup> − E<sub>0</sub>)</code> with a terminal inventory mark.</p>
+    </div>
+    <div class="note-block reveal" style="margin-top: 12px">
+      <h3>Australian NEM · NSW1 model</h3>
+      <dl class="model-parameters">
+        <div><dt>Observations</dt><dd>AEMO historical prices, 5-minute intervals</dd></div>
+        <div><dt>Battery</dt><dd>20 MWh, 5 MW, 5 MW connection</dd></div>
+        <div><dt>Efficiency and wear</dt><dd>94.868% each way, 10 AUD/MWh of throughput</dd></div>
+        <div><dt>Scenarios and offers</dt><dd>48 trailing prices plus 4 tail anchors, 6 discharge and 4 charge bands</dd></div>
+        <div><dt>Risk</dt><dd>β = 0.05, worst α = 0.20 fraction of the payoff scenarios</dd></div>
+      </dl>
+      <p>Related formulation: Vincent Yinjun-Wang and Madeleine Udell (2026), <a href="https://arxiv.org/abs/2606.14050">Battery Bidding under Price Uncertainty in Wholesale Electricity Markets</a>. We adapt the price-taking, scenario-based approach to sequential five-minute replay.</p>
+    </div>
+    <div class="note-block reveal" style="margin-top: 12px">
+      <h3>Replay checks</h3>
+      <p>Check cleared power and stored energy against the plant limits at each interval. Recompute cash after wear and the closing inventory mark for paired comparisons. The public <a href="downloads/v49_verification.json">verification file</a> reports the 14-event gains and reconciled counterfactual endpoints.</p>
     </div>
   </section>
 

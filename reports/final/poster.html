@@ -6,7 +6,7 @@
 * { box-sizing: border-box }
 html,body { margin:0; padding:0; font-family: "DejaVu Sans",sans-serif; color:#18354a }
 main { width:841mm; height:594mm; background:#eef3f5; padding:12mm; display:grid;
- grid-template-rows:90mm 1fr 1fr 47mm; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8mm }
+ grid-template-rows:90mm minmax(0,1fr) minmax(0,1fr) 47mm; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8mm }
 .hero,footer { grid-column:1/-1; display:grid; align-items:center }
 .hero { background:#112e43; color:#fff; grid-template-columns:1.45fr 1fr; padding:8mm 12mm; gap:14mm }
 .hero h1 { font-size:21mm; line-height:1.01; letter-spacing:-.7mm; margin:2mm 0 3mm }
@@ -19,8 +19,8 @@ article { background:#fff; border-top:1.4mm solid #087c72; padding:6.5mm 8mm;
  display:flex; flex-direction:column; gap:3.2mm; min-width:0 }
 .label { color:#08736a; font-size:4.9mm; font-weight:700; letter-spacing:.43mm; text-transform:uppercase }
 h2 { font-size:10.2mm; line-height:1.08; letter-spacing:-.32mm; margin:0 }
-figure { margin:0; min-height:0; flex:1; display:flex; align-items:center }
-figure img { width:100%; max-height:93mm; object-fit:contain; display:block }
+figure { margin:0; min-height:0; flex:1; position:relative }
+figure img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain }
 .note { font-size:5.45mm; color:#42596a }
 .steps,.counts { display:grid; gap:3mm; flex:1; grid-auto-rows:1fr }
 .step,.count { background:#edf5f6; padding:4mm 5mm; display:grid; grid-template-columns:1.1fr 2.4fr; gap:4mm; align-items:center }
@@ -31,6 +31,11 @@ figure img { width:100%; max-height:93mm; object-fit:contain; display:block }
 .comparison { display:grid; grid-template-columns:1fr 1fr; gap:4mm }
 .comparison div { padding:3mm 4mm; background:#edf5f6; font-size:5mm }
 .comparison strong { font-size:9.7mm; display:block }
+.decision .step { padding:2mm 4mm }
+.decision .steps { gap:2mm }
+.decision { gap:2.5mm }
+.math { padding:2mm 3mm; background:#edf5f6; font-size:6.3mm; line-height:1.25 }
+.math small { display:block; margin-top:1mm; font-size:5.1mm }
 .model-note { font-size:5.35mm; line-height:1.25 }
 .dynamics { font-size:7mm; font-weight:700; text-align:center; padding:2mm; background:#edf5f6 }
 .bad { color:#a2412a } .good { color:#007b73 }
@@ -48,23 +53,28 @@ footer strong { color:#bce7dc } footer a { color:#fff }
  <p class="result"><strong>90.1% of the gain</strong>A tuned fixed reserve captures most of the state-dependent rule’s gain over a 16 MWh reserve across 14 historical events.</p>
 </header>
 
-<article>
+<article class="decision">
  <div class="label">1 · Decision</div>
  <h2>What does the battery decide?</h2>
+ <p class="model-note"><b>Australian NEM · NSW1</b> · AEMO historical prices · 5 MW / 20 MWh battery · 5-minute dispatch · 48 trailing prices + 4 tail anchors.</p>
  <div class="steps" role="group" aria-label="Battery control loop from state to bid to cleared action">
-  <div class="step"><b>State →</b><span>Stored energy E<sub>t</sub> and recent prices inform the bid.</span></div>
-  <div class="step"><b>Control →</b><span>The optimizer sets charge and discharge offers across ten price bands.</span></div>
-  <div class="step"><b>Disturbance →</b><span>The realized price selects the cleared charge c<sub>t</sub> and discharge d<sub>t</sub>.</span></div>
+  <div class="step"><b>State →</b><span>Stored energy E<sub>t</sub> and trailing prices inform each bid.</span></div>
+  <div class="step"><b>Control →</b><span>The bid q sets quantities at six discharge and four charge prices.</span></div>
+  <div class="step"><b>Disturbance →</b><span>Price clears c<sub>t</sub>, d<sub>t</sub>. ↺ Observe E<sub>t+1</sub> for the next bid.</span></div>
  </div>
  <p class="dynamics">E<sub>t+1</sub> = E<sub>t</sub> + η<sub>c</sub>c<sub>t</sub>Δt − d<sub>t</sub>Δt/η<sub>d</sub></p>
- <p class="model-note"><b>Constraints.</b> Power, stored energy and reserve limits. The reserve restricts lower-priced discharge offers.</p>
+ <p class="math"><b>max<sub>q ∈ Q(R)</sub> E[G<sub>s</sub>] − β CVaR<sub>α</sub>(−G<sub>s</sub>)</b>
+ <small>G<sub>s</sub> = C<sub>s</sub>(q) + V(E′<sub>s</sub>) is scenario cash plus continuation value. Q(R) imposes power, energy and reserve limits.</small></p>
+ <p class="model-note">Scenario bid LP adapted from Yinjun-Wang &amp; Udell (2026), arXiv:2606.14050.</p>
  <p class="callout"><b>Earlier learned-critic experiment (<i>R</i> = 6 MWh)</b> A learned continuation value changed bids and dispatch. Against a hand-designed value with the same reserve, mean full-window gains were +619, +3,076 and −326 AUD across October, June and December (five training seeds per window).</p>
 </article>
 
 <article>
  <div class="label">2 · Geometry</div>
  <h2>Where can the rule change a bid?</h2>
- <p>At 16 MWh, both policies start releasing energy to lower-priced bands. The state-dependent rule releases it faster.</p>
+ <p class="math"><b>R(E) = clip(16 − 4(E − 16)<sub>+</sub>, 0, 20)</b><br>
+ a<sub>R</sub>(E) = min{δ, (E − R(E))<sub>+</sub>}, &nbsp; δ = P<sub>max</sub>Δt/η<sub>d</sub> ≈ 0.4392 MWh
+ <small>a<sub>R</sub> is the effective allowance for discharge offered below AUD 5,000/MWh. (x)<sub>+</sub> = max(0, x).</small></p>
  <figure><img src="figures/poster_review_boundary.svg" alt="Effective allowance under the state-dependent and 16 MWh fixed reserve rules"></figure>
  <p class="note">The two limits differ only in the shaded layer. Above it, both allow the same maximum energy in those bands.</p>
 </article>
@@ -87,13 +97,16 @@ footer strong { color:#bce7dc } footer a { color:#fff }
  <div class="comparison"><div><strong>+147.22</strong>AUD/event vs fixed 16 MWh · 14/14 wins</div>
  <div><strong>+14.55</strong>AUD/event vs tuned 15.80 MWh · 5/14 wins</div></div>
  <figure><img src="figures/poster_review_events.svg" alt="Paired gains for the fourteen events under each baseline"></figure>
- <p class="note">One dot per event. Diamonds mark the means. Separate day-level analysis gives a residual-gain interval of [−3.30, +8.04] AUD/day.</p>
+ <p class="note">One dot per event. Diamonds mark the means. 95% event-cluster bootstrap CI for mean daily residual gain: [−3.30, +8.04] AUD/day.</p>
 </article>
 
 <article>
  <div class="label">5 · Long-term value</div>
  <h2>Two positive shadow prices, opposite outcomes</h2>
- <p>Change one bid, then resume the reference policy. The shadow price measures the local value of relaxing the reserve. Replay tracks cash and inventory until the event ends.</p>
+ <p class="math"><b>J(π) = Σ<sub>t</sub> r<sub>t</sub><sup>π</sup> + p̄(E<sub>T</sub><sup>π</sup> − E<sub>0</sub>)</b><br>
+ A = J(intervention) − J(reference)
+ <small>r is interval cash after wear. p̄ marks terminal inventory.</small></p>
+ <p class="note">Change one bid, then resume the reference policy. The shadow price measures a local relaxation. A includes the rest of the event.</p>
  <figure><img src="figures/poster_review_counterfactual.svg" alt="Inventory-adjusted value over the remainder of each counterfactual"></figure>
  <div class="comparison"><div><strong class="bad">−584.50 AUD</strong>Step 443 · local shadow +72.09 AUD/MWh</div>
  <div><strong class="good">+833.91 AUD</strong>Step 516 · local shadow +172.63 AUD/MWh</div></div>
