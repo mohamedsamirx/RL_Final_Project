@@ -187,6 +187,13 @@
     </div>
 
     <details class="learning-details reveal">
+      <summary>How the continuation value is learned</summary>
+      <p>The critic maps causal market context <var>x</var> to the parameters of a value curve over stored energy <var>E</var>. The V21 replay uses the existing six-discharge-band V19 checkpoints.</p>
+      <p><code>V(x,E) = V<sub>base</sub>(x) + λ<sub>0</sub>(x)E + Σ<sub>k</sub> (w<sub>k</sub>(x)/b<sub>k</sub>(x))(1 − exp(−b<sub>k</sub>(x)E))</code></p>
+      <p>Softplus keeps λ<sub>0</sub>, w<sub>k</sub> and b<sub>k</sub> positive. With market context held fixed, the marginal value is <code>λ<sub>0</sub> + Σ<sub>k</sub> w<sub>k</sub> exp(−b<sub>k</sub>E)</code>. It is nonnegative and decreases with stored energy. The bid LP uses tangent cuts to approximate this concave curve.</p>
+      <p>Training differentiates through the bid optimization using realized cash and a continuation target. A separate Bellman target calibrates the value level through the base-value head. During replay both controllers use the same 6 MWh reserve, so the comparison isolates replacing the hand value with the learned value.</p>
+    </details>
+    <details class="learning-details reveal">
       <summary>What does this mean for the oral defense?</summary>
       <p>The final V46 reserve rule is hand-designed. The project does not claim a learned controller that beats the tuned constant. The learning experiments are evidence about evaluation design, regime dependence and the difficulty of turning a local value estimate into a reliable policy improvement.</p>
     </details>
@@ -506,7 +513,7 @@
       </details>
       <details>
         <summary>What is the prospective status?</summary>
-        <p>The December 2026 prospective branch is frozen and excluded from the reported evidence. V48 is provenance only and is not pursued. No new reserve sweep is justified.</p>
+        <p>Prospective evaluation is excluded from these results. The December V48 protocol is recorded separately.</p>
       </details>
     </div>
 
