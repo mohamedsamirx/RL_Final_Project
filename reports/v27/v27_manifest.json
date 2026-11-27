@@ -1133,8 +1133,8 @@
       "bytes": 13214
     },
     "tests/test_v49_website.py": {
-      "sha256": "519912fb9c4eb8e78a235981e2badb73c94660f7920c7063a7d7058df2700503",
-      "bytes": 10566
+      "sha256": "5f002003a6f52c07443a90ad9b62e8ad4ec98a899a9b79d1095fac8edba6ab5b",
+      "bytes": 10683
     },
     "scripts/export_v49_downloads.py": {
       "sha256": "097efec3ba6d04e93b6b6039f48acafed28cdc46b7e96d3d1829569b7b49538a",
@@ -1217,7 +1217,7 @@
       "bytes": 1282
     },
     "website/downloads/v49_provenance.json": {
-      "sha256": "44a5da3e8cc8aff2bf43f96c8d75d76554c09aba63ade3abb80ac8879c23cc64",
+      "sha256": "f15d8b07eef166abb3748c627cc9692ec8ad0af65d8980befa2bf17721a0ed81",
       "bytes": 867
     },
     "website/downloads/CODE_ACCESS.md": {
@@ -1233,16 +1233,16 @@
       "bytes": 3963
     },
     "reports/final/final_report.md": {
-      "sha256": "283dff00fc489457acf1dc3590f08c955db18dbac193b4a52eaa522a881f9dfc",
-      "bytes": 30080
+      "sha256": "16e4a0614730306a1a570c0e95acd9e459426af431ff82f2cddbda3dd81bf47e",
+      "bytes": 30006
     },
     "reports/final/final_report.pdf": {
-      "sha256": "614f826d440e28268502307a250564dd33449d5e2c1032419204cca751bb288f",
-      "bytes": 934881
+      "sha256": "ed94ed69ead0388f4713dec26d60049016483bdcf60421e53d905fe65b4892d1",
+      "bytes": 934772
     },
     "reports/final/final_report.html": {
-      "sha256": "07f401c59e16a1bbe2d89e9924cc3ea9f1657a0c7914aacf5310199616aea26d",
-      "bytes": 932670
+      "sha256": "155f34eda8e3666b6c37bbfbb63d13cc2e01b53fb033849fa246c68855228c59",
+      "bytes": 932602
     },
     "reports/final/presentation.pptx": {
       "sha256": "380a9a94e3ae68506a6087dd6f2ea7fb2ecac7360df8713fac05c4754b14d66e",
@@ -1289,8 +1289,8 @@
       "bytes": 11307
     },
     "scripts/build_v49_poster.py": {
-      "sha256": "ab1544ab11d7b8492c39c229a1a44e0fdd737492df71c2c1f58fe4ce67c019bc",
-      "bytes": 11165
+      "sha256": "2cd7cf901f31f72242ad61630f6e0b8af78e309cbb951ebe63230635a83e8259",
+      "bytes": 11175
     },
     "scripts/poster_review_figures.py": {
       "sha256": "257dd64ce0a8f45babe95692d7ab19856665d0df746ccd33359344f039d66ee4",
@@ -1309,12 +1309,12 @@
       "bytes": 12366
     },
     "reports/final/poster.html": {
-      "sha256": "b6410eee41873a176ec2e68bf6cc58a583680b0038a61258dd6b80749c34a5e3",
-      "bytes": 9318
+      "sha256": "93ccce22ade19a510cfebea41c9033121b957aec534c798dcd87682d7d632e4f",
+      "bytes": 9328
     },
     "reports/final/poster.pdf": {
-      "sha256": "3bd810218b2b0a73c9b6733f0fb0bc7ea252c7bb6278196f9113a827e4d93bec",
-      "bytes": 84074
+      "sha256": "035a1cd361c603332295ba243ed8ad8e1219fdcc627c1c2e126af6211cb9dad8",
+      "bytes": 84077
     },
     "reports/final/figures/poster_atlas.svg": {
       "sha256": "a325c612764e2d366641461019aa96c18f151695102c028d2933be9a3778289f",
@@ -1353,8 +1353,8 @@
       "bytes": 4499
     },
     "deliverables/report/final_report.pdf": {
-      "sha256": "614f826d440e28268502307a250564dd33449d5e2c1032419204cca751bb288f",
-      "bytes": 934881
+      "sha256": "ed94ed69ead0388f4713dec26d60049016483bdcf60421e53d905fe65b4892d1",
+      "bytes": 934772
     },
     "deliverables/slides/presentation.pdf": {
       "sha256": "28f9af29d07fc11325ed197bb9fd8f0858298eb596adf869ee725bb8775dae71",
@@ -1365,8 +1365,8 @@
       "bytes": 692014
     },
     "deliverables/poster/poster.pdf": {
-      "sha256": "3bd810218b2b0a73c9b6733f0fb0bc7ea252c7bb6278196f9113a827e4d93bec",
-      "bytes": 84074
+      "sha256": "035a1cd361c603332295ba243ed8ad8e1219fdcc627c1c2e126af6211cb9dad8",
+      "bytes": 84077
     },
     "deliverables/evidence/v49_3_2_audit.md": {
       "sha256": "6b0c771fedf968fd22376db8f8473832e1fbc1a6fdd90e8cb13f909818a2fb00",
@@ -1377,12 +1377,12 @@
       "bytes": 1548
     },
     "deliverables/evidence/poster_a4_check.pdf": {
-      "sha256": "156508e414ac5697fff835bf61c16788819158b0053f248b843e0d57486e42b5",
-      "bytes": 56380
+      "sha256": "c1938eb266d9436d726674668adb15daebba8653ec97ca2dd0a73591a68d3075",
+      "bytes": 56385
     },
     "deliverables/evidence/poster_letter_proof.pdf": {
-      "sha256": "585597c10735418ec560b3d56d16ad621dfb959c975375baede3c4d8b90c4f2a",
-      "bytes": 56374
+      "sha256": "3be1b5be59e0c3f3a8d8a40a9c0fe9c1e592d40de3c84965550743ba80a9eb7c",
+      "bytes": 56377
     },
     "docs/final_defense_2026_12_03.md": {
       "sha256": "1f2825bd5e4da04b8f040b346afe82dd7f63d7e49c2dbb0e632bcb8ee48f4e99",
@@ -1441,16 +1441,16 @@
       "bytes": 865
     },
     "website/index.html": {
-      "sha256": "11b2212f134cabe5de460767d8d4798e9199f83fe698df5cfefa7cb3960fe675",
-      "bytes": 38639
+      "sha256": "5667f5db5c42813c76a45d4db9ff95aba3b4523d814db42826127de0d46166de",
+      "bytes": 38628
     },
     "website/v49.css": {
       "sha256": "2abe12039acc2cb5263562ec1f58dc17315aabd721e6878e581c74f7c552b233",
       "bytes": 23971
     },
     "website/v49.js": {
-      "sha256": "53052418ac3c4b48e5f4b48199337f01ef658bb7c2a8494c13425eef6390318c",
-      "bytes": 40227
+      "sha256": "561cac8922394f3f618d9a950303e1ad7fa3539deb837b599f85e241250b9b1d",
+      "bytes": 40233
     },
     "website/v49_data.json": {
       "sha256": "d242f6547e04320f34c4c60dd47b812cdb4d9a7209bb78181ab170bf6e06e714",
@@ -1465,8 +1465,8 @@
       "bytes": 163833
     },
     "tests/test_final.py": {
-      "sha256": "4a4749c5b1ed7d433551674a17b9892d67660d000a89b64126b31756280d6f8c",
-      "bytes": 2807
+      "sha256": "117156bf256993d992cb0fc2219af2fa3528d685f418b27a865154facd18c26c",
+      "bytes": 2924
     },
     "src/solar_bidding/scenario_lp.py": {
       "sha256": "1df20dbd224597ce4a808d52a76e12e6aa98f5862b158faa36f53ad4e13e53f9",
@@ -2333,7 +2333,7 @@
       "bytes": 952
     }
   },
-  "code_commit": "2b9d4d762d99e4ca58d5262b3f9b7186bcf5704a",
+  "code_commit": "904a3b45eb31ebdc140cdb423980e5e02a47d6a2",
   "dirty_tree": "",
   "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
