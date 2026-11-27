@@ -35,7 +35,7 @@ Five results organize the report.
 
 3. **Local reserve sensitivity does not rank long-term value.** In 28 action-differing boundary states, the realized one-step advantage ranges from **−584.50** to **+833.91 AUD**. The reserve shadow price is positive in all 28 states, but the Spearman correlation with realized advantage is **−0.098**. The same event contains a **+833.91** and a **−584.50** intervention, both with positive shadow prices.
 
-4. **The joint inventory family has no representable case in the tested configurations.** After repairing the supporting-hyperplane reconstruction, the single-state full 10-band CVaR/charging certificates are valid: the forward LP reproduces the target bid with **<10⁻⁸ AUD** objective regret. The controlled three-state test is different. **13/18** tested configurations yield converged fixed-weight nonrepresentability certificates, while **5/18** do not reach a valid CVaR-subgradient fixed point and are reported as unconverged. Across seven initializations and three slope caps, **49/63** are converged certificates, **14/63** are unconverged, and **0** are representable. All 63 report positive tested slack, but the full CVaR subgradient space is not exhausted.
+4. **The joint inventory family has no representable case in the tested configurations.** After repairing the supporting-hyperplane reconstruction, the single-state full 10-band CVaR/charging certificates are valid: the forward LP reproduces the target bid with **<3×10⁻⁸ AUD** objective regret. The controlled three-state test is different. **13/18** tested configurations yield converged fixed-weight nonrepresentability certificates, while **5/18** do not reach a valid CVaR-subgradient fixed point and are reported as unconverged. Across seven initializations and three slope caps, **49/63** are converged certificates, **14/63** are unconverged, and **0** are representable. All 63 report positive tested slack, but the full CVaR subgradient space is not exhausted.
 
 5. **The reduced-model CVaR extension is certified.** The finite 17-candidate value is **18.1904761905 AUD**; the continuous reduced-model value is **24.7065155 AUD**, bracketed to about `3×10⁻⁸ AUD`. The old 315.09 witness is withdrawn.
 
@@ -487,7 +487,7 @@ The current project supplies the first three as diagnostics and the fourth as a 
 ### Reproduction
 
 ```bash
-cd /home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning
+cd <repo-root>
 export PYTHONPATH=src:scripts:.
 
 python scripts/v47_boundary.py --workers 8

@@ -46,6 +46,9 @@ def test_report_contains_the_corrected_headline_claims() -> None:
     assert "13/18" in text
     assert "5/18" in text
     assert "objective regret" in text
+    assert "<3×10⁻⁸ AUD" in text
+    assert "<10⁻⁸ AUD" not in text
+    assert "/home/anovate/" not in text
     assert "18.1904761905" in text
     assert "24.7065155" in text
     assert "315.09" in text and "withdrawn" in text
