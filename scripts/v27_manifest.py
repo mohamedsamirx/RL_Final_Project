@@ -342,6 +342,8 @@ FILES = [
     "deliverables/evidence/v49_3_2_audit.md",
     "deliverables/evidence/CODE_ACCESS.md",
     "deliverables/evidence/poster_a4_check.pdf",
+    "deliverables/evidence/poster_letter_proof.pdf",
+    "docs/final_defense_2026_12_03.md",
     "README.md",
     "Makefile",
     "requirements.txt",

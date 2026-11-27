@@ -1,0 +1,29 @@
+# IFT6162 poster defense rehearsal
+
+Use the V49.3.2 poster as your map. The course brief lists the in-person session for Thursday, December 3, 2026, 13:30–15:30 at Mila. [Official project brief](https://pierrelucbacon.com/rlbook/interactive/projects.html)
+
+## One-minute pitch
+
+> A battery submits a bid before it knows the next market price. A reserve constraint protects inventory from lower-priced discharge. We derived exactly where our state-dependent reserve changes the allowable bid relative to a fixed 16 MWh reserve. That region is only 0.4392 MWh wide in a 20 MWh battery. On 14 historical events, the adaptive rule gained about AUD 147 per event over the original reserve, but a tuned constant captured 90.1% of that gain. The remaining advantage averaged AUD 14.55, with five wins and an uncertainty interval that includes zero. Two counterfactuals also show why a positive local shadow price is insufficient to predict the value of a bid over the rest of an event. In an earlier experiment our learned continuation value changed actual decisions and helped in some windows, while the benefit depended on the market and the baseline.
+
+## Explain the six panels without notes
+
+1. **Decision.** Stored energy in MWh is the physical state. The controller sees market history, forms scenarios, and offers MW at six discharge and four charge prices. Realized price determines the cleared charge and discharge in the price-taking proxy. Stored energy rises by `ηc × c × Δt` and falls by `d × Δt / ηd`. The bid LP values scenario cash and continuation, with a penalty for downside CVaR.
+2. **Geometry.** The reserve is a constraint on discharge offers below AUD 5,000/MWh. It is an inventory rule within the bid model. The maximum one-step depletion is `5 × (1/12) / 0.94868 = 0.4392067575 MWh`. The effective allowance is the smaller of that physical limit and `max(0, E − R(E))`. Relative to fixed 16 MWh, both policies give zero lower-band allowance at or below 16 MWh and saturate above 16.4392 MWh. The adaptive rule saturates earlier within that band.
+3. **Dispatch.** At matched price histories and inventories, 19,488 comparisons yielded 1,294 different bids and 100 different cleared actions. The realized price must clear a part of the offer that changed. Matched states are diagnostic cases, so these counts are distinct from a win rate across independent markets.
+4. **Economics.** The tuned 15.80 MWh reserve was selected from a grid on five events. The remaining nine had prior project exposure and were outside that parameter selection. `1 − 14.55 / 147.22 ≈ 90.1%`. Keep the units straight: the mean contrasts are AUD/event, while the reported interval [−3.30, +8.04] is AUD/day.
+5. **Long horizon.** The reserve dual prices a marginal relaxation inside the current LP. The counterfactual changes one bid at a matched state, then resumes the same reference policy on both branches under the same realized market path. Cash and terminal inventory account for future consequences. One branch lost AUD 584.50 and the other gained AUD 833.91 despite positive local shadows.
+6. **Inverse optimization.** Ask whether one shared concave continuation value can reproduce a family of bids under the fixed LP structure. Single-state recovery succeeded in the tested cases. In the robustness study, 49 runs produced fixed-weight joint certificates and 14 remained unresolved. The certificate depends on tested CVaR weights. Outcome value is a separate question from whether a bid can be reproduced.
+
+## Questions worth rehearsing
+
+- **What did the learner do?** In the earlier V21 comparison, it supplies the continuation value inside the LP under the same 6 MWh reserve. Compared with the original hand value, five training seeds averaged +619 AUD in October, +3,076 in June and −326 in December. The five seeds measure training variation within each fixed window. V22’s stronger tuned hand baseline challenged the aggregate advantage. V46’s adaptive reserve is a different experiment. [Learning attribution](../reports/v21_attribution/README.md)
+- **What is the strongest result?** The effective allowance derivation is exact for this model. The economic evidence is an empirical result on 14 reused events, with the tuned constant as the relevant comparator. [Math](MATHEMATICS.md) · [Tuned-constant check](../reports/v47/README.md)
+- **What can the simulator establish?** It lets you compare policies under identical exogenous price trajectories and verify modeled feasibility plus cash/inventory accounting. Merchant revenue and dispatch acceptance in the real market require market and field evidence.
+- **How would you go further?** Improve the information available at bid time and test a frozen rule on fresh windows. If asked about the publication branch, state that the simple settlement gate tied the reference on five archived weeks and gained AUD 8.80 on one newly acquired November week. The learned correction tied the reference on all six. These results are separate from the 14-event poster comparison. Local evidence: `git show codex/publication-research:reports/publication_historical_transfer/README.md`.
+
+## Before the session
+
+- Print the [Letter proof](../deliverables/evidence/poster_letter_proof.pdf) and scan its QR with your phone. Then use the [A1 PDF](../deliverables/poster/poster.pdf) for a single 841 × 594 mm landscape print at actual size. Check the shop proof before accepting the final print.
+- Confirm what the instructor wants uploaded and whether graders can open the private research repository. If presenting solo, confirm the team-size exception with the instructor.
+- Practice the pitch once from memory, then work the boundary formula and one counterfactual aloud. Rehearse the baseline and learning questions with a second person. Run the interactive boundary and counterfactual demo on the device you’ll bring.
