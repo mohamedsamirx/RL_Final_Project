@@ -3,11 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore how reserve limits change battery bids, cleared dispatch, and long-term value.">
-  <title>When Does a Constraint Improve a Policy? — Battery bidding</title>
+  <meta name="description" content="Joint solar, battery storage, and 4-FCAS co-optimization with concave value approximation, receding-horizon MPC, and reserve-boundary diagnostics.">
+  <title>Learning to Co-Optimize Solar, Storage &amp; Reserves — IFT6162</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231c1c1a'/%3E%3Cpath d='M18 32h28M32 18v28' stroke='%23f7f6f3' stroke-width='5'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="v49.css?v=501">
-  <script defer src="v49.js?v=501"></script>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="v49.css?v=502">
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+  <script defer src="v49.js?v=502"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.body, {
+          delimiters: [
+            {left: "$$", right: "$$", display: true},
+            {left: "$", right: "$", display: false},
+            {left: "\\[", right: "\\]", display: true},
+            {left: "\\(", right: "\\)", display: false}
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
 </head>
 <body>
 <header class="site-header">
@@ -38,49 +56,58 @@
         <div><strong>+80,018</strong><span>AUD/wk incremental · NSW1 (7 wks)</span><small>57.2% Oracle · 7/7 wins vs MPC &amp; SDP</small></div>
         <div><strong>+39,740</strong><span>AUD/wk SA1 Adapted (8 wks)</span><small>vs +22,606 zero-shot · N-ADP 8/8 wins</small></div>
       </div>
-      <p class="fine">0 / 29,664 physical &amp; reserve violations across all policies. Plus full V49.3.2 diagnostics (R<sub>V46</sub> vs R=16: +147.22 AUD/event; tuned 15.80 captures 90.1%, +14.55 AUD/event residual, CI [−3.30, +8.04]).</p>
+      <p class="fine">0 / 29,664 physical &amp; reserve violations across all policies. Combined with our exact reserve-boundary audit ($R_{\mathrm{adapt}}$ vs. $R=16$: +147.22 AUD/event; tuned $R=15.80$ captures 90.1%, residual +14.55 AUD/event, CI $[-3.30, +8.04]$).</p>
       <a href="#coopt">Inspect 15-week Co-Opt results &amp; ablations</a>
     </aside>
   </section>
 
   <section class="metrics review-path" aria-label="Start here">
-    <article><a href="#coopt"><strong>+12,939 AUD/wk from V<sub>φ</sub></strong></a><span>14/15 unseen weeks gained directly by adding concave V<sub>φ</sub> over short-horizon Learned-MPC (7/7 in NSW1).</span></article>
-    <article><a href="#coopt"><strong>SA1 Adapted: 8/8 Wins</strong></a><span>Pre-2026 SA1 adaptation lifts Neural-ADP +18,678 AUD/wk (8/8) and L-MPC+V<sub>φ</sub> from +22,606 to +39,740.</span></article>
-    <article><a href="#counterfactual"><strong>−584.50 / +833.91 AUD</strong></a><span>V49 proof: two positive local shadows give opposite returns (Spearman −0.098); 0.4392 MWh boundary.</span></article>
+    <article><a href="#coopt"><strong>+12,939 AUD/wk from $V_\phi$</strong></a><span>14/15 unseen weeks gained directly by adding concave $V_\phi$ over short-horizon Learned-MPC (7/7 in NSW1).</span></article>
+    <article><a href="#coopt"><strong>SA1 Adapted: 8/8 Wins</strong></a><span>Pre-2026 SA1 adaptation lifts Neural-ADP +18,678 AUD/wk (8/8) and Learned-MPC+$V_\phi$ from +22,606 to +39,740.</span></article>
+    <article><a href="#counterfactual"><strong>−584.50 / +833.91 AUD</strong></a><span>Reserve audit proof: two positive local shadows yield opposite returns (Spearman $\rho = -0.098$); $\delta = 0.4392\,\mathrm{MWh}$ boundary.</span></article>
   </section>
 
   <nav class="parts-nav reveal" aria-label="Research narrative">
     <a href="#coopt"><span>0</span>Joint Co-Opt Lab</a>
     <a href="#system"><span>I</span>Control Model</a>
     <a href="#learning"><span>II</span>Value Critics</a>
-    <a href="#replay"><span>III</span>V49 Diagnostics</a>
+    <a href="#replay"><span>III</span>Reserve Audit</a>
     <a href="#evidence"><span>IV</span>Code &amp; Proofs</a>
   </nav>
 
   <section class="section" id="coopt">
     <div class="section-head reveal">
       <div>
-        <p class="eyebrow">V50.1 Co-Optimization · 20 MW PV + 20 MWh/10 MW BESS · 15 MW Connection · 4 FCAS</p>
+        <p class="eyebrow">Joint Co-Optimization · 20 MW PV + 20 MWh / 10 MW BESS · 15 MW Connection · 4 FCAS</p>
         <h2>Joint Solar, Battery &amp; Reserve Co-Optimization on 15 Unseen Weeks.</h2>
       </div>
-      <p>All controllers use identical strictly causal observations (<code>t−1</code> lags &amp; diurnal harmonics), identical physics (exact worst-case FCAS sustainment &amp; online solar curtailment), and identical exogenous activation seeds over 29,664 unseen 5-minute intervals.</p>
+      <p>All controllers use identical strictly causal observations ($t-1$ lags &amp; diurnal harmonics), identical physics (exact worst-case FCAS sustainment &amp; online solar curtailment), and identical exogenous activation seeds over 29,664 unseen 5-minute intervals.</p>
+    </div>
+
+    <div class="equation-strip reveal" style="margin-bottom:22px">
+      <div><span>Joint Co-Opt Dynamics ($x_{t+1} = f(x_t, u_t, w_t)$)</span>
+        $$E_{t+1} = E_t + \eta_c \Delta t\bigl(c_t + a_t^{\mathrm{L6}}r_t^{\mathrm{L6}} + a_t^{\mathrm{LReg}}r_t^{\mathrm{LReg}}\bigr) - \frac{\Delta t}{\eta_d}\bigl(d_t + a_t^{\mathrm{R6}}r_t^{\mathrm{R6}} + a_t^{\mathrm{RReg}}r_t^{\mathrm{RReg}}\bigr)$$
+      </div>
+      <div><span>Online Solar Recourse &amp; Residual Concave Critic</span>
+        $$s_t^{\mathrm{used}} = \mathbf{1}\{\pi_t^{\mathrm{E}} &gt; 0\}\min\!\bigl(s_t,\; P_{\mathrm{conn}} - d_t + c_t - r_t^{\mathrm{R}}\bigr)_+,\qquad V_\phi(x_t, E) = V^{\mathrm{SDP}}(\tau_t, E) + \Delta_\phi(x_t, E)$$
+      </div>
     </div>
 
     <div class="evidence-grid">
       <article class="evidence-card reveal">
         <span class="tag teal">In-Region NSW1 (7 wks)</span>
         <h3>7/7 Wins · +80,018 AUD/wk</h3>
-        <p>Learned-MPC + V<sub>φ</sub> captures 57.2% of oracle value vs 45.7% for Rolling MILP MPC (+16,149 AUD/wk, CI [+2,548, +33,350]). Removing V<sub>φ</sub> drops L-MPC to +62,738 (−1,131 vs MPC), proving +17,279 (7/7) comes from V<sub>φ</sub>.</p>
+        <p>Learned-MPC + $V_\phi$ captures 57.2% of oracle value vs. 45.7% for Rolling MILP MPC (+16,149 AUD/wk, CI $[+2{,}548, +33{,}350]$). Removing $V_\phi$ drops L-MPC to +62,738 (−1,131 vs. MPC), proving +17,279 (7/7) comes from $V_\phi$.</p>
       </article>
       <article class="evidence-card reveal">
-        <span class="tag teal">Forecast vs V<sub>φ</sub> (All 15 wks)</span>
+        <span class="tag teal">Forecast vs. $V_\phi$ (All 15 wks)</span>
         <h3>14/15 Wins · +12,939 AUD/wk</h3>
-        <p>Without V<sub>φ</sub>, 12-step Learned-MPC earns +36,459 AUD/wk (trailing 36-step MPC at +44,359). Adding concave V<sub>φ</sub> jumps return to +49,398 AUD/wk (+12,939, CI [+4,700, +23,113]).</p>
+        <p>Without $V_\phi$, 12-step Learned-MPC earns +36,459 AUD/wk (trailing 36-step MPC at +44,359). Adding concave $V_\phi$ raises return to +49,398 AUD/wk (+12,939, CI $[+4{,}700, +23{,}113]$).</p>
       </article>
       <article class="evidence-card reveal">
-        <span class="tag amber">SA1 Transfer vs Adaptation (8 wks)</span>
+        <span class="tag amber">SA1 Transfer vs. Adaptation (8 wks)</span>
         <h3>+22,606 → +39,740 AUD/wk</h3>
-        <p>Zero-shot NSW1 models trail Rolling MPC in SA1 (+22,606 vs +27,289). Training causally on 9 pre-2026 SA1 datasets lifts Neural-ADP +18,678 (8/8 wins) and L-MPC+V<sub>φ</sub> to +39,740 (26.5% Oracle).</p>
+        <p>Zero-shot NSW1 models trail Rolling MPC in SA1 (+22,606 vs. +27,289). Training causally on 9 pre-2026 SA1 datasets lifts Neural-ADP +18,678 (8/8 wins) and L-MPC+$V_\phi$ to +39,740 (26.5% Oracle).</p>
       </article>
     </div>
 
@@ -187,13 +214,13 @@
       </aside>
     </div>
     <div class="equation-strip reveal">
-      <div><span>Dynamics</span><code>E<sub>t+1</sub> = E<sub>t</sub> + η<sub>c</sub> c<sub>t</sub> Δt − d<sub>t</sub> Δt / η<sub>d</sub></code></div>
-      <div><span>Reserve row</span><code>(Δt / η<sub>d</sub>) Σ<sub>p&lt;5000</sub> q<sub>b</sub> ≤ max(0, E<sub>t</sub> − R(E<sub>t</sub>))</code></div>
+      <div><span>Dynamics</span>$$E_{t+1} = E_t + \eta_c c_t \Delta t - \frac{d_t \Delta t}{\eta_d}$$</div>
+      <div><span>Reserve constraint</span>$$\frac{\Delta t}{\eta_d}\sum_{b:\, p_b &lt; 5000} q_b^d \le \max\bigl(0,\; E_t - R(E_t)\bigr)$$</div>
     </div>
     <div class="note-block reveal" style="margin-top: 12px">
       <h3>Bid objective under uncertain prices</h3>
-      <p><code>max<sub>q ∈ Q(R)</sub> E[G<sub>s</sub>] − β CVaR<sub>α</sub>(−G<sub>s</sub>)</code></p>
-      <p><code>G<sub>s</sub> = C<sub>s</sub>(q) + V(E′<sub>s</sub>)</code> combines immediate cash after wear with continuation value. <code>Q(R)</code> enforces power, energy and reserve limits. The replay scores <code>J(π) = Σ<sub>t</sub> r<sub>t</sub><sup>π</sup> + p̄(E<sub>T</sub><sup>π</sup> − E<sub>0</sub>)</code> with a terminal inventory mark.</p>
+      $$\max_{q \in \mathcal{Q}(R)}\; \mathbb{E}_s\bigl[G_s(q; V)\bigr] - \beta\,\operatorname{CVaR}_\alpha\!\bigl(-G_s(q; V)\bigr),\qquad G_s(q; V) = C_s(q) + V\bigl(E'_s(q)\bigr)$$
+      <p>$G_s$ combines immediate cash after wear with continuation value; $\mathcal{Q}(R)$ enforces power, energy, and reserve limits. Full replay scores $J(\pi) = \sum_t r_t^\pi + \bar{\pi}(E_T^\pi - E_0)$ with a terminal inventory mark.</p>
     </div>
     <div class="note-block reveal" style="margin-top: 12px">
       <h3>Australian NEM · NSW1 model</h3>
@@ -215,26 +242,26 @@
   <section class="section" id="learning">
     <div class="section-head reveal">
       <div>
-        <p class="eyebrow">Part II · Historical V21 Battery-Only Diagnostic</p>
+        <p class="eyebrow">Part II · Historical Battery-Only Critic Study</p>
         <h2>Why naive value learning needed residual concavity + MPC.</h2>
       </div>
-      <p>Before V50’s co-located Residual Neural-ADP + Learned-MPC breakthrough, our earlier V21–V49 battery-only experiments tested standalone differentiable critics, SPO+, and CEM under a fixed reserve constraint. Those honest regime-dependent findings motivated V50’s residual Bellman anchoring and multi-step MPC integration.</p>
+      <p>Earlier single-battery experiments tested standalone differentiable critics, SPO+, and CEM under a fixed 6 MWh reserve. Those honest regime-dependent findings motivated our co-located residual Bellman anchoring and multi-step MPC architecture above.</p>
     </div>
     <div class="evidence-grid">
       <article class="evidence-card reveal">
         <span class="tag teal">Learned critic</span>
         <h3>+3,695 AUD</h3>
-        <p>Stress total over the hand-designed value at R = 6, with +758 AUD five-window mean. V22 later showed this is not robust to tuning the hand value on non-evaluation periods.</p>
+        <p>Stress total over a hand-designed value at $R = 6$, with +758 AUD five-window mean. Subsequent hand-baseline tuning showed this advantage was sensitive to non-evaluation tuning choices.</p>
       </article>
       <article class="evidence-card reveal">
         <span class="tag rust">Paired seeds</span>
         <h3>+619 / +3,076 / −326</h3>
-        <p>October, June and December AUD versus hand value at R = 6. The learned value wins 5/5 seeds in October and June but loses 5/5 in December: real, but regime-dependent.</p>
+        <p>October, June and December AUD versus hand value at $R = 6$. The learned value wins 5/5 seeds in October and June but loses 5/5 in December: real, yet regime-dependent.</p>
       </article>
       <article class="evidence-card reveal">
         <span class="tag slate">SPO+ and CEM</span>
         <h3>Alias / repositioned</h3>
-        <p>The SPO+ selector equals the point-MPC alias, not an independent success. CEM reserve search is dominated by the tuned-constant challenge: R = 15.80 captures 90.1% of V46's total gain.</p>
+        <p>The SPO+ selector equals the point-MPC alias, not an independent success. CEM reserve search is dominated by the tuned-constant challenge: $R = 15.80$ captures 90.1% of the adaptive rule’s gain.</p>
       </article>
     </div>
     <div class="learning-lab reveal">
@@ -245,7 +272,7 @@
         <label for="learnSeed" class="control-label">Learned seed</label>
         <select id="learnSeed"></select>
         <div class="rule-note">Hand value and learned critic use the same battery, reserve row and realized price path. Each line is a saved closed-loop trajectory. The interval describes variation across five critic-training seeds on this fixed historical window; it is not a cross-period generalization interval.</div>
-        <p class="status-line" id="learnStatus">Loading V21 trajectories…</p>
+        <p class="status-line" id="learnStatus">Loading standalone critic trajectories…</p>
       </aside>
       <div class="learning-charts">
         <div class="chart-card"><h3>Battery inventory</h3><svg id="learnEnergyChart" viewBox="0 0 760 200" role="img" aria-label="Hand-value and learned-critic battery inventory trajectories"></svg></div>
@@ -255,25 +282,24 @@
     </div>
 
     <details class="learning-details reveal">
-      <summary>How the continuation value is learned</summary>
-      <p>The critic maps causal market context <var>x</var> to the parameters of a value curve over stored energy <var>E</var>. The V21 replay uses the existing six-discharge-band V19 checkpoints.</p>
-      <p><code>V(x,E) = V<sub>base</sub>(x) + λ<sub>0</sub>(x)E + Σ<sub>k</sub> (w<sub>k</sub>(x)/b<sub>k</sub>(x))(1 − exp(−b<sub>k</sub>(x)E))</code></p>
-      <p>Softplus keeps λ<sub>0</sub>, w<sub>k</sub> and b<sub>k</sub> positive. With market context held fixed, the marginal value is <code>λ<sub>0</sub> + Σ<sub>k</sub> w<sub>k</sub> exp(−b<sub>k</sub>E)</code>. It is nonnegative and decreases with stored energy. The bid LP uses tangent cuts to approximate this concave curve.</p>
-      <p>Training differentiates through the bid optimization using realized cash and a continuation target. A separate Bellman target calibrates the value level through the base-value head. During replay both controllers use the same 6 MWh reserve, so the comparison isolates replacing the hand value with the learned value.</p>
+      <summary>How the standalone continuation value is parameterized</summary>
+      <p>The critic maps causal market context $x$ to the parameters of a monotone concave value curve over stored energy $E$ using six-discharge-band checkpoints:</p>
+      $$V(x, E) = V_{\mathrm{base}}(x) + \lambda_0(x)E + \sum_k \frac{w_k(x)}{b_k(x)}\bigl(1 - e^{-b_k(x)E}\bigr)$$
+      <p>Softplus keeps $\lambda_0, w_k, b_k &gt; 0$. With context held fixed, the marginal value $\frac{\partial V}{\partial E} = \lambda_0 + \sum_k w_k e^{-b_k E}$ is nonnegative and nonincreasing in $E$, enabling tangent hypograph cuts inside the bid LP under the same 6 MWh reserve.</p>
     </details>
     <details class="learning-details reveal">
-      <summary>What does this mean for the oral defense?</summary>
-      <p>The final V46 reserve rule is hand-designed. The project does not claim a learned controller that beats the tuned constant. The learning experiments are evidence about evaluation design, regime dependence and the difficulty of turning a local value estimate into a reliable policy improvement.</p>
+      <summary>How does this connect to the co-located solver above?</summary>
+      <p>The adaptive reserve rule below ($R_{\mathrm{adapt}}$) is hand-designed; alone, standalone critics did not reliably beat tuned constants. Anchoring the critic as a residual over Stationary Diurnal SDP and embedding it as terminal cuts inside receding-horizon MPC resolved both failure modes on unseen NSW1 and SA1 data.</p>
     </details>
   </section>
 
   <section class="section" id="boundary">
     <div class="section-head reveal">
       <div>
-        <p class="eyebrow">Part II · What we built</p>
+        <p class="eyebrow">Part II · Reserve Boundary Geometry</p>
         <h2>Move the inventory. Watch the feasible action change.</h2>
       </div>
-      <p>The shaded strip is the exact region where the V46 rule differs from <code>R = 16</code>. The sliders change the geometry of the admissible offer, not the market price or the bid optimizer.</p>
+      <p>The shaded strip is the exact region where $R_{\mathrm{adapt}}(E)$ differs from $R = 16$. The sliders change the geometry of the admissible offer, not the market price or the bid optimizer.</p>
     </div>
     <div class="lab-shell">
       <aside class="lab-controls reveal">
@@ -282,7 +308,7 @@
         <input id="soc" type="range" min="15.70" max="16.55" step="0.001" value="16.05" aria-label="Battery stored energy in megawatt-hours">
         <label for="slope">SOC release slope k <output id="slopeText">4.00</output></label>
         <input id="slope" type="range" min="0" max="10" step="0.25" value="4" aria-label="SOC release slope">
-        <div class="rule-note">Rule: <code>R(E) = clip(16 − k · max(E − 16, 0), 0, 20)</code>.<br>Protected bands: price below AUD 5,000/MWh. Efficiency 0.94868.</div>
+        <div class="rule-note">$$R_{\mathrm{adapt}}(E) = \operatorname{clip}\bigl(16 - k(E - 16)_+,\; 0,\; 20\bigr)$$Protected bands: price below AUD 5,000/MWh. Efficiency $\eta_d = 0.94868$.</div>
         <div class="readout-stack" aria-live="polite">
           <div><span>Scalar R = 16</span><strong id="v16">0 MW</strong></div>
           <div><span>Constant R = 15.80</span><strong id="v158">0 MW</strong></div>
@@ -295,7 +321,7 @@
         <div class="legend">
           <span style="color:#4a6484"><i class="swatch" style="background:#4a6484"></i>Scalar R = 16</span>
           <span style="color:#b45f3c"><i class="swatch dashed" style="background:#b45f3c"></i>Constant R = 15.80</span>
-          <span style="color:#1f6f63"><i class="swatch" style="background:#1f6f63"></i>V46 release rule</span>
+          <span style="color:#1f6f63"><i class="swatch" style="background:#1f6f63"></i>Adaptive reserve rule</span>
         </div>
         <p class="chart-note">Increasing the permissible offer is not the same as increasing cleared discharge or earning money. The bid optimizer and the realized price path determine the next step.</p>
       </div>
@@ -310,7 +336,7 @@
   <section class="section" id="bids">
     <div class="section-head reveal">
       <div>
-        <p class="eyebrow">Part II · What we built</p>
+        <p class="eyebrow">Part II · Reserve Boundary Geometry</p>
         <h2>See the actual optimizer, not only the allowance.</h2>
       </div>
       <p>Choose a saved event and inventory level. The chart shows the LP's actual discharge offers by price band for all three controllers, plus the realized price and cleared discharge.</p>
@@ -331,7 +357,7 @@
         <div class="legend">
           <span style="color:#4a6484"><i class="swatch" style="background:#4a6484"></i>Scalar R = 16</span>
           <span style="color:#b45f3c"><i class="swatch" style="background:#b45f3c"></i>Constant R = 15.80</span>
-          <span style="color:#1f6f63"><i class="swatch" style="background:#1f6f63"></i>V46 release</span>
+          <span style="color:#1f6f63"><i class="swatch" style="background:#1f6f63"></i>Adaptive reserve</span>
         </div>
         <p class="chart-note">Shaded bands lie at or below the realized interval price and clear for discharge; the exact cleared quantity is in the readout. A larger offer is not automatically a larger cleared discharge.</p>
       </div>
@@ -342,10 +368,10 @@
   <section class="section" id="replay">
     <div class="section-head reveal">
       <div>
-        <p class="eyebrow">Part III · Experiments</p>
+        <p class="eyebrow">Part III · Reserve Audit</p>
         <h2>Follow two controllers through the same market.</h2>
       </div>
-      <p>These are real seven-day V27 runs, exported from the simulator. The browser switches between saved arrays; it does not rerun the LP. Select an event and a day, then scrub or play.</p>
+      <p>These are real seven-day event replays exported from the simulator. The browser switches between saved arrays; it does not rerun the LP. Select an event and a day, then scrub or play.</p>
     </div>
     <div class="replay-shell">
       <aside class="replay-controls reveal">
@@ -356,7 +382,7 @@
         <div class="policy-toggles" aria-label="Policies">
           <label><input type="checkbox" id="showScalar" checked> Scalar R = 16</label>
           <label><input type="checkbox" id="showConstant" checked> Tuned constant R = 15.80</label>
-          <label><input type="checkbox" id="showRule" checked> V46 SOC release</label>
+          <label><input type="checkbox" id="showRule" checked> Adaptive SOC release</label>
         </div>
         <button class="btn" id="playBtn" type="button">Play day</button>
         <label class="scrub-label" for="timeSlider">Five-minute interval <output id="timeText">00:00</output></label>
@@ -386,8 +412,8 @@
         <p class="micro">Comparison</p>
         <label for="atlasCompare">Baseline</label>
         <select id="atlasCompare">
-          <option value="scalar">V46 minus scalar R = 16</option>
-          <option value="constant">V46 minus tuned R = 15.80</option>
+          <option value="scalar">Adaptive rule minus scalar R = 16</option>
+          <option value="constant">Adaptive rule minus tuned R = 15.80</option>
         </select>
         <label for="atlasMeasure" class="control-label">Measure</label>
         <select id="atlasMeasure">
@@ -465,7 +491,7 @@
         <select id="invEvent"></select>
         <label for="invCap" class="control-label">Maximum supergradient</label>
         <select id="invCap"></select>
-        <div class="rule-note"><code>∃V concave, nondecreasing: qᵢ* ∈ argmax J(Eᵢ,q;V) for all i.</code><br><br>The joint test asks for one V across E = 16.05, 16.10, 16.20 MWh. It is not a per-state fit.</div>
+        <div class="rule-note">$$\exists V \in \mathcal{V}_{\mathrm{concave}}:\quad q_i^* \in \arg\max_{q \in \mathcal{Q}} J(E_i, q; V)\;\;\forall i$$The joint test asks for one common $V$ across $E \in \{16.05, 16.10, 16.20\}\,\mathrm{MWh}$; it is not a per-state fit.</div>
         <p class="status-line" id="invStatus">Loading certificates…</p>
       </aside>
       <div class="lab-chart reveal">
@@ -501,28 +527,28 @@
         <p>Learned critics, decision-focused forecasting and MPC were tested against tuned scalar baselines. Performance was highly evaluation-dependent; the learned critic was not promoted, and the SPO+ selector matched the point-MPC alias.</p>
       </details>
       <details>
-        <summary><span>02</span>Can price-contingent bids be represented through V alone?</summary>
-        <p>V33–V42 inverse experiments showed that structural constraints can enlarge the implementable policy class. The reduced three-state, discharge-only model is nonrepresentable, with slacks 17.577 / 10.223 / 6.558 AUD.</p>
+        <summary><span>02</span>Can price-contingent bids be represented through $V$ alone?</summary>
+        <p>Inverse-optimization experiments showed that structural constraints can enlarge the implementable policy class. The reduced three-state, discharge-only model is nonrepresentable, with slacks 17.577 / 10.223 / 6.558 AUD.</p>
       </details>
       <details>
         <summary><span>03</span>How can missing constraints be synthesized?</summary>
-        <p>V42 minimal capped-polytope tests showed that specific target bids can be rationalized under synthesized caps, but the result is model- and target-specific. It motivated the later reserve-boundary study rather than a universal controller.</p>
+        <p>Minimal capped-polytope inverse tests showed that specific target bids can be rationalized under synthesized caps, but the result is model- and target-specific. It motivated the later reserve-boundary study rather than a universal controller.</p>
       </details>
       <details>
         <summary><span>04</span>Does a better reserve rule improve revenue?</summary>
-        <p>V46 found +147.22 AUD/event over coarse R = 16 on 14 reused events. V47 then showed that tuned R = 15.80 captures 90.1% of the total gain. The original 14/14 result is real but not evidence of adaptive superiority.</p>
+        <p>The adaptive reserve rule earned +147.22 AUD/event over coarse $R = 16$ on 14 reused events. Our tuned-constant audit then showed that fixed $R = 15.80$ captures 90.1% of the total gain. The original 14/14 result is real but not evidence of adaptive superiority.</p>
       </details>
       <details>
         <summary><span>05</span>Where does the extra flexibility actually matter?</summary>
-        <p>V47–V49 matched-state analysis found that all 1,294 bid differences lie in 16 &lt; E &lt; 16.439207 MWh. Only 100 of 19,488 matched states change the cleared action; 28 are audited counterfactuals.</p>
+        <p>Matched-state boundary analysis found that all 1,294 bid differences lie strictly inside $16 &lt; E &lt; 16.439207\,\mathrm{MWh}$. Only 100 of 19,488 matched states change the cleared action; 28 are audited counterfactuals.</p>
       </details>
       <details>
         <summary><span>06</span>Does local optimization predict future value?</summary>
-        <p>No. The reserve shadow is positive at all 28 audited states, but realized advantage ranges from −584.50 to +833.91 AUD and the Spearman correlation is −0.098. The shadow is a local LP signal, not a sequential value.</p>
+        <p>No. The reserve shadow is positive at all 28 audited states, but realized advantage ranges from −584.50 to +833.91 AUD and the Spearman correlation is $\rho = -0.098$. The shadow is a local LP signal, not a sequential value.</p>
       </details>
       <details>
         <summary><span>07</span>Can the richer model represent entire policies?</summary>
-        <p>V49.3.2 repaired the supporting-hyperplane reconstruction and CVaR membership test. Single-state full certificates forward-verify with regret below 3×10⁻⁸ AUD. The joint test has no representable case: 13/18 converged, 5/18 unresolved; 49/63 robust converged, 14/63 unresolved.</p>
+        <p>After repairing supporting-hyperplane reconstruction and the CVaR membership test, single-state full certificates forward-verify with regret below $3\times 10^{-8}\,\mathrm{AUD}$. The joint three-state family has no representable case across tested configurations: 13/18 converged, 5/18 unresolved (49/63 robust converged, 14/63 unresolved).</p>
       </details>
     </div>
   </section>
@@ -573,15 +599,15 @@
       </details>
       <details>
         <summary>What is the exact effective-constraint result?</summary>
-        <p>The physical power row bounds protected-band discharge by δ = P<sub>max</sub>Δt / η<sub>d</sub> = 0.4392067575 MWh. Define a<sub>R</sub>(E) = min{δ, max(0, E − R(E))}. If two reserve curves have the same a<sub>R</sub>, they impose the same effective constraint. V46 differs from R = 16 only on 16 &lt; E &lt; 16.439207.</p>
+        <p>The physical power row bounds protected-band discharge by $\delta = \frac{P_{\max}\Delta t}{\eta_d} = 0.4392067575\,\mathrm{MWh}$. Define the effective allowance $a_R(E) = \min\{\delta,\, \max(0, E - R(E))\}$. Two reserve curves sharing $a_R$ impose identical feasible bidding sets; $R_{\mathrm{adapt}}(E)$ differs from $R = 16$ only on $16 &lt; E &lt; 16.439207$.</p>
       </details>
       <details>
         <summary>What do the joint fixed-weight certificates cover?</summary>
-        <p>It means no tested fixed-weight inverse problem found one common concave V that rationalizes the three target bids in the full 10-band CVaR/charging model. It is not a universal theorem over every CVaR subgradient: the unconverged runs and the unexhausted subgradient space are reported explicitly.</p>
+        <p>No tested fixed-weight inverse problem found one common concave $V$ that rationalizes the three target bids in the full 10-band CVaR/charging model. This is not a universal theorem over every CVaR subgradient: unconverged runs and the unexhausted subgradient space are reported explicitly.</p>
       </details>
       <details>
         <summary>What is the prospective status?</summary>
-        <p>Prospective evaluation is excluded from these results. The December V48 protocol is recorded separately.</p>
+        <p>Prospective out-of-sample reserve monitoring is excluded from the 14-event retrospective panel and documented separately alongside our unseen 15-week Co-Opt benchmark above.</p>
       </details>
     </div>
 
@@ -591,13 +617,13 @@
     </div>
 
     <details class="artifact-details reveal">
-      <summary>Research artifacts and reproducibility (V50 Co-Opt + V49.3.2)</summary>
+      <summary>Research artifacts and reproducibility (Co-Opt + Reserve Audit)</summary>
       <div class="downloads" aria-label="Research artifacts">
         <a class="download" href="downloads/presentation.pdf">Slides PDF ↗</a>
-        <a class="download" href="downloads/v50_coopt_events15.csv">V50 15-week Co-Opt CSV ↓</a>
-        <a class="download" href="downloads/v50_coopt_verification.json">V50 verification JSON ↗</a>
-        <a class="download" href="downloads/v49_events14.csv">V49 14-event results CSV ↓</a>
-        <a class="download" href="downloads/v49_verification.json">V49 verification JSON ↗</a>
+        <a class="download" href="downloads/v50_coopt_events15.csv">15-week Co-Opt CSV ↓</a>
+        <a class="download" href="downloads/v50_coopt_verification.json">Co-Opt verification JSON ↗</a>
+        <a class="download" href="downloads/v49_events14.csv">14-event reserve audit CSV ↓</a>
+        <a class="download" href="downloads/v49_verification.json">Reserve audit verification JSON ↗</a>
         <a class="download" href="downloads/v49_provenance.json">SHA256 provenance ↗</a>
         <a class="download" href="https://github.com/mohamedsamirx/rl-final-project-site">Public site source code ↗</a>
         <a class="download" href="downloads/CODE_ACCESS.md">Code access note ↗</a>

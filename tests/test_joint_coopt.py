@@ -322,3 +322,16 @@ def test_v50_coopt_artifacts_and_website_surface():
     assert abl["sa1_regional_adaptation"]["contrasts"]["sa1_adapted_nadp_vs_zero_shot_nadp"]["wins"] == 8
     for pol_k, pol_v in abl["sa1_regional_adaptation"]["adapted_sa1_8"].items():
         assert pol_v["total_violations"] == 0, pol_k
+
+    # Verify KaTeX is bundled locally & referenced, and no visible V## version codes appear
+    import re
+
+    assert (root / "website/vendor/katex/katex.min.js").exists()
+    assert (root / "website/vendor/katex/katex.min.css").exists()
+    poster_html = (root / "reports/final/poster.html").read_text()
+    for name, src_html in (("poster.html", poster_html), ("index.html", html)):
+        assert "katex.min.css" in src_html, name
+        stripped = re.sub(r"<(script|style)\b[^>]*>.*?</\1>", " ", src_html, flags=re.S | re.I)
+        stripped = re.sub(r"<[^>]+>", " ", stripped)
+        bad = re.findall(r"\bV\d{2}\b", stripped)
+        assert not bad, f"Unexpected visible version code(s) in {name}: {bad}"

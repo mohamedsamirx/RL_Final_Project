@@ -196,7 +196,7 @@
   const policyNames = {
     scalar: "Scalar R = 16",
     constant: "Constant R = 15.80",
-    rule: "V46 release",
+    rule: "Adaptive reserve",
   };
 
   function currentEvent() {
