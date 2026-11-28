@@ -709,3 +709,5 @@ body.reveal-ready .reveal.is-visible { opacity: 1; transform: none; }
 .coopt-table th { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
 .coopt-table td.best { color: var(--teal); font-weight: 700; }
 .coopt-table td.warn { color: var(--rust); font-weight: 600; }
+.lab-controls .replay-readout { grid-template-columns: 1fr 1fr; margin-top: 12px; }
+.lab-controls .replay-readout strong { font-size: 11.5px; }
