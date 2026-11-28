@@ -39,6 +39,9 @@ def main():
     assets = ROOT / "website/assets"
     if assets.exists():
         shutil.copytree(assets, DEST / "assets", dirs_exist_ok=True)
+    vendor = ROOT / "website/vendor"
+    if vendor.exists():
+        shutil.copytree(vendor, DEST / "vendor", dirs_exist_ok=True)
     data = DEST / "data"
     data.mkdir(exist_ok=True)
     sources = {}

@@ -1217,7 +1217,7 @@
       "bytes": 1282
     },
     "website/downloads/v49_provenance.json": {
-      "sha256": "d55c7510f58ce941209dc000d8f561cfdc45af19c07879c7736e876dfcb6c58c",
+      "sha256": "ddf9ccb83db28d2b38715df7034459d0670128b13a831c7b445500423e3d159f",
       "bytes": 1202
     },
     "website/downloads/CODE_ACCESS.md": {
@@ -1289,8 +1289,8 @@
       "bytes": 11307
     },
     "scripts/build_v49_poster.py": {
-      "sha256": "2e23556c3ed1d0d8d8adcd3504a61975415a4ebb7f5c3569b8e7c50f6778d7be",
-      "bytes": 12533
+      "sha256": "c7c6b010b8015cf529f4791385b4ef2aed5092c56890369cb3d146335e5fb16c",
+      "bytes": 12543
     },
     "scripts/poster_review_figures.py": {
       "sha256": "257dd64ce0a8f45babe95692d7ab19856665d0df746ccd33359344f039d66ee4",
@@ -1309,12 +1309,12 @@
       "bytes": 12366
     },
     "reports/final/poster.html": {
-      "sha256": "6031123da1960b610c2c08d546244f33fb15f38431ccc4b7980fccf951158841",
-      "bytes": 10342
+      "sha256": "d3521f561f250a388f2a0b437f8cd4bf453dbfc0fa0c1f6ac4b1b3b255dcc2cc",
+      "bytes": 10592
     },
     "reports/final/poster.pdf": {
-      "sha256": "2cc6fc31c4f3b3fef1f6a7c5e8e47a209fcf6a84f925701397a0eea6b6853798",
-      "bytes": 94346
+      "sha256": "efbcc45b09c7fa541eab67a6fbd247db29591469b93c7bae83888be8bfe96ed1",
+      "bytes": 107951
     },
     "reports/final/figures/poster_atlas.svg": {
       "sha256": "a325c612764e2d366641461019aa96c18f151695102c028d2933be9a3778289f",
@@ -1365,8 +1365,8 @@
       "bytes": 931098
     },
     "deliverables/poster/poster.pdf": {
-      "sha256": "2cc6fc31c4f3b3fef1f6a7c5e8e47a209fcf6a84f925701397a0eea6b6853798",
-      "bytes": 94346
+      "sha256": "efbcc45b09c7fa541eab67a6fbd247db29591469b93c7bae83888be8bfe96ed1",
+      "bytes": 107951
     },
     "deliverables/evidence/v49_3_2_audit.md": {
       "sha256": "6b0c771fedf968fd22376db8f8473832e1fbc1a6fdd90e8cb13f909818a2fb00",
@@ -1377,16 +1377,16 @@
       "bytes": 1337
     },
     "deliverables/evidence/poster_a4_check.pdf": {
-      "sha256": "022aef45bcff700eddd46943d4bbc100a51107d52735bc6a86686303869c1ad0",
-      "bytes": 57340
+      "sha256": "3221e22ec35404ac130b83e094f656ff987d214b6d1ffd47aeca882e47dbf9f9",
+      "bytes": 83524
     },
     "deliverables/evidence/poster_letter_proof.pdf": {
-      "sha256": "54f1844c195a582e0bb674881bb8d7df363f6d36faf63cdab863e95d420e9172",
-      "bytes": 57334
+      "sha256": "2e45eb629f12dcb94b2e02c012eb42a4549703d1e9861f4671793f49a3fec24c",
+      "bytes": 83520
     },
     "docs/final_defense_2026_12_03.md": {
-      "sha256": "67d310ad086f63164a1540e2a392abc5d86041a70b911c5df78b99b20c1e7de6",
-      "bytes": 6740
+      "sha256": "6aca96ba1e976241f7ecbd538503d054bbed5d98a24ca163b8f731e52c140b12",
+      "bytes": 6722
     },
     "README.md": {
       "sha256": "8773e86e06818487e57945d9662e75e9d2187cb57c23f49b1d81be786804f2c2",
@@ -1441,16 +1441,16 @@
       "bytes": 865
     },
     "website/index.html": {
-      "sha256": "c89613f0d3a4e257b0ec9e53662909d092b439ab8af965bb0cbdbfa14517913d",
-      "bytes": 44313
+      "sha256": "b8a5d20f0f036fc49fd2f33b2d70e0b0466f2bcbfd44286e7171cec360f9f76b",
+      "bytes": 45676
     },
     "website/v49.css": {
-      "sha256": "6f85f745a8a49a2e7ef0560bdde4c93e2cfe4662d1111382deca4462b8a3cf05",
-      "bytes": 24866
+      "sha256": "30fc1f164a4560227d488e9a59aa0b621fbc0674fee45b09943c3a6456162653",
+      "bytes": 25087
     },
     "website/v49.js": {
-      "sha256": "fd135d3744fd5eb6783ba69ba2e1c068e8e40794c72a9f7643d9f0ff2df8c116",
-      "bytes": 53024
+      "sha256": "952a0b86246f9b0ec7a14cd9689815cf21ddd185015509d53dd8c8f71579c120",
+      "bytes": 53029
     },
     "website/v49_data.json": {
       "sha256": "d242f6547e04320f34c4c60dd47b812cdb4d9a7209bb78181ab170bf6e06e714",
@@ -2333,9 +2333,9 @@
       "bytes": 952
     }
   },
-  "code_commit": "1942d7d27bb70361bb086e56e0f93ac6d08a7166",
-  "dirty_tree": "M deliverables/website/index.html\n M website/index.html",
-  "working_tree_diff_sha256": "eb7cd71cc74639bdcc21bc5eb45f28f009f185a35494abf975e8d9dd8d55a905",
+  "code_commit": "be8a12fc6e7d786de0282a0ba4214831e8c64ea3",
+  "dirty_tree": "M deliverables/evidence/poster_a4_check.pdf\n M deliverables/evidence/poster_letter_proof.pdf\n M deliverables/poster/poster.pdf\n M deliverables/website/downloads/solar-storage-poster.pdf\n M deliverables/website/downloads/v49_provenance.json\n M deliverables/website/index.html\n M deliverables/website/v49.css\n M deliverables/website/v49.js\n M docs/final_defense_2026_12_03.md\n M output/pdf/solar-storage-poster.pdf\n M reports/final/poster.html\n M reports/final/poster.pdf\n M scripts/build_presentation.py\n M scripts/build_v49_poster.py\n M tests/test_joint_coopt.py\n M website/downloads/solar-storage-poster.pdf\n M website/downloads/v49_provenance.json\n M website/index.html\n M website/v49.css\n M website/v49.js\n?? deliverables/website/vendor/\n?? website/vendor/",
+  "working_tree_diff_sha256": "2ad0b8077ccf5af81126676e1ed36153112fc436cf0643db11e57b7efae70394",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
   "packages": {
