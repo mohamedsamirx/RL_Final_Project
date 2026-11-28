@@ -1173,7 +1173,7 @@
 
     if (svgPow) {
       clear(svgPow);
-      const boxP = { x0: 54, y0: 22, w: 690, h: 132 };
+      const boxP = { x0: 54, y0: 28, w: 690, h: 126 };
       axis(svgPow, {
         x0: boxP.x0, y0: boxP.y0, w: boxP.w, h: boxP.h, yMin: -10.5, yMax: 10.5, ticks: 4,
         labels, format: (v) => `${v >= 0 ? "+" : ""}${v.toFixed(0)} MW`,
@@ -1183,11 +1183,11 @@
       add(svgPow, "path", { d: path(fcasR, boxP.x0, boxP.y0, boxP.w, boxP.h, -10.5, 10.5), fill: "none", stroke: "#0ea5a4", "stroke-width": 1.1, "stroke-dasharray": "4 3" });
       add(svgPow, "path", { d: path(fcasL, boxP.x0, boxP.y0, boxP.w, boxP.h, -10.5, 10.5), fill: "none", stroke: COLORS.slate, "stroke-width": 1.1, "stroke-dasharray": "2 3" });
       add(svgPow, "path", { d: path(netBat, boxP.x0, boxP.y0, boxP.w, boxP.h, -10.5, 10.5), fill: "none", stroke: COLORS.ink, "stroke-width": 1.6 });
-      text(svgPow, boxP.x0 + 6, boxP.y0 + 11, "Ink: Battery (+Dis/−Chg MW) · Dashed Teal/Slate: Raise/Lower FCAS · Rust: RRP/250 (clipped ±2.5k)", { size: 9, fill: COLORS.muted });
+      text(svgPow, boxP.x0 + 2, 13, "Ink: Battery (+Dis/−Chg MW) · Dashed Teal/Slate: Raise/Lower FCAS · Rust: RRP/250 (clipped ±2.5k)", { size: 9, fill: COLORS.muted });
     }
 
     clear(svgSoc);
-    const box = { x0: 54, y0: 18, w: 690, h: 122 };
+    const box = { x0: 54, y0: 26, w: 690, h: 114 };
     axis(svgSoc, {
       x0: box.x0, y0: box.y0, w: box.w, h: box.h, yMin: 0, yMax: 20, ticks: 4,
       labels, format: (v) => `${v.toFixed(0)} MWh`,
@@ -1200,7 +1200,7 @@
       d: path(eSl, box.x0, box.y0, box.w, box.h, 0, 20),
       fill: "none", stroke: COLORS.teal, "stroke-width": 1.8,
     });
-    text(svgSoc, box.x0 + 6, box.y0 + 12, "Teal: Battery SOC (0–20 MWh) · Gold: Available Solar PV (0–20 MW) · Max RRP in view: " + fmt(Math.max(...rrpSl), 0) + " AUD/MWh", { size: 9, fill: COLORS.muted });
+    text(svgSoc, box.x0 + 2, 12, "Teal: Battery SOC (0–20 MWh) · Gold: Available Solar PV (0–20 MW) · Max RRP in view: " + fmt(Math.max(...rrpSl), 0) + " AUD/MWh", { size: 9, fill: COLORS.muted });
 
     if (evMeta && evMeta.policies[polKey]) {
       const m = evMeta.policies[polKey];

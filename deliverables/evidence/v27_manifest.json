@@ -1441,16 +1441,16 @@
       "bytes": 865
     },
     "website/index.html": {
-      "sha256": "7024605bbf7bea74a0bc8df662abff73860fb6af8acc6d0991b716d7c4807902",
-      "bytes": 44297
+      "sha256": "1bd0185af4fff1663f3775455ac2e18b3148a7572eb6ec7603b5ea2b0964c5ea",
+      "bytes": 44301
     },
     "website/v49.css": {
-      "sha256": "a5db219a45f2ddc314b6afb8b5cddd443e4dea5e5951350b20139ada3bcf4002",
-      "bytes": 24722
+      "sha256": "6f85f745a8a49a2e7ef0560bdde4c93e2cfe4662d1111382deca4462b8a3cf05",
+      "bytes": 24866
     },
     "website/v49.js": {
-      "sha256": "9f2e377109afd0d0c619a8e25faf40bfd4eeac31e9f1143f7a444e912f9e8ae6",
-      "bytes": 53043
+      "sha256": "fd135d3744fd5eb6783ba69ba2e1c068e8e40794c72a9f7643d9f0ff2df8c116",
+      "bytes": 53024
     },
     "website/v49_data.json": {
       "sha256": "d242f6547e04320f34c4c60dd47b812cdb4d9a7209bb78181ab170bf6e06e714",
@@ -2333,9 +2333,9 @@
       "bytes": 952
     }
   },
-  "code_commit": "cc0cf7bc5f5db568c22e76f00c4990700f79c3bd",
-  "dirty_tree": "M deliverables/evidence/poster_a4_check.pdf\n M deliverables/evidence/poster_letter_proof.pdf\n M deliverables/poster/poster.pdf\n M deliverables/website/downloads/solar-storage-poster.pdf\n M deliverables/website/downloads/v49_provenance.json\n M deliverables/website/downloads/v50_coopt_verification.json\n M deliverables/website/index.html\n M deliverables/website/v49.css\n M deliverables/website/v49.js\n M deliverables/website/v50_coopt.json\n M docs/final_defense_2026_12_03.md\n M output/pdf/solar-storage-poster.pdf\n M reports/final/poster.html\n M reports/final/poster.pdf\n M reports/v50_coopt/v50_coopt_summary.json\n M scripts/build_v49_poster.py\n M tests/test_joint_coopt.py\n M website/downloads/solar-storage-poster.pdf\n M website/downloads/v49_provenance.json\n M website/downloads/v50_coopt_verification.json\n M website/index.html\n M website/v49.css\n M website/v49.js\n M website/v50_coopt.json\n?? reports/v50_coopt/v50_ablations.json\n?? scripts/run_v50_ablations.py",
-  "working_tree_diff_sha256": "d472966d03dc5518dae58dde2444f113424eac283545e718e37f0e96b569b4c0",
+  "code_commit": "40eeadbb8b6e8ed002d22d5d7806b13320d02733",
+  "dirty_tree": "M deliverables/website/index.html\n M deliverables/website/v49.css\n M deliverables/website/v49.js\n M website/index.html\n M website/v49.css\n M website/v49.js",
+  "working_tree_diff_sha256": "e2e618610e97dbe7ba8ed5ae5d488721092f2ba20f9ee4b802e6bc74d54699b8",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
   "packages": {
