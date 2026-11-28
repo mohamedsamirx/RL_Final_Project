@@ -1,131 +1,131 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<title>When Does a Constraint Improve a Policy? — A1 poster</title>
+<title>Learning to Co-Optimize Solar, Storage &amp; Reserves — A1 poster</title>
 <style>
 @page { size: 841mm 594mm; margin: 0 }
 * { box-sizing: border-box }
 html,body { margin:0; padding:0; font-family: "DejaVu Sans",sans-serif; color:#18354a }
-main { width:841mm; height:594mm; background:#eef3f5; padding:12mm; display:grid;
- grid-template-rows:90mm minmax(0,1fr) minmax(0,1fr) 47mm; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8mm }
+main { width:841mm; height:594mm; background:#eef3f5; padding:11mm; display:grid;
+ grid-template-rows:86mm minmax(0,1fr) minmax(0,1fr) 44mm; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7.5mm }
 .hero,footer { grid-column:1/-1; display:grid; align-items:center }
-.hero { background:#112e43; color:#fff; grid-template-columns:1.45fr 1fr; padding:8mm 12mm; gap:14mm }
-.hero h1 { font-size:21mm; line-height:1.01; letter-spacing:-.7mm; margin:2mm 0 3mm }
-.hero .question { color:#bce7dc; font-size:6mm }
-.hero .result { border-left:1mm solid #56cab0; padding-left:8mm; font-size:8mm; line-height:1.28 }
-.hero .result strong { font-size:15mm; display:block; line-height:1.05; margin-bottom:3mm; color:#bce7dc }
-small { font-size:4.8mm }
-p { margin:0; font-size:6.15mm; line-height:1.33 }
-article { background:#fff; border-top:1.4mm solid #087c72; padding:6.5mm 8mm;
- display:flex; flex-direction:column; gap:3.2mm; min-width:0 }
-.label { color:#08736a; font-size:4.9mm; font-weight:700; letter-spacing:.43mm; text-transform:uppercase }
-h2 { font-size:10.2mm; line-height:1.08; letter-spacing:-.32mm; margin:0 }
+.hero { background:#112e43; color:#fff; grid-template-columns:1.52fr 1fr; padding:7mm 11mm; gap:12mm }
+.hero h1 { font-size:19.5mm; line-height:1.02; letter-spacing:-.6mm; margin:2mm 0 2.5mm }
+.hero .question { color:#bce7dc; font-size:5.7mm }
+.hero .result { border-left:1mm solid #56cab0; padding-left:8mm; font-size:7.3mm; line-height:1.28 }
+.hero .result strong { font-size:14.2mm; display:block; line-height:1.05; margin-bottom:2.5mm; color:#bce7dc }
+small { font-size:4.6mm }
+p { margin:0; font-size:5.65mm; line-height:1.3 }
+article { background:#fff; border-top:1.4mm solid #087c72; padding:5.8mm 7.2mm;
+ display:flex; flex-direction:column; gap:2.8mm; min-width:0 }
+.label { color:#08736a; font-size:4.7mm; font-weight:700; letter-spacing:.4mm; text-transform:uppercase }
+h2 { font-size:9.5mm; line-height:1.08; letter-spacing:-.28mm; margin:0 }
 figure { margin:0; min-height:0; flex:1; position:relative }
 figure img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain }
-.note { font-size:5.45mm; color:#42596a }
-.steps,.counts { display:grid; gap:3mm; flex:1; grid-auto-rows:1fr }
-.step,.count { background:#edf5f6; padding:4mm 5mm; display:grid; grid-template-columns:1.1fr 2.4fr; gap:4mm; align-items:center }
-.step b,.count b { color:#08736a; font-size:7mm }
-.count b { font-size:13mm }
-.step span,.count span { font-size:6.25mm; line-height:1.25 }
-.callout { background:#e1f2ed; padding:3mm 4mm; font-size:5.5mm; line-height:1.3 }
-.comparison { display:grid; grid-template-columns:1fr 1fr; gap:4mm }
-.comparison div { padding:3mm 4mm; background:#edf5f6; font-size:5mm }
-.comparison strong { font-size:9.7mm; display:block }
-.decision .step { padding:2mm 4mm }
-.decision .steps { gap:2mm }
-.decision { gap:2.5mm }
-.math { padding:2mm 3mm; background:#edf5f6; font-size:6.3mm; line-height:1.25 }
-.math small { display:block; margin-top:1mm; font-size:5.1mm }
-.model-note { font-size:5.35mm; line-height:1.25 }
-.dynamics { font-size:7mm; font-weight:700; text-align:center; padding:2mm; background:#edf5f6 }
+.note { font-size:5.15mm; color:#42596a }
+.steps,.counts { display:grid; gap:2.6mm; flex:1; grid-auto-rows:1fr }
+.step,.count { background:#edf5f6; padding:3.2mm 4.5mm; display:grid; grid-template-columns:1.05fr 2.55fr; gap:3.5mm; align-items:center }
+.step b,.count b { color:#08736a; font-size:6.2mm }
+.count b { font-size:10.5mm }
+.step span,.count span { font-size:5.65mm; line-height:1.23 }
+.callout { background:#e1f2ed; padding:2.8mm 3.8mm; font-size:5.2mm; line-height:1.28 }
+.comparison { display:grid; grid-template-columns:1fr 1fr; gap:3.5mm }
+.comparison div { padding:2.6mm 3.6mm; background:#edf5f6; font-size:4.8mm }
+.comparison strong { font-size:8.6mm; display:block }
+.comparison.three { grid-template-columns:repeat(3,1fr) }
+.math { padding:2.2mm 3.2mm; background:#edf5f6; font-size:5.65mm; line-height:1.24 }
+.math small { display:block; margin-top:.8mm; font-size:4.8mm }
+.dynamics { font-size:6.1mm; font-weight:700; text-align:center; padding:2mm; background:#edf5f6 }
 .bad { color:#a2412a } .good { color:#007b73 }
-footer { background:#112e43; color:#fff; padding:4mm 8mm; grid-template-columns:1.18fr 1fr auto; gap:9mm }
-footer p { font-size:5.4mm; line-height:1.27 }
+footer { background:#112e43; color:#fff; padding:3.5mm 8mm; grid-template-columns:1.15fr 1.05fr auto; gap:8mm }
+footer p { font-size:5.05mm; line-height:1.25 }
 footer strong { color:#bce7dc } footer a { color:#fff }
 .qr { display:flex; align-items:center; gap:4mm }
-.qr img { width:32mm; height:32mm; background:#fff; padding:1mm }
+.qr img { width:30mm; height:30mm; background:#fff; padding:1mm }
 </style></head>
 <body><main>
 <header class="hero">
- <div><small>IFT6162 · Mila / Université de Montréal · Mohamed Samir</small>
- <h1>When does a constraint<br>improve a policy?</h1>
- <p class="question">Reserve limits, battery bids and the value of stored energy</p></div>
- <p class="result"><strong>90.1% of the gain</strong>A tuned fixed reserve captures most of the state-dependent rule’s gain over a 16 MWh reserve across 14 historical events.</p>
+ <div><small>IFT6162 · Reinforcement Learning &amp; Optimal Control · Mila / UdeM · Mohamed Samir</small>
+ <h1>Learning to Co-Optimize<br>Solar, Storage &amp; Reserves</h1>
+ <p class="question">Value-function approximation &amp; learned receding-horizon control on real Australian NEM Energy + 4-FCAS markets</p></div>
+ <p class="result"><strong>57.2% of Oracle · 7/7 Wins</strong><b>Learned-MPC + V<sub>φ</sub></b> earns +80,018 AUD/wk on 7 unseen NSW1 weeks (+16,149 over Rolling MPC, 7.4× Myopic) with <b>0 / 29,664 violations</b> across 15 unseen NSW1 + SA1 weeks.</p>
 </header>
 
-<article class="decision">
- <div class="label">1 · Decision</div>
- <h2>What does the battery decide?</h2>
- <p class="model-note"><b>Australian NEM · NSW1</b> · AEMO historical prices · 5 MW / 20 MWh battery · 5-minute dispatch · 48 trailing prices + 4 tail anchors.</p>
- <div class="steps" role="group" aria-label="Battery control loop from state to bid to cleared action">
-  <div class="step"><b>State →</b><span>Stored energy E<sub>t</sub> and trailing prices inform each bid.</span></div>
-  <div class="step"><b>Control →</b><span>The bid q sets quantities at six discharge and four charge prices.</span></div>
-  <div class="step"><b>Disturbance →</b><span>Price clears c<sub>t</sub>, d<sub>t</sub>. ↺ Observe E<sub>t+1</sub> for the next bid.</span></div>
- </div>
- <p class="dynamics">E<sub>t+1</sub> = E<sub>t</sub> + η<sub>c</sub>c<sub>t</sub>Δt − d<sub>t</sub>Δt/η<sub>d</sub></p>
- <p class="math"><b>max<sub>q ∈ Q(R)</sub> E[G<sub>s</sub>] − β CVaR<sub>α</sub>(−G<sub>s</sub>)</b>
- <small>G<sub>s</sub> = C<sub>s</sub>(q) + V(E′<sub>s</sub>) is scenario cash plus continuation value. Q(R) imposes power, energy and reserve limits.</small></p>
- <p class="model-note">Scenario bid LP adapted from Yinjun-Wang &amp; Udell (2026), arXiv:2606.14050.</p>
- <p class="callout"><b>Earlier learned-critic experiment (<i>R</i> = 6 MWh)</b> A learned continuation value changed bids and dispatch. Against a hand-designed value with the same reserve, mean full-window gains were +619, +3,076 and −326 AUD across October, June and December (five training seeds per window).</p>
-</article>
-
 <article>
- <div class="label">2 · Geometry</div>
- <h2>Where can the rule change a bid?</h2>
- <p class="math"><b>R(E) = clip(16 − 4(E − 16)<sub>+</sub>, 0, 20)</b><br>
- a<sub>R</sub>(E) = min{δ, (E − R(E))<sub>+</sub>}, &nbsp; δ = P<sub>max</sub>Δt/η<sub>d</sub> ≈ 0.4392 MWh
- <small>a<sub>R</sub> is the effective allowance for discharge offered below AUD 5,000/MWh. (x)<sub>+</sub> = max(0, x).</small></p>
- <figure><img src="figures/poster_review_boundary.svg" alt="Effective allowance under the state-dependent and 16 MWh fixed reserve rules"></figure>
- <p class="note">The two limits differ only in the shaded layer. Above it, both allow the same maximum energy in those bands.</p>
-</article>
-
-<article>
- <div class="label">3 · Dispatch</div>
- <h2>How often does a bid change dispatch?</h2>
- <p>We compare the adaptive rule and the 16 MWh reserve at the same stored energy and market state.</p>
- <div class="counts">
-  <div class="count"><b>19,488</b><span>Matched states evaluated</span></div>
-  <div class="count"><b>1,294</b><span>States with different offers, all inside the boundary</span></div>
-  <div class="count"><b>100</b><span>States with different cleared actions</span></div>
- </div>
- <p class="callout">A bid change reaches the battery only if the realized market price clears the affected offer.</p>
-</article>
-
-<article>
- <div class="label">4 · Economic comparison</div>
- <h2>A tuned constant closes most of the gap</h2>
- <div class="comparison"><div><strong>+147.22</strong>AUD/event vs fixed 16 MWh · 14/14 wins</div>
- <div><strong>+14.55</strong>AUD/event vs tuned 15.80 MWh · 5/14 wins</div></div>
- <figure><img src="figures/poster_review_events.svg" alt="Paired gains for the fourteen events under each baseline"></figure>
- <p class="note">One dot per event. Diamonds mark the means. 95% event-cluster bootstrap CI for mean daily residual gain: [−3.30, +8.04] AUD/day.</p>
-</article>
-
-<article>
- <div class="label">5 · Long-term value</div>
- <h2>Two positive shadow prices, opposite outcomes</h2>
- <p class="math"><b>J(π) = Σ<sub>t</sub> r<sub>t</sub><sup>π</sup> + p̄(E<sub>T</sub><sup>π</sup> − E<sub>0</sub>)</b><br>
- A = J(intervention) − J(reference)
- <small>r is interval cash after wear. p̄ marks terminal inventory.</small></p>
- <p class="note">Change one bid, then resume the reference policy. The shadow price measures a local relaxation. A includes the rest of the event.</p>
- <figure><img src="figures/poster_review_counterfactual.svg" alt="Inventory-adjusted value over the remainder of each counterfactual"></figure>
- <div class="comparison"><div><strong class="bad">−584.50 AUD</strong>Step 443 · local shadow +72.09 AUD/MWh</div>
- <div><strong class="good">+833.91 AUD</strong>Step 516 · local shadow +172.63 AUD/MWh</div></div>
-</article>
-
-<article>
- <div class="label">6 · Inverse optimization</div>
- <h2>Can one value function explain the rule?</h2>
- <p>Can one concave continuation value make all target bids optimal without the additional reserve row? Physical battery limits still apply.</p>
+ <div class="label">1 · Control formulation</div>
+ <h2>x<sub>t+1</sub> = f(x<sub>t</sub>, u<sub>t</sub>, w<sub>t</sub>) behind one connection</h2>
+ <p><b>20 MW PV + 20 MWh / 10 MW BESS · 15 MW grid limit · AEMO 5-min dispatch.</b> Causal state x<sub>t</sub> = (E<sub>t</sub>, z<sub>t</sub><sup>&lt;t</sup>) observes past prices and solar before clearing Energy (10 bands, c<sub>t</sub>d<sub>t</sub>=0) + 4 FCAS markets (R6, L6, RReg, LReg, 4 MW each).</p>
  <div class="steps">
-  <div class="step"><b>One state</b><span>The tested bids can be recovered with state-specific values. Forward objective regret is below 3&nbsp;×&nbsp;10⁻⁸ AUD.</span></div>
-  <div class="step"><b>Joint fit</b><span>49 of 63 runs yield fixed-weight certificates against a shared value function. Fourteen remain unresolved.</span></div>
+  <div class="step"><b>Dynamics</b><span>E<sub>t+1</sub> = E<sub>t</sub> + η<sub>c</sub>Δt(c<sub>t</sub> + c<sub>t</sub><sup>FCAS</sup>) − (Δt/η<sub>d</sub>)(d<sub>t</sub> + d<sub>t</sub><sup>FCAS</sup>), η=0.95</span></div>
+  <div class="step"><b>Recourse</b><span>s<sub>used</sub> = 0 if π<sub>t</sub>≤0 else min(s<sub>t</sub>, P<sub>conn</sub>−d<sub>t</sub>+c<sub>t</sub>−r<sub>t</sub><sup>R</sup>)</span></div>
+  <div class="step"><b>Why H=1 fails</b><span>Myopic (V=0) ignores intertemporal option value &amp; PV clipping → only 7.4% of hindsight oracle (vs 57.2% learned).</span></div>
  </div>
- <p class="callout">These results cover the tested weights in the downside-risk model. The full range of valid weights remains open.</p>
+ <p class="callout"><b>Zero violations guaranteed:</b> Inverter trapezium d<sub>t</sub>+r<sup>R</sup> ≤ 10 MW and worst-case sustainment guarantee E<sub>t+1</sub> ∈ [0,20] &amp; |grid| ≤ 15 MW for every activation.</p>
+</article>
+
+<article>
+ <div class="label">2 · Unseen 15-week benchmark (29,664 intervals)</div>
+ <h2>Learned MPC + Concave V<sub>φ</sub> leads causal stack</h2>
+ <p>Trained strictly pre-Feb 2025 (44,064 steps); evaluated zero-shot on 7 NSW1 (2025–2026) &amp; 8 SA1 (2026) unseen weeks under identical exogenous activations.</p>
+ <figure><img src="figures/v50_controller_ladder.svg" alt="Controller ladder across NSW1, SA1, and all 15 unseen weeks"></figure>
+ <div class="comparison three">
+  <div><strong>+80,018</strong>NSW1 L-MPC+V<sub>φ</sub> (+25% vs MPC)</div>
+  <div><strong>+8,337</strong>NSW1 N-ADP vs SDP (6/7 wins)</div>
+  <div><strong>0 / 29,664</strong>Violations across all policies</div>
+ </div>
+ <p class="note">SA1 zero-shot transfer note: without SA1 fine-tuning, region-agnostic Rolling MPC (+27,289) beats NSW1-fitted L-MPC (+22,606).</p>
+</article>
+
+<article>
+ <div class="label">3 · Value stacking &amp; ablations</div>
+ <h2>Solar curtailment, arbitrage &amp; FCAS synergy</h2>
+ <p>Pairing PV and storage inside one joint optimization unlocks negative-price curtailment (+4,850), 4-FCAS co-optimization (+3,725 in L-MPC), and 35.0 MWh/wk clipped-PV charging.</p>
+ <figure><img src="figures/v50_value_stacking.svg" alt="Value stacking decomposition across controllers"></figure>
+ <div class="comparison">
+  <div><strong class="good">+7,979 AUD/wk</strong>Co-located PV+BESS synergy over separate assets (+11.7%)</div>
+  <div><strong class="good">54.3 MWh/wk</strong>Clipped PV absorbed on NSW1 by L-MPC+V<sub>φ</sub></div>
+ </div>
+</article>
+
+<article>
+ <div class="label">4 · Baselines &amp; learned architectures</div>
+ <h2>Embedding concave value &amp; dynamics in optimization</h2>
+ <p class="math"><b>V<sub>φ</sub>(x<sub>t</sub>,E) = V<sup>SDP</sup>(τ<sub>t</sub>,E) + Δ<sub>φ</sub>(x<sub>t</sub>) &nbsp;(PAVA-concave)</b>
+ <small>Exact hypograph cuts v<sub>s</sub> ≤ V(E<sub>k</sub>)+λ<sub>k</sub>(E′<sub>s</sub>−E<sub>k</sub>) inside Mean-CVaR LP &amp; MILP.</small></p>
+ <div class="steps">
+  <div class="step"><b>Baselines</b><span>Rolling MILP MPC (H=36, Li et al. 2024) · Stationary Diurnal SDP (288×21 Bellman DP, Zheng et al. 2023) · Hindsight Oracle.</span></div>
+  <div class="step"><b>Neural-ADP</b><span>3-seed GPU critic on exact backward-DP slopes (+2,987 AUD/wk, 12/15 wins over SDP; 3-seed std 26 AUD).</span></div>
+  <div class="step"><b>L-MPC + V<sub>φ</sub></b><span>Causal 12-step HistGBDT forecasts + V<sub>φ</sub> terminal cuts (wins 7/7 NSW1 vs MPC/SDP/Myopic).</span></div>
+ </div>
+ <p class="callout"><b>Internal validation discipline:</b> Ablation caught &amp; removed ad-hoc tail-anchor distortion (−2,869 AUD on pre-Feb 2025 val) before test evaluation.</p>
+</article>
+
+<article>
+ <div class="label">5 · Mechanistic diagnostic (V49.3.2)</div>
+ <h2>Why value functions beat local shadows &amp; static reserves</h2>
+ <p class="math"><b>a<sub>R</sub>(E) = min{δ, (E − R(E))<sub>+</sub>}, &nbsp; δ = 0.4392 MWh (2.2% of E<sub>max</sub>)</b>
+ <small>R<sub>V46</sub> differs from R=16 on 1,294 states → 100 actions; tuned R=15.80 captures 90.1%.</small></p>
+ <figure><img src="figures/poster_review_counterfactual.svg" alt="Realized full-event counterfactual advantage for two positive shadow prices"></figure>
+ <div class="comparison">
+  <div><strong class="bad">−584.50 AUD</strong>Step 443 · shadow +72.09/MWh</div>
+  <div><strong class="good">+833.91 AUD</strong>Step 516 · shadow +172.63/MWh</div>
+ </div>
+ <p class="note">Across 28 boundary counterfactuals, local LP dual vs long-horizon return has Spearman ρ = −0.098.</p>
+</article>
+
+<article>
+ <div class="label">6 · Trust checks &amp; representability</div>
+ <h2>Limiting cases, anti-leakage &amp; inverse certificates</h2>
+ <div class="counts">
+  <div class="count"><b>531 passed</b><span>Unit, physics, causality &amp; limiting-case tests (flat-price ≤ 10⁻⁶, zero-FCAS = 0, bit-identical future-mutation check).</span></div>
+  <div class="count"><b>&lt; 3×10⁻⁸</b><span>Single-state 10-band inverse regret (AUD); 49/63 fixed-weight joint certificates (14 unresolved).</span></div>
+  <div class="count"><b>24.7065</b><span>Certified reduced-model CVaR minimax value (3.05×10⁻⁸ bracket; old 315.09 witness withdrawn).</span></div>
+ </div>
+ <p class="callout"><b>Core takeaway:</b> Value-function learning (V<sub>φ</sub>) + causal multi-step GBDT MPC achieves strong in-region gains where heuristic reserve rules and local shadows fail — while zero-shot cross-region transfer still requires regional adaptation.</p>
 </article>
 
 <footer>
- <p><strong>Who could use it?</strong><br>Utility-scale battery operators could use this to evaluate reserve settings. The adaptive rule gained AUD 14.55 per event over the tuned reserve in historical simulations. The uncertainty interval includes zero.</p>
- <p><strong>Scope</strong><br>14 reused historical events, price-taking simulation and idealized clearing. Prospective evaluation is excluded from these results. Scientific release V49.3.2.</p>
+ <p><strong>Grid &amp; startup impact</strong><br>Behind-the-meter PV+BESS operators in renewable-heavy markets earn more by co-optimizing clipped PV absorption, negative-price curtailment &amp; FCAS with learned continuation values (+80k AUD/wk on unseen NSW1 weeks).</p>
+ <p><strong>Scope &amp; public code</strong><br>Real AEMO 5-min data (NSW1 + SA1), price-taking dispatch, exogenous activations. Public repo: <b>github.com/mohamedsamirx/RL_Final_Project</b></p>
  <a class="qr" href="https://mohamedsamirx.github.io/rl-final-project-site/"><img src="figures/poster_qr.svg" alt="QR code to project website"><small>Scan for the interactive lab</small></a>
 </footer>
 </main></body></html>

@@ -1133,12 +1133,12 @@
       "bytes": 13214
     },
     "tests/test_v49_website.py": {
-      "sha256": "5f002003a6f52c07443a90ad9b62e8ad4ec98a899a9b79d1095fac8edba6ab5b",
-      "bytes": 10683
+      "sha256": "609bc4a7dc5db29fed248bcd6e94bb661f54d64114ccc8841da1adc1ac5c105b",
+      "bytes": 10682
     },
     "scripts/export_v49_downloads.py": {
-      "sha256": "097efec3ba6d04e93b6b6039f48acafed28cdc46b7e96d3d1829569b7b49538a",
-      "bytes": 5842
+      "sha256": "d8ea79cfd8dc0049b4de60e70705fba9c219d0a3e3b4fbde5d7de57b49d31405",
+      "bytes": 6123
     },
     "reports/v49/v49_equivalence.json": {
       "sha256": "1e011a69e2935db8add20cc62a43776884abe9f261c4b701633495652862f360",
@@ -1217,12 +1217,12 @@
       "bytes": 1282
     },
     "website/downloads/v49_provenance.json": {
-      "sha256": "f15d8b07eef166abb3748c627cc9692ec8ad0af65d8980befa2bf17721a0ed81",
-      "bytes": 867
+      "sha256": "4fc835a5386ea4d15e5e5db2e12296985bb5f868352303ac7ef6c76ddd7e7714",
+      "bytes": 1202
     },
     "website/downloads/CODE_ACCESS.md": {
-      "sha256": "1e2470f3e6aa5be7a22e920aaebb96f1ed7591535b0d8357ae1c04e73ad4b851",
-      "bytes": 1548
+      "sha256": "c3f2a6c2087a2b293b034dafa803c780b07736efb61ce836e4c998f219b28f27",
+      "bytes": 1337
     },
     "website/v21_learning.json": {
       "sha256": "ca5c7eb52ca575ab1b1413b4cafac5dd4fe69b19395077e9419f14d676a5102b",
@@ -1233,24 +1233,24 @@
       "bytes": 3963
     },
     "reports/final/final_report.md": {
-      "sha256": "16e4a0614730306a1a570c0e95acd9e459426af431ff82f2cddbda3dd81bf47e",
-      "bytes": 30006
+      "sha256": "608214514b02a30ab79f78bf34a217e74c9e7d46e6d51f4772f6eaee326c7b15",
+      "bytes": 38056
     },
     "reports/final/final_report.pdf": {
-      "sha256": "ed94ed69ead0388f4713dec26d60049016483bdcf60421e53d905fe65b4892d1",
-      "bytes": 934772
+      "sha256": "6dcf8675316dd1d8d7ae6e71c690d7473e7cad61a295a3cedfb2c9b3c2f13c4c",
+      "bytes": 1467800
     },
     "reports/final/final_report.html": {
-      "sha256": "155f34eda8e3666b6c37bbfbb63d13cc2e01b53fb033849fa246c68855228c59",
-      "bytes": 932602
+      "sha256": "41d1b72d94401ee2f7fb6dea3d492e87c444b297302814698a122062da36f246",
+      "bytes": 1639487
     },
     "reports/final/presentation.pptx": {
-      "sha256": "380a9a94e3ae68506a6087dd6f2ea7fb2ecac7360df8713fac05c4754b14d66e",
-      "bytes": 692014
+      "sha256": "6e104e2a07c21b690b2aec21b6bc7cb36a0946a5e0c006f76bbdce02ae90b1a5",
+      "bytes": 931098
     },
     "reports/final/presentation.pdf": {
-      "sha256": "28f9af29d07fc11325ed197bb9fd8f0858298eb596adf869ee725bb8775dae71",
-      "bytes": 749644
+      "sha256": "7e1b368a762d7cc279977c91cf06a3f3de2a5d7d6a1c8198df5532574e6a3703",
+      "bytes": 961133
     },
     "reports/final/figures/fig1_economic.png": {
       "sha256": "8d6d89a5026800a91c48917c95ea0ff694f1353966982a774d43900b5966ac34",
@@ -1281,16 +1281,16 @@
       "bytes": 7822
     },
     "scripts/final_deck.py": {
-      "sha256": "1f63293c901bc5650794dc0596299dd919fcd424147c25d1e15a8960dd39a8a1",
-      "bytes": 29129
+      "sha256": "976eed988f3f4f545237c478f2234208b82de6a1177a4fa3bfe64d9df16c9648",
+      "bytes": 26806
     },
     "scripts/poster_assets.py": {
       "sha256": "663ed3e4f2ea8b861095cc7d603eae2376eee210c70a8e1bfea1830f1cb98886",
       "bytes": 11307
     },
     "scripts/build_v49_poster.py": {
-      "sha256": "2cd7cf901f31f72242ad61630f6e0b8af78e309cbb951ebe63230635a83e8259",
-      "bytes": 11175
+      "sha256": "fbbb38e01ed5243f07e088446f5ee7f1414dce6f81683eb883401790a95cb28d",
+      "bytes": 12408
     },
     "scripts/poster_review_figures.py": {
       "sha256": "257dd64ce0a8f45babe95692d7ab19856665d0df746ccd33359344f039d66ee4",
@@ -1309,12 +1309,12 @@
       "bytes": 12366
     },
     "reports/final/poster.html": {
-      "sha256": "93ccce22ade19a510cfebea41c9033121b957aec534c798dcd87682d7d632e4f",
-      "bytes": 9328
+      "sha256": "74ab656b6ed31a863340ed8f12cb6e95bdfb997fb804cd4da3bafd9f02ab1191",
+      "bytes": 10217
     },
     "reports/final/poster.pdf": {
-      "sha256": "035a1cd361c603332295ba243ed8ad8e1219fdcc627c1c2e126af6211cb9dad8",
-      "bytes": 84077
+      "sha256": "ce4557ee32162c57146bfb9924335862d2128dc47fd496320d21f5262bc58700",
+      "bytes": 91422
     },
     "reports/final/figures/poster_atlas.svg": {
       "sha256": "a325c612764e2d366641461019aa96c18f151695102c028d2933be9a3778289f",
@@ -1349,44 +1349,44 @@
       "bytes": 55
     },
     "deliverables/README.md": {
-      "sha256": "3287efb2c378bd83c9df9c7389600c9f748026c5033fa43918a47d6b89915526",
-      "bytes": 4499
+      "sha256": "e74c6c108274c163e4702fed9fcd54cacd8101de61bb98f5fbb47b8b1523c546",
+      "bytes": 3578
     },
     "deliverables/report/final_report.pdf": {
-      "sha256": "ed94ed69ead0388f4713dec26d60049016483bdcf60421e53d905fe65b4892d1",
-      "bytes": 934772
+      "sha256": "6dcf8675316dd1d8d7ae6e71c690d7473e7cad61a295a3cedfb2c9b3c2f13c4c",
+      "bytes": 1467800
     },
     "deliverables/slides/presentation.pdf": {
-      "sha256": "28f9af29d07fc11325ed197bb9fd8f0858298eb596adf869ee725bb8775dae71",
-      "bytes": 749644
+      "sha256": "7e1b368a762d7cc279977c91cf06a3f3de2a5d7d6a1c8198df5532574e6a3703",
+      "bytes": 961133
     },
     "deliverables/slides/presentation.pptx": {
-      "sha256": "380a9a94e3ae68506a6087dd6f2ea7fb2ecac7360df8713fac05c4754b14d66e",
-      "bytes": 692014
+      "sha256": "6e104e2a07c21b690b2aec21b6bc7cb36a0946a5e0c006f76bbdce02ae90b1a5",
+      "bytes": 931098
     },
     "deliverables/poster/poster.pdf": {
-      "sha256": "035a1cd361c603332295ba243ed8ad8e1219fdcc627c1c2e126af6211cb9dad8",
-      "bytes": 84077
+      "sha256": "ce4557ee32162c57146bfb9924335862d2128dc47fd496320d21f5262bc58700",
+      "bytes": 91422
     },
     "deliverables/evidence/v49_3_2_audit.md": {
       "sha256": "6b0c771fedf968fd22376db8f8473832e1fbc1a6fdd90e8cb13f909818a2fb00",
       "bytes": 6524
     },
     "deliverables/evidence/CODE_ACCESS.md": {
-      "sha256": "1e2470f3e6aa5be7a22e920aaebb96f1ed7591535b0d8357ae1c04e73ad4b851",
-      "bytes": 1548
+      "sha256": "c3f2a6c2087a2b293b034dafa803c780b07736efb61ce836e4c998f219b28f27",
+      "bytes": 1337
     },
     "deliverables/evidence/poster_a4_check.pdf": {
-      "sha256": "c1938eb266d9436d726674668adb15daebba8653ec97ca2dd0a73591a68d3075",
-      "bytes": 56385
+      "sha256": "b6830b962361857b2cd7f17a262289413fa28b9bddfb0f888db6598a0257ee6d",
+      "bytes": 57021
     },
     "deliverables/evidence/poster_letter_proof.pdf": {
-      "sha256": "3be1b5be59e0c3f3a8d8a40a9c0fe9c1e592d40de3c84965550743ba80a9eb7c",
-      "bytes": 56377
+      "sha256": "d39b856270eee738db86c3083abe50551194718e6121ccc52f6a277663c7705e",
+      "bytes": 57015
     },
     "docs/final_defense_2026_12_03.md": {
-      "sha256": "1f2825bd5e4da04b8f040b346afe82dd7f63d7e49c2dbb0e632bcb8ee48f4e99",
-      "bytes": 6301
+      "sha256": "116569b1dbbe27da710439c57547da32716fa875f139d50ddfd4a1bb55c10559",
+      "bytes": 5881
     },
     "README.md": {
       "sha256": "8773e86e06818487e57945d9662e75e9d2187cb57c23f49b1d81be786804f2c2",
@@ -1413,16 +1413,16 @@
       "bytes": 1493
     },
     "docs/MATHEMATICS.md": {
-      "sha256": "d8c24d7cfe053ea341832ec91ee8c627ae743486291b58f08a5392581f6447c9",
-      "bytes": 8864
+      "sha256": "2c3bfbf5668ba87d664d509cdc35d0d3f22a4c8dbe0a390e358a4885855a1138",
+      "bytes": 14346
     },
     "docs/CODE_STRUCTURE.md": {
       "sha256": "5f04577d6ef665d23edde0acb320c21e203cd438bcd70da9277aae840aa3e94e",
       "bytes": 5056
     },
     "docs/REPRODUCIBILITY.md": {
-      "sha256": "175a6872b5bac244290767e0a0eb3aaedf844aae0fdb7c9fd03d19c68087d12b",
-      "bytes": 4091
+      "sha256": "02e89b185a22c1c75e6e628b5b1b5569555bd15f7143e88b63f950c2519cab0e",
+      "bytes": 2989
     },
     "docs/EXPERIMENT_INDEX.md": {
       "sha256": "ed95e2951bae931a28378dbe4750ac16cb6531fc596d49b8202eeb673acb1664",
@@ -1441,16 +1441,16 @@
       "bytes": 865
     },
     "website/index.html": {
-      "sha256": "5667f5db5c42813c76a45d4db9ff95aba3b4523d814db42826127de0d46166de",
-      "bytes": 38628
+      "sha256": "1f95befb389e643838f2e414e369247fa3946503da1b31ad3c50ef4eba569400",
+      "bytes": 43072
     },
     "website/v49.css": {
       "sha256": "2abe12039acc2cb5263562ec1f58dc17315aabd721e6878e581c74f7c552b233",
       "bytes": 23971
     },
     "website/v49.js": {
-      "sha256": "561cac8922394f3f618d9a950303e1ad7fa3539deb837b599f85e241250b9b1d",
-      "bytes": 40233
+      "sha256": "ae7ccd8a34899a92d1c787497082cbe86d75e44d526ccb1222526f62028bc904",
+      "bytes": 46918
     },
     "website/v49_data.json": {
       "sha256": "d242f6547e04320f34c4c60dd47b812cdb4d9a7209bb78181ab170bf6e06e714",
@@ -2333,9 +2333,9 @@
       "bytes": 952
     }
   },
-  "code_commit": "904a3b45eb31ebdc140cdb423980e5e02a47d6a2",
-  "dirty_tree": "",
-  "working_tree_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "code_commit": "511ce52ea65cb4ffa4a6a9e72cfca07138269557",
+  "dirty_tree": "M deliverables/README.md\n M deliverables/evidence/CODE_ACCESS.md\n M deliverables/evidence/poster_a4_check.pdf\n M deliverables/evidence/poster_letter_proof.pdf\n M deliverables/poster/poster.pdf\n M deliverables/report/final_report.pdf\n M deliverables/slides/presentation.pdf\n M deliverables/slides/presentation.pptx\n M deliverables/website/downloads/CODE_ACCESS.md\n M deliverables/website/downloads/presentation.pdf\n M deliverables/website/downloads/solar-storage-poster.pdf\n M deliverables/website/downloads/v49_provenance.json\n M deliverables/website/index.html\n M deliverables/website/v49.js\n M docs/MATHEMATICS.md\n M docs/REPRODUCIBILITY.md\n M docs/final_defense_2026_12_03.md\n M output/pdf/solar-storage-poster.pdf\n M reports/final/final_report.html\n M reports/final/final_report.md\n M reports/final/final_report.pdf\n M reports/final/poster.html\n M reports/final/poster.pdf\n M reports/final/presentation.pdf\n M reports/final/presentation.pptx\n M scripts/build_presentation.py\n M scripts/build_v49_poster.py\n M scripts/export_v49_downloads.py\n M scripts/final_deck.py\n M tests/test_v49_website.py\n M website/downloads/CODE_ACCESS.md\n M website/downloads/presentation.pdf\n M website/downloads/solar-storage-poster.pdf\n M website/downloads/v49_provenance.json\n M website/index.html\n M website/v49.js\n?? deliverables/website/downloads/v50_coopt_events15.csv\n?? deliverables/website/downloads/v50_coopt_verification.json\n?? deliverables/website/v50_coopt.json\n?? reports/final/figures/v50_controller_ladder.png\n?? reports/final/figures/v50_controller_ladder.svg\n?? reports/final/figures/v50_trajectory_dispatch.png\n?? reports/final/figures/v50_trajectory_dispatch.svg\n?? reports/final/figures/v50_value_stacking.png\n?? reports/final/figures/v50_value_stacking.svg\n?? reports/v50_coopt/\n?? scripts/run_joint_coopt_study.py\n?? src/solar_bidding/joint_coopt.py\n?? src/solar_bidding/sdp_adp.py\n?? tests/test_joint_coopt.py\n?? website/downloads/v50_coopt_events15.csv\n?? website/downloads/v50_coopt_verification.json\n?? website/v50_coopt.json",
+  "working_tree_diff_sha256": "483e41977bc7c771d26f8f4a92248a36059478c832e59df21412ef6bf95a4571",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
   "packages": {

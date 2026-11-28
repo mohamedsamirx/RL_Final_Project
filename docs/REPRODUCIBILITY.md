@@ -1,12 +1,12 @@
-# Reproducibility guide
+# Reproducibility guide (V50 + V49.3.2)
 
 ## Environment
 
-- Python 3.11+ (tested on 3.13)
-- Core: NumPy, pandas, SciPy, scikit-learn, matplotlib
+- Python 3.11+ (tested on 3.13, PyTorch 2.8.0+cu128, SciPy 1.16.1, scikit-learn 1.8.0)
+- Core: NumPy, pandas, SciPy (HiGHS LP/MILP), scikit-learn, matplotlib
 - Research: PyTorch
 - Tests: pytest
-- Document builds: Chrome, LibreOffice, python-pptx, reportlab, qrcode
+- Document builds: Chrome, LibreOffice (`soffice`), python-pptx, reportlab, qrcode, pdftoppm
 
 Install:
 
@@ -14,28 +14,22 @@ Install:
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[dev,research]'
-```
-
-For the report/deck/poster builders:
-
-```bash
 python -m pip install -r requirements-deliverables.txt
 ```
 
 ## Tests
 
-Full local suite, with the V27 market data present:
+Full local suite (524 existing V49 tests + V50 joint co-optimization, physics, limiting-case, and causality tests):
 
 ```bash
 PYTHONPATH=src:scripts:. pytest -q
 ```
 
-Expected on the final release: **524 passed**.
-
-Data-free checks that work on a clean clone:
+Data-free checks on a clean clone without external archive files:
 
 ```bash
 PYTHONPATH=src:scripts:. pytest -q \
+  tests/test_joint_coopt.py \
   tests/test_v49_website.py \
   tests/test_final.py \
   tests/test_v49.py \
@@ -43,112 +37,52 @@ PYTHONPATH=src:scripts:. pytest -q \
   tests/test_model.py
 ```
 
-Verify the provenance manifest:
+Verify the V49 provenance manifest:
 
 ```bash
 PYTHONPATH=src:scripts:. python scripts/verify_manifest.py
 ```
 
-## Data
+## Reproduce V50 Joint Solar + Battery + 4-FCAS Co-Optimization Study
 
-The V27 event CSVs are not stored in Git because the full raw market archive is
-large. See [`data/README.md`](../data/README.md) for the layout and acquisition
-scripts. The final V49 scripts expect:
+Reads pre-Feb 2025 training data (`data/expanded/v26_train_pre_feb_2025/market.csv`, 44,064 intervals), solves exact backward DP & Stationary Diurnal SDP, trains 3-seed Residual Concave Neural-ADP (`42, 43, 44`) and Multi-Horizon GBDT Dynamics Forecaster, and evaluates all controllers and ablations across 15 strictly unseen weeks (7 NSW1 chronological + 8 SA1 cross-region):
 
-```text
-data/expanded/v27_events/<event>/market.csv
+```bash
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src:scripts:. \
+  python3 scripts/run_joint_coopt_study.py --run-full
 ```
 
-including the 14 events listed in `scripts/v25_common.py`.
+(Uses `multiprocessing.get_context("spawn")` to avoid CUDA/fork deadlocks.)
 
-## Rebuild the V49 evidence and website
+Generated V50 artifacts:
+- `reports/v50_coopt/v50_coopt_summary.json` & `v50_coopt_events15.csv`
+- `website/v50_coopt.json`
+- `website/downloads/v50_coopt_events15.csv` & `website/downloads/v50_coopt_verification.json`
+- `reports/final/figures/v50_{controller_ladder,value_stacking,trajectory_dispatch}.{svg,png}`
+
+## Rebuild the website, report, deck and A1 poster
 
 ```bash
 export PYTHONPATH=src:scripts:.
 
-python scripts/export_v49_website.py
-python scripts/export_v21_learning.py
 python scripts/export_v49_downloads.py
 python scripts/build_presentation.py
-```
-
-Generated files:
-
-- `website/v49_data.json` — replay, bid grid, 14-event atlas, inverse lab,
-  full-horizon counterfactuals.
-- `website/v21_learning.json` — learned critic vs hand value, five seeds.
-- `website/downloads/v49_events14.csv`
-- `website/downloads/v49_verification.json`
-- `website/downloads/v49_provenance.json`
-- `website/dist/` — static site (ignored by Git).
-
-Serve the site:
-
-```bash
-python -m http.server 8765 --bind 127.0.0.1 --directory website/dist
-```
-
-Open `http://127.0.0.1:8765/`.
-
-## Rebuild the report, deck and poster
-
-```bash
-export PYTHONPATH=src:scripts:.
-
-python scripts/final_assets.py
 python scripts/final_report_build.py
 python scripts/final_deck.py
 soffice --headless --convert-to pdf --outdir reports/final reports/final/presentation.pptx
 
-python scripts/poster_assets.py
 V49_SITE_URL='https://mohamedsamirx.github.io/rl-final-project-site/' \
   python scripts/build_v49_poster.py
 ```
 
-The report uses Chrome print-to-PDF. The poster uses Chrome and CSS
-`@page size: 841mm 594mm`. The QR is generated from `V49_SITE_URL`; the
-current public URL is:
-
-`https://mohamedsamirx.github.io/rl-final-project-site/`
-
-A4 poster proof:
+Mirror built static site (`website/dist/`) to `deliverables/website/` and serve locally over HTTP:
 
 ```bash
-pdfjam --paper a4paper --landscape --outfile /tmp/poster_a4.pdf reports/final/poster.pdf
-pdftoppm -png -r 150 /tmp/poster_a4.pdf /tmp/poster_a4
+python -m http.server 8765 --bind 127.0.0.1 --directory deliverables/website
 ```
 
-## Rebuild the submission package
+## Public Repositories
 
-```bash
-rm -rf deliverables/website
-cp -r website/dist deliverables/website
-cp reports/final/final_report.pdf deliverables/report/
-cp reports/final/presentation.pdf reports/final/presentation.pptx deliverables/slides/
-cp reports/final/poster.pdf deliverables/poster/
-cp reports/v49/v49_3_2_audit.md deliverables/evidence/
-cp reports/v27/v27_manifest.json deliverables/evidence/
-```
-
-## Key expected values
-
-| Quantity | Expected |
-|---|---:|
-| Boundary width | `0.43920675745948756` MWh |
-| V46 vs `R=16` | `+147.217599` AUD/event, 14/14 |
-| V46 vs `R=15.80` | `+14.551896` AUD/event, 5/14 |
-| Counterfactual `t=443` | `-584.502035` AUD |
-| Counterfactual `t=516` | `+833.907463` AUD |
-| Reduced inverse slacks | `17.577 / 10.223 / 6.558` AUD |
-| Full single-state regret | `< 3e-8` AUD |
-| Joint main | `13/18` converged, `5` unresolved |
-| Joint robust | `49/63` converged, `14` unresolved |
-
-## Reproduction discipline
-
-- Do not reinterpret V48 as completed prospective evidence; it is frozen and
-  pending.
-- Do not present older experiment metrics as V49 evidence without the caveats in
-  the experiment index.
-- The joint inverse result is fixed-weight and numerical; it is not a universal
-  CVaR-subgradient theorem.
+- **Public interactive website:** https://mohamedsamirx.github.io/rl-final-project-site/
+- **Public static site source:** https://github.com/mohamedsamirx/rl-final-project-site
+- **Public research & simulation code:** https://github.com/mohamedsamirx/RL_Final_Project

@@ -123,6 +123,9 @@ def main() -> None:
     payload = verification(data, rows)
     VERIFY_JSON.write_text(json.dumps(payload, indent=2) + "\n")
     sources = {
+        "website/v50_coopt.json": sha256(ROOT / "website/v50_coopt.json"),
+        "website/downloads/v50_coopt_events15.csv": sha256(DOWNLOADS / "v50_coopt_events15.csv"),
+        "website/downloads/v50_coopt_verification.json": sha256(DOWNLOADS / "v50_coopt_verification.json"),
         "website/v49_data.json": sha256(DATA),
         "website/v21_learning.json": sha256(ROOT / "website/v21_learning.json"),
         "website/downloads/v49_events14.csv": sha256(EVENTS_CSV),
