@@ -1441,8 +1441,8 @@
       "bytes": 865
     },
     "website/index.html": {
-      "sha256": "1bd0185af4fff1663f3775455ac2e18b3148a7572eb6ec7603b5ea2b0964c5ea",
-      "bytes": 44301
+      "sha256": "c89613f0d3a4e257b0ec9e53662909d092b439ab8af965bb0cbdbfa14517913d",
+      "bytes": 44313
     },
     "website/v49.css": {
       "sha256": "6f85f745a8a49a2e7ef0560bdde4c93e2cfe4662d1111382deca4462b8a3cf05",
@@ -2333,9 +2333,9 @@
       "bytes": 952
     }
   },
-  "code_commit": "40eeadbb8b6e8ed002d22d5d7806b13320d02733",
-  "dirty_tree": "M deliverables/website/index.html\n M deliverables/website/v49.css\n M deliverables/website/v49.js\n M website/index.html\n M website/v49.css\n M website/v49.js",
-  "working_tree_diff_sha256": "e2e618610e97dbe7ba8ed5ae5d488721092f2ba20f9ee4b802e6bc74d54699b8",
+  "code_commit": "1942d7d27bb70361bb086e56e0f93ac6d08a7166",
+  "dirty_tree": "M deliverables/website/index.html\n M website/index.html",
+  "working_tree_diff_sha256": "eb7cd71cc74639bdcc21bc5eb45f28f009f185a35494abf975e8d9dd8d55a905",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
   "packages": {
