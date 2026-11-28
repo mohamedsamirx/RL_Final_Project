@@ -1,0 +1,556 @@
+{
+  "schema": 1,
+  "release": "V50",
+  "events_total": 15,
+  "events_nsw1": 7,
+  "events_sa1": 8,
+  "total_eval_intervals": 29664,
+  "summary": {
+    "all15": {
+      "passive_solar": {
+        "mean_net_aud": 36995.38,
+        "total_net_aud": 554930.73,
+        "mean_inc_aud": 0.0,
+        "total_inc_aud": 0.0,
+        "pct_oracle_inc": 0.0,
+        "pct_oracle_tot": 20.31,
+        "mean_fcas_aud": 0.0,
+        "mean_curtail_aud": 0.0,
+        "mean_wear_aud": 0.0,
+        "mean_clipped_mwh": 0.0,
+        "total_violations": 0,
+        "max_violation": 0.0
+      },
+      "solar_curtail_only": {
+        "mean_net_aud": 41845.14,
+        "total_net_aud": 627677.15,
+        "mean_inc_aud": 4849.76,
+        "total_inc_aud": 72746.42,
+        "pct_oracle_inc": 3.34,
+        "pct_oracle_tot": 22.97,
+        "mean_fcas_aud": 0.0,
+        "mean_curtail_aud": 4849.76,
+        "mean_wear_aud": 0.0,
+        "mean_clipped_mwh": 0.0,
+        "total_violations": 0,
+        "max_violation": 0.0
+      },
+      "myopic_coopt": {
+        "mean_net_aud": 47772.53,
+        "total_net_aud": 716588.0,
+        "mean_inc_aud": 10777.15,
+        "total_inc_aud": 161657.27,
+        "pct_oracle_inc": 7.42,
+        "pct_oracle_tot": 26.23,
+        "mean_fcas_aud": 90.38,
+        "mean_curtail_aud": 4849.76,
+        "mean_wear_aud": 709.81,
+        "mean_clipped_mwh": 0.026,
+        "total_violations": 0,
+        "max_violation": 0.0
+      },
+      "mpc_milp": {
+        "mean_net_aud": 81354.82,
+        "total_net_aud": 1220322.35,
+        "mean_inc_aud": 44359.44,
+        "total_inc_aud": 665391.62,
+        "pct_oracle_inc": 30.56,
+        "pct_oracle_tot": 44.66,
+        "mean_fcas_aud": 3760.24,
+        "mean_curtail_aud": 4849.76,
+        "mean_wear_aud": 2998.47,
+        "mean_clipped_mwh": 28.736,
+        "total_violations": 0,
+        "max_violation": 7.993605777301127e-15
+      },
+      "learned_mpc_vphi": {
+        "mean_net_aud": 86393.49,
+        "total_net_aud": 1295902.36,
+        "mean_inc_aud": 49398.11,
+        "total_inc_aud": 740971.63,
+        "pct_oracle_inc": 34.03,
+        "pct_oracle_tot": 47.43,
+        "mean_fcas_aud": 3724.93,
+        "mean_curtail_aud": 4849.76,
+        "mean_wear_aud": 3955.54,
+        "mean_clipped_mwh": 35.012,
+        "total_violations": 0,
+        "max_violation": 8.828493491819245e-13
+      },
+      "stationary_sdp": {
+        "mean_net_aud": 73233.9,
+        "total_net_aud": 1098508.51,
+        "mean_inc_aud": 36238.52,
+        "total_inc_aud": 543577.78,
+        "pct_oracle_inc": 24.97,
+        "pct_oracle_tot": 40.2,
+        "mean_fcas_aud": 204.24,
+        "mean_curtail_aud": 4849.76,
+        "mean_wear_aud": 1790.97,
+        "mean_clipped_mwh": 9.04,
+        "total_violations": 0,
+        "max_violation": 1.2516210290414165e-11
+      },
+      "neural_adp": {
+        "mean_net_aud": 76221.28,
+        "total_net_aud": 1143319.24,
+        "mean_inc_aud": 39225.9,
+        "total_inc_aud": 588388.51,
+        "pct_oracle_inc": 27.02,
+        "pct_oracle_tot": 41.85,
+        "mean_fcas_aud": 229.17,
+        "mean_curtail_aud": 4849.76,
+        "mean_wear_aud": 2005.39,
+        "mean_clipped_mwh": 8.058,
+        "total_violations": 0,
+        "max_violation": 6.217248937900877e-15
+      },
+      "neural_adp_energy_only": {
+        "mean_net_aud": 75478.81,
+        "total_net_aud": 1132182.08,
+        "mean_inc_aud": 38483.42,
+        "total_inc_aud": 577251.34,
+        "pct_oracle_inc": 26.51,
+        "pct_oracle_tot": 41.44,
+        "mean_fcas_aud": 0.0,
+        "mean_curtail_aud": 4849.76,
+        "mean_wear_aud": 1958.66,
+        "mean_clipped_mwh": 7.952,
+        "total_violations": 0,
+        "max_violation": 5.3290705182007514e-14
+      },
+      "neural_adp_battery_only": {
+        "mean_net_aud": 31246.99,
+        "total_net_aud": 468704.85,
+        "mean_inc_aud": 31246.99,
+        "total_inc_aud": 468704.85,
+        "pct_oracle_inc": 21.53,
+        "pct_oracle_tot": 17.15,
+        "mean_fcas_aud": 220.96,
+        "mean_curtail_aud": 0.0,
+        "mean_wear_aud": 2004.45,
+        "mean_clipped_mwh": 0.0,
+        "total_violations": 0,
+        "max_violation": 3.375077994860476e-14
+      },
+      "oracle_milp": {
+        "mean_net_aud": 182151.37,
+        "total_net_aud": 2732270.6,
+        "mean_inc_aud": 145155.99,
+        "total_inc_aud": 2177339.86,
+        "pct_oracle_inc": 100.0,
+        "pct_oracle_tot": 100.0,
+        "mean_fcas_aud": 5218.67,
+        "mean_curtail_aud": 4849.76,
+        "mean_wear_aud": 5827.29,
+        "mean_clipped_mwh": 39.38,
+        "total_violations": 0,
+        "max_violation": 1.6113805401118952e-08
+      },
+      "neural_adp_vs_myopic_coopt": {
+        "mean_diff_aud": 28448.75,
+        "total_diff_aud": 426731.24,
+        "wins": 13,
+        "n": 15,
+        "ci95": [
+          11833.62,
+          48504.31
+        ]
+      },
+      "neural_adp_vs_mpc_milp": {
+        "mean_diff_aud": -5133.54,
+        "total_diff_aud": -77003.11,
+        "wins": 8,
+        "n": 15,
+        "ci95": [
+          -12351.06,
+          817.59
+        ]
+      },
+      "neural_adp_vs_stationary_sdp": {
+        "mean_diff_aud": 2987.38,
+        "total_diff_aud": 44810.73,
+        "wins": 12,
+        "n": 15,
+        "ci95": [
+          -1708.16,
+          8501.3
+        ]
+      },
+      "neural_adp_vs_neural_adp_energy_only": {
+        "mean_diff_aud": 742.48,
+        "total_diff_aud": 11137.17,
+        "wins": 9,
+        "n": 15,
+        "ci95": [
+          -180.21,
+          1892.08
+        ]
+      }
+    },
+    "nsw1_7": {
+      "passive_solar": {
+        "mean_net_aud": 40493.55,
+        "total_net_aud": 283454.86,
+        "mean_inc_aud": 0.0,
+        "total_inc_aud": 0.0,
+        "pct_oracle_inc": 0.0,
+        "pct_oracle_tot": 22.45,
+        "mean_fcas_aud": 0.0,
+        "mean_curtail_aud": 0.0,
+        "mean_wear_aud": 0.0,
+        "mean_clipped_mwh": 0.0,
+        "total_violations": 0,
+        "max_violation": 0.0
+      },
+      "solar_curtail_only": {
+        "mean_net_aud": 43180.27,
+        "total_net_aud": 302261.86,
+        "mean_inc_aud": 2686.72,
+        "total_inc_aud": 18807.01,
+        "pct_oracle_inc": 1.92,
+        "pct_oracle_tot": 23.94,
+        "mean_fcas_aud": 0.0,
+        "mean_curtail_aud": 2686.72,
+        "mean_wear_aud": 0.0,
+        "mean_clipped_mwh": 0.0,
+        "total_violations": 0,
+        "max_violation": 0.0
+      },
+      "myopic_coopt": {
+        "mean_net_aud": 51241.31,
+        "total_net_aud": 358689.18,
+        "mean_inc_aud": 10747.76,
+        "total_inc_aud": 75234.33,
+        "pct_oracle_inc": 7.68,
+        "pct_oracle_tot": 28.41,
+        "mean_fcas_aud": 167.58,
+        "mean_curtail_aud": 2686.72,
+        "mean_wear_aud": 837.11,
+        "mean_clipped_mwh": 0.055,
+        "total_violations": 0,
+        "max_violation": 0.0
+      },
+      "mpc_milp": {
+        "mean_net_aud": 104362.62,
+        "total_net_aud": 730538.37,
+        "mean_inc_aud": 63869.07,
+        "total_inc_aud": 447083.51,
+        "pct_oracle_inc": 45.65,
+        "pct_oracle_tot": 57.85,
+        "mean_fcas_aud": 6496.99,
+        "mean_curtail_aud": 2686.72,
+        "mean_wear_aud": 3657.16,
+        "mean_clipped_mwh": 44.065,
+        "total_violations": 0,
+        "max_violation": 7.993605777301127e-15
+      },
+      "learned_mpc_vphi": {
+        "mean_net_aud": 120511.17,
+        "total_net_aud": 843578.18,
+        "mean_inc_aud": 80017.62,
+        "total_inc_aud": 560123.32,
+        "pct_oracle_inc": 57.2,
+        "pct_oracle_tot": 66.8,
+        "mean_fcas_aud": 5626.28,
+        "mean_curtail_aud": 2686.72,
+        "mean_wear_aud": 4176.11,
+        "mean_clipped_mwh": 54.343,
+        "total_violations": 0,
+        "max_violation": 1.7763568394002505e-15
+      },
+      "stationary_sdp": {
+        "mean_net_aud": 95189.86,
+        "total_net_aud": 666329.01,
+        "mean_inc_aud": 54696.31,
+        "total_inc_aud": 382874.16,
+        "pct_oracle_inc": 39.1,
+        "pct_oracle_tot": 52.77,
+        "mean_fcas_aud": 397.44,
+        "mean_curtail_aud": 2686.72,
+        "mean_wear_aud": 2069.83,
+        "mean_clipped_mwh": 15.197,
+        "total_violations": 0,
+        "max_violation": 1.2516210290414165e-11
+      },
+      "neural_adp": {
+        "mean_net_aud": 103527.2,
+        "total_net_aud": 724690.39,
+        "mean_inc_aud": 63033.65,
+        "total_inc_aud": 441235.54,
+        "pct_oracle_inc": 45.06,
+        "pct_oracle_tot": 57.39,
+        "mean_fcas_aud": 439.86,
+        "mean_curtail_aud": 2686.72,
+        "mean_wear_aud": 2327.61,
+        "mean_clipped_mwh": 14.303,
+        "total_violations": 0,
+        "max_violation": 6.217248937900877e-15
+      },
+      "neural_adp_energy_only": {
+        "mean_net_aud": 101977.26,
+        "total_net_aud": 713840.82,
+        "mean_inc_aud": 61483.71,
+        "total_inc_aud": 430385.96,
+        "pct_oracle_inc": 43.95,
+        "pct_oracle_tot": 56.53,
+        "mean_fcas_aud": 0.0,
+        "mean_curtail_aud": 2686.72,
+        "mean_wear_aud": 2276.6,
+        "mean_clipped_mwh": 14.106,
+        "total_violations": 0,
+        "max_violation": 5.3290705182007514e-14
+      },
+      "neural_adp_battery_only": {
+        "mean_net_aud": 54303.22,
+        "total_net_aud": 380122.56,
+        "mean_inc_aud": 54303.22,
+        "total_inc_aud": 380122.56,
+        "pct_oracle_inc": 38.82,
+        "pct_oracle_tot": 30.1,
+        "mean_fcas_aud": 431.5,
+        "mean_curtail_aud": 0.0,
+        "mean_wear_aud": 2315.36,
+        "mean_clipped_mwh": 0.0,
+        "total_violations": 0,
+        "max_violation": 3.375077994860476e-14
+      },
+      "oracle_milp": {
+        "mean_net_aud": 180393.52,
+        "total_net_aud": 1262754.67,
+        "mean_inc_aud": 139899.97,
+        "total_inc_aud": 979299.81,
+        "pct_oracle_inc": 100.0,
+        "pct_oracle_tot": 100.0,
+        "mean_fcas_aud": 8347.46,
+        "mean_curtail_aud": 2686.72,
+        "mean_wear_aud": 5984.59,
+        "mean_clipped_mwh": 57.175,
+        "total_violations": 0,
+        "max_violation": 5.027825933368035e-10
+      },
+      "neural_adp_vs_myopic_coopt": {
+        "mean_diff_aud": 52285.89,
+        "total_diff_aud": 366001.21,
+        "wins": 7,
+        "n": 7,
+        "ci95": [
+          21817.87,
+          85957.08
+        ]
+      },
+      "neural_adp_vs_mpc_milp": {
+        "mean_diff_aud": -835.42,
+        "total_diff_aud": -5847.97,
+        "wins": 3,
+        "n": 7,
+        "ci95": [
+          -6683.26,
+          4980.45
+        ]
+      },
+      "neural_adp_vs_stationary_sdp": {
+        "mean_diff_aud": 8337.34,
+        "total_diff_aud": 58361.38,
+        "wins": 6,
+        "n": 7,
+        "ci95": [
+          1032.02,
+          17620.6
+        ]
+      },
+      "neural_adp_vs_neural_adp_energy_only": {
+        "mean_diff_aud": 1549.94,
+        "total_diff_aud": 10849.57,
+        "wins": 6,
+        "n": 7,
+        "ci95": [
+          -455.0,
+          3760.78
+        ]
+      }
+    },
+    "sa1_8": {
+      "passive_solar": {
+        "mean_net_aud": 33934.48,
+        "total_net_aud": 271475.88,
+        "mean_inc_aud": 0.0,
+        "total_inc_aud": 0.0,
+        "pct_oracle_inc": 0.0,
+        "pct_oracle_tot": 18.47,
+        "mean_fcas_aud": 0.0,
+        "mean_curtail_aud": 0.0,
+        "mean_wear_aud": 0.0,
+        "mean_clipped_mwh": 0.0,
+        "total_violations": 0,
+        "max_violation": 0.0
+      },
+      "solar_curtail_only": {
+        "mean_net_aud": 40676.91,
+        "total_net_aud": 325415.29,
+        "mean_inc_aud": 6742.43,
+        "total_inc_aud": 53939.41,
+        "pct_oracle_inc": 4.5,
+        "pct_oracle_tot": 22.14,
+        "mean_fcas_aud": 0.0,
+        "mean_curtail_aud": 6742.43,
+        "mean_wear_aud": 0.0,
+        "mean_clipped_mwh": 0.0,
+        "total_violations": 0,
+        "max_violation": 0.0
+      },
+      "myopic_coopt": {
+        "mean_net_aud": 44737.35,
+        "total_net_aud": 357898.82,
+        "mean_inc_aud": 10802.87,
+        "total_inc_aud": 86422.94,
+        "pct_oracle_inc": 7.21,
+        "pct_oracle_tot": 24.35,
+        "mean_fcas_aud": 22.82,
+        "mean_curtail_aud": 6742.43,
+        "mean_wear_aud": 598.43,
+        "mean_clipped_mwh": 0.0,
+        "total_violations": 0,
+        "max_violation": 0.0
+      },
+      "mpc_milp": {
+        "mean_net_aud": 61223.0,
+        "total_net_aud": 489783.98,
+        "mean_inc_aud": 27288.51,
+        "total_inc_aud": 218308.11,
+        "pct_oracle_inc": 18.22,
+        "pct_oracle_tot": 33.33,
+        "mean_fcas_aud": 1365.57,
+        "mean_curtail_aud": 6742.43,
+        "mean_wear_aud": 2422.11,
+        "mean_clipped_mwh": 15.323,
+        "total_violations": 0,
+        "max_violation": 1.7763568394002505e-15
+      },
+      "learned_mpc_vphi": {
+        "mean_net_aud": 56540.52,
+        "total_net_aud": 452324.18,
+        "mean_inc_aud": 22606.04,
+        "total_inc_aud": 180848.31,
+        "pct_oracle_inc": 15.1,
+        "pct_oracle_tot": 30.78,
+        "mean_fcas_aud": 2061.25,
+        "mean_curtail_aud": 6742.43,
+        "mean_wear_aud": 3762.55,
+        "mean_clipped_mwh": 18.098,
+        "total_violations": 0,
+        "max_violation": 8.828493491819245e-13
+      },
+      "stationary_sdp": {
+        "mean_net_aud": 54022.44,
+        "total_net_aud": 432179.5,
+        "mean_inc_aud": 20087.95,
+        "total_inc_aud": 160703.62,
+        "pct_oracle_inc": 13.41,
+        "pct_oracle_tot": 29.41,
+        "mean_fcas_aud": 35.18,
+        "mean_curtail_aud": 6742.43,
+        "mean_wear_aud": 1546.97,
+        "mean_clipped_mwh": 3.652,
+        "total_violations": 0,
+        "max_violation": 1.2516210290414165e-11
+      },
+      "neural_adp": {
+        "mean_net_aud": 52328.61,
+        "total_net_aud": 418628.85,
+        "mean_inc_aud": 18394.12,
+        "total_inc_aud": 147152.97,
+        "pct_oracle_inc": 12.28,
+        "pct_oracle_tot": 28.49,
+        "mean_fcas_aud": 44.82,
+        "mean_curtail_aud": 6742.43,
+        "mean_wear_aud": 1723.46,
+        "mean_clipped_mwh": 2.593,
+        "total_violations": 0,
+        "max_violation": 1.1842378929335002e-15
+      },
+      "neural_adp_energy_only": {
+        "mean_net_aud": 52292.66,
+        "total_net_aud": 418341.26,
+        "mean_inc_aud": 18358.17,
+        "total_inc_aud": 146865.38,
+        "pct_oracle_inc": 12.26,
+        "pct_oracle_tot": 28.47,
+        "mean_fcas_aud": 0.0,
+        "mean_curtail_aud": 6742.43,
+        "mean_wear_aud": 1680.47,
+        "mean_clipped_mwh": 2.567,
+        "total_violations": 0,
+        "max_violation": 1.7763568394002505e-15
+      },
+      "neural_adp_battery_only": {
+        "mean_net_aud": 11072.79,
+        "total_net_aud": 88582.29,
+        "mean_inc_aud": 11072.79,
+        "total_inc_aud": 88582.29,
+        "pct_oracle_inc": 7.39,
+        "pct_oracle_tot": 6.03,
+        "mean_fcas_aud": 36.74,
+        "mean_curtail_aud": 0.0,
+        "mean_wear_aud": 1732.4,
+        "mean_clipped_mwh": 0.0,
+        "total_violations": 0,
+        "max_violation": 0.0
+      },
+      "oracle_milp": {
+        "mean_net_aud": 183689.49,
+        "total_net_aud": 1469515.92,
+        "mean_inc_aud": 149755.01,
+        "total_inc_aud": 1198040.05,
+        "pct_oracle_inc": 100.0,
+        "pct_oracle_tot": 100.0,
+        "mean_fcas_aud": 2480.97,
+        "mean_curtail_aud": 6742.43,
+        "mean_wear_aud": 5689.65,
+        "mean_clipped_mwh": 23.81,
+        "total_violations": 0,
+        "max_violation": 1.6113805401118952e-08
+      },
+      "neural_adp_vs_myopic_coopt": {
+        "mean_diff_aud": 7591.25,
+        "total_diff_aud": 60730.03,
+        "wins": 6,
+        "n": 8,
+        "ci95": [
+          2782.3,
+          12826.49
+        ]
+      },
+      "neural_adp_vs_mpc_milp": {
+        "mean_diff_aud": -8894.39,
+        "total_diff_aud": -71155.13,
+        "wins": 5,
+        "n": 8,
+        "ci95": [
+          -19968.89,
+          21.02
+        ]
+      },
+      "neural_adp_vs_stationary_sdp": {
+        "mean_diff_aud": -1693.83,
+        "total_diff_aud": -13550.65,
+        "wins": 6,
+        "n": 8,
+        "ci95": [
+          -6534.46,
+          1087.54
+        ]
+      },
+      "neural_adp_vs_neural_adp_energy_only": {
+        "mean_diff_aud": 35.95,
+        "total_diff_aud": 287.59,
+        "wins": 3,
+        "n": 8,
+        "ci95": [
+          -105.14,
+          215.01
+        ]
+      }
+    }
+  }
+}

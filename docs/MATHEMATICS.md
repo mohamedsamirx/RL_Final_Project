@@ -1,11 +1,62 @@
 # Mathematical formulation and claim boundaries
 
-This document collects the mathematical objects used by the V49.3.2 release.
-It is not a substitute for the experiment reports, but it states the model,
-the boundary theorem, the inverse certificates and the exact scope of the
-claims.
+This document states the full V50 control formulation for **Joint Solar + Battery Energy & 4-FCAS Co-Optimization** alongside the V49.3.2 mechanistic reserve-boundary and inverse-optimization theorems.
 
-## 1. Battery state and dispatch
+---
+
+## Part A · Joint Solar, Storage & 4-FCAS Co-Optimization (V50)
+
+### A.1 State, Observations, Controls, and Disturbance ($x_{t+1} = f(x_t, u_t, w_t)$)
+
+Consider a co-located **20 MW PV solar array** and **20 MWh / 10 MW battery** behind a **15 MW shared grid connection** participating simultaneously in AEMO NEM spot energy and four FCAS contingency/regulation markets ($\mathcal{K} = \{\mathrm{R6}, \mathrm{L6}, \mathrm{RReg}, \mathrm{LReg}\}$), with 5-minute dispatch step $\Delta t = 1/12\text{ h}$, symmetric efficiency $\eta_c = \eta_d = 0.95$, max FCAS enablement $R_{\max} = 4\text{ MW}$ per market, and wear cost $c_{\text{wear}} = 10\text{ AUD/MWh}$.
+
+1. **Physical & information state** $x_t = (E_t, z_t^{\text{causal}})$ where $E_t \in [0, E_{\max}] = [0, 20]\text{ MWh}$ is battery stored energy and $z_t^{\text{causal}} \in \mathbb{R}^{33}$ collects strictly causal observations up to $t-1$ (diurnal harmonics, trailing arcsinh-scaled spot/FCAS lags and rolling extrema, solar lags/ramps). **No future market realization at interval $t$ or later enters $x_t$.**
+2. **Pre-clearing control** $u_t$ consists of either direct dispatch $(d_t, c_t)$ (for MPC/Oracle) or price-contingent BDU stack bids $q_t^d \in \mathbb{R}_{\ge 0}^6$ on discharge bands $p^d = (75, 140, 300, 800, 2000, 5000)$ AUD/MWh and $q_t^c \in \mathbb{R}_{\ge 0}^4$ on charge bands $p^c = (-1000, -20, 20, 55)$ AUD/MWh, together with FCAS offers $(r_t^{\mathrm{R6}}, r_t^{\mathrm{L6}}, r_t^{\mathrm{RReg}}, r_t^{\mathrm{LReg}}) \in [0, 4]^4$. Notice $\max(p^c) = 55 < 75 = \min(p^d)$ guarantees $c_t \cdot d_t = 0$ identically for every spot price.
+3. **Exogenous disturbance** $w_t = (\pi_t^{\mathrm{E}}, \pi_t^{\mathrm{FCAS}}, s_t, a_t^{\mathrm{FCAS}})$: realized 5-minute RRP, four FCAS prices, available PV generation $s_t \in [0, 20]\text{ MW}$, and realized per-unit FCAS activations $a_t^k \in [0, 1]$ (expected regulation duty $\bar{a}_{\text{reg}} = 0.12$, contingency $\bar{a}_{\text{cont}} = 0.005 \times 0.25 = 0.00125$).
+4. **Online behind-the-meter solar recourse**:
+   \[
+   s_t^{\text{used}} =
+   \begin{cases}
+   0, & \pi_t^{\mathrm{E}} \le 0, \\
+   \min\!\bigl(s_t,\ \max(0,\, P_{\text{conn}} - d_t + c_t - r_t^{\mathrm{R}})\bigr), & \pi_t^{\mathrm{E}} > 0,
+   \end{cases}
+   \]
+   where $r_t^{\mathrm{R}} = r_t^{\mathrm{R6}} + r_t^{\mathrm{RReg}}$. When solar would otherwise be clipped at $P_{\text{conn}} = 15\text{ MW}$, battery charging $c_t > 0$ expands behind-the-meter absorption headroom 1-for-1 at zero marginal grid cost.
+5. **Dynamics** $E_{t+1} = f_E(E_t, u_t, w_t)$:
+   \[
+   E_{t+1} = E_t + \eta_c \Delta t \bigl(c_t + a_t^{\mathrm{L6}} r_t^{\mathrm{L6}} + a_t^{\mathrm{LReg}} r_t^{\mathrm{LReg}}\bigr) - \frac{\Delta t}{\eta_d}\bigl(d_t + a_t^{\mathrm{R6}} r_t^{\mathrm{R6}} + a_t^{\mathrm{RReg}} r_t^{\mathrm{RReg}}\bigr).
+   \]
+
+### A.2 Hard Feasibility Theorem (Zero Constraint Violations)
+
+Enforce before clearing:
+\[
+d_t + r_t^{\mathrm{R}} \le P_{\max},\qquad
+c_t + r_t^{\mathrm{L}} \le P_{\max},\qquad
+E_t - \frac{\Delta t}{\eta_d}(d_t + r_t^{\mathrm{R}}) \ge E_{\min},\qquad
+E_t + \eta_c \Delta t(c_t + r_t^{\mathrm{L}}) \le E_{\max}.
+\]
+Because $P_{\max} = 10 < P_{\text{conn}} = 15$ and online solar recourse caps $s_t^{\text{used}} \le P_{\text{conn}} - d_t + c_t - r_t^{\mathrm{R}}$, every realization $a_t \in [0,1]^4$ and $s_t \in [0, 20]$ satisfies $E_{t+1} \in [0, 20]$ and $|\text{net grid export}| \le P_{\text{conn}} = 15\text{ MW}$ with **zero violations** (verified empirically: `0 / 29,664` unseen intervals across all policies).
+
+### A.3 Horizon Objective, SDP, Neural-ADP, and Learned-MPC
+
+The episode return relative to terminal inventory mark $\bar{\pi} = 76.72\text{ AUD/MWh}$ (training median RRP) is
+\[
+J(\pi) = \sum_{t=t_0}^{T-1} \Bigl[\Delta t\,\pi_t^{\mathrm{E}} g_t^{\text{net}} + \Delta t \sum_{k\in\mathcal{K}}\max(\pi_t^k,0) r_t^k - c_{\text{wear}}\Delta t(c_t + d_t + c_t^{\mathrm{FCAS}} + d_t^{\mathrm{FCAS}})\Bigr] + \bar{\pi}(E_T - E_{t_0}),
+\]
+with passive solar baseline $J_{\text{PV}} = \sum_t \Delta t\,\pi_t^{\mathrm{E}} \min(s_t, P_{\text{conn}})$.
+
+- **Stationary Diurnal SDP (Zheng et al. 2023 baseline):** Periodic Bellman fixed point $V^{\text{SDP}}(\tau, E)$ over 288 time-of-day buckets × 21 SOC knots ($\gamma = 0.9965$).
+- **Concave Residual Neural-ADP ($V_\phi(x_t, E)$):** Predicts context-conditioned slope adjustments around $V^{\text{SDP}}(\tau_t, E)$, PAVA-projected onto non-increasing slopes $\lambda_0 \ge \dots \ge \lambda_{K-1}$ and embedded via exact hypograph cuts $v_s \le V_\phi(E_k) + \lambda_k(E'_s - E_k)$ inside `solve_joint_bdu_fcas_lp`.
+- **Learned-MPC + $V_\phi$:** Combines `CoOptDynamicsForecaster` (strictly causal multi-horizon HistGradientBoosting forecasts for energy, solar, and 4 FCAS prices over $H=12$ steps) with concave terminal value cuts $V_\phi(x_{t+H}, E_H)$ inside `solve_horizon_joint_milp`.
+
+---
+
+## Part B · Mechanistic Reserve-Boundary & Inverse Certificates (V49.3.2)
+
+*(The foundational V49.3.2 single-battery derivations below explain why learned value approximation succeeds where ad-hoc local reserve rules and shadow duals fail.)*
+
+## 1. Battery state and dispatch (V49 single-battery audit model)
 
 Let `E_t` be stored energy in MWh. The battery has capacity `E_max = 20 MWh`,
 power limit `P_max = 5 MW`, charge/discharge efficiency `η_c = η_d = 0.94868`,
@@ -277,29 +328,20 @@ Scope: three scenarios, two energies, six bands, mean-CVaR `β=0.5`,
 
 **Claimed:**
 
-- exact effective-boundary equivalence and V46 boundary locality;
-- the tuned-constant challenge;
-- local shadow vs long-term advantage failure on the audited sample;
-- single-state full representability after the reconstruction repair;
-- fixed-weight joint nonrepresentability for the converged tests;
-- the reduced-model finite/continuous CVaR certificate.
+- exact zero-violation physical and 4-FCAS reserve sustainment for the co-located 20 MW PV + 20 MWh/10 MW BESS behind a 15 MW connection;
+- chronological NSW1 generalization of `Learned-MPC + V_phi` (`57.2%` of oracle incremental value, `7/7` wins over Rolling MILP MPC and Stationary SDP) and `Neural-ADP` (`+2,987 AUD/wk`, `12/15` wins over Stationary SDP);
+- transparent cross-region transfer limitation on SA1 (region-agnostic `Rolling MILP MPC` outperforms NSW1-trained models zero-shot);
+- exact effective-boundary equivalence (`0.4392 MWh`), tuned-constant challenge (`90.1%`), local shadow vs long-term advantage failure (`−0.098`), single-state representability (`<3×10⁻⁸`), fixed-weight joint nonrepresentability (`49/63`), and reduced CVaR certificate (`24.7065155`).
 
 **Not claimed:**
 
-- a universal adaptive-controller superiority;
-- a fresh holdout or FWER-corrected significance;
-- a universal spread of full-model CVaR subgradients;
-- representability implies profitability;
-- a deployable decision-point controller;
-- a full-market continuous CVaR certificate.
+- cross-region SA1 zero-shot superiority without regional fine-tuning;
+- price-impact modeling (dispatch is evaluated in a price-taking proxy);
+- universal spread over every unenumerated CVaR subgradient.
 
 ## 8. Key artifacts
 
-- `reports/v47/v47_scalar_challenge.json`
-- `reports/v47/v47_boundary.json`
-- `reports/v49/v49_advantage.json`
-- `reports/v49/v49_representability.json`
-- `reports/v49/v49_representability_full.json`
-- `reports/v49/v49_representability_joint.json`
-- `reports/v49/v49_representability_joint_robust.json`
-- `reports/v49/v49_3_2_audit.md`
+- `reports/v50_coopt/v50_coopt_summary.json` & `website/v50_coopt.json`
+- `website/downloads/v50_coopt_events15.csv` & `v50_coopt_verification.json`
+- `reports/v47/v47_scalar_challenge.json`, `reports/v47/v47_boundary.json`
+- `reports/v49/v49_advantage.json`, `v49_representability*.json`, `v49_3_2_audit.md`

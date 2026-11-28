@@ -995,20 +995,176 @@
     items.forEach((item) => observer.observe(item));
   }
 
+  // V50 Joint Solar+Battery+FCAS Co-Opt Lab -----------------------------
+  const COOPT_LABELS = [
+    ["myopic_coopt", "Myopic (H=1)", "#8b8980"],
+    ["stationary_sdp", "Stationary SDP", COLORS.slate],
+    ["neural_adp", "Neural-ADP Co-Opt", "#2b7a78"],
+    ["mpc_milp", "Rolling MILP MPC", "#c46d1b"],
+    ["learned_mpc_vphi", "Learned-MPC + Vφ", COLORS.teal],
+    ["oracle_milp", "Hindsight Oracle", COLORS.ink],
+  ];
+
+  function renderCoopt(data) {
+    const scopeSel = $("cooptScope");
+    const metricSel = $("cooptMetric");
+    const svg = $("cooptLadderChart");
+    const readout = $("cooptScopeReadout");
+    if (!scopeSel || !metricSel || !svg || !data || !data.summary) return;
+
+    const scopeKey = scopeSel.value;
+    const metricKey = metricSel.value;
+    const block = data.summary[scopeKey];
+    if (!block) return;
+
+    clear(svg);
+    const box = { x0: 158, y0: 22, w: 500, h: 196 };
+    const vals = COOPT_LABELS.map(([k]) => Number(block[k][metricKey] || 0));
+    const maxV = Math.max(10, ...vals) * 1.16;
+    const rowH = box.h / COOPT_LABELS.length;
+
+    [0, 0.25, 0.5, 0.75, 1.0].forEach((f) => {
+      const gx = box.x0 + box.w * f;
+      line(svg, gx, box.y0, gx, box.y0 + box.h, COLORS.line, 1);
+      const tv = maxV * f;
+      const lbl = metricKey === "pct_oracle_inc" ? `${tv.toFixed(0)}%` : fmt(tv, 0);
+      text(svg, gx, box.y0 + box.h + 15, lbl, { anchor: "middle", size: 9 });
+    });
+
+    COOPT_LABELS.forEach(([k, label, col], idx) => {
+      const val = Number(block[k][metricKey] || 0);
+      const y = box.y0 + idx * rowH + 6;
+      const barH = Math.max(12, rowH - 12);
+      const barW = Math.max(2, (Math.max(0, val) / maxV) * box.w);
+      text(svg, box.x0 - 10, y + barH * 0.7, label, {
+        anchor: "end", size: 10.5, fill: COLORS.ink, weight: k === "learned_mpc_vphi" ? 700 : 500,
+      });
+      add(svg, "rect", { x: box.x0, y, width: barW, height: barH, rx: 3, fill: col });
+      const valTxt =
+        metricKey === "pct_oracle_inc"
+          ? `${val.toFixed(1)}% (+${fmt(block[k].mean_inc_aud, 0)})`
+          : `+${fmt(val, 0)} AUD/wk`;
+      text(svg, box.x0 + barW + 8, y + barH * 0.7, valTxt, {
+        size: 10, fill: COLORS.ink, weight: k === "learned_mpc_vphi" ? 700 : 400,
+      });
+    });
+
+    const lmpc = block.learned_mpc_vphi;
+    const nadp = block.neural_adp;
+    const sdp = block.stationary_sdp;
+    const mpc = block.mpc_milp;
+    const vsSdp = block.neural_adp_vs_stationary_sdp;
+    readout.innerHTML = [
+      ["L-MPC + Vφ", `+${fmt(lmpc.mean_inc_aud, 0)} AUD (${lmpc.pct_oracle_inc.toFixed(1)}%)`],
+      ["Neural-ADP", `+${fmt(nadp.mean_inc_aud, 0)} AUD (${nadp.pct_oracle_inc.toFixed(1)}%)`],
+      ["N-ADP vs SDP", `${vsSdp.mean_diff_aud >= 0 ? "+" : ""}${fmt(vsSdp.mean_diff_aud, 0)} (${vsSdp.wins}/${vsSdp.n} wins)`],
+      ["Violations", `${lmpc.total_violations} / ${data.events.filter((e) => scopeKey === "all15" || (scopeKey === "nsw1_7" && e.region === "nsw1") || (scopeKey === "sa1_8" && e.region === "sa1")).reduce((s, e) => s + e.n_intervals, 0)}`],
+    ].map(([l, v]) => `<div><span>${l}</span><strong>${v}</strong></div>`).join("");
+  }
+
+  function renderCooptReplay(data) {
+    const evSel = $("cooptReplayEvent");
+    const polSel = $("cooptReplayPolicy");
+    const svg = $("cooptSocChart");
+    const readout = $("cooptReplayReadout");
+    if (!evSel || !polSel || !svg || !data.replays) return;
+
+    const evId = evSel.value;
+    const polKey = polSel.value;
+    const repPols = data.replays[evId];
+    if (!repPols || !repPols[polKey]) return;
+
+    const tr = repPols[polKey];
+    const ora = repPols.oracle_milp;
+    const evMeta = data.events.find((e) => e.event === evId);
+    const n = tr.e_mwh.length;
+    clear(svg);
+    const box = { x0: 54, y0: 18, w: 690, h: 136 };
+    axis(svg, {
+      x0: box.x0, y0: box.y0, w: box.w, h: box.h, yMin: 0, yMax: 20, ticks: 4,
+      labels: ["Day 0", "Day 2", "Day 4", "Day 6", "End"],
+      format: (v) => `${v.toFixed(0)} MWh`,
+    });
+    // Overlay solar avail (scaled to 0..20) + SOC trajectory
+    add(svg, "path", {
+      d: path(tr.solar_avail_mw, box.x0, box.y0, box.w, box.h, 0, 20),
+      fill: "none", stroke: "#d9a036", "stroke-width": 1.1, opacity: 0.55,
+    });
+    add(svg, "path", {
+      d: path(tr.e_mwh, box.x0, box.y0, box.w, box.h, 0, 20),
+      fill: "none", stroke: COLORS.teal, "stroke-width": 1.7,
+    });
+    text(svg, box.x0 + 6, box.y0 + 12, "Teal: Battery SOC (0–20 MWh) · Gold: Available Solar PV (0–20 MW)", { size: 9, fill: COLORS.muted });
+
+    if (evMeta && evMeta.policies[polKey]) {
+      const m = evMeta.policies[polKey];
+      const om = evMeta.policies.oracle_milp;
+      readout.innerHTML = [
+        ["Event", evMeta.label],
+        ["Net Total", `${fmt(m.net_total_aud, 0)} AUD`],
+        ["Inc vs Passive PV", `+${fmt(m.incremental_over_passive_aud, 0)} AUD`],
+        ["4-FCAS Rev", `${fmt(m.fcas_rev_aud, 0)} AUD`],
+        ["Clipped PV Absorbed", `${fmt(m.solar_clipped_recovered_mwh, 1)} MWh`],
+        ["Oracle Bound", `+${fmt(om.incremental_over_passive_aud, 0)} AUD · 0 viol`],
+      ].map(([l, v]) => `<div><span>${l}</span><strong>${v}</strong></div>`).join("");
+    }
+  }
+
+  function initCoopt(data) {
+    if (!data || !data.summary) return;
+    const scopeSel = $("cooptScope");
+    const metricSel = $("cooptMetric");
+    const evSel = $("cooptReplayEvent");
+    const polSel = $("cooptReplayPolicy");
+    if (!scopeSel || !evSel || !polSel) return;
+
+    Object.keys(data.replays || {}).forEach((eid) => {
+      const ev = data.events.find((e) => e.event === eid);
+      const opt = document.createElement("option");
+      opt.value = eid;
+      opt.textContent = ev ? `${ev.label} (${ev.n_intervals} steps)` : eid;
+      evSel.appendChild(opt);
+    });
+    [
+      ["learned_mpc_vphi", "Learned-MPC + Vφ"],
+      ["neural_adp", "Neural-ADP Co-Opt"],
+      ["mpc_milp", "Rolling MILP MPC"],
+      ["stationary_sdp", "Stationary SDP"],
+      ["oracle_milp", "Hindsight Oracle"],
+    ].forEach(([k, lbl]) => {
+      const opt = document.createElement("option");
+      opt.value = k;
+      opt.textContent = lbl;
+      polSel.appendChild(opt);
+    });
+
+    scopeSel.addEventListener("change", () => renderCoopt(data));
+    metricSel.addEventListener("change", () => renderCoopt(data));
+    evSel.addEventListener("change", () => renderCooptReplay(data));
+    polSel.addEventListener("change", () => renderCooptReplay(data));
+    renderCoopt(data);
+    renderCooptReplay(data);
+  }
+
   async function init() {
     renderBoundary();
     $("soc").addEventListener("input", renderBoundary);
     $("slope").addEventListener("input", renderBoundary);
     initReveal();
     try {
-      const [response, learningResponse] = await Promise.all([
+      const [response, learningResponse, cooptResponse] = await Promise.all([
         fetch("v49_data.json", { cache: "no-store" }),
         fetch("v21_learning.json", { cache: "no-store" }),
+        fetch("v50_coopt.json", { cache: "no-store" }),
       ]);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       if (!learningResponse.ok) throw new Error(`HTTP ${learningResponse.status}`);
       const data = await response.json();
       const learningData = await learningResponse.json();
+      if (cooptResponse.ok) {
+        const cooptData = await cooptResponse.json();
+        initCoopt(cooptData);
+      }
       initReplay(data);
       initFork(data);
       initBids(data);

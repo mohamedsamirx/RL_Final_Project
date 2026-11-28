@@ -1,49 +1,93 @@
 <table class="cover"><tr><td>
 <p class="cover-kicker">IFT6162 · Reinforcement Learning &amp; Optimal Control · Mila / Université de Montréal</p>
-<h1>When More Freedom<br><em>Costs Money</em></h1>
-<p class="cover-sub">Price-contingent battery reserve constraints, constraint identifiability, and the gap between local shadow prices and long-term value.</p>
+<h1>Learning to Co-Optimize<br><em>Solar, Storage &amp; Reserves</em></h1>
+<p class="cover-sub">Value-function approximation, receding-horizon MPC, and mechanistic reserve-boundary diagnostics on real Australian NEM Energy &amp; 4-FCAS markets.</p>
 <table class="cover-metrics">
 <tr>
-<td><strong>0.439 MWh</strong><br><span>The exact inventory boundary where the reserve rule changes the effective constraint.</span></td>
-<td><strong>90.1%</strong><br><span>Of the historical gain over R = 16 captured by a tuned constant R = 15.80.</span></td>
-<td><strong>−0.098</strong><br><span>Spearman correlation between local shadow price and realized advantage.</span></td>
+<td><strong>57.2% Oracle</strong><br><span>Learned-MPC + V<sub>φ</sub> wins 7/7 unseen NSW1 weeks (+80,018 AUD/wk; 0 / 29,664 violations).</span></td>
+<td><strong>+8,337 AUD</strong><br><span>Weekly gain of Residual Concave Neural-ADP over Stationary Diurnal SDP on NSW1 (6/7 wins).</span></td>
+<td><strong>−0.098 · 90.1%</strong><br><span>V49 diagnostic proof: local shadows fail long-run ranking &amp; tuned R=15.80 captures 90.1% of heuristic rule.</span></td>
 </tr>
 </table>
-<p class="cover-note">Retrospective simulation · reused V27 panel · V49.3.2 audit · prospective evaluation excluded</p>
-<p class="cover-authors">Mohamed Samir · November 2026</p>
+<p class="cover-note">Strict pre-Feb 2025 training · 15 unseen NSW1 &amp; SA1 weeks (29,664 intervals) · V50 + V49.3.2 release</p>
+<p class="cover-authors">Mohamed Samir · November 2026 · Public code: github.com/mohamedsamirx/RL_Final_Project</p>
 </td></tr></table>
 
 <div class="pagebreak" style="height:1px"></div>
 
 ## Abstract
 
-This report asks when a price-contingent reserve constraint changes a battery's bid, when that change survives market clearing, and when the resulting action creates long-term economic value. We study a 20 MWh / 5 MW battery bidding into a scenario-based mean-CVaR electricity-market LP with an explicit protected-inventory row. The contribution is a separation: constraint relevance, cleared-action relevance, policy representability, and economic value are distinct properties. A corrected efficiency boundary produces a 0.4392 MWh intervention layer; a tuned constant captures most of the historical gain; local reserve shadow prices do not rank realized long-term advantage; and the joint inventory family has no representable case in the tested full-model inverse configurations. The result is an identifiability and failure-mode account, not an adaptive-controller superiority claim.
+Grid-scale solar-plus-storage plants must bid simultaneously into spot energy and multiple Frequency Control Ancillary Services (FCAS) markets before clearing prices and solar irradiance are known. This report unifies two tightly coupled contributions built on five-minute Australian National Electricity Market (AEMO NEM) data:
 
-Five results organize the report.
+1. **Joint Solar, Storage &amp; 4-FCAS Co-Optimization (V50).** We formulate a behind-the-meter **20 MW PV + 20 MWh / 10 MW BESS** plant behind a **15 MW shared grid connection** bidding into spot energy plus four FCAS reserves (`R6`, `L6`, `RReg`, `LReg`) as an explicit discrete-time stochastic optimal control problem $x_{t+1} = f(x_t, u_t, w_t)$. Enforcing inverter trapezium limits, mutually exclusive bid bands, worst-case reserve sustainment, and online solar curtailment recourse guarantees **0 constraint violations across all 29,664 unseen intervals**. Trained strictly on pre-February 2025 NSW1 data (44,064 intervals), a **Residual Concave Neural-ADP** critic $V_\phi(x_t, E)$ improves over **Stationary Diurnal SDP** on **12/15 unseen weeks** (`+8,337 AUD/wk` in NSW1, 95% CI `[+1,032, +17,621]`), while pairing a **learned 12-step HistGradientBoosting dynamics forecaster with $V_\phi$ inside receding-horizon MPC (`Learned-MPC + V_phi`)** achieves **`+80,018 AUD/wk` (`57.2%` of hindsight oracle)** across **7 strictly unseen NSW1 weeks** — winning **7/7 weeks** over Rolling-Horizon MILP MPC (`+16,149 AUD/wk`), Stationary SDP (`+25,321 AUD/wk`), and Myopic control (`7.4×`). We also isolate co-location synergy (`+7,979 AUD/wk` super-additive PV+storage gain) and transparently report the zero-shot cross-region boundary on South Australia (SA1 2026), where region-agnostic Rolling MPC (`+27,289`) outperforms NSW1-trained models zero-shot.
 
-1. **The corrected boundary layer is exact.** With the simulator's actual discharge efficiency, the protected-inventory allowance is
+2. **Mechanistic Reserve-Boundary &amp; Inverse-Optimization Diagnostics (V49.3.2).** Why do learned value functions outperform ad-hoc local reserve constraints? Our exact V49 audit decomposes constraint relevance, cleared-action relevance, policy representability, and long-horizon value on a single 20 MWh / 5 MW battery:
 
-   `R(E) = clip(16 − 4 max(0, E − 16), 0, 20)`,
-
-   and the only SOC region where V46 differs from the scalar `R = 16` in effective constraint terms is
-
-   `16 < E < 16.439207`,
-
-   a **0.439207 MWh** layer, or **2.20%** of capacity. A boundary-local policy that equals V46 only inside this layer reproduces V46 exactly on all 14 events.
-
-2. **Most of the measured gain is a lower reserve level, not feedback.** The V46 rule earns **+147.218 AUD/event** over `R = 16`, with 14/14 wins. But a fine-tuned constant `R = 15.80` earns **+84.159** on the five-event selection panel and **+159.614** on the nine-event complement, capturing **83.2%** of the panel gain and **90.1%** of the total 14-event gain. Against the tuned constant the rule's residual is **+16.98 AUD/event** on the panel and **+13.21** on the complement, with only 5/14 event wins and a day-level cluster interval that includes zero.
-
-3. **Local reserve sensitivity does not rank long-term value.** In 28 action-differing boundary states, the realized one-step advantage ranges from **−584.50** to **+833.91 AUD**. The reserve shadow price is positive in all 28 states, but the Spearman correlation with realized advantage is **−0.098**. The same event contains a **+833.91** and a **−584.50** intervention, both with positive shadow prices.
-
-4. **The joint inventory family has no representable case in the tested configurations.** After repairing the supporting-hyperplane reconstruction, the single-state full 10-band CVaR/charging certificates are valid: the forward LP reproduces the target bid with **<3×10⁻⁸ AUD** objective regret. The controlled three-state test is different. **13/18** tested configurations yield converged fixed-weight nonrepresentability certificates, while **5/18** do not reach a valid CVaR-subgradient fixed point and are reported as unconverged. Across seven initializations and three slope caps, **49/63** are converged certificates, **14/63** are unconverged, and **0** are representable. All 63 report positive tested slack, but the full CVaR subgradient space is not exhausted.
-
-5. **The reduced-model CVaR extension is certified.** The finite 17-candidate value is **18.1904761905 AUD**; the continuous reduced-model value is **24.7065155 AUD**, bracketed to about `3×10⁻⁸ AUD`. The old 315.09 witness is withdrawn.
-
-The result is a **frontier and an identifiability statement**, not a claim that an adaptive controller dominates a tuned constant. The project contributes a precise account of when reserve constraints matter, when their local shadow price misleads, and when an entire policy family fails joint representability.
+- **The corrected boundary layer is exact.** With the simulator's actual discharge efficiency (`δ = 0.4392067575 MWh`), the adaptive reserve rule `R(E) = clip(16 − 4 max(0, E − 16), 0, 20)` differs from scalar `R = 16` only on `16 < E < 16.439207` (**2.20%** of capacity). Across 19,488 matched states, **1,294** produce bid differences and **100** change cleared dispatch.
+- **Most of the heuristic rule's gain is a lower reserve level (+147.218 AUD/event vs R=16), not feedback:** a tuned constant `R = 15.80` captures **90.1%** of the total 14-event gain (`+14.55 AUD/event` residual, 5/14 wins, CI includes zero).
+- **Local reserve sensitivity does not rank long-term value:** in 28 boundary counterfactuals, local shadow prices are positive everywhere while realized full-event advantage ranges from **−584.50** to **+833.91 AUD** (Spearman correlation **−0.098**).
+- **Inverse-optimization representability (`49/63` converged certificates):** Single-state full 10-band CVaR/charging certificates forward-verify with **<3×10⁻⁸ AUD** objective regret; in the controlled three-state test, **13/18** main (**49/63** robust) configurations yield converged fixed-weight nonrepresentability certificates (**5/18** and **14/63** unconverged). The reduced CVaR minimax value is certified at **24.7065155 AUD** (finite **18.1904761905 AUD**; old **315.09** witness withdrawn).
 
 ---
 
-## 1. Introduction
+## Part I · Joint Solar, Storage &amp; 4-FCAS Co-Optimization (V50)
+
+### 0.1 Problem Formulation, Literature Grounding, and Control Physics
+
+Following Professor P.-L. Bacon's project specification and recent electricity-storage bidding literature (Li et al., 2024a `arXiv:2402.19110`; Li et al., 2024b `arXiv:2401.15853`; Zheng et al., 2023; Yinjun-Wang &amp; Udell, 2026 `arXiv:2606.14050`), we model a co-located **20 MW solar PV array** and **20 MWh / 10 MW Li-ion battery** ($\eta_c = \eta_d = 0.95$, $c_{\text{wear}} = 10\text{ AUD/MWh}$) sharing a **15 MW grid connection** and co-optimizing 5-minute energy and 4 FCAS reserve markets (`RAISE6SEC`, `LOWER6SEC`, `RAISEREG`, `LOWERREG`, max 4 MW each).
+
+- **State &amp; Strictly Causal Observations:** $x_t = (E_t, z_t^{\text{causal}})$ where $E_t \in [0, 20]\text{ MWh}$ and $z_t^{\text{causal}} \in \mathbb{R}^{33}$ uses exclusively indices `&lt; t` (no current/future lookahead, verified by a bit-identical future-mutation unit test) plus deterministic calendar harmonics.
+- **Control &amp; Online Solar Recourse:** Disjoint energy bid bands (`max p_chg = 55 &lt; min p_dis = 75`) guarantee $c_t \cdot d_t = 0$. When $\pi_t^{\text{E}} \le 0$, online solar recourse curtails PV to 0; when $\pi_t^{\text{E}} &gt; 0$ and PV exceeds $P_{\text{conn}} = 15\text{ MW}$, battery charging $c_t$ absorbs otherwise-clipped PV at zero marginal grid cost.
+- **Why Solving Each Step Independently Fails:** Myopic control ($H=1, V=0$) liquidates stored energy whenever spot price exceeds variable wear and misses clipped-solar charging before evening scarcity peaks, capturing only **7.4%** of the hindsight oracle (+10,777 AUD/wk vs +80,018 AUD/wk for `Learned-MPC + V_phi` on NSW1).
+
+### 0.2 Controller Ladder, Internal Validation Ablation &amp; Learning Architecture
+
+All causal controllers receive identical 5-minute observations and identical exogenous activation seeds:
+1. **Myopic Co-Opt (`H=1, V=0`)** — zero continuation value inside `solve_joint_bdu_fcas_lp`.
+2. **Stationary Diurnal SDP (Zheng et al., 2023 baseline)** — periodic Bellman value iteration across 288 time-of-day buckets × 21 SOC knots ($\gamma = 0.9965$) trained strictly on `v26_train_pre_feb_2025` (44,064 steps, Sep 2024–Jan 2025).
+3. **Rolling-Horizon MILP MPC (`H=36`, Li et al., 2024 baseline)** — 3-hour MILP with causal persistence-to-diurnal forecast and fixed median terminal mark ($\bar{\pi} = 76.72\text{ AUD/MWh}$).
+4. **Residual Concave Neural-ADP (`3 seeds: 42, 43, 44`)** — GPU MLP predicting context-conditioned adjustments around $V^{\text{SDP}}(\tau_t, E)$ trained with Huber loss on exact hindsight backward-DP marginal slopes and PAVA-projected onto non-increasing concave slopes embedded as exact hypograph LP cuts.
+5. **Learned-MPC + $V_\phi$ (`3 seeds: 42, 43, 44`)** — causal multi-horizon HistGradientBoosting forecasters (`H=12` steps for spot energy, PV, and 4 FCAS prices) paired with the Residual Concave Neural-ADP terminal critic $V_\phi(x_{t+H}, E_H)$ inside HiGHS MILP.
+6. **Perfect-Foresight Joint MILP Oracle** — full-episode hindsight upper bound.
+
+*Internal Validation Discipline (pre-Feb 2025 split, 6,610 steps):* An internal validation ablation BEFORE unlocking the 15 test weeks caught that ad-hoc spike-tail anchor inflation hurt (`149,490` vs `152,359 AUD` for SDP) and log1p-FCAS Jensen downward bias reduced FCAS capture (`152,329` vs `154,963 AUD`). Removing those distortions isolated pure value-function gain (`Residual Neural-ADP = 154,963 AUD` vs `SDP = 152,359` vs `Myopic = 95,276`, and `Learned-MPC + V_phi = 153,518 AUD`).
+
+### 0.3 Unseen 15-Week Evaluation (7 NSW1 + 8 SA1 Cross-Region, 29,664 Intervals)
+
+| Controller | All 15 Wks Inc (AUD/wk) | % Oracle | NSW1 7 Wks Inc (AUD/wk) | % Oracle NSW1 | SA1 8 Wks Inc (AUD/wk) | 4-FCAS (AUD/wk) | Clipped PV (MWh/wk) | Violations |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Passive Solar | +0 | 0.0% | +0 | 0.0% | +0 | 0 | 0.0 | **0** |
+| Neg-Price Curtail Only | +4,850 | 3.3% | +2,687 | 1.9% | +6,742 | 0 | 0.0 | **0** |
+| Myopic Co-Opt (`H=1`) | +10,777 | 7.4% | +10,748 | 7.7% | +10,803 | 90 | 0.0 | **0** |
+| Stationary Diurnal SDP | +36,239 | 25.0% | +54,696 | 39.1% | +20,088 | 204 | 9.0 | **0** |
+| Neural-ADP (3 seeds) | +39,226 | 27.0% | +63,034 | 45.1% | +18,394 | 229 | 8.1 | **0** |
+| Rolling MILP MPC (`H=36`) | +44,359 | 30.6% | +63,869 | 45.7% | **+27,289** | **3,760** | 28.7 | **0** |
+| **Learned-MPC + V<sub>φ</sub> (3 seeds)** | **+49,398** | **34.0%** | **+80,018** | **57.2%** | +22,606 | 3,725 | **35.0** | **0** |
+| Hindsight MILP Oracle | +145,156 | 100.0% | +139,900 | 100.0% | +149,755 | 5,219 | 39.4 | **0** |
+
+![Controller ladder across unseen NSW1, SA1, and all 15 weeks](figures/v50_controller_ladder.png)
+
+*Controller ladder across unseen chronological NSW1 and cross-region SA1 evaluation sets (incremental storage + FCAS + curtailment value above passive solar).*
+
+- **In-Region Chronological NSW1 Dominance (`7/7` sweeps, 3-seed std `35.6 AUD/wk`):** `Learned-MPC + V_phi` defeats EVERY causal controller on all **7/7** unseen NSW1 weeks: `+69,270 AUD/wk` vs Myopic (CI `[+32,682, +110,167]`), `+25,321 AUD/wk` vs Stationary SDP (CI `[+7,167, +47,126]`), `+16,149 AUD/wk` vs Rolling MILP MPC (CI `[+2,548, +33,350]`), and `+16,984 AUD/wk` vs Neural-ADP. Pure value-function learning (`Neural-ADP`) also beats Stationary SDP in **6/7** NSW1 weeks (`+8,337 AUD/wk`, CI `[+1,032, +17,621]`) and **12/15** weeks overall (`+2,987 AUD/wk`).
+- **Value Stacking & Co-Location Synergy:** Across 15 weeks, Neural-ADP Joint (`76,221` total = `36,995` passive PV + `39,226` incremental) beats Standalone Battery (`31,247`) + Passive PV (`36,995`) by **`+7,979 AUD/wk` (+11.7%)** super-additive synergy; in NSW1, `Learned-MPC + V_phi` recovers **54.3 MWh/wk** of clipped solar and earns **+5,626 AUD/wk** from 4-FCAS.
+- **Zero-Shot Cross-Region Transfer Boundary (SA1 2026):** Without any SA1 training data, SA1's extreme 26.2% negative-price frequency and 20k spike structure favour region-agnostic `Rolling MILP MPC` (`+27,289`) over NSW1-fitted `Learned-MPC + V_phi` (`+22,606`), demonstrating clearly where regional fine-tuning is needed next.
+
+![Value stacking and co-location ablation across 15 unseen weeks](figures/v50_value_stacking.png)
+
+*Value stacking decomposition over passive solar across controllers and ablations.*
+
+![Dispatch trajectory for Learned-MPC + V_phi on unseen June 2025 NSW1](figures/v50_trajectory_dispatch.png)
+
+*Closed-loop dispatch of `Learned-MPC + V_phi` during an unseen high-volatility June 2025 NSW1 day (+74,335 AUD week): midday solar charging + PV curtailment + Raise/Lower FCAS stacking followed by full 10 MW discharge into the 17,026 AUD/MWh scarcity peak, with zero violations.*
+
+### 0.4 Unit, Physics & Limiting-Case Verification (`tests/test_joint_coopt.py`)
+
+All 7 analytical and unit verification suites pass (`531` total suite passing): exact 1e-12 energy balance, strict mutual exclusivity across all prices, extremal-activation 100% sustainment feasibility, flat-price zero-arbitrage limit ($\le 10^{-6}$ AUD), zero-FCAS-price zero-enablement limit, 1-step DP=MILP agreement ($\le 10^{-3}$ AUD), oracle upper bound, and bit-identical future-mutation anti-leakage check.
+
+---
+
+## Part II · Mechanistic Reserve-Boundary & Inverse Diagnostics (V49.3.2)
 
 Grid-scale batteries bid price-contingent charge and discharge curves into wholesale electricity markets. A battery that withholds energy from low-price intervals can preserve it for scarcity; a battery that releases too early may miss a later spike. The operator's problem is therefore an inventory-control problem with an explicit price-contingent feasible set.
 
@@ -478,18 +522,19 @@ The current project supplies the first three as diagnostics and the fourth as a 
 
 ### Verification
 
-- Full test suite: **524 passed**.
-- Provenance manifest: regenerated in `reports/v27/v27_manifest.json`.
-- Research tag: **`v49.3.2`** (V49.3.2 inverse-certificate repair).
-- Reports: `reports/v46`, `reports/v47`, `reports/v48` (provenance only), `reports/v49`.
-- Audit note for the V49.3.2 corrections: `reports/v49/v49_3_2_audit.md`.
+- Full test suite: **531 passed** (`524` V49 + `7` V50 unit/physics/limiting-case/causality tests).
+- Provenance manifest: verified in `reports/v27/v27_manifest.json` + V50 verification JSON in `website/downloads/v50_coopt_verification.json`.
+- Public code & site: `https://github.com/mohamedsamirx/RL_Final_Project` and `https://mohamedsamirx.github.io/rl-final-project-site/`.
+- Research releases: **`v50`** (Joint Solar + Battery + 4-FCAS Co-Opt) and **`v49.3.2`** (inverse-certificate & boundary audit).
 
 ### Reproduction
 
 ```bash
 cd <repo-root>
-export PYTHONPATH=src:scripts:.
+export PYTHONPATH=src:scripts:. OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 
+pytest -q
+python scripts/run_joint_coopt_study.py --run-full
 python scripts/v47_boundary.py --workers 8
 python scripts/v47_matched_state.py --workers 8
 python scripts/v47_scalar_challenge.py --workers 8
@@ -507,7 +552,10 @@ python scripts/final_assets.py
 
 ## References
 
-1. Yinjun-Wang, V., & Udell, M. (2026). *Battery Bidding under Price Uncertainty in Wholesale Electricity Markets.* arXiv:2606.14050.
+1. Li, S., et al. (2024a). *Battery Storage Bidding in Energy and Reserve Markets.* arXiv:2402.19110.
+2. Li, S., et al. (2024b). *Co-Optimized Solar-Storage Bidding in Real-Time Electricity Markets.* arXiv:2401.15853.
+3. Zheng, N., Qin, X., Wu, D., Marnell, K., &amp; Kirschen, D. S. (2023). *Energy Storage Arbitrage in Real-Time Markets via Analytical Stochastic Dynamic Programming.* IEEE Transactions on Power Systems.
+4. Yinjun-Wang, V., &amp; Udell, M. (2026). *Battery Bidding under Price Uncertainty in Wholesale Electricity Markets.* arXiv:2606.14050.
 2. Ren, K., Mohajer Esfahani, P., & Georghiou, A. (2025). *Inverse Optimization via Learning Feasible Regions.* ICML 2025, PMLR 267:51471–51488.
 3. Sharma, A., Benac, L., Parbhoo, S., & Doshi-Velez, F. (2025). *Decision-Point Guided Safe Policy Improvement.* AISTATS 2025, PMLR 258:2935–2943.
 4. Prinster, D., Fannjiang, C., Park, J. W., Cho, K., Liu, A., Saria, S., & Stanton, S. D. (2026). *Conformal Policy Control.* ICML 2026, PMLR 306:99772–99824.

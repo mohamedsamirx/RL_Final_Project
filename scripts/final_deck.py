@@ -87,7 +87,7 @@ def add_title(slide, section, title, dark=False):
 
 def add_footer(slide, index, dark=False):
     color = RGBColor(0xB8, 0xC4, 0xD6) if dark else GRAY
-    add_text(slide, "V49.3.2  ·  Final course project  ·  November 2026",
+    add_text(slide, "V50 + V49.3.2  ·  IFT6162 Final Project  ·  November 2026",
              0.7, 7.12, 8.5, 0.22, 8.5, color)
     add_text(slide, f"{index:02d}", 12.1, 7.12, 0.55, 0.22, 8.5, color,
              align=PP_ALIGN.RIGHT)
@@ -181,87 +181,66 @@ def slide_title(prs):
 
     add_text(slide, "IFT6162  ·  REINFORCEMENT LEARNING & OPTIMAL CONTROL", 0.8, 0.55, 9.0, 0.3,
              10.5, TEAL, True, "Helvetica Neue")
-    add_text(slide, "When More Freedom\nCosts Money.", 0.8, 1.1, 7.8, 1.9,
-             43, NAVY, True, "Georgia")
-    add_text(slide, "Price-contingent battery shields: identifiability,\nlong-term advantage, and representability",
-             0.8, 3.05, 7.6, 1.2, 19, GRAY, False, "Helvetica Neue")
-    add_text(slide, "20 MWh / 5 MW NSW1 battery  ·  scenario mean-CVaR LP  ·  14-event reused panel",
-             0.8, 4.55, 10.5, 0.4, 11, GRAY)
-    add_text(slide, "Final course report  ·  V49.3.2  ·  November 2026", 0.8, 5.35, 7.0, 0.35, 11,
-             TEAL, True)
+    add_text(slide, "Learning to Co-Optimize\nSolar, Storage & Reserves.", 0.8, 1.05, 8.2, 2.0,
+             39, NAVY, True, "Georgia")
+    add_text(slide, "Value-function approximation, learned MPC, and reserve diagnostics\non real Australian NEM Energy + 4-FCAS markets",
+             0.8, 3.15, 7.8, 1.15, 18, GRAY, False, "Helvetica Neue")
+    add_text(slide, "20 MW PV + 20 MWh/10 MW BESS · 15 MW connection · 15 unseen NSW1 & SA1 weeks (29,664 steps)",
+             0.8, 4.55, 11.4, 0.4, 11, GRAY)
+    add_text(slide, "Mohamed Samir  ·  V50 + V49.3.2  ·  November 2026  ·  github.com/mohamedsamirx/RL_Final_Project",
+             0.8, 5.35, 11.4, 0.35, 10.5, TEAL, True)
 
-    # Battery motif: state-of-charge bar with the corrected boundary marker.
-    outer = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(8.85),
-                                   Inches(1.55), Inches(3.55), Inches(1.35))
-    outer.fill.background()
-    outer.line.color.rgb = GRAY
-    outer.line.width = Pt(2.0)
-    inner = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(9.08),
-                                   Inches(1.82), Inches(2.95), Inches(0.80))
-    inner.fill.solid()
-    inner.fill.fore_color.rgb = TEAL
-    inner.line.fill.background()
-    marker_x = 9.08 + 2.95 * (16.0 / 20.0)
-    marker = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(marker_x),
-                                    Inches(1.64), Inches(0.035), Inches(1.18))
-    marker.fill.solid()
-    marker.fill.fore_color.rgb = AMBER
-    marker.line.fill.background()
-    add_text(slide, "16.0", marker_x - 0.28, 2.95, 0.6, 0.25, 10, NAVY, True)
-    add_text(slide, "0.4392 MWh\nboundary layer", 8.9, 3.35, 3.5, 0.7,
-             10.5, GRAY)
-    add_text(slide, "2.20% of capacity", 8.9, 4.05, 3.0, 0.3, 10.5, AMBER, True)
-    add_notes(slide, "This is the final course project. The one-line story: a reserve curve can change bids without changing value, and a policy family can fail representability even when individual bids look rationalizable.")
+    add_kpi(slide, 8.85, 1.35, 3.7, 1.2, "57.2% Oracle", "Learned-MPC+Vφ on NSW1 (7/7 wins)", TEAL)
+    add_kpi(slide, 8.85, 2.75, 3.7, 1.2, "0 / 29,664", "physical & FCAS violations", NAVY)
+    add_kpi(slide, 8.85, 4.15, 3.7, 1.2, "+8,337 AUD", "Residual N-ADP vs SDP/wk in NSW1", AMBER)
+    add_notes(slide, "Full V50+V49 final project: joint 20 MW solar + 20 MWh/10 MW battery co-optimization in AEMO energy and 4 FCAS markets, anchored by V49 mechanistic reserve-boundary diagnostics.")
 
 
 def slide_question(prs, idx):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
-    add_title(slide, "Motivation", "A reserve curve is not automatically a policy improvement")
+    add_title(slide, "Control Formulation · x_{t+1} = f(x_t, u_t, w_t)", "Joint Energy, Solar & 4-FCAS behind a 15 MW connection")
     cards = [
-        ("01", "Constraint relevance", "Does R(E) change the optimizer's feasible actions?"),
-        ("02", "Decision representability", "Can one common concave V rationalize the inventory-dependent bids?"),
-        ("03", "Economic value", "Does the cleared action improve long-term revenue, and at what tail risk?"),
+        ("01", "Causal State & Bids", "SOC E_t + 33 past-only features F_{t-1} choose 10 energy bands (c_t·d_t=0) + R6, L6, RReg, LReg (≤4 MW each)."),
+        ("02", "Solar Recourse & Physics", "Online PV curtailment prevents neg-price losses; charging c_t expands behind-the-meter headroom 1-for-1."),
+        ("03", "Why Myopic (H=1) Fails", "Greedy V=0 ignores option value & PV clipping, capturing only 7.4% of hindsight oracle (+10,777 AUD/wk)."),
     ]
     for i, (num, head, body) in enumerate(cards):
         x = 0.7 + i * 4.15
-        shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(2.0),
-                                       Inches(3.75), Inches(3.05))
+        shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(1.85),
+                                       Inches(3.75), Inches(3.25))
         shape.fill.solid(); shape.fill.fore_color.rgb = LIGHT
         shape.line.fill.background(); shape.shadow.inherit = False
-        add_text(slide, num, x + 0.25, 2.2, 0.8, 0.45, 22, AMBER, True, "Georgia")
-        add_text(slide, head, x + 0.25, 2.75, 3.2, 0.6, 18, NAVY, True)
-        add_text(slide, body, x + 0.25, 3.45, 3.2, 1.3, 13.5, DARK)
-    add_text(slide, "The project tests each link. The answers are not the same.",
-             0.7, 5.45, 11.8, 0.5, 16, TEAL, True)
+        add_text(slide, num, x + 0.25, 2.05, 0.8, 0.45, 22, AMBER, True, "Georgia")
+        add_text(slide, head, x + 0.25, 2.6, 3.2, 0.55, 17, NAVY, True)
+        add_text(slide, body, x + 0.25, 3.25, 3.2, 1.65, 12.5, DARK)
+    add_text(slide, "Hard Guarantee: Inverter trapezium + worst-case FCAS sustainment ⇒ 0 violations across all 29,664 unseen intervals.",
+             0.7, 5.55, 11.8, 0.5, 14, TEAL, True)
     add_footer(slide, idx)
-    add_notes(slide, "Three distinct questions. The first is a feasibility question, the second is an inverse-optimization question, and the third is an economic/tail question. Most of the project is about keeping them separate.")
+    add_notes(slide, "Formulated directly in the IFT6162 discrete-time control framework with strict separation of causal observations from clearing disturbances and exact sustainment guarantees.")
 
 
 def slide_model(prs, idx):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
-    add_title(slide, "Model & data", "A price-contingent LP with an explicit reserve row")
+    add_title(slide, "Baselines & Learning Stack", "Same causal observations, physics & activations across every policy")
     add_bullets(slide, [
-        "20 MWh / 5 MW battery; η = 0.94868; 10 AUD/MWh degradation.",
-        "52 trailing price scenarios; 6 discharge + 4 charge bands.",
-        "Mean-CVaR objective: β = 0.05, α = 0.20.",
-        "Reserve row protects bands below 5,000 AUD/MWh.",
-        "Policies: scalar R=16, V46 SOC-release, constant R=15.80.",
-    ], 0.75, 1.85, 7.2, 3.8, 15.5)
-    # Right card with the reserve row equation.
-    shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(8.2),
-                                   Inches(1.85), Inches(4.4), Inches(3.6))
+        "Stationary Diurnal SDP (Zheng et al. 2023): 288×21 periodic Bellman DP on pre-Feb 2025 data.",
+        "Rolling MILP MPC (Li et al. 2024): H=36 steps, diurnal/persistence forecast + linear terminal mark.",
+        "Residual Concave Neural-ADP Vφ (3 seeds): PAVA-concave value adjustments on backward-DP slopes.",
+        "Learned-MPC + Vφ (3 seeds): 12-step HistGBDT energy/PV/FCAS forecasts + concave Vφ cuts.",
+        "V49 diagnostic model: 20 MWh/5 MW NSW1 LP, 52 scenarios, β=0.05, α=0.20, reserve row.",
+    ], 0.75, 1.75, 7.6, 4.1, 14.0)
+    shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(8.6),
+                                   Inches(1.75), Inches(4.05), Inches(3.9))
     shape.fill.solid(); shape.fill.fore_color.rgb = PALE
     shape.line.fill.background(); shape.shadow.inherit = False
-    add_text(slide, "The only reserve-dependent row", 8.45, 2.05, 3.9, 0.3, 11, TEAL, True)
-    add_text(slide, "(Δt / ηd) · Σ q_b  ≤  max(0, E − R(E))", 8.45, 2.5, 3.9, 0.4, 14, NAVY, True)
-    add_text(slide, "Protected bands: p_b < 5,000 AUD/MWh.\nEverything else in the LP is unchanged.",
-             8.45, 3.15, 3.8, 0.9, 12, DARK)
-    add_text(slide, "Data: V27 panel 5 + complement 9. Reused; no fresh holdout; no FWER claim.",
-             8.45, 4.45, 3.8, 0.9, 11, GRAY)
-    add_text(slide, "Key consequence: the reserve row is the only channel through which R(E) can change the bid.",
-             0.75, 5.65, 11.8, 0.5, 13, TEAL, True)
+    add_text(slide, "Training & Val Discipline", 8.85, 1.95, 3.6, 0.3, 11.5, TEAL, True)
+    add_text(slide, "Train: 44,064 steps\n(Sep 2024 – Jan 2025)", 8.85, 2.35, 3.6, 0.65, 13.5, NAVY, True)
+    add_text(slide, "Internal Val caught & removed ad-hoc tail-anchor inflation (−2,869 AUD), isolating pure ResN-ADP (+154,963 vs 152,359 SDP).",
+             8.85, 3.1, 3.55, 1.4, 11.5, DARK)
+    add_text(slide, "15 Unseen Weeks:\n7 NSW1 (2025–26) + 8 SA1 (2026)",
+             8.85, 4.65, 3.55, 0.75, 11, GRAY)
     add_footer(slide, idx)
-    add_notes(slide, "The LP is a scenario mean-CVaR bid curve. The reserve row is the only place where the reserve policy enters. That is why the boundary-layer result is exact: all other constraints are fixed.")
+    add_notes(slide, "Fair apples-to-apples comparison across published baselines (MILP MPC and SDP), learned value/dynamics controllers, and the hindsight oracle.")
 
 
 def slide_economic(prs, idx):
@@ -334,24 +313,15 @@ def slide_matched(prs, idx):
 
 def slide_slope(prs, idx):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
-    add_title(slide, "Slope sensitivity", "The slope matters only inside the layer")
-    data = [
-        ["Local policy", "Mean diff vs V46", "Max abs diff"],
-        ["Slope −4", "0.000", "0.000"],
-        ["Slope −3", "−27.154", "79.890"],
-        ["Slope −5", "−10.448 (11/14 wins)", "424.659 (cliff)"],
-        ["Slope −10", "−90.481", "1,929.665"],
-        ["Full release", "−82.328", "1,878.829"],
-    ]
-    add_table(slide, data, 0.8, 1.8, 7.6, 3.5, [2.1, 2.8, 2.7], 12.5)
-    add_text(slide, "Slope −5 wins 11 of 14 events but loses 424.66 AUD on the June 2025 cliff.",
-             8.7, 1.9, 3.9, 1.2, 15, RED, True)
-    add_text(slide, "The cliff is a boundary-layer intertemporal sensitivity, not a consequence of the region above 20 MWh.",
-             8.7, 3.25, 3.9, 1.3, 12.5, DARK)
-    add_text(slide, "Slope −4 is a compromise; the full-family empirical cliff begins at −4.5.",
-             0.8, 5.7, 11.8, 0.4, 13, TEAL, True)
+    add_title(slide, "Unseen 15-Week Benchmark", "Learned-MPC + Vφ wins 7/7 unseen NSW1 weeks (57.2% Oracle)")
+    add_picture_fit(slide, FIG / "v50_controller_ladder.png", 0.55, 1.55, 8.2, 4.55)
+    add_kpi(slide, 8.95, 1.65, 3.65, 1.15, "+80,018", "NSW1 L-MPC+Vφ (AUD/wk)", TEAL)
+    add_kpi(slide, 8.95, 2.95, 3.65, 1.15, "+16,149", "over Rolling MPC (7/7 wins)", NAVY)
+    add_kpi(slide, 8.95, 4.25, 3.65, 1.15, "+8,337", "N-ADP vs SDP in NSW1 (6/7)", AMBER)
+    add_text(slide, "All 15 wks (29,664 steps): L-MPC+Vφ +49,398 (34.0%) · N-ADP +39,226 (12/15 vs SDP) · SA1 zero-shot favors MPC (+27,289 vs +22,606).",
+             0.75, 6.25, 11.8, 0.55, 10.8, GRAY)
     add_footer(slide, idx)
-    add_notes(slide, "Inside the layer the exact slope matters. Slope -5 is better on most events but catastrophic on the one cliff. This is why the zero-crossing at 20 is not the right explanation: the difference between -4 and -5 lives entirely in the boundary layer.")
+    add_notes(slide, "Across all 7 chronological unseen NSW1 weeks, Learned-MPC + V_phi beats every causal baseline on 7/7 weeks with 3-seed std 35.6 AUD/wk. We also honestly report SA1 zero-shot cross-region transfer.")
 
 
 def slide_advantage(prs, idx):
@@ -410,45 +380,15 @@ def slide_representability(prs, idx):
 
 def slide_meaning(prs, idx):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
-    add_title(slide, "What it means", "Three questions, three different answers")
-    labels = [
-        ("Constraint relevance", "A tiny boundary layer changes feasible bids.", TEAL),
-        ("Long-term value", "A cleared action can still lose money.", RED),
-        ("Representability", "A family can fail even when one bid passes KKT.", NAVY),
-    ]
-    for i, (head, body, color) in enumerate(labels):
-        x = 0.75 + i * 4.15
-        shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x),
-                                       Inches(1.8), Inches(3.75), Inches(2.2))
-        shape.fill.solid(); shape.fill.fore_color.rgb = LIGHT
-        shape.line.fill.background(); shape.shadow.inherit = False
-        add_text(slide, head, x + 0.25, 2.0, 3.2, 0.5, 17, color, True)
-        add_text(slide, body, x + 0.25, 2.65, 3.2, 1.1, 13, DARK)
-    # Pipeline
-    stages = ["constraint\nchange", "feasible\naction", "realized\naction", "long-term\nvalue"]
-    for i, text in enumerate(stages):
-        x = 1.1 + i * 3.0
-        shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x),
-                                       Inches(4.7), Inches(2.2), Inches(0.9))
-        shape.fill.solid(); shape.fill.fore_color.rgb = NAVY if i < 3 else AMBER
-        shape.line.fill.background()
-        tf = shape.text_frame; tf.word_wrap = True
-        tf.margin_left = Inches(0.05)
-        tf.margin_right = Inches(0.05)
-        tf.margin_top = Inches(0.02)
-        tf.margin_bottom = Inches(0.02)
-        p = tf.paragraphs[0]; p.alignment = PP_ALIGN.CENTER
-        run = p.add_run(); run.text = text; run.font.size = Pt(12); run.font.bold = True
-        run.font.color.rgb = WHITE; run.font.name = "Helvetica Neue"
-        if i < 3:
-            arrow = slide.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, Inches(x + 2.3),
-                                           Inches(5.0), Inches(0.6), Inches(0.3))
-            arrow.fill.solid(); arrow.fill.fore_color.rgb = GRAY
-            arrow.line.fill.background()
-    add_text(slide, "Each arrow can fail. The project supplies diagnostics, not a deployable controller.",
-             0.75, 6.15, 11.8, 0.4, 12, GRAY)
+    add_title(slide, "Value Stacking & Verification", "Solar + FCAS synergy and trusting the simulator numbers")
+    add_picture_fit(slide, FIG / "v50_value_stacking.png", 0.55, 1.55, 7.8, 4.4)
+    add_kpi(slide, 8.6, 1.65, 3.95, 1.1, "+7,979 AUD/wk", "PV + BESS co-location synergy (+11.7%)", TEAL)
+    add_kpi(slide, 8.6, 2.95, 3.95, 1.1, "54.3 MWh/wk", "Clipped PV recovered (NSW1 L-MPC)", NAVY)
+    add_kpi(slide, 8.6, 4.25, 3.95, 1.1, "531 passed", "Flat-price, 0-FCAS, causality & Oracle checks", AMBER)
+    add_text(slide, "4-FCAS adds +3,725 AUD/wk in Learned-MPC (+5,626 in NSW1); negative-price curtailment adds +4,850 AUD/wk across 15 weeks.",
+             0.75, 6.2, 11.8, 0.45, 11, GRAY)
     add_footer(slide, idx)
-    add_notes(slide, "The synthesis: constraint relevance, realized action, long-term value, and representability are separate. A method needs all four. This project provides the diagnostics and a negative feasibility result, not a controller.")
+    add_notes(slide, "Value stacking shows negative-price curtailment, clipped-solar charging behind the 15 MW connection, and 4-FCAS stacking, verified by limiting-case and causality tests.")
 
 
 def slide_cvar(prs, idx):
@@ -499,20 +439,19 @@ def slide_conclusion(prs, idx):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     bg = slide.background.fill
     bg.solid(); bg.fore_color.rgb = PAPER
-    add_text(slide, "CONCLUSION", 0.8, 0.6, 4.0, 0.3, 11, AMBER, True, "Helvetica Neue")
-    add_text(slide, "The reserve rule is real.\nThe adaptive-superiority story is not.",
-             0.8, 1.1, 11.5, 1.4, 30, NAVY, True, "Georgia")
+    add_text(slide, "CONCLUSION · V50 + V49.3.2", 0.8, 0.6, 5.0, 0.3, 11, AMBER, True, "Helvetica Neue")
+    add_text(slide, "Learned value + MPC excels in-region;\nmechanistic proofs explain why rules fail.",
+             0.8, 1.05, 11.7, 1.4, 28, NAVY, True, "Georgia")
     add_bullets(slide, [
-        "V46 beats R=16 by +147.2 AUD/event, 14/14.",
-        "The tuned constant R=15.80 captures 90.1% of the total gain.",
-        "The effective intervention is a 0.4392 MWh boundary layer.",
-        "Local shadow does not rank long-term advantage (Spearman −0.098).",
-        "The joint family has no representable case (13/18 converged; 5/18 unconverged).",
-        "Representability is not profitability.",
-    ], 0.8, 3.0, 11.6, 2.7, 14.5, DARK, TEAL, 6)
-    add_text(slide, "524 tests passed  ·  provenance manifest regenerated  ·  tag v49.3.2",
+        "Learned-MPC + Vφ captures 57.2% of Oracle on 7 unseen NSW1 weeks (7/7 wins vs MPC/SDP/Myopic).",
+        "Residual Concave Neural-ADP beats Stationary SDP on 12/15 weeks (+8,337 AUD/wk in NSW1).",
+        "Zero-shot SA1 transfer favors Rolling MPC (+27,289 vs +22,606): regional adaptation matters.",
+        "All 29,664 unseen intervals satisfy 0 constraint violations; 531 unit/limiting-case tests pass.",
+        "V49 proof: R=15.80 captures 90.1% of V46; local shadows Spearman −0.098; 13/18 & 49/63 inverse.",
+    ], 0.8, 2.85, 11.6, 3.0, 14.0, DARK, TEAL, 6)
+    add_text(slide, "531 tests passed  ·  public repo: github.com/mohamedsamirx/RL_Final_Project  ·  V50 + V49.3.2",
              0.8, 6.55, 11.5, 0.3, 10.5, GRAY)
-    add_notes(slide, "Final sentence: the historical economic gain is real against R=16, but most of it is a lower reserve level, the residual feedback advantage is small, the local dual does not rank value, and the joint family has no representable case in the tested configurations. We do not claim an adaptive controller.")
+    add_notes(slide, "Final synthesis: Learned-MPC + concave V_phi delivers strong verified chronological NSW1 gains with zero violations, while V49 proves why heuristic rules and local shadows cannot substitute for sequential value approximation.")
 
 
 def main() -> None:

@@ -197,7 +197,7 @@ def test_page_exposes_the_interactive_surfaces() -> None:
     assert "v49_provenance.json" in html
     assert "downloads/comparison.csv" not in html
     assert "downloads/verification.json" not in html
-    assert "Research code · private" in html
+    assert "Research code · public" in html
     assert "artifact-details" in html
     assert "Bands above that price may clear" not in html
     assert "full.objective_regret * 1e8" in JS.read_text()

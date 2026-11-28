@@ -25,37 +25,96 @@
   <section class="hero" id="top">
     <div class="hero-copy reveal">
       <p class="kicker">IFT6162 · Reinforcement Learning &amp; Optimal Control · Mila / Université de Montréal</p>
-      <h1>When does a constraint <em>improve a policy?</em></h1>
-      <p class="lede">In a price-taking battery simulation, a tuned fixed reserve captures 90.1% of the state-dependent rule’s gain over a fixed 16 MWh reserve.</p>
+      <h1>Learning to Co-Optimize <em>Solar, Storage &amp; Reserves.</em></h1>
+      <p class="lede">On 15 strictly unseen AEMO weeks (NSW1 + SA1), pairing learned multi-step GBDT forecasts with concave Residual Neural-ADP value cuts captures <b>57.2% of hindsight oracle value in NSW1</b> (+80,018 AUD/wk, 7/7 wins over Rolling MILP MPC &amp; Stationary SDP) with <b>0 / 29,664 constraint violations</b>.</p>
       <div class="hero-actions">
         <a class="btn" href="downloads/solar-storage-poster.pdf">Download A1 poster</a>
-        <a href="#boundary">Explore the boundary</a>
+        <a href="#coopt">Explore Co-Opt Lab</a>
       </div>
     </div>
-    <aside class="hero-panel reveal" id="results" aria-label="Mean gain of the state-dependent reserve rule">
-      <p class="micro">Mean gain of the state-dependent rule</p>
+    <aside class="hero-panel reveal" id="results" aria-label="Unseen co-optimization and boundary diagnostics">
+      <p class="micro">Unseen 15-week benchmark · Learned-MPC + V<sub>φ</sub></p>
       <div class="baseline-pair">
-        <div><strong>+147.22</strong><span>AUD/event vs fixed 16 MWh</span><small>14/14 wins</small></div>
-        <div><strong>+14.55</strong><span>AUD/event vs tuned 15.80 MWh</span><small>5/14 wins</small></div>
+        <div><strong>+80,018</strong><span>AUD/wk incremental · NSW1 (7 wks)</span><small>57.2% of Oracle · 7/7 wins vs MPC &amp; SDP</small></div>
+        <div><strong>0 / 29,664</strong><span>physical &amp; reserve violations</span><small>15 unseen NSW1+SA1 wks · +49,398 mean</small></div>
       </div>
-      <p class="fine">Same 14 reused historical events. The 95% event-cluster bootstrap CI for mean daily residual gain is [−3.30, +8.04] AUD/day.</p>
-      <a href="#atlas">Compare all 14 events</a>
+      <p class="fine">Plus full V49.3.2 reserve diagnostics: R<sub>V46</sub> vs R=16 (+147.22 AUD/event; tuned 15.80 captures 90.1%, +14.55 AUD/event residual, 5/14 wins, CI [−3.30, +8.04] AUD/day).</p>
+      <a href="#coopt">Inspect 15-week Co-Opt results</a>
     </aside>
   </section>
 
   <section class="metrics review-path" aria-label="Start here">
-    <article><a href="#system"><strong>How bids clear</strong></a><span>The battery commits offers before seeing the price. Cleared bids change stored energy.</span></article>
-    <article><a href="#boundary"><strong>0.4392 MWh</strong></a><span>The stored-energy range where the rule changes the effective limit versus the fixed 16 MWh reserve.</span></article>
-    <article><a href="#counterfactual"><strong>−584.50 / +833.91 AUD</strong></a><span>Two positive local shadow prices lead to opposite full-event values.</span></article>
+    <article><a href="#coopt"><strong>57.2% of Oracle</strong></a><span>Learned-MPC + V<sub>φ</sub> wins 7/7 unseen NSW1 weeks (+16,149 over Rolling MPC, 7.4× Myopic).</span></article>
+    <article><a href="#boundary"><strong>0.4392 MWh</strong></a><span>Exact V49 reserve boundary layer where local heuristics saturate while 15.80 captures 90.1%.</span></article>
+    <article><a href="#counterfactual"><strong>−584.50 / +833.91 AUD</strong></a><span>Two positive local shadow prices lead to opposite full-event values (Spearman −0.098).</span></article>
   </section>
 
   <nav class="parts-nav reveal" aria-label="Research narrative">
-    <a href="#system"><span>I</span>Problem</a>
-    <a href="#learning"><span>II</span>What we built</a>
-    <a href="#replay"><span>III</span>Experiments</a>
-    <a href="#counterfactual"><span>IV</span>What we found</a>
-    <a href="#ledger"><span>V</span>What comes next</a>
+    <a href="#coopt"><span>0</span>Joint Co-Opt Lab</a>
+    <a href="#system"><span>I</span>Control Model</a>
+    <a href="#learning"><span>II</span>Value Critics</a>
+    <a href="#replay"><span>III</span>V49 Diagnostics</a>
+    <a href="#evidence"><span>IV</span>Code &amp; Proofs</a>
   </nav>
+
+  <section class="section" id="coopt">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">V50 Co-Optimization · 20 MW PV + 20 MWh/10 MW BESS · 15 MW Connection · 4 FCAS</p>
+        <h2>Joint Solar, Battery &amp; Reserve Co-Optimization on 15 Unseen Weeks.</h2>
+      </div>
+      <p>All controllers use identical strictly causal observations (<code>t−1</code> lags &amp; diurnal harmonics), identical physics (exact worst-case FCAS sustainment &amp; online solar curtailment), and identical exogenous activation seeds over 29,664 unseen 5-minute intervals.</p>
+    </div>
+
+    <div class="evidence-grid">
+      <article class="evidence-card reveal">
+        <span class="tag teal">In-Region NSW1 (7 wks)</span>
+        <h3>7/7 Wins · +80,018 AUD/wk</h3>
+        <p>Learned-MPC + V<sub>φ</sub> captures 57.2% of hindsight oracle value vs 45.7% for Rolling MILP MPC (+16,149 AUD/wk gap, 95% CI [+2,548, +33,350]) and 39.1% for Stationary Diurnal SDP.</p>
+      </article>
+      <article class="evidence-card reveal">
+        <span class="tag teal">Concave Residual ADP</span>
+        <h3>12/15 Wins over SDP</h3>
+        <p>Embedding the 3-seed GPU residual concave critic directly into single-step BDU+FCAS LP adds +8,337 AUD/wk (6/7 wins, CI [+1,032, +17,621]) in NSW1 and +2,987 AUD/wk across all 15 weeks.</p>
+      </article>
+      <article class="evidence-card reveal">
+        <span class="tag rust">Zero-Shot SA1 Boundary</span>
+        <h3>Regime-Shift Finding</h3>
+        <p>Without SA1 training, NSW1-fitted models trail region-agnostic Rolling MPC (+27,289 vs +22,606 AUD/wk) under SA1’s 26.2% negative-price regime — pinpointing cross-region adaptation as key.</p>
+      </article>
+    </div>
+
+    <div class="learning-lab reveal">
+      <aside class="lab-controls">
+        <p class="micro">15-Week Unseen Explorer</p>
+        <label for="cooptScope">Evaluation Scope</label>
+        <select id="cooptScope">
+          <option value="all15">All 15 Unseen Weeks (NSW1 + SA1)</option>
+          <option value="nsw1_7">NSW1 Chronological Holdout (7 wks)</option>
+          <option value="sa1_8">SA1 Cross-Region Transfer (8 wks)</option>
+        </select>
+        <label for="cooptMetric" class="control-label">Metric View</label>
+        <select id="cooptMetric">
+          <option value="pct_oracle_inc">% of Hindsight Oracle (Incremental)</option>
+          <option value="mean_inc_aud">Mean Incremental Gain (AUD/wk)</option>
+          <option value="mean_fcas_aud">Mean 4-FCAS Revenue (AUD/wk)</option>
+        </select>
+        <div class="rule-note">Co-locating 20 MW PV + 20 MWh BESS behind 15 MW unlocks +4,850 AUD/wk neg-price curtailment, +3,725 AUD/wk FCAS (L-MPC), and +7,979 AUD/wk (+11.7%) super-additive synergy over separate assets.</div>
+        <div class="replay-readout" id="cooptScopeReadout" aria-live="polite"></div>
+      </aside>
+      <div class="learning-charts">
+        <div class="chart-card"><h3>Controller Ladder (Myopic → MPC → SDP → Neural-ADP → Learned-MPC + V<sub>φ</sub> → Oracle)</h3><svg id="cooptLadderChart" viewBox="0 0 760 250" role="img" aria-label="Controller comparison chart across unseen evaluation scopes"></svg></div>
+        <div class="chart-card"><h3>Unseen Trajectory Dispatch Replay (Solar + Battery + 4-FCAS + SOC)</h3>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px;font-size:13px">
+            <label>Event <select id="cooptReplayEvent"></select></label>
+            <label>Policy <select id="cooptReplayPolicy"></select></label>
+          </div>
+          <svg id="cooptSocChart" viewBox="0 0 760 190" role="img" aria-label="Unseen trajectory SOC and cumulative value replay"></svg>
+          <div class="replay-readout" id="cooptReplayReadout" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="section" id="system">
     <div class="section-head reveal">
@@ -519,16 +578,18 @@
 
     <div class="downloads primary-downloads reveal" aria-label="Primary links">
       <a class="download" href="downloads/solar-storage-poster.pdf">Scientific poster · A1 PDF ↗</a>
-      <a class="download" href="https://github.com/mohamedsamirx/RL_Final_Project">Research code · private ↗</a>
+      <a class="download" href="https://github.com/mohamedsamirx/RL_Final_Project">Research code · public ↗</a>
     </div>
 
     <details class="artifact-details reveal">
-      <summary>Research artifacts and reproducibility</summary>
+      <summary>Research artifacts and reproducibility (V50 Co-Opt + V49.3.2)</summary>
       <div class="downloads" aria-label="Research artifacts">
         <a class="download" href="downloads/presentation.pdf">Slides PDF ↗</a>
+        <a class="download" href="downloads/v50_coopt_events15.csv">V50 15-week Co-Opt CSV ↓</a>
+        <a class="download" href="downloads/v50_coopt_verification.json">V50 verification JSON ↗</a>
         <a class="download" href="downloads/v49_events14.csv">V49 14-event results CSV ↓</a>
         <a class="download" href="downloads/v49_verification.json">V49 verification JSON ↗</a>
-        <a class="download" href="downloads/v49_provenance.json">V49 SHA256 provenance ↗</a>
+        <a class="download" href="downloads/v49_provenance.json">SHA256 provenance ↗</a>
         <a class="download" href="https://github.com/mohamedsamirx/rl-final-project-site">Public site source code ↗</a>
         <a class="download" href="downloads/CODE_ACCESS.md">Code access note ↗</a>
       </div>
@@ -537,8 +598,8 @@
 </main>
 
 <footer class="site-footer">
-  <div>BOUNDARY / BATTERY · IFT6162 final project · Mohamed Samir · November 2026</div>
-  <div><a href="https://github.com/mohamedsamirx/rl-final-project-site">Public site source code</a> · <a href="https://github.com/mohamedsamirx/RL_Final_Project">Research code (private; access on request)</a></div>
+  <div>SOLAR + STORAGE CO-OPT · IFT6162 final project · Mohamed Samir · November 2026</div>
+  <div><a href="https://github.com/mohamedsamirx/rl-final-project-site">Public site source code</a> · <a href="https://github.com/mohamedsamirx/RL_Final_Project">Research code (public)</a></div>
 </footer>
 </body>
 </html>

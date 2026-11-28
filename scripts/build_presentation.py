@@ -30,7 +30,7 @@ def main():
     DEST.mkdir(parents=True, exist_ok=True)
     for name in (
         "index.html", "style.css", "app.js",
-        "v49.css", "v49.js", "v49_data.json", "v21_learning.json",
+        "v49.css", "v49.js", "v49_data.json", "v21_learning.json", "v50_coopt.json",
         "reserve_selector.html", "dynamics.html", "theory.html", "dynamics.js",
     ):
         shutil.copyfile(ROOT / "website" / name, DEST / name)
@@ -94,6 +94,8 @@ def main():
             "v49_events14.csv",
             "v49_verification.json",
             "v49_provenance.json",
+            "v50_coopt_events15.csv",
+            "v50_coopt_verification.json",
             "CODE_ACCESS.md",
         ):
             source = final_downloads / name
