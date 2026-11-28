@@ -998,6 +998,7 @@
   // V50 Joint Solar+Battery+FCAS Co-Opt Lab -----------------------------
   const COOPT_LABELS = [
     ["myopic_coopt", "Myopic (H=1)", "#8b8980"],
+    ["learned_mpc_no_vphi", "L-MPC (no Vφ)", "#9c8266"],
     ["stationary_sdp", "Stationary SDP", COLORS.slate],
     ["neural_adp", "Neural-ADP Co-Opt", "#2b7a78"],
     ["mpc_milp", "Rolling MILP MPC", "#c46d1b"],
@@ -1010,18 +1011,51 @@
     const metricSel = $("cooptMetric");
     const svg = $("cooptLadderChart");
     const readout = $("cooptScopeReadout");
+    const abStrip = $("cooptAblationStrip");
+    const tbl = $("cooptEventTable");
     if (!scopeSel || !metricSel || !svg || !data || !data.summary) return;
 
     const scopeKey = scopeSel.value;
     const metricKey = metricSel.value;
     const block = data.summary[scopeKey];
+    const abl = data.ablations || {};
+    const fvp = (abl.forecast_vs_vphi || {})[scopeKey] || {};
+    const sa1a = abl.sa1_regional_adaptation || {};
     if (!block) return;
 
+    if (abStrip) {
+      const vg = (fvp.vphi_gain_over_no_vphi || {});
+      const adL = ((sa1a.adapted_sa1_8 || {}).sa1_adapted_learned_mpc_vphi || {});
+      const adC = ((sa1a.contrasts || {}).sa1_adapted_nadp_vs_zero_shot_nadp || {});
+      abStrip.innerHTML = [
+        ["Vφ Contribution (this scope)", `${vg.mean_aud >= 0 ? "+" : ""}${fmt(vg.mean_aud || 0, 0)} AUD/wk (${vg.wins || 0}/${vg.n || 0} wins)`],
+        ["SA1 Adaptation (L-MPC+Vφ)", `+22,606 → +${fmt(adL.mean_inc_aud || 0, 0)} AUD/wk (${(adL.pct_oracle_inc || 0).toFixed(1)}% Ora)`],
+        ["SA1 Adapted N-ADP vs Zero-Shot", `+${fmt(adC.mean_diff_aud || 0, 0)} AUD/wk (${adC.wins || 0}/${adC.n || 8} wins)`],
+      ].map(([l, v]) => `<div><span>${l}</span><strong>${v}</strong></div>`).join("");
+    }
+
+    const rowData = COOPT_LABELS.map(([k, lbl, col]) => {
+      if (k === "learned_mpc_no_vphi") {
+        const noV = fvp.learned_mpc_no_vphi_mean_inc_aud || 0;
+        const pct = fvp.learned_mpc_no_vphi_pct_oracle || 0;
+        const fcas = data.events
+          .filter((e) => scopeKey === "all15" || (scopeKey === "nsw1_7" && e.region === "nsw1") || (scopeKey === "sa1_8" && e.region === "sa1"))
+          .reduce((s, e, _, arr) => s + ((e.policies.learned_mpc_no_vphi || {}).fcas_rev_aud || 0) / arr.length, 0);
+        return [k, lbl, col, { pct_oracle_inc: pct, mean_inc_aud: noV, mean_fcas_aud: fcas }];
+      }
+      return [k, lbl, col, block[k]];
+    });
+    if (scopeKey === "sa1_8" && sa1a.adapted_sa1_8) {
+      rowData.splice(rowData.length - 1, 0, [
+        "sa1_adapted_learned_mpc_vphi", "SA1-Adapted L-MPC+Vφ", "#0f766e", sa1a.adapted_sa1_8.sa1_adapted_learned_mpc_vphi,
+      ]);
+    }
+
     clear(svg);
-    const box = { x0: 158, y0: 22, w: 500, h: 196 };
-    const vals = COOPT_LABELS.map(([k]) => Number(block[k][metricKey] || 0));
-    const maxV = Math.max(10, ...vals) * 1.16;
-    const rowH = box.h / COOPT_LABELS.length;
+    const box = { x0: 162, y0: 20, w: 492, h: 218 };
+    const vals = rowData.map(([, , , obj]) => Number(obj[metricKey] || 0));
+    const maxV = Math.max(10, ...vals) * 1.18;
+    const rowH = box.h / rowData.length;
 
     [0, 0.25, 0.5, 0.75, 1.0].forEach((f) => {
       const gx = box.x0 + box.w * f;
@@ -1031,28 +1065,27 @@
       text(svg, gx, box.y0 + box.h + 15, lbl, { anchor: "middle", size: 9 });
     });
 
-    COOPT_LABELS.forEach(([k, label, col], idx) => {
-      const val = Number(block[k][metricKey] || 0);
-      const y = box.y0 + idx * rowH + 6;
-      const barH = Math.max(12, rowH - 12);
+    rowData.forEach(([k, label, col, obj], idx) => {
+      const val = Number(obj[metricKey] || 0);
+      const y = box.y0 + idx * rowH + 5;
+      const barH = Math.max(11, rowH - 10);
       const barW = Math.max(2, (Math.max(0, val) / maxV) * box.w);
-      text(svg, box.x0 - 10, y + barH * 0.7, label, {
-        anchor: "end", size: 10.5, fill: COLORS.ink, weight: k === "learned_mpc_vphi" ? 700 : 500,
+      const bold = k === "learned_mpc_vphi" || k === "sa1_adapted_learned_mpc_vphi";
+      text(svg, box.x0 - 10, y + barH * 0.72, label, {
+        anchor: "end", size: 10.2, fill: COLORS.ink, weight: bold ? 700 : 500,
       });
       add(svg, "rect", { x: box.x0, y, width: barW, height: barH, rx: 3, fill: col });
       const valTxt =
         metricKey === "pct_oracle_inc"
-          ? `${val.toFixed(1)}% (+${fmt(block[k].mean_inc_aud, 0)})`
+          ? `${val.toFixed(1)}% (+${fmt(obj.mean_inc_aud, 0)})`
           : `+${fmt(val, 0)} AUD/wk`;
-      text(svg, box.x0 + barW + 8, y + barH * 0.7, valTxt, {
-        size: 10, fill: COLORS.ink, weight: k === "learned_mpc_vphi" ? 700 : 400,
+      text(svg, box.x0 + barW + 8, y + barH * 0.72, valTxt, {
+        size: 9.8, fill: COLORS.ink, weight: bold ? 700 : 400,
       });
     });
 
     const lmpc = block.learned_mpc_vphi;
     const nadp = block.neural_adp;
-    const sdp = block.stationary_sdp;
-    const mpc = block.mpc_milp;
     const vsSdp = block.neural_adp_vs_stationary_sdp;
     readout.innerHTML = [
       ["L-MPC + Vφ", `+${fmt(lmpc.mean_inc_aud, 0)} AUD (${lmpc.pct_oracle_inc.toFixed(1)}%)`],
@@ -1060,41 +1093,114 @@
       ["N-ADP vs SDP", `${vsSdp.mean_diff_aud >= 0 ? "+" : ""}${fmt(vsSdp.mean_diff_aud, 0)} (${vsSdp.wins}/${vsSdp.n} wins)`],
       ["Violations", `${lmpc.total_violations} / ${data.events.filter((e) => scopeKey === "all15" || (scopeKey === "nsw1_7" && e.region === "nsw1") || (scopeKey === "sa1_8" && e.region === "sa1")).reduce((s, e) => s + e.n_intervals, 0)}`],
     ].map(([l, v]) => `<div><span>${l}</span><strong>${v}</strong></div>`).join("");
+
+    if (tbl) {
+      const evList = data.events.filter(
+        (e) => scopeKey === "all15" || (scopeKey === "nsw1_7" && e.region === "nsw1") || (scopeKey === "sa1_8" && e.region === "sa1")
+      );
+      const showAdapt = scopeKey !== "nsw1_7";
+      let htmlStr = "<thead><tr><th>Event</th><th>Reg</th><th>Peak RRP</th><th>Myopic</th><th>SDP</th><th>Roll MPC</th><th>L-MPC(no V)</th><th>L-MPC+Vφ</th>";
+      if (showAdapt) htmlStr += "<th>SA1-Adapt L-MPC+Vφ</th>";
+      htmlStr += "<th>Oracle</th><th>Viol</th></tr></thead><tbody>";
+      evList.forEach((ev) => {
+        const p = ev.policies;
+        const my = p.myopic_coopt.incremental_over_passive_aud;
+        const sd = p.stationary_sdp.incremental_over_passive_aud;
+        const rm = p.mpc_milp.incremental_over_passive_aud;
+        const nv = (p.learned_mpc_no_vphi || {}).incremental_over_passive_aud || 0;
+        const lm = p.learned_mpc_vphi.incremental_over_passive_aud;
+        const ad = (p.sa1_adapted_learned_mpc_vphi || {}).incremental_over_passive_aud;
+        const or = p.oracle_milp.incremental_over_passive_aud;
+        const bestCausal = Math.max(my, sd, rm, nv, lm, ad || -1e9);
+        const cls = (v) => (Math.abs(v - bestCausal) < 1 ? ' class="best"' : "");
+        htmlStr += `<tr><td>${ev.label}</td><td>${ev.region.toUpperCase()}</td><td>${fmt(ev.rrp_max, 0)}</td>`
+          + `<td${cls(my)}>${fmt(my, 0)}</td><td${cls(sd)}>${fmt(sd, 0)}</td><td${cls(rm)}>${fmt(rm, 0)}</td>`
+          + `<td${cls(nv)}>${fmt(nv, 0)}</td><td${cls(lm)}>${fmt(lm, 0)}</td>`;
+        if (showAdapt) htmlStr += `<td${ad != null ? cls(ad) : ""}>${ad != null ? fmt(ad, 0) : "—"}</td>`;
+        htmlStr += `<td>${fmt(or, 0)}</td><td>0</td></tr>`;
+      });
+      htmlStr += "</tbody>";
+      tbl.innerHTML = htmlStr;
+    }
   }
 
   function renderCooptReplay(data) {
     const evSel = $("cooptReplayEvent");
     const polSel = $("cooptReplayPolicy");
-    const svg = $("cooptSocChart");
+    const zoomSel = $("cooptReplayZoom");
+    const svgPow = $("cooptPowerChart");
+    const svgSoc = $("cooptSocChart");
     const readout = $("cooptReplayReadout");
-    if (!evSel || !polSel || !svg || !data.replays) return;
+    if (!evSel || !polSel || !svgSoc || !data.replays) return;
 
     const evId = evSel.value;
     const polKey = polSel.value;
+    const zoom = zoomSel ? zoomSel.value : "peak24";
     const repPols = data.replays[evId];
     if (!repPols || !repPols[polKey]) return;
 
     const tr = repPols[polKey];
-    const ora = repPols.oracle_milp;
     const evMeta = data.events.find((e) => e.event === evId);
-    const n = tr.e_mwh.length;
-    clear(svg);
-    const box = { x0: 54, y0: 18, w: 690, h: 136 };
-    axis(svg, {
+    const totalN = tr.e_mwh.length;
+    let s0 = 0;
+    let s1 = totalN;
+    if (zoom === "peak24" && totalN > 288) {
+      let peakI = 0;
+      let peakVal = -1e9;
+      for (let i = 0; i < totalN; i += 1) {
+        if (tr.rrp[i] > peakVal) { peakVal = tr.rrp[i]; peakI = i; }
+      }
+      s0 = Math.max(0, Math.min(totalN - 288, peakI - 144));
+      s1 = s0 + 288;
+    }
+
+    const rrpSl = tr.rrp.slice(s0, s1);
+    const eSl = tr.e_mwh.slice(s0, s1);
+    const solSl = tr.solar_avail_mw.slice(s0, s1);
+    const netBat = [];
+    const fcasR = [];
+    const fcasL = [];
+    const rrpScaled = [];
+    for (let i = s0; i < s1; i += 1) {
+      netBat.push(tr.d_mw[i] - tr.c_mw[i]);
+      fcasR.push(tr.r_r6[i] + tr.r_rreg[i]);
+      fcasL.push(-(tr.r_l6[i] + tr.r_lreg[i]));
+      rrpScaled.push(Math.max(-10, Math.min(10, tr.rrp[i] / 250)));
+    }
+    const labels = zoom === "peak24"
+      ? ["0h", "6h", "12h", "18h", "24h"]
+      : ["Day 0", "Day 2", "Day 4", "Day 6", "End"];
+
+    if (svgPow) {
+      clear(svgPow);
+      const boxP = { x0: 54, y0: 22, w: 690, h: 132 };
+      axis(svgPow, {
+        x0: boxP.x0, y0: boxP.y0, w: boxP.w, h: boxP.h, yMin: -10.5, yMax: 10.5, ticks: 4,
+        labels, format: (v) => `${v >= 0 ? "+" : ""}${v.toFixed(0)} MW`,
+      });
+      line(svgPow, boxP.x0, boxP.y0 + boxP.h / 2, boxP.x0 + boxP.w, boxP.y0 + boxP.h / 2, COLORS.line, 1);
+      add(svgPow, "path", { d: path(rrpScaled, boxP.x0, boxP.y0, boxP.w, boxP.h, -10.5, 10.5), fill: "none", stroke: COLORS.rust, "stroke-width": 1.1, opacity: 0.7 });
+      add(svgPow, "path", { d: path(fcasR, boxP.x0, boxP.y0, boxP.w, boxP.h, -10.5, 10.5), fill: "none", stroke: "#0ea5a4", "stroke-width": 1.1, "stroke-dasharray": "4 3" });
+      add(svgPow, "path", { d: path(fcasL, boxP.x0, boxP.y0, boxP.w, boxP.h, -10.5, 10.5), fill: "none", stroke: COLORS.slate, "stroke-width": 1.1, "stroke-dasharray": "2 3" });
+      add(svgPow, "path", { d: path(netBat, boxP.x0, boxP.y0, boxP.w, boxP.h, -10.5, 10.5), fill: "none", stroke: COLORS.ink, "stroke-width": 1.6 });
+      text(svgPow, boxP.x0 + 6, boxP.y0 + 11, "Ink: Battery (+Dis/−Chg MW) · Dashed Teal/Slate: Raise/Lower FCAS · Rust: RRP/250 (clipped ±2.5k)", { size: 9, fill: COLORS.muted });
+    }
+
+    clear(svgSoc);
+    const box = { x0: 54, y0: 18, w: 690, h: 122 };
+    axis(svgSoc, {
       x0: box.x0, y0: box.y0, w: box.w, h: box.h, yMin: 0, yMax: 20, ticks: 4,
-      labels: ["Day 0", "Day 2", "Day 4", "Day 6", "End"],
-      format: (v) => `${v.toFixed(0)} MWh`,
+      labels, format: (v) => `${v.toFixed(0)} MWh`,
     });
-    // Overlay solar avail (scaled to 0..20) + SOC trajectory
-    add(svg, "path", {
-      d: path(tr.solar_avail_mw, box.x0, box.y0, box.w, box.h, 0, 20),
-      fill: "none", stroke: "#d9a036", "stroke-width": 1.1, opacity: 0.55,
+    add(svgSoc, "path", {
+      d: path(solSl, box.x0, box.y0, box.w, box.h, 0, 20),
+      fill: "none", stroke: "#d9a036", "stroke-width": 1.2, opacity: 0.65,
     });
-    add(svg, "path", {
-      d: path(tr.e_mwh, box.x0, box.y0, box.w, box.h, 0, 20),
-      fill: "none", stroke: COLORS.teal, "stroke-width": 1.7,
+    add(svgSoc, "path", {
+      d: path(eSl, box.x0, box.y0, box.w, box.h, 0, 20),
+      fill: "none", stroke: COLORS.teal, "stroke-width": 1.8,
     });
-    text(svg, box.x0 + 6, box.y0 + 12, "Teal: Battery SOC (0–20 MWh) · Gold: Available Solar PV (0–20 MW)", { size: 9, fill: COLORS.muted });
+    text(svgSoc, box.x0 + 6, box.y0 + 12, "Teal: Battery SOC (0–20 MWh) · Gold: Available Solar PV (0–20 MW) · Max RRP in view: " + fmt(Math.max(...rrpSl), 0) + " AUD/MWh", { size: 9, fill: COLORS.muted });
 
     if (evMeta && evMeta.policies[polKey]) {
       const m = evMeta.policies[polKey];
@@ -1116,6 +1222,7 @@
     const metricSel = $("cooptMetric");
     const evSel = $("cooptReplayEvent");
     const polSel = $("cooptReplayPolicy");
+    const zoomSel = $("cooptReplayZoom");
     if (!scopeSel || !evSel || !polSel) return;
 
     Object.keys(data.replays || {}).forEach((eid) => {
@@ -1142,6 +1249,7 @@
     metricSel.addEventListener("change", () => renderCoopt(data));
     evSel.addEventListener("change", () => renderCooptReplay(data));
     polSel.addEventListener("change", () => renderCooptReplay(data));
+    if (zoomSel) zoomSel.addEventListener("change", () => renderCooptReplay(data));
     renderCoopt(data);
     renderCooptReplay(data);
   }

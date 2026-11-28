@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "release": "V50",
+  "release": "V50.1",
   "events_total": 15,
   "events_nsw1": 7,
   "events_sa1": 8,
@@ -550,6 +550,220 @@
           -105.14,
           215.01
         ]
+      }
+    }
+  },
+  "ablations": {
+    "schema": 1,
+    "release": "V50.1",
+    "forecast_vs_vphi": {
+      "all15": {
+        "mpc_milp_mean_inc_aud": 44359.44,
+        "learned_mpc_no_vphi_mean_inc_aud": 36458.84,
+        "learned_mpc_no_vphi_pct_oracle": 25.12,
+        "learned_mpc_vphi_mean_inc_aud": 49398.11,
+        "learned_mpc_vphi_pct_oracle": 34.03,
+        "forecast_gain_over_mpc": {
+          "mean_aud": -7900.61,
+          "wins": 6,
+          "n": 15,
+          "ci95": [
+            -17560.04,
+            464.44
+          ]
+        },
+        "vphi_gain_over_no_vphi": {
+          "mean_aud": 12939.27,
+          "wins": 14,
+          "n": 15,
+          "ci95": [
+            4700.26,
+            23113.17
+          ]
+        },
+        "total_gain_over_mpc": {
+          "mean_aud": 5038.67,
+          "wins": 11,
+          "n": 15,
+          "ci95": [
+            -4686.12,
+            16204.49
+          ]
+        },
+        "total_violations": 0
+      },
+      "nsw1_7": {
+        "mpc_milp_mean_inc_aud": 63869.07,
+        "learned_mpc_no_vphi_mean_inc_aud": 62738.15,
+        "learned_mpc_no_vphi_pct_oracle": 44.85,
+        "learned_mpc_vphi_mean_inc_aud": 80017.62,
+        "learned_mpc_vphi_pct_oracle": 57.2,
+        "forecast_gain_over_mpc": {
+          "mean_aud": -1130.93,
+          "wins": 3,
+          "n": 7,
+          "ci95": [
+            -9110.25,
+            7287.61
+          ]
+        },
+        "vphi_gain_over_no_vphi": {
+          "mean_aud": 17279.47,
+          "wins": 7,
+          "n": 7,
+          "ci95": [
+            3342.93,
+            34036.83
+          ]
+        },
+        "total_gain_over_mpc": {
+          "mean_aud": 16148.54,
+          "wins": 7,
+          "n": 7,
+          "ci95": [
+            2548.28,
+            33349.87
+          ]
+        },
+        "total_violations": 0
+      },
+      "sa1_8": {
+        "mpc_milp_mean_inc_aud": 27288.51,
+        "learned_mpc_no_vphi_mean_inc_aud": 13464.44,
+        "learned_mpc_no_vphi_pct_oracle": 8.99,
+        "learned_mpc_vphi_mean_inc_aud": 22606.04,
+        "learned_mpc_vphi_pct_oracle": 15.1,
+        "forecast_gain_over_mpc": {
+          "mean_aud": -13824.07,
+          "wins": 3,
+          "n": 8,
+          "ci95": [
+            -28327.32,
+            -494.22
+          ]
+        },
+        "vphi_gain_over_no_vphi": {
+          "mean_aud": 9141.6,
+          "wins": 7,
+          "n": 8,
+          "ci95": [
+            1635.96,
+            19664.43
+          ]
+        },
+        "total_gain_over_mpc": {
+          "mean_aud": -4682.47,
+          "wins": 4,
+          "n": 8,
+          "ci95": [
+            -14925.82,
+            4280.91
+          ]
+        },
+        "total_violations": 0
+      }
+    },
+    "sa1_regional_adaptation": {
+      "train_files": 9,
+      "dedup_pre2026_intervals": 16416,
+      "train_intervals": 13953,
+      "val_intervals": 2463,
+      "zero_shot_sa1_8": {
+        "myopic_coopt": {
+          "mean_inc_aud": 10802.87,
+          "pct_oracle_inc": 7.21
+        },
+        "stationary_sdp": {
+          "mean_inc_aud": 20087.95,
+          "pct_oracle_inc": 13.41
+        },
+        "neural_adp": {
+          "mean_inc_aud": 18394.12,
+          "pct_oracle_inc": 12.28
+        },
+        "mpc_milp": {
+          "mean_inc_aud": 27288.51,
+          "pct_oracle_inc": 18.22
+        },
+        "learned_mpc_vphi": {
+          "mean_inc_aud": 22606.04,
+          "pct_oracle_inc": 15.1
+        }
+      },
+      "adapted_sa1_8": {
+        "sa1_adapted_sdp": {
+          "mean_inc_aud": 27271.06,
+          "total_inc_aud": 218168.47,
+          "pct_oracle_inc": 18.21,
+          "mean_fcas_aud": 73.13,
+          "total_violations": 0
+        },
+        "sa1_adapted_neural_adp": {
+          "mean_inc_aud": 37071.91,
+          "total_inc_aud": 296575.27,
+          "pct_oracle_inc": 24.76,
+          "mean_fcas_aud": 81.37,
+          "total_violations": 0
+        },
+        "sa1_adapted_mpc_milp": {
+          "mean_inc_aud": 30627.66,
+          "total_inc_aud": 245021.28,
+          "pct_oracle_inc": 20.45,
+          "mean_fcas_aud": 1430.14,
+          "total_violations": 0
+        },
+        "sa1_adapted_learned_mpc_no_vphi": {
+          "mean_inc_aud": 13996.09,
+          "total_inc_aud": 111968.73,
+          "pct_oracle_inc": 9.35,
+          "mean_fcas_aud": 2252.5,
+          "total_violations": 0
+        },
+        "sa1_adapted_learned_mpc_vphi": {
+          "mean_inc_aud": 39740.08,
+          "total_inc_aud": 317920.65,
+          "pct_oracle_inc": 26.54,
+          "mean_fcas_aud": 2355.33,
+          "total_violations": 0
+        }
+      },
+      "contrasts": {
+        "sa1_adapted_lmpc_vs_zero_shot_lmpc": {
+          "mean_diff_aud": 17134.04,
+          "wins": 4,
+          "n": 8,
+          "ci95": [
+            -211.52,
+            43220.13
+          ]
+        },
+        "sa1_adapted_nadp_vs_zero_shot_nadp": {
+          "mean_diff_aud": 18677.79,
+          "wins": 8,
+          "n": 8,
+          "ci95": [
+            4476.55,
+            39387.67
+          ]
+        },
+        "sa1_adapted_lmpc_vs_rolling_mpc": {
+          "mean_diff_aud": 12451.57,
+          "wins": 5,
+          "n": 8,
+          "ci95": [
+            -1798.91,
+            31071.06
+          ]
+        },
+        "sa1_adapted_nadp_vs_adapted_sdp": {
+          "mean_diff_aud": 9800.85,
+          "wins": 7,
+          "n": 8,
+          "ci95": [
+            423.03,
+            27365.0
+          ]
+        }
       }
     }
   }
