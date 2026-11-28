@@ -293,7 +293,7 @@ def test_v50_coopt_artifacts_and_website_surface():
 
     root = Path(__file__).resolve().parents[1]
     verif = json.loads((root / "website/downloads/v50_coopt_verification.json").read_text())
-    assert verif["release"] == "V50"
+    assert verif["release"] == "V50.1"
     assert verif["events_total"] == 15
     assert verif["events_nsw1"] == 7
     assert verif["events_sa1"] == 8
@@ -308,6 +308,17 @@ def test_v50_coopt_artifacts_and_website_surface():
     assert len(rows) == 15
 
     html = (root / "website/index.html").read_text()
-    for eid in ("cooptScope", "cooptMetric", "cooptLadderChart", "cooptReplayEvent", "cooptReplayPolicy", "cooptSocChart"):
+    for eid in (
+        "cooptScope", "cooptMetric", "cooptLadderChart", "cooptPowerChart",
+        "cooptReplayEvent", "cooptReplayPolicy", "cooptReplayZoom",
+        "cooptSocChart", "cooptEventTable", "cooptAblationStrip",
+    ):
         assert f'id="{eid}"' in html
     assert "v50_coopt.json" in (root / "website/v49.js").read_text()
+
+    abl = json.loads((root / "reports/v50_coopt/v50_ablations.json").read_text())
+    assert abl["forecast_vs_vphi"]["all15"]["total_violations"] == 0
+    assert abl["forecast_vs_vphi"]["nsw1_7"]["vphi_gain_over_no_vphi"]["wins"] == 7
+    assert abl["sa1_regional_adaptation"]["contrasts"]["sa1_adapted_nadp_vs_zero_shot_nadp"]["wins"] == 8
+    for pol_k, pol_v in abl["sa1_regional_adaptation"]["adapted_sa1_8"].items():
+        assert pol_v["total_violations"] == 0, pol_k

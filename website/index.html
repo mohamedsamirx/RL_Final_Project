@@ -26,7 +26,7 @@
     <div class="hero-copy reveal">
       <p class="kicker">IFT6162 · Reinforcement Learning &amp; Optimal Control · Mila / Université de Montréal</p>
       <h1>Learning to Co-Optimize <em>Solar, Storage &amp; Reserves.</em></h1>
-      <p class="lede">On 15 strictly unseen AEMO weeks (NSW1 + SA1), pairing learned multi-step GBDT forecasts with concave Residual Neural-ADP value cuts captures <b>57.2% of hindsight oracle value in NSW1</b> (+80,018 AUD/wk, 7/7 wins over Rolling MILP MPC &amp; Stationary SDP) with <b>0 / 29,664 constraint violations</b>.</p>
+      <p class="lede">On 15 strictly unseen AEMO weeks (NSW1 + SA1), pairing learned 12-step GBDT forecasts with concave Residual Neural-ADP value cuts captures <b>57.2% of oracle value in NSW1</b> (+80,018 AUD/wk, 7/7 wins over Rolling MILP MPC &amp; Stationary SDP)—with <b>+17,279 AUD/wk (7/7) driven directly by V<sub>φ</sub></b>—and <b>0 / 29,664 constraint violations</b>.</p>
       <div class="hero-actions">
         <a class="btn" href="downloads/solar-storage-poster.pdf">Download A1 poster</a>
         <a href="#coopt">Explore Co-Opt Lab</a>
@@ -35,18 +35,18 @@
     <aside class="hero-panel reveal" id="results" aria-label="Unseen co-optimization and boundary diagnostics">
       <p class="micro">Unseen 15-week benchmark · Learned-MPC + V<sub>φ</sub></p>
       <div class="baseline-pair">
-        <div><strong>+80,018</strong><span>AUD/wk incremental · NSW1 (7 wks)</span><small>57.2% of Oracle · 7/7 wins vs MPC &amp; SDP</small></div>
-        <div><strong>0 / 29,664</strong><span>physical &amp; reserve violations</span><small>15 unseen NSW1+SA1 wks · +49,398 mean</small></div>
+        <div><strong>+80,018</strong><span>AUD/wk incremental · NSW1 (7 wks)</span><small>57.2% Oracle · 7/7 wins vs MPC &amp; SDP</small></div>
+        <div><strong>+39,740</strong><span>AUD/wk SA1 Adapted (8 wks)</span><small>vs +22,606 zero-shot · N-ADP 8/8 wins</small></div>
       </div>
-      <p class="fine">Plus full V49.3.2 reserve diagnostics: R<sub>V46</sub> vs R=16 (+147.22 AUD/event; tuned 15.80 captures 90.1%, +14.55 AUD/event residual, 5/14 wins, CI [−3.30, +8.04] AUD/day).</p>
-      <a href="#coopt">Inspect 15-week Co-Opt results</a>
+      <p class="fine">0 / 29,664 physical &amp; reserve violations across all policies. Plus full V49.3.2 diagnostics (R<sub>V46</sub> vs R=16: +147.22 AUD/event; tuned 15.80 captures 90.1%, +14.55 AUD/event residual, CI [−3.30, +8.04]).</p>
+      <a href="#coopt">Inspect 15-week Co-Opt results &amp; ablations</a>
     </aside>
   </section>
 
   <section class="metrics review-path" aria-label="Start here">
-    <article><a href="#coopt"><strong>57.2% of Oracle</strong></a><span>Learned-MPC + V<sub>φ</sub> wins 7/7 unseen NSW1 weeks (+16,149 over Rolling MPC, 7.4× Myopic).</span></article>
-    <article><a href="#boundary"><strong>0.4392 MWh</strong></a><span>Exact V49 reserve boundary layer where local heuristics saturate while 15.80 captures 90.1%.</span></article>
-    <article><a href="#counterfactual"><strong>−584.50 / +833.91 AUD</strong></a><span>Two positive local shadow prices lead to opposite full-event values (Spearman −0.098).</span></article>
+    <article><a href="#coopt"><strong>+12,939 AUD/wk from V<sub>φ</sub></strong></a><span>14/15 unseen weeks gained directly by adding concave V<sub>φ</sub> over short-horizon Learned-MPC (7/7 in NSW1).</span></article>
+    <article><a href="#coopt"><strong>SA1 Adapted: 8/8 Wins</strong></a><span>Pre-2026 SA1 adaptation lifts Neural-ADP +18,678 AUD/wk (8/8) and L-MPC+V<sub>φ</sub> from +22,606 to +39,740.</span></article>
+    <article><a href="#counterfactual"><strong>−584.50 / +833.91 AUD</strong></a><span>V49 proof: two positive local shadows give opposite returns (Spearman −0.098); 0.4392 MWh boundary.</span></article>
   </section>
 
   <nav class="parts-nav reveal" aria-label="Research narrative">
@@ -60,7 +60,7 @@
   <section class="section" id="coopt">
     <div class="section-head reveal">
       <div>
-        <p class="eyebrow">V50 Co-Optimization · 20 MW PV + 20 MWh/10 MW BESS · 15 MW Connection · 4 FCAS</p>
+        <p class="eyebrow">V50.1 Co-Optimization · 20 MW PV + 20 MWh/10 MW BESS · 15 MW Connection · 4 FCAS</p>
         <h2>Joint Solar, Battery &amp; Reserve Co-Optimization on 15 Unseen Weeks.</h2>
       </div>
       <p>All controllers use identical strictly causal observations (<code>t−1</code> lags &amp; diurnal harmonics), identical physics (exact worst-case FCAS sustainment &amp; online solar curtailment), and identical exogenous activation seeds over 29,664 unseen 5-minute intervals.</p>
@@ -70,19 +70,21 @@
       <article class="evidence-card reveal">
         <span class="tag teal">In-Region NSW1 (7 wks)</span>
         <h3>7/7 Wins · +80,018 AUD/wk</h3>
-        <p>Learned-MPC + V<sub>φ</sub> captures 57.2% of hindsight oracle value vs 45.7% for Rolling MILP MPC (+16,149 AUD/wk gap, 95% CI [+2,548, +33,350]) and 39.1% for Stationary Diurnal SDP.</p>
+        <p>Learned-MPC + V<sub>φ</sub> captures 57.2% of oracle value vs 45.7% for Rolling MILP MPC (+16,149 AUD/wk, CI [+2,548, +33,350]). Removing V<sub>φ</sub> drops L-MPC to +62,738 (−1,131 vs MPC), proving +17,279 (7/7) comes from V<sub>φ</sub>.</p>
       </article>
       <article class="evidence-card reveal">
-        <span class="tag teal">Concave Residual ADP</span>
-        <h3>12/15 Wins over SDP</h3>
-        <p>Embedding the 3-seed GPU residual concave critic directly into single-step BDU+FCAS LP adds +8,337 AUD/wk (6/7 wins, CI [+1,032, +17,621]) in NSW1 and +2,987 AUD/wk across all 15 weeks.</p>
+        <span class="tag teal">Forecast vs V<sub>φ</sub> (All 15 wks)</span>
+        <h3>14/15 Wins · +12,939 AUD/wk</h3>
+        <p>Without V<sub>φ</sub>, 12-step Learned-MPC earns +36,459 AUD/wk (trailing 36-step MPC at +44,359). Adding concave V<sub>φ</sub> jumps return to +49,398 AUD/wk (+12,939, CI [+4,700, +23,113]).</p>
       </article>
       <article class="evidence-card reveal">
-        <span class="tag rust">Zero-Shot SA1 Boundary</span>
-        <h3>Regime-Shift Finding</h3>
-        <p>Without SA1 training, NSW1-fitted models trail region-agnostic Rolling MPC (+27,289 vs +22,606 AUD/wk) under SA1’s 26.2% negative-price regime — pinpointing cross-region adaptation as key.</p>
+        <span class="tag amber">SA1 Transfer vs Adaptation (8 wks)</span>
+        <h3>+22,606 → +39,740 AUD/wk</h3>
+        <p>Zero-shot NSW1 models trail Rolling MPC in SA1 (+22,606 vs +27,289). Training causally on 9 pre-2026 SA1 datasets lifts Neural-ADP +18,678 (8/8 wins) and L-MPC+V<sub>φ</sub> to +39,740 (26.5% Oracle).</p>
       </article>
     </div>
+
+    <div class="replay-readout reveal" id="cooptAblationStrip" style="margin-top:14px" aria-live="polite"></div>
 
     <div class="learning-lab reveal">
       <aside class="lab-controls">
@@ -91,7 +93,7 @@
         <select id="cooptScope">
           <option value="all15">All 15 Unseen Weeks (NSW1 + SA1)</option>
           <option value="nsw1_7">NSW1 Chronological Holdout (7 wks)</option>
-          <option value="sa1_8">SA1 Cross-Region Transfer (8 wks)</option>
+          <option value="sa1_8">SA1 Cross-Region Transfer &amp; Adaptation (8 wks)</option>
         </select>
         <label for="cooptMetric" class="control-label">Metric View</label>
         <select id="cooptMetric">
@@ -103,16 +105,23 @@
         <div class="replay-readout" id="cooptScopeReadout" aria-live="polite"></div>
       </aside>
       <div class="learning-charts">
-        <div class="chart-card"><h3>Controller Ladder (Myopic → MPC → SDP → Neural-ADP → Learned-MPC + V<sub>φ</sub> → Oracle)</h3><svg id="cooptLadderChart" viewBox="0 0 760 250" role="img" aria-label="Controller comparison chart across unseen evaluation scopes"></svg></div>
-        <div class="chart-card"><h3>Unseen Trajectory Dispatch Replay (Solar + Battery + 4-FCAS + SOC)</h3>
+        <div class="chart-card"><h3>Controller Ladder (Myopic → L-MPC no V<sub>φ</sub> → SDP → Neural-ADP → Rolling MPC → Learned-MPC + V<sub>φ</sub> → Oracle)</h3><svg id="cooptLadderChart" viewBox="0 0 760 270" role="img" aria-label="Controller comparison chart across unseen evaluation scopes"></svg></div>
+        <div class="chart-card"><h3>Unseen Trajectory Dispatch Replay (Solar + Battery + 4-FCAS + RRP + SOC)</h3>
           <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px;font-size:13px">
             <label>Event <select id="cooptReplayEvent"></select></label>
             <label>Policy <select id="cooptReplayPolicy"></select></label>
+            <label>View <select id="cooptReplayZoom"><option value="peak24">Peak 24h Window</option><option value="week">Full Week</option></select></label>
           </div>
-          <svg id="cooptSocChart" viewBox="0 0 760 190" role="img" aria-label="Unseen trajectory SOC and cumulative value replay"></svg>
+          <svg id="cooptPowerChart" viewBox="0 0 760 190" role="img" aria-label="Unseen trajectory battery power, FCAS enablement, and spot price"></svg>
+          <svg id="cooptSocChart" viewBox="0 0 760 175" role="img" aria-label="Unseen trajectory SOC and available solar PV"></svg>
           <div class="replay-readout" id="cooptReplayReadout" aria-live="polite"></div>
         </div>
       </div>
+    </div>
+
+    <div class="chart-card reveal" style="margin-top:18px">
+      <h3>Per-Event Unseen Benchmark Ledger (AUD Incremental Gain over Passive Solar · All Violations = 0)</h3>
+      <div class="coopt-table-wrap"><table class="coopt-table" id="cooptEventTable"></table></div>
     </div>
   </section>
 
@@ -206,10 +215,10 @@
   <section class="section" id="learning">
     <div class="section-head reveal">
       <div>
-        <p class="eyebrow">Part II · What we built</p>
-        <h2>Learning did real work. It did not win.</h2>
+        <p class="eyebrow">Part II · Historical V21 Battery-Only Diagnostic</p>
+        <h2>Why naive value learning needed residual concavity + MPC.</h2>
       </div>
-      <p>We trained and evaluated learned critics, decision-focused selection and cross-entropy search. The honest result is a modest, regime-dependent learned gain—not a controller that beats every tuned baseline.</p>
+      <p>Before V50’s co-located Residual Neural-ADP + Learned-MPC breakthrough, our earlier V21–V49 battery-only experiments tested standalone differentiable critics, SPO+, and CEM under a fixed reserve constraint. Those honest regime-dependent findings motivated V50’s residual Bellman anchoring and multi-step MPC integration.</p>
     </div>
     <div class="evidence-grid">
       <article class="evidence-card reveal">

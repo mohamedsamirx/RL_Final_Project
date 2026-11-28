@@ -3,15 +3,15 @@
   "release": "V49.3.2",
   "description": "SHA256 provenance for the V49 public evidence bundle",
   "sources": {
-    "website/v50_coopt.json": "869c6da04f5bd23a9dda7a133eee9cf1bee1fa2ccf1c6204d470b734a5d181f8",
+    "website/v50_coopt.json": "5a8cffc94faeb29a8af8aa6b9e5fe2f904da174110ae2369a5ad6f95d8c83e7d",
     "website/downloads/v50_coopt_events15.csv": "b3c7a57e5d3ed0ac5cc16f57f6ce0a3d244f5e4d998da359529c3b5518e3e0e6",
-    "website/downloads/v50_coopt_verification.json": "576791c5c3fd88a54be5c7dcc469c5b793dbb280038c3bcb86cf1fa857078d9c",
+    "website/downloads/v50_coopt_verification.json": "c9c5df9335a67765f7658b404179beeeb8eeb54173c74ed38900ca3c543c0234",
     "website/v49_data.json": "d242f6547e04320f34c4c60dd47b812cdb4d9a7209bb78181ab170bf6e06e714",
     "website/v21_learning.json": "ca5c7eb52ca575ab1b1413b4cafac5dd4fe69b19395077e9419f14d676a5102b",
     "website/downloads/v49_events14.csv": "e1e62c9a1927ac16b690c13844596556e4adaad78424f9fe768c5db9f97fddaa",
     "website/downloads/v49_verification.json": "f2a33891bbaf8a684dbecb18f4ef55bb8811d2c641754b756ef18225cd93d3e9",
     "reports/final/final_report.pdf": "6dcf8675316dd1d8d7ae6e71c690d7473e7cad61a295a3cedfb2c9b3c2f13c4c",
-    "reports/final/poster.pdf": "ce4557ee32162c57146bfb9924335862d2128dc47fd496320d21f5262bc58700",
+    "reports/final/poster.pdf": "2cc6fc31c4f3b3fef1f6a7c5e8e47a209fcf6a84f925701397a0eea6b6853798",
     "reports/v49/v49_3_2_audit.md": "6b0c771fedf968fd22376db8f8473832e1fbc1a6fdd90e8cb13f909818a2fb00"
   }
 }

@@ -72,7 +72,7 @@ footer strong { color:#bce7dc } footer a { color:#fff }
   <div><strong>+8,337</strong>NSW1 N-ADP vs SDP (6/7 wins)</div>
   <div><strong>0 / 29,664</strong>Violations across all policies</div>
  </div>
- <p class="note">SA1 zero-shot transfer note: without SA1 fine-tuning, region-agnostic Rolling MPC (+27,289) beats NSW1-fitted L-MPC (+22,606).</p>
+ <p class="note"><b>SA1 adaptation (8 wks):</b> zero-shot L-MPC+V<sub>φ</sub> trails MPC (+22,606 vs +27,289), but pre-2026 SA1 adaptation jumps to <b>+39,740 AUD/wk</b> (<b>N-ADP 8/8 wins</b>, +18,678).</p>
 </article>
 
 <article>
@@ -96,7 +96,7 @@ footer strong { color:#bce7dc } footer a { color:#fff }
   <div class="step"><b>Neural-ADP</b><span>3-seed GPU critic on exact backward-DP slopes (+2,987 AUD/wk, 12/15 wins over SDP; 3-seed std 26 AUD).</span></div>
   <div class="step"><b>L-MPC + V<sub>φ</sub></b><span>Causal 12-step HistGBDT forecasts + V<sub>φ</sub> terminal cuts (wins 7/7 NSW1 vs MPC/SDP/Myopic).</span></div>
  </div>
- <p class="callout"><b>Internal validation discipline:</b> Ablation caught &amp; removed ad-hoc tail-anchor distortion (−2,869 AUD on pre-Feb 2025 val) before test evaluation.</p>
+ <p class="callout"><b>V<sub>φ</sub> ablation:</b> Without V<sub>φ</sub>, 12-step L-MPC drops to +36,459 (−7,901 vs 36-step MPC); adding concave V<sub>φ</sub> adds <b>+12,939 AUD/wk</b> (<b>14/15 wins</b>; <b>+17,279 / 7/7</b> on NSW1).</p>
 </article>
 
 <article>

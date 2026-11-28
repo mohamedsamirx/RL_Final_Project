@@ -1217,7 +1217,7 @@
       "bytes": 1282
     },
     "website/downloads/v49_provenance.json": {
-      "sha256": "4fc835a5386ea4d15e5e5db2e12296985bb5f868352303ac7ef6c76ddd7e7714",
+      "sha256": "d55c7510f58ce941209dc000d8f561cfdc45af19c07879c7736e876dfcb6c58c",
       "bytes": 1202
     },
     "website/downloads/CODE_ACCESS.md": {
@@ -1289,8 +1289,8 @@
       "bytes": 11307
     },
     "scripts/build_v49_poster.py": {
-      "sha256": "fbbb38e01ed5243f07e088446f5ee7f1414dce6f81683eb883401790a95cb28d",
-      "bytes": 12408
+      "sha256": "2e23556c3ed1d0d8d8adcd3504a61975415a4ebb7f5c3569b8e7c50f6778d7be",
+      "bytes": 12533
     },
     "scripts/poster_review_figures.py": {
       "sha256": "257dd64ce0a8f45babe95692d7ab19856665d0df746ccd33359344f039d66ee4",
@@ -1309,12 +1309,12 @@
       "bytes": 12366
     },
     "reports/final/poster.html": {
-      "sha256": "74ab656b6ed31a863340ed8f12cb6e95bdfb997fb804cd4da3bafd9f02ab1191",
-      "bytes": 10217
+      "sha256": "6031123da1960b610c2c08d546244f33fb15f38431ccc4b7980fccf951158841",
+      "bytes": 10342
     },
     "reports/final/poster.pdf": {
-      "sha256": "ce4557ee32162c57146bfb9924335862d2128dc47fd496320d21f5262bc58700",
-      "bytes": 91422
+      "sha256": "2cc6fc31c4f3b3fef1f6a7c5e8e47a209fcf6a84f925701397a0eea6b6853798",
+      "bytes": 94346
     },
     "reports/final/figures/poster_atlas.svg": {
       "sha256": "a325c612764e2d366641461019aa96c18f151695102c028d2933be9a3778289f",
@@ -1365,8 +1365,8 @@
       "bytes": 931098
     },
     "deliverables/poster/poster.pdf": {
-      "sha256": "ce4557ee32162c57146bfb9924335862d2128dc47fd496320d21f5262bc58700",
-      "bytes": 91422
+      "sha256": "2cc6fc31c4f3b3fef1f6a7c5e8e47a209fcf6a84f925701397a0eea6b6853798",
+      "bytes": 94346
     },
     "deliverables/evidence/v49_3_2_audit.md": {
       "sha256": "6b0c771fedf968fd22376db8f8473832e1fbc1a6fdd90e8cb13f909818a2fb00",
@@ -1377,16 +1377,16 @@
       "bytes": 1337
     },
     "deliverables/evidence/poster_a4_check.pdf": {
-      "sha256": "b6830b962361857b2cd7f17a262289413fa28b9bddfb0f888db6598a0257ee6d",
-      "bytes": 57021
+      "sha256": "022aef45bcff700eddd46943d4bbc100a51107d52735bc6a86686303869c1ad0",
+      "bytes": 57340
     },
     "deliverables/evidence/poster_letter_proof.pdf": {
-      "sha256": "d39b856270eee738db86c3083abe50551194718e6121ccc52f6a277663c7705e",
-      "bytes": 57015
+      "sha256": "54f1844c195a582e0bb674881bb8d7df363f6d36faf63cdab863e95d420e9172",
+      "bytes": 57334
     },
     "docs/final_defense_2026_12_03.md": {
-      "sha256": "116569b1dbbe27da710439c57547da32716fa875f139d50ddfd4a1bb55c10559",
-      "bytes": 5881
+      "sha256": "67d310ad086f63164a1540e2a392abc5d86041a70b911c5df78b99b20c1e7de6",
+      "bytes": 6740
     },
     "README.md": {
       "sha256": "8773e86e06818487e57945d9662e75e9d2187cb57c23f49b1d81be786804f2c2",
@@ -1441,16 +1441,16 @@
       "bytes": 865
     },
     "website/index.html": {
-      "sha256": "1f95befb389e643838f2e414e369247fa3946503da1b31ad3c50ef4eba569400",
-      "bytes": 43072
+      "sha256": "7024605bbf7bea74a0bc8df662abff73860fb6af8acc6d0991b716d7c4807902",
+      "bytes": 44297
     },
     "website/v49.css": {
-      "sha256": "2abe12039acc2cb5263562ec1f58dc17315aabd721e6878e581c74f7c552b233",
-      "bytes": 23971
+      "sha256": "a5db219a45f2ddc314b6afb8b5cddd443e4dea5e5951350b20139ada3bcf4002",
+      "bytes": 24722
     },
     "website/v49.js": {
-      "sha256": "ae7ccd8a34899a92d1c787497082cbe86d75e44d526ccb1222526f62028bc904",
-      "bytes": 46918
+      "sha256": "9f2e377109afd0d0c619a8e25faf40bfd4eeac31e9f1143f7a444e912f9e8ae6",
+      "bytes": 53043
     },
     "website/v49_data.json": {
       "sha256": "d242f6547e04320f34c4c60dd47b812cdb4d9a7209bb78181ab170bf6e06e714",
@@ -2333,9 +2333,9 @@
       "bytes": 952
     }
   },
-  "code_commit": "511ce52ea65cb4ffa4a6a9e72cfca07138269557",
-  "dirty_tree": "M deliverables/README.md\n M deliverables/evidence/CODE_ACCESS.md\n M deliverables/evidence/poster_a4_check.pdf\n M deliverables/evidence/poster_letter_proof.pdf\n M deliverables/poster/poster.pdf\n M deliverables/report/final_report.pdf\n M deliverables/slides/presentation.pdf\n M deliverables/slides/presentation.pptx\n M deliverables/website/downloads/CODE_ACCESS.md\n M deliverables/website/downloads/presentation.pdf\n M deliverables/website/downloads/solar-storage-poster.pdf\n M deliverables/website/downloads/v49_provenance.json\n M deliverables/website/index.html\n M deliverables/website/v49.js\n M docs/MATHEMATICS.md\n M docs/REPRODUCIBILITY.md\n M docs/final_defense_2026_12_03.md\n M output/pdf/solar-storage-poster.pdf\n M reports/final/final_report.html\n M reports/final/final_report.md\n M reports/final/final_report.pdf\n M reports/final/poster.html\n M reports/final/poster.pdf\n M reports/final/presentation.pdf\n M reports/final/presentation.pptx\n M scripts/build_presentation.py\n M scripts/build_v49_poster.py\n M scripts/export_v49_downloads.py\n M scripts/final_deck.py\n M tests/test_v49_website.py\n M website/downloads/CODE_ACCESS.md\n M website/downloads/presentation.pdf\n M website/downloads/solar-storage-poster.pdf\n M website/downloads/v49_provenance.json\n M website/index.html\n M website/v49.js\n?? deliverables/website/downloads/v50_coopt_events15.csv\n?? deliverables/website/downloads/v50_coopt_verification.json\n?? deliverables/website/v50_coopt.json\n?? reports/final/figures/v50_controller_ladder.png\n?? reports/final/figures/v50_controller_ladder.svg\n?? reports/final/figures/v50_trajectory_dispatch.png\n?? reports/final/figures/v50_trajectory_dispatch.svg\n?? reports/final/figures/v50_value_stacking.png\n?? reports/final/figures/v50_value_stacking.svg\n?? reports/v50_coopt/\n?? scripts/run_joint_coopt_study.py\n?? src/solar_bidding/joint_coopt.py\n?? src/solar_bidding/sdp_adp.py\n?? tests/test_joint_coopt.py\n?? website/downloads/v50_coopt_events15.csv\n?? website/downloads/v50_coopt_verification.json\n?? website/v50_coopt.json",
-  "working_tree_diff_sha256": "483e41977bc7c771d26f8f4a92248a36059478c832e59df21412ef6bf95a4571",
+  "code_commit": "cc0cf7bc5f5db568c22e76f00c4990700f79c3bd",
+  "dirty_tree": "M deliverables/evidence/poster_a4_check.pdf\n M deliverables/evidence/poster_letter_proof.pdf\n M deliverables/poster/poster.pdf\n M deliverables/website/downloads/solar-storage-poster.pdf\n M deliverables/website/downloads/v49_provenance.json\n M deliverables/website/downloads/v50_coopt_verification.json\n M deliverables/website/index.html\n M deliverables/website/v49.css\n M deliverables/website/v49.js\n M deliverables/website/v50_coopt.json\n M docs/final_defense_2026_12_03.md\n M output/pdf/solar-storage-poster.pdf\n M reports/final/poster.html\n M reports/final/poster.pdf\n M reports/v50_coopt/v50_coopt_summary.json\n M scripts/build_v49_poster.py\n M tests/test_joint_coopt.py\n M website/downloads/solar-storage-poster.pdf\n M website/downloads/v49_provenance.json\n M website/downloads/v50_coopt_verification.json\n M website/index.html\n M website/v49.css\n M website/v49.js\n M website/v50_coopt.json\n?? reports/v50_coopt/v50_ablations.json\n?? scripts/run_v50_ablations.py",
+  "working_tree_diff_sha256": "d472966d03dc5518dae58dde2444f113424eac283545e718e37f0e96b569b4c0",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
   "packages": {
