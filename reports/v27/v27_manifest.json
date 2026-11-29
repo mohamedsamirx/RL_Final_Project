@@ -1217,7 +1217,7 @@
       "bytes": 1282
     },
     "website/downloads/v49_provenance.json": {
-      "sha256": "ddf9ccb83db28d2b38715df7034459d0670128b13a831c7b445500423e3d159f",
+      "sha256": "0cf322321d3dbd2daf57d9103a0a1c97b0acecc6213c156ef612f927228b84d8",
       "bytes": 1202
     },
     "website/downloads/CODE_ACCESS.md": {
@@ -1289,8 +1289,8 @@
       "bytes": 11307
     },
     "scripts/build_v49_poster.py": {
-      "sha256": "c7c6b010b8015cf529f4791385b4ef2aed5092c56890369cb3d146335e5fb16c",
-      "bytes": 12543
+      "sha256": "c855d12d4a5bc03b24795915d2996c67f1a1eac1b8a9878c3fbc77b8b1318223",
+      "bytes": 12639
     },
     "scripts/poster_review_figures.py": {
       "sha256": "257dd64ce0a8f45babe95692d7ab19856665d0df746ccd33359344f039d66ee4",
@@ -1309,12 +1309,12 @@
       "bytes": 12366
     },
     "reports/final/poster.html": {
-      "sha256": "d3521f561f250a388f2a0b437f8cd4bf453dbfc0fa0c1f6ac4b1b3b255dcc2cc",
-      "bytes": 10592
+      "sha256": "419ecc69aded2bc7a3456f7f3e44edfc06d554a8f55129c9aa5fa9788f72f6e2",
+      "bytes": 10688
     },
     "reports/final/poster.pdf": {
-      "sha256": "efbcc45b09c7fa541eab67a6fbd247db29591469b93c7bae83888be8bfe96ed1",
-      "bytes": 107951
+      "sha256": "cfc4ccf43f3fc1110542799ac54ebeb87c4fc7d4047daec72677ca8732caaa0c",
+      "bytes": 107949
     },
     "reports/final/figures/poster_atlas.svg": {
       "sha256": "a325c612764e2d366641461019aa96c18f151695102c028d2933be9a3778289f",
@@ -1365,8 +1365,8 @@
       "bytes": 931098
     },
     "deliverables/poster/poster.pdf": {
-      "sha256": "efbcc45b09c7fa541eab67a6fbd247db29591469b93c7bae83888be8bfe96ed1",
-      "bytes": 107951
+      "sha256": "cfc4ccf43f3fc1110542799ac54ebeb87c4fc7d4047daec72677ca8732caaa0c",
+      "bytes": 107949
     },
     "deliverables/evidence/v49_3_2_audit.md": {
       "sha256": "6b0c771fedf968fd22376db8f8473832e1fbc1a6fdd90e8cb13f909818a2fb00",
@@ -1441,12 +1441,12 @@
       "bytes": 865
     },
     "website/index.html": {
-      "sha256": "b8a5d20f0f036fc49fd2f33b2d70e0b0466f2bcbfd44286e7171cec360f9f76b",
-      "bytes": 45676
+      "sha256": "634a0ada8ceeb4239da623972d4194b82b846444353c4fd8ccf5dda18c15447c",
+      "bytes": 45788
     },
     "website/v49.css": {
-      "sha256": "30fc1f164a4560227d488e9a59aa0b621fbc0674fee45b09943c3a6456162653",
-      "bytes": 25087
+      "sha256": "c8e731d1bb2a20b8de5053180cb159ea0fded2b1e02ccc6d1faa0d8f6962f0eb",
+      "bytes": 25338
     },
     "website/v49.js": {
       "sha256": "952a0b86246f9b0ec7a14cd9689815cf21ddd185015509d53dd8c8f71579c120",
@@ -2333,9 +2333,9 @@
       "bytes": 952
     }
   },
-  "code_commit": "be8a12fc6e7d786de0282a0ba4214831e8c64ea3",
-  "dirty_tree": "M deliverables/evidence/poster_a4_check.pdf\n M deliverables/evidence/poster_letter_proof.pdf\n M deliverables/poster/poster.pdf\n M deliverables/website/downloads/solar-storage-poster.pdf\n M deliverables/website/downloads/v49_provenance.json\n M deliverables/website/index.html\n M deliverables/website/v49.css\n M deliverables/website/v49.js\n M docs/final_defense_2026_12_03.md\n M output/pdf/solar-storage-poster.pdf\n M reports/final/poster.html\n M reports/final/poster.pdf\n M scripts/build_presentation.py\n M scripts/build_v49_poster.py\n M tests/test_joint_coopt.py\n M website/downloads/solar-storage-poster.pdf\n M website/downloads/v49_provenance.json\n M website/index.html\n M website/v49.css\n M website/v49.js\n?? deliverables/website/vendor/\n?? website/vendor/",
-  "working_tree_diff_sha256": "2ad0b8077ccf5af81126676e1ed36153112fc436cf0643db11e57b7efae70394",
+  "code_commit": "d257429eff8be6d7fcc245e42fa226b285a7cd03",
+  "dirty_tree": "M deliverables/poster/poster.pdf\n M deliverables/website/downloads/solar-storage-poster.pdf\n M deliverables/website/downloads/v49_provenance.json\n M deliverables/website/index.html\n M deliverables/website/v49.css\n M output/pdf/solar-storage-poster.pdf\n M reports/final/poster.html\n M reports/final/poster.pdf\n M scripts/build_v49_poster.py\n M website/downloads/solar-storage-poster.pdf\n M website/downloads/v49_provenance.json\n M website/index.html\n M website/v49.css",
+  "working_tree_diff_sha256": "4730fe39b5f9fcee17311c1125c9003f88fe96f9eba027ad311f2034b735d068",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
   "packages": {

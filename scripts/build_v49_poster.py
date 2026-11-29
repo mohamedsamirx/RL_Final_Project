@@ -56,7 +56,7 @@ figure img { position:absolute; inset:0; width:100%; height:100%; object-fit:con
 .step,.count { background:#edf5f6; padding:2.8mm 4.2mm; display:grid; grid-template-columns:1.02fr 2.58fr; gap:3.2mm; align-items:center }
 .step b,.count b { color:#08736a; font-size:6.1mm }
 .count b { font-size:9.8mm }
-.step span,.count span { font-size:5.35mm; line-height:1.22 }
+.step > span,.count > span { font-size:5.35mm; line-height:1.22 }
 .callout { background:#e1f2ed; padding:2.7mm 3.8mm; font-size:5.15mm; line-height:1.26 }
 .comparison { display:grid; grid-template-columns:1fr 1fr; gap:3.5mm }
 .comparison div { padding:2.5mm 3.5mm; background:#edf5f6; font-size:4.75mm }
@@ -64,8 +64,8 @@ figure img { position:absolute; inset:0; width:100%; height:100%; object-fit:con
 .comparison.three { grid-template-columns:repeat(3,1fr) }
 .math { padding:2.3mm 3.4mm; background:#edf5f6; font-size:5.45mm; line-height:1.24 }
 .math small { display:block; margin-top:.8mm; font-size:4.75mm }
-.katex { font-size: 1.03em; }
-.katex-display { margin: 1mm 0; overflow: visible; }
+.katex { font-size: 1.03em; text-transform: none; letter-spacing: normal; }
+.katex-display { margin: 1mm 0; overflow: visible; text-transform: none; letter-spacing: normal; }
 .bad { color:#a2412a } .good { color:#007b73 }
 footer { background:#112e43; color:#fff; padding:3.5mm 8mm; grid-template-columns:1.15fr 1.05fr auto; gap:8mm }
 footer p { font-size:5.05mm; line-height:1.25 }

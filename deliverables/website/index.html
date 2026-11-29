@@ -7,10 +7,10 @@
   <title>Learning to Co-Optimize Solar, Storage &amp; Reserves — IFT6162</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231c1c1a'/%3E%3Cpath d='M18 32h28M32 18v28' stroke='%23f7f6f3' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="v49.css?v=502">
+  <link rel="stylesheet" href="v49.css?v=503">
   <script defer src="vendor/katex/katex.min.js"></script>
   <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
-  <script defer src="v49.js?v=502"></script>
+  <script defer src="v49.js?v=503"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       if (typeof renderMathInElement === "function") {
@@ -86,10 +86,16 @@
 
     <div class="equation-strip reveal" style="margin-bottom:22px">
       <div><span>Joint Co-Opt Dynamics ($x_{t+1} = f(x_t, u_t, w_t)$)</span>
-        $$E_{t+1} = E_t + \eta_c \Delta t\bigl(c_t + a_t^{\mathrm{L6}}r_t^{\mathrm{L6}} + a_t^{\mathrm{LReg}}r_t^{\mathrm{LReg}}\bigr) - \frac{\Delta t}{\eta_d}\bigl(d_t + a_t^{\mathrm{R6}}r_t^{\mathrm{R6}} + a_t^{\mathrm{RReg}}r_t^{\mathrm{RReg}}\bigr)$$
+        $$\begin{gathered}
+        E_{t+1} = E_t + \eta_c \Delta t\bigl(c_t + a_t^{\mathrm{L6}}r_t^{\mathrm{L6}} + a_t^{\mathrm{LReg}}r_t^{\mathrm{LReg}}\bigr) \\
+        -\,\frac{\Delta t}{\eta_d}\bigl(d_t + a_t^{\mathrm{R6}}r_t^{\mathrm{R6}} + a_t^{\mathrm{RReg}}r_t^{\mathrm{RReg}}\bigr)
+        \end{gathered}$$
       </div>
       <div><span>Online Solar Recourse &amp; Residual Concave Critic</span>
-        $$s_t^{\mathrm{used}} = \mathbf{1}\{\pi_t^{\mathrm{E}} &gt; 0\}\min\!\bigl(s_t,\; P_{\mathrm{conn}} - d_t + c_t - r_t^{\mathrm{R}}\bigr)_+,\qquad V_\phi(x_t, E) = V^{\mathrm{SDP}}(\tau_t, E) + \Delta_\phi(x_t, E)$$
+        $$\begin{gathered}
+        s_t^{\mathrm{used}} = \mathbf{1}\{\pi_t^{\mathrm{E}} &gt; 0\}\min\!\bigl(s_t,\; P_{\mathrm{conn}} - d_t + c_t - r_t^{\mathrm{R}}\bigr)_+ \\
+        V_\phi(x_t, E) = V^{\mathrm{SDP}}(\tau_t, E) + \Delta_\phi(x_t, E)
+        \end{gathered}$$
       </div>
     </div>
 
