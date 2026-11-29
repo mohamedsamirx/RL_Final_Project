@@ -87,7 +87,7 @@ def add_title(slide, section, title, dark=False):
 
 def add_footer(slide, index, dark=False):
     color = RGBColor(0xB8, 0xC4, 0xD6) if dark else GRAY
-    add_text(slide, "V50 + V49.3.2  ·  IFT6162 Final Project  ·  November 2026",
+    add_text(slide, "Co-Opt + Reserve Audit  ·  IFT6162 Final Project  ·  November 2026",
              0.7, 7.12, 8.5, 0.22, 8.5, color)
     add_text(slide, f"{index:02d}", 12.1, 7.12, 0.55, 0.22, 8.5, color,
              align=PP_ALIGN.RIGHT)
@@ -185,15 +185,15 @@ def slide_title(prs):
              39, NAVY, True, "Georgia")
     add_text(slide, "Value-function approximation, learned MPC, and reserve diagnostics\non real Australian NEM Energy + 4-FCAS markets",
              0.8, 3.15, 7.8, 1.15, 18, GRAY, False, "Helvetica Neue")
-    add_text(slide, "20 MW PV + 20 MWh/10 MW BESS · 15 MW connection · 15 unseen NSW1 & SA1 weeks (29,664 steps)",
+    add_text(slide, "20 MW PV + 20 MWh/10 MW BESS · 15 MW connection · 15 held-out NSW1 & SA1 windows (29,664 steps)",
              0.8, 4.55, 11.4, 0.4, 11, GRAY)
-    add_text(slide, "Mohamed Samir  ·  V50 + V49.3.2  ·  November 2026  ·  github.com/mohamedsamirx/RL_Final_Project",
+    add_text(slide, "Mohamed Samir  ·  Co-Opt + Boundary Audit  ·  November 2026  ·  github.com/mohamedsamirx/RL_Final_Project",
              0.8, 5.35, 11.4, 0.35, 10.5, TEAL, True)
 
-    add_kpi(slide, 8.85, 1.35, 3.7, 1.2, "57.2% Oracle", "Learned-MPC+Vφ on NSW1 (7/7 wins)", TEAL)
+    add_kpi(slide, 8.85, 1.35, 3.7, 1.2, "57.0% Bm", "Causal L-MPC+Vφ NSW1 (7/7 wins)", TEAL)
     add_kpi(slide, 8.85, 2.75, 3.7, 1.2, "0 / 29,664", "physical & FCAS violations", NAVY)
-    add_kpi(slide, 8.85, 4.15, 3.7, 1.2, "+8,337 AUD", "Residual N-ADP vs SDP/wk in NSW1", AMBER)
-    add_notes(slide, "Full V50+V49 final project: joint 20 MW solar + 20 MWh/10 MW battery co-optimization in AEMO energy and 4 FCAS markets, anchored by V49 mechanistic reserve-boundary diagnostics.")
+    add_kpi(slide, 8.85, 4.15, 3.7, 1.2, "+37,072", "SA1-Adapted N-ADP (8/8 vs ZS)", AMBER)
+    add_notes(slide, "Final project: strictly causal joint 20 MW solar + 20 MWh/10 MW battery co-optimization in AEMO energy and 4 FCAS markets, paired with 5 MW standalone-battery reserve-boundary diagnostics.")
 
 
 def slide_question(prs, idx):
@@ -202,7 +202,7 @@ def slide_question(prs, idx):
     cards = [
         ("01", "Causal State & Bids", "SOC E_t + 33 past-only features F_{t-1} choose 10 energy bands (c_t·d_t=0) + R6, L6, RReg, LReg (≤4 MW each)."),
         ("02", "Solar Recourse & Physics", "Online PV curtailment prevents neg-price losses; charging c_t expands behind-the-meter headroom 1-for-1."),
-        ("03", "Why Myopic (H=1) Fails", "Greedy V=0 ignores option value & PV clipping, capturing only 7.4% of hindsight oracle (+10,777 AUD/wk)."),
+        ("03", "Why Myopic (H=1) Fails", "Greedy V=0 ignores option value & PV clipping, capturing only 7.4% of MILP benchmark (+10,777 AUD/win)."),
     ]
     for i, (num, head, body) in enumerate(cards):
         x = 0.7 + i * 4.15
@@ -213,7 +213,7 @@ def slide_question(prs, idx):
         add_text(slide, num, x + 0.25, 2.05, 0.8, 0.45, 22, AMBER, True, "Georgia")
         add_text(slide, head, x + 0.25, 2.6, 3.2, 0.55, 17, NAVY, True)
         add_text(slide, body, x + 0.25, 3.25, 3.2, 1.65, 12.5, DARK)
-    add_text(slide, "Hard Guarantee: Inverter trapezium + worst-case FCAS sustainment ⇒ 0 violations across all 29,664 unseen intervals.",
+    add_text(slide, "Hard Guarantee: Inverter trapezium + worst-case FCAS sustainment (δ_joint=0.877 MWh) ⇒ 0 violations across 29,664 steps.",
              0.7, 5.55, 11.8, 0.5, 14, TEAL, True)
     add_footer(slide, idx)
     add_notes(slide, "Formulated directly in the IFT6162 discrete-time control framework with strict separation of causal observations from clearing disturbances and exact sustainment guarantees.")
@@ -225,19 +225,19 @@ def slide_model(prs, idx):
     add_bullets(slide, [
         "Stationary Diurnal SDP (Zheng et al. 2023): 288×21 periodic Bellman DP on pre-Feb 2025 data.",
         "Rolling MILP MPC (Li et al. 2024): H=36 steps, diurnal/persistence forecast + linear terminal mark.",
-        "Residual Concave Neural-ADP Vφ (3 seeds): PAVA-concave value adjustments on backward-DP slopes.",
-        "Learned-MPC + Vφ (3 seeds): 12-step HistGBDT energy/PV/FCAS forecasts + concave Vφ cuts.",
-        "V49 diagnostic model: 20 MWh/5 MW NSW1 LP, 52 scenarios, β=0.05, α=0.20, reserve row.",
+        "Residual Concave Neural-ADP Vφ (3 seeds): PAVA-concave value adjustments on discretized DP slopes.",
+        "Causal Learned-MPC + Vφ: H=12 HistGBDT forecasts + Vφ(x_t, τ_{t+H}, E) (zero future leakage).",
+        "5 MW standalone diagnostic model: 20 MWh/5 MW NSW1 LP, 52 scenarios, β=0.05, α=0.20.",
     ], 0.75, 1.75, 7.6, 4.1, 14.0)
     shape = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(8.6),
                                    Inches(1.75), Inches(4.05), Inches(3.9))
     shape.fill.solid(); shape.fill.fore_color.rgb = PALE
     shape.line.fill.background(); shape.shadow.inherit = False
-    add_text(slide, "Training & Val Discipline", 8.85, 1.95, 3.6, 0.3, 11.5, TEAL, True)
+    add_text(slide, "Training & Split Disclosure", 8.85, 1.95, 3.6, 0.3, 11.5, TEAL, True)
     add_text(slide, "Train: 44,064 steps\n(Sep 2024 – Jan 2025)", 8.85, 2.35, 3.6, 0.65, 13.5, NAVY, True)
-    add_text(slide, "Internal Val caught & removed ad-hoc tail-anchor inflation (−2,869 AUD), isolating pure ResN-ADP (+154,963 vs 152,359 SDP).",
+    add_text(slide, "DP targets computed pre-85/15 split; 15 external windows (7 NSW1 + 8 SA1) are strictly disjoint.",
              8.85, 3.1, 3.55, 1.4, 11.5, DARK)
-    add_text(slide, "15 Unseen Weeks:\n7 NSW1 (2025–26) + 8 SA1 (2026)",
+    add_text(slide, "29,664 Held-Out Steps:\n6 reused + Nov 5d NSW1 · 8 SA1",
              8.85, 4.65, 3.55, 0.75, 11, GRAY)
     add_footer(slide, idx)
     add_notes(slide, "Fair apples-to-apples comparison across published baselines (MILP MPC and SDP), learned value/dynamics controllers, and the hindsight oracle.")
@@ -279,19 +279,19 @@ def slide_boundary(prs, idx):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     add_title(slide, "Boundary layer", "The effective intervention is a 0.44 MWh layer")
     add_text(slide, "δ = Pmax·Δt / ηd = 0.4392067575 MWh", 0.75, 1.65, 6.2, 0.4, 17, NAVY, True)
-    add_text(slide, "V46 row redundant at 16.087841  ·  scalar at 16.439207", 0.75, 2.1, 7.0, 0.35, 13, TEAL, True)
+    add_text(slide, "Adaptive row redundant at 16.087841  ·  scalar at 16.439207", 0.75, 2.1, 7.0, 0.35, 13, TEAL, True)
     add_bullets(slide, [
         "Only reserve-dependent row: protected-band inventory.",
         "Equal effective allowance a_R(E) ⇒ identical feasible sets.",
-        "V46 ≡ boundary-local slope −4, exactly on all 14 events.",
-        "V46 and constant 15.80 cross at 16.05; rejoin at 16.239207.",
+        "Adaptive rule ≡ boundary-local slope −4, exactly on 14 events.",
+        "Adaptive rule and constant 15.80 cross at 16.05; rejoin 16.239.",
         "R(20)=0 is algebra, not the operational mechanism.",
     ], 0.75, 2.75, 5.8, 3.3, 13.5)
     add_picture_fit(slide, FIG / "fig2_allowance.png", 6.55, 1.65, 6.2, 4.2)
     add_text(slide, "The boundary layer is 2.20% of capacity. Outside it, the reserve row is identical in effect.",
              0.75, 6.2, 11.7, 0.4, 12, GRAY)
     add_footer(slide, idx)
-    add_notes(slide, "The reserve row is the only place R(E) enters. The physical power row caps the protected-band inventory at delta. The effective constraint is the minimum of delta and E minus R. V46 is equivalent to a boundary-local policy; the line above 16.0878 cannot change bids.")
+    add_notes(slide, "The reserve row is the only place R(E) enters. The physical power row caps the protected-band inventory at delta. The effective constraint is the minimum of delta and E minus R. The adaptive rule equals a boundary-local policy; the line above 16.0878 cannot change bids.")
 
 
 def slide_matched(prs, idx):
@@ -313,15 +313,15 @@ def slide_matched(prs, idx):
 
 def slide_slope(prs, idx):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
-    add_title(slide, "Unseen 15-Week Benchmark", "Learned-MPC + Vφ wins 7/7 unseen NSW1 weeks (57.2% Oracle)")
+    add_title(slide, "Held-Out 15-Window Benchmark", "Causal L-MPC + Vφ wins 7/7 NSW1 windows (57.0% Benchmark)")
     add_picture_fit(slide, FIG / "v50_controller_ladder.png", 0.55, 1.55, 8.2, 4.55)
-    add_kpi(slide, 8.95, 1.65, 3.65, 1.15, "+80,018", "NSW1 L-MPC+Vφ (AUD/wk)", TEAL)
-    add_kpi(slide, 8.95, 2.95, 3.65, 1.15, "+16,149", "over Rolling MPC (7/7 wins)", NAVY)
-    add_kpi(slide, 8.95, 4.25, 3.65, 1.15, "+8,337", "N-ADP vs SDP in NSW1 (6/7)", AMBER)
-    add_text(slide, "All 15 wks (29,664 steps): L-MPC+Vφ +49,398 (34.0%) · N-ADP +39,226 (12/15 vs SDP) · SA1 zero-shot favors MPC (+27,289 vs +22,606).",
+    add_kpi(slide, 8.95, 1.65, 3.65, 1.15, "+79,792", "NSW1 Causal L-MPC+Vφ", TEAL)
+    add_kpi(slide, 8.95, 2.95, 3.65, 1.15, "+15,798", "over Rolling MPC (7/7 wins)", NAVY)
+    add_kpi(slide, 8.95, 4.25, 3.65, 1.15, "+11,385", "Vφ ablation gain (13/15)", AMBER)
+    add_text(slide, "All 15 win (29,664 steps): Causal L-MPC+Vφ +47,844 (33.0%) · N-ADP +39,226 (12/15 vs SDP) · SA1 Adapted N-ADP #1 (+37,072, 8/8).",
              0.75, 6.25, 11.8, 0.55, 10.8, GRAY)
     add_footer(slide, idx)
-    add_notes(slide, "Across all 7 chronological unseen NSW1 weeks, Learned-MPC + V_phi beats every causal baseline on 7/7 weeks with 3-seed std 35.6 AUD/wk. We also honestly report SA1 zero-shot cross-region transfer.")
+    add_notes(slide, "Across 7 held-out NSW1 windows, strictly causal Learned-MPC + V_phi beats Rolling MPC (+15,798 AUD/win, 7/7, CI [+2,437, +32,526]). Across all 15 windows, causal V_phi adds +11,385 (13/15, CI [+4,107, +20,590]) over linear-terminal L-MPC, and SA1 adaptation lifts N-ADP 8/8 (+18,678) to +37,072.")
 
 
 def slide_advantage(prs, idx):
@@ -337,7 +337,7 @@ def slide_advantage(prs, idx):
     add_text(slide, "28 counterfactual states, selected from 100 action-differing boundary states.",
              0.75, 6.35, 11.8, 0.35, 10.5, GRAY)
     add_footer(slide, idx)
-    add_notes(slide, "This is the strongest RL result. We branch at the same state: take the V46 action for one interval, then follow the scalar policy. The reserve shadow is positive everywhere, but the realized one-step advantage is negative in 7 of 28 states. Spearman is -0.098. A local dual is not a long-term value.")
+    add_notes(slide, "This is the strongest diagnostic result. We branch at the same state: take the adaptive action for one interval, then follow the scalar policy. The reserve shadow is positive everywhere, but the realized one-step advantage is negative in 7 of 28 states. Spearman is -0.098. A local dual is not a long-term value.")
 
 
 def slide_decision(prs, idx):
@@ -380,15 +380,15 @@ def slide_representability(prs, idx):
 
 def slide_meaning(prs, idx):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
-    add_title(slide, "Value Stacking & Verification", "Solar + FCAS synergy and trusting the simulator numbers")
+    add_title(slide, "Value Stacking & Verification", "Solar, FCAS & strictly causal verification checks")
     add_picture_fit(slide, FIG / "v50_value_stacking.png", 0.55, 1.55, 7.8, 4.4)
-    add_kpi(slide, 8.6, 1.65, 3.95, 1.1, "+7,979 AUD/wk", "PV + BESS co-location synergy (+11.7%)", TEAL)
-    add_kpi(slide, 8.6, 2.95, 3.95, 1.1, "54.3 MWh/wk", "Clipped PV recovered (NSW1 L-MPC)", NAVY)
-    add_kpi(slide, 8.6, 4.25, 3.95, 1.1, "531 passed", "Flat-price, 0-FCAS, causality & Oracle checks", AMBER)
-    add_text(slide, "4-FCAS adds +3,725 AUD/wk in Learned-MPC (+5,626 in NSW1); negative-price curtailment adds +4,850 AUD/wk across 15 weeks.",
+    add_kpi(slide, 8.6, 1.65, 3.95, 1.1, "+7,979 AUD/win", "Over battery-only+PV (+11.7%)", TEAL)
+    add_kpi(slide, 8.6, 2.95, 3.95, 1.1, "52.0 MWh/win", "Clipped PV recovered (NSW1 L-MPC)", NAVY)
+    add_kpi(slide, 8.6, 4.25, 3.95, 1.1, "533 passed", "Future-mutation causal & MILP checks", AMBER)
+    add_text(slide, "4-FCAS adds +3,750 AUD/win in Causal L-MPC (+5,669 in NSW1); negative-price curtailment adds +4,850 AUD/win across 15 windows.",
              0.75, 6.2, 11.8, 0.45, 11, GRAY)
     add_footer(slide, idx)
-    add_notes(slide, "Value stacking shows negative-price curtailment, clipped-solar charging behind the 15 MW connection, and 4-FCAS stacking, verified by limiting-case and causality tests.")
+    add_notes(slide, "Value stacking shows negative-price curtailment, clipped-solar charging behind the 15 MW connection, and 4-FCAS stacking, verified by limiting-case and end-to-end future-mutation causality tests.")
 
 
 def slide_cvar(prs, idx):
@@ -439,19 +439,19 @@ def slide_conclusion(prs, idx):
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     bg = slide.background.fill
     bg.solid(); bg.fore_color.rgb = PAPER
-    add_text(slide, "CONCLUSION · V50 + V49.3.2", 0.8, 0.6, 5.0, 0.3, 11, AMBER, True, "Helvetica Neue")
-    add_text(slide, "Learned value + MPC excels in-region;\nmechanistic proofs explain why rules fail.",
+    add_text(slide, "CONCLUSION · CO-OPT + BOUNDARY AUDIT", 0.8, 0.6, 5.5, 0.3, 11, AMBER, True, "Helvetica Neue")
+    add_text(slide, "Causal value + MPC excels in-region;\nregional retraining & proofs explain why.",
              0.8, 1.05, 11.7, 1.4, 28, NAVY, True, "Georgia")
     add_bullets(slide, [
-        "Learned-MPC + Vφ captures 57.2% of Oracle on 7 unseen NSW1 weeks (7/7 wins vs MPC/SDP/Myopic).",
-        "Residual Concave Neural-ADP beats Stationary SDP on 12/15 weeks (+8,337 AUD/wk in NSW1).",
-        "Zero-shot SA1 transfer favors Rolling MPC (+27,289 vs +22,606): regional adaptation matters.",
-        "All 29,664 unseen intervals satisfy 0 constraint violations; 531 unit/limiting-case tests pass.",
-        "V49 proof: R=15.80 captures 90.1% of V46; local shadows Spearman −0.098; 13/18 & 49/63 inverse.",
+        "Causal L-MPC + Vφ captures 57.0% of Benchmark on 7 NSW1 windows (+79,792 AUD/win, 7/7 vs MPC).",
+        "Controlled ablation attributes +11,385 AUD/win (13/15, +17,055 NSW1) to replacing linear mark with Vφ.",
+        "Zero-shot SA1 favors MPC (+27,289); pre-2026 adaptation lifts N-ADP to #1 (+37,072, 8/8 vs zero-shot).",
+        "All 29,664 intervals satisfy 0 constraint violations; 533 checks include end-to-end causality (≤1e-10).",
+        "5 MW audit: R=15.80 captures 90.1%; local shadows Spearman −0.098; 13/18 & 49/63 inverse certificates.",
     ], 0.8, 2.85, 11.6, 3.0, 14.0, DARK, TEAL, 6)
-    add_text(slide, "531 tests passed  ·  public repo: github.com/mohamedsamirx/RL_Final_Project  ·  V50 + V49.3.2",
+    add_text(slide, "533 tests passed  ·  public repo: github.com/mohamedsamirx/RL_Final_Project  ·  mohamedsamirx.github.io/rl-final-project-site",
              0.8, 6.55, 11.5, 0.3, 10.5, GRAY)
-    add_notes(slide, "Final synthesis: Learned-MPC + concave V_phi delivers strong verified chronological NSW1 gains with zero violations, while V49 proves why heuristic rules and local shadows cannot substitute for sequential value approximation.")
+    add_notes(slide, "Final synthesis: strictly causal Learned-MPC + concave V_phi delivers strong in-region NSW1 gains with zero violations, SA1 regional retraining lifts Neural-ADP to #1, and the 5 MW audit proves why local rules fail.")
 
 
 def main() -> None:

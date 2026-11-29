@@ -142,7 +142,7 @@ def main() -> None:
     html_body = re.sub(r'src="([^"]+)"', embed, html_body)
     html = (
         "<!DOCTYPE html><html><head><meta charset='utf-8'>"
-        f"<title>When More Freedom Costs Money — Final report</title><style>{CSS}</style></head><body>"
+        f"<title>Learning to Co-Optimize Solar, Storage & Reserves — Final report</title><style>{CSS}</style></head><body>"
         f"{html_body}</body></html>"
     )
     HTML.write_text(html)

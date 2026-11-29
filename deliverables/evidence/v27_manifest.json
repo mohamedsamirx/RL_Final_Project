@@ -1217,12 +1217,12 @@
       "bytes": 1282
     },
     "website/downloads/v49_provenance.json": {
-      "sha256": "6dbbab7111de630d15c70e88f5dc64aecc22c2b3ccc4455c141cd44084856fbe",
+      "sha256": "77f0092a09e9e7da4c54c9eff7163e3d64fb40d20ea0035bdd5b36f3b0e222d7",
       "bytes": 1202
     },
     "website/downloads/CODE_ACCESS.md": {
-      "sha256": "c3f2a6c2087a2b293b034dafa803c780b07736efb61ce836e4c998f219b28f27",
-      "bytes": 1337
+      "sha256": "a08b0fb12afd0f2d117d08ec15e43ad7de133d13d505f31b83b42a3d3a82acac",
+      "bytes": 1360
     },
     "website/v21_learning.json": {
       "sha256": "ca5c7eb52ca575ab1b1413b4cafac5dd4fe69b19395077e9419f14d676a5102b",
@@ -1233,24 +1233,24 @@
       "bytes": 3963
     },
     "reports/final/final_report.md": {
-      "sha256": "608214514b02a30ab79f78bf34a217e74c9e7d46e6d51f4772f6eaee326c7b15",
-      "bytes": 38056
+      "sha256": "15149c28734ac5d4f7579fe816ad77dc83d4fe09ecc4f25a718895f865317309",
+      "bytes": 41319
     },
     "reports/final/final_report.pdf": {
-      "sha256": "6dcf8675316dd1d8d7ae6e71c690d7473e7cad61a295a3cedfb2c9b3c2f13c4c",
-      "bytes": 1467800
+      "sha256": "d061ffe76aa7a25840115ff9751bbfa8134e25228febea8bce856f68a15c31cb",
+      "bytes": 1699159
     },
     "reports/final/final_report.html": {
-      "sha256": "41d1b72d94401ee2f7fb6dea3d492e87c444b297302814698a122062da36f246",
-      "bytes": 1639487
+      "sha256": "3b75dcc11f1792c2db8bc2572fbe6f8e885b7bc18644a1e652db6c8a651568b4",
+      "bytes": 1876842
     },
     "reports/final/presentation.pptx": {
-      "sha256": "6e104e2a07c21b690b2aec21b6bc7cb36a0946a5e0c006f76bbdce02ae90b1a5",
-      "bytes": 931098
+      "sha256": "db4854e561e557451de389e486a3f905a614b5b4dee12e6f2b4a296aa80c5ff0",
+      "bytes": 896267
     },
     "reports/final/presentation.pdf": {
-      "sha256": "7e1b368a762d7cc279977c91cf06a3f3de2a5d7d6a1c8198df5532574e6a3703",
-      "bytes": 961133
+      "sha256": "98ab12414f2e2373ac59f69d38b2170e2454176d9e439cea878a44b653019d0a",
+      "bytes": 913615
     },
     "reports/final/figures/fig1_economic.png": {
       "sha256": "8d6d89a5026800a91c48917c95ea0ff694f1353966982a774d43900b5966ac34",
@@ -1277,20 +1277,20 @@
       "bytes": 10625
     },
     "scripts/final_report_build.py": {
-      "sha256": "cff5344eb10dc220a3b1676ff831dc42e8812ee52545c82d41ccda33af9708e7",
-      "bytes": 7822
+      "sha256": "8374d0b57cf0b0c7891ac32cc5559f48ed73733810b514008dcfb48a6b7251e0",
+      "bytes": 7842
     },
     "scripts/final_deck.py": {
-      "sha256": "976eed988f3f4f545237c478f2234208b82de6a1177a4fa3bfe64d9df16c9648",
-      "bytes": 26806
+      "sha256": "fb3018af426d1fefadf9600f3036ad60a22f51dd47e0e46e1d98286a762afd88",
+      "bytes": 27029
     },
     "scripts/poster_assets.py": {
       "sha256": "663ed3e4f2ea8b861095cc7d603eae2376eee210c70a8e1bfea1830f1cb98886",
       "bytes": 11307
     },
     "scripts/build_v49_poster.py": {
-      "sha256": "5c76a2b8c963ca45aff7e27019aa735e56e76e77a1b4076b227f5d8c0b1c65f9",
-      "bytes": 13706
+      "sha256": "bfd0da14baf824c344ad4782c54e139cd6b43e08ee5d124756338dd1a1cb2f87",
+      "bytes": 13733
     },
     "scripts/poster_review_figures.py": {
       "sha256": "257dd64ce0a8f45babe95692d7ab19856665d0df746ccd33359344f039d66ee4",
@@ -1309,12 +1309,12 @@
       "bytes": 12366
     },
     "reports/final/poster.html": {
-      "sha256": "dcfd0b646ecb533e0cb5ef14ff4ec2afe81a09f8d0132b680a788344a3475d87",
-      "bytes": 11668
+      "sha256": "13ffe98eddfa9eb5eb2d53b3a923eed4f1500dbbb3d735ece8a59b1f9e9659a9",
+      "bytes": 11695
     },
     "reports/final/poster.pdf": {
-      "sha256": "0a9cbb79a52a9b161f4310e09f971334303f4e734df7985ff111f683dc6d881e",
-      "bytes": 201761
+      "sha256": "931a63b385dd91f52e491b0a290a15b9136bb6aba706cf081a81bc45aa863f57",
+      "bytes": 201688
     },
     "reports/final/figures/poster_atlas.svg": {
       "sha256": "30eed2b8df4e2123c8a326fbb1eb3fb2b7685f22032a727299d5276f83397d9f",
@@ -1349,48 +1349,48 @@
       "bytes": 55
     },
     "deliverables/README.md": {
-      "sha256": "e74c6c108274c163e4702fed9fcd54cacd8101de61bb98f5fbb47b8b1523c546",
-      "bytes": 3578
+      "sha256": "3f976d0087f8c5778c1be058dc11375f4052e8465ee4c97a5d8a927d82a99be4",
+      "bytes": 2995
     },
     "deliverables/report/final_report.pdf": {
-      "sha256": "6dcf8675316dd1d8d7ae6e71c690d7473e7cad61a295a3cedfb2c9b3c2f13c4c",
-      "bytes": 1467800
+      "sha256": "d061ffe76aa7a25840115ff9751bbfa8134e25228febea8bce856f68a15c31cb",
+      "bytes": 1699159
     },
     "deliverables/slides/presentation.pdf": {
-      "sha256": "7e1b368a762d7cc279977c91cf06a3f3de2a5d7d6a1c8198df5532574e6a3703",
-      "bytes": 961133
+      "sha256": "98ab12414f2e2373ac59f69d38b2170e2454176d9e439cea878a44b653019d0a",
+      "bytes": 913615
     },
     "deliverables/slides/presentation.pptx": {
-      "sha256": "6e104e2a07c21b690b2aec21b6bc7cb36a0946a5e0c006f76bbdce02ae90b1a5",
-      "bytes": 931098
+      "sha256": "db4854e561e557451de389e486a3f905a614b5b4dee12e6f2b4a296aa80c5ff0",
+      "bytes": 896267
     },
     "deliverables/poster/poster.pdf": {
-      "sha256": "0a9cbb79a52a9b161f4310e09f971334303f4e734df7985ff111f683dc6d881e",
-      "bytes": 201761
+      "sha256": "931a63b385dd91f52e491b0a290a15b9136bb6aba706cf081a81bc45aa863f57",
+      "bytes": 201688
     },
     "deliverables/evidence/v49_3_2_audit.md": {
       "sha256": "6b0c771fedf968fd22376db8f8473832e1fbc1a6fdd90e8cb13f909818a2fb00",
       "bytes": 6524
     },
     "deliverables/evidence/CODE_ACCESS.md": {
-      "sha256": "f4158ee10b9967757b615ad404811ddaf24c637ae0708c3dd4a01c4f40a846dd",
+      "sha256": "a08b0fb12afd0f2d117d08ec15e43ad7de133d13d505f31b83b42a3d3a82acac",
       "bytes": 1360
     },
     "deliverables/evidence/poster_a4_check.pdf": {
-      "sha256": "3221e22ec35404ac130b83e094f656ff987d214b6d1ffd47aeca882e47dbf9f9",
-      "bytes": 83524
+      "sha256": "930549321fca8ffc850cae1f8413aa9283fa936350eacd19dc203eb4f4cdfc64",
+      "bytes": 175119
     },
     "deliverables/evidence/poster_letter_proof.pdf": {
-      "sha256": "2e45eb629f12dcb94b2e02c012eb42a4549703d1e9861f4671793f49a3fec24c",
-      "bytes": 83520
+      "sha256": "00f19754ea2311b7cb630b5f80414d1ff4250faa50b697268e2ddac21dfdce3c",
+      "bytes": 175103
     },
     "docs/final_defense_2026_12_03.md": {
-      "sha256": "6cb7056c2225d6a0c63c45901f758d7c68da2eb5360c0e05c4e7364288475126",
-      "bytes": 4474
+      "sha256": "8a5ca10fabd9dd81fce214796c1663dafdb2b9085356439e279f3a7874b99394",
+      "bytes": 4791
     },
     "README.md": {
-      "sha256": "7bf91511c7d315e1bad9d003106123cec4577f06410c477702af367043fde42b",
-      "bytes": 8254
+      "sha256": "26d01ec96285b7c056f13cacf6da73c8371d1178c467f2065b37eea42f0ff355",
+      "bytes": 8749
     },
     "Makefile": {
       "sha256": "6298791fcfff751715e8a81d7ebe319a826784d44bbf1f344cd9cab2591bfd0c",
@@ -1413,8 +1413,8 @@
       "bytes": 1493
     },
     "docs/MATHEMATICS.md": {
-      "sha256": "2c3bfbf5668ba87d664d509cdc35d0d3f22a4c8dbe0a390e358a4885855a1138",
-      "bytes": 14346
+      "sha256": "85e9b50c1ceaf762d8b16cf70c0b4704a0e42ced005f8b8924093c719619d63e",
+      "bytes": 15345
     },
     "docs/CODE_STRUCTURE.md": {
       "sha256": "5f04577d6ef665d23edde0acb320c21e203cd438bcd70da9277aae840aa3e94e",
@@ -1441,8 +1441,8 @@
       "bytes": 865
     },
     "website/index.html": {
-      "sha256": "e88b4feefc40f49f11cf289f115f92bf5ea3c09f972832db6a266692bb12622a",
-      "bytes": 55889
+      "sha256": "43b43644034126a2db52b33c021cbda9ebb23412011367721a4c86810cc4b022",
+      "bytes": 56174
     },
     "website/v49.css": {
       "sha256": "6b230a0c930b756b754706ecc9b340c44309889a52e6ce35c12b9487aab3bbb7",
@@ -2333,9 +2333,9 @@
       "bytes": 952
     }
   },
-  "code_commit": "014ade48c50fca516216ac3b207aec31bb7a0c04",
-  "dirty_tree": "M README.md\n M deliverables/evidence/CODE_ACCESS.md\n M deliverables/poster/poster.pdf\n M deliverables/website/downloads/solar-storage-poster.pdf\n M deliverables/website/downloads/v49_provenance.json\n M deliverables/website/downloads/v50_coopt_events15.csv\n M deliverables/website/downloads/v50_coopt_verification.json\n M deliverables/website/index.html\n M deliverables/website/v49.js\n M deliverables/website/v50_coopt.json\n M docs/final_defense_2026_12_03.md\n M output/pdf/solar-storage-poster.pdf\n M reports/final/figures/v50_controller_ladder.png\n M reports/final/figures/v50_controller_ladder.svg\n M reports/final/figures/v50_trajectory_dispatch.png\n M reports/final/figures/v50_trajectory_dispatch.svg\n M reports/final/figures/v50_value_stacking.png\n M reports/final/figures/v50_value_stacking.svg\n M reports/final/poster.html\n M reports/final/poster.pdf\n M reports/v50_coopt/v50_ablations.json\n M reports/v50_coopt/v50_coopt_events15.csv\n M reports/v50_coopt/v50_coopt_summary.json\n M scripts/build_v49_poster.py\n M scripts/run_joint_coopt_study.py\n M scripts/run_v50_ablations.py\n M src/solar_bidding/joint_coopt.py\n M src/solar_bidding/sdp_adp.py\n M tests/test_joint_coopt.py\n M website/downloads/solar-storage-poster.pdf\n M website/downloads/v49_provenance.json\n M website/downloads/v50_coopt_events15.csv\n M website/downloads/v50_coopt_verification.json\n M website/index.html\n M website/v49.js\n M website/v50_coopt.json\n?? deliverables/website/assets/poster_shadow_quadrant.svg\n?? deliverables/website/assets/v50_causal_learning_proof.svg\n?? deliverables/website/assets/v50_controller_ladder.svg\n?? deliverables/website/assets/v50_mvs_critic.svg\n?? deliverables/website/assets/v50_value_stacking.svg\n?? reports/final/figures/poster_shadow_quadrant.png\n?? reports/final/figures/poster_shadow_quadrant.svg\n?? reports/final/figures/v50_causal_learning_proof.png\n?? reports/final/figures/v50_causal_learning_proof.svg\n?? reports/final/figures/v50_mvs_critic.png\n?? reports/final/figures/v50_mvs_critic.svg\n?? reports/v50_coopt/v50_mvs_diagnostic.json\n?? scripts/build_v50_poster_figures.py\n?? website/assets/poster_shadow_quadrant.svg\n?? website/assets/v50_causal_learning_proof.svg\n?? website/assets/v50_controller_ladder.svg\n?? website/assets/v50_mvs_critic.svg\n?? website/assets/v50_value_stacking.svg",
-  "working_tree_diff_sha256": "6cd22621e4dfd00ae33651e6a56af48c87ba761c597d2e8e4fd6d480108c56fc",
+  "code_commit": "2f7ae0362974f426a2419c1b1bb51c66e856d7a4",
+  "dirty_tree": "M README.md\n M deliverables/README.md\n M deliverables/evidence/CODE_ACCESS.md\n M deliverables/evidence/poster_a4_check.pdf\n M deliverables/evidence/poster_letter_proof.pdf\n M deliverables/evidence/v27_manifest.json\n M deliverables/poster/poster.pdf\n M deliverables/report/final_report.pdf\n M deliverables/slides/presentation.pdf\n M deliverables/slides/presentation.pptx\n M deliverables/website/downloads/CODE_ACCESS.md\n M deliverables/website/downloads/presentation.pdf\n M deliverables/website/downloads/solar-storage-poster.pdf\n M deliverables/website/downloads/v49_provenance.json\n M deliverables/website/index.html\n M docs/MATHEMATICS.md\n M docs/final_defense_2026_12_03.md\n M output/pdf/solar-storage-poster.pdf\n M reports/final/final_report.html\n M reports/final/final_report.md\n M reports/final/final_report.pdf\n M reports/final/poster.html\n M reports/final/poster.pdf\n M reports/final/presentation.pdf\n M reports/final/presentation.pptx\n M scripts/build_v49_poster.py\n M scripts/final_deck.py\n M scripts/final_report_build.py\n M tests/test_joint_coopt.py\n M website/downloads/CODE_ACCESS.md\n M website/downloads/presentation.pdf\n M website/downloads/solar-storage-poster.pdf\n M website/downloads/v49_provenance.json\n M website/index.html",
+  "working_tree_diff_sha256": "c4ebda4a682175ccf32b6df5ba6fed8aaf82001b5ee57f354f1b02584dd4ab73",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
   "packages": {

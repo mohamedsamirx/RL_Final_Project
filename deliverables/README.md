@@ -1,37 +1,16 @@
-# Final deliverables — V50 (Joint Co-Opt + V49.3.2 Diagnostics)
+# Deliverables Overview
 
-Submission package for **IFT6162 Reinforcement Learning & Optimal Control** (Mila / Université de Montréal).
-The course-facing deliverables are the **A1 poster** and the **single-page interactive website**. The final report, slide deck, math/reproducibility docs, and public repository remain complete supporting evidence.
+Public deliverables for **Learning to Co-Optimize Solar, Storage & Reserves** (IFT6162 · Mila / Université de Montréal · Mohamed Samir).
 
-## Map
+- **Poster (`poster/poster.pdf`, `website/downloads/solar-storage-poster.pdf`):** 1-page A1 landscape poster rendered via headless Chrome + bundled offline KaTeX, summarizing the strictly causal $x_{t+1} = f(x_t, u_t, w_t)$ formulation, held-out 15-window NSW1 (`+79,792 AUD/win`, `57.0%` of Perfect-Foresight MILP benchmark, `7/7` wins over Rolling MILP MPC with CI `[+2,437, +32,526]`), causal $V_\phi$ ablation (`+17,055 AUD/win` `7/7` NSW1; `+11,385 AUD/win` `13/15` all windows), SA1 cross-region adaptation (`SA1-Adapted Neural-ADP` `+37,072 AUD/win`, `8/8` wins `+18,678`), and the earlier 5 MW standalone-battery boundary/inverse diagnostics.
+- **Print Proofs (`evidence/poster_a4_check.pdf`, `evidence/poster_letter_proof.pdf`):** Landscape A4 and US Letter proofs scaled from `reports/final/poster.pdf` via `pdfjam`.
+- **Interactive Website (`website/`, deployed to `https://mohamedsamirx.github.io/rl-final-project-site/`):** Offline-bundled KaTeX 6-part mathematical derivation, interactive 15-window Co-Opt Lab explorer & dispatch replay, 5 MW reserve-boundary explorer, counterfactual browser, code/download links, and full results tables.
+- **Technical Report (`report/final_report.pdf`):** Full PDF report unifying the strictly causal 20 MW PV + 20 MWh / 10 MW BESS + 4-FCAS co-optimization study and the earlier 5 MW standalone-battery reserve-boundary / inverse-optimization audit.
+- **Presentation (`slides/presentation.pdf`, `slides/presentation.pptx`, `website/downloads/presentation.pdf`):** 15-slide visual presentation deck with speaker notes matching the strictly causal results.
+- **Verification & Data Archives (`evidence/CODE_ACCESS.md`, `evidence/v27_manifest.json`, `website/downloads/v50_coopt_events15.csv`, `website/downloads/v50_coopt_verification.json`):** Per-window ledger, solver convergence status (`status = 0`, max MIP gap `9.2e-5`, `0 / 29,664` violations), provenance manifest, and reproducibility instructions (`534` tests passing including the end-to-end future-mutation causality check at `<= 1e-10`).
 
-| Deliverable | Path |
-|---|---|
-| A1 scientific poster, 841 × 594 mm | `poster/poster.pdf` |
-| Public-ready static website | `website/index.html` |
-| Final report (V50 + V49.3.2) | `report/final_report.pdf` |
-| Slides | `slides/presentation.pdf` |
-| Editable slides with speaker notes | `slides/presentation.pptx` |
-| Joint co-opt unseen 15-week verification | `website/downloads/v50_coopt_verification.json` |
-| Corrected inverse-certificate audit | `evidence/v49_3_2_audit.md` |
-| Code and data access (PUBLIC repo) | `evidence/CODE_ACCESS.md` |
-| A4 reduction print check | `evidence/poster_a4_check.pdf` |
-| Letter proof | `evidence/poster_letter_proof.pdf` |
-| Oral defense rehearsal | `../docs/final_defense_2026_12_03.md` |
-| Provenance manifest | `evidence/v27_manifest.json` |
+## Methodology & Scope Notes
 
-## What the poster and site show (V50 + V49)
-
-- **System & Control Formulation:** Co-located 20 MW PV + 20 MWh / 10 MW BESS behind a 15 MW shared connection bidding jointly into AEMO NEM Energy + 4 FCAS markets (`R6`, `L6`, `RReg`, `LReg`), guaranteeing **0 / 29,664 constraint violations** via inverter trapezium bounds, worst-case reserve sustainment, and online solar curtailment recourse.
-- **Unseen 15-Week Evaluation (29,664 intervals, Feb 2025 – Nov 2026):**
-  - Across all 15 unseen weeks (7 NSW1 + 8 SA1): `Myopic (H=1)` +10,777 AUD/wk (`7.4%` of Oracle) → `Stationary SDP` +36,239 (`25.0%`) → `Neural-ADP` +39,226 (`27.0%`, `12/15` wins over SDP) → `Rolling MILP MPC` +44,359 (`30.6%`) → **`Learned-MPC + V_phi` +49,398 (`34.0%`, `13/15` vs Myopic, `12/15` vs SDP, `11/15` vs Rolling MPC)** → `Oracle` +145,156.
-  - On the **7 unseen NSW1 weeks** (in-region chronological holdout): **`Learned-MPC + V_phi` earns +80,018 AUD/wk (`57.2%` of Oracle)** and wins **7/7 weeks** over EVERY causal baseline (`+16,149` over Rolling MPC, `+25,321` over Stationary SDP). `Neural-ADP` (`+63,034`) beats Stationary SDP (`+54,696`) on `6/7` weeks (`+8,337 AUD/wk`, 95% CI `[+1,032, +17,621]`).
-  - **Honest cross-region boundary (SA1 2026, zero-shot):** Region-agnostic `Rolling MILP MPC` (`+27,289`) beats NSW1-trained models zero-shot (`+22,606` L-MPC, `+18,394` N-ADP), pinpointing regional regime shift as the next adaptation boundary.
-- **Value Stacking & Synergy:** Optimal negative-price curtailment adds `+4,850 AUD/wk`, 4-FCAS adds `+3,725 AUD/wk` in `Learned-MPC + V_phi` (`+5,626` in NSW1) and recovers `35.0 MWh/wk` (`54.3 MWh` in NSW1) of clipped solar (`+7,979 AUD/wk` super-additive PV+storage synergy over separate assets).
-- **Mechanistic V49.3.2 Diagnostics:** Explains *why* value functions beat ad-hoc local rules — exact `0.439207 MWh` boundary layer (`90.1%` tuned-constant capture), `-584.50` vs `+833.91 AUD` opposite full-horizon outcomes from two positive local shadow duals (Spearman `−0.098`), and `49/63` fixed-weight inverse certificates (`<3×10⁻⁸ AUD` single-state regret).
-
-## Public Links
-
-- **Live interactive site:** https://mohamedsamirx.github.io/rl-final-project-site/
-- **Public research code:** https://github.com/mohamedsamirx/RL_Final_Project
-- **Public site source repo:** https://github.com/mohamedsamirx/rl-final-project-site
+- All 15 held-out evaluation windows (7 NSW1 + 8 2026 SA1, `29,664` intervals) are strictly disjoint from pre-Feb 2025 training data. On internal validation prior to holdout evaluation, note that backward-DP critic targets were computed across the full pre-Feb 2025 series before the `85/15` chronological critic fit/val split.
+- The `+7,979 AUD/win` (`+11.7%`) co-location comparison measures joint Neural-ADP (`+39,226` incremental + `+36,995` passive solar) against battery-only Neural-ADP (`+31,247`) plus passive solar.
+- The `0.4392 MWh` boundary analysis (`+147.22 AUD/event`, `R=15.80` `90.1%`, Spearman `−0.098`, `49/63` inverse certificates, `24.7065 AUD` CVaR minimax) belongs specifically to the earlier 5 MW standalone-battery study.

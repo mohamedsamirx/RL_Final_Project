@@ -1,10 +1,10 @@
 # Mathematical formulation and claim boundaries
 
-This document states the full V50 control formulation for **Joint Solar + Battery Energy & 4-FCAS Co-Optimization** alongside the V49.3.2 mechanistic reserve-boundary and inverse-optimization theorems.
+This document states the control formulation for **Joint Solar + Battery Energy & 4-FCAS Co-Optimization** alongside the earlier **5 MW Standalone-Battery Mechanistic Reserve-Boundary & Inverse Certificates**.
 
 ---
 
-## Part A · Joint Solar, Storage & 4-FCAS Co-Optimization (V50)
+## Part A · Joint Solar, Storage & 4-FCAS Co-Optimization
 
 ### A.1 State, Observations, Controls, and Disturbance ($x_{t+1} = f(x_t, u_t, w_t)$)
 
@@ -47,16 +47,16 @@ J(\pi) = \sum_{t=t_0}^{T-1} \Bigl[\Delta t\,\pi_t^{\mathrm{E}} g_t^{\text{net}} 
 with passive solar baseline $J_{\text{PV}} = \sum_t \Delta t\,\pi_t^{\mathrm{E}} \min(s_t, P_{\text{conn}})$.
 
 - **Stationary Diurnal SDP (Zheng et al. 2023 baseline):** Periodic Bellman fixed point $V^{\text{SDP}}(\tau, E)$ over 288 time-of-day buckets × 21 SOC knots ($\gamma = 0.9965$).
-- **Concave Residual Neural-ADP ($V_\phi(x_t, E)$):** Predicts context-conditioned slope adjustments around $V^{\text{SDP}}(\tau_t, E)$, PAVA-projected onto non-increasing slopes $\lambda_0 \ge \dots \ge \lambda_{K-1}$ and embedded via exact hypograph cuts $v_s \le V_\phi(E_k) + \lambda_k(E'_s - E_k)$ inside `solve_joint_bdu_fcas_lp`.
-- **Learned-MPC + $V_\phi$:** Combines `CoOptDynamicsForecaster` (strictly causal multi-horizon HistGradientBoosting forecasts for energy, solar, and 4 FCAS prices over $H=12$ steps) with concave terminal value cuts $V_\phi(x_{t+H}, E_H)$ inside `solve_horizon_joint_milp`.
+- **Concave Residual Neural-ADP ($V_\phi(x_t, \tau_t, E)$):** Predicts context-conditioned slope adjustments $\Delta_\phi(\phi_t)$ ($\phi_t \in \mathcal{F}_{t-1}$) around $V^{\text{SDP}}(\tau_t, E)$ trained on approximate hindsight-DP slopes from a discretized model (note: pre-Feb 2025 backward-DP training targets were computed across the full pre-Feb 2025 series before its 85/15 chronological critic fit/val split, whereas all 15 external test windows are strictly disjoint), $\operatorname{PAVA}_\downarrow$-projected onto non-increasing slopes $\lambda_0 \ge \dots \ge \lambda_{K-1}$ and embedded via exact hypograph cuts $v_s \le V_\phi(E_k) + \lambda_k(E'_s - E_k)$ inside `solve_joint_bdu_fcas_lp`.
+- **Causal Learned-MPC + $V_\phi$:** Combines `CoOptDynamicsForecaster` (strictly causal multi-horizon HistGradientBoosting forecasts over $H=12$ steps using $\phi_t \in \mathcal{F}_{t-1}$) with causal terminal value cuts $V_\phi(x_t, \tau_{t+H}, E_H)$ inside `solve_horizon_joint_milp`, evaluating $\Delta_\phi(\phi_t)$ strictly on current causal features $\phi_t \in \mathcal{F}_{t-1}$ paired with deterministic future clock bucket $\tau_{t+H} = (\tau_t + H_{\mathrm{rem}})\bmod 288$ (zero future market look-ahead).
 
 ---
 
-## Part B · Mechanistic Reserve-Boundary & Inverse Certificates (V49.3.2)
+## Part B · Mechanistic Reserve-Boundary & Inverse Certificates (5 MW Standalone Battery)
 
-*(The foundational V49.3.2 single-battery derivations below explain why learned value approximation succeeds where ad-hoc local reserve rules and shadow duals fail.)*
+*(The foundational single-battery derivations below explain why learned value approximation succeeds where ad-hoc local reserve rules and shadow duals fail.)*
 
-## 1. Battery state and dispatch (V49 single-battery audit model)
+## 1. Battery state and dispatch (5 MW single-battery audit model)
 
 Let `E_t` be stored energy in MWh. The battery has capacity `E_max = 20 MWh`,
 power limit `P_max = 5 MW`, charge/discharge efficiency `η_c = η_d = 0.94868`,
@@ -190,12 +190,12 @@ reserve rows are identical in effect and the feasible bidding sets coincide.
 This is a sufficient condition. A different right-hand side can still produce
 the same feasible set if another constraint binds.
 
-### V46 rule and corrected layer
+### Adaptive reserve rule and corrected layer
 
-The V46 rule is
+The adaptive reserve rule (`scripts/v47_*`) is
 
 \[
-R_{\mathrm{V46}}(E)=\operatorname{clip}(16-4\max(0,E-16),0,20).
+R_{\mathrm{adapt}}(E)=\operatorname{clip}(16-4\max(0,E-16),0,20).
 \]
 
 The scalar baseline is `R=16`. Using the actual efficiency:
@@ -205,17 +205,17 @@ The scalar baseline is `R=16`. Using the actual efficiency:
 | Layer width `δ` | **0.4392067575 MWh** |
 | Fraction of 20 MWh | **2.196%** |
 | Scalar row redundant at | **16.4392067575 MWh** |
-| V46 row redundant at | **16.0878413515 MWh** |
+| Adaptive row redundant at | **16.0878413515 MWh** |
 | Maximum effective difference | **0.3513654060 MWh** |
 
-Thus V46 differs from `R=16` only on
+Thus `R_adapt` differs from `R=16` only on
 
 \[
 16<E<16.4392067575.
 \]
 
-A boundary-local policy that equals V46 inside this layer and `R=16` outside
-reproduces V46 exactly on all 14 evaluated events.
+A boundary-local policy that equals `R_adapt` inside this layer and `R=16` outside
+reproduces `R_adapt` exactly on all 14 evaluated events.
 
 ## 4. Economic value and counterfactual advantage
 
@@ -226,14 +226,14 @@ J=\sum_t r_t+\bar\pi\,(E_T-E_0),
 \]
 
 where `\bar\pi` is the event's causal terminal mark. The paired event gain is
-`J_V46 - J_base`. The headline comparison against `R=16` is **+147.218
+`J_adapt - J_base`. The headline comparison against `R=16` is **+147.218
 AUD/event**, but the tuned constant `R=15.80` captures **90.1%** of the total
 gain. The residual feedback advantage is `+14.55 AUD/event`, with 5/14 wins.
 
 At a matched state, the one-step counterfactual compares:
 
 - **reference:** scalar bid at the state, then scalar policy afterward;
-- **intervention:** V46 bid at the same state, then the same scalar policy.
+- **intervention:** `R_adapt` bid at the same state, then the same scalar policy.
 
 The realized advantage is
 
@@ -264,7 +264,7 @@ fixed-weight nonrepresentability certificate. A zero slack is only a
 certificate if the reconstructed forward LP reproduces the target objective
 within tolerance.
 
-### V49.3.2 corrections
+### Mechanistic audit corrections
 
 1. **Supporting-hyperplane reconstruction.** The old forward check appended a
    flat left line at the minimum value, which forced the reconstructed
@@ -302,7 +302,7 @@ initializations, not a universal theorem over every CVaR subgradient.
 
 ## 6. Reduced-model CVaR certificate
 
-The V45 finite-candidate reduced model has value
+The finite-candidate reduced model has value
 
 \[
 t_{\rm finite}=382/21=18.1904761905\ \text{AUD}.
@@ -329,8 +329,8 @@ Scope: three scenarios, two energies, six bands, mean-CVaR `β=0.5`,
 **Claimed:**
 
 - exact zero-violation physical and 4-FCAS reserve sustainment for the co-located 20 MW PV + 20 MWh/10 MW BESS behind a 15 MW connection;
-- chronological NSW1 generalization of `Learned-MPC + V_phi` (`57.2%` of oracle incremental value, `7/7` wins over Rolling MILP MPC and Stationary SDP) and `Neural-ADP` (`+2,987 AUD/wk`, `12/15` wins over Stationary SDP);
-- transparent cross-region transfer limitation on SA1 (region-agnostic `Rolling MILP MPC` outperforms NSW1-trained models zero-shot);
+- chronological NSW1 generalization of strictly causal `Learned-MPC + V_phi` (`57.0%` of benchmark incremental value, `+79,792 AUD/win`, `7/7` wins over Rolling MILP MPC with CI `[+2,437, +32,526]`), controlled causal terminal-critic ablation (`+17,055 AUD/win` `7/7` in NSW1; `+11,385 AUD/win` `13/15` across all 15 windows over linear-terminal 12-step L-MPC with CI `[+4,107, +20,590]`), and `Neural-ADP` (`+2,987 AUD/win`, `12/15` wins over Stationary SDP);
+- cross-region transfer limitation on zero-shot SA1 alongside measured pre-2026 SA1 adaptation gains (`SA1-Adapted Neural-ADP` `+37,072 AUD/win`, `8/8` wins `+18,678` over zero-shot);
 - exact effective-boundary equivalence (`0.4392 MWh`), tuned-constant challenge (`90.1%`), local shadow vs long-term advantage failure (`−0.098`), single-state representability (`<3×10⁻⁸`), fixed-weight joint nonrepresentability (`49/63`), and reduced CVaR certificate (`24.7065155`).
 
 **Not claimed:**
