@@ -107,6 +107,7 @@ def evaluate_single_event_worker(task: dict[str, Any]) -> dict[str, Any]:
     train_stats: dict[str, Any] = task["train_stats"]
     fc_preds: dict[str, np.ndarray] = task["fc_preds"]
     critic_slopes_seeds: dict[int, np.ndarray] = task["critic_slopes_seeds"]
+    critic_term_aligned_seeds: dict[int, np.ndarray] = task["critic_term_aligned_seeds"]
     seed_idx: int = task["event_idx"]
     beta_cvar: float = task["beta_cvar"]
 
@@ -224,6 +225,7 @@ def evaluate_single_event_worker(task: dict[str, Any]) -> dict[str, Any]:
     lmpc_runs = []
     for s in seeds:
         s_mat = critic_slopes_seeds[s]
+        t_mat = critic_term_aligned_seeds[s]
 
         def nadp_pol(t: int, e: float, mat: np.ndarray = s_mat) -> CoOptAction:
             scen, w = extract_causal_energy_scenarios(arr["rrp"], t, window=48)
@@ -253,10 +255,9 @@ def evaluate_single_event_worker(task: dict[str, Any]) -> dict[str, Any]:
         ep_nadp["seed"] = s
         nadp_runs.append(ep_nadp)
 
-        # Learned-MPC + V_phi (H=12 = 1h GBDT forecast + concave critic terminal value at t+H)
-        def lmpc_pol(t: int, e: float, mat: np.ndarray = s_mat) -> CoOptAction:
+        # Learned-MPC + V_phi (H=12 = 1h GBDT forecast + strictly causal diurnal-aligned terminal critic at t)
+        def lmpc_pol(t: int, e: float, mat: np.ndarray = t_mat) -> CoOptAction:
             h_rem = min(12, end_idx - t)
-            t_term = min(end_idx - 1, t + h_rem)
             return solve_horizon_joint_milp(
                 e_t=e,
                 rrp_traj=fc_preds["rrp_h"][t, :h_rem],
@@ -264,7 +265,7 @@ def evaluate_single_event_worker(task: dict[str, Any]) -> dict[str, Any]:
                 solar_traj=fc_preds["solar_h"][t, :h_rem],
                 plant=plant,
                 terminal_knots_e=e_grid,
-                terminal_slopes=mat[t_term],
+                terminal_slopes=mat[t],
                 time_limit_s=0.4,
             )["action"]
 
@@ -377,6 +378,11 @@ def evaluate_single_event_worker(task: dict[str, Any]) -> dict[str, Any]:
         arr, oracle_pol, acts, plant=plant, start_idx=start_idx, end_idx=end_idx,
         terminal_mark_aud_mwh=term_mark, record_trajectory=rec,
     )
+    results["oracle_milp"]["oracle_status"] = int(oracle_milp.get("status", -1))
+    results["oracle_milp"]["oracle_mip_gap"] = (
+        float(oracle_milp["mip_gap"]) if oracle_milp.get("mip_gap") is not None else None
+    )
+    results["oracle_milp"]["oracle_mip_dual_bound"] = oracle_milp.get("mip_dual_bound")
 
     return {
         "event": eid,
@@ -622,7 +628,8 @@ def main() -> None:
         "myopic_inc_aud": 95275.9,
         "sdp_inc_aud": 152358.7,
         "neural_adp_inc_aud": 154962.5,
-        "learned_mpc_inc_aud": 153517.8,
+        "learned_mpc_curr_inc_aud": 136049.9,
+        "learned_mpc_aligned_inc_aud": 142768.2,
     }
     if args.calibrate_only:
         val_preds = forecaster.predict_episode_arrays(X_tr_all, horizon=12)
@@ -635,6 +642,10 @@ def main() -> None:
             )
 
         c42_slopes = critics[42].predict_batch(X_tr_all, tod_arr=arr_tr["tod"])
+        h_vec = np.minimum(12, len(arr_tr["rrp"]) - np.arange(len(arr_tr["rrp"])))
+        c42_aligned = critics[42].predict_batch_at_tod(
+            X_tr_all, target_tod=(arr_tr["tod"] + h_vec) % 288
+        )
         val_myopic = eval_val_policy(
             lambda t, e: solve_joint_bdu_fcas_lp(
                 e, *extract_causal_energy_scenarios(arr_tr["rrp"], t),
@@ -656,7 +667,7 @@ def main() -> None:
                 float(arr_tr["solar_mw"][t-1]), e_grid, c42_slopes[t], plant=plant, beta_cvar=args.beta_cvar
             )
         )
-        val_lmpc = eval_val_policy(
+        val_lmpc_curr = eval_val_policy(
             lambda t, e: solve_horizon_joint_milp(
                 e_t=e,
                 rrp_traj=val_preds["rrp_h"][t, :min(12, len(arr_tr["rrp"]) - t)],
@@ -664,7 +675,19 @@ def main() -> None:
                 solar_traj=val_preds["solar_h"][t, :min(12, len(arr_tr["rrp"]) - t)],
                 plant=plant,
                 terminal_knots_e=e_grid,
-                terminal_slopes=c42_slopes[min(len(arr_tr["rrp"]) - 1, t + min(12, len(arr_tr["rrp"]) - t))],
+                terminal_slopes=c42_slopes[t],
+                time_limit_s=0.4,
+            )["action"]
+        )
+        val_lmpc_aligned = eval_val_policy(
+            lambda t, e: solve_horizon_joint_milp(
+                e_t=e,
+                rrp_traj=val_preds["rrp_h"][t, :min(12, len(arr_tr["rrp"]) - t)],
+                fcas_traj=val_preds["fcas_h"][t, :min(12, len(arr_tr["rrp"]) - t), :],
+                solar_traj=val_preds["solar_h"][t, :min(12, len(arr_tr["rrp"]) - t)],
+                plant=plant,
+                terminal_knots_e=e_grid,
+                terminal_slopes=c42_aligned[t],
                 time_limit_s=0.4,
             )["action"]
         )
@@ -673,12 +696,15 @@ def main() -> None:
             "myopic_inc_aud": round(val_myopic["incremental_over_passive_aud"], 2),
             "sdp_inc_aud": round(val_sdp["incremental_over_passive_aud"], 2),
             "neural_adp_inc_aud": round(val_nadp_slopes["incremental_over_passive_aud"], 2),
-            "learned_mpc_inc_aud": round(val_lmpc["incremental_over_passive_aud"], 2),
+            "learned_mpc_curr_inc_aud": round(val_lmpc_curr["incremental_over_passive_aud"], 2),
+            "learned_mpc_aligned_inc_aud": round(val_lmpc_aligned["incremental_over_passive_aud"], 2),
         }
         print(
             f"    Internal Val Inc (AUD): Myopic={val_summary['myopic_inc_aud']:,.1f} | "
             f"SDP={val_summary['sdp_inc_aud']:,.1f} | "
-            f"ResN-ADP={val_summary['neural_adp_inc_aud']:,.1f} | L-MPC+V={val_summary['learned_mpc_inc_aud']:,.1f}",
+            f"ResN-ADP={val_summary['neural_adp_inc_aud']:,.1f} | "
+            f"L-MPC(curr@t)={val_summary['learned_mpc_curr_inc_aud']:,.1f} | "
+            f"L-MPC(aligned@t+H_tod)={val_summary['learned_mpc_aligned_inc_aud']:,.1f}",
             flush=True,
         )
         if not args.run_full:
@@ -687,18 +713,54 @@ def main() -> None:
         print(
             f"    Recorded Internal Val Inc (AUD): Myopic={val_summary['myopic_inc_aud']:,.1f} | "
             f"SDP={val_summary['sdp_inc_aud']:,.1f} | "
-            f"ResN-ADP={val_summary['neural_adp_inc_aud']:,.1f} | L-MPC+V={val_summary['learned_mpc_inc_aud']:,.1f}",
+            f"ResN-ADP={val_summary['neural_adp_inc_aud']:,.1f} | "
+            f"L-MPC(curr@t)={val_summary['learned_mpc_curr_inc_aud']:,.1f} | "
+            f"L-MPC(aligned@t+H_tod)={val_summary['learned_mpc_aligned_inc_aud']:,.1f}",
             flush=True,
         )
 
-    print("[4/5] Evaluating 15 Strictly Unseen Weeks (7 NSW1 Chronological + 8 SA1 Cross-Region)...", flush=True)
+    # Export data-driven Marginal Value of Storage (MVS) critic diagnostic on internal val split
+    val_sl = slice(split_idx, len(arr_tr["rrp"]))
+    val_slopes_all = critics[42].predict_batch(X_tr_all[val_sl], tod_arr=arr_tr["tod"][val_sl])
+    val_tod = arr_tr["tod"][val_sl]
+    val_rrp_prev = np.concatenate([[arr_tr["rrp"][split_idx - 1]], arr_tr["rrp"][split_idx:-1]])
+    val_sol_prev = np.concatenate([[arr_tr["solar_mw"][split_idx - 1]], arr_tr["solar_mw"][split_idx:-1]])
+    mean_by_tod = np.zeros((288, n_slopes), dtype=float)
+    for tau in range(288):
+        m = val_tod == tau
+        mean_by_tod[tau] = val_slopes_all[m].mean(axis=0) if np.any(m) else sdp.slopes_by_tod[tau]
+    # Evening ramp peak TOD (~18:00 = tau 216 +/- 12) calm vs elevated recent price context
+    ramp_m = (val_tod >= 204) & (val_tod <= 228)
+    calm_m = ramp_m & (val_rrp_prev < 70.0) & (val_sol_prev > 2.0)
+    high_m = ramp_m & (val_rrp_prev >= 120.0)
+    midday_m = (val_tod >= 120) & (val_tod <= 168)
+    mvs_diag = {
+        "e_grid": e_grid.tolist(),
+        "sdp_slopes_by_tod": np.round(sdp.slopes_by_tod, 3).tolist(),
+        "critic_val_mean_slopes_by_tod": np.round(mean_by_tod, 3).tolist(),
+        "profiles": {
+            "sdp_evening_ramp": np.round(sdp.slopes_by_tod[204:229].mean(axis=0), 3).tolist(),
+            "critic_evening_calm_pv": np.round((val_slopes_all[calm_m] if np.any(calm_m) else val_slopes_all[ramp_m]).mean(axis=0), 3).tolist(),
+            "critic_evening_elevated": np.round((val_slopes_all[high_m] if np.any(high_m) else val_slopes_all[ramp_m]).mean(axis=0), 3).tolist(),
+            "sdp_midday_solar": np.round(sdp.slopes_by_tod[120:169].mean(axis=0), 3).tolist(),
+            "critic_midday_solar": np.round(val_slopes_all[midday_m].mean(axis=0), 3).tolist(),
+        },
+    }
+    (OUT_DIR / "v50_mvs_diagnostic.json").write_text(json.dumps(mvs_diag))
+
+    print("[4/5] Evaluating 15 Strictly Held-Out Evaluation Windows (7 NSW1 + 8 SA1)...", flush=True)
     tasks = []
     for idx, (eid, rel, lbl, reg) in enumerate(ALL_EVENTS):
         df_ev = pd.read_csv(ROOT / rel)
         arr_ev = load_market_arrays(df_ev)
         X_ev = extract_coopt_features(arr_ev)
         fc_preds = forecaster.predict_episode_arrays(X_ev, horizon=12)
+        h_rem_vec = np.minimum(12, len(arr_ev["tod"]) - np.arange(len(arr_ev["tod"])))
         slopes_seeds = {s: critics[s].predict_batch(X_ev, tod_arr=arr_ev["tod"]) for s in (42, 43, 44)}
+        term_aligned_seeds = {
+            s: critics[s].predict_batch_at_tod(X_ev, target_tod=(arr_ev["tod"] + h_rem_vec) % 288)
+            for s in (42, 43, 44)
+        }
         tasks.append(
             {
                 "eid": eid,
@@ -712,6 +774,7 @@ def main() -> None:
                 "train_stats": train_stats,
                 "fc_preds": fc_preds,
                 "critic_slopes_seeds": slopes_seeds,
+                "critic_term_aligned_seeds": term_aligned_seeds,
                 "event_idx": idx,
                 "beta_cvar": args.beta_cvar,
             }
@@ -760,6 +823,7 @@ def main() -> None:
         ("nsw1_7", [e for e in events_out if e["region"] == "nsw1"]),
         ("sa1_8", [e for e in events_out if e["region"] == "sa1"]),
     ):
+        days_arr = np.array([e["days"] for e in subset], dtype=float)
         ora_inc_sum = sum(e["policies"]["oracle_milp"]["incremental_over_passive_aud"] for e in subset)
         ora_tot_sum = sum(e["policies"]["oracle_milp"]["net_total_aud"] for e in subset)
         scope_d = {}
@@ -770,6 +834,7 @@ def main() -> None:
                 "mean_net_aud": round(float(tot_vals.mean()), 2),
                 "total_net_aud": round(float(tot_vals.sum()), 2),
                 "mean_inc_aud": round(float(inc_vals.mean()), 2),
+                "mean_inc_per_day_aud": round(float(inc_vals.sum() / days_arr.sum()), 2),
                 "total_inc_aud": round(float(inc_vals.sum()), 2),
                 "pct_oracle_inc": round(float(100.0 * inc_vals.sum() / max(ora_inc_sum, 1.0)), 2),
                 "pct_oracle_tot": round(float(100.0 * tot_vals.sum() / max(ora_tot_sum, 1.0)), 2),
@@ -792,6 +857,21 @@ def main() -> None:
                 "n": int(len(subset)),
                 "ci95": paired_bootstrap_ci(diff),
             }
+        lmpc_inc = np.array([e["policies"]["learned_mpc_vphi"]["incremental_over_passive_aud"] for e in subset])
+        for base in ("myopic_coopt", "mpc_milp", "stationary_sdp"):
+            b_inc = np.array([e["policies"][base]["incremental_over_passive_aud"] for e in subset])
+            diff = lmpc_inc - b_inc
+            scope_d[f"learned_mpc_vphi_vs_{base}"] = {
+                "mean_diff_aud": round(float(diff.mean()), 2),
+                "total_diff_aud": round(float(diff.sum()), 2),
+                "wins": int(np.sum(diff > 0)),
+                "n": int(len(subset)),
+                "ci95": paired_bootstrap_ci(diff),
+            }
+        scope_d["oracle_solver_stats"] = {
+            "statuses": sorted(set(int(e["policies"]["oracle_milp"].get("oracle_status", -1)) for e in subset)),
+            "max_mip_gap": float(max((e["policies"]["oracle_milp"].get("oracle_mip_gap") or 0.0) for e in subset)),
+        }
         agg_summary[scope_name] = scope_d
 
     # Write flat CSV across all 15 events

@@ -286,6 +286,120 @@ def test_strict_causality_no_future_leakage_and_concave_critic():
     assert np.all(np.diff(mono) <= 1e-12)
 
 
+def test_end_to_end_controllers_strictly_causal_under_future_mutation():
+    """Adversarially mutate all observations >= t and verify end-to-end actions are identical."""
+    from solar_bidding.sdp_adp import (
+        CoOptDynamicsForecaster,
+        build_diurnal_mpc_forecast,
+        compute_diurnal_stats,
+        solve_stationary_diurnal_sdp,
+        train_neural_adp_critic,
+    )
+
+    n = 360
+    t_test = 310
+    rng = np.random.default_rng(123)
+    tod = np.arange(n, dtype=np.int32) % 288
+    rrp = 65.0 + 35.0 * np.sin(2.0 * np.pi * tod / 288.0) + rng.normal(0.0, 8.0, size=n)
+    rrp[295] = 420.0
+    solar = np.maximum(0.0, 16.0 * np.sin(np.pi * ((tod - 72) % 288) / 144.0))
+    arr_orig = {
+        "rrp": rrp,
+        "p_r6": np.full(n, 4.0, dtype=float),
+        "p_l6": np.full(n, 2.0, dtype=float),
+        "p_rreg": np.full(n, 14.0, dtype=float),
+        "p_lreg": np.full(n, 9.0, dtype=float),
+        "solar_mw": solar,
+        "tod": tod,
+        "dow": (np.arange(n, dtype=np.int32) // 288) % 7,
+        "timestamps": np.array([f"t{i}" for i in range(n)]),
+    }
+    arr_mut = {k: v.copy() for k, v in arr_orig.items()}
+    # Overwrite EVERY market series from t_test onward with extreme values
+    arr_mut["rrp"][t_test:] = 15000.0
+    arr_mut["p_r6"][t_test:] = 999.0
+    arr_mut["p_l6"][t_test:] = 999.0
+    arr_mut["p_rreg"][t_test:] = 999.0
+    arr_mut["p_lreg"][t_test:] = 999.0
+    arr_mut["solar_mw"][t_test:] = 20.0
+
+    plant = CoOptPlant()
+    X_orig = extract_coopt_features(arr_orig)
+    X_mut = extract_coopt_features(arr_mut)
+
+    # Fit SDP, residual critic, and multi-horizon forecaster on pre-mutation prefix [0..280)
+    tr_sub = {k: v[:280] for k, v in arr_orig.items()}
+    train_stats = compute_diurnal_stats(tr_sub)
+    sdp = solve_stationary_diurnal_sdp(
+        tr_sub, plant=plant, n_grid=11, n_actions=9, n_scen_per_tod=8, gamma=0.9965, n_iters=20
+    )
+    dp = solve_hindsight_dp_targets(tr_sub, plant=plant, n_grid=11, n_actions=9, gamma=0.9965)
+    critic, _ = train_neural_adp_critic(
+        X_train=X_orig[:240],
+        y_slopes_train=dp["slopes"][:240],
+        X_val=X_orig[240:280],
+        y_slopes_val=dp["slopes"][240:280],
+        e_grid=sdp.e_grid,
+        base_slopes_by_tod=sdp.slopes_by_tod,
+        tod_train=arr_orig["tod"][:240],
+        tod_val=arr_orig["tod"][240:280],
+        seed=42,
+        epochs=6,
+    )
+    forecaster = CoOptDynamicsForecaster(random_state=42)
+    forecaster.fit(X_orig, arr_orig, start=16, end=280)
+
+    def run_all_at_t(arr_in: dict[str, np.ndarray], X_in: np.ndarray) -> dict[str, CoOptAction]:
+        e_t = 10.0
+        h_rem = min(12, n - t_test)
+        fc = forecaster.predict_episode_arrays(X_in, horizon=12)
+        slopes_curr = critic.predict_batch(X_in, tod_arr=arr_in["tod"])
+        slopes_aligned = critic.predict_batch_at_tod(
+            X_in, target_tod=(arr_in["tod"] + h_rem) % 288
+        )
+        scen, w = extract_causal_energy_scenarios(arr_in["rrp"], t_test, window=48)
+        f4 = (
+            max(0.0, float(arr_in["p_r6"][t_test - 1])),
+            max(0.0, float(arr_in["p_l6"][t_test - 1])),
+            max(0.0, float(arr_in["p_rreg"][t_test - 1])),
+            max(0.0, float(arr_in["p_lreg"][t_test - 1])),
+        )
+        sol1 = float(np.clip(arr_in["solar_mw"][t_test - 1], 0.0, plant.p_solar_max))
+        rrp_m, fcas_m, sol_m = build_diurnal_mpc_forecast(arr_in, train_stats, t_test, horizon=min(36, n - t_test))
+        return {
+            "mpc": solve_horizon_joint_milp(
+                e_t, rrp_m, fcas_m, sol_m, plant=plant, terminal_price_aud_mwh=75.0, time_limit_s=1.0
+            )["action"],
+            "sdp": solve_joint_bdu_fcas_lp(
+                e_t, scen, w, f4, sol1, sdp.e_grid, sdp.slopes_for_tod(arr_in["tod"][t_test]), plant=plant, beta_cvar=0.10
+            ),
+            "nadp": solve_joint_bdu_fcas_lp(
+                e_t, scen, w, f4, sol1, sdp.e_grid, slopes_curr[t_test], plant=plant, beta_cvar=0.10
+            ),
+            "lmpc_curr": solve_horizon_joint_milp(
+                e_t, fc["rrp_h"][t_test, :h_rem], fc["fcas_h"][t_test, :h_rem, :], fc["solar_h"][t_test, :h_rem],
+                plant=plant, terminal_knots_e=sdp.e_grid, terminal_slopes=slopes_curr[t_test], time_limit_s=1.0,
+            )["action"],
+            "lmpc_aligned": solve_horizon_joint_milp(
+                e_t, fc["rrp_h"][t_test, :h_rem], fc["fcas_h"][t_test, :h_rem, :], fc["solar_h"][t_test, :h_rem],
+                plant=plant, terminal_knots_e=sdp.e_grid, terminal_slopes=slopes_aligned[t_test], time_limit_s=1.0,
+            )["action"],
+        }
+
+    out_orig = run_all_at_t(arr_orig, X_orig)
+    out_mut = run_all_at_t(arr_mut, X_mut)
+    for k in out_orig:
+        a, b = out_orig[k], out_mut[k]
+        assert abs(a.d_mw - b.d_mw) <= 1e-10, k
+        assert abs(a.c_mw - b.c_mw) <= 1e-10, k
+        assert np.allclose(a.q_dis, b.q_dis, atol=1e-10), k
+        assert np.allclose(a.q_chg, b.q_chg, atol=1e-10), k
+        assert abs(a.r_r6 - b.r_r6) <= 1e-10, k
+        assert abs(a.r_l6 - b.r_l6) <= 1e-10, k
+        assert abs(a.r_rreg - b.r_rreg) <= 1e-10, k
+        assert abs(a.r_lreg - b.r_lreg) <= 1e-10, k
+
+
 def test_v50_coopt_artifacts_and_website_surface():
     import csv
     import json
@@ -302,6 +416,9 @@ def test_v50_coopt_artifacts_and_website_surface():
         for pol in ("passive_solar", "myopic_coopt", "mpc_milp", "learned_mpc_vphi", "stationary_sdp", "neural_adp", "oracle_milp"):
             assert verif["summary"][scope][pol]["total_violations"] == 0
     assert verif["summary"]["nsw1_7"]["learned_mpc_vphi"]["pct_oracle_inc"] > 55.0
+    assert verif["summary"]["nsw1_7"]["learned_mpc_vphi"]["mean_inc_aud"] > verif["summary"]["nsw1_7"]["mpc_milp"]["mean_inc_aud"]
+    assert verif["summary"]["nsw1_7"]["neural_adp"]["mean_inc_aud"] > verif["summary"]["nsw1_7"]["stationary_sdp"]["mean_inc_aud"]
+    assert verif["summary"]["all15"]["oracle_solver_stats"]["max_mip_gap"] < 1e-3
 
     with (root / "website/downloads/v50_coopt_events15.csv").open() as fh:
         rows = list(csv.DictReader(fh))
@@ -318,14 +435,27 @@ def test_v50_coopt_artifacts_and_website_surface():
 
     abl = json.loads((root / "reports/v50_coopt/v50_ablations.json").read_text())
     assert abl["forecast_vs_vphi"]["all15"]["total_violations"] == 0
+    assert abl["forecast_vs_vphi"]["all15"]["vphi_gain_over_no_vphi"]["wins"] >= 13
     assert abl["forecast_vs_vphi"]["nsw1_7"]["vphi_gain_over_no_vphi"]["wins"] == 7
     assert abl["sa1_regional_adaptation"]["contrasts"]["sa1_adapted_nadp_vs_zero_shot_nadp"]["wins"] == 8
     for pol_k, pol_v in abl["sa1_regional_adaptation"]["adapted_sa1_8"].items():
         assert pol_v["total_violations"] == 0, pol_k
 
-    # Verify KaTeX is bundled locally & referenced, and no visible V## version codes appear
     import re
 
+    # Verify new poster/website figures exist cleanly without V## labels
+    for rel_svg in (
+        "reports/final/figures/v50_mvs_critic.svg",
+        "reports/final/figures/v50_causal_learning_proof.svg",
+        "reports/final/figures/poster_shadow_quadrant.svg",
+        "website/assets/v50_mvs_critic.svg",
+        "website/assets/v50_causal_learning_proof.svg",
+    ):
+        svg_p = root / rel_svg
+        assert svg_p.exists(), rel_svg
+        assert not re.findall(r"\b[vV]\d{2}\b", svg_p.read_text()), rel_svg
+
+    # Verify KaTeX is bundled locally & referenced, and no visible V## version codes appear
     assert (root / "website/vendor/katex/katex.min.js").exists()
     assert (root / "website/vendor/katex/katex.min.css").exists()
     poster_html = (root / "reports/final/poster.html").read_text()

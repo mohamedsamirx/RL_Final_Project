@@ -558,6 +558,13 @@ class TrainedNeuralCritic:
             out[i] = pava_nonincreasing(out[i])
         return out
 
+    def predict_batch_at_tod(
+        self, feat_mat: np.ndarray, target_tod: np.ndarray
+    ) -> np.ndarray:
+        """Strictly causal terminal critic: residual uses causal features F_{t-1},
+        combined with deterministic future calendar clock target_tod."""
+        return self.predict_batch(feat_mat, tod_arr=target_tod)
+
 
 def train_neural_adp_critic(
     X_train: np.ndarray,
