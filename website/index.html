@@ -7,10 +7,10 @@
   <title>Learning to Co-Optimize Solar, Storage &amp; Reserves — IFT6162</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231c1c1a'/%3E%3Cpath d='M18 32h28M32 18v28' stroke='%23f7f6f3' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="v49.css?v=504">
+  <link rel="stylesheet" href="v49.css?v=505">
   <script defer src="vendor/katex/katex.min.js"></script>
   <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
-  <script defer src="v49.js?v=504"></script>
+  <script defer src="v49.js?v=505"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       if (typeof renderMathInElement === "function") {
@@ -177,7 +177,7 @@
         </article>
 
         <article class="math-card">
-          <h3>2 · Clearing, Online Solar Recourse &amp; Transition $x_{t+1} = f(x_t, u_t, w_t)$</h3>
+          <h3>2 · Clearing, PV Recourse &amp; $x_{t+1} = f(x_t, u_t, w_t)$</h3>
           $$\begin{gathered}
           d_t = \sum_{j=1}^{6} q_{t,j}^d \mathbf{1}\{\pi_t^{\mathrm{E}} \ge p_j^d\}, \qquad c_t = \sum_{j=1}^{4} q_{t,j}^c \mathbf{1}\{\pi_t^{\mathrm{E}} \le p_j^c\} \\
           d_t^{\mathrm{FCAS}} = a_t^{\mathrm{R6}}r_t^{\mathrm{R6}} + a_t^{\mathrm{RReg}}r_t^{\mathrm{RReg}}, \quad c_t^{\mathrm{FCAS}} = a_t^{\mathrm{L6}}r_t^{\mathrm{L6}} + a_t^{\mathrm{LReg}}r_t^{\mathrm{LReg}} \\
@@ -200,7 +200,8 @@
         <article class="math-card">
           <h3>4 · Stage Cashflow, Horizon Objective &amp; Synergy Benchmark</h3>
           $$\begin{gathered}
-          r_t = \Delta t\,\pi_t^{\mathrm{E}} g_t^{\mathrm{net}} + \Delta t\sum_{k \in \{\mathrm{R6,L6,RReg,LReg}\}} (\pi_t^k)_+\, r_t^k - c_{\mathrm{wear}}\Delta t\bigl(c_t + d_t + c_t^{\mathrm{FCAS}} + d_t^{\mathrm{FCAS}}\bigr) \\
+          r_t = \Delta t\,\pi_t^{\mathrm{E}} g_t^{\mathrm{net}} + \Delta t\sum_{k \in \{\mathrm{R6,L6,RReg,LReg}\}} (\pi_t^k)_+\, r_t^k \\
+          -\, c_{\mathrm{wear}}\Delta t\bigl(c_t + d_t + c_t^{\mathrm{FCAS}} + d_t^{\mathrm{FCAS}}\bigr) \\
           J(\pi) = \sum_{t=0}^{T-1} r(x_t, u_t, w_t) + \bar{\pi}(E_T - E_0) \\
           \Delta J(\pi) = J(\pi) - \sum_{t=0}^{T-1} \Delta t\,\pi_t^{\mathrm{E}}\min(s_t, P_{\mathrm{conn}})
           \end{gathered}$$
@@ -210,18 +211,21 @@
         <article class="math-card">
           <h3>5 · Diurnal SDP Baseline &amp; Residual Concave Critic ($V_\phi$)</h3>
           $$\begin{gathered}
-          V^{\mathrm{SDP}}(\tau, E) = \mathbb{E}_{w \mid \tau}\!\Bigl[\max_{u \in \mathcal{U}(E)}\Bigl\{r(E, u, w) + \gamma\, V^{\mathrm{SDP}}\bigl((\tau+1)\bmod 288,\; f_E(E, u, w)\bigr)\Bigr\}\Bigr] \\
-          \lambda_\phi(x_t) = \operatorname{PAVA}_{\downarrow}\!\bigl(\lambda^{\mathrm{SDP}}(\tau_t) + \Delta_\phi(\phi_t)\bigr), \qquad V_\phi(x_t, E) = \int_0^E \lambda_\phi(x_t, e)\,de
+          V^{\mathrm{SDP}}(\tau, E) = \mathbb{E}_{w \mid \tau}\!\Bigl[\max_{u \in \mathcal{U}(E)}\bigl\{r(E, u, w) + \gamma\, V^{\mathrm{SDP}}(\tau', E')\bigr\}\Bigr] \\
+          \tau' = (\tau+1)\bmod 288, \qquad E' = f_E(E, u, w) \\
+          \lambda_\phi(x_t) = \operatorname{PAVA}_{\downarrow}\!\bigl(\lambda^{\mathrm{SDP}}(\tau_t) + \Delta_\phi(\phi_t)\bigr) \\
+          V_\phi(x_t, E) = \int_0^E \lambda_\phi(x_t, e)\,de
           \end{gathered}$$
           <p>The published baseline solves periodic Bellman value iteration over 288 diurnal buckets $\times$ 21 SOC knots ($\gamma = 0.9965$, 24 quantile scenarios/TOD). The residual MLP $\Delta_\phi(\phi_t)$ (Huber loss $\delta=30 + 0.005\|\Delta_\phi\|_2^2$ on exact hindsight backward-DP slopes $\lambda_t^*$) is projected via Pool-Adjacent-Violators ($\operatorname{PAVA}_{\downarrow}$) onto non-increasing marginal slopes ($K=20$ segments), making $V_\phi(x_t, E)$ piecewise-linear concave by construction.</p>
         </article>
 
         <article class="math-card">
-          <h3>6 · Exact Hypograph Optimization: Neural-ADP &amp; Learned-MPC + $V_\phi$</h3>
+          <h3>6 · Hypograph Solvers: Neural-ADP LP &amp; Learned-MPC + $V_\phi$</h3>
           $$\begin{gathered}
           \max_{u \in \mathcal{U}(E_t),\, s_s,\, v_s}\; \sum_{s=1}^{S} w_s\bigl(\hat{r}_s(u) + v_s\bigr) - \beta\,\operatorname{CVaR}_\alpha\!\bigl(-G_s\bigr) \\
           \text{s.t.}\quad v_s \le V_\phi(x_t, E_k) + \lambda_{\phi,k}(x_t)\bigl(E'_s(u) - E_k\bigr) \quad \forall s, k \\
-          \max_{u_{0:H-1},\, s_{0:H-1}^{\mathrm{used}},\, v_H}\; \sum_{h=0}^{H-1} \hat{r}_h(u_h, \hat{w}_{t+h}) + v_H \quad \text{s.t.}\quad v_H \le V_\phi(x_{t+H}, E_k) + \lambda_{\phi,k}(x_{t+H})(E_{t+H} - E_k)
+          \max_{u_{0:H-1},\, s_{0:H-1}^{\mathrm{used}},\, v_H}\; \sum_{h=0}^{H-1} \hat{r}_h(u_h, \hat{w}_{t+h}) + v_H \\
+          \text{s.t.}\quad v_H \le V_\phi(x_{t+H}, E_k) + \lambda_{\phi,k}(x_{t+H})(E_{t+H} - E_k) \quad \forall k
           \end{gathered}$$
           <p><strong>Neural-ADP</strong> (top) embeds $V_\phi$ hypograph cuts into a 1-step Mean-CVaR LP ($\beta=0.10, \alpha=0.10$, $S=23$ causal quantiles + tail anchors). <strong>Learned-MPC + $V_\phi$</strong> (bottom) pairs $H=12$ causal HistGBDT forecasts (anchored at $h \in \{0,1,3,6,11\}$) with $V_\phi(x_{t+H}, \cdot)$ terminal cuts. Replacing $v_H$ with $\bar{\pi} E_{t+H}$ yields the $V_\phi$ ablation ($-12,939\,\mathrm{AUD/wk}$) and $H=36$ Rolling MILP MPC; setting $H=T$ with realized $w$ yields the Hindsight Oracle.</p>
         </article>

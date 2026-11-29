@@ -1441,8 +1441,8 @@
       "bytes": 865
     },
     "website/index.html": {
-      "sha256": "11d676c455fe66ea0b5673f845bd04129b21530e0d826f5785c23e5793ebb81f",
-      "bytes": 53731
+      "sha256": "8a821b28bced4cc6bc55e82e4ef14061d771457e53a0b8b8377ff8b154a0908c",
+      "bytes": 53776
     },
     "website/v49.css": {
       "sha256": "6b230a0c930b756b754706ecc9b340c44309889a52e6ce35c12b9487aab3bbb7",
@@ -2333,9 +2333,9 @@
       "bytes": 952
     }
   },
-  "code_commit": "a0c70ed70def9b3a1d9a2f35d697ab2ad743560e",
-  "dirty_tree": "M deliverables/poster/poster.pdf\n M deliverables/website/downloads/solar-storage-poster.pdf\n M deliverables/website/downloads/v49_provenance.json\n M deliverables/website/index.html\n M deliverables/website/v49.css\n M output/pdf/solar-storage-poster.pdf\n M reports/final/poster.html\n M reports/final/poster.pdf\n M scripts/build_v49_poster.py\n M website/downloads/solar-storage-poster.pdf\n M website/downloads/v49_provenance.json\n M website/index.html\n M website/v49.css",
-  "working_tree_diff_sha256": "ee62bf893ed66ac84cdea46f6e0d703cbb81c5d909e74b3d98dce62993769324",
+  "code_commit": "aba11da5c728e15f0ffb82edcf978028221a3f17",
+  "dirty_tree": "M deliverables/website/index.html\n M website/index.html",
+  "working_tree_diff_sha256": "55b409df9fba48d864356bb09e93096641454e04e0767920798481d3c4af7485",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
   "packages": {
