@@ -1317,8 +1317,8 @@
       "bytes": 119000
     },
     "reports/final/figures/poster_atlas.svg": {
-      "sha256": "a325c612764e2d366641461019aa96c18f151695102c028d2933be9a3778289f",
-      "bytes": 32449
+      "sha256": "30eed2b8df4e2123c8a326fbb1eb3fb2b7685f22032a727299d5276f83397d9f",
+      "bytes": 32442
     },
     "reports/final/figures/poster_boundary_bids.png": {
       "sha256": "1a4b880311af075826416e81012cf0cc9114e1871821343176ab83c3f43b516d",
@@ -1373,8 +1373,8 @@
       "bytes": 6524
     },
     "deliverables/evidence/CODE_ACCESS.md": {
-      "sha256": "c3f2a6c2087a2b293b034dafa803c780b07736efb61ce836e4c998f219b28f27",
-      "bytes": 1337
+      "sha256": "4f814643b047cdb7cd9a82178544d4ed622efd746cdf150c446ebfe761b2297a",
+      "bytes": 1338
     },
     "deliverables/evidence/poster_a4_check.pdf": {
       "sha256": "3221e22ec35404ac130b83e094f656ff987d214b6d1ffd47aeca882e47dbf9f9",
@@ -1389,8 +1389,8 @@
       "bytes": 6722
     },
     "README.md": {
-      "sha256": "8773e86e06818487e57945d9662e75e9d2187cb57c23f49b1d81be786804f2c2",
-      "bytes": 6030
+      "sha256": "763303150fde35d3b04c3d2671956a71b06d83fed516b63edc756bb1c51f8db1",
+      "bytes": 7889
     },
     "Makefile": {
       "sha256": "6298791fcfff751715e8a81d7ebe319a826784d44bbf1f344cd9cab2591bfd0c",
@@ -1457,8 +1457,8 @@
       "bytes": 1327082
     },
     "website/assets/v49/research_boundary_atlas.svg": {
-      "sha256": "a325c612764e2d366641461019aa96c18f151695102c028d2933be9a3778289f",
-      "bytes": 32449
+      "sha256": "30eed2b8df4e2123c8a326fbb1eb3fb2b7685f22032a727299d5276f83397d9f",
+      "bytes": 32442
     },
     "website/assets/v49/research_boundary_atlas.png": {
       "sha256": "b031bf50e71d8bfb83ae6cbf5609edb641ee8ea9517ac7979518fd938a295638",
@@ -2333,9 +2333,9 @@
       "bytes": 952
     }
   },
-  "code_commit": "aba11da5c728e15f0ffb82edcf978028221a3f17",
-  "dirty_tree": "M deliverables/website/index.html\n M website/index.html",
-  "working_tree_diff_sha256": "55b409df9fba48d864356bb09e93096641454e04e0767920798481d3c4af7485",
+  "code_commit": "d4bdf7307e2d46ba31eaebbe68cba944abc5adb9",
+  "dirty_tree": "M README.md\n M deliverables/evidence/CODE_ACCESS.md\n M deliverables/website/assets/v49/research_boundary_atlas.svg\n M reports/final/figures/poster_atlas.svg\n M website/assets/v49/research_boundary_atlas.svg",
+  "working_tree_diff_sha256": "0ebc21a7e3f141a4e97dcb2476ef9a832acedaf9ae1d6a3e675552b1ea5a577e",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
   "packages": {
