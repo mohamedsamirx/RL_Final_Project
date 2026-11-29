@@ -7,10 +7,10 @@
   <title>Learning to Co-Optimize Solar, Storage &amp; Reserves — IFT6162</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231c1c1a'/%3E%3Cpath d='M18 32h28M32 18v28' stroke='%23f7f6f3' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="v49.css?v=503">
+  <link rel="stylesheet" href="v49.css?v=504">
   <script defer src="vendor/katex/katex.min.js"></script>
   <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
-  <script defer src="v49.js?v=503"></script>
+  <script defer src="v49.js?v=504"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       if (typeof renderMathInElement === "function") {
@@ -81,7 +81,7 @@
         <p class="eyebrow">Joint Co-Optimization · 20 MW PV + 20 MWh / 10 MW BESS · 15 MW Connection · 4 FCAS</p>
         <h2>Joint Solar, Battery &amp; Reserve Co-Optimization on 15 Unseen Weeks.</h2>
       </div>
-      <p>All controllers use identical strictly causal observations ($t-1$ lags &amp; diurnal harmonics), identical physics (exact worst-case FCAS sustainment &amp; online solar curtailment), and identical exogenous activation seeds over 29,664 unseen 5-minute intervals.</p>
+      <p>All controllers use identical strictly causal observations ($t-1$ lags &amp; diurnal harmonics), identical physics (exact worst-case FCAS sustainment &amp; online solar curtailment), and identical exogenous activation seeds over 29,664 unseen 5-minute intervals. <a href="#formulation">Complete 6-part mathematical formulation ↓</a></p>
     </div>
 
     <div class="equation-strip reveal" style="margin-bottom:22px">
@@ -155,6 +155,77 @@
     <div class="chart-card reveal" style="margin-top:18px">
       <h3>Per-Event Unseen Benchmark Ledger (AUD Incremental Gain over Passive Solar · All Violations = 0)</h3>
       <div class="coopt-table-wrap"><table class="coopt-table" id="cooptEventTable"></table></div>
+    </div>
+
+    <div id="formulation" class="reveal" style="margin-top:32px">
+      <div class="section-head" style="margin-bottom:14px">
+        <div>
+          <p class="eyebrow">Mathematical Formulation · Exact Plant, Market &amp; Learning Model</p>
+          <h3 style="margin:6px 0 0;font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);font-weight:500;letter-spacing:-.025em">Solar PV, Battery Storage &amp; 4-FCAS Co-Optimization Equations.</h3>
+        </div>
+        <p>Every term below matches the discrete-time simulator, scenario LP, rolling MILP, diurnal SDP, and residual concave critic evaluated on all 15 unseen AEMO weeks ($\Delta t = \tfrac{5}{60}\,\mathrm{h}$).</p>
+      </div>
+      <div class="math-grid">
+        <article class="math-card">
+          <h3>1 · Plant Parameters, Causal State, Action &amp; Disturbances</h3>
+          $$\begin{gathered}
+          x_t = (E_t, \phi_t) \in [0, E_{\max}] \times \mathbb{R}^{33}, \qquad \phi_t \in \mathcal{F}_{t-1} \\
+          u_t = \bigl(q_t^d \in \mathbb{R}_+^6,\; q_t^c \in \mathbb{R}_+^4,\; r_t^{\mathrm{R6}}, r_t^{\mathrm{L6}}, r_t^{\mathrm{RReg}}, r_t^{\mathrm{LReg}}\bigr) \\
+          w_t = \bigl(\pi_t^{\mathrm{E}}, \pi_t^{\mathrm{R6}}, \pi_t^{\mathrm{L6}}, \pi_t^{\mathrm{RReg}}, \pi_t^{\mathrm{LReg}}, s_t, a_t\bigr)
+          \end{gathered}$$
+          <p><strong>Plant:</strong> $P_{\mathrm{PV}}^{\max} = 20\,\mathrm{MW}$, $E_{\max} = 20\,\mathrm{MWh}$ ($E_{\min}=0$, $E_0=10$), $P_{\max} = 10\,\mathrm{MW}$, $P_{\mathrm{conn}} = 15\,\mathrm{MW}$, $\eta_c = \eta_d = 0.95$, $r_{\max} = 4\,\mathrm{MW}$, $c_{\mathrm{wear}} = 10\,\mathrm{AUD/MWh}$. Energy offer bands are $p^d = \{75, 140, 300, 800, 2000, 5000\}$ and $p^c = \{-1000, -20, 20, 55\}\,\mathrm{AUD/MWh}$ ($\max p^c &lt; \min p^d$). Activations satisfy $a_t^{\mathrm{Reg}} \sim \mathrm{Beta}(1.2, 8.8)$ ($\mathbb{E}=0.12$) and $a_t^{\mathrm{6s}} \sim \mathrm{Bern}(0.005)\cdot\mathrm{Unif}(0.10, 0.40)$ ($\mathbb{E}=0.00125$).</p>
+        </article>
+
+        <article class="math-card">
+          <h3>2 · Clearing, Online Solar Recourse &amp; Transition $x_{t+1} = f(x_t, u_t, w_t)$</h3>
+          $$\begin{gathered}
+          d_t = \sum_{j=1}^{6} q_{t,j}^d \mathbf{1}\{\pi_t^{\mathrm{E}} \ge p_j^d\}, \qquad c_t = \sum_{j=1}^{4} q_{t,j}^c \mathbf{1}\{\pi_t^{\mathrm{E}} \le p_j^c\} \\
+          d_t^{\mathrm{FCAS}} = a_t^{\mathrm{R6}}r_t^{\mathrm{R6}} + a_t^{\mathrm{RReg}}r_t^{\mathrm{RReg}}, \quad c_t^{\mathrm{FCAS}} = a_t^{\mathrm{L6}}r_t^{\mathrm{L6}} + a_t^{\mathrm{LReg}}r_t^{\mathrm{LReg}} \\
+          E_{t+1} = E_t + \eta_c\Delta t\bigl(c_t + c_t^{\mathrm{FCAS}}\bigr) - \frac{\Delta t}{\eta_d}\bigl(d_t + d_t^{\mathrm{FCAS}}\bigr) \\
+          s_t^{\mathrm{used}} = \mathbf{1}\{\pi_t^{\mathrm{E}} &gt; 0\}\min\!\Bigl(s_t,\; \bigl(P_{\mathrm{conn}} - d_t + c_t - r_t^{\mathrm{R}}\bigr)_+\Bigr)
+          \end{gathered}$$
+          <p>After clearing, PV avoids negative prices ($\pi_t^{\mathrm{E}} \le 0 \Rightarrow s_t^{\mathrm{used}} = 0$) and uses battery charging $c_t$ to expand headroom behind $P_{\mathrm{conn}} = 15\,\mathrm{MW}$, recovering up to $54.3\,\mathrm{MWh/wk}$ of otherwise clipped solar on NSW1. Net connection export is $g_t^{\mathrm{net}} = s_t^{\mathrm{used}} + d_t - c_t + d_t^{\mathrm{FCAS}} - c_t^{\mathrm{FCAS}}$ with $r_t^{\mathrm{R}} = r_t^{\mathrm{R6}} + r_t^{\mathrm{RReg}}$ and $r_t^{\mathrm{L}} = r_t^{\mathrm{L6}} + r_t^{\mathrm{LReg}}$.</p>
+        </article>
+
+        <article class="math-card">
+          <h3>3 · Inverter, Connection &amp; Worst-Case Sustainment Set $\mathcal{U}(E_t)$</h3>
+          $$\begin{gathered}
+          d_t + r_t^{\mathrm{R}} \le P_{\max}, \qquad c_t + r_t^{\mathrm{L}} \le P_{\max}, \qquad 0 \le r_t^k \le r_{\max} \\
+          E_t - \frac{\Delta t}{\eta_d}\bigl(d_t + r_t^{\mathrm{R}}\bigr) \ge E_{\min}, \qquad E_t + \eta_c\Delta t\bigl(c_t + r_t^{\mathrm{L}}\bigr) \le E_{\max} \\
+          s_t^{\mathrm{used}} + d_t - c_t + r_t^{\mathrm{R}} \le P_{\mathrm{conn}}, \qquad d_t \le P_{\max}z_t,\; c_t \le P_{\max}(1-z_t)
+          \end{gathered}$$
+          <p>In grid-bid mode $\max p^c &lt; \min p^d$ enforces $c_t d_t = 0$ linearly; in receding-horizon MILPs $z_t \in \{0,1\}$ prevents simultaneous charge/discharge under negative prices or clipped PV. Worst-case 100%-activation reserve constraints guarantee $E_{t+1} \in [0, 20]\,\mathrm{MWh}$ and $|g_t^{\mathrm{net}}| \le 15\,\mathrm{MW}$ for all $a_t \in [0,1]^4$ (<b>0 / 29,664</b> violations).</p>
+        </article>
+
+        <article class="math-card">
+          <h3>4 · Stage Cashflow, Horizon Objective &amp; Synergy Benchmark</h3>
+          $$\begin{gathered}
+          r_t = \Delta t\,\pi_t^{\mathrm{E}} g_t^{\mathrm{net}} + \Delta t\sum_{k \in \{\mathrm{R6,L6,RReg,LReg}\}} (\pi_t^k)_+\, r_t^k - c_{\mathrm{wear}}\Delta t\bigl(c_t + d_t + c_t^{\mathrm{FCAS}} + d_t^{\mathrm{FCAS}}\bigr) \\
+          J(\pi) = \sum_{t=0}^{T-1} r(x_t, u_t, w_t) + \bar{\pi}(E_T - E_0) \\
+          \Delta J(\pi) = J(\pi) - \sum_{t=0}^{T-1} \Delta t\,\pi_t^{\mathrm{E}}\min(s_t, P_{\mathrm{conn}})
+          \end{gathered}$$
+          <p>All policies share identical initial/terminal valuation ($\bar{\pi} = \operatorname{median}(\pi^{\mathrm{train}})$), identical activation draws, and the same passive solar benchmark $\min(s_t, P_{\mathrm{conn}})$. Separating PV from BESS forfeits negative-price curtailment and $c_t$-enabled clipped-PV absorption ($+7,979\,\mathrm{AUD/wk}$ or $+11.7\%$ co-location synergy).</p>
+        </article>
+
+        <article class="math-card">
+          <h3>5 · Diurnal SDP Baseline &amp; Residual Concave Critic ($V_\phi$)</h3>
+          $$\begin{gathered}
+          V^{\mathrm{SDP}}(\tau, E) = \mathbb{E}_{w \mid \tau}\!\Bigl[\max_{u \in \mathcal{U}(E)}\Bigl\{r(E, u, w) + \gamma\, V^{\mathrm{SDP}}\bigl((\tau+1)\bmod 288,\; f_E(E, u, w)\bigr)\Bigr\}\Bigr] \\
+          \lambda_\phi(x_t) = \operatorname{PAVA}_{\downarrow}\!\bigl(\lambda^{\mathrm{SDP}}(\tau_t) + \Delta_\phi(\phi_t)\bigr), \qquad V_\phi(x_t, E) = \int_0^E \lambda_\phi(x_t, e)\,de
+          \end{gathered}$$
+          <p>The published baseline solves periodic Bellman value iteration over 288 diurnal buckets $\times$ 21 SOC knots ($\gamma = 0.9965$, 24 quantile scenarios/TOD). The residual MLP $\Delta_\phi(\phi_t)$ (Huber loss $\delta=30 + 0.005\|\Delta_\phi\|_2^2$ on exact hindsight backward-DP slopes $\lambda_t^*$) is projected via Pool-Adjacent-Violators ($\operatorname{PAVA}_{\downarrow}$) onto non-increasing marginal slopes ($K=20$ segments), making $V_\phi(x_t, E)$ piecewise-linear concave by construction.</p>
+        </article>
+
+        <article class="math-card">
+          <h3>6 · Exact Hypograph Optimization: Neural-ADP &amp; Learned-MPC + $V_\phi$</h3>
+          $$\begin{gathered}
+          \max_{u \in \mathcal{U}(E_t),\, s_s,\, v_s}\; \sum_{s=1}^{S} w_s\bigl(\hat{r}_s(u) + v_s\bigr) - \beta\,\operatorname{CVaR}_\alpha\!\bigl(-G_s\bigr) \\
+          \text{s.t.}\quad v_s \le V_\phi(x_t, E_k) + \lambda_{\phi,k}(x_t)\bigl(E'_s(u) - E_k\bigr) \quad \forall s, k \\
+          \max_{u_{0:H-1},\, s_{0:H-1}^{\mathrm{used}},\, v_H}\; \sum_{h=0}^{H-1} \hat{r}_h(u_h, \hat{w}_{t+h}) + v_H \quad \text{s.t.}\quad v_H \le V_\phi(x_{t+H}, E_k) + \lambda_{\phi,k}(x_{t+H})(E_{t+H} - E_k)
+          \end{gathered}$$
+          <p><strong>Neural-ADP</strong> (top) embeds $V_\phi$ hypograph cuts into a 1-step Mean-CVaR LP ($\beta=0.10, \alpha=0.10$, $S=23$ causal quantiles + tail anchors). <strong>Learned-MPC + $V_\phi$</strong> (bottom) pairs $H=12$ causal HistGBDT forecasts (anchored at $h \in \{0,1,3,6,11\}$) with $V_\phi(x_{t+H}, \cdot)$ terminal cuts. Replacing $v_H$ with $\bar{\pi} E_{t+H}$ yields the $V_\phi$ ablation ($-12,939\,\mathrm{AUD/wk}$) and $H=36$ Rolling MILP MPC; setting $H=T$ with realized $w$ yields the Hindsight Oracle.</p>
+        </article>
+      </div>
     </div>
   </section>
 

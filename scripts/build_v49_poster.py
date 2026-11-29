@@ -52,12 +52,13 @@ h2 { font-size:9.3mm; line-height:1.08; letter-spacing:-.26mm; margin:0 }
 figure { margin:0; min-height:0; flex:1; position:relative }
 figure img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain }
 .note { font-size:5.1mm; color:#42596a }
-.steps,.counts { display:grid; gap:2.4mm; flex:1; grid-auto-rows:1fr }
-.step,.count { background:#edf5f6; padding:2.8mm 4.2mm; display:grid; grid-template-columns:1.02fr 2.58fr; gap:3.2mm; align-items:center }
-.step b,.count b { color:#08736a; font-size:6.1mm }
-.count b { font-size:9.8mm }
-.step > span,.count > span { font-size:5.35mm; line-height:1.22 }
-.callout { background:#e1f2ed; padding:2.7mm 3.8mm; font-size:5.15mm; line-height:1.26 }
+.steps,.counts { display:grid; gap:2.1mm; flex:1; grid-auto-rows:auto }
+.step,.count { background:#edf5f6; padding:2.3mm 3.8mm; display:grid; grid-template-columns:0.88fr 2.72fr; gap:2.8mm; align-items:center }
+.step b,.count b { color:#08736a; font-size:5.7mm }
+.count b { font-size:9.6mm }
+.step > span,.count > span { font-size:5.0mm; line-height:1.22 }
+.step > span small { display:block; margin-top:.7mm; font-size:4.45mm; color:#31495c; line-height:1.18 }
+.callout { background:#e1f2ed; padding:2.4mm 3.6mm; font-size:4.95mm; line-height:1.24 }
 .comparison { display:grid; grid-template-columns:1fr 1fr; gap:3.5mm }
 .comparison div { padding:2.5mm 3.5mm; background:#edf5f6; font-size:4.75mm }
 .comparison strong { font-size:8.4mm; display:block }
@@ -82,15 +83,15 @@ footer strong { color:#bce7dc } footer a { color:#fff }
 </header>
 
 <article>
- <div class="label">1 · Control formulation</div>
- <h2>$x_{t+1} = f(x_t, u_t, w_t)$ behind one connection</h2>
- <p><b>20 MW PV + 20 MWh / 10 MW BESS · 15 MW grid limit · AEMO 5-min dispatch.</b> Causal state $x_t = (E_t, z_t^{&lt;t})$ bids 10 energy bands ($c_t d_t = 0$) + 4 FCAS reserves ($\mathrm{R6, L6, RReg, LReg} \le 4\,\mathrm{MW}$ each).</p>
+ <div class="label">1 · Complete control formulation</div>
+ <h2>$x_{t+1} = f(x_t, u_t, w_t)$ behind one 15 MW connection</h2>
+ <p><b>20 MW PV + 20 MWh / 10 MW BESS · $\Delta t = \tfrac{5}{60}\,\mathrm{h}$.</b> Causal state $x_t=(E_t,\phi_t\in\mathcal{F}_{t-1})$; action $u_t=(q_t^d, q_t^c, r_t^{\mathrm{R6}}, r_t^{\mathrm{L6}}, r_t^{\mathrm{RReg}}, r_t^{\mathrm{LReg}})$ ($c_t d_t=0$, $r_t^k \le 4\,\mathrm{MW}$); exogenous $w_t=(\pi_t^{\mathrm{E}}, \pi_t^k, s_t, a_t)$.</p>
  <div class="steps">
-  <div class="step"><b>Dynamics</b><span>$$E_{t+1} = E_t + \eta_c\Delta t\bigl(c_t + c_t^{\mathrm{FCAS}}\bigr) - \frac{\Delta t}{\eta_d}\bigl(d_t + d_t^{\mathrm{FCAS}}\bigr)$$</span></div>
-  <div class="step"><b>Recourse</b><span>$$s_t^{\mathrm{used}} = \begin{cases} 0, &amp; \pi_t^{\mathrm{E}} \le 0 \\ \min\bigl(s_t,\, P_{\mathrm{conn}} - d_t + c_t - r_t^{\mathrm{R}}\bigr)_+, &amp; \pi_t^{\mathrm{E}} &gt; 0 \end{cases}$$</span></div>
-  <div class="step"><b>Why $H=1$ fails</b><span>Myopic ($V=0$) ignores option value &amp; PV clipping $\rightarrow$ captures only 7.4% of hindsight oracle (vs. 57.2% learned).</span></div>
+  <div class="step"><b>Dynamics</b><span>$$E_{t+1} = E_t + \eta_c\Delta t\bigl(c_t + c_t^{\mathrm{FCAS}}\bigr) - \frac{\Delta t}{\eta_d}\bigl(d_t + d_t^{\mathrm{FCAS}}\bigr)$$<small>$c_t^{\mathrm{FCAS}} = a_t^{\mathrm{L6}}r_t^{\mathrm{L6}} + a_t^{\mathrm{LReg}}r_t^{\mathrm{LReg}}$, $d_t^{\mathrm{FCAS}} = a_t^{\mathrm{R6}}r_t^{\mathrm{R6}} + a_t^{\mathrm{RReg}}r_t^{\mathrm{RReg}}$, $\eta_c=\eta_d=0.95$.</small></span></div>
+  <div class="step"><b>PV &amp; Reward</b><span>$$s_t^{\mathrm{used}} = \mathbf{1}\{\pi_t^{\mathrm{E}} &gt; 0\}\min\!\bigl(s_t,\, P_{\mathrm{conn}} - d_t + c_t - r_t^{\mathrm{R}}\bigr)_+$$<small>$r_t = \Delta t\bigl[\pi_t^{\mathrm{E}}(s_t^{\mathrm{used}}+d_t-c_t+d_t^{\mathrm{FCAS}}-c_t^{\mathrm{FCAS}}) + \sum_k (\pi_t^k)_+ r_t^k - c_{\mathrm{wear}}(c_t+d_t+c_t^{\mathrm{FCAS}}+d_t^{\mathrm{FCAS}})\bigr]$.</small></span></div>
+  <div class="step"><b>Feasible Set</b><span>$$d_t + r_t^{\mathrm{R}} \le \min\!\Bigl(P_{\max},\, \tfrac{\eta_d}{\Delta t}E_t\Bigr),\quad c_t + r_t^{\mathrm{L}} \le \min\!\Bigl(P_{\max},\, \tfrac{E_{\max}-E_t}{\eta_c\Delta t}\Bigr)$$<small>$s_t^{\mathrm{used}}+d_t-c_t+r_t^{\mathrm{R}} \le P_{\mathrm{conn}}$ &amp; $c_t d_t=0 \Rightarrow E_{t+1}\in[0,20],\, |g_t^{\mathrm{net}}|\le 15$ (<b>0 violations</b>).</small></span></div>
  </div>
- <p class="callout"><b>Zero violations guaranteed:</b> $d_t + r_t^{\mathrm{R}} \le 10\,\mathrm{MW}$ and worst-case reserve sustainment guarantee $E_{t+1} \in [0, 20]$ and $|g_t^{\mathrm{net}}| \le 15\,\mathrm{MW}$ for all activations.</p>
+ <p class="callout"><b>Objective &amp; why $H=1$ fails:</b> $\max_\pi J(\pi)=\sum_t r_t + \bar{\pi}(E_T-E_0)$. Myopic ($V=0$) ignores option value &amp; PV clipping $\rightarrow$ <b>7.4%</b> Oracle vs <b>57.2%</b> learned.</p>
 </article>
 
 <article>
@@ -120,8 +121,11 @@ footer strong { color:#bce7dc } footer a { color:#fff }
 <article>
  <div class="label">4 · Baselines &amp; learned architectures</div>
  <h2>Embedding concave value &amp; dynamics in optimization</h2>
- <div class="math">$$V_\phi(x_t, E) = V^{\mathrm{SDP}}(\tau_t, E) + \Delta_\phi(x_t, E) \quad\text{(PAVA-concave)}$$
- <small>Hypograph cuts $v_s \le V_\phi(E_k) + \lambda_k(E'_s - E_k)$ inside Mean-CVaR LP &amp; MILP.</small></div>
+ <div class="math">$$\begin{gathered}
+ \lambda_\phi(x_t) = \operatorname{PAVA}_{\downarrow}\!\bigl(\lambda^{\mathrm{SDP}}(\tau_t) + \Delta_\phi(\phi_t)\bigr),\qquad V_\phi(x_t,E) = \int_0^E \lambda_\phi(x_t,e)\,de \\
+ \max_{u_{0:H-1},\, v_H}\; \sum_{h=0}^{H-1}\hat{r}_h + v_H \quad\text{s.t.}\quad v_H \le V_\phi(E_k) + \lambda_{\phi,k}(E_{t+H} - E_k)\;\forall k
+ \end{gathered}$$
+ <small>Exact hypograph cuts embed residual concave $V_\phi$ into Neural-ADP Mean-CVaR LP ($\beta=0.10, S=23$) and $H=12$ Learned-MPC MILP.</small></div>
  <div class="steps">
   <div class="step"><b>Baselines</b><span>Rolling MILP MPC ($H=36$, Li et al. 2024) · Stationary Diurnal SDP ($288\times 21$ Bellman DP, Zheng et al. 2023) · Hindsight Oracle.</span></div>
   <div class="step"><b>Neural-ADP</b><span>3-seed GPU critic on exact backward-DP slopes (+2,987 AUD/wk, 12/15 wins over SDP; 3-seed std 26 AUD).</span></div>
