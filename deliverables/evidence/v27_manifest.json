@@ -1217,7 +1217,7 @@
       "bytes": 1282
     },
     "website/downloads/v49_provenance.json": {
-      "sha256": "e10a1a33b4b1e3e8f9b7396c6e36b3abc1d8481c67432839c13af6978a8f51c8",
+      "sha256": "6dbbab7111de630d15c70e88f5dc64aecc22c2b3ccc4455c141cd44084856fbe",
       "bytes": 1202
     },
     "website/downloads/CODE_ACCESS.md": {
@@ -1289,8 +1289,8 @@
       "bytes": 11307
     },
     "scripts/build_v49_poster.py": {
-      "sha256": "d9bbcf93801398984ff2d5bde1bfc70ab548f0fd7a748ff56f048eece367a82a",
-      "bytes": 13816
+      "sha256": "5c76a2b8c963ca45aff7e27019aa735e56e76e77a1b4076b227f5d8c0b1c65f9",
+      "bytes": 13706
     },
     "scripts/poster_review_figures.py": {
       "sha256": "257dd64ce0a8f45babe95692d7ab19856665d0df746ccd33359344f039d66ee4",
@@ -1309,12 +1309,12 @@
       "bytes": 12366
     },
     "reports/final/poster.html": {
-      "sha256": "ef44817822c2bd4fc2f491a5dbb9bb0f038982802f37b55cf5846a72f5e0f5b5",
-      "bytes": 11865
+      "sha256": "dcfd0b646ecb533e0cb5ef14ff4ec2afe81a09f8d0132b680a788344a3475d87",
+      "bytes": 11668
     },
     "reports/final/poster.pdf": {
-      "sha256": "150b44df857e8490597996416823a0e2ee782247def2d72d71397100a23eb896",
-      "bytes": 119000
+      "sha256": "0a9cbb79a52a9b161f4310e09f971334303f4e734df7985ff111f683dc6d881e",
+      "bytes": 201761
     },
     "reports/final/figures/poster_atlas.svg": {
       "sha256": "30eed2b8df4e2123c8a326fbb1eb3fb2b7685f22032a727299d5276f83397d9f",
@@ -1365,16 +1365,16 @@
       "bytes": 931098
     },
     "deliverables/poster/poster.pdf": {
-      "sha256": "150b44df857e8490597996416823a0e2ee782247def2d72d71397100a23eb896",
-      "bytes": 119000
+      "sha256": "0a9cbb79a52a9b161f4310e09f971334303f4e734df7985ff111f683dc6d881e",
+      "bytes": 201761
     },
     "deliverables/evidence/v49_3_2_audit.md": {
       "sha256": "6b0c771fedf968fd22376db8f8473832e1fbc1a6fdd90e8cb13f909818a2fb00",
       "bytes": 6524
     },
     "deliverables/evidence/CODE_ACCESS.md": {
-      "sha256": "4f814643b047cdb7cd9a82178544d4ed622efd746cdf150c446ebfe761b2297a",
-      "bytes": 1338
+      "sha256": "f4158ee10b9967757b615ad404811ddaf24c637ae0708c3dd4a01c4f40a846dd",
+      "bytes": 1360
     },
     "deliverables/evidence/poster_a4_check.pdf": {
       "sha256": "3221e22ec35404ac130b83e094f656ff987d214b6d1ffd47aeca882e47dbf9f9",
@@ -1385,12 +1385,12 @@
       "bytes": 83520
     },
     "docs/final_defense_2026_12_03.md": {
-      "sha256": "6aca96ba1e976241f7ecbd538503d054bbed5d98a24ca163b8f731e52c140b12",
-      "bytes": 6722
+      "sha256": "6cb7056c2225d6a0c63c45901f758d7c68da2eb5360c0e05c4e7364288475126",
+      "bytes": 4474
     },
     "README.md": {
-      "sha256": "763303150fde35d3b04c3d2671956a71b06d83fed516b63edc756bb1c51f8db1",
-      "bytes": 7889
+      "sha256": "7bf91511c7d315e1bad9d003106123cec4577f06410c477702af367043fde42b",
+      "bytes": 8254
     },
     "Makefile": {
       "sha256": "6298791fcfff751715e8a81d7ebe319a826784d44bbf1f344cd9cab2591bfd0c",
@@ -1441,16 +1441,16 @@
       "bytes": 865
     },
     "website/index.html": {
-      "sha256": "8a821b28bced4cc6bc55e82e4ef14061d771457e53a0b8b8377ff8b154a0908c",
-      "bytes": 53776
+      "sha256": "e88b4feefc40f49f11cf289f115f92bf5ea3c09f972832db6a266692bb12622a",
+      "bytes": 55889
     },
     "website/v49.css": {
       "sha256": "6b230a0c930b756b754706ecc9b340c44309889a52e6ce35c12b9487aab3bbb7",
       "bytes": 26042
     },
     "website/v49.js": {
-      "sha256": "952a0b86246f9b0ec7a14cd9689815cf21ddd185015509d53dd8c8f71579c120",
-      "bytes": 53029
+      "sha256": "fafc7ad6d0c0a2247713d1d155ea7f52d13b0aec6dfaddb4576f2195f84c1dc9",
+      "bytes": 53131
     },
     "website/v49_data.json": {
       "sha256": "d242f6547e04320f34c4c60dd47b812cdb4d9a7209bb78181ab170bf6e06e714",
@@ -2333,9 +2333,9 @@
       "bytes": 952
     }
   },
-  "code_commit": "d4bdf7307e2d46ba31eaebbe68cba944abc5adb9",
-  "dirty_tree": "M README.md\n M deliverables/evidence/CODE_ACCESS.md\n M deliverables/website/assets/v49/research_boundary_atlas.svg\n M reports/final/figures/poster_atlas.svg\n M website/assets/v49/research_boundary_atlas.svg",
-  "working_tree_diff_sha256": "0ebc21a7e3f141a4e97dcb2476ef9a832acedaf9ae1d6a3e675552b1ea5a577e",
+  "code_commit": "014ade48c50fca516216ac3b207aec31bb7a0c04",
+  "dirty_tree": "M README.md\n M deliverables/evidence/CODE_ACCESS.md\n M deliverables/poster/poster.pdf\n M deliverables/website/downloads/solar-storage-poster.pdf\n M deliverables/website/downloads/v49_provenance.json\n M deliverables/website/downloads/v50_coopt_events15.csv\n M deliverables/website/downloads/v50_coopt_verification.json\n M deliverables/website/index.html\n M deliverables/website/v49.js\n M deliverables/website/v50_coopt.json\n M docs/final_defense_2026_12_03.md\n M output/pdf/solar-storage-poster.pdf\n M reports/final/figures/v50_controller_ladder.png\n M reports/final/figures/v50_controller_ladder.svg\n M reports/final/figures/v50_trajectory_dispatch.png\n M reports/final/figures/v50_trajectory_dispatch.svg\n M reports/final/figures/v50_value_stacking.png\n M reports/final/figures/v50_value_stacking.svg\n M reports/final/poster.html\n M reports/final/poster.pdf\n M reports/v50_coopt/v50_ablations.json\n M reports/v50_coopt/v50_coopt_events15.csv\n M reports/v50_coopt/v50_coopt_summary.json\n M scripts/build_v49_poster.py\n M scripts/run_joint_coopt_study.py\n M scripts/run_v50_ablations.py\n M src/solar_bidding/joint_coopt.py\n M src/solar_bidding/sdp_adp.py\n M tests/test_joint_coopt.py\n M website/downloads/solar-storage-poster.pdf\n M website/downloads/v49_provenance.json\n M website/downloads/v50_coopt_events15.csv\n M website/downloads/v50_coopt_verification.json\n M website/index.html\n M website/v49.js\n M website/v50_coopt.json\n?? deliverables/website/assets/poster_shadow_quadrant.svg\n?? deliverables/website/assets/v50_causal_learning_proof.svg\n?? deliverables/website/assets/v50_controller_ladder.svg\n?? deliverables/website/assets/v50_mvs_critic.svg\n?? deliverables/website/assets/v50_value_stacking.svg\n?? reports/final/figures/poster_shadow_quadrant.png\n?? reports/final/figures/poster_shadow_quadrant.svg\n?? reports/final/figures/v50_causal_learning_proof.png\n?? reports/final/figures/v50_causal_learning_proof.svg\n?? reports/final/figures/v50_mvs_critic.png\n?? reports/final/figures/v50_mvs_critic.svg\n?? reports/v50_coopt/v50_mvs_diagnostic.json\n?? scripts/build_v50_poster_figures.py\n?? website/assets/poster_shadow_quadrant.svg\n?? website/assets/v50_causal_learning_proof.svg\n?? website/assets/v50_controller_ladder.svg\n?? website/assets/v50_mvs_critic.svg\n?? website/assets/v50_value_stacking.svg",
+  "working_tree_diff_sha256": "6cd22621e4dfd00ae33651e6a56af48c87ba761c597d2e8e4fd6d480108c56fc",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
   "packages": {

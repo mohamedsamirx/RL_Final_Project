@@ -778,7 +778,14 @@ def solve_horizon_joint_milp(
 
     if not res.success or res.x is None:
         fallback = CoOptAction(mode="direct", d_mw=0.0, c_mw=0.0)
-        return {"success": False, "action": fallback}
+        return {
+            "success": False,
+            "action": fallback,
+            "status": int(getattr(res, "status", -1)),
+            "mip_gap": None,
+            "mip_dual_bound": None,
+            "obj_val": None,
+        }
 
     x = np.maximum(res.x[: H * n_cont_step], 0.0).reshape(H, n_cont_step)
     act0 = CoOptAction(
@@ -791,7 +798,17 @@ def solve_horizon_joint_milp(
         r_lreg=float(x[0, 5]) if enable_fcas else 0.0,
         curtail_neg_solar=True,
     )
-    out: dict[str, Any] = {"success": True, "action": act0}
+    mip_gap_raw = getattr(res, "mip_gap", None)
+    mip_dual_raw = getattr(res, "mip_dual_bound", None)
+    fun_raw = getattr(res, "fun", None)
+    out: dict[str, Any] = {
+        "success": True,
+        "action": act0,
+        "status": int(getattr(res, "status", 0)),
+        "mip_gap": float(mip_gap_raw) if mip_gap_raw is not None else 0.0,
+        "mip_dual_bound": float(-mip_dual_raw) if mip_dual_raw is not None else (float(-fun_raw) if fun_raw is not None else None),
+        "obj_val": float(-fun_raw) if fun_raw is not None else None,
+    }
     if not first_step_only:
         out["schedule"] = {
             "d_mw": x[:, 0],

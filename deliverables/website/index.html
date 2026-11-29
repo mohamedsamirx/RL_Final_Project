@@ -7,10 +7,10 @@
   <title>Learning to Co-Optimize Solar, Storage &amp; Reserves — IFT6162</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231c1c1a'/%3E%3Cpath d='M18 32h28M32 18v28' stroke='%23f7f6f3' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="v49.css?v=505">
+  <link rel="stylesheet" href="v49.css?v=506">
   <script defer src="vendor/katex/katex.min.js"></script>
   <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
-  <script defer src="v49.js?v=505"></script>
+  <script defer src="v49.js?v=506"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       if (typeof renderMathInElement === "function") {
@@ -44,27 +44,27 @@
     <div class="hero-copy reveal">
       <p class="kicker">IFT6162 · Reinforcement Learning &amp; Optimal Control · Mila / Université de Montréal</p>
       <h1>Learning to Co-Optimize <em>Solar, Storage &amp; Reserves.</em></h1>
-      <p class="lede">On 15 strictly unseen AEMO weeks (NSW1 + SA1), pairing learned 12-step GBDT forecasts with concave Residual Neural-ADP value cuts captures <b>57.2% of oracle value in NSW1</b> (+80,018 AUD/wk, 7/7 wins over Rolling MILP MPC &amp; Stationary SDP)—with <b>+17,279 AUD/wk (7/7) driven directly by V<sub>φ</sub></b>—and <b>0 / 29,664 constraint violations</b>.</p>
+      <p class="lede">On 15 held-out AEMO evaluation windows (7 NSW1 + 8 2026 SA1), strictly causal <b>Learned-MPC + $V_\phi$</b> captures <b>57.0% of the Perfect-Foresight MILP benchmark in NSW1</b> (+79,792 AUD/win · +11,884/day, <b>7/7 wins</b> over Rolling MILP MPC &amp; Stationary SDP, with <b>+17,055 AUD/win from $V_\phi$</b>), while <b>SA1-Adapted Neural-ADP</b> wins <b>8/8</b> (+18,678 AUD/win) — all with <b>0 / 29,664 constraint violations</b>.</p>
       <div class="hero-actions">
         <a class="btn" href="downloads/solar-storage-poster.pdf">Download A1 poster</a>
         <a href="#coopt">Explore Co-Opt Lab</a>
       </div>
     </div>
-    <aside class="hero-panel reveal" id="results" aria-label="Unseen co-optimization and boundary diagnostics">
-      <p class="micro">Unseen 15-week benchmark · Learned-MPC + V<sub>φ</sub></p>
+    <aside class="hero-panel reveal" id="results" aria-label="Held-out co-optimization and boundary diagnostics">
+      <p class="micro">Held-out 15-window benchmark · Strictly causal control</p>
       <div class="baseline-pair">
-        <div><strong>+80,018</strong><span>AUD/wk incremental · NSW1 (7 wks)</span><small>57.2% Oracle · 7/7 wins vs MPC &amp; SDP</small></div>
-        <div><strong>+39,740</strong><span>AUD/wk SA1 Adapted (8 wks)</span><small>vs +22,606 zero-shot · N-ADP 8/8 wins</small></div>
+        <div><strong>+79,792</strong><span>AUD/win NSW1 · Causal L-MPC+$V_\phi$</span><small>57.0% Benchmark · +11,884/day · 7/7 wins</small></div>
+        <div><strong>+37,072</strong><span>AUD/win SA1 · Adapted Neural-ADP</span><small>8/8 over zero-shot (+18,678) · 7/8 vs SDP</small></div>
       </div>
-      <p class="fine">0 / 29,664 physical &amp; reserve violations across all policies. Combined with our exact reserve-boundary audit ($R_{\mathrm{adapt}}$ vs. $R=16$: +147.22 AUD/event; tuned $R=15.80$ captures 90.1%, residual +14.55 AUD/event, CI $[-3.30, +8.04]$).</p>
-      <a href="#coopt">Inspect 15-week Co-Opt results &amp; ablations</a>
+      <p class="fine">0 / 29,664 physical &amp; reserve violations across all policies (simulated FCAS activations under historical prices). Earlier 5 MW standalone-battery reserve audit ($\delta=0.4392\,\mathrm{MWh}$): $R_{\mathrm{adapt}}$ vs. $R=16$: +147.22 AUD/event; tuned $R=15.80$ captures 90.1%.</p>
+      <a href="#coopt">Inspect 15-window Co-Opt results &amp; ablations</a>
     </aside>
   </section>
 
   <section class="metrics review-path" aria-label="Start here">
-    <article><a href="#coopt"><strong>+12,939 AUD/wk from $V_\phi$</strong></a><span>14/15 unseen weeks gained directly by adding concave $V_\phi$ over short-horizon Learned-MPC (7/7 in NSW1).</span></article>
-    <article><a href="#coopt"><strong>SA1 Adapted: 8/8 Wins</strong></a><span>Pre-2026 SA1 adaptation lifts Neural-ADP +18,678 AUD/wk (8/8) and Learned-MPC+$V_\phi$ from +22,606 to +39,740.</span></article>
-    <article><a href="#counterfactual"><strong>−584.50 / +833.91 AUD</strong></a><span>Reserve audit proof: two positive local shadows yield opposite returns (Spearman $\rho = -0.098$); $\delta = 0.4392\,\mathrm{MWh}$ boundary.</span></article>
+    <article><a href="#coopt"><strong>+11,385 AUD/win from $V_\phi$</strong></a><span>13/15 held-out windows gained by adding causal concave $V_\phi$ over 12-step Learned-MPC (7/7 wins, +17,055 in NSW1).</span></article>
+    <article><a href="#coopt"><strong>SA1 Adapted: 8/8 Wins</strong></a><span>Pre-2026 SA1 adaptation lifts Neural-ADP +18,678 AUD/win (to +37,072, 24.8% benchmark) and L-MPC+$V_\phi$ +12,619 (to +32,508).</span></article>
+    <article><a href="#counterfactual"><strong>−584.50 / +833.91 AUD</strong></a><span>Earlier 5 MW reserve audit ($\delta=0.4392\,\mathrm{MWh}$): two positive local shadows yield opposite returns (Spearman $\rho = -0.098$).</span></article>
   </section>
 
   <nav class="parts-nav reveal" aria-label="Research narrative">
@@ -79,9 +79,9 @@
     <div class="section-head reveal">
       <div>
         <p class="eyebrow">Joint Co-Optimization · 20 MW PV + 20 MWh / 10 MW BESS · 15 MW Connection · 4 FCAS</p>
-        <h2>Joint Solar, Battery &amp; Reserve Co-Optimization on 15 Unseen Weeks.</h2>
+        <h2>Joint Solar, Battery &amp; Reserve Co-Optimization on 15 Held-Out Windows.</h2>
       </div>
-      <p>All controllers use identical strictly causal observations ($t-1$ lags &amp; diurnal harmonics), identical physics (exact worst-case FCAS sustainment &amp; online solar curtailment), and identical exogenous activation seeds over 29,664 unseen 5-minute intervals. <a href="#formulation">Complete 6-part mathematical formulation ↓</a></p>
+      <p>Trained strictly pre-Feb 2025 and evaluated over 7 NSW1 windows (6 reused earlier-study events + 1 fresh 5-day Nov 2026 window) and 8 cross-region 2026 SA1 windows (29,664 intervals). All controllers use identical $\mathcal{F}_{t-1}$ causal inputs (zero future leakage), worst-case sustainment ($\delta_{\mathrm{joint}} = 0.8772\,\mathrm{MWh}$), online solar curtailment, and identical simulated reserve activations under historical AEMO prices. <a href="#formulation">Complete 6-part mathematical formulation ↓</a></p>
     </div>
 
     <div class="equation-strip reveal" style="margin-bottom:22px">
@@ -91,29 +91,29 @@
         -\,\frac{\Delta t}{\eta_d}\bigl(d_t + a_t^{\mathrm{R6}}r_t^{\mathrm{R6}} + a_t^{\mathrm{RReg}}r_t^{\mathrm{RReg}}\bigr)
         \end{gathered}$$
       </div>
-      <div><span>Online Solar Recourse &amp; Residual Concave Critic</span>
+      <div><span>Online Solar Recourse &amp; Causal Terminal Critic</span>
         $$\begin{gathered}
         s_t^{\mathrm{used}} = \mathbf{1}\{\pi_t^{\mathrm{E}} &gt; 0\}\min\!\bigl(s_t,\; P_{\mathrm{conn}} - d_t + c_t - r_t^{\mathrm{R}}\bigr)_+ \\
-        V_\phi(x_t, E) = V^{\mathrm{SDP}}(\tau_t, E) + \Delta_\phi(x_t, E)
+        \lambda_\phi(x_t, \tau_{t+H}) = \operatorname{PAVA}_{\downarrow}\!\bigl(\lambda^{\mathrm{SDP}}(\tau_{t+H}) + \Delta_\phi(\phi_t)\bigr)
         \end{gathered}$$
       </div>
     </div>
 
     <div class="evidence-grid">
       <article class="evidence-card reveal">
-        <span class="tag teal">In-Region NSW1 (7 wks)</span>
-        <h3>7/7 Wins · +80,018 AUD/wk</h3>
-        <p>Learned-MPC + $V_\phi$ captures 57.2% of oracle value vs. 45.7% for Rolling MILP MPC (+16,149 AUD/wk, CI $[+2{,}548, +33{,}350]$). Removing $V_\phi$ drops L-MPC to +62,738 (−1,131 vs. MPC), proving +17,279 (7/7) comes from $V_\phi$.</p>
+        <span class="tag teal">In-Region NSW1 (7 windows)</span>
+        <h3>7/7 Wins · +79,792 AUD/win</h3>
+        <p>Causal Learned-MPC + $V_\phi$ captures 57.0% of the Perfect-Foresight MILP benchmark (+11,884/day) vs. 45.7% for Rolling MILP MPC (+15,798 AUD/win, CI $[+2{,}437, +32{,}526]$). Removing $V_\phi$ drops L-MPC to +62,738 (−1,257 vs. MPC), proving +17,055 (7/7) comes from $V_\phi$.</p>
       </article>
       <article class="evidence-card reveal">
-        <span class="tag teal">Forecast vs. $V_\phi$ (All 15 wks)</span>
-        <h3>14/15 Wins · +12,939 AUD/wk</h3>
-        <p>Without $V_\phi$, 12-step Learned-MPC earns +36,459 AUD/wk (trailing 36-step MPC at +44,359). Adding concave $V_\phi$ raises return to +49,398 AUD/wk (+12,939, CI $[+4{,}700, +23{,}113]$).</p>
+        <span class="tag teal">Forecast vs. $V_\phi$ (All 15 windows)</span>
+        <h3>13/15 Wins · +11,385 AUD/win</h3>
+        <p>Without $V_\phi$, 12-step Learned-MPC earns +36,459 AUD/win (trailing 36-step MPC at +44,418). Adding causal diurnal-aligned $V_\phi$ raises return to +47,844 AUD/win (+11,385, CI $[+4{,}107, +20{,}590]$; Neural-ADP beats SDP on 12/15 windows).</p>
       </article>
       <article class="evidence-card reveal">
-        <span class="tag amber">SA1 Transfer vs. Adaptation (8 wks)</span>
-        <h3>+22,606 → +39,740 AUD/wk</h3>
-        <p>Zero-shot NSW1 models trail Rolling MPC in SA1 (+22,606 vs. +27,289). Training causally on 9 pre-2026 SA1 datasets lifts Neural-ADP +18,678 (8/8 wins) and L-MPC+$V_\phi$ to +39,740 (26.5% Oracle).</p>
+        <span class="tag amber">SA1 Transfer vs. Adaptation (8 windows)</span>
+        <h3>N-ADP +37,072 · L-MPC +32,508</h3>
+        <p>Zero-shot NSW1 models trail SA1 Rolling MPC (+19,889 / +18,394 vs. +27,289). Pre-2026 SA1 adaptation lifts Neural-ADP +18,678 (8/8 wins, +9,801 over adapted SDP) and Causal L-MPC+$V_\phi$ +12,619 (CI $[+375, +27{,}159]$) to +32,508 (21.7%).</p>
       </article>
     </div>
 
@@ -121,39 +121,52 @@
 
     <div class="learning-lab reveal">
       <aside class="lab-controls">
-        <p class="micro">15-Week Unseen Explorer</p>
+        <p class="micro">15-Window Held-Out Explorer</p>
         <label for="cooptScope">Evaluation Scope</label>
         <select id="cooptScope">
-          <option value="all15">All 15 Unseen Weeks (NSW1 + SA1)</option>
-          <option value="nsw1_7">NSW1 Chronological Holdout (7 wks)</option>
-          <option value="sa1_8">SA1 Cross-Region Transfer &amp; Adaptation (8 wks)</option>
+          <option value="all15">All 15 Held-Out Windows (NSW1 + SA1)</option>
+          <option value="nsw1_7">NSW1 Held-Out (6 reused + Nov 5d, 7 win)</option>
+          <option value="sa1_8">SA1 Cross-Region Transfer &amp; Adaptation (8 win)</option>
         </select>
         <label for="cooptMetric" class="control-label">Metric View</label>
         <select id="cooptMetric">
-          <option value="pct_oracle_inc">% of Hindsight Oracle (Incremental)</option>
-          <option value="mean_inc_aud">Mean Incremental Gain (AUD/wk)</option>
-          <option value="mean_fcas_aud">Mean 4-FCAS Revenue (AUD/wk)</option>
+          <option value="pct_oracle_inc">% of MILP Benchmark (Incremental)</option>
+          <option value="mean_inc_aud">Mean Incremental Gain (AUD/win)</option>
+          <option value="mean_fcas_aud">Mean 4-FCAS Revenue (AUD/win)</option>
         </select>
-        <div class="rule-note">Co-locating 20 MW PV + 20 MWh BESS behind 15 MW unlocks +4,850 AUD/wk neg-price curtailment, +3,725 AUD/wk FCAS (L-MPC), and +7,979 AUD/wk (+11.7%) super-additive synergy over separate assets.</div>
+        <div class="rule-note">Co-locating 20 MW PV + 20 MWh BESS behind 15 MW unlocks +4,850 AUD/win neg-price curtailment, +3,750 AUD/win 4-FCAS (Causal L-MPC), and +7,979 AUD/win (+11.7%) super-additive synergy over separate assets.</div>
         <div class="replay-readout" id="cooptScopeReadout" aria-live="polite"></div>
       </aside>
       <div class="learning-charts">
-        <div class="chart-card"><h3>Controller Ladder (Myopic → L-MPC no V<sub>φ</sub> → SDP → Neural-ADP → Rolling MPC → Learned-MPC + V<sub>φ</sub> → Oracle)</h3><svg id="cooptLadderChart" viewBox="0 0 760 270" role="img" aria-label="Controller comparison chart across unseen evaluation scopes"></svg></div>
-        <div class="chart-card"><h3>Unseen Trajectory Dispatch Replay (Solar + Battery + 4-FCAS + RRP + SOC)</h3>
+        <div class="chart-card"><h3>Controller Ladder (Same-Architecture LP vs MILP &amp; Benchmark)</h3><svg id="cooptLadderChart" viewBox="0 0 760 270" role="img" aria-label="Controller comparison chart across held-out evaluation scopes"></svg></div>
+        <div class="chart-card"><h3>Held-Out Trajectory Dispatch Replay (Solar + Battery + 4-FCAS + RRP + SOC)</h3>
           <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px;font-size:13px">
             <label>Event <select id="cooptReplayEvent"></select></label>
             <label>Policy <select id="cooptReplayPolicy"></select></label>
-            <label>View <select id="cooptReplayZoom"><option value="peak24">Peak 24h Window</option><option value="week">Full Week</option></select></label>
+            <label>View <select id="cooptReplayZoom"><option value="peak24">Peak 24h Window</option><option value="week">Full Window</option></select></label>
           </div>
-          <svg id="cooptPowerChart" viewBox="0 0 760 190" role="img" aria-label="Unseen trajectory battery power, FCAS enablement, and spot price"></svg>
-          <svg id="cooptSocChart" viewBox="0 0 760 175" role="img" aria-label="Unseen trajectory SOC and available solar PV"></svg>
+          <svg id="cooptPowerChart" viewBox="0 0 760 190" role="img" aria-label="Held-out trajectory battery power, FCAS enablement, and spot price"></svg>
+          <svg id="cooptSocChart" viewBox="0 0 760 175" role="img" aria-label="Held-out trajectory SOC and available solar PV"></svg>
           <div class="replay-readout" id="cooptReplayReadout" aria-live="polite"></div>
         </div>
       </div>
     </div>
 
+    <div class="math-grid reveal" style="margin-top:22px">
+      <div class="chart-card">
+        <h3>What the Concave Critic Learns · Marginal Value of Storage λ<sub>φ</sub>(τ, E)</h3>
+        <img src="assets/v50_mvs_critic.svg" alt="Learned marginal value of storage heatmap and PAVA-concave context shift" style="width:100%;height:auto;display:block;border-radius:6px">
+        <p class="fine" style="margin-top:8px">Trained strictly on causal $\mathcal{F}_{t-1}$ features against approximate hindsight-DP targets: reservation slopes rise in elevated price regimes (134 AUD/MWh) and drop during calm midday PV surpluses (21–86 AUD/MWh).</p>
+      </div>
+      <div class="chart-card">
+        <h3>Causal Trajectory Decisions &amp; Paired Ablation / Adaptation Slopes</h3>
+        <img src="assets/v50_causal_learning_proof.svg" alt="Closed-loop 24h spike SOC trajectory and paired same-architecture learning gains" style="width:100%;height:auto;display:block;border-radius:6px">
+        <p class="fine" style="margin-top:8px">Causal $V_\phi$ pre-charges before a 17,026 AUD/MWh NSW1 spike (<b>7/7</b> wins over $V=0$ L-MPC), and pre-2026 SA1 adaptation lifts Neural-ADP (<b>8/8</b> wins, +18,678) using identical 10-band LP actions.</p>
+      </div>
+    </div>
+
     <div class="chart-card reveal" style="margin-top:18px">
-      <h3>Per-Event Unseen Benchmark Ledger (AUD Incremental Gain over Passive Solar · All Violations = 0)</h3>
+      <h3>Per-Window Held-Out Benchmark Ledger (AUD Incremental Gain over Passive Solar · All Violations = 0)</h3>
       <div class="coopt-table-wrap"><table class="coopt-table" id="cooptEventTable"></table></div>
     </div>
 
@@ -163,7 +176,7 @@
           <p class="eyebrow">Mathematical Formulation · Exact Plant, Market &amp; Learning Model</p>
           <h3 style="margin:6px 0 0;font-family:var(--serif);font-size:clamp(24px,2.6vw,34px);font-weight:500;letter-spacing:-.025em">Solar PV, Battery Storage &amp; 4-FCAS Co-Optimization Equations.</h3>
         </div>
-        <p>Every term below matches the discrete-time simulator, scenario LP, rolling MILP, diurnal SDP, and residual concave critic evaluated on all 15 unseen AEMO weeks ($\Delta t = \tfrac{5}{60}\,\mathrm{h}$).</p>
+        <p>Every term below matches the discrete-time simulator, scenario LP, rolling MILP, diurnal SDP, and residual concave critic evaluated across all 15 held-out AEMO windows ($\Delta t = \tfrac{5}{60}\,\mathrm{h}$).</p>
       </div>
       <div class="math-grid">
         <article class="math-card">
@@ -184,7 +197,7 @@
           E_{t+1} = E_t + \eta_c\Delta t\bigl(c_t + c_t^{\mathrm{FCAS}}\bigr) - \frac{\Delta t}{\eta_d}\bigl(d_t + d_t^{\mathrm{FCAS}}\bigr) \\
           s_t^{\mathrm{used}} = \mathbf{1}\{\pi_t^{\mathrm{E}} &gt; 0\}\min\!\Bigl(s_t,\; \bigl(P_{\mathrm{conn}} - d_t + c_t - r_t^{\mathrm{R}}\bigr)_+\Bigr)
           \end{gathered}$$
-          <p>After clearing, PV avoids negative prices ($\pi_t^{\mathrm{E}} \le 0 \Rightarrow s_t^{\mathrm{used}} = 0$) and uses battery charging $c_t$ to expand headroom behind $P_{\mathrm{conn}} = 15\,\mathrm{MW}$, recovering up to $54.3\,\mathrm{MWh/wk}$ of otherwise clipped solar on NSW1. Net connection export is $g_t^{\mathrm{net}} = s_t^{\mathrm{used}} + d_t - c_t + d_t^{\mathrm{FCAS}} - c_t^{\mathrm{FCAS}}$ with $r_t^{\mathrm{R}} = r_t^{\mathrm{R6}} + r_t^{\mathrm{RReg}}$ and $r_t^{\mathrm{L}} = r_t^{\mathrm{L6}} + r_t^{\mathrm{LReg}}$.</p>
+          <p>After clearing, PV avoids negative prices ($\pi_t^{\mathrm{E}} \le 0 \Rightarrow s_t^{\mathrm{used}} = 0$) and uses battery charging $c_t$ to expand headroom behind $P_{\mathrm{conn}} = 15\,\mathrm{MW}$, recovering $52.0\,\mathrm{MWh/win}$ of otherwise clipped solar on NSW1 ($33.7\,\mathrm{MWh/win}$ overall). Net connection export is $g_t^{\mathrm{net}} = s_t^{\mathrm{used}} + d_t - c_t + d_t^{\mathrm{FCAS}} - c_t^{\mathrm{FCAS}}$ with $r_t^{\mathrm{R}} = r_t^{\mathrm{R6}} + r_t^{\mathrm{RReg}}$ and $r_t^{\mathrm{L}} = r_t^{\mathrm{L6}} + r_t^{\mathrm{LReg}}$.</p>
         </article>
 
         <article class="math-card">
@@ -205,7 +218,7 @@
           J(\pi) = \sum_{t=0}^{T-1} r(x_t, u_t, w_t) + \bar{\pi}(E_T - E_0) \\
           \Delta J(\pi) = J(\pi) - \sum_{t=0}^{T-1} \Delta t\,\pi_t^{\mathrm{E}}\min(s_t, P_{\mathrm{conn}})
           \end{gathered}$$
-          <p>All policies share identical initial/terminal valuation ($\bar{\pi} = \operatorname{median}(\pi^{\mathrm{train}})$), identical activation draws, and the same passive solar benchmark $\min(s_t, P_{\mathrm{conn}})$. Separating PV from BESS forfeits negative-price curtailment and $c_t$-enabled clipped-PV absorption ($+7,979\,\mathrm{AUD/wk}$ or $+11.7\%$ co-location synergy).</p>
+          <p>All policies share identical initial/terminal valuation ($\bar{\pi} = \operatorname{median}(\pi^{\mathrm{train}})$), identical simulated reserve activation draws, and the same passive solar benchmark $\min(s_t, P_{\mathrm{conn}})$. Separating PV from BESS forfeits negative-price curtailment and $c_t$-enabled clipped-PV absorption ($+7,979\,\mathrm{AUD/win}$ or $+11.7\%$ co-location synergy).</p>
         </article>
 
         <article class="math-card">
@@ -213,21 +226,21 @@
           $$\begin{gathered}
           V^{\mathrm{SDP}}(\tau, E) = \mathbb{E}_{w \mid \tau}\!\Bigl[\max_{u \in \mathcal{U}(E)}\bigl\{r(E, u, w) + \gamma\, V^{\mathrm{SDP}}(\tau', E')\bigr\}\Bigr] \\
           \tau' = (\tau+1)\bmod 288, \qquad E' = f_E(E, u, w) \\
-          \lambda_\phi(x_t) = \operatorname{PAVA}_{\downarrow}\!\bigl(\lambda^{\mathrm{SDP}}(\tau_t) + \Delta_\phi(\phi_t)\bigr) \\
-          V_\phi(x_t, E) = \int_0^E \lambda_\phi(x_t, e)\,de
+          \lambda_\phi(x_t, \tau) = \operatorname{PAVA}_{\downarrow}\!\bigl(\lambda^{\mathrm{SDP}}(\tau) + \Delta_\phi(\phi_t)\bigr) \\
+          V_\phi(x_t, \tau, E) = \int_0^E \lambda_\phi(x_t, \tau, e)\,de
           \end{gathered}$$
-          <p>The published baseline solves periodic Bellman value iteration over 288 diurnal buckets $\times$ 21 SOC knots ($\gamma = 0.9965$, 24 quantile scenarios/TOD). The residual MLP $\Delta_\phi(\phi_t)$ (Huber loss $\delta=30 + 0.005\|\Delta_\phi\|_2^2$ on exact hindsight backward-DP slopes $\lambda_t^*$) is projected via Pool-Adjacent-Violators ($\operatorname{PAVA}_{\downarrow}$) onto non-increasing marginal slopes ($K=20$ segments), making $V_\phi(x_t, E)$ piecewise-linear concave by construction.</p>
+          <p>The published baseline solves periodic Bellman value iteration over 288 diurnal buckets $\times$ 21 SOC knots ($\gamma = 0.9965$, 24 quantile scenarios/TOD). The residual MLP $\Delta_\phi(\phi_t)$ (Huber loss $\delta=30 + 0.005\|\Delta_\phi\|_2^2$ on approximate hindsight-DP slopes $\lambda_t^*$ from a discretized model) depends strictly on causal features $\phi_t \in \mathcal{F}_{t-1}$ and is projected via $\operatorname{PAVA}_{\downarrow}$ onto non-increasing marginal slopes ($K=20$ segments).</p>
         </article>
 
         <article class="math-card">
           <h3>6 · Hypograph Solvers: Neural-ADP LP &amp; Learned-MPC + $V_\phi$</h3>
           $$\begin{gathered}
           \max_{u \in \mathcal{U}(E_t),\, s_s,\, v_s}\; \sum_{s=1}^{S} w_s\bigl(\hat{r}_s(u) + v_s\bigr) - \beta\,\operatorname{CVaR}_\alpha\!\bigl(-G_s\bigr) \\
-          \text{s.t.}\quad v_s \le V_\phi(x_t, E_k) + \lambda_{\phi,k}(x_t)\bigl(E'_s(u) - E_k\bigr) \quad \forall s, k \\
+          \text{s.t.}\quad v_s \le V_\phi(x_t, \tau_t, E_k) + \lambda_{\phi,k}(x_t, \tau_t)\bigl(E'_s(u) - E_k\bigr) \quad \forall s, k \\
           \max_{u_{0:H-1},\, s_{0:H-1}^{\mathrm{used}},\, v_H}\; \sum_{h=0}^{H-1} \hat{r}_h(u_h, \hat{w}_{t+h}) + v_H \\
-          \text{s.t.}\quad v_H \le V_\phi(x_{t+H}, E_k) + \lambda_{\phi,k}(x_{t+H})(E_{t+H} - E_k) \quad \forall k
+          \text{s.t.}\quad v_H \le V_\phi(x_t, \tau_{t+H}, E_k) + \lambda_{\phi,k}(x_t, \tau_{t+H})(E_{t+H} - E_k) \quad \forall k
           \end{gathered}$$
-          <p><strong>Neural-ADP</strong> (top) embeds $V_\phi$ hypograph cuts into a 1-step Mean-CVaR LP ($\beta=0.10, \alpha=0.10$, $S=23$ causal quantiles + tail anchors). <strong>Learned-MPC + $V_\phi$</strong> (bottom) pairs $H=12$ causal HistGBDT forecasts (anchored at $h \in \{0,1,3,6,11\}$) with $V_\phi(x_{t+H}, \cdot)$ terminal cuts. Replacing $v_H$ with $\bar{\pi} E_{t+H}$ yields the $V_\phi$ ablation ($-12,939\,\mathrm{AUD/wk}$) and $H=36$ Rolling MILP MPC; setting $H=T$ with realized $w$ yields the Hindsight Oracle.</p>
+          <p><strong>Neural-ADP</strong> (top) embeds $V_\phi$ cuts into a 1-step Mean-CVaR LP ($\beta=0.10, \alpha=0.10$, $S=23$). <strong>Causal L-MPC + $V_\phi$</strong> (bottom) pairs $H=12$ causal HistGBDT forecasts with deterministic future-clock $\tau_{t+H}$ + causal $\phi_t \in \mathcal{F}_{t-1}$ terminal cuts (zero look-ahead leakage). Replacing $v_H$ with $\bar{\pi} E_{t+H}$ gives the $V_\phi$ ablation ($-11,385\,\mathrm{AUD/win}$) and $H=36$ Rolling MPC; $H=T$ with realized $w$ gives the MILP Benchmark (status <code>0</code>, max gap $9.2\times 10^{-5}$).</p>
         </article>
       </div>
     </div>
@@ -236,10 +249,10 @@
   <section class="section" id="system">
     <div class="section-head reveal">
       <div>
-        <p class="eyebrow">Part I · The problem</p>
+        <p class="eyebrow">Part I · Earlier 5 MW Standalone-Battery Model (δ = 0.4392 MWh)</p>
         <h2>A bid is a decision made before the price is known.</h2>
       </div>
-      <p>The controller sees trailing prices and battery inventory. It submits a price-contingent charge and discharge curve. The market then clears that curve against an unknown price. The reserve row changes what the optimizer may offer, not what the market will accept.</p>
+      <p>Notice the mechanistic reserve-boundary audit below studies the earlier 5 MW / 20 MWh standalone-battery model ($\delta = 0.4392\,\mathrm{MWh}$; separate from the 10 MW joint PV+BESS+FCAS system above where $\delta_{\mathrm{joint}} = 0.8772\,\mathrm{MWh}$). The controller submits a price-contingent curve against trailing prices; the reserve row constrains offered inventory.</p>
     </div>
     <div class="system-grid">
       <figure class="system-figure reveal" aria-labelledby="systemCaption">

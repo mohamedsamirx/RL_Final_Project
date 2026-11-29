@@ -1026,11 +1026,12 @@
     if (abStrip) {
       const vg = (fvp.vphi_gain_over_no_vphi || {});
       const adL = ((sa1a.adapted_sa1_8 || {}).sa1_adapted_learned_mpc_vphi || {});
+      const zsL = ((sa1a.zero_shot_sa1_8 || {}).learned_mpc_vphi || {});
       const adC = ((sa1a.contrasts || {}).sa1_adapted_nadp_vs_zero_shot_nadp || {});
       abStrip.innerHTML = [
-        ["Vφ Contribution (this scope)", `${vg.mean_aud >= 0 ? "+" : ""}${fmt(vg.mean_aud || 0, 0)} AUD/wk (${vg.wins || 0}/${vg.n || 0} wins)`],
-        ["SA1 Adaptation (L-MPC+Vφ)", `+22,606 → +${fmt(adL.mean_inc_aud || 0, 0)} AUD/wk (${(adL.pct_oracle_inc || 0).toFixed(1)}% Ora)`],
-        ["SA1 Adapted N-ADP vs Zero-Shot", `+${fmt(adC.mean_diff_aud || 0, 0)} AUD/wk (${adC.wins || 0}/${adC.n || 8} wins)`],
+        ["Vφ Contribution (this scope)", `${vg.mean_aud >= 0 ? "+" : ""}${fmt(vg.mean_aud || 0, 0)} AUD/win (${vg.wins || 0}/${vg.n || 0} wins)`],
+        ["SA1 Adaptation (L-MPC+Vφ)", `+${fmt(zsL.mean_inc_aud || 0, 0)} → +${fmt(adL.mean_inc_aud || 0, 0)} AUD/win (${(adL.pct_oracle_inc || 0).toFixed(1)}% Bm)`],
+        ["SA1 Adapted N-ADP vs Zero-Shot", `+${fmt(adC.mean_diff_aud || 0, 0)} AUD/win (${adC.wins || 0}/${adC.n || 8} wins)`],
       ].map(([l, v]) => `<div><span>${l}</span><strong>${v}</strong></div>`).join("");
     }
 
@@ -1078,7 +1079,7 @@
       const valTxt =
         metricKey === "pct_oracle_inc"
           ? `${val.toFixed(1)}% (+${fmt(obj.mean_inc_aud, 0)})`
-          : `+${fmt(val, 0)} AUD/wk`;
+          : `+${fmt(val, 0)} AUD/win`;
       text(svg, box.x0 + barW + 8, y + barH * 0.72, valTxt, {
         size: 9.8, fill: COLORS.ink, weight: bold ? 700 : 400,
       });

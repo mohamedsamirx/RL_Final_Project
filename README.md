@@ -1,6 +1,6 @@
 # Learning to Co-Optimize Solar, Storage & Reserves
 
-**Value-function approximation, receding-horizon MPC, and mechanistic reserve-boundary diagnostics for joint energy and 4-FCAS bidding on the Australian National Electricity Market (NEM).**
+**Strictly causal value-function approximation, receding-horizon MPC, and mechanistic reserve-boundary diagnostics for joint energy dispatch and 4-FCAS capacity allocation on the Australian National Electricity Market (NEM).**
 
 IFT6162 · Reinforcement Learning & Optimal Control · Mila / Université de Montréal · Mohamed Samir
 
@@ -9,71 +9,63 @@ IFT6162 · Reinforcement Learning & Optimal Control · Mila / Université de Mon
 - **Final A1 landscape poster:** [`reports/final/poster.pdf`](reports/final/poster.pdf)
 - **Code & evidence overview:** [`deliverables/evidence/CODE_ACCESS.md`](deliverables/evidence/CODE_ACCESS.md)
 
-> A co-located **20 MW PV + 20 MWh / 10 MW BESS** plant behind a shared **15 MW** grid connection must commit energy bids and 4-market FCAS reserves **before** spot prices, solar irradiance, and exogenous activations are revealed. Solving each interval myopically captures just **7.4%** of hindsight oracle value; embedding a PAVA-concave residual critic $V_\phi(x_t, E)$ inside causal receding-horizon control captures **57.2%** on unseen NSW1 weeks with **0 / 29,664** physical or reserve violations.
+> A co-located **20 MW PV + 20 MWh / 10 MW BESS** plant behind a shared **15 MW** grid connection must commit energy bids and 4-market FCAS capacities **before** spot prices, solar irradiance, and reserve activations are revealed. Solving each interval myopically captures just **7.7%** on held-out NSW1 windows (**7.4%** overall); embedding a strictly causal $\operatorname{PAVA}_\downarrow$-concave residual critic $V_\phi(x_t, \tau, E)$ inside receding-horizon MPC captures **57.0%** on held-out NSW1 windows (**+79,792 AUD/window**, **+11,884 AUD/day**, **7/7 wins** over Rolling MILP MPC), while **SA1-Adapted Neural-ADP** wins **8/8** (**+18,678 AUD/window**) under cross-region distribution shift — all with **0 / 29,664** physical or reserve violations.
 
 ---
 
 ## 1. Control Formulation ($x_{t+1} = f(x_t, u_t, w_t)$)
 
-- **Plant & Market:** 20 MW solar PV + 20 MWh / 10 MW BESS behind a 15 MW connection limit, bidding every 5 minutes ($\Delta t = \tfrac{5}{60}\,\mathrm{h}$, $\eta_c = \eta_d = 0.95$, wear $c_{\mathrm{wear}} = 10\,\mathrm{AUD/MWh}$, FCAS cap $r_{\max} = 4\,\mathrm{MW}$ per market) across AEMO Energy and 4 FCAS markets (`R6`, `L6`, `RReg`, `LReg`).
-- **Causal Information Set ($\mathcal{F}_{t-1}$):** State $x_t = (E_t, \phi_t) \in [0, 20] \times \mathbb{R}^{33}$ uses strictly lagged market/solar values ($< t$), rolling extrema/volatility, regime fractions, and diurnal time-of-day $\tau_t \in \{0,\dots,287\}$.
-- **Market Clearing & Dynamics:**
-  $$E_{t+1} = E_t + \eta_c\Delta t\bigl(c_t + c_t^{\mathrm{FCAS}}\bigr) - \frac{\Delta t}{\eta_d}\bigl(d_t + d_t^{\mathrm{FCAS}}\bigr)$$
-  with $d_t^{\mathrm{FCAS}} = a_t^{\mathrm{R6}} r_t^{\mathrm{R6}} + a_t^{\mathrm{RReg}} r_t^{\mathrm{RReg}}$, $c_t^{\mathrm{FCAS}} = a_t^{\mathrm{L6}} r_t^{\mathrm{L6}} + a_t^{\mathrm{LReg}} r_t^{\mathrm{LReg}}$, online PV curtailment recourse $s_t^{\mathrm{used}} = \mathbf{1}\{\pi_t^{\mathrm{E}} > 0\}\min(s_t,\; (P_{\mathrm{conn}} - d_t + c_t - r_t^{\mathrm{R}})_+)$, and net grid export $g_t^{\mathrm{net}} = s_t^{\mathrm{used}} + d_t - c_t + d_t^{\mathrm{FCAS}} - c_t^{\mathrm{FCAS}}$.
-- **Hard Safety Set $\mathcal{U}(E_t)$:** Inverter limits ($d_t + r_t^{\mathrm{R}} \le P_{\max}$, $c_t + r_t^{\mathrm{L}} \le P_{\max}$), 100%-activation worst-case sustainment ($E_t - \tfrac{\Delta t}{\eta_d}(d_t + r_t^{\mathrm{R}}) \ge E_{\min}$, $E_t + \eta_c\Delta t(c_t + r_t^{\mathrm{L}}) \le E_{\max}$), connection headroom ($s_t^{\mathrm{used}} + d_t - c_t + r_t^{\mathrm{R}} \le P_{\mathrm{conn}}$), and mutual exclusivity ($c_t d_t = 0$) guarantee `0` violations across all trajectories.
+- **Plant & Market Assumptions:** 20 MW solar PV + 20 MWh / 10 MW BESS behind a 15 MW connection limit ($\Delta t = \tfrac{5}{60}\,\mathrm{h}$, $\eta_c = \eta_d = 0.95$, wear $c_{\mathrm{wear}} = 10\,\mathrm{AUD/MWh}$, FCAS cap $r_{\max} = 4\,\mathrm{MW}$ per market). Models joint energy dispatch and 4-FCAS capacity allocation (`R6`, `L6`, `RReg`, `LReg`) under historical AEMO prices and simulated reserve activations ($a_t^{\mathrm{Reg}} \sim \mathrm{Beta}(1.2, 8.8)$, $a_t^{6\mathrm{s}} \sim \mathrm{Bern}(0.005)\cdot\mathrm{Unif}(0.10, 0.40)$).
+- **Strict Causality ($\mathcal{F}_{t-1}$):** State $x_t = (E_t, \phi_t) \in [0, 20] \times \mathbb{R}^{33}$ uses strictly lagged market/solar values ($< t$), rolling extrema/volatility, regime fractions, and deterministic calendar time-of-day $\tau_t \in \{0,\dots,287\}$. Both **Neural-ADP** ($V_\phi(x_t, \tau_t, E)$) and **Causal Learned-MPC** ($V_\phi(x_t, \tau_{t+H}, E)$) depend solely on causal features $\phi_t \in \mathcal{F}_{t-1}$ — verified bit-identical (`≤ 1e-10`) when all market observations $\ge t$ are adversarially mutated.
+- **Market Clearing, Dynamics & Hard Safety:**
+  $$E_{t+1} = E_t + \eta_c\Delta t\bigl(c_t + c_t^{\mathrm{FCAS}}\bigr) - \frac{\Delta t}{\eta_d}\bigl(d_t + d_t^{\mathrm{FCAS}}\bigr),\qquad s_t^{\mathrm{used}} = \mathbf{1}\{\pi_t^{\mathrm{E}} > 0\}\min\!\Bigl(s_t,\; \bigl(P_{\mathrm{conn}} - d_t + c_t - r_t^{\mathrm{R}}\bigr)_+\Bigr)$$
+  Worst-case sustainment ($\delta_{\mathrm{joint}} = 0.8772\,\mathrm{MWh}$), inverter caps, $15\,\mathrm{MW}$ connection headroom, and exclusivity ($c_t d_t = 0$) guarantee `0` violations across all trajectories.
 
 Full 6-part mathematical derivations are rendered live on the [interactive website](https://mohamedsamirx.github.io/rl-final-project-site/#formulation) and in [`docs/MATHEMATICS.md`](docs/MATHEMATICS.md).
 
 ---
 
-## 2. Headline Results (15 Strictly Unseen Weeks · 29,664 Intervals)
+## 2. Held-Out Benchmark Results (15 Windows · 29,664 Intervals)
 
-Trained strictly pre-Feb 2025 (`44,064` intervals) and evaluated on **7 chronological unseen NSW1 weeks** (`13,536` steps) + **8 unseen cross-region SA1 weeks** (`16,128` steps) with identical causal inputs and exogenous activation seeds:
+Trained strictly pre-Feb 2025 (`44,064` intervals) and evaluated across **7 held-out NSW1 windows** (`13,536` steps: 6 reused earlier-study events + 1 fresh 5-day Nov 2026 window) + **8 held-out cross-region 2026 SA1 windows** (`16,128` steps). All 15 Perfect-Foresight MILP benchmark instances solved to optimality (`status = 0`, max MIP gap $9.2\times 10^{-5}$):
 
-| Controller | NSW1 (7 wks) Mean Inc. | NSW1 % Oracle | All 15 Wks Mean Inc. | All 15 % Oracle | Violations |
-|---|---:|---:|---:|---:|---:|
-| Negative-Price PV Curtailment Only | +2,687 AUD/wk | 1.9% | +4,850 AUD/wk | 3.3% | 0 |
-| Myopic LP ($H=1$, $V=0$) | +10,748 AUD/wk | 7.7% | +10,777 AUD/wk | 7.4% | 0 |
-| Stationary Diurnal SDP ($288\times 21$) | +54,696 AUD/wk | 39.1% | +36,239 AUD/wk | 25.0% | 0 |
-| Rolling MILP MPC ($H=36$, diurnal) | +63,869 AUD/wk | 45.7% | +44,359 AUD/wk | 30.6% | 0 |
-| Neural-ADP (3-seed concave $V_\phi$ LP) | +63,034 AUD/wk | 45.1% | +39,226 AUD/wk | 27.0% | 0 |
-| **Learned-MPC + $V_\phi$ ($H=12$ + concave $V_\phi$)** | **+80,018 AUD/wk** | **57.2%** | **+49,398 AUD/wk** | **34.0%** | **0** |
-| Perfect-Foresight MILP Oracle (hindsight bound) | +139,900 AUD/wk | 100.0% | +145,156 AUD/wk | 100.0% | 0 |
+| Controller (Action Type) | NSW1 Mean / Win | NSW1 / Day | NSW1 % Bm | All-15 Mean / Win | All-15 / Day | All-15 % Bm | Viol. |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Neg-Price PV Curtailment Only | +2,687 AUD | +400 | 1.9% | +4,850 AUD | +706 | 3.3% | 0 |
+| Myopic LP ($H=1$, $V=0$, 10-band) | +10,748 AUD | +1,601 | 7.7% | +10,777 AUD | +1,569 | 7.4% | 0 |
+| Stationary Diurnal SDP (10-band LP) | +54,696 AUD | +8,146 | 39.1% | +36,239 AUD | +5,277 | 25.0% | 0 |
+| Neural-ADP ($V_\phi$, 3-seed, 10-band LP) | +63,034 AUD | +9,388 | 45.1% | +39,226 AUD | +5,713 | 27.0% | 0 |
+| Rolling MILP MPC ($H=36$, direct MILP) | +63,995 AUD | +9,531 | 45.7% | +44,418 AUD | +6,469 | 30.6% | 0 |
+| **Causal Learned-MPC + $V_\phi$ (direct MILP)** | **+79,792 AUD** | **+11,884** | **57.0%** | **+47,844 AUD** | **+6,968** | **33.0%** | **0** |
+| Perfect-Foresight MILP Benchmark ($H=T$) | +139,900 AUD | +20,836 | 100.0% | +145,156 AUD | +21,139 | 100.0% | 0 |
 
 ### Controlled Mechanism & Transfer Findings
 
-- **NSW1 Dominance & $V_\phi$ Ablation:** Learned-MPC + $V_\phi$ wins **7/7** NSW1 weeks over Rolling MILP MPC (**+16,149 AUD/wk**, `+25.3%`, 95% CI `[+2,548, +33,350]`, $7.4\times$ Myopic) and recovers **54.3 MWh/wk** of clipped solar. Removing $V_\phi$ drops 12-step L-MPC to `+62,738` on NSW1 (`-1,131` vs. MPC) and `+36,459` overall (`-7,901` vs. MPC), proving **+12,939 AUD/wk (14/15 wins; +17,279 / 7/7 in NSW1)** comes directly from concave $V_\phi$.
-- **Co-Location & 4-FCAS Synergy:** Joint PV+BESS+FCAS control earns **+7,979 AUD/wk (+11.7%)** above separate assets, driven by `+4,850` negative-price curtailment, `+3,725` 4-FCAS revenue (L-MPC), and `35.0 MWh/wk` clipped-PV absorption. Neural-ADP beats Stationary SDP by **+8,337 AUD/wk (6/7 wins)** on NSW1 and **+2,987 AUD/wk (12/15 wins, 3-seed std 26.3 AUD)** overall.
-- **Cross-Region Transfer vs. SA1 Adaptation (8 wks):** Zero-shot NSW1 models trail SA1 Rolling MPC (`+22,606` vs. `+27,289`). Training causally on 9 pre-2026 SA1 datasets (`16,416` intervals) lifts Neural-ADP **+18,678 AUD/wk (8/8 wins)** to `+37,072` (`+9,801` over SA1-adapted SDP, 7/8 wins) and Learned-MPC + $V_\phi$ to **+39,740 AUD/wk** (`26.5%` Oracle vs. `+30,628` for SA1-adapted MPC).
-- **Mechanistic Reserve-Boundary & Inverse Diagnostics:** In the single-battery reserve-curve sensitivity audit, adaptive release outperforms coarse `R=16` by `+147.22 AUD/event` (14/14), yet tuned constant `R=15.80` captures `90.1%` (residual `+14.55`, 5/14). Across `19,488` matched states, only `1,294` lie inside the $\delta = 0.4392\,\mathrm{MWh}$ boundary layer and `100` change cleared actions; local LP duals correlate negatively with realized full-horizon counterfactual advantage ($\text{Spearman }\rho = -0.098$, e.g., `−584.50` vs. `+833.91 AUD` at two positive shadows), while robust joint inverse audits converge on `49/63` checks (`14` unresolved, `0` single-critic universal representability).
+- **Same-Architecture Comparisons:** Inside the identical 10-band bidding LP, **Neural-ADP** improves over Stationary SDP by **+8,337 AUD/win (6/7 wins, CI `[+1,032, +17,621]`)** on NSW1 and **+2,987 AUD/win (12/15 wins, 3-seed std 26.3 AUD)** overall. Inside the identical direct-dispatch MILP, **Causal Learned-MPC + $V_\phi$** wins **7/7** NSW1 windows over Rolling MILP MPC (**+15,798 AUD/win**, `+24.7%`, CI `[+2,437, +32,526]`, $7.4\times$ Myopic) and recovers **52.0 MWh/win** of clipped PV.
+- **$V_\phi$ Ablation (Approximate Hindsight-DP Concave Critic):** Removing $V_\phi$ drops 12-step Learned-MPC to `+62,738` on NSW1 (`-1,257` vs. MPC) and `+36,459` overall (`-7,959` vs. MPC), proving **+11,385 AUD/win (13/15 wins, CI `[+4,107, +20,590]`)** overall and **+17,055 AUD/win (7/7 wins, CI `[+3,514, +33,299]`)** on NSW1 comes directly from concave $V_\phi$.
+- **SA1 Transfer vs. Pre-2026 Adaptation (8 windows):** Zero-shot NSW1 models lose in SA1 to Rolling MPC (`+19,889` Causal L-MPC+$V_\phi$ / `+18,394` N-ADP vs. `+27,289`). Causal pre-2026 SA1 training (`16,416` intervals) lifts **SA1-Adapted Neural-ADP** to **#1 at +37,072 AUD/win (`24.8%` benchmark; `8/8` wins +18,678 over zero-shot; `7/8` wins +9,801 over SA1-adapted SDP)** and lifts Causal L-MPC+$V_\phi$ **+12,619 AUD/win (CI `[+375, +27,159]`)** to `+32,508`.
+- **Co-Location Synergy:** Co-optimizing PV+BESS+FCAS earns **+7,979 AUD/win (+11.7%)** above separate assets (`+4,850` neg-price curtailment, `+3,750` 4-FCAS in L-MPC, `33.7 MWh/win` clipped PV).
+- **Earlier 5 MW Standalone-Battery Reserve & Inverse Audit ($\delta = 0.4392\,\mathrm{MWh}$):** Separately on the earlier 5 MW / 20 MWh standalone-battery model, adaptive reserve release gains `+147.22 AUD/event` over coarse `R=16` (`14/14`), yet tuned constant `R=15.80` captures `90.1%` (residual `+14.55`, `5/14`). Only `1,294` of `19,488` matched states differ (`100` cleared actions; `28` counterfactuals with `Spearman ρ = −0.098`, `−584.50` vs. `+833.91 AUD`), and `49/63` joint inverse audits converge (`14` unresolved, `0` representable; `24.7065 AUD` reduced CVaR minimax value).
 
 ---
 
-## 3. Repository Structure
+## 3. Repository Structure & Verification
 
 | Path | Purpose |
 |---|---|
-| `src/solar_bidding/` | Core joint co-optimization simulator/solvers (`joint_coopt.py`, `sdp_adp.py`), single-battery LP/CVaR/inverse modules |
-| `scripts/` | Full 15-week benchmark, causal ablations, figure generators, and website/poster builders |
-| `tests/` | `532` unit, physics, causality/anti-leakage, limiting-case, inverse, and website integrity tests |
-| `website/` | Self-contained interactive research site (with bundled offline KaTeX) |
-| `deliverables/` | Final A1 landscape poster PDF, synced public website copy, and verification evidence |
-| `docs/` | Mathematical specification, code map, reproducibility guide, and defense notes |
-
----
-
-## 4. Quick Start & Verification
-
-Python 3.11+ is required:
+| `src/solar_bidding/` | Co-opt simulator & solvers (`joint_coopt.py`, `sdp_adp.py`), single-battery LP/CVaR/inverse modules |
+| `scripts/` | 15-window study, causal ablations, SVG figure generators, poster & site builders |
+| `tests/` | `533` unit, physics, limiting-case, end-to-end future-mutation causality, inverse, and website tests |
+| `website/` | Interactive site with bundled offline KaTeX math (`vendor/katex/`) |
+| `deliverables/` | Final A1 poster PDF, public website bundle, and verification evidence |
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
+python -m venv .venv && source .venv/bin/activate
 python -m pip install -e '.[dev,research]'
 PYTHONPATH=src:scripts:. pytest -q
 ```
 
-Re-run the full 15-week joint co-optimization study, ablations, poster build, website build, and provenance check:
+Re-run the full study, ablations, figures, poster, website bundle, and manifest check:
 
 ```bash
 export PYTHONPATH=src:scripts:.
@@ -85,4 +77,4 @@ python3 scripts/build_presentation.py
 python3 scripts/verify_manifest.py
 ```
 
-Data layout and acquisition notes are documented in [`data/README.md`](data/README.md) and [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
+Data acquisition notes live in [`data/README.md`](data/README.md) and [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).

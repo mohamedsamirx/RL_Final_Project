@@ -165,6 +165,7 @@ def _eval_sa1_adapted_worker(task: dict[str, Any]) -> dict[str, Any]:
     sa1_stats: dict[str, Any] = task["sa1_stats"]
     fc: dict[str, np.ndarray] = task["fc_preds"]
     slopes_seeds: dict[int, np.ndarray] = task["critic_slopes_seeds"]
+    term_aligned_seeds: dict[int, np.ndarray] = task["critic_term_aligned_seeds"]
     beta_cvar: float = task["beta_cvar"]
 
     start_idx = 288
@@ -222,6 +223,7 @@ def _eval_sa1_adapted_worker(task: dict[str, Any]) -> dict[str, Any]:
     nadp_runs, lmpc_runs = [], []
     for s in seeds:
         smat = slopes_seeds[s]
+        tmat = term_aligned_seeds[s]
         nadp_runs.append(
             run_coopt_episode(
                 arr,
@@ -236,12 +238,12 @@ def _eval_sa1_adapted_worker(task: dict[str, Any]) -> dict[str, Any]:
         lmpc_runs.append(
             run_coopt_episode(
                 arr,
-                lambda t, e, m=smat: solve_horizon_joint_milp(
+                lambda t, e, m=tmat: solve_horizon_joint_milp(
                     e, fc["rrp_h"][t, :min(12, end_idx - t)],
                     fc["fcas_h"][t, :min(12, end_idx - t), :],
                     fc["solar_h"][t, :min(12, end_idx - t)],
                     plant=plant, terminal_knots_e=e_grid,
-                    terminal_slopes=m[min(end_idx - 1, t + min(12, end_idx - t))],
+                    terminal_slopes=m[t],
                     time_limit_s=0.4,
                 )["action"],
                 acts, plant=plant, start_idx=start_idx, end_idx=end_idx, terminal_mark_aud_mwh=term_mark,
@@ -432,12 +434,17 @@ def main() -> None:
         event_idx = 7 + k_i  # matches ALL_EVENTS index cleanly!
         arr_ev = load_market_arrays(pd.read_csv(ROOT / rel))
         X_ev = extract_coopt_features(arr_ev)
+        h_rem_vec = np.minimum(12, len(arr_ev["tod"]) - np.arange(len(arr_ev["tod"])))
         sa1_tasks.append({
             "eid": eid, "rel_path": rel, "label": lbl, "event_idx": event_idx,
             "plant": plant, "term_mark": term_mark, "e_grid": e_grid,
             "sdp_slopes_tod": sa1_sdp.slopes_by_tod, "sa1_stats": sa1_stats,
             "fc_preds": fc_sa1.predict_episode_arrays(X_ev, horizon=12),
             "critic_slopes_seeds": {s: sa1_critics[s].predict_batch(X_ev, tod_arr=arr_ev["tod"]) for s in (42, 43, 44)},
+            "critic_term_aligned_seeds": {
+                s: sa1_critics[s].predict_batch_at_tod(X_ev, target_tod=(arr_ev["tod"] + h_rem_vec) % 288)
+                for s in (42, 43, 44)
+            },
             "beta_cvar": beta_cvar,
         })
 
