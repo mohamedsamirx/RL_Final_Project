@@ -7,10 +7,10 @@
   <title>Learning to Co-Optimize Solar, Storage &amp; Reserves — IFT6162</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231c1c1a'/%3E%3Cpath d='M18 32h28M32 18v28' stroke='%23f7f6f3' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="v49.css?v=506">
+  <link rel="stylesheet" href="v49.css?v=507">
   <script defer src="vendor/katex/katex.min.js"></script>
   <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
-  <script defer src="v49.js?v=506"></script>
+  <script defer src="v49.js?v=507"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       if (typeof renderMathInElement === "function") {
@@ -81,7 +81,7 @@
         <p class="eyebrow">Joint Co-Optimization · 20 MW PV + 20 MWh / 10 MW BESS · 15 MW Connection · 4 FCAS</p>
         <h2>Joint Solar, Battery &amp; Reserve Co-Optimization on 15 Held-Out Windows.</h2>
       </div>
-      <p>Trained strictly pre-Feb 2025 and evaluated over 7 NSW1 windows (6 reused earlier-study events + 1 fresh 5-day Nov 2026 window) and 8 cross-region 2026 SA1 windows (29,664 intervals). All controllers use identical $\mathcal{F}_{t-1}$ causal inputs (zero future leakage), worst-case sustainment ($\delta_{\mathrm{joint}} = 0.8772\,\mathrm{MWh}$), online solar curtailment, and identical simulated reserve activations under historical AEMO prices. <a href="#formulation">Complete 6-part mathematical formulation ↓</a></p>
+      <p>Trained strictly pre-Feb 2025 (backward-DP training targets computed across the pre-Feb 2025 series before the 85/15 critic split; all 15 evaluation windows are strictly disjoint) and evaluated over 7 NSW1 windows (6 reused earlier-study events + 1 fresh 5-day Nov 2026 window) and 8 cross-region 2026 SA1 windows (29,664 intervals). All controllers use identical $\mathcal{F}_{t-1}$ causal inputs (zero future leakage), worst-case sustainment ($\delta_{\mathrm{joint}} = 0.8772\,\mathrm{MWh}$), online solar curtailment, and identical simulated reserve activations under historical AEMO prices. <a href="#formulation">Complete 6-part mathematical formulation ↓</a></p>
     </div>
 
     <div class="equation-strip reveal" style="margin-bottom:22px">
@@ -103,7 +103,7 @@
       <article class="evidence-card reveal">
         <span class="tag teal">In-Region NSW1 (7 windows)</span>
         <h3>7/7 Wins · +79,792 AUD/win</h3>
-        <p>Causal Learned-MPC + $V_\phi$ captures 57.0% of the Perfect-Foresight MILP benchmark (+11,884/day) vs. 45.7% for Rolling MILP MPC (+15,798 AUD/win, CI $[+2{,}437, +32{,}526]$). Removing $V_\phi$ drops L-MPC to +62,738 (−1,257 vs. MPC), proving +17,055 (7/7) comes from $V_\phi$.</p>
+        <p>Causal Learned-MPC + $V_\phi$ captures 57.0% of the Perfect-Foresight MILP benchmark (+11,884/day) vs. 45.7% for Rolling MILP MPC (+15,798 AUD/win, CI $[+2{,}437, +32{,}526]$). Removing $V_\phi$ drops L-MPC to +62,738 (−1,257 vs. MPC), attributing +17,055 AUD/win (7/7) to replacing the linear terminal mark with learned $V_\phi$.</p>
       </article>
       <article class="evidence-card reveal">
         <span class="tag teal">Forecast vs. $V_\phi$ (All 15 windows)</span>
@@ -134,7 +134,7 @@
           <option value="mean_inc_aud">Mean Incremental Gain (AUD/win)</option>
           <option value="mean_fcas_aud">Mean 4-FCAS Revenue (AUD/win)</option>
         </select>
-        <div class="rule-note">Co-locating 20 MW PV + 20 MWh BESS behind 15 MW unlocks +4,850 AUD/win neg-price curtailment, +3,750 AUD/win 4-FCAS (Causal L-MPC), and +7,979 AUD/win (+11.7%) super-additive synergy over separate assets.</div>
+        <div class="rule-note">Co-locating 20 MW PV + 20 MWh BESS behind 15 MW unlocks +4,850 AUD/win neg-price curtailment, +3,750 AUD/win 4-FCAS (Causal L-MPC), and +7,979 AUD/win (+11.7%) incremental gain over the battery-only plus passive-solar benchmark.</div>
         <div class="replay-readout" id="cooptScopeReadout" aria-live="polite"></div>
       </aside>
       <div class="learning-charts">
@@ -161,7 +161,7 @@
       <div class="chart-card">
         <h3>Causal Trajectory Decisions &amp; Paired Ablation / Adaptation Slopes</h3>
         <img src="assets/v50_causal_learning_proof.svg" alt="Closed-loop 24h spike SOC trajectory and paired same-architecture learning gains" style="width:100%;height:auto;display:block;border-radius:6px">
-        <p class="fine" style="margin-top:8px">Causal $V_\phi$ pre-charges before a 17,026 AUD/MWh NSW1 spike (<b>7/7</b> wins over $V=0$ L-MPC), and pre-2026 SA1 adaptation lifts Neural-ADP (<b>8/8</b> wins, +18,678) using identical 10-band LP actions.</p>
+        <p class="fine" style="margin-top:8px">Causal $V_\phi$ pre-charges before a 17,026 AUD/MWh NSW1 spike (<b>7/7</b> wins over linear-terminal L-MPC), and pre-2026 SA1 adaptation lifts Neural-ADP (<b>8/8</b> wins, +18,678) using identical 10-band LP actions.</p>
       </div>
     </div>
 
@@ -211,14 +211,14 @@
         </article>
 
         <article class="math-card">
-          <h3>4 · Stage Cashflow, Horizon Objective &amp; Synergy Benchmark</h3>
+          <h3>4 · Stage Cashflow, Horizon Objective &amp; Co-Location Gain</h3>
           $$\begin{gathered}
           r_t = \Delta t\,\pi_t^{\mathrm{E}} g_t^{\mathrm{net}} + \Delta t\sum_{k \in \{\mathrm{R6,L6,RReg,LReg}\}} (\pi_t^k)_+\, r_t^k \\
           -\, c_{\mathrm{wear}}\Delta t\bigl(c_t + d_t + c_t^{\mathrm{FCAS}} + d_t^{\mathrm{FCAS}}\bigr) \\
           J(\pi) = \sum_{t=0}^{T-1} r(x_t, u_t, w_t) + \bar{\pi}(E_T - E_0) \\
           \Delta J(\pi) = J(\pi) - \sum_{t=0}^{T-1} \Delta t\,\pi_t^{\mathrm{E}}\min(s_t, P_{\mathrm{conn}})
           \end{gathered}$$
-          <p>All policies share identical initial/terminal valuation ($\bar{\pi} = \operatorname{median}(\pi^{\mathrm{train}})$), identical simulated reserve activation draws, and the same passive solar benchmark $\min(s_t, P_{\mathrm{conn}})$. Separating PV from BESS forfeits negative-price curtailment and $c_t$-enabled clipped-PV absorption ($+7,979\,\mathrm{AUD/win}$ or $+11.7\%$ co-location synergy).</p>
+          <p>All policies share identical initial/terminal valuation ($\bar{\pi} = \operatorname{median}(\pi^{\mathrm{train}})$), identical simulated reserve activation draws, and the same passive solar benchmark $\min(s_t, P_{\mathrm{conn}})$. Separating PV from BESS forfeits negative-price curtailment and $c_t$-enabled clipped-PV absorption ($+7,979\,\mathrm{AUD/win}$ or $+11.7\%$ incremental gain over the battery-only plus passive-solar benchmark).</p>
         </article>
 
         <article class="math-card">
@@ -714,7 +714,7 @@
       <summary>Research artifacts and reproducibility (Co-Opt + Reserve Audit)</summary>
       <div class="downloads" aria-label="Research artifacts">
         <a class="download" href="downloads/presentation.pdf">Slides PDF ↗</a>
-        <a class="download" href="downloads/v50_coopt_events15.csv">15-week Co-Opt CSV ↓</a>
+        <a class="download" href="downloads/v50_coopt_events15.csv">15-window Co-Opt CSV ↓</a>
         <a class="download" href="downloads/v50_coopt_verification.json">Co-Opt verification JSON ↗</a>
         <a class="download" href="downloads/v49_events14.csv">14-event reserve audit CSV ↓</a>
         <a class="download" href="downloads/v49_verification.json">Reserve audit verification JSON ↗</a>

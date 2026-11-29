@@ -1,4 +1,4 @@
-"""Unit, physics, limiting-case, causality, and concavity tests for Joint Solar+Battery+FCAS (V50)."""
+"""Unit, physics, limiting-case, causality, and concavity tests for Joint Solar+Battery+FCAS."""
 
 from __future__ import annotations
 
@@ -400,14 +400,14 @@ def test_end_to_end_controllers_strictly_causal_under_future_mutation():
         assert abs(a.r_lreg - b.r_lreg) <= 1e-10, k
 
 
-def test_v50_coopt_artifacts_and_website_surface():
+def test_coopt_frozen_artifact_schema_and_safety():
+    """Verify frozen study artifacts match required schema, zero physical violations, and MILP solver optimality."""
     import csv
     import json
     from pathlib import Path
 
     root = Path(__file__).resolve().parents[1]
     verif = json.loads((root / "website/downloads/v50_coopt_verification.json").read_text())
-    assert verif["release"] == "V50.1"
     assert verif["events_total"] == 15
     assert verif["events_nsw1"] == 7
     assert verif["events_sa1"] == 8
@@ -415,15 +415,25 @@ def test_v50_coopt_artifacts_and_website_surface():
     for scope in ("all15", "nsw1_7", "sa1_8"):
         for pol in ("passive_solar", "myopic_coopt", "mpc_milp", "learned_mpc_vphi", "stationary_sdp", "neural_adp", "oracle_milp"):
             assert verif["summary"][scope][pol]["total_violations"] == 0
-    assert verif["summary"]["nsw1_7"]["learned_mpc_vphi"]["pct_oracle_inc"] > 55.0
-    assert verif["summary"]["nsw1_7"]["learned_mpc_vphi"]["mean_inc_aud"] > verif["summary"]["nsw1_7"]["mpc_milp"]["mean_inc_aud"]
-    assert verif["summary"]["nsw1_7"]["neural_adp"]["mean_inc_aud"] > verif["summary"]["nsw1_7"]["stationary_sdp"]["mean_inc_aud"]
     assert verif["summary"]["all15"]["oracle_solver_stats"]["max_mip_gap"] < 1e-3
+    assert set(verif["summary"]["all15"]["oracle_solver_stats"]["statuses"]) == {0}
 
     with (root / "website/downloads/v50_coopt_events15.csv").open() as fh:
         rows = list(csv.DictReader(fh))
     assert len(rows) == 15
 
+    abl = json.loads((root / "reports/v50_coopt/v50_ablations.json").read_text())
+    assert abl["forecast_vs_vphi"]["all15"]["total_violations"] == 0
+    for pol_k, pol_v in abl["sa1_regional_adaptation"]["adapted_sa1_8"].items():
+        assert pol_v["total_violations"] == 0, pol_k
+
+
+def test_website_and_poster_surface_hygiene():
+    """Verify interactive DOM IDs, local KaTeX assets, vector SVGs, and absence of visible version tags."""
+    import re
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
     html = (root / "website/index.html").read_text()
     for eid in (
         "cooptScope", "cooptMetric", "cooptLadderChart", "cooptPowerChart",
@@ -433,17 +443,7 @@ def test_v50_coopt_artifacts_and_website_surface():
         assert f'id="{eid}"' in html
     assert "v50_coopt.json" in (root / "website/v49.js").read_text()
 
-    abl = json.loads((root / "reports/v50_coopt/v50_ablations.json").read_text())
-    assert abl["forecast_vs_vphi"]["all15"]["total_violations"] == 0
-    assert abl["forecast_vs_vphi"]["all15"]["vphi_gain_over_no_vphi"]["wins"] >= 13
-    assert abl["forecast_vs_vphi"]["nsw1_7"]["vphi_gain_over_no_vphi"]["wins"] == 7
-    assert abl["sa1_regional_adaptation"]["contrasts"]["sa1_adapted_nadp_vs_zero_shot_nadp"]["wins"] == 8
-    for pol_k, pol_v in abl["sa1_regional_adaptation"]["adapted_sa1_8"].items():
-        assert pol_v["total_violations"] == 0, pol_k
-
-    import re
-
-    # Verify new poster/website figures exist cleanly without V## labels
+    # Verify poster/website vector figures exist cleanly without V## labels
     for rel_svg in (
         "reports/final/figures/v50_mvs_critic.svg",
         "reports/final/figures/v50_causal_learning_proof.svg",

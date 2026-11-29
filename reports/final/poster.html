@@ -82,12 +82,12 @@ footer strong { color:#bce7dc } footer a { color:#fff }
 </article>
 
 <article>
- <div class="label">3 · Value stacking &amp; co-location synergy</div>
- <h2>Solar curtailment, arbitrage &amp; FCAS synergy</h2>
+ <div class="label">3 · Value stacking &amp; co-location gain</div>
+ <h2>Solar curtailment, arbitrage &amp; FCAS stacking</h2>
  <p>Co-optimizing PV and BESS behind 15 MW unlocks negative-price curtailment (+4,850 AUD/win), 4-FCAS stacking (+3,750 in Causal L-MPC), and 33.7 MWh/win clipped-PV recovery (all 15 windows).</p>
  <figure><img src="figures/v50_value_stacking.svg" alt="Value stacking decomposition across controllers"></figure>
  <div class="comparison">
-  <div><strong class="good">+7,979 AUD/win</strong>Co-located PV+BESS synergy over separate assets (+11.7%)</div>
+  <div><strong class="good">+7,979 AUD/win</strong>Gain over battery-only + passive-solar benchmark (+11.7%)</div>
   <div><strong class="good">52.0 MWh/win</strong>Clipped PV absorbed on NSW1 by Causal L-MPC+$V_\phi$</div>
  </div>
 </article>
@@ -113,7 +113,7 @@ footer strong { color:#bce7dc } footer a { color:#fff }
   <div><strong class="good">+18,678</strong>SA1-Adapt N-ADP vs ZS (8/8 · CI [+4.5k,+39.4k])</div>
   <div><strong class="good">+37,072</strong>SA1-Adapt N-ADP (+9,801 vs SDP, 7/8)</div>
  </div>
- <p class="note"><b>Ablation &amp; adaptation:</b> Across all 15 windows, $V_\phi$ adds +11,385 AUD/win (13/15, CI [+4.1k,+20.6k]) over $V=0$ 12-step L-MPC. Pre-2026 SA1 adaptation lifts Neural-ADP to #1 (+37,072, 24.8%) and L-MPC+$V_\phi$ +12,619 to +32,508.</p>
+ <p class="note"><b>Ablation &amp; adaptation:</b> Across all 15 windows, $V_\phi$ adds +11,385 AUD/win (13/15, CI [+4.1k,+20.6k]) over linear-terminal 12-step L-MPC. Pre-2026 SA1 adaptation lifts Neural-ADP to #1 (+37,072, 24.8%) and L-MPC+$V_\phi$ +12,619 to +32,508.</p>
 </article>
 
 <article>
@@ -121,14 +121,14 @@ footer strong { color:#bce7dc } footer a { color:#fff }
  <h2>Standalone-battery reserve bounds &amp; causality checks</h2>
  <figure><img src="figures/poster_shadow_quadrant.svg" alt="28-point scatter of local LP shadow dual vs full-event advantage on 5 MW standalone battery"></figure>
  <div class="counts">
-  <div class="count"><b>533 passed</b><span>Unit, physics, limiting-case &amp; end-to-end future-mutation causality test ($\le 10^{-10}$ exact match).</span></div>
+  <div class="count"><b>534 passed</b><span>Unit, physics, limiting-case &amp; end-to-end future-mutation causality check ($\le 10^{-10}$ numerically invariant).</span></div>
   <div class="count"><b>$&lt; 3\times 10^{-8}$</b><span>5 MW standalone battery ($\delta = 0.4392\,\mathrm{MWh}$): $R_{\mathrm{adapt}}$ +147.2 over $R=16$ ($R=15.80$ keeps 90.1%); 49/63 joint inverse cert.</span></div>
   <div class="count"><b>24.7065</b><span>Certified reduced-model CVaR minimax value ($3.05\times 10^{-8}$ bracket; old 315.09 witness withdrawn).</span></div>
  </div>
 </article>
 
 <footer>
- <p><strong>Grid &amp; startup impact</strong><br>Co-optimizing PV curtailment, battery arbitrage &amp; 4-FCAS capacity with strictly causal concave value critics delivers +79,792 AUD/win (+11,884/day) on held-out NSW1 windows and adapts robustly across NEM regions.</p>
+ <p><strong>Grid &amp; startup impact</strong><br>Co-optimizing PV curtailment, battery arbitrage &amp; 4-FCAS capacity with strictly causal concave value critics delivers +79,792 AUD/win (+11,884/day) on held-out NSW1 windows; regional retraining improves SA1 performance.</p>
  <p><strong>Scope &amp; public code</strong><br>Real AEMO 5-min prices &amp; solar (NSW1 + SA1), price-taking dispatch, simulated FCAS activations. Public repo: <b>github.com/mohamedsamirx/RL_Final_Project</b></p>
  <a class="qr" href="https://mohamedsamirx.github.io/rl-final-project-site/"><img src="figures/poster_qr.svg" alt="QR code to project website"><small>Scan for the interactive lab</small></a>
 </footer>

@@ -16,7 +16,7 @@ IFT6162 · Reinforcement Learning & Optimal Control · Mila / Université de Mon
 ## 1. Control Formulation ($x_{t+1} = f(x_t, u_t, w_t)$)
 
 - **Plant & Market Assumptions:** 20 MW solar PV + 20 MWh / 10 MW BESS behind a 15 MW connection limit ($\Delta t = \tfrac{5}{60}\,\mathrm{h}$, $\eta_c = \eta_d = 0.95$, wear $c_{\mathrm{wear}} = 10\,\mathrm{AUD/MWh}$, FCAS cap $r_{\max} = 4\,\mathrm{MW}$ per market). Models joint energy dispatch and 4-FCAS capacity allocation (`R6`, `L6`, `RReg`, `LReg`) under historical AEMO prices and simulated reserve activations ($a_t^{\mathrm{Reg}} \sim \mathrm{Beta}(1.2, 8.8)$, $a_t^{6\mathrm{s}} \sim \mathrm{Bern}(0.005)\cdot\mathrm{Unif}(0.10, 0.40)$).
-- **Strict Causality ($\mathcal{F}_{t-1}$):** State $x_t = (E_t, \phi_t) \in [0, 20] \times \mathbb{R}^{33}$ uses strictly lagged market/solar values ($< t$), rolling extrema/volatility, regime fractions, and deterministic calendar time-of-day $\tau_t \in \{0,\dots,287\}$. Both **Neural-ADP** ($V_\phi(x_t, \tau_t, E)$) and **Causal Learned-MPC** ($V_\phi(x_t, \tau_{t+H}, E)$) depend solely on causal features $\phi_t \in \mathcal{F}_{t-1}$ — verified bit-identical (`≤ 1e-10`) when all market observations $\ge t$ are adversarially mutated.
+- **Strict Causality ($\mathcal{F}_{t-1}$):** State $x_t = (E_t, \phi_t) \in [0, 20] \times \mathbb{R}^{33}$ uses strictly lagged market/solar values ($< t$), rolling extrema/volatility, regime fractions, and deterministic calendar time-of-day $\tau_t \in \{0,\dots,287\}$. Both **Neural-ADP** ($V_\phi(x_t, \tau_t, E)$) and **Causal Learned-MPC** ($V_\phi(x_t, \tau_{t+H}, E)$) depend solely on causal features $\phi_t \in \mathcal{F}_{t-1}$ — verified numerically invariant within test tolerance (`≤ 1e-10`) when all market observations $\ge t$ are adversarially mutated.
 - **Market Clearing, Dynamics & Hard Safety:**
   $$E_{t+1} = E_t + \eta_c\Delta t\bigl(c_t + c_t^{\mathrm{FCAS}}\bigr) - \frac{\Delta t}{\eta_d}\bigl(d_t + d_t^{\mathrm{FCAS}}\bigr),\qquad s_t^{\mathrm{used}} = \mathbf{1}\{\pi_t^{\mathrm{E}} > 0\}\min\!\Bigl(s_t,\; \bigl(P_{\mathrm{conn}} - d_t + c_t - r_t^{\mathrm{R}}\bigr)_+\Bigr)$$
   Worst-case sustainment ($\delta_{\mathrm{joint}} = 0.8772\,\mathrm{MWh}$), inverter caps, $15\,\mathrm{MW}$ connection headroom, and exclusivity ($c_t d_t = 0$) guarantee `0` violations across all trajectories.
@@ -27,7 +27,7 @@ Full 6-part mathematical derivations are rendered live on the [interactive websi
 
 ## 2. Held-Out Benchmark Results (15 Windows · 29,664 Intervals)
 
-Trained strictly pre-Feb 2025 (`44,064` intervals) and evaluated across **7 held-out NSW1 windows** (`13,536` steps: 6 reused earlier-study events + 1 fresh 5-day Nov 2026 window) + **8 held-out cross-region 2026 SA1 windows** (`16,128` steps). All 15 Perfect-Foresight MILP benchmark instances solved to optimality (`status = 0`, max MIP gap $9.2\times 10^{-5}$):
+Trained strictly pre-Feb 2025 (`44,064` intervals; backward-DP training targets were computed across the full pre-Feb 2025 series before the `85/15` chronological critic split, so internal validation is in-series whereas all **15 external evaluation windows** are strictly disjoint) and evaluated across **7 held-out NSW1 windows** (`13,536` steps: 6 reused earlier-study events + 1 fresh 5-day Nov 2026 window) + **8 held-out cross-region 2026 SA1 windows** (`16,128` steps). All 15 Perfect-Foresight MILP benchmark instances solved to optimality (`status = 0`, max MIP gap $9.2\times 10^{-5}$):
 
 | Controller (Action Type) | NSW1 Mean / Win | NSW1 / Day | NSW1 % Bm | All-15 Mean / Win | All-15 / Day | All-15 % Bm | Viol. |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -42,9 +42,9 @@ Trained strictly pre-Feb 2025 (`44,064` intervals) and evaluated across **7 held
 ### Controlled Mechanism & Transfer Findings
 
 - **Same-Architecture Comparisons:** Inside the identical 10-band bidding LP, **Neural-ADP** improves over Stationary SDP by **+8,337 AUD/win (6/7 wins, CI `[+1,032, +17,621]`)** on NSW1 and **+2,987 AUD/win (12/15 wins, 3-seed std 26.3 AUD)** overall. Inside the identical direct-dispatch MILP, **Causal Learned-MPC + $V_\phi$** wins **7/7** NSW1 windows over Rolling MILP MPC (**+15,798 AUD/win**, `+24.7%`, CI `[+2,437, +32,526]`, $7.4\times$ Myopic) and recovers **52.0 MWh/win** of clipped PV.
-- **$V_\phi$ Ablation (Approximate Hindsight-DP Concave Critic):** Removing $V_\phi$ drops 12-step Learned-MPC to `+62,738` on NSW1 (`-1,257` vs. MPC) and `+36,459` overall (`-7,959` vs. MPC), proving **+11,385 AUD/win (13/15 wins, CI `[+4,107, +20,590]`)** overall and **+17,055 AUD/win (7/7 wins, CI `[+3,514, +33,299]`)** on NSW1 comes directly from concave $V_\phi$.
-- **SA1 Transfer vs. Pre-2026 Adaptation (8 windows):** Zero-shot NSW1 models lose in SA1 to Rolling MPC (`+19,889` Causal L-MPC+$V_\phi$ / `+18,394` N-ADP vs. `+27,289`). Causal pre-2026 SA1 training (`16,416` intervals) lifts **SA1-Adapted Neural-ADP** to **#1 at +37,072 AUD/win (`24.8%` benchmark; `8/8` wins +18,678 over zero-shot; `7/8` wins +9,801 over SA1-adapted SDP)** and lifts Causal L-MPC+$V_\phi$ **+12,619 AUD/win (CI `[+375, +27,159]`)** to `+32,508`.
-- **Co-Location Synergy:** Co-optimizing PV+BESS+FCAS earns **+7,979 AUD/win (+11.7%)** above separate assets (`+4,850` neg-price curtailment, `+3,750` 4-FCAS in L-MPC, `33.7 MWh/win` clipped PV).
+- **$V_\phi$ Ablation (Approximate Hindsight-DP Concave Critic):** Replacing $V_\phi$ with a linear terminal mark ($\bar{\pi}=76.72\,\mathrm{AUD/MWh}$) drops 12-step Learned-MPC to `+62,738` on NSW1 (`-1,257` vs. MPC) and `+36,459` overall (`-7,959` vs. MPC); this controlled ablation attributes **+11,385 AUD/win (13/15 wins, CI `[+4,107, +20,590]`)** overall and **+17,055 AUD/win (7/7 wins, CI `[+3,514, +33,299]`)** on NSW1 to replacing the linear terminal value with learned concave $V_\phi$.
+- **SA1 Transfer vs. Pre-2026 Adaptation (8 windows):** Zero-shot NSW1 models lose in SA1 to Rolling MPC (`+19,889` Causal L-MPC+$V_\phi$ / `+18,394` N-ADP vs. `+27,289`). Causal pre-2026 SA1 training (`16,416` intervals) improves performance on the evaluated SA1 windows: **SA1-Adapted Neural-ADP** rises to **#1 at +37,072 AUD/win (`24.8%` benchmark; `8/8` wins +18,678 over zero-shot; `7/8` wins +9,801 over SA1-adapted SDP)** and Causal L-MPC+$V_\phi$ rises **+12,619 AUD/win (CI `[+375, +27,159]`)** to `+32,508`.
+- **Co-Location Incremental Gain:** Co-optimizing PV+BESS+FCAS earns **+7,979 AUD/win (+11.7%)** incremental gain over the battery-only plus passive-solar benchmark (`+4,850` neg-price curtailment, `+3,750` 4-FCAS in L-MPC, `33.7 MWh/win` clipped PV).
 - **Earlier 5 MW Standalone-Battery Reserve & Inverse Audit ($\delta = 0.4392\,\mathrm{MWh}$):** Separately on the earlier 5 MW / 20 MWh standalone-battery model, adaptive reserve release gains `+147.22 AUD/event` over coarse `R=16` (`14/14`), yet tuned constant `R=15.80` captures `90.1%` (residual `+14.55`, `5/14`). Only `1,294` of `19,488` matched states differ (`100` cleared actions; `28` counterfactuals with `Spearman ρ = −0.098`, `−584.50` vs. `+833.91 AUD`), and `49/63` joint inverse audits converge (`14` unresolved, `0` representable; `24.7065 AUD` reduced CVaR minimax value).
 
 ---
@@ -55,7 +55,7 @@ Trained strictly pre-Feb 2025 (`44,064` intervals) and evaluated across **7 held
 |---|---|
 | `src/solar_bidding/` | Co-opt simulator & solvers (`joint_coopt.py`, `sdp_adp.py`), single-battery LP/CVaR/inverse modules |
 | `scripts/` | 15-window study, causal ablations, SVG figure generators, poster & site builders |
-| `tests/` | `533` unit, physics, limiting-case, end-to-end future-mutation causality, inverse, and website tests |
+| `tests/` | `534` unit, physics, limiting-case, end-to-end future-mutation causality, inverse, and website tests |
 | `website/` | Interactive site with bundled offline KaTeX math (`vendor/katex/`) |
 | `deliverables/` | Final A1 poster PDF, public website bundle, and verification evidence |
 
