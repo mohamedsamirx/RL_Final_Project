@@ -5,7 +5,6 @@
 IFT6162 · Reinforcement Learning & Optimal Control · Mila / Université de Montréal · Mohamed Samir
 
 - **Public interactive site & formulation:** https://mohamedsamirx.github.io/rl-final-project-site/
-- **Public site source:** https://github.com/mohamedsamirx/rl-final-project-site
 - **Final A1 landscape poster:** [`reports/final/poster.pdf`](reports/final/poster.pdf)
 - **Code & evidence overview:** [`deliverables/evidence/CODE_ACCESS.md`](deliverables/evidence/CODE_ACCESS.md)
 

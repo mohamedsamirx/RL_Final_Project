@@ -1255,10 +1255,199 @@
     renderCooptReplay(data);
   }
 
+  // Interactive PAVA Concavity & Linear Hypograph Explainer ----------------
+  function pavaNonIncreasing(vals) {
+    const blocks = [];
+    for (let i = 0; i < vals.length; i += 1) {
+      let sum = vals[i];
+      let cnt = 1;
+      while (blocks.length && (blocks[blocks.length - 1].sum / blocks[blocks.length - 1].cnt) < (sum / cnt)) {
+        const prev = blocks.pop();
+        sum += prev.sum;
+        cnt += prev.cnt;
+      }
+      blocks.push({ sum, cnt });
+    }
+    const out = [];
+    blocks.forEach((b) => {
+      const m = b.sum / b.cnt;
+      for (let j = 0; j < b.cnt; j += 1) out.push(m);
+    });
+    return out;
+  }
+
+  function renderPavaExplainer() {
+    const svg = $("pavaChart");
+    const readout = $("pavaReadout");
+    const inputs = ["pavaS0", "pavaS1", "pavaS2", "pavaS3"].map((id) => $(id));
+    if (!svg || inputs.some((el) => !el)) return;
+
+    const raw = inputs.map((el) => Math.max(0, Number(el.value) || 0));
+    const pooled = pavaNonIncreasing(raw);
+    const nViol = raw.reduce((c, v, i) => (i > 0 && raw[i - 1] < v - 1e-9 ? c + 1 : c), 0);
+
+    const knots = [0, 5, 10, 15, 20];
+    const vRaw = [0];
+    const vPooled = [0];
+    for (let k = 0; k < 4; k += 1) {
+      vRaw.push(vRaw[k] + raw[k] * 5);
+      vPooled.push(vPooled[k] + pooled[k] * 5);
+    }
+
+    clear(svg);
+    // Left panel: Marginal Slopes (step curve)
+    const left = { x0: 46, y0: 32, w: 300, h: 146 };
+    const maxS = Math.max(140, ...raw, ...pooled) * 1.15;
+    axis(svg, {
+      x0: left.x0, y0: left.y0, w: left.w, h: left.h, yMin: 0, yMax: maxS, ticks: 4,
+      labels: ["0", "5", "10", "15", "20 MWh"], format: (v) => v.toFixed(0),
+    });
+    text(svg, left.x0, 16, "Marginal slopes λₖ (AUD/MWh): raw vs PAVA↓", { size: 10.5, fill: COLORS.ink, weight: 600 });
+
+    const drawStep = (arr, color, width, dash) => {
+      let d = "";
+      for (let k = 0; k < 4; k += 1) {
+        const xA = left.x0 + (left.w * k) / 4;
+        const xB = left.x0 + (left.w * (k + 1)) / 4;
+        const y = left.y0 + left.h * (1 - arr[k] / maxS);
+        d += `${k === 0 ? "M" : "L"}${xA.toFixed(1)} ${y.toFixed(1)} L${xB.toFixed(1)} ${y.toFixed(1)} `;
+      }
+      add(svg, "path", { d, fill: "none", stroke: color, "stroke-width": width, "stroke-dasharray": dash });
+    };
+    drawStep(raw, COLORS.rust, 2.0, "5 4");
+    drawStep(pooled, COLORS.teal, 2.6, "");
+
+    // Right panel: Integrated Concave Value & Hypograph Cuts
+    const right = { x0: 424, y0: 32, w: 312, h: 146 };
+    const maxV = Math.max(500, vRaw[4], vPooled[4]) * 1.12;
+    axis(svg, {
+      x0: right.x0, y0: right.y0, w: right.w, h: right.h, yMin: 0, yMax: maxV, ticks: 4,
+      labels: ["0", "5", "10", "15", "20 MWh"], format: (v) => `$${(v / 1000).toFixed(1)}k`,
+    });
+    text(svg, right.x0, 16, "Value function V(E) = minₖ(aₖE + bₖ) (linear cuts in MILP)", { size: 10.5, fill: COLORS.ink, weight: 600 });
+
+    // Light faint tangent lines for the 4 affine supporting planes
+    for (let k = 0; k < 4; k += 1) {
+      const a = pooled[k];
+      const b = vPooled[k] - a * knots[k];
+      const yStart = right.y0 + right.h * (1 - Math.max(0, Math.min(maxV, b)) / maxV);
+      const yEnd = right.y0 + right.h * (1 - Math.max(0, Math.min(maxV, a * 20 + b)) / maxV);
+      line(svg, right.x0, yStart, right.x0 + right.w, yEnd, "#8bb8ae", 1, "2 3");
+    }
+    add(svg, "path", { d: path(vRaw, right.x0, right.y0, right.w, right.h, 0, maxV), fill: "none", stroke: COLORS.rust, "stroke-width": 1.6, "stroke-dasharray": "5 4" });
+    add(svg, "path", { d: path(vPooled, right.x0, right.y0, right.w, right.h, 0, maxV), fill: "none", stroke: COLORS.teal, "stroke-width": 2.6 });
+
+    text(svg, 46, 210, "Dashed Rust: raw MLP slopes (may violate λₖ ≥ λₖ₊₁) · Solid Teal: PAVA↓ pooled concave curve", { size: 9.5, fill: COLORS.muted });
+
+    if (readout) {
+      readout.innerHTML = [
+        ["Raw Slopes", `(${raw.map((v) => v.toFixed(0)).join(", ")})`],
+        ["PAVA↓ Concave", `(${pooled.map((v) => v.toFixed(0)).join(", ")})`],
+        ["Violations Pooled", `${nViol} → 0 (4 linear MILP cuts)`],
+      ].map(([l, v]) => `<div><span>${l}</span><strong>${v}</strong></div>`).join("");
+    }
+  }
+
+  function initPavaExplainer() {
+    const inputs = ["pavaS0", "pavaS1", "pavaS2", "pavaS3"].map((id) => $(id));
+    if (inputs.some((el) => !el)) return;
+    inputs.forEach((el) => el.addEventListener("input", () => {
+      document.querySelectorAll("#pavaPresets .preset-btn").forEach((b) => b.classList.remove("is-active"));
+      renderPavaExplainer();
+    }));
+    document.querySelectorAll("#pavaPresets .preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#pavaPresets .preset-btn").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        const parts = (btn.dataset.slopes || "100,80,120,40").split(",").map(Number);
+        inputs.forEach((el, i) => { el.value = String(parts[i] ?? 0); });
+        renderPavaExplainer();
+      });
+    });
+    renderPavaExplainer();
+  }
+
+  // Interactive 1-Step Joint Plant Safety & PV Headroom Simulator ----------
+  function renderPhysicsSim() {
+    const e0El = $("simE0");
+    const modeEl = $("simMode");
+    const pEl = $("simPower");
+    const sEl = $("simSolar");
+    const priceEl = $("simPriceSign");
+    const ro = $("simReadout");
+    const ex = $("simExplain");
+    if (!e0El || !modeEl || !pEl || !sEl || !priceEl || !ro) return;
+
+    const e0 = Number(e0El.value);
+    const mode = modeEl.value;
+    const reqP = Number(pEl.value);
+    const sAvail = Number(sEl.value);
+    const posPrice = priceEl.value === "pos";
+
+    $("simE0Text").textContent = `${e0.toFixed(1)} MWh`;
+    $("simPowerText").textContent = `${reqP.toFixed(1)} MW`;
+    $("simSolarText").textContent = `${sAvail.toFixed(1)} MW`;
+
+    const eta = 0.95;
+    const pConn = 15.0;
+    const eMax = 20.0;
+    let c = 0;
+    let d = 0;
+    let capNote = "Within 10 MW inverter and 0–20 MWh limits.";
+    if (mode === "charge") {
+      const maxC = Math.min(10.0, (eMax - e0) / (eta * DT));
+      c = Math.min(reqP, maxC);
+      if (reqP > maxC + 1e-6) {
+        capNote = `Requested ${reqP.toFixed(1)} MW charge clipped to ${c.toFixed(2)} MW because SOC headroom caps Eₜ₊₁ ≤ 20 MWh.`;
+      }
+    } else {
+      const maxD = Math.min(10.0, (eta * e0) / DT);
+      d = Math.min(reqP, maxD);
+      if (reqP > maxD + 1e-6) {
+        capNote = `Requested ${reqP.toFixed(1)} MW discharge clipped to ${d.toFixed(2)} MW because Eₜ₊₁ ≥ 0 MWh.`;
+      }
+    }
+
+    const eNext = e0 + eta * DT * c - (DT / eta) * d;
+    const headroom = Math.max(0, pConn - d + c);
+    const sUsed = posPrice ? Math.min(sAvail, headroom) : 0.0;
+    const netExport = sUsed + d - c;
+    const passiveUsed = posPrice ? Math.min(sAvail, pConn) : 0.0;
+    const clippedRecovered = Math.max(0, sUsed - passiveUsed);
+
+    ro.innerHTML = [
+      ["Eₜ → Eₜ₊₁", `${e0.toFixed(2)} → ${eNext.toFixed(2)} MWh`],
+      ["Feasible Dispatch", mode === "charge" ? `cₜ = ${c.toFixed(2)} MW` : `dₜ = ${d.toFixed(2)} MW`],
+      ["PV Utilized sₜᵘˢᵉᵈ", `${sUsed.toFixed(2)} / ${sAvail.toFixed(1)} MW`],
+      ["Clipped PV Absorbed", `${clippedRecovered.toFixed(2)} MW (+${(clippedRecovered * DT).toFixed(3)} MWh)`],
+      ["Net Grid Export", `${netExport.toFixed(2)} MW (limit 15.0)`],
+      ["Constraint Violations", "0 (enforced by U(xₜ))"],
+    ].map(([l, v]) => `<div><span>${l}</span><strong>${v}</strong></div>`).join("");
+
+    if (ex) {
+      ex.textContent = posPrice
+        ? `${capNote} At πₜᴱ > 0, charging expands connection headroom (P_conn + cₜ = ${(pConn + c).toFixed(1)} MW), letting the farm harvest ${clippedRecovered.toFixed(2)} MW that a separate battery could not rescue.`
+        : `${capNote} Because πₜᴱ ≤ 0, online PV recourse curtails solar to 0 MW instead of paying negative spot prices to export.`;
+    }
+  }
+
+  function initPhysicsSim() {
+    ["simE0", "simMode", "simPower", "simSolar", "simPriceSign"].forEach((id) => {
+      const el = $(id);
+      if (el) {
+        el.addEventListener("input", renderPhysicsSim);
+        el.addEventListener("change", renderPhysicsSim);
+      }
+    });
+    renderPhysicsSim();
+  }
+
   async function init() {
     renderBoundary();
     $("soc").addEventListener("input", renderBoundary);
     $("slope").addEventListener("input", renderBoundary);
+    initPavaExplainer();
+    initPhysicsSim();
     initReveal();
     try {
       const [response, learningResponse, cooptResponse] = await Promise.all([
@@ -1285,7 +1474,7 @@
       if (status) {
         status.textContent = "Saved trajectories could not load. Serve this page over HTTP so the browser can fetch v49_data.json.";
       }
-      console.error("V49 data failed to load", error);
+      console.error("Saved dataset failed to load", error);
     }
   }
 

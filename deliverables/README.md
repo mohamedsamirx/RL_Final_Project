@@ -6,7 +6,6 @@ Public deliverables for **Learning to Co-Optimize Solar, Storage & Reserves** (I
 - **Print Proofs (`evidence/poster_a4_check.pdf`, `evidence/poster_letter_proof.pdf`):** Landscape A4 and US Letter proofs scaled from `reports/final/poster.pdf` via `pdfjam`.
 - **Interactive Website (`website/`, deployed to `https://mohamedsamirx.github.io/rl-final-project-site/`):** Offline-bundled KaTeX 6-part mathematical derivation, interactive 15-window Co-Opt Lab explorer & dispatch replay, 5 MW reserve-boundary explorer, counterfactual browser, code/download links, and full results tables.
 - **Technical Report (`report/final_report.pdf`):** Full PDF report unifying the strictly causal 20 MW PV + 20 MWh / 10 MW BESS + 4-FCAS co-optimization study and the earlier 5 MW standalone-battery reserve-boundary / inverse-optimization audit.
-- **Presentation (`slides/presentation.pdf`, `slides/presentation.pptx`, `website/downloads/presentation.pdf`):** 15-slide visual presentation deck with speaker notes matching the strictly causal results.
 - **Verification & Data Archives (`evidence/CODE_ACCESS.md`, `evidence/v27_manifest.json`, `website/downloads/v50_coopt_events15.csv`, `website/downloads/v50_coopt_verification.json`):** Per-window ledger, solver convergence status (`status = 0`, max MIP gap `9.2e-5`, `0 / 29,664` violations), provenance manifest, and reproducibility instructions (`534` tests passing including the end-to-end future-mutation causality check at `<= 1e-10`).
 
 ## Methodology & Scope Notes

@@ -439,9 +439,13 @@ def test_website_and_poster_surface_hygiene():
         "cooptScope", "cooptMetric", "cooptLadderChart", "cooptPowerChart",
         "cooptReplayEvent", "cooptReplayPolicy", "cooptReplayZoom",
         "cooptSocChart", "cooptEventTable", "cooptAblationStrip",
+        "pavaChart", "simE0",
     ):
         assert f'id="{eid}"' in html
     assert "v50_coopt.json" in (root / "website/v49.js").read_text()
+    assert "presentation.pdf" not in html
+    assert "presentation.pptx" not in html
+    assert "rl-final-project-site" not in html
 
     # Verify poster/website vector figures exist cleanly without V## labels
     for rel_svg in (
