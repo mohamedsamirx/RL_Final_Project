@@ -1441,12 +1441,12 @@
       "bytes": 865
     },
     "website/index.html": {
-      "sha256": "f1535ffd8c02af43f902ab698e9e0d568b647797dd6991457c6745d954140705",
+      "sha256": "e5091cc8569a8d0c4b853105d18926c4d7c4a5b8ba79204a5b3287f881ced528",
       "bytes": 72242
     },
     "website/v49.css": {
-      "sha256": "15e51925ce9cff7b65de0149fb75fb22a2df7f991e2114f9e3de01334a5fcd86",
-      "bytes": 25638
+      "sha256": "1468f864b7329c56499bfd7263eefef47f690a24c1f7ef8a6a6d691e6fc9d8ab",
+      "bytes": 25654
     },
     "website/v49.js": {
       "sha256": "b423534ef453bfa9d88c73bf35df1a11a49e5bdca972d7ed64401fc3cd9a2ab4",
@@ -2333,9 +2333,9 @@
       "bytes": 952
     }
   },
-  "code_commit": "a73f80ff5394da8bd5def4d9f1acdd4ba33241c1",
-  "dirty_tree": "M deliverables/website/index.html\n M tests/test_joint_coopt.py\n M website/index.html\n?? print/\n?? txt",
-  "working_tree_diff_sha256": "b414cbc6c6956eebf27d204514a38053086ee58e405809e722e5b972ff54742a",
+  "code_commit": "26bb4c07a4b26b3958c409d0f19d8133e184520c",
+  "dirty_tree": "M deliverables/website/index.html\n M deliverables/website/v49.css\n M website/index.html\n M website/v49.css\n?? print/\n?? txt",
+  "working_tree_diff_sha256": "2e6ef5d2674f7ba257803aa5b7c3492ff2b17d0d89662837ef94a7d128da5301",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
   "packages": {
