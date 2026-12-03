@@ -1349,8 +1349,8 @@
       "bytes": 55
     },
     "deliverables/README.md": {
-      "sha256": "3f976d0087f8c5778c1be058dc11375f4052e8465ee4c97a5d8a927d82a99be4",
-      "bytes": 2995
+      "sha256": "f14a2f34ab890dff1cbbd93bcdf66957e616fceef6f7132e11bb165db55f7217",
+      "bytes": 2790
     },
     "deliverables/report/final_report.pdf": {
       "sha256": "d061ffe76aa7a25840115ff9751bbfa8134e25228febea8bce856f68a15c31cb",
@@ -1389,8 +1389,8 @@
       "bytes": 4791
     },
     "README.md": {
-      "sha256": "26d01ec96285b7c056f13cacf6da73c8371d1178c467f2065b37eea42f0ff355",
-      "bytes": 8749
+      "sha256": "fcffd7287a7bbece0cf5773f9624b75327178d6499f5c74fc764afe70321908e",
+      "bytes": 8668
     },
     "Makefile": {
       "sha256": "6298791fcfff751715e8a81d7ebe319a826784d44bbf1f344cd9cab2591bfd0c",
@@ -1441,8 +1441,8 @@
       "bytes": 865
     },
     "website/index.html": {
-      "sha256": "ff8e956b425636b9a72179338f414fed457cc2f2dda8a2437b4d96d68c34bd1f",
-      "bytes": 72034
+      "sha256": "f1535ffd8c02af43f902ab698e9e0d568b647797dd6991457c6745d954140705",
+      "bytes": 72242
     },
     "website/v49.css": {
       "sha256": "15e51925ce9cff7b65de0149fb75fb22a2df7f991e2114f9e3de01334a5fcd86",
@@ -2333,9 +2333,9 @@
       "bytes": 952
     }
   },
-  "code_commit": "95054e337b9e30dd2c5546145a658ec59e621d79",
-  "dirty_tree": "M deliverables/evidence/CODE_ACCESS.md\n M deliverables/website/downloads/CODE_ACCESS.md\n D deliverables/website/downloads/presentation.pdf\n M deliverables/website/index.html\n M deliverables/website/v49.css\n M deliverables/website/v49.js\n M tests/test_joint_coopt.py\n M website/downloads/CODE_ACCESS.md\n D website/downloads/presentation.pdf\n M website/index.html\n M website/v49.css\n M website/v49.js\n?? print/\n?? txt",
-  "working_tree_diff_sha256": "af88b7b9753663c017a7d93a4698d562837ab620960d4d8badf5f3028d722e87",
+  "code_commit": "a73f80ff5394da8bd5def4d9f1acdd4ba33241c1",
+  "dirty_tree": "M deliverables/website/index.html\n M tests/test_joint_coopt.py\n M website/index.html\n?? print/\n?? txt",
+  "working_tree_diff_sha256": "b414cbc6c6956eebf27d204514a38053086ee58e405809e722e5b972ff54742a",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
   "packages": {
