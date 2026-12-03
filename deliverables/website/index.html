@@ -7,10 +7,10 @@
   <title>Learning to Co-Optimize Solar, Storage &amp; Reserves — IFT6162</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%231c1c1a'/%3E%3Cpath d='M18 32h28M32 18v28' stroke='%23f7f6f3' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="v49.css?v=508">
+  <link rel="stylesheet" href="v49.css?v=509">
   <script defer src="vendor/katex/katex.min.js"></script>
   <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
-  <script defer src="v49.js?v=508"></script>
+  <script defer src="v49.js?v=509"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       if (typeof renderMathInElement === "function") {
@@ -61,10 +61,10 @@
     <aside class="hero-panel" id="results" aria-label="Held-out co-optimization headline summary">
       <p class="micro">Held-Out 15-Window Benchmark · Zero Look-Ahead</p>
       <div class="baseline-pair">
-        <div><strong>+79,792</strong><span>AUD/win NSW1 · Causal L-MPC+$V_\phi$</span><small>57.0% of MILP benchmark · +11,884/day · 7/7 vs MPC</small></div>
+        <div><strong>+79,792</strong><span>AUD/win NSW1 · Causal <span style="white-space:nowrap">L-MPC+$V_\phi$</span></span><small>57.0% of MILP benchmark · +11,884/day · 7/7 vs MPC</small></div>
         <div><strong>+37,072</strong><span>AUD/win SA1 · Adapted Neural-ADP</span><small>8/8 wins vs zero-shot (+18,678) · 7/8 vs adapted SDP</small></div>
       </div>
-      <p class="fine">All monetary results measure incremental net return relative to passive solar exports with identical terminal inventory valuation ($\bar{\pi}=76.72\,\mathrm{AUD/MWh}$). `57.0%` is the share of hindsight incremental economic value — not forecast accuracy or battery efficiency.</p>
+      <p class="fine">All monetary results measure incremental net return relative to passive solar exports with identical terminal inventory valuation ($\bar{\pi}=76.72\,\mathrm{AUD/MWh}$). The 57.0% figure is the share of hindsight incremental economic value — not forecast accuracy or battery efficiency.</p>
     </aside>
   </section>
 
@@ -115,31 +115,31 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td>Passive solar benchmark</td><td>None</td><td>None ($\min(s_t, 15)$)</td><td>Zero reference baseline</td><td class="num">$0</td><td class="num">0.0%</td><td class="num">0.0%</td></tr>
-          <tr><td>Neg-price PV curtailment</td><td>Immediate</td><td>None ($\mathbf{1}\{\pi_t^E &gt; 0\}$)</td><td>Simple operational baseline</td><td class="num">+$2,687</td><td class="num">1.9%</td><td class="num">3.3%</td></tr>
-          <tr><td>Myopic LP ($H=1$)</td><td>5 min</td><td>None ($V = 0$)</td><td>Shows cost of ignoring option value</td><td class="num">+$10,748</td><td class="num">7.7%</td><td class="num">7.4%</td></tr>
-          <tr><td>Stationary Diurnal SDP</td><td>5-min online</td><td>288×21 Bellman value table</td><td>Classical DP baseline (Zheng et al.)</td><td class="num">+$54,696</td><td class="num">39.1%</td><td class="num">25.0%</td></tr>
-          <tr><td>Neural-ADP ($V_\phi$, 3 seeds)</td><td>5-min online</td><td>Residual PAVA-concave critic</td><td>Same 10-band LP as SDP; tests context</td><td class="num">+$63,034</td><td class="num">45.1%</td><td class="num">27.0%</td></tr>
-          <tr><td>Rolling MILP MPC ($H=36$)</td><td>3 hours</td><td>Fixed linear mark ($76.72 E_H$)</td><td>Classical predictive control baseline</td><td class="num">+$63,995</td><td class="num">45.7%</td><td class="num">30.6%</td></tr>
-          <tr><td>Learned-MPC, linear terminal</td><td>1 hour</td><td>Fixed linear mark ($76.72 E_H$)</td><td>Controlled ablation (isolates $V_\phi$)</td><td class="num">+$62,738</td><td class="num">44.8%</td><td class="num">25.1%</td></tr>
-          <tr class="highlight"><td>Causal Learned-MPC + $V_\phi$</td><td>1 hour ($H=12$)</td><td>Learned neural critic $V_\phi(\phi_t, \tau_{t+H}, E_H)$</td><td><strong>Main proposed method (7/7 NSW1 wins)</strong></td><td class="num"><strong>+$79,792</strong></td><td class="num"><strong>57.0%</strong></td><td class="num"><strong>33.0%</strong></td></tr>
-          <tr><td>Perfect-Foresight MILP</td><td>Full window</td><td>Actual future realizations</td><td>Noncausal hindsight benchmark</td><td class="num">+$139,900</td><td class="num">100.0%</td><td class="num">100.0%</td></tr>
+          <tr><td>Passive solar benchmark</td><td>None</td><td>None ($\min(s_t, 15)$)</td><td>Zero reference baseline</td><td class="num">0 AUD</td><td class="num">0.0%</td><td class="num">0.0%</td></tr>
+          <tr><td>Neg-price PV curtailment</td><td>Immediate</td><td>None ($\mathbf{1}\{\pi_t^E &gt; 0\}$)</td><td>Simple operational baseline</td><td class="num">+2,687 AUD</td><td class="num">1.9%</td><td class="num">3.3%</td></tr>
+          <tr><td>Myopic LP ($H=1$)</td><td>5 min</td><td>None ($V = 0$)</td><td>Shows cost of ignoring option value</td><td class="num">+10,748 AUD</td><td class="num">7.7%</td><td class="num">7.4%</td></tr>
+          <tr><td>Stationary Diurnal SDP</td><td>5-min online</td><td>288×21 Bellman value table</td><td>Classical DP baseline (Zheng et al.)</td><td class="num">+54,696 AUD</td><td class="num">39.1%</td><td class="num">25.0%</td></tr>
+          <tr><td>Neural-ADP ($V_\phi$, 3 seeds)</td><td>5-min online</td><td>Residual PAVA-concave critic</td><td>Same 10-band LP as SDP; tests context</td><td class="num">+63,034 AUD</td><td class="num">45.1%</td><td class="num">27.0%</td></tr>
+          <tr><td>Rolling MILP MPC ($H=36$)</td><td>3 hours</td><td>Fixed linear mark ($76.72 E_H$)</td><td>Classical predictive control baseline</td><td class="num">+63,995 AUD</td><td class="num">45.7%</td><td class="num">30.6%</td></tr>
+          <tr><td>Learned-MPC, linear terminal</td><td>1 hour</td><td>Fixed linear mark ($76.72 E_H$)</td><td>Controlled ablation (isolates $V_\phi$)</td><td class="num">+62,738 AUD</td><td class="num">44.8%</td><td class="num">25.1%</td></tr>
+          <tr class="highlight"><td>Causal Learned-MPC + $V_\phi$</td><td>1 hour ($H=12$)</td><td>Learned neural critic $V_\phi(\phi_t, \tau_{t+H}, E_H)$</td><td><strong>Main proposed method (7/7 NSW1 wins)</strong></td><td class="num"><strong>+79,792 AUD</strong></td><td class="num"><strong>57.0%</strong></td><td class="num"><strong>33.0%</strong></td></tr>
+          <tr><td>Perfect-Foresight MILP</td><td>Full window</td><td>Actual future realizations</td><td>Noncausal hindsight benchmark</td><td class="num">+139,900 AUD</td><td class="num">100.0%</td><td class="num">100.0%</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="prose-two" style="margin-top:24px">
       <div class="prose-block">
-        <h3>Why Myopic LP ($H=1$) Fails (`7.7%` NSW1)</h3>
+        <h3>Why Myopic LP ($H=1$) Fails (7.7% NSW1)</h3>
         <p>The issue isn't Linear Programming—LP solves the single interval cleanly. The issue is an <strong>incomplete objective</strong> ($\max \mathbb{E}[r_t]$ with $V=0$). Suppose the battery holds $10\,\mathrm{MWh}$ at 4:00 PM:</p>
         <div class="booktabs-wrap">
           <table class="booktabs" style="font-size:12.5px">
             <thead><tr><th>Time</th><th class="num">Spot Price</th><th>Myopic Decision</th></tr></thead>
             <tbody>
-              <tr><td>4:00 PM</td><td class="num">$150/MWh</td><td>Discharges immediately (exceeds $10 wear)</td></tr>
-              <tr><td>4:05 PM</td><td class="num">$180/MWh</td><td>Discharges further</td></tr>
-              <tr><td>4:10 PM</td><td class="num">$200/MWh</td><td>Empties remaining reserve</td></tr>
-              <tr><td>6:00 PM</td><td class="num">$5,000/MWh</td><td>Battery already empty — spike missed</td></tr>
+              <tr><td>4:00 PM</td><td class="num">150 AUD/MWh</td><td>Discharges immediately (exceeds 10 AUD wear)</td></tr>
+              <tr><td>4:05 PM</td><td class="num">180 AUD/MWh</td><td>Discharges further</td></tr>
+              <tr><td>4:10 PM</td><td class="num">200 AUD/MWh</td><td>Empties remaining reserve</td></tr>
+              <tr><td>6:00 PM</td><td class="num">5,000 AUD/MWh</td><td>Battery already empty — spike missed</td></tr>
             </tbody>
           </table>
         </div>
@@ -147,7 +147,7 @@
       </div>
 
       <div class="prose-block">
-        <h3>Why Stationary Diurnal SDP (`39.1%`) Hits a Ceiling</h3>
+        <h3>Why Stationary Diurnal SDP (39.1%) Hits a Ceiling</h3>
         <p>Solving $V^{\mathrm{SDP}}(\tau, E)$ via Bellman backups over 288 daily 5-minute buckets and 21 SOC knots ($288 \times 21 = 6{,}048$ entries, $\gamma = 0.9965$) multiplies returns by <strong>5.1×</strong> over Myopic LP because it learns the average daily solar/evening pattern.</p>
         <div class="booktabs-wrap">
           <table class="booktabs" style="font-size:12.5px">
@@ -166,7 +166,7 @@
 
     <div class="prose-two" style="margin-top:16px">
       <div class="intuition-callout">
-        <strong class="callout-label">Why 1-Hour MPC + $V_\phi$ Beats 3-Hour MPC + Flat $76.72</strong>
+        <strong class="callout-label">Why 1-Hour MPC + $V_\phi$ Beats 3-Hour MPC + Flat 76.72 AUD/MWh</strong>
         Rolling MILP MPC ($H=36$, 3 hours) uses persistence-to-diurnal forecasts and values all leftover inventory linearly at $\bar{\pi} = 76.72\,\mathrm{AUD/MWh}$. Over 3 hours, distant price point-forecasts become noisy, while constant marginal valuation ($76.72$) cannot signal an impending high-value evening regime beyond step 36. Splitting the horizon—<strong>1 hour of HistGBDT trajectory planning ($H=12$) + context-aware $V_\phi$ for long-run value beyond $H$</strong>—cuts reliance on distant point forecasts while keeping continuation valuation sharp.
       </div>
       <div class="intuition-callout">
@@ -250,7 +250,7 @@
         <p>Instead of outputting raw MW actions, the critic predicts 20 <strong>marginal continuation-value slopes</strong> (in AUD/MWh):
           $$\lambda(E) = \frac{\partial V(E)}{\partial E}, \qquad \lambda_\phi(x_t, \tau_{t+H}) = \operatorname{PAVA}_\downarrow\bigl(\lambda^{\mathrm{SDP}}(\tau_{t+H}) + \Delta_\phi(\phi_t)\bigr).$$
         </p>
-        <p>Think of $\lambda(E)$ as: <em>“How many extra dollars of future opportunity do we gain from one more MWh stored at level $E$?”</em> For example, if $V(E) = (0, 500, 900, 1200, 1400)$ across $0\text{–}4\,\mathrm{MWh}$, its marginal slopes are $(500, 400, 300, 200)$: the first MWh is worth $500$, the fourth $200$. If volatile market conditions arrive, $\Delta_\phi(\phi_t)$ shifts those slopes upward around $\lambda^{\mathrm{SDP}}(\tau_{t+H})$ so the solver withholds cheap discharge for scarcity.</p>
+        <p>Think of $\lambda(E)$ as: <em>“How many extra dollars of future opportunity do we gain from one more MWh stored at level $E$?”</em> For example, if $V(E) = (0, 500, 900, 1200, 1400)\,\mathrm{AUD}$ across $0\text{–}4\,\mathrm{MWh}$, its marginal slopes are $(500, 400, 300, 200)\,\mathrm{AUD/MWh}$: the first MWh is worth 500 AUD, the fourth 200 AUD. If volatile market conditions arrive, $\Delta_\phi(\phi_t)$ shifts those slopes upward around $\lambda^{\mathrm{SDP}}(\tau_{t+H})$ so the solver withholds cheap discharge for scarcity.</p>
       </div>
 
       <div class="prose-block">
@@ -350,10 +350,10 @@
         <caption>Table 2 · Summary of the four controlled scientific ablations.</caption>
         <thead><tr><th>Ablation</th><th>What Changed (Held Fixed)</th><th>Scope</th><th class="num">Measured Effect</th><th>Scientific Conclusion</th></tr></thead>
         <tbody>
-          <tr><td><strong>A · Critic inside LP</strong></td><td>SDP $\to$ Neural-ADP (identical 10-band LP &amp; CVaR)</td><td>NSW1 / All 15</td><td class="num">+$8,337 · 12/15 wins (+$2,987)</td><td>Context-aware $V_\phi$ beats fixed diurnal SDP</td></tr>
-          <tr class="highlight"><td><strong>B · Critic inside MPC</strong></td><td>Linear $76.72E_H \to V_\phi(\phi_t,\tau_{t+H},E_H)$ (identical 12-step HistGBDT &amp; MILP)</td><td>NSW1 / All 15</td><td class="num"><strong>+$17,055 (7/7) · +$11,385 (13/15, CI [+4.1k,+20.6k])</strong></td><td>Improvement comes directly from learned terminal $V_\phi$, not forecasting alone</td></tr>
-          <tr><td><strong>C · SA1 Shift &amp; Retrain</strong></td><td>Zero-shot NSW1 $\to$ Pre-2026 SA1 training (9 historical windows)</td><td>SA1 (8 win)</td><td class="num">N-ADP +$18,678 (8/8) to +$37,072; L-MPC +$12,619 to +$32,508</td><td>Distribution shift hurts zero-shot; regional retraining restores advantage</td></tr>
-          <tr><td><strong>D · PV + BESS Co-Opt</strong></td><td>Battery-only + passive solar $\to$ Joint PV+BESS+FCAS (N-ADP)</td><td>All 15 win</td><td class="num">+$7,979 AUD/win (+11.7%) · 52.0 MWh/win NSW1 PV</td><td>Joint headroom recovers clipped solar &amp; avoids neg-price exports</td></tr>
+          <tr><td><strong>A · Critic inside LP</strong></td><td>SDP $\to$ Neural-ADP (identical 10-band LP &amp; CVaR)</td><td>NSW1 / All 15</td><td class="num">+8,337 AUD · 12/15 wins (+2,987 AUD)</td><td>Context-aware $V_\phi$ beats fixed diurnal SDP</td></tr>
+          <tr class="highlight"><td><strong>B · Critic inside MPC</strong></td><td>Linear $76.72E_H \to V_\phi(\phi_t,\tau_{t+H},E_H)$ (identical 12-step HistGBDT &amp; MILP)</td><td>NSW1 / All 15</td><td class="num"><strong>+17,055 AUD (7/7) · +11,385 AUD (13/15, CI [+4.1k,+20.6k])</strong></td><td>Improvement comes directly from learned terminal $V_\phi$, not forecasting alone</td></tr>
+          <tr><td><strong>C · SA1 Shift &amp; Retrain</strong></td><td>Zero-shot NSW1 $\to$ Pre-2026 SA1 training (9 historical windows)</td><td>SA1 (8 win)</td><td class="num">N-ADP +18,678 (8/8) to +37,072; L-MPC +12,619 to +32,508</td><td>Distribution shift hurts zero-shot; regional retraining restores advantage</td></tr>
+          <tr><td><strong>D · PV + BESS Co-Opt</strong></td><td>Battery-only + passive solar $\to$ Joint PV+BESS+FCAS (N-ADP)</td><td>All 15 win</td><td class="num">+7,979 AUD/win (+11.7%) · 52.0 MWh/win NSW1 PV</td><td>Joint headroom recovers clipped solar &amp; avoids neg-price exports</td></tr>
         </tbody>
       </table>
     </div>
@@ -487,7 +487,7 @@
         <tbody>
           <tr><td><strong>Point vs. Stochastic MPC</strong></td><td>Causal L-MPC + $V_\phi$ plans over single point-forecast trajectories (unlike Neural-ADP LP which carries explicit scenario CVaR)</td><td><strong>Stochastic Learned-MPC</strong> over scenario trees with nonanticipativity + CVaR ($\beta \operatorname{CVaR}_\alpha(-J_s)$) + terminal $V_\phi$</td></tr>
           <tr><td><strong>Offline DP Targets</strong></td><td>Critic trained against approximate discretized hindsight-DP slopes; pre-Feb 2025 targets computed before internal 85/15 split</td><td>Fitted value iteration, TD learning, and iterative causal-policy evaluation aligned with causal controllability</td></tr>
-          <tr><td><strong>Regional Shift (SA1)</strong></td><td>NSW1 models lose zero-shot in SA1 (rolling MPC beats them); retraining improves N-ADP to +$37,072</td><td>Region-conditioned representation $V_\phi(\phi_t, \tau, E, z_{\mathrm{region}})$ and online regime adaptation</td></tr>
+          <tr><td><strong>Regional Shift (SA1)</strong></td><td>NSW1 models lose zero-shot in SA1 (rolling MPC beats them); retraining improves N-ADP to +37,072 AUD/win</td><td>Region-conditioned representation $V_\phi(\phi_t, \tau, E, z_{\mathrm{region}})$ and online regime adaptation</td></tr>
           <tr><td><strong>Market &amp; Physics Proxy</strong></td><td>Price-taking proxy, simulated FCAS activations (historical AEMO prices/solar), linear throughput wear cost</td><td>Historical frequency-response traces, convex electrochemical aging, adaptive horizon $H_t = h(\phi_t)$</td></tr>
           <tr><td><strong>Evaluation Sample</strong></td><td>15 external windows (6 reused earlier NSW1 + 1 fresh 5d NSW1 + 8 SA1), not a multi-year live field trial</td><td>Prospective multi-year live shadow-bidding deployment across all five NEM regions</td></tr>
         </tbody>
@@ -496,12 +496,12 @@
 
     <div class="ledger">
       <details>
-        <summary><span>Q1</span>Does `57.0%` mean prediction accuracy, or does the critic predict price spikes?</summary>
-        <p>Neither. `57.0%` is the fraction of Perfect-Foresight MILP incremental economic value captured on NSW1 ($+79{,}792 / +139{,}900$). Similarly, when the trajectory plot shows pre-charging before the $17{,}026\,\mathrm{AUD/MWh}$ spike, that does not mean the critic predicted `$17,026` — it means context features lifted the marginal valuation $\lambda_\phi$ of holding inventory into the evening ramp.</p>
+        <summary><span>Q1</span>Does 57.0% mean prediction accuracy, or does the critic predict price spikes?</summary>
+        <p>Neither. <strong>57.0%</strong> is the fraction of Perfect-Foresight MILP incremental economic value captured on NSW1 (+79,792 / +139,900 AUD). Similarly, when the trajectory plot shows pre-charging before the 17,026 AUD/MWh spike, that does not mean the critic predicted 17,026 AUD — it means context features lifted the marginal valuation $\lambda_\phi$ of holding inventory into the evening ramp.</p>
       </details>
       <details>
-        <summary><span>Q2</span>What does the `−$1,257` vs `Rolling MPC` number in Ablation B mean?</summary>
-        <p>When we swap Rolling MPC's 3-hour heuristic forecast for our 1-hour HistGBDT forecast while keeping the flat linear `$76.72` terminal mark, performance drops from `$63,995` to `$62,738` on NSW1 (`$44,418 → $36,459` overall). Adding learned $V_\phi$ on top of that identical 1-hour controller restores `+17,055` (`7/7`, NSW1) and `+11,385` (`13/15`, CI `[+4,107, +20,590]` overall) — proving that learned continuation valuation, not just forecasting, drives the win.</p>
+        <summary><span>Q2</span>What does the −1,257 AUD vs. Rolling MPC number in Ablation B mean?</summary>
+        <p>When we swap Rolling MPC's 3-hour heuristic forecast for our 1-hour HistGBDT forecast while keeping the flat linear 76.72 AUD/MWh terminal mark, performance drops from 63,995 to 62,738 AUD on NSW1 (44,418 to 36,459 AUD overall). Adding learned $V_\phi$ on top of that identical 1-hour controller restores +17,055 AUD/win (7/7, NSW1) and +11,385 AUD/win (13/15, CI [+4,107, +20,590] overall) — proving that learned continuation valuation, not just forecasting, drives the win.</p>
       </details>
       <details>
         <summary><span>Q3</span>Why is zero-violation safety preserved even when forecasts or the neural critic are wrong?</summary>
@@ -521,7 +521,7 @@
     </div>
 
     <div class="prose-col">
-      <p>Specifically: <strong>(1)</strong> Tuning the fixed reserve from `R = 16` to `R = 15.80` recovered <strong>90.1%</strong> of an adaptive rule's `+147.22 AUD/event` gain (residual `+14.55`, `5/14` wins); <strong>(2)</strong> Boundary analysis proved the adaptive rule differs from `R = 16` solely inside a `0.4392 MWh` (`2.20%` capacity) strip; <strong>(3)</strong> Local LP reserve shadow duals were positive in `28/28` boundary interventions yet realized outcomes ranged from `−584.50` to `+833.91 AUD` ($\rho = -0.098$).</p>
+      <p>Specifically: <strong>(1)</strong> Tuning the fixed reserve from <code>R = 16</code> to <code>R = 15.80</code> recovered <strong>90.1%</strong> of an adaptive rule's +147.22 AUD/event gain (residual +14.55, 5/14 wins); <strong>(2)</strong> Boundary analysis proved the adaptive rule differs from <code>R = 16</code> solely inside a 0.4392 MWh (2.20% capacity) strip; <strong>(3)</strong> Local LP reserve shadow duals were positive in 28/28 boundary interventions yet realized outcomes ranged from −584.50 to +833.91 AUD ($\rho = -0.098$).</p>
     </div>
 
     <div class="system-grid" style="margin-top:20px">
@@ -603,7 +603,7 @@
         <p class="eyebrow">Section 6.1 · Historical Battery-Only Critic Audit (R = 6)</p>
         <h2>Why naive end-to-end critics were regime-dependent without residual SDP + MPC.</h2>
       </div>
-      <p>Earlier standalone experiments compared a direct differentiable critic against a hand-tuned baseline at fixed reserve `R = 6 MWh`. While it gained overall, outcomes depended strongly on the window—motivating residual anchoring over SDP and MPC integration above.</p>
+      <p>Earlier standalone experiments compared a direct differentiable critic against a hand-tuned baseline at fixed reserve <code>R = 6 MWh</code>. While it gained overall, outcomes depended strongly on the window—motivating residual anchoring over SDP and MPC integration above.</p>
     </div>
     <div class="evidence-grid">
       <article class="evidence-card">
@@ -652,7 +652,7 @@
         <p class="eyebrow">Section 6.2 · Reserve-Boundary Theorem</p>
         <h2>Why adaptive reserve heuristics collapsed to a 0.4392 MWh boundary strip.</h2>
       </div>
-      <p>Because the 5 MW inverter cannot discharge more than $\delta = P_{\max}\Delta t / \eta_d = 0.4392067575\,\mathrm{MWh}$ in one step, two reserve rules $R_1, R_2$ with the same effective allowance $a_R(E) = \min\{\delta, (E - R(E))_+\}$ induce the exact same feasible bidding set. Thus $R_{\mathrm{adapt}}(E)$ differs from $R=16$ strictly on `16 &lt; E &lt; 16.439207` (2.20% of capacity).</p>
+      <p>Because the 5 MW inverter cannot discharge more than $\delta = P_{\max}\Delta t / \eta_d = 0.4392067575\,\mathrm{MWh}$ in one step, two reserve rules $R_1, R_2$ with the same effective allowance $a_R(E) = \min\{\delta, (E - R(E))_+\}$ induce the exact same feasible bidding set. Thus $R_{\mathrm{adapt}}(E)$ differs from $R=16$ strictly on <code>16 &lt; E &lt; 16.439207</code> (2.20% of capacity).</p>
     </div>
     <div class="lab-shell">
       <aside class="lab-controls">
@@ -676,7 +676,7 @@
           <span style="color:#b45f3c"><i class="swatch dashed" style="background:#b45f3c"></i>Constant R = 15.80</span>
           <span style="color:#1f6f63"><i class="swatch" style="background:#1f6f63"></i>Adaptive reserve rule</span>
         </div>
-        <p class="chart-note">Notice $R_{\mathrm{adapt}}$ and $R=15.80$ cross at $E=16.05$ and become equally non-binding by $E=16.2392$ — showing why `R=15.80` recaptured 90.1% of the adaptive rule's headline gain.</p>
+        <p class="chart-note">Notice $R_{\mathrm{adapt}}$ and $R=15.80$ cross at $E=16.05$ and become equally non-binding by $E=16.2392$ — showing why <code>R = 15.80</code> recaptured 90.1% of the adaptive rule's headline gain.</p>
       </div>
     </div>
     <figure class="atlas">
@@ -692,7 +692,7 @@
         <p class="eyebrow">Section 6.3 · Matched-State Bids &amp; Replays</p>
         <h2>Bids, 7-day replays, and the 14-event constant-reserve test.</h2>
       </div>
-      <p>Inspect saved LP bids across price bands, scrub 7-day replays, and switch the 14-event baseline between coarse `R = 16` and tuned `R = 15.80`.</p>
+      <p>Inspect saved LP bids across price bands, scrub 7-day replays, and switch the 14-event baseline between coarse <code>R = 16</code> and tuned <code>R = 15.80</code>.</p>
     </div>
     <div class="bid-shell">
       <aside class="lab-controls">
@@ -783,7 +783,7 @@
         <p class="eyebrow">Section 6.4 · Counterfactual Audit</p>
         <h2>Same positive local shadow price ($\rho = -0.098$). Opposite long-term returns.</h2>
       </div>
-      <p>Both interventions sit in the Feb 2024 cluster and have positive reserve-row shadow duals (`+72.09` and `+172.63`). Yet relaxing the constraint once loses `−584.50 AUD` at $t=443$ and gains `+833.91 AUD` at $t=516$. A one-step LP dual measures local sensitivity, not sequential value $V_\phi$.</p>
+      <p>Both interventions sit in the Feb 2024 cluster and have positive reserve-row shadow duals (+72.09 and +172.63). Yet relaxing the constraint once loses −584.50 AUD at $t=443$ and gains +833.91 AUD at $t=516$. A one-step LP dual measures local sensitivity, not sequential value $V_\phi$.</p>
     </div>
     <div class="fork-shell">
       <aside class="fork-controls">
@@ -821,7 +821,7 @@
         <p class="eyebrow">Section 6.5 · Inverse Optimization Certificates</p>
         <h2>Can one common concave $V$ rationalize the heuristic reserve policy?</h2>
       </div>
-      <p>Single-state KKT reconstruction achieves `&lt; 3×10⁻⁸ AUD` objective regret, whereas enforcing one shared concave $V$ across $E \in \{16.05, 16.10, 16.20\}$ yields 0 representable cases (`13/18` main, `49/63` robust converged nonrepresentable certificates; reduced CVaR minimax `24.7065155 AUD`).</p>
+      <p>Single-state KKT reconstruction achieves &lt; 3×10⁻⁸ AUD objective regret, whereas enforcing one shared concave $V$ across $E \in \{16.05, 16.10, 16.20\}$ yields 0 representable cases (13/18 main, 49/63 robust converged nonrepresentable certificates; reduced CVaR minimax 24.7065155 AUD).</p>
     </div>
     <div class="inverse-shell">
       <aside class="lab-controls">

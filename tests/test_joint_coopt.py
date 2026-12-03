@@ -446,6 +446,10 @@ def test_website_and_poster_surface_hygiene():
     assert "presentation.pdf" not in html
     assert "presentation.pptx" not in html
     assert "rl-final-project-site" not in html
+    assert "`" not in html, "Literal Markdown backticks found in website/index.html"
+    assert not re.findall(r"[+−]\$\d|\$\d[\d,]*(?:\.\d+)?(?:/MWh|/win|\s+AUD)", html), "Currency $ collides with KaTeX math"
+    for line in html.splitlines():
+        assert (line.count("$") - 2 * line.count("$$")) % 2 == 0, f"Unbalanced KaTeX $ on line: {line}"
 
     # Verify poster/website vector figures exist cleanly without V## labels
     for rel_svg in (
