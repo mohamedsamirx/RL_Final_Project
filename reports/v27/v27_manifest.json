@@ -1221,8 +1221,8 @@
       "bytes": 1202
     },
     "website/downloads/CODE_ACCESS.md": {
-      "sha256": "a08b0fb12afd0f2d117d08ec15e43ad7de133d13d505f31b83b42a3d3a82acac",
-      "bytes": 1360
+      "sha256": "1ad3780fe1414200783604e86248e0d9401714b4af4c86b42414036e055aa3cd",
+      "bytes": 790
     },
     "website/v21_learning.json": {
       "sha256": "ca5c7eb52ca575ab1b1413b4cafac5dd4fe69b19395077e9419f14d676a5102b",
@@ -1373,8 +1373,8 @@
       "bytes": 6524
     },
     "deliverables/evidence/CODE_ACCESS.md": {
-      "sha256": "a08b0fb12afd0f2d117d08ec15e43ad7de133d13d505f31b83b42a3d3a82acac",
-      "bytes": 1360
+      "sha256": "1ad3780fe1414200783604e86248e0d9401714b4af4c86b42414036e055aa3cd",
+      "bytes": 790
     },
     "deliverables/evidence/poster_a4_check.pdf": {
       "sha256": "930549321fca8ffc850cae1f8413aa9283fa936350eacd19dc203eb4f4cdfc64",
@@ -1441,16 +1441,16 @@
       "bytes": 865
     },
     "website/index.html": {
-      "sha256": "43b43644034126a2db52b33c021cbda9ebb23412011367721a4c86810cc4b022",
-      "bytes": 56174
+      "sha256": "ff8e956b425636b9a72179338f414fed457cc2f2dda8a2437b4d96d68c34bd1f",
+      "bytes": 72034
     },
     "website/v49.css": {
-      "sha256": "6b230a0c930b756b754706ecc9b340c44309889a52e6ce35c12b9487aab3bbb7",
-      "bytes": 26042
+      "sha256": "15e51925ce9cff7b65de0149fb75fb22a2df7f991e2114f9e3de01334a5fcd86",
+      "bytes": 25638
     },
     "website/v49.js": {
-      "sha256": "fafc7ad6d0c0a2247713d1d155ea7f52d13b0aec6dfaddb4576f2195f84c1dc9",
-      "bytes": 53131
+      "sha256": "b423534ef453bfa9d88c73bf35df1a11a49e5bdca972d7ed64401fc3cd9a2ab4",
+      "bytes": 61460
     },
     "website/v49_data.json": {
       "sha256": "d242f6547e04320f34c4c60dd47b812cdb4d9a7209bb78181ab170bf6e06e714",
@@ -2333,9 +2333,9 @@
       "bytes": 952
     }
   },
-  "code_commit": "2f7ae0362974f426a2419c1b1bb51c66e856d7a4",
-  "dirty_tree": "M README.md\n M deliverables/README.md\n M deliverables/evidence/CODE_ACCESS.md\n M deliverables/evidence/poster_a4_check.pdf\n M deliverables/evidence/poster_letter_proof.pdf\n M deliverables/evidence/v27_manifest.json\n M deliverables/poster/poster.pdf\n M deliverables/report/final_report.pdf\n M deliverables/slides/presentation.pdf\n M deliverables/slides/presentation.pptx\n M deliverables/website/downloads/CODE_ACCESS.md\n M deliverables/website/downloads/presentation.pdf\n M deliverables/website/downloads/solar-storage-poster.pdf\n M deliverables/website/downloads/v49_provenance.json\n M deliverables/website/index.html\n M docs/MATHEMATICS.md\n M docs/final_defense_2026_12_03.md\n M output/pdf/solar-storage-poster.pdf\n M reports/final/final_report.html\n M reports/final/final_report.md\n M reports/final/final_report.pdf\n M reports/final/poster.html\n M reports/final/poster.pdf\n M reports/final/presentation.pdf\n M reports/final/presentation.pptx\n M scripts/build_v49_poster.py\n M scripts/final_deck.py\n M scripts/final_report_build.py\n M tests/test_joint_coopt.py\n M website/downloads/CODE_ACCESS.md\n M website/downloads/presentation.pdf\n M website/downloads/solar-storage-poster.pdf\n M website/downloads/v49_provenance.json\n M website/index.html",
-  "working_tree_diff_sha256": "c4ebda4a682175ccf32b6df5ba6fed8aaf82001b5ee57f354f1b02584dd4ab73",
+  "code_commit": "95054e337b9e30dd2c5546145a658ec59e621d79",
+  "dirty_tree": "M deliverables/evidence/CODE_ACCESS.md\n M deliverables/website/downloads/CODE_ACCESS.md\n D deliverables/website/downloads/presentation.pdf\n M deliverables/website/index.html\n M deliverables/website/v49.css\n M deliverables/website/v49.js\n M tests/test_joint_coopt.py\n M website/downloads/CODE_ACCESS.md\n D website/downloads/presentation.pdf\n M website/index.html\n M website/v49.css\n M website/v49.js\n?? print/\n?? txt",
+  "working_tree_diff_sha256": "af88b7b9753663c017a7d93a4698d562837ab620960d4d8badf5f3028d722e87",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
   "packages": {
