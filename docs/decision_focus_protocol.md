@@ -2,8 +2,7 @@
 
 Configuration and pre-training freeze timestamp: configs/decision_focus.json.
 V1 is preserved by annotated Git tag v1-research-baseline, pointing to 09b670c.
-GPT_Notes/v2.md is retained unchanged. This milestone implements the note's
-immediate decision-focused comparison; the limited FCAS experiment follows it.
+This milestone implements the focused comparison first; the limited FCAS experiment follows it.
 
 ## Question and controlled comparison
 

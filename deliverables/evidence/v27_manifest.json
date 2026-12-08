@@ -921,8 +921,8 @@
       "bytes": 58130
     },
     "reports/v47/README.md": {
-      "sha256": "038f719c22dd06610ef99538efa8a3da546ddba515899e811f54e9929ef23028",
-      "bytes": 22492
+      "sha256": "8eaaea633c1e599eecc7a74e2464b46a87d3f17901d1c5855e1bfa2d1be8182a",
+      "bytes": 22496
     },
     "scripts/v47_scalar_challenge.py": {
       "sha256": "d3b0b462a88663e80cb4f9538b7d9b327a98cb19574b7137745bbafa6cfdb6f0",
@@ -1205,8 +1205,8 @@
       "bytes": 7430
     },
     "reports/v49/v49_3_2_audit.md": {
-      "sha256": "6b0c771fedf968fd22376db8f8473832e1fbc1a6fdd90e8cb13f909818a2fb00",
-      "bytes": 6524
+      "sha256": "6e718133490144bae2377151ace01bd17526a2c3db0508588c1e5dbebcd8e6ec",
+      "bytes": 6539
     },
     "website/downloads/v49_events14.csv": {
       "sha256": "e1e62c9a1927ac16b690c13844596556e4adaad78424f9fe768c5db9f97fddaa",
@@ -1217,7 +1217,7 @@
       "bytes": 1282
     },
     "website/downloads/v49_provenance.json": {
-      "sha256": "77f0092a09e9e7da4c54c9eff7163e3d64fb40d20ea0035bdd5b36f3b0e222d7",
+      "sha256": "4dfa323f704e13d8abc4798a9fc049541422b2c9b85f9567b1fdccd33b026d1d",
       "bytes": 1202
     },
     "website/downloads/CODE_ACCESS.md": {
@@ -1369,8 +1369,8 @@
       "bytes": 201688
     },
     "deliverables/evidence/v49_3_2_audit.md": {
-      "sha256": "6b0c771fedf968fd22376db8f8473832e1fbc1a6fdd90e8cb13f909818a2fb00",
-      "bytes": 6524
+      "sha256": "6e718133490144bae2377151ace01bd17526a2c3db0508588c1e5dbebcd8e6ec",
+      "bytes": 6539
     },
     "deliverables/evidence/CODE_ACCESS.md": {
       "sha256": "60d93c620e3ac42060b4feb16d98a18640d27543ac94b12024b6c151f37b9a7b",
@@ -1429,8 +1429,8 @@
       "bytes": 3708
     },
     "docs/research_log.md": {
-      "sha256": "0a50ffdb1c4ab5a1a26b8f97df9e55956527b94a40740f33fb573898d4f9796f",
-      "bytes": 54529
+      "sha256": "54944106cab543bc15c571f080aadac78c255c4a2f4877bb9860cf17bf0d9ffa",
+      "bytes": 54376
     },
     "data/README.md": {
       "sha256": "652fd12b4596a561f8c4d62733ebaf161dd14d3b667956e3b08159ed33c88061",
@@ -2333,9 +2333,9 @@
       "bytes": 952
     }
   },
-  "code_commit": "5a49122ddf0cb195a288c76292172cf11728521a",
-  "dirty_tree": "M README.md\n M data/README.md\n M deliverables/evidence/CODE_ACCESS.md\n M docs/REPRODUCIBILITY.md\n M tests/test_joint_coopt.py\n?? print/\n?? scripts/reconstruct_coopt_data.py\n?? txt",
-  "working_tree_diff_sha256": "e4a7a6b789f0b8c1f1cb27c9f678279e465214a073a8d0380c47bca9fc869d4d",
+  "code_commit": "890129abd2f27c9999741f3b7f99d4f85c3fa7cd",
+  "dirty_tree": "D  GPT_Notes/v1.md\nD  GPT_Notes/v10.md\nD  GPT_Notes/v11.md\nD  GPT_Notes/v12.md\nD  GPT_Notes/v13.md\nD  GPT_Notes/v14.md\nD  GPT_Notes/v15.md\nD  GPT_Notes/v16.md\nD  GPT_Notes/v17.md\nD  GPT_Notes/v18.md\nD  GPT_Notes/v19.md\nD  GPT_Notes/v2.md\nD  GPT_Notes/v20.md\nD  GPT_Notes/v21.md\nD  GPT_Notes/v3.md\nD  GPT_Notes/v4.md\nD  GPT_Notes/v5.md\nD  GPT_Notes/v6.md\nD  GPT_Notes/v7.md\nD  GPT_Notes/v8.md\nD  GPT_Notes/v9.md\n M deliverables/evidence/v49_3_2_audit.md\n M deliverables/website/downloads/v49_provenance.json\n M docs/decision_focus_protocol.md\n M docs/paper/draft.md\n M docs/quality_review.md\n M docs/research/decision_focus_review.md\n M docs/research/v5_assessment.md\n M docs/research_log.md\n M docs/roadmap.md\n M docs/v3_protocol.md\n M reports/archive/study_v2/README.md\n M reports/archive/uncertainty_v3/README.md\n M reports/archive/v1_freeze/README.md\n M reports/archive/v1_freeze/manifest.json\n M reports/archive/v2_freeze/README.md\n M reports/archive/v2_freeze/docs/quality_review.md\n M reports/archive/v2_freeze/docs/roadmap.md\n M reports/archive/v3_freeze/README.md\n M reports/archive/v3_freeze/docs/quality_review.md\n M reports/archive/v3_freeze/docs/roadmap.md\n M reports/decision_focus/README.md\n M reports/expert_opportunity/README.md\n M reports/expert_opportunity/analysis_manifest.json\n M reports/expert_opportunity/spec.json\nD  reports/presentation/deployment.json\n M reports/v17_training_study/README.md\n M reports/v3_results.md\n M reports/v47/README.md\n M reports/v49/v49_3_2_audit.md\n M scripts/build_poster.py\n M scripts/report_decision_focus.py\n M scripts/run_expert_opportunity.py\n M scripts/v10_falsification_study.py\n M scripts/v25_3_manifest.py\n M scripts/v26_manifest.py\n M scripts/v27_manifest.py\n M scripts/verify_decision_focus.py\nD  website/DEPLOY.md\n M website/README.md\n M website/downloads/v49_provenance.json",
+  "working_tree_diff_sha256": "19a64af816099f2cebb1d241ef9a80301118d4140084c166a8222192717a5cf1",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
   "packages": {

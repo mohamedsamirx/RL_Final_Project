@@ -1,6 +1,6 @@
 # V3: reproduction and matched inference before new algorithms
 
-Review: `GPT_Notes/v3.md`, baseline commit `15ae127`. All original numerical
+V3 review baseline commit `15ae127`. All original numerical
 sources and saved FCAS outputs are hash-frozen in `reports/archive/v3_freeze`.
 New outputs live in separate directories. This is a post-review diagnostic on
 known blocks; it does not turn those blocks into fresh generalization evidence.

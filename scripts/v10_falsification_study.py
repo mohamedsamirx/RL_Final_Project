@@ -1,6 +1,6 @@
 """V10 Mechanism Falsification Benchmark.
 
-Rigorous ablation addressing the central question posed in GPT_Notes/v10.md:
+Rigorous ablation addressing the central question posed in the V10 spike-attribution audit:
 'Did DAB-Net learn a sophisticated state-dependent bidding strategy,
 or did it effectively learn a nearly static high-price discharge threshold?'
 

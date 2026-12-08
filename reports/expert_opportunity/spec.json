@@ -37,7 +37,6 @@
   "continuation": "Same-seed saved FQI/advantage model; one extra backup, approximate 25-step sensitivity",
   "replay": "Three request-revealing greedy hindsight replays, one per saved IID activation path",
   "source_hashes": {
-    "GPT_Notes/v5.md": "d50513b75ae0d5a8c7c2d6a729119985dcfbf3d0f4c08963bd2fa96c575efbf5",
     "configs/advantage_selector.json": "5c7df6fd6b2e94d38574dce1709802312fec539965c7aef82f591797d8e5ca21",
     "configs/expert_selector.json": "7674d48bb3d1e0167e5233706879d477a6820af861f913c51c4fcf65b3b1e884",
     "data/expanded/reserve_validation_2025_07/market.csv": "6a9f39105378772278c2bec7a7952ae2e8d1cd20ce81130f0caa830f4875cfda",

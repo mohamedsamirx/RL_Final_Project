@@ -122,11 +122,11 @@ bidding system or a reproduction of the supplied papers.
 - [Working paper draft](docs/paper/draft.md), [paper methods and proposition](docs/paper/method_decomposition.md), [working outline](docs/paper/outline.md), and [defense notes](docs/defense_notes.md)
 - [V4 primary-source research review](docs/research/v4_mechanism_review.md)
 
-- [Interactive project website](https://solar-battery-research-samir.starrymacaw7.chatgpt.site) (private, owner sign-in required)
+- [Public interactive website](https://mohamedsamirx.github.io/rl-final-project-site/)
 - [V21 interactive reserve selector](website/reserve_selector.html) (static source; precomputed October 2026 trajectories at 0/2/4/6/8 MWh)
 - [V21 dynamics and Bellman lab](reports/v21_dynamics/README.md) · [interactive page](website/dynamics.html) (state/action/transition model, value slices, phase portrait, browser DP)
 - [A1 research poster](output/pdf/solar-storage-poster.pdf)
-- [Website/poster build instructions and checks](website/README.md) · [public-review deployment checklist](website/DEPLOY.md)
+- [Website/poster build instructions and checks](website/README.md)
 
 - [Preserved: locked December/March evaluation](reports/confirmatory/README.md)
 
@@ -156,7 +156,6 @@ bidding system or a reproduction of the supplied papers.
 - [Mathematical model, information timing and limitations](docs/formulation.md)
 - [Work log, issue table and next phases](docs/roadmap.md)
 - [Original pilot results](reports/pilot_results.md) — preserved under reports/archive/pilot_v1 with matching source snapshots
-- [Original GPT notes, preserved](GPT_Notes/v1.md)
 
 ## Reproduce
 

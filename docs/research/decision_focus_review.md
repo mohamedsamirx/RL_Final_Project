@@ -1,6 +1,6 @@
 # V2 research: learning prices for decisions
 
-Read with GPT_Notes/v2.md. The review's immediate recommendation is a focused
+Accompanies `docs/decision_focus_protocol.md`. The review's immediate recommendation is a focused
 comparison before adding a larger RL architecture. The existing market, physics
 and audit limitations remain applicable; the note's judgments are not independent
 experimental verification.

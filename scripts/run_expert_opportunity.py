@@ -43,7 +43,7 @@ def configured_sources(c, validation):
     activation_path = ROOT / validation["activation_path"]
     sources = [
         Path(__file__), ROOT / "scripts/expert_opportunity_core.py",
-        ROOT / "docs/expert_opportunity_protocol.md", ROOT / "GPT_Notes/v5.md",
+        ROOT / "docs/expert_opportunity_protocol.md",
         ROOT / "configs/expert_selector.json", ROOT / "configs/advantage_selector.json",
         ROOT / "scripts/expert_selector_core.py", ROOT / "scripts/advantage_selector_core.py",
         ROOT / "scripts/run_expert_selector.py", ROOT / "scripts/run_advantage_selector.py",

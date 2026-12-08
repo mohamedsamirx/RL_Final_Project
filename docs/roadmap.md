@@ -162,7 +162,7 @@ reports/calibration/README.md and coverage_correction.md for full evidence.
 
 ## Fifth milestone: actual decision-focused training and matched comparison
 
-Read and preserved `GPT_Notes/v2.md`. V1 is frozen at Git tag
+Completed V1 baseline review. V1 is frozen at Git tag
 `v1-research-baseline` (09b670c), with copies and hashes of its entry documents
 under `reports/archive/v1_freeze`. New work is additive.
 

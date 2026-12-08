@@ -19,11 +19,7 @@ def main():
     c = spec["config"]
     freeze = json.loads((ROOT / "reports/archive/v1_freeze/manifest.json").read_text())
     for path, digest in freeze["files"].items():
-        saved = (
-            ROOT / path
-            if path.startswith("GPT_Notes/")
-            else ROOT / "reports/archive/v1_freeze" / path
-        )
+        saved = ROOT / "reports/archive/v1_freeze" / path
         assert hashlib.sha256(saved.read_bytes()).hexdigest() == digest, path
     previous = set()
     for path in [

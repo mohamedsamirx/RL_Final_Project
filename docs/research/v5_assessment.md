@@ -2,7 +2,7 @@
 
 ## Material Passport
 
-Input: `GPT_Notes/v5.md`, reviewed at repository state f507830.
+Reviewed at repository state f507830.
 Stage: expert-opportunity diagnostic, using observed development data only.
 No new policy training, publication submission, instructor contact, or August acquisition.
 

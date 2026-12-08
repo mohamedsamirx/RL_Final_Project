@@ -452,12 +452,12 @@ def main():
     text(
         85,
         28,
-        "Interactive reserve selector and audited results: solar-battery-research-samir.starrymacaw7.chatgpt.site (owner access)",
+        "Interactive website and audited results: https://mohamedsamirx.github.io/rl-final-project-site/",
         18,
         INK,
     )
     c.linkURL(
-        "https://solar-battery-research-samir.starrymacaw7.chatgpt.site",
+        "https://mohamedsamirx.github.io/rl-final-project-site/",
         (85, 22, W - 85, 48),
     )
     c.showPage()

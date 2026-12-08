@@ -1,7 +1,7 @@
 # V49.3.2 audit: forward reconstruction and CVaR fixed points
 
-**Scope.** This note records the response to the external audit in
-`GPT_Notes/v40.md`. Two implementation problems were real; one proposed
+**Scope.** This note records the response to the prior V49.3.2 forward-reconstruction
+and CVaR audit. Two implementation problems were real; one proposed
 diagnosis was too strong. The economic search is not reopened.
 
 ## 1. The left-flat supporting line was a real bug

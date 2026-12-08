@@ -31,7 +31,6 @@ bidding system or a reproduction of the supplied papers.
 - [Mathematical model, information timing and limitations](docs/formulation.md)
 - [Work log, issue table and next phases](docs/roadmap.md)
 - [Original pilot results](reports/pilot_results.md) — preserved under reports/archive/pilot_v1 with matching source snapshots
-- [Original GPT notes, preserved](GPT_Notes/v1.md)
 
 ## Reproduce
 

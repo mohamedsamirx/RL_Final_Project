@@ -1,6 +1,6 @@
 # V47: The reserve boundary layer — what V46 actually does
 
-**Status:** completed. V47 verifies the central hypothesis in `GPT_Notes/v37.md`,
+**Status:** completed. V47 verifies the central V47 scalar-reserve hypothesis,
 corrects the V46 interpretation, and repositions the economic claim after a
 fine-grained constant-reserve challenge.
 
@@ -491,7 +491,7 @@ Artifacts:
 
 ## 11. References
 
-The six papers cited in `GPT_Notes/v37.md` were checked against the published
+The six papers cited in the V47 literature check were verified against the published
 records:
 
 1. Yinjun-Wang, V., & Udell, M. (2026). *Battery Bidding under Price

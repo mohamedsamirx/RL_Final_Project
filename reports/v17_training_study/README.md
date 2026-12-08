@@ -13,7 +13,7 @@
 
 ## 1. Executive Summary & Deep-Dive Mathematical Audit
 
-Following the **V17 Research Audit ([`GPT_Notes/v17.md`](file:///home/anovate/Master/Fall2026/reinforcement_learning/Final_Project_Reinforcment_Learning/GPT_Notes/v17.md))**, we conducted a first-principles mathematical and empirical investigation into the four open questions identified in the initial V17 run:
+Following the **V17 Research Audit**, we conducted a first-principles mathematical and empirical investigation into the four open questions identified in the initial V17 run:
 1. Why the **Untrained Random Critic** achieved a strong baseline (`\$87,533.80 ± 704.04` AUD across 5 seeds).
 2. Why naive **Method A (Bellman Only)** previously underperformed the Untrained Random Critic (`\$86,718` vs `\$87,412` AUD).
 3. Why naive **Method C (Combined Loss)** previously collapsed to the exact numbers of **Method A** (`\$86,717.74` vs `\$86,718.19` AUD).

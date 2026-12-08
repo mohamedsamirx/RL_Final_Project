@@ -852,7 +852,7 @@ Having identified that (i) model-free deep RL suffers from point-action blindnes
 ### 5.16 Milestone V10: DAB-Net Falsification, Mechanism Decomposition, and Forward Chronological Generalization
 
 #### 1. Motivation and Audit Challenges
-Following the initial release of DAB-Net, an independent research audit (documented in `GPT_Notes/v10.md`) challenged the interpretation of its 70.5% spike capture:
+Following the initial release of DAB-Net, an independent research audit challenged the interpretation of its 70.5% spike capture:
 > *Did DAB-Net learn a sophisticated, state-dependent bidding policy, or merely an invariant high-price sell threshold?*
 
 Furthermore, the audit highlighted three critical methodological issues in the preliminary evaluation:
@@ -1016,7 +1016,7 @@ Across the three evaluation seeds $\{42, 123, 999\}$:
 
 ### 5.18 Milestone V12: Mathematical State Gradient Fix, Exact Scenario LP Benchmark, and Decisive Multi-Seed Ablations
 
-Following the audit in `GPT_Notes/v11.md`, Milestone V12 addresses foundational mathematical, methodological, and comparative requirements to establish publication-level rigor for DAB-Net V2.
+Following the V11 audit, Milestone V12 addresses foundational mathematical, methodological, and comparative requirements to establish publication-level rigor for DAB-Net V2.
 
 #### 1. Mathematical Repair of the Continuation Value Critic
 In Milestone V11, the critic evaluated an analytical marginal shadow price $\lambda_\phi(x, E) = \frac{\partial V_\phi}{\partial E}$. However, because the observation vector $x$ contained State of Charge ($x_0 = E / E_{\max}$), any change in stored energy simultaneously perturbed the contextual feature vector $x(E)$. By the multivariable chain rule:

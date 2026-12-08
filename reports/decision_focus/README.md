@@ -51,6 +51,6 @@ pytest -q
 
 The runner resumes saved checkpoints and completed controllers. Start a separate output directory or archive existing outputs before changing configuration; source fingerprints guard incompatible caches. Raw ZIPs and processed market CSVs are ignored by Git and must be downloaded for replay.
 
-[Frozen protocol](../../docs/decision_focus_protocol.md) · [SPO+ derivation and primary sources](../../docs/research/decision_focus_review.md) · [FCAS next milestone contract](../../docs/fcas_next_milestone.md) · [User V2 review](../../GPT_Notes/v2.md)
+[Frozen protocol](../../docs/decision_focus_protocol.md) · [SPO+ derivation and primary sources](../../docs/research/decision_focus_review.md) · [FCAS next milestone contract](../../docs/fcas_next_milestone.md)
 
 Next: validate a period-appropriate FCAS service, activation and settlement model before joint energy/reserve learning. The website remains a later presentation task.

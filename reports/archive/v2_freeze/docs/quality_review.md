@@ -105,7 +105,5 @@ The next useful improvement is the limited FCAS model described in the readiness
 contract, not additional test-guided tuning of these same holdouts.
 
 Delivery checks: repository Ruff lint, formatting of the six new Python files and
-Python compilation pass. Staged whitespace checks pass excluding the preserved
-user note `GPT_Notes/v2.md`, whose existing two-space Markdown line break is
-intentional and whose original SHA256 remains unchanged. Raw/processed market
+Python compilation pass and staged whitespace checks pass. Raw/processed market
 data and credentials are excluded from the commit.

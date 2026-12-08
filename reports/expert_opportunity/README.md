@@ -2,7 +2,7 @@
 
 ## Material Passport
 
-Completed study date: 2026-10-28. Input: [V5 notes](../../GPT_Notes/v5.md).
+Completed study date: 2026-10-28. Protocol: [V5 diagnostic protocol](../../docs/expert_opportunity_protocol.md).
 Scope: already-observed July 2025 development week, frozen FQI and advantage
 models, hypothetical plant, exogenous prices, accepted R6 capacity and synthetic
 activation. No new learner, fresh chronological test, or operational profit claim.

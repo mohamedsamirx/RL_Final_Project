@@ -549,7 +549,7 @@ def visible_dirty_tree() -> str:
     return "\n".join(
         line
         for line in git(["status", "--short"]).splitlines()
-        if "GPT_Notes/" not in line and MANIFEST_RELATIVE not in line
+        if MANIFEST_RELATIVE not in line
     )
 
 

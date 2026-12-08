@@ -13,9 +13,7 @@ Public submission site, no login required:
 
 It is published from the separate public repository
 `mohamedsamirx/rl-final-project-site`, which contains only the built
-`website/dist/` output plus `.nojekyll`. The older
-`solar-battery-research-samir.starrymacaw7.chatgpt.site` deployment remains
-owner-private and is not used for the poster QR.
+`website/dist/` output plus `.nojekyll`.
 
 ## Rebuild and preview
 
@@ -206,7 +204,3 @@ git push --force origin main
 GitHub Pages rebuilds automatically. The poster QR is regenerated from
 `V49_SITE_URL=https://mohamedsamirx.github.io/rl-final-project-site/` before
 building the poster.
-
-`.openai/hosting.json` and `reports/presentation/deployment.json` preserve the
-older owner-private ChatGPT Sites deployment. That URL returns 401 and is not
-used for the poster or course reviewers.

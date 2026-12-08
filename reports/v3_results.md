@@ -67,7 +67,6 @@ retuned or replaced. Initialization remains a genuine, explicitly reported fallb
 - [All optimization seeds/budgets and diagnostics](spo_optimization/README.md)
 - [Frozen V3 protocol](../docs/v3_protocol.md)
 - [Locked confirmatory dates and exposure inventory](../configs/confirmatory_lock.json)
-- [Preserved user V3 review](../GPT_Notes/v3.md)
 
 Next: execute the locked confirmatory evaluation without test-guided selection,
 then build the interactive project website and poster around this single narrative.
