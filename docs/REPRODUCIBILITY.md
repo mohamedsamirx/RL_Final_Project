@@ -17,10 +17,11 @@ python -m pip install -e '.[dev,research]'
 
 ## 1. Automated Verification Without Bulk Market Archives (Matches GitHub CI)
 
-A clean clone includes all frozen verification tables (`reports/v50_coopt/`, `website/v50_coopt.json`, `website/downloads/`), unit/physics/limiting-case/future-mutation causality tests, website consistency checks, and the frozen A1 poster PDF (Git blob `d9955d938b51fd46e628d81d393416d748c3ec8a`). Run the exact CI suite:
+A clean clone includes all frozen verification tables (`reports/v50_coopt/`, `website/v50_coopt.json`, `website/downloads/`), unit/physics/limiting-case/future-mutation causality tests, website consistency checks, all 25 dataset manifests/quality schemas, and the frozen A1 poster PDF (Git blob `d9955d938b51fd46e628d81d393416d748c3ec8a`). Run the exact CI suite:
 
 ```bash
 export PYTHONPATH=src:scripts:.
+python3 scripts/reconstruct_coopt_data.py --check
 pytest -q \
   tests/test_joint_coopt.py \
   tests/test_v49_website.py \
@@ -33,15 +34,17 @@ pytest -q \
 python3 scripts/verify_manifest.py
 ```
 
-Running the full local **`534`-test suite** (`pytest -q`) additionally requires rebuilding the ignored `data/expanded/` AEMO CSVs as documented below.
+Running the full local **`535`-test suite** (`pytest -q`) additionally requires rebuilding the ignored `data/expanded/` AEMO CSVs as documented below.
 
 ---
 
 ## 2. Full Co-Optimization Study Reproduction (AEMO Archive → Results)
 
-First reconstruct the 25 ignored `market.csv` files following [`data/README.md`](../data/README.md) (`v26_build_training_panel.py`, `download_expanded.py` / `v27_build_month_window.py`, and `v29_build_daily_window.py`), then run the main co-optimization study and controlled ablations (`multiprocessing` uses `spawn` to avoid CUDA fork deadlocks):
+First reconstruct all 25 ignored `market.csv` files directly from their committed `manifest.json` + `quality.json` metadata (exact SHA-256 verified raw AEMO ZIPs and exact row counts/timestamps, including the `1,728`-row `november_fresh_2026` window and `2026-01-05T00:05` `sa1_test_2026_01_06` offset) via [`scripts/reconstruct_coopt_data.py`](../scripts/reconstruct_coopt_data.py), then run the main co-optimization study and controlled ablations (`multiprocessing` uses `spawn` to avoid CUDA fork deadlocks):
 
 ```bash
+PYTHONPATH=src:scripts:. python3 scripts/reconstruct_coopt_data.py --run
+
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src:scripts:. \
   python3 scripts/run_joint_coopt_study.py --run-full
 

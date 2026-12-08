@@ -56,7 +56,7 @@ Trained strictly pre-Feb 2025 (`44,064` intervals; backward-DP training targets 
 |---|---|
 | `src/solar_bidding/` | Co-opt simulator & solvers (`joint_coopt.py`, `sdp_adp.py`), standalone 5 MW LP/CVaR/inverse modules |
 | `scripts/` | 15-window study, causal ablations, AEMO data builders, SVG figures & website bundle builders |
-| `tests/` | `534` local tests (`tests/test_joint_coopt.py` + data-free artifact checks run on GitHub Actions CI) |
+| `tests/` | `535` local tests (`tests/test_joint_coopt.py` + data-free artifact & manifest checks run on GitHub Actions CI) |
 | `website/` | Interactive site with bundled offline KaTeX math (`vendor/katex/`) |
 | `deliverables/` | Frozen A1 poster PDF (`d9955d938b51fd46e628d81d393416d748c3ec8a`), website bundle & verification data |
 
@@ -65,6 +65,7 @@ Trained strictly pre-Feb 2025 (`44,064` intervals; backward-DP training targets 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 python -m pip install -e '.[dev,research,deliverables]'
+PYTHONPATH=src:scripts:. python3 scripts/reconstruct_coopt_data.py --check
 PYTHONPATH=src:scripts:. pytest -q \
   tests/test_joint_coopt.py tests/test_v49_website.py tests/test_final.py \
   tests/test_v49.py tests/test_scenario_lp.py tests/test_model.py tests/test_bdu_bidding.py
@@ -73,12 +74,14 @@ PYTHONPATH=src:scripts:. python3 scripts/verify_manifest.py
 
 **Full data reconstruction & end-to-end study reproduction:**
 
-Because bulk AEMO archives (`data/expanded/*/market.csv`) are gitignored, reconstruct the 25 training/evaluation windows first using [`data/README.md`](data/README.md), then run the full study, ablations, website export, and complete `534`-test suite:
+Because bulk AEMO archives (`data/expanded/*/market.csv`) are gitignored, reconstruct the 25 training/evaluation windows first using [`scripts/reconstruct_coopt_data.py`](scripts/reconstruct_coopt_data.py) and [`data/README.md`](data/README.md), then run the full study, ablations, website export, and complete `535`-test suite:
 
 ```bash
 export PYTHONPATH=src:scripts:.
-# 1. Reconstruct market.csv windows per data/README.md (NYNGAN1 NSW1 & CLARESF1 SA1)
-# 2. Re-run study, ablations, website export, and full local 534-test suite:
+# 1. Reconstruct all 25 market.csv windows from committed manifests (NYNGAN1 NSW1 & CLARESF1 SA1):
+python3 scripts/reconstruct_coopt_data.py --run
+python3 scripts/reconstruct_coopt_data.py --check
+# 2. Re-run study, ablations, website export, and full local 535-test suite:
 python3 scripts/run_joint_coopt_study.py --run-full
 python3 scripts/run_v50_ablations.py
 python3 scripts/export_v49_downloads.py

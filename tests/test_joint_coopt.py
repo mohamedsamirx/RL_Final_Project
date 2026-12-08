@@ -473,3 +473,16 @@ def test_website_and_poster_surface_hygiene():
         stripped = re.sub(r"<[^>]+>", " ", stripped)
         bad = re.findall(r"\bV\d{2}\b", stripped)
         assert not bad, f"Unexpected visible version code(s) in {name}: {bad}"
+
+
+def test_coopt_data_reconstruction_manifests():
+    """Verify all 25 Co-Opt dataset manifests, exact row counts, and date spans."""
+    import reconstruct_coopt_data as rcd
+
+    summary = rcd.check_all_datasets(verify_local_csvs=True)
+    assert len(summary) == 25
+    by_name = {row["dataset"]: row for row in summary}
+    assert by_name["data/expanded/v26_train_pre_feb_2025"]["rows"] == 44064
+    assert by_name["data/expanded/november_fresh_2026"]["rows"] == 1728
+    assert by_name["data/expanded/sa1_test_2026_01_06"]["rows"] == 2304
+    assert by_name["data/expanded/sa1_test_2026_01_06"]["first"] == "2026-01-04 00:05:00+10:00"
