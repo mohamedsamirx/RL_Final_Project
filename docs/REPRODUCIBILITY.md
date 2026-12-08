@@ -1,12 +1,9 @@
-# Reproducibility guide (V50 + V49.3.2)
+# Reproducibility Guide
 
 ## Environment
 
-- Python 3.11+ (tested on 3.13, PyTorch 2.8.0+cu128, SciPy 1.16.1, scikit-learn 1.8.0)
-- Core: NumPy, pandas, SciPy (HiGHS LP/MILP), scikit-learn, matplotlib
-- Research: PyTorch
-- Tests: pytest
-- Document builds: Chrome, LibreOffice (`soffice`), python-pptx, reportlab, qrcode, pdftoppm
+- Python 3.11+ (verified locally on 3.13, PyTorch 2.8.0+cu128, SciPy 1.16.1 HiGHS LP/MILP, scikit-learn 1.8.0, NumPy, pandas, matplotlib)
+- Optional document tools: Chrome, pdftoppm (`requirements-deliverables.txt`)
 
 Install:
 
@@ -14,75 +11,69 @@ Install:
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[dev,research]'
-python -m pip install -r requirements-deliverables.txt
 ```
 
-## Tests
+---
 
-Full local suite (524 existing V49 tests + V50 joint co-optimization, physics, limiting-case, and causality tests):
+## 1. Automated Verification Without Bulk Market Archives (Matches GitHub CI)
 
-```bash
-PYTHONPATH=src:scripts:. pytest -q
-```
-
-Data-free checks on a clean clone without external archive files:
+A clean clone includes all frozen verification tables (`reports/v50_coopt/`, `website/v50_coopt.json`, `website/downloads/`), unit/physics/limiting-case/future-mutation causality tests, website consistency checks, and the frozen A1 poster PDF (Git blob `d9955d938b51fd46e628d81d393416d748c3ec8a`). Run the exact CI suite:
 
 ```bash
-PYTHONPATH=src:scripts:. pytest -q \
+export PYTHONPATH=src:scripts:.
+pytest -q \
   tests/test_joint_coopt.py \
   tests/test_v49_website.py \
   tests/test_final.py \
   tests/test_v49.py \
   tests/test_scenario_lp.py \
-  tests/test_model.py
+  tests/test_model.py \
+  tests/test_bdu_bidding.py
+
+python3 scripts/verify_manifest.py
 ```
 
-Verify the V49 provenance manifest:
+Running the full local **`534`-test suite** (`pytest -q`) additionally requires rebuilding the ignored `data/expanded/` AEMO CSVs as documented below.
 
-```bash
-PYTHONPATH=src:scripts:. python scripts/verify_manifest.py
-```
+---
 
-## Reproduce V50 Joint Solar + Battery + 4-FCAS Co-Optimization Study
+## 2. Full Co-Optimization Study Reproduction (AEMO Archive → Results)
 
-Reads pre-Feb 2025 training data (`data/expanded/v26_train_pre_feb_2025/market.csv`, 44,064 intervals), solves exact backward DP & Stationary Diurnal SDP, trains 3-seed Residual Concave Neural-ADP (`42, 43, 44`) and Multi-Horizon GBDT Dynamics Forecaster, and evaluates all controllers and ablations across 15 strictly unseen weeks (7 NSW1 chronological + 8 SA1 cross-region):
+First reconstruct the 25 ignored `market.csv` files following [`data/README.md`](../data/README.md) (`v26_build_training_panel.py`, `download_expanded.py` / `v27_build_month_window.py`, and `v29_build_daily_window.py`), then run the main co-optimization study and controlled ablations (`multiprocessing` uses `spawn` to avoid CUDA fork deadlocks):
 
 ```bash
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src:scripts:. \
   python3 scripts/run_joint_coopt_study.py --run-full
+
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src:scripts:. \
+  python3 scripts/run_v50_ablations.py
 ```
 
-(Uses `multiprocessing.get_context("spawn")` to avoid CUDA/fork deadlocks.)
+Outputs written:
+- `reports/v50_coopt/v50_coopt_summary.json` &amp; `reports/v50_coopt/v50_ablations.json`
+- `website/v50_coopt.json`, `website/downloads/v50_coopt_events15.csv`, `website/downloads/v50_coopt_verification.json`
 
-Generated V50 artifacts:
-- `reports/v50_coopt/v50_coopt_summary.json` & `v50_coopt_events15.csv`
-- `website/v50_coopt.json`
-- `website/downloads/v50_coopt_events15.csv` & `website/downloads/v50_coopt_verification.json`
-- `reports/final/figures/v50_{controller_ladder,value_stacking,trajectory_dispatch}.{svg,png}`
+---
 
-## Rebuild the website, report, deck and A1 poster
+## 3. Rebuild Website Bundle (Preserving the Frozen Poster PDF)
+
+> [!IMPORTANT]
+> The presented A1 poster PDF (`reports/final/poster.pdf`, `deliverables/poster/poster.pdf`, `website/downloads/solar-storage-poster.pdf`, Git blob `d9955d938b51fd46e628d81d393416d748c3ec8a`) is **frozen as presented on December 3, 2026**. Do **not** overwrite it with `build_v49_poster.py` when refreshing website explanations.
+
+Rebuild and preview the static website cleanly:
 
 ```bash
 export PYTHONPATH=src:scripts:.
-
-python scripts/export_v49_downloads.py
-python scripts/build_presentation.py
-python scripts/final_report_build.py
-python scripts/final_deck.py
-soffice --headless --convert-to pdf --outdir reports/final reports/final/presentation.pptx
-
-V49_SITE_URL='https://mohamedsamirx.github.io/rl-final-project-site/' \
-  python scripts/build_v49_poster.py
-```
-
-Mirror built static site (`website/dist/`) to `deliverables/website/` and serve locally over HTTP:
-
-```bash
+python3 scripts/export_v49_downloads.py
+python3 scripts/build_presentation.py
+rm -rf deliverables/website && cp -r website/dist deliverables/website
+git hash-object reports/final/poster.pdf deliverables/poster/poster.pdf website/downloads/solar-storage-poster.pdf deliverables/website/downloads/solar-storage-poster.pdf
 python -m http.server 8765 --bind 127.0.0.1 --directory deliverables/website
 ```
 
-## Public Repositories
+---
 
-- **Public interactive website:** https://mohamedsamirx.github.io/rl-final-project-site/
-- **Public static site source:** https://github.com/mohamedsamirx/rl-final-project-site
-- **Public research & simulation code:** https://github.com/mohamedsamirx/RL_Final_Project
+## Public Links
+
+- **Research &amp; simulation repository (public):** https://github.com/mohamedsamirx/RL_Final_Project
+- **Interactive project website (GitHub Pages):** https://mohamedsamirx.github.io/rl-final-project-site/

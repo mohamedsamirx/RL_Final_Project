@@ -1,3 +1,8 @@
+> **[ARCHIVED — Historical Milestone Audit · 25 October 2026]**
+> This note reflects the early project state prior to completing the joint Solar + Storage + 4-FCAS study, adding the end-to-end architecture diagram and QR code to the A1 poster, making both repositories public on GitHub, and deploying the interactive website at `https://mohamedsamirx.github.io/rl-final-project-site/`. Kept verbatim below for historical context.
+
+---
+
 # Course requirements checked — 25 October 2026
 
 Primary pages: [project brief](https://pierrelucbacon.com/rlbook/interactive/projects.html)

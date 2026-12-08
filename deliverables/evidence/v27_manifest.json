@@ -1373,8 +1373,8 @@
       "bytes": 6524
     },
     "deliverables/evidence/CODE_ACCESS.md": {
-      "sha256": "1ad3780fe1414200783604e86248e0d9401714b4af4c86b42414036e055aa3cd",
-      "bytes": 790
+      "sha256": "7434aa58fd9c18eb397e2bb01d6bca8353076f5c9a0ef28ca0299a7b43210fa0",
+      "bytes": 1117
     },
     "deliverables/evidence/poster_a4_check.pdf": {
       "sha256": "930549321fca8ffc850cae1f8413aa9283fa936350eacd19dc203eb4f4cdfc64",
@@ -1389,8 +1389,8 @@
       "bytes": 4791
     },
     "README.md": {
-      "sha256": "fcffd7287a7bbece0cf5773f9624b75327178d6499f5c74fc764afe70321908e",
-      "bytes": 8668
+      "sha256": "dc8bccd83b998a3351f2787f8f5b9d9444565c4820dedceb9df19fe16ab59c6e",
+      "bytes": 11143
     },
     "Makefile": {
       "sha256": "6298791fcfff751715e8a81d7ebe319a826784d44bbf1f344cd9cab2591bfd0c",
@@ -1421,8 +1421,8 @@
       "bytes": 5056
     },
     "docs/REPRODUCIBILITY.md": {
-      "sha256": "02e89b185a22c1c75e6e628b5b1b5569555bd15f7143e88b63f950c2519cab0e",
-      "bytes": 2989
+      "sha256": "e1be3e59fc475ba7b8b055ad739083e3c29da4df28b81d391a9b9862009ffaaa",
+      "bytes": 3282
     },
     "docs/EXPERIMENT_INDEX.md": {
       "sha256": "ed95e2951bae931a28378dbe4750ac16cb6531fc596d49b8202eeb673acb1664",
@@ -1433,16 +1433,16 @@
       "bytes": 54529
     },
     "data/README.md": {
-      "sha256": "cfc05668dbce49b1a2be0b0b1078536b7aa87657efa2792ba7b7f1f5a720a250",
-      "bytes": 2735
+      "sha256": "86cf3702c3d40f2067672f263f3a8036aa615bb6f9d8840cb6ee630b51ccd3cd",
+      "bytes": 4372
     },
     ".github/workflows/tests.yml": {
-      "sha256": "1d0403c1e60a18b6194a68ce4e0a3fc4837f2f6742f3c03d1fb2211cb068233b",
-      "bytes": 865
+      "sha256": "9d866a0fa4618a748afc3bb9b04275d1a3bcce5d664a70f00fdc21441b1e14be",
+      "bytes": 905
     },
     "website/index.html": {
-      "sha256": "e5091cc8569a8d0c4b853105d18926c4d7c4a5b8ba79204a5b3287f881ced528",
-      "bytes": 72242
+      "sha256": "1b62a3c43b4be176225cdf719328d6934cad3dad26ff40bfb18138c1a2524a06",
+      "bytes": 76625
     },
     "website/v49.css": {
       "sha256": "1468f864b7329c56499bfd7263eefef47f690a24c1f7ef8a6a6d691e6fc9d8ab",
@@ -2333,9 +2333,9 @@
       "bytes": 952
     }
   },
-  "code_commit": "26bb4c07a4b26b3958c409d0f19d8133e184520c",
-  "dirty_tree": "M deliverables/website/index.html\n M deliverables/website/v49.css\n M website/index.html\n M website/v49.css\n?? print/\n?? txt",
-  "working_tree_diff_sha256": "2e6ef5d2674f7ba257803aa5b7c3492ff2b17d0d89662837ef94a7d128da5301",
+  "code_commit": "4552726feba21bb26f161b34359f11fa063cd4c3",
+  "dirty_tree": "M .github/workflows/tests.yml\n M README.md\n M data/README.md\n M deliverables/evidence/CODE_ACCESS.md\n M deliverables/website/index.html\n M docs/REPRODUCIBILITY.md\n M docs/course_requirements_check.md\n M tests/test_joint_coopt.py\n M website/index.html\n?? print/\n?? txt",
+  "working_tree_diff_sha256": "c244f87fe1c9b9802cf583c23ac2a769cbf077a54e68d10f1f008b44f8c2c2c9",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
   "packages": {

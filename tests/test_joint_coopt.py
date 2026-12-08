@@ -392,8 +392,8 @@ def test_end_to_end_controllers_strictly_causal_under_future_mutation():
         a, b = out_orig[k], out_mut[k]
         assert abs(a.d_mw - b.d_mw) <= 1e-10, k
         assert abs(a.c_mw - b.c_mw) <= 1e-10, k
-        assert np.allclose(a.q_dis, b.q_dis, atol=1e-10), k
-        assert np.allclose(a.q_chg, b.q_chg, atol=1e-10), k
+        assert np.allclose(a.q_dis, b.q_dis, rtol=0.0, atol=1e-10), k
+        assert np.allclose(a.q_chg, b.q_chg, rtol=0.0, atol=1e-10), k
         assert abs(a.r_r6 - b.r_r6) <= 1e-10, k
         assert abs(a.r_l6 - b.r_l6) <= 1e-10, k
         assert abs(a.r_rreg - b.r_rreg) <= 1e-10, k

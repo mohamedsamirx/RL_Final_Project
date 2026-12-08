@@ -7,10 +7,10 @@
   <title>Learning to Co-Optimize Solar, Storage &amp; Reserves — IFT6162</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%231c1c1a'/%3E%3Cpath d='M18 32h28M32 18v28' stroke='%23f7f6f3' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="v49.css?v=510">
+  <link rel="stylesheet" href="v49.css?v=511">
   <script defer src="vendor/katex/katex.min.js"></script>
   <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
-  <script defer src="v49.js?v=510"></script>
+  <script defer src="v49.js?v=511"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       if (typeof renderMathInElement === "function") {
@@ -64,7 +64,7 @@
         <div><strong>+79,792</strong><span>AUD/win NSW1 · Causal <span style="white-space:nowrap">L-MPC+$V_\phi$</span></span><small>57.0% of MILP benchmark · +11,884/day · 7/7 vs MPC</small></div>
         <div><strong>+37,072</strong><span>AUD/win SA1 · Adapted Neural-ADP</span><small>8/8 wins vs zero-shot (+18,678) · 7/8 vs adapted SDP</small></div>
       </div>
-      <p class="fine">All monetary results measure incremental net return relative to passive solar exports with identical terminal inventory valuation ($\bar{\pi}=76.72\,\mathrm{AUD/MWh}$). The 57.0% figure is the share of hindsight incremental economic value — not forecast accuracy or battery efficiency.</p>
+      <p class="fine">All monetary results use a price-taking dispatch proxy with identical passive-solar subtraction and terminal inventory valuation ($\bar{\pi}=76.72\,\mathrm{AUD/MWh}$). Note two action encodings: <strong>Neural-ADP &amp; SDP</strong> submit 10-band bids under scenario CVaR, whereas <strong>Learned-MPC &amp; Rolling MPC</strong> choose direct power commitments without CVaR.</p>
     </aside>
   </section>
 
@@ -96,34 +96,38 @@
     <div class="prose-col">
       <p>Think of the progression in four conceptual steps:
         $$\text{Immediate optimization} \;\longrightarrow\; \text{Dynamic programming} \;\longrightarrow\; \text{Learned value functions} \;\longrightarrow\; \text{Learning + predictive control}.$$
-        Even though <strong>Stationary SDP</strong> and <strong>Neural-ADP</strong> solve one 5-minute dispatch step at a time, they are <em>not</em> myopic: their continuation functions $V(E')$ encode the future economic value of keeping an extra MWh inside the battery.
+        Importantly, our study compares <strong>two distinct action representations</strong> under a price-taking market proxy: LP controllers select price-contingent offer curves $u_t^{\mathrm{LP}} = (q_t^d, q_t^c, \mathbf{r}_t)$ across 10 fixed price bands (with $\beta=0.10, \alpha=0.10$ scenario CVaR in Stationary SDP and Neural-ADP), whereas MILP controllers select direct charging/discharging commitments $u_t^{\mathrm{MPC}} = (d_t, c_t, \mathbf{r}_t)$ over deterministic trajectories (no CVaR) before spot prices clear, where $\mathbf{r}_t = (r_t^{\mathrm{R6}}, r_t^{\mathrm{L6}}, r_t^{\mathrm{RReg}}, r_t^{\mathrm{LReg}})$. Thus Learned-MPC adjusts direct commitments rather than shifting bid bands; Neural-ADP shifts the bid bands.
+      </p>
+      <p>Benchmark percentages measure <strong>incremental economic value captured above passive solar</strong>:
+        $$\text{Oracle capture} = \frac{J_{\mathrm{controller}} - J_{\mathrm{passive\ solar}}}{J_{\mathrm{oracle}} - J_{\mathrm{passive\ solar}}}.$$
+        On NSW1, Causal Learned-MPC captures <strong>57.04% of incremental value</strong> (+79,792 / +139,900 AUD) and <strong>66.68% of total net value</strong> (120,286 / 180,394 AUD). Even though SDP and Neural-ADP solve one interval at a time, they are <em>not</em> myopic because $V(E')$ encodes future opportunity cost.
       </p>
     </div>
 
     <div class="booktabs-wrap">
       <table class="booktabs">
-        <caption>Table 1 · Every evaluated controller: planning horizon, future valuation mechanism, and held-out NSW1 / All-15 incremental return (above passive solar, zero violations everywhere).</caption>
+        <caption>Table 1 · Every evaluated controller: action encoding &amp; CVaR usage, explicit planning horizon, continuation valuation, and held-out incremental return (zero modeled violations across all 29,664 intervals per policy).</caption>
         <thead>
           <tr>
             <th>Controller</th>
+            <th>Action &amp; Risk</th>
             <th>Horizon</th>
             <th>Future Value Estimation</th>
-            <th>Role in Study</th>
             <th class="num">NSW1 (7 win)</th>
             <th class="num">% Bm</th>
             <th class="num">All-15 % Bm</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td>Passive solar benchmark</td><td>None</td><td>None ($\min(s_t, 15)$)</td><td>Zero reference baseline</td><td class="num">0 AUD</td><td class="num">0.0%</td><td class="num">0.0%</td></tr>
-          <tr><td>Neg-price PV curtailment</td><td>Immediate</td><td>None ($\mathbf{1}\{\pi_t^E &gt; 0\}$)</td><td>Simple operational baseline</td><td class="num">+2,687 AUD</td><td class="num">1.9%</td><td class="num">3.3%</td></tr>
-          <tr><td>Myopic LP ($H=1$)</td><td>5 min</td><td>None ($V = 0$)</td><td>Shows cost of ignoring option value</td><td class="num">+10,748 AUD</td><td class="num">7.7%</td><td class="num">7.4%</td></tr>
-          <tr><td>Stationary Diurnal SDP</td><td>5-min online</td><td>288×21 Bellman value table</td><td>Classical DP baseline (Zheng et al.)</td><td class="num">+54,696 AUD</td><td class="num">39.1%</td><td class="num">25.0%</td></tr>
-          <tr><td>Neural-ADP ($V_\phi$, 3 seeds)</td><td>5-min online</td><td>Residual PAVA-concave critic</td><td>Same 10-band LP as SDP; tests context</td><td class="num">+63,034 AUD</td><td class="num">45.1%</td><td class="num">27.0%</td></tr>
-          <tr><td>Rolling MILP MPC ($H=36$)</td><td>3 hours</td><td>Fixed linear mark ($76.72 E_H$)</td><td>Classical predictive control baseline</td><td class="num">+63,995 AUD</td><td class="num">45.7%</td><td class="num">30.6%</td></tr>
-          <tr><td>Learned-MPC, linear terminal</td><td>1 hour</td><td>Fixed linear mark ($76.72 E_H$)</td><td>Controlled ablation (isolates $V_\phi$)</td><td class="num">+62,738 AUD</td><td class="num">44.8%</td><td class="num">25.1%</td></tr>
-          <tr class="highlight"><td>Causal Learned-MPC + $V_\phi$</td><td>1 hour ($H=12$)</td><td>Learned neural critic $V_\phi(\phi_t, \tau_{t+H}, E_H)$</td><td><strong>Main proposed method (7/7 NSW1 wins)</strong></td><td class="num"><strong>+79,792 AUD</strong></td><td class="num"><strong>57.0%</strong></td><td class="num"><strong>33.0%</strong></td></tr>
-          <tr><td>Perfect-Foresight MILP</td><td>Full window</td><td>Actual future realizations</td><td>Noncausal hindsight benchmark</td><td class="num">+139,900 AUD</td><td class="num">100.0%</td><td class="num">100.0%</td></tr>
+          <tr><td>Passive solar benchmark</td><td>Passive export</td><td>None</td><td>None ($\min(s_t, 15)$)</td><td class="num">0 AUD</td><td class="num">0.0%</td><td class="num">0.0%</td></tr>
+          <tr><td>Neg-price PV curtailment</td><td>Online rule</td><td>Immediate</td><td>None ($\mathbf{1}\{\pi_t^E &gt; 0\}$)</td><td class="num">+2,687 AUD</td><td class="num">1.9%</td><td class="num">3.3%</td></tr>
+          <tr><td>Myopic LP ($H=1$)</td><td>10-band LP · No CVaR</td><td>5 min</td><td>None ($V = 0$)</td><td class="num">+10,748 AUD</td><td class="num">7.7%</td><td class="num">7.4%</td></tr>
+          <tr><td>Stationary Diurnal SDP</td><td>10-band LP · CVaR ($\beta{=}0.10$)</td><td>5-min online</td><td>288×21 Bellman table</td><td class="num">+54,696 AUD</td><td class="num">39.1%</td><td class="num">25.0%</td></tr>
+          <tr><td>Neural-ADP ($V_\phi$, 3 seeds)</td><td>10-band LP · CVaR ($\beta{=}0.10$)</td><td>5-min online</td><td>Residual PAVA-concave critic</td><td class="num">+63,034 AUD</td><td class="num">45.1%</td><td class="num">27.0%</td></tr>
+          <tr><td>Rolling MILP MPC ($H=36$)</td><td>Direct MILP · No CVaR</td><td>3 hours</td><td>Fixed linear mark ($76.72 E_H$)</td><td class="num">+63,995 AUD</td><td class="num">45.7%</td><td class="num">30.6%</td></tr>
+          <tr><td>Learned-MPC, linear terminal</td><td>Direct MILP · No CVaR</td><td>1 hour</td><td>Fixed linear mark ($76.72 E_H$)</td><td class="num">+62,738 AUD</td><td class="num">44.8%</td><td class="num">25.1%</td></tr>
+          <tr class="highlight"><td>Causal Learned-MPC + $V_\phi$</td><td>Direct MILP · No CVaR</td><td>1 hour ($H=12$)</td><td>Learned critic $V_\phi(\phi_t, \tau_{t+H}, E_H)$</td><td class="num"><strong>+79,792 AUD</strong></td><td class="num"><strong>57.0%</strong></td><td class="num"><strong>33.0%</strong></td></tr>
+          <tr><td>Perfect-Foresight MILP</td><td>Direct MILP · No CVaR</td><td>Full window</td><td>Actual future realizations</td><td class="num">+139,900 AUD</td><td class="num">100.0%</td><td class="num">100.0%</td></tr>
         </tbody>
       </table>
     </div>
@@ -325,12 +329,12 @@
       <div class="figure-frame" style="margin:0">
         <h3>Figure 2 · Marginal Value of Storage $\lambda_\phi(\tau, E)$</h3>
         <img src="assets/v50_mvs_critic.svg" alt="Learned marginal value of storage heatmap and PAVA-concave context shift at 18:00">
-        <p class="figure-caption">Left: low midday valuation ($\le 30\,\mathrm{AUD/MWh}$) when solar replenishes the battery cheaply; high evening-ramp valuation ($\ge 300\,\mathrm{AUD/MWh}$) before scarcity. Right: at 18:00, calm conditions yield $86\,\mathrm{AUD/MWh}$, Static SDP sits at $115$, and elevated regimes shift the same SOC up to $134\,\mathrm{AUD/MWh}$ while remaining step-wise non-increasing via PAVA.</p>
+        <p class="figure-caption">Left: low midday valuation ($\le 30\,\mathrm{AUD/MWh}$) when solar replenishes the battery cheaply; high evening-ramp valuation ($\ge 300\,\mathrm{AUD/MWh}$) before scarcity. Right: at 18:00, calm conditions yield $86\,\mathrm{AUD/MWh}$, Static SDP sits at $115$, and elevated regimes shift the same SOC up to $134\,\mathrm{AUD/MWh}$ while PAVA ensures non-increasing marginal values across SOC levels, yielding a concave piecewise-linear continuation value.</p>
       </div>
       <div class="figure-frame" style="margin:0">
-        <h3>Figure 3 · Closed-Loop Spike Timing &amp; Paired Ablation Slopes</h3>
+        <h3>Figure 3 · Closed-Loop Spike Timing, Depletion Limit &amp; Paired Ablations</h3>
         <img src="assets/v50_causal_learning_proof.svg" alt="Closed-loop 24h spike SOC trajectory and paired same-architecture learning gains">
-        <p class="figure-caption">Top: closed-loop June 2025 NSW1 event peaking at $17{,}026\,\mathrm{AUD/MWh}$ (plotted with RRP clipped at $2{,}000$ solely for readability; optimizer sees full price predictions). Causal $V_\phi$ pre-charges ahead of the spike rather than empty-selling early. Bottom: every connected pair compares the same window across Causal $V_\phi$ vs linear terminal ($7/7$ NSW1) and SA1 adaptation ($8/8$ wins for N-ADP).</p>
+        <p class="figure-caption">Top: 24h excerpt of the 7-day June 2025 NSW1 spike event (peak 17,026 AUD/MWh; y-axis clipped at 2,000 for visual readability while the optimizer uses unclipped inputs). Across the full 7-day June window, Causal Learned-MPC earns <strong>72,931 AUD</strong> (about 2.35× Rolling MPC at 31,054 AUD, and vs. 35,394 AUD for Neural-ADP), yet captures only <strong>18.3%</strong> of the hindsight MILP benchmark (397,614 AUD): it builds more inventory ahead of scarcity than baselines, but still depletes prematurely during sustained high-price intervals — showing that physical feasibility is distinct from hindsight optimality. Bottom: paired same-window ablation slopes ($7/7$ NSW1; $8/8$ SA1 adapted N-ADP).</p>
       </div>
     </div>
   </section>
@@ -353,7 +357,7 @@
           <tr><td><strong>A · Critic inside LP</strong></td><td>SDP $\to$ Neural-ADP (identical 10-band LP &amp; CVaR)</td><td>NSW1 / All 15</td><td class="num">+8,337 AUD · 12/15 wins (+2,987 AUD)</td><td>Context-aware $V_\phi$ beats fixed diurnal SDP</td></tr>
           <tr class="highlight"><td><strong>B · Critic inside MPC</strong></td><td>Linear $76.72E_H \to V_\phi(\phi_t,\tau_{t+H},E_H)$ (identical 12-step HistGBDT &amp; MILP)</td><td>NSW1 / All 15</td><td class="num"><strong>+17,055 AUD (7/7) · +11,385 AUD (13/15, CI [+4.1k,+20.6k])</strong></td><td>Improvement comes directly from learned terminal $V_\phi$, not forecasting alone</td></tr>
           <tr><td><strong>C · SA1 Shift &amp; Retrain</strong></td><td>Zero-shot NSW1 $\to$ Pre-2026 SA1 training (9 historical windows)</td><td>SA1 (8 win)</td><td class="num">N-ADP +18,678 (8/8) to +37,072; L-MPC +12,619 to +32,508</td><td>Distribution shift hurts zero-shot; regional retraining restores advantage</td></tr>
-          <tr><td><strong>D · PV + BESS Co-Opt</strong></td><td>Battery-only + passive solar $\to$ Joint PV+BESS+FCAS (N-ADP)</td><td>All 15 win</td><td class="num">+7,979 AUD/win (+11.7%) · 52.0 MWh/win NSW1 PV</td><td>Joint headroom recovers clipped solar &amp; avoids neg-price exports</td></tr>
+          <tr><td><strong>D · PV + BESS Co-Opt</strong></td><td>Battery-only Neural-ADP + passive solar $\to$ Joint PV+BESS+FCAS Neural-ADP</td><td>All 15 win</td><td class="num">+7,979 AUD/win (+11.7%) · L-MPC recovers 52.0 MWh/win NSW1 PV</td><td>Joint headroom recovers clipped solar (vs 44.1 for Roll MPC) &amp; avoids neg-price exports</td></tr>
         </tbody>
       </table>
     </div>
@@ -465,7 +469,7 @@
         \max_{u \in \mathcal{U}(E_t),\, s_s,\, v_s}\; \sum_{s=1}^{S} w_s\bigl(\hat{r}_s(u) + v_s\bigr) - \beta\,\operatorname{CVaR}_\alpha\!\bigl(-G_s\bigr) \quad \text{s.t.}\; v_s \le V_\phi(E_k) + \lambda_{\phi,k}(x_t, \tau_t)(E'_s - E_k) \\
         \max_{u_{0:H-1},\, s_{0:H-1}^{\mathrm{used}},\, v_H}\; \sum_{h=0}^{H-1} \hat{r}_h(u_h, \hat{w}_{t+h}) + v_H \quad \text{s.t.}\; v_H \le V_\phi(E_k) + \lambda_{\phi,k}(x_t, \tau_{t+H})(E_{t+H} - E_k)
         \end{gathered}$$
-        <p><strong>Neural-ADP</strong> embeds $V_\phi$ inside a 1-step Mean-CVaR LP ($\beta=0.10, \alpha=0.10$, $S=23$). <strong>Causal L-MPC + $V_\phi$</strong> pairs $H=12$ causal HistGBDT forecasts with future-clock $\tau_{t+H}$ + causal $\phi_t$ cuts inside HiGHS MILP (benchmark solver status <code>0</code>, max gap $9.2\times 10^{-5}$).</p>
+        <p><strong>Neural-ADP</strong> embeds $V_\phi$ inside a 1-step Mean-CVaR LP ($\beta=0.10, \alpha=0.10$, $S=23$). <strong>Causal Learned-MPC + $V_\phi$</strong> is a MILP-based MPC with linear dynamics ($H=12$ causal HistGBDT forecasts + deterministic future-clock $\tau_{t+H}$ + $\phi_t$ cuts, no CVaR; <code>time_limit_s=0.4</code> online with safe idle fallback). Stationarity DP targets solve the discretized DP model exactly (not the continuous stochastic market); hindsight benchmarks solved to numerical MIP tolerance (<code>status = 0</code>, max gap $9.2\times 10^{-5}$), with zero modeled violations under our specified model assumptions.</p>
       </article>
     </div>
   </section>
@@ -485,13 +489,19 @@
         <caption>Table 3 · Honest limitations, modeling assumptions, and next research steps.</caption>
         <thead><tr><th>Aspect</th><th>Current Limitation / Assumption</th><th>Natural Research Extension</th></tr></thead>
         <tbody>
-          <tr><td><strong>Point vs. Stochastic MPC</strong></td><td>Causal L-MPC + $V_\phi$ plans over single point-forecast trajectories (unlike Neural-ADP LP which carries explicit scenario CVaR)</td><td><strong>Stochastic Learned-MPC</strong> over scenario trees with nonanticipativity + CVaR ($\beta \operatorname{CVaR}_\alpha(-J_s)$) + terminal $V_\phi$</td></tr>
-          <tr><td><strong>Offline DP Targets</strong></td><td>Critic trained against approximate discretized hindsight-DP slopes; pre-Feb 2025 targets computed before internal 85/15 split</td><td>Fitted value iteration, TD learning, and iterative causal-policy evaluation aligned with causal controllability</td></tr>
-          <tr><td><strong>Regional Shift (SA1)</strong></td><td>NSW1 models lose zero-shot in SA1 (rolling MPC beats them); retraining improves N-ADP to +37,072 AUD/win</td><td>Region-conditioned representation $V_\phi(\phi_t, \tau, E, z_{\mathrm{region}})$ and online regime adaptation</td></tr>
-          <tr><td><strong>Market &amp; Physics Proxy</strong></td><td>Price-taking proxy, simulated FCAS activations (historical AEMO prices/solar), linear throughput wear cost</td><td>Historical frequency-response traces, convex electrochemical aging, adaptive horizon $H_t = h(\phi_t)$</td></tr>
-          <tr><td><strong>Evaluation Sample</strong></td><td>15 external windows (6 reused earlier NSW1 + 1 fresh 5d NSW1 + 8 SA1), not a multi-year live field trial</td><td>Prospective multi-year live shadow-bidding deployment across all five NEM regions</td></tr>
+          <tr><td><strong>Point vs. Stochastic MPC</strong></td><td>Causal L-MPC + $V_\phi$ plans over single point-forecast trajectories without CVaR (unlike Neural-ADP LP which carries $\beta=0.10, \alpha=0.10$ scenario CVaR)</td><td><strong>Stochastic Learned-MPC</strong> over scenario trees with nonanticipativity + CVaR ($\beta \operatorname{CVaR}_\alpha(-J_s)$) + terminal $V_\phi$</td></tr>
+          <tr><td><strong>Online Solver Fallback</strong></td><td>Online MILP uses a 0.4s HiGHS time limit in <code>solve_horizon_joint_milp()</code> and falls back safely to idle ($c_t{=}d_t{=}0, \mathbf{r}_t{=}0$) if unsolved; online fallback frequency &amp; step runtimes were not logged in the frozen ledger</td><td>Record per-step solver status, fallback count, and p50/p95 latency across every online episode</td></tr>
+          <tr><td><strong>Offline DP Targets</strong></td><td>Critic trained against exact solutions of the approximate discretized DP model; pre-Feb 2025 targets computed before internal 85/15 split</td><td>Fitted value iteration, TD learning, and iterative causal-policy evaluation aligned with causal controllability</td></tr>
+          <tr><td><strong>Regional Shift (SA1)</strong></td><td>NSW1 models lose zero-shot in SA1 (rolling MPC beats them, and overall 15-window CI against MPC crosses zero at [−6,532, +14,769] AUD/win); pre-2026 SA1 retraining lifts N-ADP to +37,072 AUD/win</td><td>Region-conditioned representation $V_\phi(\phi_t, \tau, E, z_{\mathrm{region}})$ and online regime adaptation</td></tr>
+          <tr><td><strong>Market &amp; Physics Proxy</strong></td><td>Price-taking proxy, simulated FCAS activations (historical AEMO prices/solar), linear throughput wear; 0/29,664 reflects zero modeled violations under specified assumptions</td><td>Historical frequency-response traces, convex electrochemical aging, adaptive horizon $H_t = h(\phi_t)$</td></tr>
+          <tr><td><strong>Evaluation Sample</strong></td><td>15 external windows (6 reused earlier NSW1 + 1 fresh 5d NSW1 + 8 SA1) plus premature depletion in sustained spikes (June 2025 18.3% oracle)</td><td>Prospective multi-year live shadow-bidding deployment across all five NEM regions</td></tr>
         </tbody>
       </table>
+    </div>
+
+    <div class="intuition-callout">
+      <strong class="callout-label">Primary Literature Grounding</strong>
+      Li et al. (2024a), <em>Battery Storage Bidding in Energy and Reserve Markets</em> (arXiv:2402.19110) · Li et al. (2024b), <em>Co-Optimized Solar-Storage Bidding in Real-Time Electricity Markets</em> (arXiv:2401.15853) · Zheng et al. (2023), <em>Energy Storage Arbitrage in Real-Time Markets via Analytical SDP</em> (IEEE TPWRS) · Yinjun-Wang &amp; Udell (2026), <em>Battery Bidding under Price Uncertainty</em> (arXiv:2606.14050) · Rockafellar &amp; Uryasev (2000), <em>Optimization of Conditional Value-at-Risk</em> (J. Risk).
     </div>
 
     <div class="ledger">
@@ -521,7 +531,19 @@
     </div>
 
     <div class="prose-col">
-      <p>Specifically: <strong>(1)</strong> Tuning the fixed reserve from <code>R = 16</code> to <code>R = 15.80</code> recovered <strong>90.1%</strong> of an adaptive rule's +147.22 AUD/event gain (residual +14.55, 5/14 wins); <strong>(2)</strong> Boundary analysis proved the adaptive rule differs from <code>R = 16</code> solely inside a 0.4392 MWh (2.20% capacity) strip; <strong>(3)</strong> Local LP reserve shadow duals were positive in 28/28 boundary interventions yet realized outcomes ranged from −584.50 to +833.91 AUD ($\rho = -0.098$).</p>
+      <p><strong>Core question:</strong> <em>Can heuristic reserve rules ($R_{\mathrm{adapt}}$) or local LP shadow duals reproduce the value of explicit sequential valuation?</em> Across 14 reused events, tuning the fixed constant to <code>R = 15.80</code> recovered <strong>90.1%</strong> of $R_{\mathrm{adapt}}$'s +147.22 AUD/event gain over <code>R = 16</code> (leaving +14.55 AUD/event, 5/14 wins). Boundary geometry proved $R_{\mathrm{adapt}}$ differs from <code>R = 16</code> only inside a 0.4392 MWh (2.20% capacity) strip, while local LP shadow duals were positive in 28/28 interventions despite realized outcomes ranging from −584.50 to +833.91 AUD ($\rho = -0.098$). Furthermore, <code>49/63</code> fixed-weight inverse certificates exclude a shared concave $V$ under tested weights (14 unresolved, not impossibility theorems for all nonlinear critics or the full 10 MW PV+FCAS plant).</p>
+    </div>
+
+    <div class="booktabs-wrap">
+      <table class="booktabs" style="font-size:12.5px">
+        <caption>Table 4 · Explicit separation between the earlier 5 MW standalone-battery study (this section) and the main 10 MW co-optimization submission (Sections 1–5).</caption>
+        <thead><tr><th>Parameter</th><th>Earlier Boundary Study (Section 6)</th><th>Main Co-Optimization Submission (Sections 1–5)</th></tr></thead>
+        <tbody>
+          <tr><td>Battery Power / Capacity</td><td>5 MW / 20 MWh</td><td>10 MW / 20 MWh (behind 15 MW connection)</td></tr>
+          <tr><td>Joint Solar PV + 4-FCAS</td><td>No (energy-only standalone BESS)</td><td>Yes (20 MW PV + R6, L6, RReg, LReg)</td></tr>
+          <tr><td>Max 5-min Depletion ($\delta$)</td><td>0.4392067575 MWh</td><td>0.877193 MWh ($\delta_{\mathrm{joint}} \approx 0.8772$)</td></tr>
+        </tbody>
+      </table>
     </div>
 
     <div class="system-grid" style="margin-top:20px">

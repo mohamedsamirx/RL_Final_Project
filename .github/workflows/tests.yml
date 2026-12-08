@@ -20,6 +20,7 @@ jobs:
       - name: Run data-free artifact and model tests
         run: |
           PYTHONPATH=src:scripts:. pytest -q \
+            tests/test_joint_coopt.py \
             tests/test_v49_website.py \
             tests/test_final.py \
             tests/test_v49.py \
