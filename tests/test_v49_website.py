@@ -192,13 +192,11 @@ def test_page_exposes_the_interactive_surfaces() -> None:
     assert "v49.js" in html
     assert "v49_data.json" in JS.read_text()
     assert "v21_learning.json" in JS.read_text()
-    assert "v49_events14.csv" in html
-    assert "v49_verification.json" in html
-    assert "v49_provenance.json" in html
     assert "downloads/comparison.csv" not in html
     assert "downloads/verification.json" not in html
     assert "Research code · public" in html
-    assert "artifact-details" in html
+    assert "artifact-details" not in html
+    assert "Verification tables" not in html
     assert "Bands above that price may clear" not in html
     assert "full.objective_regret * 1e8" in JS.read_text()
 

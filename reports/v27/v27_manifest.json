@@ -1133,8 +1133,8 @@
       "bytes": 13214
     },
     "tests/test_v49_website.py": {
-      "sha256": "609bc4a7dc5db29fed248bcd6e94bb661f54d64114ccc8841da1adc1ac5c105b",
-      "bytes": 10682
+      "sha256": "bf2ed9df912ad684a046bed770a5e636e138f450eadf1bd673998170dc7bc8b4",
+      "bytes": 10609
     },
     "scripts/export_v49_downloads.py": {
       "sha256": "d8ea79cfd8dc0049b4de60e70705fba9c219d0a3e3b4fbde5d7de57b49d31405",
@@ -1441,8 +1441,8 @@
       "bytes": 905
     },
     "website/index.html": {
-      "sha256": "1b62a3c43b4be176225cdf719328d6934cad3dad26ff40bfb18138c1a2524a06",
-      "bytes": 76625
+      "sha256": "46d1a7328f1daf908c39a55f3785afcbd62822dc3b6085fd93c1d29d42580412",
+      "bytes": 75819
     },
     "website/v49.css": {
       "sha256": "1468f864b7329c56499bfd7263eefef47f690a24c1f7ef8a6a6d691e6fc9d8ab",
@@ -2333,9 +2333,9 @@
       "bytes": 952
     }
   },
-  "code_commit": "890129abd2f27c9999741f3b7f99d4f85c3fa7cd",
-  "dirty_tree": "D  GPT_Notes/v1.md\nD  GPT_Notes/v10.md\nD  GPT_Notes/v11.md\nD  GPT_Notes/v12.md\nD  GPT_Notes/v13.md\nD  GPT_Notes/v14.md\nD  GPT_Notes/v15.md\nD  GPT_Notes/v16.md\nD  GPT_Notes/v17.md\nD  GPT_Notes/v18.md\nD  GPT_Notes/v19.md\nD  GPT_Notes/v2.md\nD  GPT_Notes/v20.md\nD  GPT_Notes/v21.md\nD  GPT_Notes/v3.md\nD  GPT_Notes/v4.md\nD  GPT_Notes/v5.md\nD  GPT_Notes/v6.md\nD  GPT_Notes/v7.md\nD  GPT_Notes/v8.md\nD  GPT_Notes/v9.md\n M deliverables/evidence/v49_3_2_audit.md\n M deliverables/website/downloads/v49_provenance.json\n M docs/decision_focus_protocol.md\n M docs/paper/draft.md\n M docs/quality_review.md\n M docs/research/decision_focus_review.md\n M docs/research/v5_assessment.md\n M docs/research_log.md\n M docs/roadmap.md\n M docs/v3_protocol.md\n M reports/archive/study_v2/README.md\n M reports/archive/uncertainty_v3/README.md\n M reports/archive/v1_freeze/README.md\n M reports/archive/v1_freeze/manifest.json\n M reports/archive/v2_freeze/README.md\n M reports/archive/v2_freeze/docs/quality_review.md\n M reports/archive/v2_freeze/docs/roadmap.md\n M reports/archive/v3_freeze/README.md\n M reports/archive/v3_freeze/docs/quality_review.md\n M reports/archive/v3_freeze/docs/roadmap.md\n M reports/decision_focus/README.md\n M reports/expert_opportunity/README.md\n M reports/expert_opportunity/analysis_manifest.json\n M reports/expert_opportunity/spec.json\nD  reports/presentation/deployment.json\n M reports/v17_training_study/README.md\n M reports/v3_results.md\n M reports/v47/README.md\n M reports/v49/v49_3_2_audit.md\n M scripts/build_poster.py\n M scripts/report_decision_focus.py\n M scripts/run_expert_opportunity.py\n M scripts/v10_falsification_study.py\n M scripts/v25_3_manifest.py\n M scripts/v26_manifest.py\n M scripts/v27_manifest.py\n M scripts/verify_decision_focus.py\nD  website/DEPLOY.md\n M website/README.md\n M website/downloads/v49_provenance.json",
-  "working_tree_diff_sha256": "19a64af816099f2cebb1d241ef9a80301118d4140084c166a8222192717a5cf1",
+  "code_commit": "6d276af73bc27100869f30940be707d8d973a849",
+  "dirty_tree": "M deliverables/website/index.html\n M tests/test_v49_website.py\n M website/index.html",
+  "working_tree_diff_sha256": "8e6805d8173bcecd228b24fe867f6aa3f2790d4b019dbca2b8822c1e5941af95",
   "python": "3.13.2 | packaged by conda-forge | (main, Feb 17 2025, 14:10:22) [GCC 13.3.0]",
   "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
   "packages": {
